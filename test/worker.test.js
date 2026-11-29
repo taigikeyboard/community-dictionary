@@ -202,10 +202,10 @@ describe('new submission', () => {
     assert.equal(gh.branches.get('main').size, 0);
   });
 
-  it('stores the display name on every word', async () => {
-    assert.equal((await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }, { hanji: '', tl: 'sim-mih' }], ...form, display_name: ' 阿明 ' })).status, 200);
+  it('takes no display name from the form', async () => {
+    assert.equal((await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }, { hanji: '', tl: 'sim-mih' }], ...form, display_name: '阿明' })).status, 200);
     const files = [...gh.branches.get(gh.pulls[0].head.ref).values()].map((text) => JSON.parse(text).display_name);
-    assert.deepEqual(files, ['阿明', '阿明']);
+    assert.deepEqual(files, ['', '']);
   });
 
   it('keeps words from mentioning people or closing issues in GitHub text', async () => {
@@ -365,15 +365,16 @@ describe('edit', () => {
     assert.deepEqual([stored.contributor, stored.contributor_id, stored.itaigi_contributors, stored.editors], ['taigikeyboard', 241070258, ['Chenwujack Chen'], [{ login: 'octocat', id: 583231 }]]);
   });
 
-  it('lets the contributor change their display name', async () => {
-    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, display_name: '阿明' })).status, 200);
+  it('keeps the stored display name through the contributor’s own edit', async () => {
+    gh.branches.get('main').set(path, serializeEntry({ ...accentEntry(), display_name: '阿明' }));
+    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'mine', display_name: '別名' })).status, 200);
     assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(path)).display_name, '阿明');
   });
 
-  it('keeps the display name when the owner’s page sends none', async () => {
-    gh.branches.get('main').set(path, serializeEntry({ ...accentEntry(), display_name: '阿明' }));
-    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'new' })).status, 200);
-    assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(path)).display_name, '阿明');
+  it('refuses an edit that only sends another display name', async () => {
+    const res = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, display_name: '別名' });
+    assert.deepEqual([res.status, res.data.error], [400, 'unchanged']);
+    assert.equal(gh.pulls.length, 0);
   });
 
   it('keeps the display name through another contributor’s edit', async () => {

@@ -14,8 +14,7 @@ const MAX_SUBMISSION_COMMITS = 20;
 // open pull requests are read 100 to a GraphQL page; past this many pages (fork spam) the Worker
 // refuses to work rather than miss a submission
 const MAX_PULL_REQUEST_PAGES = 3;
-// display_name is the contributor's own: an edit by anyone else keeps the stored one (submitEdit)
-const ENTRY_FIELDS = ['accents', 'tags', 'place', 'meaning', 'examples', 'note', 'display_name'];
+const ENTRY_FIELDS = ['accents', 'tags', 'place', 'meaning', 'examples', 'note'];
 
 // Every entry path a submission's commits have written or deleted, kept in its pull request body
 // (GitHub's file listing would cost a call per pull request, and reports a changed pair as a rename
@@ -262,7 +261,8 @@ export async function submitNew(env, user, body, now = Date.now()) {
   if (!Array.isArray(words) || words.length === 0 || words.length > MAX_WORDS) {
     throw new SubmitError(400, 'invalid', { issues: [issue('words', 'word_count', { max: MAX_WORDS })] });
   }
-  const identity = { contributor: user.login, contributor_id: user.id, submitted: taiwanDate(now), editors: [], itaigi_contributors: [] };
+  // the site's form has no display name (maintainer 2026-11-29: it is for words collected through the app)
+  const identity = { contributor: user.login, contributor_id: user.id, display_name: '', submitted: taiwanDate(now), editors: [], itaigi_contributors: [] };
   const prepared = words.map((word) => draftEntry(body, word, identity));
   const issues = prepared.flatMap(({ issues: list }, i) => list.map((found) => ({ ...found, field: `words[${i}].${found.field}` })));
   if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
@@ -307,11 +307,9 @@ export async function submitEdit(env, user, body) {
   const old = target.entry;
   const isOwner = old.contributor_id === user.id;
 
-  // the stored entry keeps its contributor and date, and its display name unless the owner sends
-  // one; anyone else who edits joins its editors. Temporary: a page loaded before display names
-  // existed (2026-11-29) sends none, so `undefined` keeps the stored name; remove after a week.
-  const display_name = isOwner && body.display_name !== undefined ? body.display_name : old.display_name;
-  const identity = { contributor: old.contributor, contributor_id: old.contributor_id, submitted: old.submitted, display_name, itaigi_contributors: old.itaigi_contributors };
+  // the stored entry keeps its contributor, display name and date; anyone else who edits joins its
+  // editors
+  const identity = { contributor: old.contributor, contributor_id: old.contributor_id, display_name: old.display_name, submitted: old.submitted, itaigi_contributors: old.itaigi_contributors };
   const draft = draftEntry(body, body, { ...identity, editors: old.editors });
   if (draft.issues.length > 0) throw new SubmitError(400, 'invalid', { issues: draft.issues });
   let entry = draft.entry;

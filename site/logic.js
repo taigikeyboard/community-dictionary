@@ -272,7 +272,7 @@ export function formToRaw(values, identity) {
     note: values.note ?? '',
     contributor: identity.login,
     contributor_id: identity.id,
-    display_name: values.display_name ?? '',
+    display_name: '',
     submitted: identity.today,
     editors: [],
     itaigi_contributors: [],

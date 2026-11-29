@@ -296,26 +296,7 @@ export function readShared(form, exampleList) {
     meaning: data.get('meaning') ?? '',
     examples: filledPairs(exampleList),
     note: data.get('note') ?? '',
-    display_name: data.get('display_name') ?? '',
   };
-}
-
-// The display name last sent with a new submission from this browser, offered again on the next
-// one; private mode or blocked site data remembers nothing.
-const DISPLAY_NAME_KEY = 'community-display-name';
-export function rememberedDisplayName() {
-  try {
-    return localStorage.getItem(DISPLAY_NAME_KEY) ?? '';
-  } catch {
-    return '';
-  }
-}
-export function rememberDisplayName(name) {
-  try {
-    localStorage.setItem(DISPLAY_NAME_KEY, name);
-  } catch {
-    // forgotten after this page view
-  }
 }
 
 // Hides every error line inside `scope` and drops the aria-invalid marks, its own included.
