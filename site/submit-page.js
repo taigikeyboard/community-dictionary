@@ -1,4 +1,4 @@
-import { MAX_EXAMPLES, MAX_WORDS } from '../lib/entry.js';
+import { LIMITS, MAX_EXAMPLES, MAX_WORDS } from '../lib/entry.js';
 import { currentUser, signIn, submitErrorText, submitWords, WorkerError } from './account.js';
 import { REPO_URL } from './config.js';
 import { loadRows } from './data.js';
@@ -12,6 +12,8 @@ import {
   isBlankRow,
   pairList,
   readShared,
+  rememberDisplayName,
+  rememberedDisplayName,
   saveDraft,
   showErrors,
   tagGroup,
@@ -42,12 +44,19 @@ const submitTips = () => {
   return h('section', { class: 'submit-tips', 'aria-label': t('submit.tips') }, h('ol', {}, tips.map((tip) => h('li', {}, tip))));
 };
 
+// 顯示 ê 名: the name a card credits instead of the GitHub login (lib/entry.js credit), for people
+// who share one account; empty shows the login.
+function displayNameField({ disabled }) {
+  const input = Object.assign(textInput('display_name'), { maxLength: LIMITS.display_name, autocomplete: 'nickname', disabled });
+  return field('display_name', t('field.display_name'), [h('p', { class: 'field-hint' }, t('form.displayNameHint')), input]);
+}
+
 // An entry as the form's draft shape, to fill the 修改 form.
 const entryDraft = (entry) => ({ ...entry, words: [{ hanji: entry.hanji, tl: entry.tl }] });
 
 // `edit`: { path, entry, key } of the entry being edited; without it, the 提交新詞 form.
 export function renderSubmit({ edit = null } = {}) {
-  const draft = edit ? entryDraft(edit.entry) : takeDraft();
+  const draft = edit ? entryDraft(edit.entry) : (takeDraft() ?? { display_name: rememberedDisplayName() });
   const notice = h('p', { class: 'form-notice', role: 'status', hidden: true });
   const say = (text) => {
     notice.textContent = text;
@@ -103,11 +112,15 @@ export function renderSubmit({ edit = null } = {}) {
     accentGroup(draft ?? {}),
     tagGroup(draft?.tags ?? []),
     field('note', t('field.note'), textInput('note', { multiline: true })),
+    displayNameField({ disabled: Boolean(edit) }),
     h('div', { class: 'actions' }, submit, notice),
   );
-  for (const name of ['meaning', 'note']) {
+  for (const name of ['meaning', 'note', 'display_name']) {
     if (typeof draft?.[name] === 'string') form.elements[name].value = draft[name];
   }
+  // the display name is the contributor's own: anyone else editing sees it but cannot change it
+  // (the Worker and CI keep the stored one)
+  if (edit) session.then((user) => (form.elements.display_name.disabled = user?.id !== edit.entry.contributor_id));
 
   // Editing a row or a field clears its error line at once; the next 提交 checks everything again.
   const clearError = (event) => {
@@ -168,6 +181,7 @@ export function renderSubmit({ edit = null } = {}) {
     try {
       const pairs = entries.map(({ entry }) => ({ hanji: entry.hanji, tl: entry.tl }));
       const pullRequest = await submitWords(edit ? { ...shared, ...pairs[0], path: edit.path } : { ...shared, words: pairs });
+      if (!edit) rememberDisplayName(shared.display_name);
       renderSubmitted(pullRequest);
     } catch (err) {
       // the session ran out (24 hours) between loading the form and pressing 提交

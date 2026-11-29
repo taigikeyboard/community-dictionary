@@ -14,6 +14,7 @@ export const accentEntry = () => ({
   note: '鹿港講 pueh。',
   contributor: 'octocat',
   contributor_id: 583231,
+  display_name: '',
   submitted: '2026-11-20',
   editors: [],
   itaigi_contributors: [],

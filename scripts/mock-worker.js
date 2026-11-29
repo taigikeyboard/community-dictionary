@@ -7,11 +7,12 @@ import { entryKey, serializeEntry } from '../lib/entry.js';
 import { fakeGitHub, pkcs8Pem, REPO } from '../test/fake-github.js';
 import worker from '../worker/src/index.js';
 import { sign } from '../worker/src/session.js';
+import { buildStats } from './stats.js';
 
 // Local test of sign-in, 我的提交, 修改 and submitting, with fake data and no GitHub: the real
 // Worker (worker/src) runs at http://127.0.0.1:8787 against the in-memory GitHub of the tests,
-// /login signs in at once as the fake contributor `tester`, and dist/ is pointed at it, with two
-// fake collected words added to dist/search.json; the repository's own entries/ sit on the fake main
+// /login signs in at once as the fake contributor `tester`, and dist/ is pointed at it, with three
+// fake collected words added to dist/search.json (and dist/stats.json recounted); the repository's own entries/ sit on the fake main
 // branch too, so 修改 works on anyone's word. Nothing leaves this machine; restarting forgets
 // every submission. Run after a build: `make preview-mock`.
 
@@ -33,11 +34,13 @@ const env = {
   CAP_TOTAL: '100',
 };
 
-// two collected words of the fake contributor, on the fake main branch and in dist/search.json
+// three collected words of the fake contributor, on the fake main branch and in dist/search.json
 const FAKE_WORDS = [
   { hanji: '測試', tl: 'tshik-tshì', meaning: '假資料：試看覓', tags: ['讀冊'] },
   // shows a card's 修改：… line
   { hanji: '假資料', tl: 'ké tsu-liāu', meaning: '假資料：毋是真 ê 詞', tags: [], editors: [{ login: 'editor-demo', id: 1000002 }] },
+  // shows a display name on the card and the grey default picture on the homepage
+  { hanji: '署名', tl: 'sū-miâ', meaning: '假資料：用顯示 ê 名', tags: [], displayName: '測試社團' },
 ];
 const gh = fakeGitHub(USER);
 globalThis.fetch = gh.fetch;
@@ -60,6 +63,7 @@ for (const word of FAKE_WORDS) {
     note: '',
     contributor: USER.login,
     contributor_id: USER.id,
+    display_name: word.displayName ?? '',
     submitted: '2026-11-27',
     editors: word.editors ?? [],
     itaigi_contributors: [],
@@ -71,6 +75,8 @@ for (const word of FAKE_WORDS) {
   if (!rows.some((row) => row.key === key)) rows.push({ key, hanji, tl, attestations: [attestation], poj: '', tps: '' });
 }
 writeFileSync(join(dist, 'search.json'), JSON.stringify(rows));
+// the homepage pictures and word counts include the fake words (the tag counts stay as built)
+writeFileSync(join(dist, 'stats.json'), JSON.stringify(buildStats(rows, JSON.parse(readFileSync(join(dist, 'tag-map.json'), 'utf8')))));
 const config = join(dist, 'site', 'config.js');
 writeFileSync(config, readFileSync(config, 'utf8').replace(/WORKER_URL = '[^']*'/, `WORKER_URL = 'http://127.0.0.1:${PORT}'`));
 

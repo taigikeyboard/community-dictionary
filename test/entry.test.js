@@ -111,8 +111,16 @@ test('itaigi_contributors: distinct one-line names', () => {
   assert.deepEqual(errorsFor({ itaigi_contributors: ['a\nb'] }), ['itaigi_contributors[0]: must be one line']);
 });
 
-test('credit names the iTaigi contributors, else the GitHub login', () => {
+test('display_name: optional one-line text, at most 50 characters', () => {
+  assert.deepEqual(errorsFor({ display_name: '阿明 (台語社)' }), []);
+  assert.deepEqual(errorsFor({ display_name: 'a\nb' }), ['display_name: must be one line']);
+  assert.deepEqual(errorsFor({ display_name: '名'.repeat(51) }), ['display_name: longer than 50 characters']);
+  assert.deepEqual(prepareEntry(withFields({ display_name: ' 阿明 ' })).entry.display_name, '阿明');
+});
+
+test('credit names the iTaigi contributors, else the display name, else the GitHub login', () => {
   assert.deepEqual(credit(accentEntry()), ['octocat']);
+  assert.deepEqual(credit({ ...accentEntry(), display_name: '阿明' }), ['阿明']);
   assert.deepEqual(credit({ ...accentEntry(), contributor: 'taigikeyboard', itaigi_contributors: ['Liz Lin'] }), ['Liz Lin']);
 });
 

@@ -149,6 +149,12 @@ test('one word list: search order (exact, prefix, rest) and the card-page lookup
   assert.deepEqual(wordsByContributor(index, 'taigikeyboard'), []);
 });
 
+test('a display name credits the word; the login page still lists it', () => {
+  const index = indexRows(groupEntries([{ key: KEY, entry: { ...accentEntry(), display_name: '阿明' } }]));
+  assert.deepEqual(wordsByContributor(index, '阿明').map((r) => r.key), [KEY]);
+  assert.deepEqual(wordsByContributor(index, 'octocat').map((r) => r.key), [KEY]);
+});
+
 test('routes: tag and word pages round-trip, anything else is the homepage', () => {
   assert.deepEqual(parseRoute('#/submit'), { page: 'submit' });
   assert.deepEqual(parseRoute('#/search'), { page: 'search' });

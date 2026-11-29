@@ -183,6 +183,20 @@ test('validatePullRequest (submission): iTaigi names stay with the entry', async
   assert.deepEqual(errorsOf(added), [`${added}: entries/mallory/e5a555f359c2404d.json is a new entry, so it has no iTaigi contributors`]);
 });
 
+test('validatePullRequest (submission): only the contributor changes the display name', async (t) => {
+  const { root, write, commit, git, base } = makeRepo(t);
+  git(['checkout', '-q', '-b', 'submit/999/x']);
+  const path = `entries/octocat/${KEY}.json`;
+  write(path, serializeEntry({ ...accentEntry(), display_name: '冒名', editors: [{ login: 'mallory', id: 999 }] }));
+  const foreign = commit(MALLORY, 'rename someone else');
+  git(['reset', '-q', '--hard', base]);
+  write(path, serializeEntry({ ...accentEntry(), display_name: '阿明' }));
+  const own = commit(OCTOCAT, 'rename myself');
+  const errorsOf = (head) => validatePullRequest(root, base, head, 'submission').errors;
+  assert.deepEqual(errorsOf(foreign), [`${foreign}: ${path} changes who contributed contributor 583231's entry or when`]);
+  assert.deepEqual(errorsOf(own), []);
+});
+
 test('validatePullRequest (submission): a new entry lists no editors', async (t) => {
   const { write, commit, git, base, root } = makeRepo(t);
   git(['checkout', '-q', '-b', 'submit/583231/x']);
@@ -350,15 +364,31 @@ test('stats buildStats: counts from the served rows, iTaigi names credited', () 
     communityRow('鹹粿', 'kiâm-kué', [{ tags: ['食食', '夜市仔'], contributor: 'octocat', contributor_id: 583231 }, { tags: ['食食'], contributor: 'octocat', contributor_id: 583231 }]),
     communityRow('粿', 'kué', [{ tags: [], contributor: 'hubot', contributor_id: 480938 }]),
     communityRow('', 'kué-á', [{ tags: [], contributor: 'octocat', contributor_id: 583231 }]),
+    communityRow('', 'tshit-thô', [{ tags: [], contributor: 'octocat', contributor_id: 583231, display_name: '阿雲' }]),
+    // another account signs "octocat" on a word octocat also gave: a separate face with the grey picture
+    communityRow('', 'kâng-miâ', [{ tags: [], contributor: 'mallory', contributor_id: 999, display_name: 'octocat' }, { tags: [], contributor: 'octocat', contributor_id: 583231 }]),
+    // a display name that is also an iTaigi name: one face, with the community
+    communityRow('', 'tâi-gí', [{ tags: [], contributor: 'hubot', contributor_id: 480938, display_name: '阿華' }]),
   ];
   const tagMap = [{ name: '植物', tl: 'si̍t-bu̍t', count: 2 }, { name: '食食', tl: 'tsia̍h-si̍t', count: 3 }];
   const stats = buildStats(rows, tagMap);
-  // trace: 11 words (8 iTaigi + 3 community); 鹹粿 counts once for octocat (two attestations); 米粉 credits 阿明 and 阿珠;
-  // 匿名 counts as a contributor; the organisation account itself is never credited
-  assert.equal(stats.words, 11);
-  assert.equal(stats.contributors, 6);
-  // trace: octocat gave 鹹粿 (twice, one word) and kué-á → 2; hubot 粿 → 1; iTaigi entries never appear
-  assert.deepEqual(stats.githubContributors, [{ name: 'octocat', id: 583231, count: 2 }, { name: 'hubot', id: 480938, count: 1 }]);
+  // trace: 14 words (8 iTaigi + 6 community); 鹹粿 counts once for octocat (two attestations); 米粉 credits 阿明 and 阿珠;
+  // 匿名 counts as a contributor; tshit-thô credits its display name 阿雲; the organisation account itself is never credited
+  assert.equal(stats.words, 14);
+  assert.equal(stats.contributors, 7);
+  // trace: community first. octocat gave 鹹粿 (twice, one word), kué-á and kâng-miâ → 3; 阿華 is a display name
+  // (tâi-gí) and an iTaigi name (the 8-character phrase) → one grey face, 2; hubot 粿 → 1; mallory signing
+  // "octocat" → its own face ("octocat", null) → 1; 阿雲 (octocat under a display name) → 1; ties by name.
+  // Then iTaigi's, all grey: 阿明 青花 米粉 跤頭趺 → 3, 阿珠 米粉 → 1; 匿名 is no person and gets no face
+  assert.deepEqual(stats.faces, [
+    { name: 'octocat', id: 583231, count: 3 },
+    { name: '阿華', id: null, count: 2 },
+    { name: 'hubot', id: 480938, count: 1 },
+    { name: 'octocat', id: null, count: 1 },
+    { name: '阿雲', id: null, count: 1 },
+    { name: '阿明', id: null, count: 3 },
+    { name: '阿珠', id: null, count: 1 },
+  ]);
   // trace: 青花, 米粉 (two site tags each) and 鹹粿 (食食 + its own 夜市仔) carry more than one tag
   assert.equal(stats.multiTag, 3);
   // trace: the 食食/植物 pair on 青花 and 米粉, whatever order their tags came in; 夜市仔 is no site tag
@@ -378,7 +408,7 @@ test('import-batch parses quoted CSV cells, CRLF and a BOM', () => {
 });
 
 test('import-batch turns the template CSV into entries credited to the contributor', async () => {
-  const identity = { contributor: 'octocat', contributor_id: 583231, submitted: '2026-11-27', editors: [], itaigi_contributors: [] };
+  const identity = { contributor: 'octocat', contributor_id: 583231, display_name: '', submitted: '2026-11-27', editors: [], itaigi_contributors: [] };
   const text = await readFile(new URL('../site/batch-template.csv', import.meta.url), 'utf8');
   const { entries, errors } = await rowsToEntries(parseCsv(text), identity);
   assert.deepEqual(errors, []);
@@ -390,7 +420,7 @@ test('import-batch turns the template CSV into entries credited to the contribut
 });
 
 test('import-batch reports every bad row by line and splits lists on ;', async () => {
-  const identity = { contributor: 'octocat', contributor_id: 583231, submitted: '2026-11-27', editors: [], itaigi_contributors: [] };
+  const identity = { contributor: 'octocat', contributor_id: 583231, display_name: '', submitted: '2026-11-27', editors: [], itaigi_contributors: [] };
   const csv = 'tl,accents,tags\nsiann,臺南混合腔；高雄混合腔,a;b\n,,\nsiann,,\nkhi,火星腔,\n';
   const { entries, errors } = await rowsToEntries(parseCsv(csv), identity);
   assert.deepEqual(entries[0].entry.accents, ['臺南混合腔', '高雄混合腔']);

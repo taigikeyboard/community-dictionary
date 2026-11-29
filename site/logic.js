@@ -2,6 +2,7 @@ import {
   ACCENT_OTHER,
   credit,
   entryKey,
+  fromItaigi,
   LOGIN_RE,
   MAX_WORDS,
   normalizeHanji,
@@ -120,10 +121,13 @@ export function wordsWithTag(rows, tag) {
   return rows.filter((row) => row.attestations.some((a) => a.tags.includes(tag)));
 }
 
-// Every word one person gave or edited, for their card page: credited (a GitHub login, or an
-// iTaigi contributor's name) or listed as an editor.
+// Every word one person gave or edited, for their card page: credited (a display name, a GitHub
+// login, or an iTaigi contributor's name), given from that GitHub login under a display name (the
+// homepage pictures link logins), or listed as an editor.
 export function wordsByContributor(rows, name) {
-  return rows.filter((row) => row.attestations.some((a) => credit(a).includes(name) || a.editors.some((e) => e.login === name)));
+  return rows.filter((row) =>
+    row.attestations.some((a) => credit(a).includes(name) || (!fromItaigi(a) && a.contributor === name) || a.editors.some((e) => e.login === name)),
+  );
 }
 
 // The word spelled (hanji, tl), for its card page, among indexed rows: matched by the key's
@@ -268,6 +272,7 @@ export function formToRaw(values, identity) {
     note: values.note ?? '',
     contributor: identity.login,
     contributor_id: identity.id,
+    display_name: values.display_name ?? '',
     submitted: identity.today,
     editors: [],
     itaigi_contributors: [],

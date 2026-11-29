@@ -9,10 +9,12 @@ import { TAG_NAMES } from '../site/tags.js';
 export const LONGEST = 8;
 // how many tag pairs the page lists
 const TOP_PAIRS = 8;
-// how many community contributors the homepage shows by their GitHub picture
-const TOP_GITHUB = 50;
+// how many contributors the homepage shows by picture
+const TOP_FACES = 50;
+// the label iTaigi gives words with no contributor name: not a person, so it gets no face
+const ANONYMOUS = '匿名';
 
-// One word's tag names and the people it credits (GitHub logins, iTaigi names).
+// One word's tag names and the people it credits (display names, GitHub logins, iTaigi names).
 function wordFacts(row) {
   return {
     hanji: row.hanji,
@@ -44,17 +46,34 @@ export function buildStats(rows, tagMap) {
     }
     for (const name of word.contributors) credits.set(name, (credits.get(name) ?? 0) + 1);
   }
-  // community contributors only (a GitHub login and account ID on every entry), by words given; the
-  // ID names the picture, which survives a renamed login
-  const githubCredits = new Map();
-  const githubIds = new Map();
+  // The homepage pictures (maintainer 2026-11-29): every community contributor first, then iTaigi's,
+  // each group by words given, under the name their cards credit. Credited by GitHub login, the
+  // account ID names their GitHub picture (it survives a renamed login); credited by a display name
+  // or an iTaigi name, they get the site's grey default picture (id null), since the account may be
+  // shared or there is none. A face is the pair (name, picture): a display name that spells someone's
+  // login never adds to their face with their picture, and an iTaigi name that is also a display
+  // name is one face, counted with the community.
+  const faces = new Map();
+  const face = (name, id) => {
+    const key = JSON.stringify([name, id]);
+    if (!faces.has(key)) faces.set(key, { name, id, count: 0, community: false });
+    return faces.get(key);
+  };
   for (const row of rows) {
-    const people = new Map(row.attestations.filter((a) => !fromItaigi(a)).map((a) => [a.contributor, a.contributor_id]));
-    for (const [name, id] of people) {
-      githubCredits.set(name, (githubCredits.get(name) ?? 0) + 1);
-      githubIds.set(name, id);
+    const credited = new Set();
+    for (const a of row.attestations) {
+      if (!fromItaigi(a)) {
+        const person = face(credit(a)[0], a.display_name ? null : a.contributor_id);
+        person.community = true;
+        credited.add(person);
+      } else {
+        for (const name of credit(a)) if (name !== ANONYMOUS) credited.add(face(name, null));
+      }
     }
+    for (const person of credited) person.count += 1;
   }
+  const byWords = (a, b) => b.count - a.count || (a.name < b.name ? -1 : a.name > b.name ? 1 : (a.id ?? 0) - (b.id ?? 0));
+  const facesOf = (community) => [...faces.values()].filter((person) => person.community === community).sort(byWords);
   return {
     words: words.length,
     tags: tagMap.length,
@@ -65,8 +84,6 @@ export function buildStats(rows, tagMap) {
     pairs: ranked(pairs)
       .slice(0, TOP_PAIRS)
       .map(([key, count]) => ({ tags: key.split('\t'), count })),
-    githubContributors: ranked(githubCredits)
-      .slice(0, TOP_GITHUB)
-      .map(([name, count]) => ({ name, id: githubIds.get(name), count })),
+    faces: [...facesOf(true), ...facesOf(false)].slice(0, TOP_FACES).map(({ name, id, count }) => ({ name, id, count })),
   };
 }

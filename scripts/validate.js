@@ -48,9 +48,9 @@ function entryAt(root, rev, path) {
 // maintainer 2026-11-28). Every file the commit leaves behind is either new — then it is the
 // author's own, under their directory, with no editors — or the next version of an entry: the same
 // file modified, or a file it deletes in the same commit (a changed pair). A next version keeps the
-// entry's contributor id and date (and its directory login, unless the owner refiles it under
-// their current one), and its editors are the old list plus the author unless the author is the
-// contributor or already listed. A file the commit only deletes must be the author's own.
+// entry's contributor id, date, directory login and display name (the owner may refile it under
+// their current login and change their display name), and its editors are the old list plus the
+// author unless the author is the contributor or already listed. A file the commit only deletes must be the author's own.
 function commitOwnershipErrors(root, sha, author, changes) {
   const errors = [];
   const at = (rev, path) => entryAt(root, rev, path);
@@ -83,8 +83,10 @@ function commitOwnershipErrors(root, sha, author, changes) {
     // the owner moving their entry files it under their current login
     const refiled = status === 'A' && old.contributor_id === author.id;
     const contributor = refiled ? author.login : old.contributor;
-    const sameNames = JSON.stringify(entry?.itaigi_contributors) === JSON.stringify(old.itaigi_contributors);
-    if (!entry || entry.contributor_id !== old.contributor_id || entry.submitted !== old.submitted || entry.contributor !== contributor || !sameNames) {
+    // the names a card credits: iTaigi's stay, the display name changes only by its contributor
+    const sameCredit = JSON.stringify(entry?.itaigi_contributors) === JSON.stringify(old.itaigi_contributors)
+      && (old.contributor_id === author.id || entry?.display_name === old.display_name);
+    if (!entry || entry.contributor_id !== old.contributor_id || entry.submitted !== old.submitted || entry.contributor !== contributor || !sameCredit) {
       errors.push(`${sha}: ${path} changes who contributed contributor ${owner(old)}'s entry or when`);
       continue;
     }

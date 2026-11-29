@@ -1,6 +1,16 @@
-import { h } from './dom.js';
+import { h, svg } from './dom.js';
 import { contributorRoute, tagRoute } from './logic.js';
 import { formatNumber as number, t, tagLabel } from './strings.js';
+
+// The grey default picture (a head and shoulders, after GitHub's default avatar), drawn inline so
+// it follows the light and dark themes.
+const defaultFace = () =>
+  svg(
+    'svg',
+    { class: 'story-face-default', viewBox: '0 0 64 64', width: 64, height: 64, 'aria-hidden': 'true' },
+    svg('circle', { cx: 32, cy: 25, r: 11 }),
+    svg('path', { d: 'M12 56c1.5-11 9.5-17 20-17s18.5 6 20 17z' }),
+  );
 
 // The homepage's statistics under the bubble map (dist/stats.json, from scripts/stats.js), told as
 // a scrolling story after iNaturalist's Year in Review and Bloomberg's graphics: each section is a
@@ -144,21 +154,24 @@ function sections(stats) {
           ),
         )
       : null,
-    // the community's own contributors (GitHub accounts), most words first, by their GitHub picture
-    stats.githubContributors.length > 0
+    // the contributors, community first and then iTaigi's, under the name their cards credit: a
+    // GitHub picture, or the grey default one for a display name or an iTaigi name (scripts/stats.js)
+    stats.faces.length > 0
       ? section(
           t('story.faces'),
           h(
             'ol',
             { class: 'story-faces' },
-            stats.githubContributors.map((person, index) =>
+            stats.faces.map((person, index) =>
               h(
                 'li',
                 { style: `--i: ${index}` },
                 h(
                   'a',
                   { class: 'story-face', href: contributorRoute(person.name), title: `${person.name} · ${t('story.wordCount', { count: number(person.count) })}` },
-                  h('img', { src: `https://avatars.githubusercontent.com/u/${person.id}?s=128`, alt: '', width: 64, height: 64, loading: 'lazy', decoding: 'async' }),
+                  person.id === null
+                    ? defaultFace()
+                    : h('img', { src: `https://avatars.githubusercontent.com/u/${person.id}?s=128`, alt: '', width: 64, height: 64, loading: 'lazy', decoding: 'async' }),
                   h('span', { class: 'story-face-name' }, person.name),
                 ),
               ),
