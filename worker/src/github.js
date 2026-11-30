@@ -1,7 +1,8 @@
 import { base64url } from './session.js';
 
-// GitHub calls: REST and GraphQL with the App's installation token (every read and write of the
-// repository; the contributor's own token never writes), the OAuth code exchange and the user lookup.
+// GitHub calls: REST and GraphQL with the App's installation token (every repository read and
+// write but a comment), the OAuth code exchange, the user lookup, and narrowing and revoking a
+// commenter's user token (a comment is the one thing posted with it, so GitHub shows its author).
 
 const API = 'https://api.github.com';
 const OAUTH = 'https://github.com/login/oauth';
@@ -11,10 +12,12 @@ const HEADERS = {
   'X-GitHub-Api-Version': '2022-11-28',
 };
 
+// `errors`: a GraphQL answer's error list ({ type: 'NOT_FOUND' | 'FORBIDDEN' | …, message }), if any.
 export class GitHubError extends Error {
-  constructor(method, path, status, body) {
+  constructor(method, path, status, body, errors = null) {
     super(`GitHub ${method} ${path} → ${status}: ${body.slice(0, 300)}`);
     this.status = status;
+    this.errors = errors;
   }
 }
 
@@ -31,10 +34,11 @@ export async function api(token, method, path, body) {
 // One GraphQL operation; GitHub answers 200 even when the query fails, so `errors` throws too.
 export async function graphql(token, operationName, query, variables) {
   const data = await api(token, 'POST', '/graphql', { operationName, query, variables });
-  if (data.errors?.length) throw new GitHubError('POST', `/graphql ${operationName}`, 200, JSON.stringify(data.errors));
+  if (data.errors?.length) throw new GitHubError('POST', `/graphql ${operationName}`, 200, JSON.stringify(data.errors), data.errors);
   return data.data;
 }
 
+// → { access_token, expires_in, … } (expires_in is missing when the App's tokens never expire).
 export async function exchangeCode(env, { code, verifier, redirectUri }) {
   const res = await fetch(`${OAUTH}/access_token`, {
     method: 'POST',
@@ -51,7 +55,39 @@ export async function exchangeCode(env, { code, verifier, redirectUri }) {
   if (!res.ok || typeof data.access_token !== 'string') {
     throw new Error(`GitHub code exchange failed: ${res.status} ${data.error ?? ''}`);
   }
-  return data.access_token;
+  return data;
+}
+
+// The App's own credentials, for the token endpoints under /applications/{client_id}.
+const appBasic = (env) => `Basic ${btoa(`${env.GITHUB_CLIENT_ID}:${env.GITHUB_CLIENT_SECRET}`)}`;
+
+async function appTokenCall(env, method, path, body) {
+  const res = await fetch(`${API}/applications/${env.GITHUB_CLIENT_ID}${path}`, {
+    method,
+    headers: { ...HEADERS, Authorization: appBasic(env), 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new GitHubError(method, `/applications/…${path}`, res.status, await res.text());
+  return res.status === 204 ? null : res.json();
+}
+
+// A user token narrowed to this repository and `discussions: write` (GitHub REST § Create a scoped
+// access token): all a commenter's token is kept for. → { token, expires_at } as GitHub answers
+// them.
+export async function scopeToken(env, accessToken) {
+  const [owner, name] = env.GITHUB_REPO.split('/');
+  const data = await appTokenCall(env, 'POST', '/token/scoped', {
+    access_token: accessToken,
+    target: owner,
+    repositories: [name],
+    permissions: { discussions: 'write' },
+  });
+  return { token: data.token, expires_at: data.expires_at };
+}
+
+// Revokes a user token (sign-out).
+export function revokeToken(env, accessToken) {
+  return appTokenCall(env, 'DELETE', '/token', { access_token: accessToken });
 }
 
 export function authorizeUrl(env, { state, challenge, redirectUri }) {
@@ -102,7 +138,7 @@ export async function installationToken(env) {
   const [, repoName] = env.GITHUB_REPO.split('/');
   const data = await api(jwt, 'POST', `/app/installations/${installation.id}/access_tokens`, {
     repositories: [repoName],
-    permissions: { contents: 'write', pull_requests: 'write' },
+    permissions: { contents: 'write', pull_requests: 'write', discussions: 'write' },
   });
   cachedToken = { token: data.token, expires: Date.parse(data.expires_at) };
   return data.token;

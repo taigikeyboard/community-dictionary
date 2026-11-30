@@ -164,8 +164,9 @@ function readingSection(row, { title = null, user = null, titleHanji = null }) {
 }
 
 // One headword card: its readings (`group`, search.json rows sharing a headword), one section each,
-// then 加一个讀音. With `headword` the card leads with the word, linked to its own page (tag
-// pages); a word page already names it in the heading.
+// then 加一个讀音. With `headword` the card leads with the word, linked to its own page (tag pages,
+// where the word page also holds its 討論, discussion.js); a word page already names it in the
+// heading.
 function wordCard(group, { headword, user = null }) {
   const [first] = group;
   const title = headword ? h('a', { class: 'card-hanji', href: wordRoute(first.hanji, first.tl) }, wordTitle(first)) : null;

@@ -1,15 +1,21 @@
-import { authorizeUrl, exchangeCode, api } from './github.js';
-import { cookie, randomToken, readCookie, sign, verify, base64url } from './session.js';
-import { issue, isAccountId, LOGIN_RE } from '../../lib/entry.js';
+import { authorizeUrl, exchangeCode, api, revokeToken, scopeToken } from './github.js';
+import { cookie, randomToken, readCookie, seal, sign, unseal, verify, base64url } from './session.js';
+import { isHeadwordId, issue, isAccountId, LOGIN_RE } from '../../lib/entry.js';
+import { postComment, readDiscussion } from './discussion.js';
 import { listOwn, submitEdit, submitNew, SubmitError } from './submit.js';
 
-// Submission Worker: GitHub sign-in for the static site, and the endpoints that turn a filled-in
-// form into a pull request. Routes: GET /login, /callback, /session, /mine; POST /logout, /submit
-// (new, or an edit when the body names a path).
+// Submission Worker: GitHub sign-in for the static site, the endpoints that turn a filled-in form
+// into a pull request, and a headword's discussion. Routes: GET /login, /callback, /session,
+// /mine, /discussion; POST /logout, /submit (new, or an edit when the body names a path),
+// /comment.
 
 // __Host-: Secure, Path=/ and no Domain, so a sibling *.taigikeyboard.tw page cannot plant one.
 const SESSION_COOKIE = '__Host-session';
 const OAUTH_COOKIE = '__Host-oauth';
+// the commenter's scoped GitHub token, encrypted (roadmap § Headwords, Discussion)
+const TOKEN_COOKIE = '__Host-token';
+// a read of a headword's discussion is shared from the Cloudflare cache this long
+const DISCUSSION_CACHE_SECONDS = 60;
 const SESSION_SECONDS = 24 * 3600;
 const OAUTH_SECONDS = 10 * 60;
 const MAX_BODY_BYTES = 64 * 1024;
@@ -31,11 +37,16 @@ function corsHeaders(env, request) {
   };
 }
 
-function json(env, request, status, data, extraHeaders = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...corsHeaders(env, request), ...extraHeaders },
-  });
+// `cookies`: Set-Cookie values to send with it.
+function json(env, request, status, data, cookies = []) {
+  return jsonText(env, request, JSON.stringify(data), status, cookies);
+}
+
+// A JSON reply already serialized (a cached one passes through unparsed).
+function jsonText(env, request, text, status = 200, cookies = []) {
+  const headers = new Headers({ 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...corsHeaders(env, request) });
+  for (const c of cookies) headers.append('Set-Cookie', c);
+  return new Response(text, { status, headers });
 }
 
 function redirect(location, cookies = []) {
@@ -73,10 +84,11 @@ async function callback(env, request) {
     return redirect(returnUrl(env, oauth?.ret), [clearOauth]);
   }
   let user;
+  let grant;
   try {
-    const userToken = await exchangeCode(env, { code, verifier: oauth.verifier, redirectUri: `${url.origin}/callback` });
-    // id and login are read once from GitHub; the user token is dropped right after.
-    user = await api(userToken, 'GET', '/user');
+    grant = await exchangeCode(env, { code, verifier: oauth.verifier, redirectUri: `${url.origin}/callback` });
+    // id and login are read once from GitHub
+    user = await api(grant.access_token, 'GET', '/user');
   } catch (err) {
     console.error(`worker: sign-in failed: ${err.message}`);
     return redirect(returnUrl(env, oauth.ret), [clearOauth]);
@@ -86,7 +98,50 @@ async function callback(env, request) {
     login: user.login,
     exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS,
   });
-  return redirect(returnUrl(env, oauth.ret), [clearOauth, cookie(SESSION_COOKIE, session, { maxAge: SESSION_SECONDS })]);
+  const cookies = [clearOauth, cookie(SESSION_COOKIE, session, { maxAge: SESSION_SECONDS })];
+  const token = await commenterToken(env, grant, user);
+  if (token) cookies.push(token);
+  return redirect(returnUrl(env, oauth.ret), cookies);
+}
+
+// The token cookie for commenting: the user token narrowed to this repository's discussions,
+// encrypted with the user's id inside, living as long as both GitHub tokens (never past the
+// session). Only that narrowed token is kept; the full one is dropped. A token that never expires
+// (expiry turned off on the App) is refused, and a failure here leaves the person signed in,
+// unable to comment (the site says so) until the next sign-in.
+async function commenterToken(env, grant, user) {
+  const now = Date.now();
+  if (typeof grant.expires_in !== 'number') {
+    console.error('worker: sign-in token has no expires_in; turn on token expiry in the GitHub App');
+    return null;
+  }
+  try {
+    const scoped = await scopeToken(env, grant.access_token);
+    const scopedSeconds = Math.floor((Date.parse(scoped.expires_at) - now) / 1000);
+    if (!(scopedSeconds > 0)) throw new Error(`scoped token expires_at ${scoped.expires_at}`);
+    const seconds = Math.min(grant.expires_in, scopedSeconds, SESSION_SECONDS);
+    const sealed = await seal(env.TOKEN_KEY, { id: user.id, token: scoped.token, exp: Math.floor(now / 1000) + seconds });
+    return cookie(TOKEN_COOKIE, sealed, { maxAge: seconds });
+  } catch (err) {
+    console.error(`worker: scoping the sign-in token failed: ${err.message}`);
+    return null;
+  }
+}
+
+// One call on a Rate Limiting binding (wrangler.jsonc ratelimits); a missing binding is a
+// deployment error, so the route fails closed rather than run unlimited.
+async function withinLimit(env, name, key) {
+  if (!env[name]) throw new Error(`rate limit binding ${name} is missing`);
+  return (await env[name].limit({ key })).success;
+}
+
+// The token cookie's { id, token, exp }, or null (none, tampered with or expired).
+const tokenCookie = (env, request) => unseal(env.TOKEN_KEY, readCookie(request, TOKEN_COOKIE));
+
+// The signed-in person's scoped token, or null (none, expired, or another person's).
+async function userToken(env, request, user) {
+  const payload = await tokenCookie(env, request);
+  return payload && payload.id === user.id && typeof payload.token === 'string' ? payload.token : null;
 }
 
 async function currentUser(env, request) {
@@ -110,6 +165,35 @@ async function readBody(request) {
 }
 
 const ACTIONS = { '/submit': submitNew };
+const POST_ROUTES = new Set(['/logout', '/comment', ...Object.keys(ACTIONS)]);
+
+// The cache key of a headword's discussion: the validated id alone, never the request (so no
+// header or query string can make a second copy).
+const discussionCacheKey = (headword) => new Request(`https://discussion.cache.invalid/${headword}`);
+
+// GET /discussion?headword=<id>: anyone may read; a reply is shared from the Cloudflare cache for
+// DISCUSSION_CACHE_SECONDS. What reaches GitHub is limited twice: per visitor IP
+// (DISCUSSION_LIMITER) and, whoever asks, per Cloudflare location (DISCUSSION_MISS_LIMITER), well
+// under the installation token's hourly budget, so loops over every headword slow reads down and
+// never stop /submit.
+async function discussion(env, request, ctx) {
+  const headword = new URL(request.url).searchParams.get('headword');
+  if (!isHeadwordId(headword)) return json(env, request, 400, { error: 'invalid', issues: [issue('headword', 'not_headword_id')] });
+  const cache = globalThis.caches?.default;
+  const key = discussionCacheKey(headword);
+  const hit = cache ? await cache.match(key) : null;
+  if (hit) return jsonText(env, request, await hit.text());
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  if (!(await withinLimit(env, 'DISCUSSION_LIMITER', ip)) || !(await withinLimit(env, 'DISCUSSION_MISS_LIMITER', 'all'))) {
+    return json(env, request, 429, { error: 'try_later' });
+  }
+  const text = JSON.stringify(await readDiscussion(env, headword));
+  if (cache) {
+    const stored = new Response(text, { headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${DISCUSSION_CACHE_SECONDS}` } });
+    ctx?.waitUntil(cache.put(key, stored));
+  }
+  return jsonText(env, request, text);
+}
 
 async function post(env, request, path) {
   // Cross-site request forgery guard: only the site's own pages may post.
@@ -117,16 +201,30 @@ async function post(env, request, path) {
     return json(env, request, 403, { error: 'forbidden_origin' });
   }
   if (path === '/logout') {
-    return json(env, request, 200, { ok: true }, { 'Set-Cookie': cookie(SESSION_COOKIE, '', { maxAge: 0 }) });
+    // the commenting token is revoked too, so a copied cookie stops working at once
+    const payload = await tokenCookie(env, request);
+    if (payload?.token) await revokeToken(env, payload.token).catch((err) => console.error(`worker: token revoke failed: ${err.message}`));
+    return json(env, request, 200, { ok: true }, [cookie(SESSION_COOKIE, '', { maxAge: 0 }), cookie(TOKEN_COOKIE, '', { maxAge: 0 })]);
   }
   const user = await currentUser(env, request);
   if (!user) return json(env, request, 401, { error: 'signed_out' });
   const body = await readBody(request);
+  if (path === '/comment') {
+    const token = await userToken(env, request, user);
+    if (!token) return json(env, request, 401, { error: 'reauth' });
+    // a signed-in account may not spend the App's budget faster than a person types
+    if (!(await withinLimit(env, 'COMMENT_LIMITER', String(user.id)))) return json(env, request, 429, { error: 'try_later' });
+    const result = await postComment(env, token, body);
+    // a read here shows the new comment instead of a cached copy (the cache is per Cloudflare
+    // location: elsewhere the old copy lives out its DISCUSSION_CACHE_SECONDS)
+    await globalThis.caches?.default?.delete(discussionCacheKey(body.headword));
+    return json(env, request, 200, result);
+  }
   const action = path === '/submit' && body.path !== undefined ? submitEdit : ACTIONS[path];
   return json(env, request, 200, { pullRequest: await action(env, user, body) });
 }
 
-async function route(env, request) {
+async function route(env, request, ctx) {
   const { pathname } = new URL(request.url);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(env, request) });
   if (request.method === 'GET') {
@@ -136,19 +234,20 @@ async function route(env, request) {
       const user = await currentUser(env, request);
       return user ? json(env, request, 200, user) : json(env, request, 401, { error: 'signed_out' });
     }
+    if (pathname === '/discussion') return discussion(env, request, ctx);
     if (pathname === '/mine') {
       const user = await currentUser(env, request);
       if (!user) return json(env, request, 401, { error: 'signed_out' });
       return json(env, request, 200, { submissions: await listOwn(env, user) });
     }
   }
-  if (request.method === 'POST' && (pathname === '/logout' || pathname in ACTIONS)) return post(env, request, pathname);
+  if (request.method === 'POST' && POST_ROUTES.has(pathname)) return post(env, request, pathname);
   return json(env, request, 404, { error: 'not_found' });
 }
 
-async function handle(request, env) {
+async function handle(request, env, ctx) {
   try {
-    return await route(env, request);
+    return await route(env, request, ctx);
   } catch (err) {
     if (err instanceof SubmitError) {
       return json(env, request, err.status, { error: err.code, ...err.details });
@@ -163,14 +262,14 @@ async function handle(request, env) {
 const HSTS = 'max-age=31536000; includeSubDomains';
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // Plain HTTP never reaches the routes: a man in the middle could read or alter it.
     if (url.protocol === 'http:' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
       url.protocol = 'https:';
       return new Response(null, { status: 308, headers: { Location: url.toString(), 'Cache-Control': 'no-store' } });
     }
-    const response = await handle(request, env);
+    const response = await handle(request, env, ctx);
     if (url.protocol === 'https:') response.headers.set('Strict-Transport-Security', HSTS);
     return response;
   },

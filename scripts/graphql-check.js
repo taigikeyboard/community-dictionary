@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { DISCUSSIONS_QUERY, TARGET_QUERY } from '../worker/src/discussion.js';
 import { blobsQuery, SUBMISSIONS_QUERY } from '../worker/src/submit.js';
 
 // Sends the Worker's own GraphQL operations (worker/src/submit.js) to the live repository through
@@ -30,3 +31,14 @@ for (const field of ['text', 'oid']) {
   console.log(`Blobs (${field}): README.md ${blobs.f0?.[field] ? 'found' : 'MISSING'}, missing path ${blobs.f1 === null ? 'null' : 'NOT NULL'}`);
   if (!ok) process.exitCode = 1;
 }
+
+// the discussion reads (worker/src/discussion.js): the category exists, and a search for a headword
+// ID runs (read-only; the two mutations need the App's tokens, so they are checked live in H4)
+const target = run('DiscussionTarget', TARGET_QUERY, {});
+const category = setting('DISCUSSION_CATEGORY');
+const hasCategory = target.discussionCategories.nodes.some((c) => c.name === category);
+console.log(`DiscussionTarget: category ${category} ${hasCategory ? 'found' : 'MISSING'}`);
+if (!hasCategory) process.exitCode = 1;
+const search = JSON.parse(execFileSync('gh', ['api', 'graphql', '-f', `query=${DISCUSSIONS_QUERY}`, '-f', 'operationName=Discussions', '-f', `q=repo:${owner}/${name} in:title 0000000000000000`], { encoding: 'utf8' }));
+if (search.errors?.length) throw new Error(`Discussions: ${JSON.stringify(search.errors)}`);
+console.log(`Discussions: search ran, ${search.data.search.nodes.length} results`);

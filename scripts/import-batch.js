@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { entryKey, entryPath, issueText, newHeadwordId, prepareEntry, serializeEntry } from '../lib/entry.js';
+import { entryKey, entryPath, issueText, newHeadwordId, prepareEntry, taiwanDate, serializeEntry } from '../lib/entry.js';
 
 // Maintainer tool: turns a contributor's CSV (filed through the 大批提交 issue form,
 // .github/ISSUE_TEMPLATE/batch.yml) into entry files under entries/<login>/, credited to the
@@ -104,7 +104,6 @@ function gh(args) {
   return execFileSync('gh', args, { encoding: 'utf8' }).trim();
 }
 
-const taiwanDate = (now = new Date()) => new Date(now.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 
 async function main() {
   const { values } = parseArgs({ options: { issue: { type: 'string' }, csv: { type: 'string' }, login: { type: 'string' } } });

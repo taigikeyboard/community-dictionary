@@ -1,6 +1,6 @@
 // Submission Worker (docs/roadmap.md § Phase 2). Secrets, set with `wrangler secret put` and in
 // .dev.vars for `wrangler dev`: GITHUB_CLIENT_SECRET, GITHUB_APP_PRIVATE_KEY
-// (PKCS#8 PEM), SESSION_KEY.
+// (PKCS#8 PEM), SESSION_KEY, TOKEN_KEY (encrypts the commenter's token cookie).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "community-dictionary",
@@ -18,6 +18,18 @@
     "SITE_ORIGINS": "https://taigikeyboard.tw",
     "SITE_URL": "https://taigikeyboard.tw/community-dictionary/",
     "CAP_PER_CONTRIBUTOR": "5",
-    "CAP_TOTAL": "100"
-  }
+    "CAP_TOTAL": "100",
+    // Headword discussions (roadmap § Headwords): the category the App creates them in, and the
+    // App's bot login (its slug), the only author whose discussions count.
+    "DISCUSSION_CATEGORY": "詞目討論",
+    "DISCUSSION_BOT": "taigikeyboard"
+  },
+  // Rate limits (per Cloudflare location, approximate): GET /discussion reads per visitor IP, and
+  // reads that miss the cache and reach GitHub whoever asks (600 an hour, against the installation
+  // token's 5,000 shared with /submit); POST /comment per signed-in account.
+  "ratelimits": [
+    { "name": "DISCUSSION_LIMITER", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "DISCUSSION_MISS_LIMITER", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } },
+    { "name": "COMMENT_LIMITER", "namespace_id": "1003", "simple": { "limit": 5, "period": 60 } }
+  ]
 }

@@ -1,4 +1,4 @@
-import { entryKey, entryPath, isHeadwordId, issue, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEntry, serializeEntry } from '../../lib/entry.js';
+import { entryKey, entryPath, isHeadwordId, issue, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEntry, serializeEntry } from '../../lib/entry.js';
 import { api, GitHubError, graphql, installationToken } from './github.js';
 
 // New and edit submissions (any entry may be edited, D11), and the contributor's own open ones:
@@ -63,11 +63,6 @@ export class SubmitError extends Error {
   }
 }
 
-// The submission date in Taiwan, where the contributors are.
-function taiwanDate(now = Date.now()) {
-  return new Date(now + 8 * 3600_000).toISOString().slice(0, 10);
-}
-
 function author(user) {
   return { name: user.login, email: `${user.id}+${user.login}@users.noreply.github.com` };
 }
@@ -80,7 +75,7 @@ function wordLabel(entry) {
 // Hanji and Tâi-lô take any text (2026-11-28), titles and commit messages get full-width ＠ and ＃
 // and a cut at TITLE_WORD_LIMIT characters, and the pull request body shows words in a code block.
 const TITLE_WORD_LIMIT = 60;
-function safeLabel(entry) {
+export function safeLabel(entry) {
   const label = Array.from(wordLabel(entry).replace(/@/g, '＠').replace(/#/g, '＃'));
   return label.length > TITLE_WORD_LIMIT ? `${label.slice(0, TITLE_WORD_LIMIT - 1).join('')}…` : label.join('');
 }
@@ -117,7 +112,7 @@ function markerPaths(body, number) {
 
 const commitOf = (ref) => ref?.target && { oid: ref.target.oid, tree: ref.target.tree.oid };
 
-class Repo {
+export class Repo {
   constructor(env, token) {
     this.token = token;
     this.owner = env.GITHUB_REPO.split('/')[0];
@@ -257,14 +252,14 @@ async function refuseHeldKeys(repo, base, login, own, keys) {
 }
 
 // `path` as { login, key }, or a 400 naming `field`.
-function entryLocation(path, field) {
+export function entryLocation(path, field) {
   const location = typeof path === 'string' ? parseEntryPath(path) : null;
   if (!location) throw new SubmitError(400, 'invalid', { issues: [issue(field, 'not_entry_path')] });
   return location;
 }
 
 // The entry file at `path` in commit `oid`, or a 404.
-async function readEntry(repo, oid, path) {
+export async function readEntry(repo, oid, path) {
   const [text] = await repo.blobs([`${oid}:${path}`], 'text');
   if (text === null) throw new SubmitError(404, 'not_found');
   return JSON.parse(text);

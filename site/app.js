@@ -1,5 +1,6 @@
 import { currentUser, signOut } from './account.js';
 import { cardList, closeWordTip, openWordTip } from './cards.js';
+import { discussionSection } from './discussion.js';
 import { loadRows, loadStats, loadTagMap } from './data.js';
 import { h } from './dom.js';
 import { headwordGroups, parseRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
@@ -49,7 +50,12 @@ function renderCards(title, lead, pick, { headword = true } = {}) {
   view.replaceChildren(backButton(), hero(title, lead, { isReading: true }), list);
   // the session decides which attestation a card's 修改 edits (one's own, else the earliest)
   Promise.all([loadRows(), currentUser()])
-    .then(([rows, user]) => cardList(list, headwordGroups(pick(rows), rows), { headword, user }))
+    .then(([rows, user]) => {
+      const groups = headwordGroups(pick(rows), rows);
+      cardList(list, groups, { headword, user });
+      // the word page: each headword's discussion under the cards
+      if (!headword && list.isConnected) list.after(...groups.map((group) => discussionSection(group, user, { named: groups.length > 1 })));
+    })
     .catch(() => list.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
 }
 

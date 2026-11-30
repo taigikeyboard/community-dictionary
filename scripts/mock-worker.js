@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { entryKey, serializeEntry } from '../lib/entry.js';
 import { fakeGitHub, pkcs8Pem, REPO } from '../test/fake-github.js';
 import worker from '../worker/src/index.js';
-import { sign } from '../worker/src/session.js';
+import { seal, sign } from '../worker/src/session.js';
 import { buildStats } from './stats.js';
 
-// Local test of sign-in, 我的提交, 修改 and submitting, with fake data and no GitHub: the real
+// Local test of sign-in, 我的提交, 修改, submitting and commenting, with fake data and no GitHub: the real
 // Worker (worker/src) runs at http://127.0.0.1:8787 against the in-memory GitHub of the tests,
 // /login signs in at once as the fake contributor `tester`, and dist/ is pointed at it, with three
 // fake collected words added to dist/search.json (and dist/stats.json recounted); the repository's own entries/ sit on the fake main
@@ -32,6 +32,11 @@ const env = {
   SITE_URL: `${SITE}/`,
   CAP_PER_CONTRIBUTOR: '5',
   CAP_TOTAL: '100',
+  TOKEN_KEY: 'mock-token-key-of-some-length',
+  // no limits locally: every Rate Limiting binding lets the call through
+  ...Object.fromEntries(['DISCUSSION_LIMITER', 'DISCUSSION_MISS_LIMITER', 'COMMENT_LIMITER'].map((name) => [name, { limit: async () => ({ success: true }) }])),
+  DISCUSSION_CATEGORY: '詞目討論',
+  DISCUSSION_BOT: 'taigikeyboard',
 };
 
 // collected words of the fake contributor, on the fake main branch and in dist/search.json
@@ -88,13 +93,15 @@ createServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
   let response;
   if (url.pathname === '/login') {
-    // no GitHub page: sign the fake contributor in and go straight back
-    const session = await sign(env.SESSION_KEY, '__Host-session', { ...USER, exp: Math.floor(Date.now() / 1000) + 24 * 3600 });
+    // no GitHub page: sign the fake contributor in, with a commenting token, and go straight back
+    const exp = Math.floor(Date.now() / 1000) + 8 * 3600;
+    const session = await sign(env.SESSION_KEY, '__Host-session', { ...USER, exp });
+    gh.liveTokens.add(`scoped-${USER.login}`);
+    const token = await seal(env.TOKEN_KEY, { id: USER.id, token: `scoped-${USER.login}`, exp });
     const back = url.searchParams.get('return') ?? '#/';
-    response = new Response(null, {
-      status: 302,
-      headers: { Location: `${SITE}/${back}`, 'Set-Cookie': `__Host-session=${session}; Path=/; Max-Age=86400; HttpOnly; Secure; SameSite=Lax` },
-    });
+    const headers = new Headers({ Location: `${SITE}/${back}` });
+    for (const [name, value] of [['__Host-session', session], ['__Host-token', token]]) headers.append('Set-Cookie', `${name}=${value}; Path=/; Max-Age=28800; HttpOnly; Secure; SameSite=Lax`);
+    response = new Response(null, { status: 302, headers });
   } else {
     const body = ['GET', 'HEAD', 'OPTIONS'].includes(req.method) ? undefined : await new Response(req).text();
     const headers = Object.fromEntries(Object.entries(req.headers).filter(([, value]) => typeof value === 'string'));
@@ -102,7 +109,8 @@ createServer(async (req, res) => {
   }
   // every pull request the Worker opens or adds to, for checking against the page
   if (req.method === 'POST') console.log(`mock-worker: ${req.method} ${url.pathname} → ${response.status}; pull requests: ${gh.pulls.map((pr) => `#${pr.number} ${pr.title}`).join(', ') || 'none'}`);
-  res.writeHead(response.status, Object.fromEntries(response.headers));
+  // every Set-Cookie on its own (Object.fromEntries would keep only the last one)
+  res.writeHead(response.status, { ...Object.fromEntries(response.headers), 'set-cookie': response.headers.getSetCookie() });
   res.end(Buffer.from(await response.arrayBuffer()));
 }).listen(PORT, '127.0.0.1', () => console.log(`mock-worker: http://127.0.0.1:${PORT}/ (signed in as ${USER.login}; fake GitHub, nothing is sent)`));
 

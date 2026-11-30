@@ -30,7 +30,20 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
     commits: [],
     pulls: [],
     calls: [],
+    // discussions: { id, number, url, title, author: { login }, createdAt, comments: { nodes } };
+    // push one to seed it. `searchable(d)` decides whether search finds it (GitHub's index lags).
+    discussions: [],
+    searchable: () => true,
+    // the OAuth token exchange's expires_in (null: an App whose tokens never expire)
+    expiresIn: 28800,
+    // user tokens GitHub currently accepts (scoped ones are added as they are made)
+    liveTokens: new Set(),
+    categories: [{ id: 'DIC_1', name: '詞目討論' }],
+    // true: the token endpoint refuses to scope (a sign-in then sets no commenting token)
+    scopeFails: false,
   };
+  let clock = 0;
+  const now = () => new Date(Date.UTC(2026, 10, 30, 0, 0, clock++)).toISOString();
   const reply = (status, data) => new Response(data === undefined ? null : JSON.stringify(data), { status });
   const shaOf = (text) => `sha-${Buffer.from(text).toString('hex').slice(0, 40)}`;
 
@@ -41,11 +54,44 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
     for (let sha = refs.get(branch); sha && sha !== refs.get('main'); sha = objects.get(sha).parents[0]) count += 1;
     return count;
   };
-  // Answers the two operations the Worker sends (worker/src/submit.js), by operation name, from the
-  // in-memory git state; `gh.pulls` entries may set `head.repo.full_name` to act as a fork.
-  function graphql({ operationName, query, variables }) {
-    assert.match(query, new RegExp(`^query ${operationName}\\b`), 'operationName must name the query');
+  // Answers the operations the Worker sends (worker/src/submit.js, worker/src/discussion.js), by
+  // operation name, from the in-memory git state and `gh.discussions`; `gh.pulls` entries may set `head.repo.full_name` to act as a fork.
+  function graphql({ operationName, query, variables }, authorization) {
+    assert.match(query, new RegExp(`^(query|mutation) ${operationName}\\b`), 'operationName must name the query');
+    // a comment (and proving the token first) is the one thing done with a user's (scoped) token,
+    // every other call with the App's
+    if (operationName === 'Viewer' || operationName === 'AddComment') {
+      const token = authorization.replace('Bearer ', '');
+      if (!gh.liveTokens.has(token)) return { status: 401 };
+      if (operationName === 'Viewer') return { data: { viewer: { login: token.replace('scoped-', '') } } };
+      const discussion = gh.discussions.find((d) => d.id === variables.discussionId);
+      if (discussion.locked) return { errors: [{ type: 'FORBIDDEN', message: 'locked' }] };
+      const comment = { id: `C${discussion.comments.nodes.length + 1}`, body: variables.body, createdAt: now(), url: `${discussion.url}#c`, author: { login: token.replace('scoped-', '') } };
+      discussion.comments.nodes.push(comment);
+      return { data: { addDiscussionComment: { comment } } };
+    }
+    assert.equal(authorization, 'Bearer inst-token', `${operationName} must use the installation token`);
+    if (operationName === 'Discussions') {
+      const [repo, ...words] = variables.q.split(' ');
+      assert.equal(repo, `repo:${REPO}`);
+      const wanted = words.at(-1);
+      return { data: { search: { nodes: gh.discussions.filter((d) => gh.searchable(d) && d.title.includes(wanted)) } } };
+    }
+    if (operationName === 'Comments') return { data: { nodes: variables.ids.map((id) => gh.discussions.find((d) => d.id === id) ?? null) } };
+    if (operationName === 'Discussion') {
+      const node = gh.discussions.find((d) => d.id === variables.id);
+      return node ? { data: { node } } : { data: { node: null }, errors: [{ type: 'NOT_FOUND', message: `Could not resolve to a node with the global id of '${variables.id}'` }] };
+    }
+    if (operationName === 'CreateDiscussion') {
+      assert.ok(gh.categories.some((c) => c.id === variables.categoryId));
+      const number = gh.discussions.length + 1;
+      const category = gh.categories.find((c) => c.id === variables.categoryId);
+      const discussion = { id: `D${number}`, number, url: `https://github.com/${REPO}/discussions/${number}`, title: variables.title, body: variables.body, createdAt: now(), author: { __typename: 'Bot', login: 'taigikeyboard' }, category: { name: category.name }, comments: { nodes: [] } };
+      gh.discussions.push(discussion);
+      return { data: { createDiscussion: { discussion } } };
+    }
     assert.deepEqual([variables.owner, variables.name], REPO.split('/'));
+    if (operationName === 'DiscussionTarget') return { data: { repository: { id: 'R_1', discussionCategories: { nodes: gh.categories } } } };
     if (operationName === 'Submissions') {
       assert.equal(variables.base, 'refs/heads/main');
       assert.match(query, /orderBy: \{ field: CREATED_AT, direction: DESC \}/);
@@ -71,7 +117,8 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
         // the alias, the variable and the field must all be in the query text
         assert.match(query, new RegExp(`f${m[1]}: object\\(expression: \\$e${m[1]}\\) \\{ \\.\\.\\. on Blob \\{ (text|oid) \\} \\}`));
         const [commit, ...rest] = expression.split(':');
-        const text = trees.get(objects.get(commit)?.tree)?.get(rest.join(':'));
+        // `<commit or branch>:<path>`, as git's rev syntax reads it
+        const text = trees.get(objects.get(refs.get(commit) ?? commit)?.tree)?.get(rest.join(':'));
         repository[`f${m[1]}`] = text === undefined ? null : { text, oid: shaOf(text) };
       }
       return { data: { repository } };
@@ -87,7 +134,27 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
     gh.calls.push(`${method} ${path}`);
 
     if (url.host === 'github.com' && path === '/login/oauth/access_token') {
-      return reply(200, body.code === 'good' && body.code_verifier ? { access_token: 'user-token' } : { error: 'bad_verification_code' });
+      if (body.code !== 'good' || !body.code_verifier) return reply(200, { error: 'bad_verification_code' });
+      return reply(200, { access_token: 'user-token', ...(gh.expiresIn !== null && { expires_in: gh.expiresIn }) });
+    }
+    // the App's token endpoints, with its client ID and secret
+    if (path.startsWith('/applications/')) {
+      assert.match(init.headers.Authorization, /^Basic /);
+      if (path.endsWith('/token/scoped') && method === 'POST') {
+        assert.deepEqual([body.target, body.repositories, body.permissions], [REPO.split('/')[0], [REPO.split('/')[1]], { discussions: 'write' }]);
+        if (gh.scopeFails) return reply(422, { message: 'cannot scope' });
+        const token = `scoped-${user.login}`;
+        gh.liveTokens.add(token);
+        return reply(200, { token, expires_at: new Date(Date.now() + 8 * 3600_000).toISOString() });
+      }
+      if (path.endsWith('/token') && method === 'DELETE') {
+        gh.liveTokens.delete(body.access_token);
+        return reply(204);
+      }
+    }
+    if (path === '/graphql' && method === 'POST') {
+      const answer = graphql(body, init.headers.Authorization);
+      return answer.status ? reply(answer.status, { message: 'Bad credentials' }) : reply(200, answer);
     }
     if (path === '/user') return reply(200, init.headers.Authorization === 'Bearer user-token' ? user : {});
     if (path === `/repos/${REPO}/installation`) return reply(200, { id: 42 });
@@ -97,7 +164,6 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
     assert.equal(init.headers.Authorization, 'Bearer inst-token', `${method} ${path} must use the installation token`);
     const rest = path.slice(`/repos/${REPO}`.length);
 
-    if (path === '/graphql' && method === 'POST') return reply(200, graphql(body));
     if (rest === '/pulls' && method === 'POST') {
       assert.ok(refs.has(body.head), `pull request head ${body.head} must exist`);
       const pr = { number: gh.pulls.length + 1, state: 'open', title: body.title, body: body.body, html_url: `https://github.com/${REPO}/pull/${gh.pulls.length + 1}`, head: { ref: body.head, repo: { full_name: REPO } } };

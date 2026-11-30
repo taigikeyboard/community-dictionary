@@ -692,6 +692,20 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-add { display: inline-flex; align-items: center; gap: 0.25rem; align-self: flex-start; margin: 0.25rem 0 0 -0.5rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-inner); color: var(--secondary); font-size: 0.875rem; transition: var(--button-transition); }
 .card-add:hover { background: var(--ghost-hover); color: var(--text); text-decoration: none; }
 .card-provenance { white-space: nowrap; }
+/* the word page's discussion, under its card, in the card's column */
+.discussion { width: min(100%, 36rem); margin: 2.5rem auto 0; }
+.discussion h2 { margin: 0 0 1rem; color: var(--heading); font-size: 1.25rem; }
+.discussion .empty { text-align: left; }
+.comments { display: grid; gap: 1rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.comments:empty { display: none; }
+.comment { padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); }
+.comment-meta { margin: 0 0 0.25rem; color: var(--secondary); font-size: 0.875rem; }
+.comment-meta a { color: var(--secondary); }
+.comment-body { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.comment-github { display: inline-block; margin-bottom: 1rem; font-size: 0.875rem; }
+.comment-form { display: grid; gap: 0.75rem; margin-bottom: 1.5rem; }
+.discussion > .button { margin-bottom: 1.5rem; }
+.comment-form textarea { min-height: 6rem; }
 .empty { color: var(--secondary); text-align: center; }
 /* 修改's 詞目 field: a search for another reading to join, its results as text buttons */
 .join-results { margin: 0.25rem 0 0; padding: 0; list-style: none; }
