@@ -1,0 +1,254 @@
+#!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { cleanText, entryKey, issueText, readingIssues } from '../lib/entry.js';
+import { OFFICIAL_ACCENTS, OFFICIAL_DIR, officialHeadword, serializeReading, shardPath, SOURCE_ORDER } from '../lib/official.js';
+import { parseCsv } from './import-batch.js';
+
+// Writes the official snapshot (roadmap § Official base words) from TaigiKeyboard's
+// dictionary/sources/official directory: official/<hh>.jsonl, official/sources.json (input blob
+// SHAs and row counts, read by the weekly import's fingerprint check) and official/dropped.tsv.
+//
+//   node scripts/import-official.js <taigikeyboard>/dictionary/sources/official [--force]
+//
+// --force accepts sheet row counts more than COUNT_TOLERANCE away from the last import's.
+
+// Inputs, relative to the sources directory: each source's raw file as published (maintainer
+// 2026-12-01: TaigiKeyboard's cleaned CSVs drop long words and rewrite spellings). taigitv's
+// scrape is named by its capture time, so it is found by pattern.
+function inputPaths(dir) {
+  const scrapes = readdirSync(join(dir, 'taigitv/data/raw')).filter((name) => /^scrape-.*\.json$/.test(name));
+  if (scrapes.length !== 1) throw new Error(`taigitv/data/raw: expected one scrape-*.json, found ${scrapes.length}`);
+  return { kautian: 'kautian/data/raw/kautian.ods', taigitv: `taigitv/data/raw/${scrapes[0]}`, stti: 'stti/data/raw/stti.csv' };
+}
+const COUNT_TOLERANCE = 0.1;
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = join(ROOT, OFFICIAL_DIR);
+
+// The git blob SHA of a file's bytes, as the GitHub contents API reports it.
+export const gitBlobSha = (bytes) => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+const decode = (text) => text.replace(/&(amp|lt|gt|quot|apos);/g, (_, name) => ENTITIES[name]);
+
+// A cell's text: paragraphs joined by newlines, <text:s/> as spaces, other markup dropped.
+function cellText(inner) {
+  return inner
+    .split(/<\/text:p>/)
+    .filter((p) => p.includes('<text:p'))
+    .map((p) => decode(p.replace(/<text:s(?: text:c="(\d+)")?\/>/g, (_, n) => ' '.repeat(Number(n ?? 1))).replace(/<[^>]+>/g, '')))
+    .join('\n');
+}
+
+// content.xml → { sheet name: rows of cell strings }, header row included. A float cell gives its
+// office:value (教典's 詞目id has no text); repeated cells are expanded, except a row's last cell
+// when empty (an export repeats it to the sheet's width).
+export function readOdsSheets(xml, names) {
+  const sheets = {};
+  for (const name of names) {
+    const start = xml.indexOf(`<table:table table:name="${name}"`);
+    if (start === -1) throw new Error(`ODS: sheet ${name} is missing; the export layout changed`);
+    const body = xml.slice(start, xml.indexOf('</table:table>', start));
+    sheets[name] = [...body.matchAll(/<table:table-row[^>]*>(.*?)<\/table:table-row>/gs)].map(([, row]) => {
+      const runs = [...row.matchAll(/<table:table-cell([^>]*?)(?:\/>|>(.*?)<\/table:table-cell>)/gs)].map(([, attrs, inner = '']) => ({
+        value: /office:value="([^"]*)"/.exec(attrs)?.[1] ?? cellText(inner),
+        repeat: Number(/table:number-columns-repeated="(\d+)"/.exec(attrs)?.[1] ?? 1),
+      }));
+      const last = runs.at(-1);
+      if (last?.value === '') last.repeat = 1;
+      return runs.flatMap(({ value, repeat }) => Array(repeat).fill(value));
+    });
+  }
+  return sheets;
+}
+
+// 教典 markers: 【替】 on Hanji (a substitute character), 【白】/【文】/【俗】 on Tâi-lô.
+const MARKER_RE = /【[^】]*】/g;
+// a 又唸作 reading that names another word, as 草山's `Iûnn-bîng-suann(陽明山)`: dropped, listed
+const OTHER_WORD_RE = /[(（][^)）]*\p{Script=Han}[^)）]*[)）]$/u;
+const clean = (text) => cleanText(text.replace(MARKER_RE, ''));
+
+const KAUTIAN_SHEETS = ['詞目', '又唸作', '語音差異'];
+// the leading columns read by position; a changed layout stops the import
+const KAUTIAN_HEADERS = { 詞目: ['詞目id', '詞目類型', '漢字', '羅馬字'], 又唸作: ['詞目id', '漢字', '羅馬字'], 語音差異: ['詞目id', '漢字', ...OFFICIAL_ACCENTS] };
+
+// 教典 sheets → candidate readings { source, id, hanji, tl, accents }. 詞目 and 又唸作 cells may list
+// readings split by "/"; a 語音差異 accent cell lists them split by commas. A Hanji cell listing
+// forms split by 、 keeps its first. `sheet` ranks a reading's claim on a key several 詞目id share:
+// 詞目 before 又唸作 before 語音差異.
+export function kautianReadings(sheets) {
+  for (const [name, expected] of Object.entries(KAUTIAN_HEADERS)) {
+    const header = sheets[name][0].slice(0, expected.length);
+    if (header.join() !== expected.join()) throw new Error(`ODS: ${name} columns are ${header.join(', ')}, expected ${expected.join(', ')}`);
+  }
+  const readings = [];
+  const dropped = [];
+  const add = (sheet, id, hanji, tl, accents = []) => {
+    const reading = { source: 'kautian', sheet, id, hanji: clean(hanji.split('、')[0]), tl: clean(tl), accents };
+    if (OTHER_WORD_RE.test(reading.tl)) dropped.push({ ...reading, reason: `${KAUTIAN_SHEETS[sheet]}: names another word` });
+    else readings.push(reading);
+  };
+  const [, ...headwords] = sheets.詞目;
+  for (const [id, , hanji = '', tl = ''] of headwords) for (const part of tl.split('/')) add(0, id, hanji, part);
+  const [, ...alternatives] = sheets.又唸作;
+  for (const [id, hanji = '', tl = ''] of alternatives) for (const part of tl.split('/')) add(1, id, hanji, part);
+  const [, ...accents] = sheets.語音差異;
+  for (const [id, hanji = '', ...cells] of accents) {
+    cells.slice(0, OFFICIAL_ACCENTS.length).forEach((cell, i) => {
+      for (const part of cell.split(/[,，]/)) if (part.trim() !== '') add(2, id, hanji, part, [OFFICIAL_ACCENTS[i]]);
+    });
+  }
+  return { readings, dropped };
+}
+
+// 台語新詞's scrape [{ id, title, pn: [Tâi-lô] }] → candidate readings, spelled as published.
+export function taigitvReadings(words) {
+  return words.flatMap((word) => {
+    if (!Number.isSafeInteger(word?.id) || typeof word.title !== 'string' || !Array.isArray(word.pn) || !word.pn.every((tl) => typeof tl === 'string')) {
+      throw new Error(`taigitv: unexpected word ${JSON.stringify(word).slice(0, 200)}; the scrape layout changed`);
+    }
+    const hanji = cleanText(word.title);
+    return word.pn.map((tl) => ({ source: 'taigitv', id: String(word.id), hanji, tl: cleanText(tl), accents: [] }));
+  });
+}
+
+// What one Tâi-lô syllable stands for in Hanji: a Han character or digit, or a run of letters (N極,
+// 大gí仔); punctuation stands for none.
+const HANJI_UNIT_RE = /[\p{Script=Han}\d]|\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu;
+const hanjiUnits = (word) => word.match(HANJI_UNIT_RE)?.length ?? 0;
+const syllables = (token) => token.split(/-+/).filter(Boolean).length;
+
+// One stti row's Hanji words (space-separated synonyms, 上游 水頭 溪頭) paired with its Tâi-lô
+// tokens: each word takes consecutive tokens whose syllables add up to its units, one or more
+// readings per word, in order. Returns [[word index, Tâi-lô]] or null when no pairing fits.
+export function pairWords(words, tokens) {
+  const units = words.map(hanjiUnits);
+  const solve = (word, start, hasReading) => {
+    if (start === tokens.length) return word === words.length - 1 && hasReading ? [] : null;
+    let sum = 0;
+    for (let end = start; end < tokens.length && sum < units[word]; end++) {
+      sum += syllables(tokens[end]);
+      if (sum !== units[word]) continue;
+      const reading = [word, tokens.slice(start, end + 1).join(' ')];
+      const rest = (word + 1 < words.length && solve(word + 1, end + 1, false)) || solve(word, end + 1, true);
+      return rest && [reading, ...rest];
+    }
+    return null;
+  };
+  return solve(0, 0, false);
+}
+
+// 學科術語's raw CSV (序號, 臺灣台語詞彙, 臺羅, …) → candidate readings, one headword per Hanji word
+// (id 序號-n). A cell whose words cannot be paired is one reading as written when it holds one
+// word (110 → it it khòng), else dropped.
+export function sttiReadings(rows) {
+  const [header, ...body] = rows;
+  const at = Object.fromEntries(['序號', '臺灣台語詞彙', '臺羅'].map((name) => [name, header.indexOf(name)]));
+  const missing = Object.keys(at).filter((name) => at[name] === -1);
+  if (missing.length > 0) throw new Error(`stti: CSV header lacks ${missing.join(', ')}; the layout changed`);
+  const readings = [];
+  const dropped = [];
+  for (const row of body) {
+    const number = row[at.序號].trim();
+    const words = cleanText(row[at.臺灣台語詞彙]).split(/\s+/).filter(Boolean);
+    const tokens = cleanText(row[at.臺羅]).split(/\s+/).filter(Boolean);
+    const reading = (word, tl) => ({ source: 'stti', id: `${number}-${word + 1}`, hanji: words[word] ?? '', tl, accents: [] });
+    const pairs = pairWords(words, tokens) ?? (words.length <= 1 ? [[0, tokens.join(' ')]] : null);
+    if (pairs) readings.push(...pairs.map(([word, tl]) => reading(word, tl)));
+    else dropped.push({ source: 'stti', id: number, hanji: words.join(' '), tl: tokens.join(' '), reason: 'stti: Hanji words and Tâi-lô do not pair' });
+  }
+  return { readings, dropped };
+}
+
+// IDs compare by their numbers: 9 before 10, 100083-2 before 100083-10
+const ids = new Intl.Collator('en', { numeric: true });
+// only 教典 candidates carry a `sheet` (詞目 0, 又唸作 1, 語音差異 2)
+const byRank = (a, b) =>
+  SOURCE_ORDER.indexOf(a.source) - SOURCE_ORDER.indexOf(b.source)
+  || (a.sheet ?? 0) - (b.sheet ?? 0)
+  || ids.compare(a.id, b.id);
+
+// Candidates → { readings (snapshot lines, sorted by key), dropped [{ source, id, hanji, tl, reason }] }.
+// Readings with one key merge: the best-ranked candidate (source priority, then 詞目 sheet before
+// 又唸作 before 語音差異, then the lowest ID) gives the spelling and headword; accents and sources are
+// unions.
+export async function mergeReadings(candidates) {
+  const checked = candidates.map((candidate) => ({ candidate, issues: readingIssues(candidate) }));
+  const dropped = checked.filter((c) => c.issues.length > 0).map(({ candidate, issues }) => ({ ...candidate, reason: issues.map(issueText).join('; ') }));
+  const valid = checked.filter((c) => c.issues.length === 0).map((c) => c.candidate);
+  const keys = await Promise.all(valid.map((c) => entryKey(c.hanji, c.tl)));
+  const groups = Map.groupBy(valid.keys(), (i) => keys[i]);
+  const readings = await Promise.all([...groups].map(async ([key, indexes]) => {
+    const group = indexes.map((i) => valid[i]).sort(byRank);
+    const [best] = group;
+    const sources = [];
+    for (const { source, id } of group) if (!sources.some((s) => s.source === source)) sources.push({ source, id });
+    const accents = OFFICIAL_ACCENTS.filter((a) => group.some((c) => c.accents.includes(a)));
+    return { key, hanji: best.hanji, tl: best.tl, headword: await officialHeadword(best.source, best.id), sources, accents };
+  }));
+  readings.sort((a, b) => (a.key < b.key ? -1 : 1));
+  return { readings, dropped };
+}
+
+// Row counts per input, compared with the last import's so a changed export layout stops the run.
+export function countErrors(previous, counts) {
+  const errors = [];
+  for (const [name, count] of Object.entries(counts)) {
+    const before = previous?.[name];
+    if (before && Math.abs(count - before) > before * COUNT_TOLERANCE) errors.push(`${name}: ${count} rows, last import had ${before}`);
+  }
+  return errors;
+}
+
+const tsvCell = (value) => String(value).replace(/[\t\n]/g, ' ');
+
+async function main() {
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { force: { type: 'boolean' } } });
+  const [dir] = positionals;
+  if (!dir) throw new Error('usage: import-official.js <taigikeyboard>/dictionary/sources/official [--force]');
+  const inputs = inputPaths(dir);
+  const bytes = Object.fromEntries(Object.entries(inputs).map(([source, path]) => [source, readFileSync(join(dir, path))]));
+
+  const xml = execFileSync('unzip', ['-p', join(dir, inputs.kautian), 'content.xml'], { maxBuffer: 512 * 1024 * 1024 }).toString('utf8');
+  const sheets = readOdsSheets(xml, KAUTIAN_SHEETS);
+  const taigitvWords = JSON.parse(bytes.taigitv.toString('utf8'));
+  const sttiRows = parseCsv(bytes.stti.toString('utf8'));
+  const counts = {
+    ...Object.fromEntries(KAUTIAN_SHEETS.map((name) => [`kautian ${name}`, sheets[name].length - 1])),
+    taigitv: taigitvWords.length,
+    stti: sttiRows.length - 1,
+  };
+
+  const statePath = join(OUT, 'sources.json');
+  const previous = existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : null;
+  const countProblems = countErrors(previous?.counts, counts);
+  if (countProblems.length > 0 && !values.force) {
+    throw new Error(`row counts moved more than ${COUNT_TOLERANCE * 100}% (rerun with --force if the change is real):\n${countProblems.join('\n')}`);
+  }
+
+  const kautian = kautianReadings(sheets);
+  const stti = sttiReadings(sttiRows);
+  const merged = await mergeReadings([...kautian.readings, ...taigitvReadings(taigitvWords), ...stti.readings]);
+  const { readings } = merged;
+  const dropped = [...kautian.dropped, ...stti.dropped, ...merged.dropped];
+
+  for (const name of readdirSync(OUT)) if (name.endsWith('.jsonl')) rmSync(join(OUT, name));
+  const shards = Map.groupBy(readings, (r) => shardPath(r.key));
+  for (const [path, lines] of shards) writeFileSync(join(ROOT, path), lines.map((r) => `${serializeReading(r)}\n`).join(''));
+
+  const blobs = Object.fromEntries(Object.entries(inputs).map(([source, path]) => [source, { path, blob: gitBlobSha(bytes[source]) }]));
+  writeFileSync(statePath, `${JSON.stringify({ inputs: blobs, counts }, null, 2)}\n`);
+  const droppedLines = dropped
+    .sort(byRank)
+    .map((d) => [d.source, d.id, d.hanji, d.tl, d.reason].map(tsvCell).join('\t'));
+  writeFileSync(join(OUT, 'dropped.tsv'), `${['source\tid\thanji\ttl\treason', ...droppedLines].join('\n')}\n`);
+
+  const perSource = Object.fromEntries(SOURCE_ORDER.map((s) => [s, readings.filter((r) => r.sources[0].source === s).length]));
+  console.log(`official: ${readings.length} readings in ${shards.size} shards (${Object.entries(perSource).map(([s, n]) => `${s} ${n}`).join(', ')}), ${dropped.length} dropped`);
+}
+
+if (import.meta.main) await main();

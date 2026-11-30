@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "kautian": {
+      "path": "kautian/data/raw/kautian.ods",
+      "blob": "2bb8c2d2146953194852efbdf207bd78c716cfba"
+    },
+    "taigitv": {
+      "path": "taigitv/data/raw/scrape-20260319T144906Z.json",
+      "blob": "20e326e9ea47b8adc2339c894347b2777c14829b"
+    },
+    "stti": {
+      "path": "stti/data/raw/stti.csv",
+      "blob": "538c3c19bd1e2bb9ddb986ece80c62284bdbd066"
+    }
+  },
+  "counts": {
+    "kautian 詞目": 29592,
+    "kautian 又唸作": 1781,
+    "kautian 語音差異": 407,
+    "taigitv": 2157,
+    "stti": 4650
+  }
+}

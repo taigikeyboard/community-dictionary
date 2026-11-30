@@ -592,14 +592,14 @@ on kautian.ods captured 2026-11-26).
 ### Design
 
 **Snapshot, not entries.** Official readings live in `official/<hh>.jsonl` (256 shards by the first
-two hex characters of the row key; 119–184 lines, ≤ 23.5 KB each, 5.0 MB total), sorted by key, one
+two hex characters of the row key; ≈156 lines, ≤ 30 KB each, 6.4 MB total), sorted by key, one
 line per reading: `{ key, hanji, tl, headword, sources: [{ source, id }], accents }` — the upstream
 ID lets CI recompute the headword, a reviewer trace a line, and the card link to the 教典 entry. Not
 under `entries/`: no contributor, no editing (BY-ND), D10's duplicate rules untouched.
-`official/README.md`: every source, licence, URL, the input blob SHAs of the last import, and the
-changes the importer makes (markers stripped, `/` lists split, rows dropped). `LICENSE-DATA` and the
-site's licence line: CC0 covers `entries/`; `official/` keeps each source's licence; `search.json`
-mixes both.
+`official/README.md`: every source, licence, URL, and the changes the importer makes (markers
+stripped, `/` lists split, synonyms split, rows dropped); `official/sources.json`: input blob SHAs
+and row counts of the last import. `README.md` and (O4) the site's licence line: CC0 covers
+`entries/`; `official/` keeps each source's licence; the site's search files mix both.
 
 **Import rules (kautian).** Own ODS reader (`office:value` for 詞目id). Tâi-lô cells: split `/`
 lists into readings; strip 【白】/【文】/【俗】 and a trailing `(漢字)`; 語音差異 cells split on commas,
@@ -609,8 +609,9 @@ dropped and listed, never fail the run. The importer asserts sheet row counts ag
 import's ±10 % (a changed export layout stops the run instead of emptying `official/`).
 
 **Headword IDs.** 16 hex of SHA-256 over `<source>\n<upstream id>`: kautian `詞目id` (又唸作 and
-語音差異 join their 詞目); taigitv the scrape `id`, stti the 序號 — read from the raw files in the same
-directories (the cleaned CSVs drop them). 語音差異: each accent column's reading becomes a reading of
+語音差異 join their 詞目); taigitv the scrape `id`, stti `<序號>-<n>` (a 序號 row lists
+synonyms, each its own headword) — read from the raw files (the cleaned CSVs drop the IDs and
+rewrite spellings). 語音差異: each accent column's reading becomes a reading of
 the 詞目 headword with that accent; equal readings merge accents. Same key in two sources → one
 reading, headword by priority kautian > taigitv > stti, `sources` lists both. Known limit: a taigitv /
 stti word later added to 教典 changes headword; readings joined to the old ID stay on their own card
@@ -641,7 +642,7 @@ checking `isTruncated`. Deploy order: Worker before the site (the old Worker ans
 **Refresh.** `.github/workflows/official-import.yml`, weekly. First a fingerprint check, as
 kautian-mirror's `scripts/fetch-upstream.mjs` does (maintainer 2026-11-30): the GitHub API gives the
 upstream `main` commit and the git blob SHA of each input (`kautian/data/raw/kautian.ods`,
-`taigitv/data/raw/scrape-*.json`, `stti/data/raw/stti.csv`); when all match `official/README.md`'s
+`taigitv/data/raw/scrape-*.json`, `stti/data/raw/stti.csv`); when all match `official/sources.json`'s
 record, the run stops — no download, no pull request. Otherwise the files are downloaded from
 `raw.githubusercontent.com` at that commit, each re-hashed against its blob SHA (mismatch → fail),
 `node scripts/import-official.js <dir>` writes the shards and the new SHAs, and when `official/`
@@ -666,7 +667,7 @@ read + pull-requests write, from a second private key kept as Actions secrets (m
 | Phase | Commit | Scope | Status |
 |---|---|---|---|
 | O0 | `docs` | This section + project memory | Done 2026-11-30 |
-| O1 | `feat(data)` | `scripts/import-official.js`, `lib/official.js`, `official/` shards + README, `LICENSE-DATA`, `validate.js` + `validate.yml` import mode, outside mode refuses `official/`, tests. Inert: nothing reads `official/` yet, so it lands alone | Pending |
+| O1 | `feat(data)` | `scripts/import-official.js`, `lib/official.js`, `official/` shards + README + `sources.json` + `dropped.tsv`, `validate.js` + `validate.yml` import mode, outside mode refuses `official/`, tests. Inert: nothing reads `official/` yet, so it lands alone | Code done 2026-12-01 — 40,026 readings (kautian 33,980, taigitv 2,209, stti 3,837) in 256 shards, 921 dropped (892 詞目 without Tâi-lô, 22 又唸作 naming another word, 3 stti cells that do not pair, 4 stti rows with control or private-use characters); `validate` reads them in ≈0.5 s. Decisions while building: raw files for all three sources (maintainer 2026-12-01, after review found the cleaned CSVs drop and rewrite words); stti `id` = `<序號>-<word number>` with a syllable-matching split of each synonym cell (`pairWords`); a key several 詞目id share goes to the 詞目 sheet first (then 又唸作, 語音差異), then the lowest id; the licence note sits in `README.md` + `official/README.md`, not in `LICENSE-DATA` (bare CC0 legal text); row counts in `official/sources.json`, a move past ±10 % stops the import (`--force`); `lib/official.js` is copied to the site and modulepreloaded by `build-site` (every `lib/*.js` is) before O4 uses it |
 | O2 | `feat(build)` | `compile` / `searchRow` / CSV / ordering, `official.json` split, stats community-only | Pending |
 | O3 | `feat(worker)` | `readingLocation`, shard read, join + discussion, graphql-check, mock-worker, fake-github; deploy | Pending |
 | O4 | `feat(site)` | `site/data.js` loads `search.json` + `official.json` in parallel, `joinTarget`, official line and spelling on cards, no 修改 / hidden 詞目 field, `duplicateStatus`, licence line, strings nan/ja/en | Pending |
@@ -691,7 +692,7 @@ Deliberately not adopted:
 - **Official words as `entries/` files under an account** — editable (BY-ND) and D10 duplicate rules against them.
 - **kungge** — no licence statement (maintainer 2026-11-30).
 - **名 / 姓 sheets, 詞彙比較** — names crowd search; 詞彙比較 is keyed by 華語 words.
-- **TaigiKeyboard's cleaned CSVs** — they drop the upstream IDs; the raw files beside them carry them.
+- **TaigiKeyboard's cleaned CSVs** — they drop the upstream IDs, words over 4 syllables (185 taigitv words) and rewrite spellings (lowercase, brackets, hyphens); built first in O1 and replaced (maintainer 2026-12-01: raw files).
 - **Hanji as the taigitv / stti headword ID** — 98 + 33 Hanji-less rows would form one headword each.
 - **Building the snapshot at Pages build time** — the Worker needs the readings on `main` to join.
 - **Official rows in `dictionary.csv`** — TaigiKeyboard imports them from the sources directly.

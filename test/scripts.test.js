@@ -286,6 +286,21 @@ test('pullRequestMode', () => {
   assert.equal(pullRequestMode({ ...app, author: 'stranger', association: 'CONTRIBUTOR' }), 'outside');
   // until the App exists (SUBMIT_APP_LOGIN unset) nothing is a submission
   assert.equal(pullRequestMode({ ...app, appLogin: '', author: '', association: 'NONE' }), 'outside');
+  // the App's official/* branch is the weekly import; anyone else's is not
+  assert.equal(pullRequestMode({ ...app, author: 'tk-submit[bot]', association: 'NONE', headRef: 'official/2026-12-07' }), 'import');
+  assert.equal(pullRequestMode({ ...app, author: 'tk-submit[bot]', association: 'NONE', headRef: 'submit/1/x' }), 'submission');
+  assert.equal(pullRequestMode({ ...app, author: 'stranger', association: 'CONTRIBUTOR', headRef: 'official/x' }), 'outside');
+});
+
+test('validatePullRequest: official/ changes only through the import', async (t) => {
+  const { write, commit, git, root, base } = makeRepo(t);
+  git(['checkout', '-q', '-b', 'official/2026-12-07']);
+  write('official/0a.jsonl', 'x\n');
+  write('README.md', 'y\n');
+  const head = commit(OCTOCAT, 'import');
+  assert.deepEqual(validatePullRequest(root, base, head, 'import').errors, ['README.md: an official import may only change official/']);
+  assert.deepEqual(validatePullRequest(root, base, head, 'outside').errors, ['official/0a.jsonl: official readings change only through the weekly import']);
+  assert.ok(validatePullRequest(root, base, head, 'submission').errors.includes('official/0a.jsonl: a submission may only change entries/'));
 });
 
 test('validatePullRequest (outside): entries/ is off limits, other files are not', async (t) => {

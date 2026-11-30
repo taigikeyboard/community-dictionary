@@ -7,4 +7,5 @@ A community dictionary of Taiwanese words: accent variation (腔口差), new wor
 ## Licence
 
 - Code (the site, the Worker, scripts, tests): Apache License 2.0, see [`LICENSE`](LICENSE).
-- Data (`entries/` and the dictionary files the site builds from them): CC0 1.0, see [`LICENSE-DATA`](LICENSE-DATA).
+- Community data (`entries/` and `dictionary.csv`, which the site builds from it): CC0 1.0, see [`LICENSE-DATA`](LICENSE-DATA).
+- Official readings (`official/`): each source's own licence, see [`official/README.md`](official/README.md).
