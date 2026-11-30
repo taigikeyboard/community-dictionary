@@ -129,7 +129,7 @@ test('an official reading shows its accents and source apart, with no 修改 and
   const { all, linksTo } = renderCard([alone, attested]);
   assert.equal(all('card-official').length, 2);
   assert.match(all('card-official')[0].textContent, /鹿港偏泉腔/);
-  assert.match(all('card-official-source')[0].textContent, /來源：教育部臺灣台語常用詞辭典 CC BY-ND 3.0 TW、學科術語辭典 CC BY-ND 3.0 TW/);
+  assert.match(all('card-official-source')[0].textContent, /^來源：教育部臺灣台語常用詞辭典、學科術語辭典$/);
   assert.deepEqual(linksTo('https://sutian'), ['https://sutian.moe.edu.tw/zh-hant/su/49/', 'https://sutian.moe.edu.tw/zh-hant/su/49/']);
   // the attested reading keeps its contributor's byline and 修改; the official one has neither
   assert.equal(all('card-credit').length, 1);

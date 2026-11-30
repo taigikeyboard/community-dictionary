@@ -600,7 +600,7 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .social-links a:active { background: rgba(255, 255, 255, 0.2); transform: var(--button-press); }
 .social-links a:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
 .social-links svg { flex: none; width: 22px; height: 22px; }
-/* the copyright and licences under the icons, quieter than the bar's announcement */
+/* the copyright and the official readings' licences under the icons, quieter than the bar's announcement */
 .site-legal { margin: 1rem 0 0; color: rgba(255, 255, 255, 0.65); font-size: 0.875rem; text-align: center; }
 .site-legal a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 0.2em; }
 .site-legal a:hover { color: #fff; text-decoration-color: #fff; }
@@ -673,12 +673,11 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-details dt { color: var(--secondary); }
 .card-details dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
 /* an official reading's accents and 來源 line (roadmap § Official base words): the source in the
-   byline's quiet colour, its licence after it; kept above the community's details */
+   byline's quiet colour; kept above the community's details */
 .card-official { display: flex; flex-direction: column; gap: 0.25rem; }
 .card-official-source { margin: 0; font-size: 0.875rem; line-height: 1.5rem; color: var(--secondary); overflow-wrap: anywhere; }
 .card-official-source a { color: var(--secondary); }
 .card-official-source a:hover { color: var(--accent); text-decoration: none; }
-.card-licence { white-space: nowrap; }
 /* the card's foot, held at the bottom: tags left, contributor byline right (wraps to its own line,
    still right-aligned, when the tags fill the row); line-height 1.5rem keeps each link a 24px target */
 .card-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-top: auto; padding-top: 0.5rem; font-size: 0.875rem; line-height: 1.5rem; }
@@ -744,10 +743,16 @@ main[data-page^="question"] .comment-form :is(input, textarea):focus { border-co
    things) with the announcement and the 提交新詞 / 揣詞 buttons centred;
    part of the page, so it scrolls away with it. Every page's title starts below it at the same
    height, so switching pages never moves it --- */
-.topbar { background: var(--announce-bg); }
-.topbar-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; min-height: var(--announce-height); padding: 1.75rem 1.5rem; }
+.topbar { container: topbar / inline-size; background: var(--announce-bg); }
+/* two layouts, by the bar's own width (the open sidebar narrows it): stacked, the site name on its
+   own row above the announcement; wide (the container queries below), the name in the left column.
+   The side columns are then equally wide, so the announcement stays centred */
+.topbar-inner { display: grid; grid-template-columns: minmax(var(--brand-column, 0px), 1fr) auto minmax(var(--brand-column, 0px), 1fr); grid-template-areas: var(--topbar-areas, "brand brand brand" ". announce greeting"); align-items: center; gap: 1rem; min-height: var(--announce-height); padding: 1.75rem 1.5rem; }
 .topbar a:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: 0 0 0 3px var(--ring); }
-.announce { grid-column: 2; display: flex; align-items: center; gap: 0.875rem; margin: 0; font-size: 1.0625rem; }
+/* the site name, the way back to the homepage; wraps when stacked on a narrow phone */
+.topbar-brand { grid-area: brand; justify-self: center; color: #fff; font-size: 1.5rem; font-weight: 700; text-align: center; text-decoration: none; }
+.topbar-brand:hover { text-decoration: none; opacity: 0.85; }
+.announce { grid-area: announce; display: flex; align-items: center; gap: 0.875rem; margin: 0; font-size: 1.0625rem; }
 .announce-text { max-width: 50rem; color: rgba(255, 255, 255, 0.85); line-height: 1.6; }
 /* two paragraphs: what the site is, then the invitation (next to the button) */
 .announce-text > span { display: block; }
@@ -767,7 +772,7 @@ body:has(> main[data-page="submit"]) .announce-submit { visibility: hidden; }
 body:has(> main[data-page="search"]) .announce-find { visibility: hidden; }
 /* the right end of the bar: 你好！ @login and 登出 once signed in (site/app.js); in its own column,
    so the centred announcement and buttons never move when it appears */
-.account-greeting { grid-column: 3; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 0.25rem 0.75rem; margin: 0; font-size: 1rem; color: rgba(255, 255, 255, 0.85); text-align: right; overflow-wrap: anywhere; }
+.account-greeting { grid-area: greeting; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 0.25rem 0.75rem; margin: 0; font-size: 1rem; color: rgba(255, 255, 255, 0.85); text-align: right; overflow-wrap: anywhere; }
 .link-button { padding: 0; border: 0; background: none; color: #fff; font: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.45); text-underline-offset: 0.2em; cursor: pointer; transition: text-decoration-color var(--duration-feedback); }
 .link-button:hover { text-decoration-color: #fff; }
 .link-button:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: 0 0 0 3px var(--ring); }
@@ -784,6 +789,22 @@ main > .search input[type="search"]:focus { border-color: var(--accent); box-sha
 main > .search .search-field > .icon { left: 1rem; }
 main > .search .search-hint { left: 2.5rem; }
 main > .search > .matches { left: 0; right: 0; }
+/* the wide bar, per language: the name's column fits the name (台語 12rem, ja 24rem, en 26rem), and
+   the bar must hold both side columns plus the announcement at full width (about 82rem) */
+@container topbar (min-width: 113rem) {
+  .topbar-inner:lang(nan) { --brand-column: 13rem; --topbar-areas: "brand announce greeting"; }
+}
+@container topbar (min-width: 137rem) {
+  .topbar-inner:lang(ja) { --brand-column: 25rem; --topbar-areas: "brand announce greeting"; }
+}
+@container topbar (min-width: 141rem) {
+  .topbar-inner:lang(en) { --brand-column: 27rem; --topbar-areas: "brand announce greeting"; }
+}
+/* the stacked bar is a row taller; the tag map's height allows for it (an estimate by the window,
+   which the bar's width tracks) */
+@media (max-width: 113rem) {
+  :root { --announce-height: 11.75rem; }
+}
 /* a phone: tighter; the announcement's words give way, the button stays */
 @media (max-width: 40rem) {
   .topbar-inner { gap: 0.75rem; padding: 1rem; }

@@ -161,12 +161,12 @@ export function headwordGroups(picked, rows) {
   return [...groups.values()];
 }
 
-// An official row's sources as a card credits them: { name, licence, licenceUrl, href }; [] for
+// An official row's sources as a card credits them: { name, href }; [] for
 // other rows.
 export const officialSources = (row) =>
   row.official?.sources.map(({ source, id }) => {
-    const { name, licence, licenceUrl, page } = OFFICIAL_SOURCES[source];
-    return { name, licence, licenceUrl, href: page(id) };
+    const { name, page } = OFFICIAL_SOURCES[source];
+    return { name, href: page(id) };
   }) ?? [];
 
 // The reading a join or a discussion names for a row (roadmap § Headwords, § Official base words):

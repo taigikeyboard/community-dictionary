@@ -98,7 +98,8 @@ function creditLinks(attestations, names) {
 }
 
 // An official reading's own lines (roadmap § Official base words): the accents its dictionary
-// lists, then 來源: each source linked (教典 to the word's page) with its licence. Kept apart from
+// lists, then 來源: each source linked (教典 to the word's page); not each source's licence, which
+// the homepage footer links once (index.html). Kept apart from
 // the community's details below it, so no one's words read as the dictionary's.
 function officialBlock(row) {
   const sources = officialSources(row);
@@ -112,12 +113,7 @@ function officialBlock(row) {
       'p',
       { class: 'card-official-source' },
       t('card.officialSource'),
-      sources.flatMap(({ name, licence, licenceUrl, href }, i) => [
-        i > 0 ? t('list.separator') : null,
-        h('a', { href, target: '_blank', rel: 'noopener' }, name),
-        ' ',
-        h('a', { class: 'card-licence', href: licenceUrl, target: '_blank', rel: 'noopener', lang: 'en' }, licence),
-      ]),
+      sources.flatMap(({ name, href }, i) => [i > 0 ? t('list.separator') : null, h('a', { href, target: '_blank', rel: 'noopener' }, name)]),
     ),
   );
 }
