@@ -9,8 +9,11 @@ import {
   errorSlot,
   EXAMPLE_LIST,
   field,
+  imeKey,
   isBlankRow,
   pairList,
+  pill,
+  provenanceGroup,
   readShared,
   saveDraft,
   showErrors,
@@ -20,13 +23,14 @@ import {
   WORD_LIST,
   wordValues,
 } from './form.js';
-import { checkBatch, duplicateStatus, wordLabel } from './logic.js';
+import { checkBatch, duplicateStatus, earliestPath, headwordOf, readingsByHeadword, searchRows, wordLabel } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { matchesPopover } from './search-box.js';
 import { listJoin, sentenceJoin, t, tParts } from './strings.js';
 
-// The 提交新詞 page and the 修改 page (the same form for one entry, anyone's): the
-// form, its checks and sending it to the Worker, and the page after it is sent.
+// The 提交新詞 page and its variants, one form: 修改 (one entry, anyone's), 我遮嘛按呢講 (an
+// attestation of a collected reading: accents, 這个講法 and 說明 only) and 加一个讀音 (new readings
+// joining a headword); its checks, sending it to the Worker, and the page after it is sent.
 
 // a word row of the form lists only the closest few words already collected
 const WORD_ROW_LIMIT = 5;
@@ -45,9 +49,65 @@ const submitTips = () => {
 // An entry as the form's draft shape, to fill the 修改 form.
 const entryDraft = (entry) => ({ ...entry, words: [{ hanji: entry.hanji, tl: entry.tl }] });
 
-// `edit`: { path, entry, key } of the entry being edited; without it, the 提交新詞 form.
-export function renderSubmit({ edit = null } = {}) {
-  const draft = edit ? entryDraft(edit.entry) : takeDraft();
+// 修改's 詞目 field, for the earliest attestation of a reading only (the row follows its headword,
+// roadmap § Headwords): the headword's other readings, a search for a reading to join, and
+// 家己一个詞目 (split) when there are other readings. `choice()` → { join } / { split: true } / {}.
+function headwordField(rows, row) {
+  let join = null;
+  const others = readingsByHeadword(rows).get(headwordOf(row)).filter((r) => r !== row);
+  const split = others.length > 0 ? h('div', { class: 'pills' }, pill('split', 'true', t('edit.split'))) : null;
+  const splitBox = split?.querySelector('input');
+  const chosenText = h('span');
+  const clear = h('button', { class: 'text-button', type: 'button' }, t('edit.joinClear'));
+  const chosen = h('p', { class: 'field-hint', hidden: true }, chosenText, ' ', clear);
+  const results = h('ul', { class: 'join-results' });
+  const query = h('input', { type: 'search', class: 'join-search', 'aria-label': t('edit.joinSearch'), placeholder: t('edit.joinSearch'), autocomplete: 'off' });
+  // choosing a reading to join unticks 家己一个詞目; ticking it drops the chosen reading
+  const choose = (target) => {
+    join = target;
+    results.replaceChildren();
+    query.value = '';
+    if (target && splitBox) splitBox.checked = false;
+    chosenText.textContent = target ? t('edit.joinChosen', { word: wordLabel(target) }) : '';
+    chosen.hidden = !target;
+  };
+  clear.addEventListener('click', () => choose(null));
+  // Enter in the search picks nothing and never submits the form
+  query.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !imeKey(event)) event.preventDefault();
+  });
+  query.addEventListener('input', () => {
+    const found = searchRows(rows, query.value, 20).filter((r) => headwordOf(r) !== headwordOf(row)).slice(0, 5);
+    results.replaceChildren(...found.map((r) => {
+      const button = h('button', { class: 'text-button', type: 'button' }, wordLabel(r));
+      button.addEventListener('click', () => choose(r));
+      return h('li', {}, button);
+    }));
+  });
+  splitBox?.addEventListener('change', () => splitBox.checked && choose(null));
+  const element = h(
+    'div',
+    { class: 'field form-box' },
+    h('span', { class: 'field-label' }, t('field.headword')),
+    others.length > 0 ? h('p', { class: 'field-hint' }, t('edit.sameHeadword', { words: listJoin(others.map(wordLabel)) })) : null,
+    query,
+    results,
+    chosen,
+    split,
+  );
+  const choice = () => (join ? { join: earliestPath(join) } : splitBox?.checked ? { split: true } : {});
+  return { element, choice };
+}
+
+// `edit`: { path, entry, key, isOwner, rows } of the entry being edited; `attest`: the row
+// 我遮嘛按呢講 attests; `add`: a row of the headword 加一个讀音 adds to; none of them: the 提交新詞
+// form.
+export function renderSubmit({ edit = null, attest = null, add = null } = {}) {
+  const draft = edit ? entryDraft(edit.entry) : takeDraft(location.hash);
+  // the reading whose headword the submission joins (我遮嘛按呢講 joins its own), by its earliest
+  // attestation (roadmap § Headwords)
+  const joinRow = attest ?? add;
+  const joinPath = joinRow ? earliestPath(joinRow) : null;
   const notice = h('p', { class: 'form-notice', role: 'status', hidden: true });
   const say = (text) => {
     notice.textContent = text;
@@ -71,11 +131,17 @@ export function renderSubmit({ edit = null } = {}) {
   session.then(showLabel);
 
   showLabel(null);
-  // the 修改 form holds its one word
+  // the 修改 form holds its one word; 加一个讀音 starts with the headword's Hanji
   const words = pairList(edit ? { ...WORD_LIST, max: 1 } : WORD_LIST, {
     onDropped: (dropped) => say(t('form.tooManyWords', { max: MAX_WORDS, dropped })),
-    initial: draft?.words ?? [],
+    initial: draft?.words?.length ? draft.words : add ? [{ hanji: add.hanji, tl: '' }] : [],
   });
+  const headword = edit?.rows ? (() => {
+    const row = edit.rows.find((r) => r.key === edit.key);
+    return row && earliestPath(row) === edit.path ? headwordField(edit.rows, row) : null;
+  })() : null;
+  // 這个講法 is the contributor's own claim: their own entry, or a new one
+  const provenance = !edit || edit.isOwner ? provenanceGroup(draft?.provenance) : null;
   const examples = pairList(EXAMPLE_LIST, {
     onDropped: (dropped) => say(t('form.tooManyExamples', { max: MAX_EXAMPLES, dropped })),
     initial: draft?.examples ?? [],
@@ -86,27 +152,35 @@ export function renderSubmit({ edit = null } = {}) {
   }, WORD_ROW_LIMIT);
   // the words share every field below them (one 解說, one set of 例句 and 標籤), so the box says
   // that several words must be one meaning
+  // 我遮嘛按呢講 names its reading and asks only where it is said, how it is known and a note
   const form = h(
     'form',
     { class: 'form', novalidate: true },
-    h(
-      'div',
-      { class: 'field form-box' },
-      h('span', { class: 'field-label' }, t('field.words')),
-      // several words go together only on a new submission; the 修改 form holds one
-      edit ? null : h('p', { class: 'field-hint' }, t('form.wordsHint')),
-      words,
-    ),
-    field('meaning', t('field.meaning'), textInput('meaning')),
-    // 例句 in the same white box as 詞條 (styles.css .form-box)
-    h('div', { class: 'field form-box' }, h('span', { class: 'field-label' }, t('field.examples')), examples, errorSlot('examples')),
+    attest
+      ? null
+      : [
+          h(
+            'div',
+            { class: 'field form-box' },
+            h('span', { class: 'field-label' }, t('field.words')),
+            // several words go together only on a new submission; the 修改 form holds one
+            edit ? null : h('p', { class: 'field-hint' }, t('form.wordsHint')),
+            words,
+          ),
+          headword?.element,
+          field('meaning', t('field.meaning'), textInput('meaning')),
+          // 例句 in the same white box as 詞條 (styles.css .form-box)
+          h('div', { class: 'field form-box' }, h('span', { class: 'field-label' }, t('field.examples')), examples, errorSlot('examples')),
+        ],
     accentGroup(draft ?? {}),
-    tagGroup(draft?.tags ?? []),
+    provenance,
+    attest ? null : tagGroup(draft?.tags ?? []),
     field('note', t('field.note'), textInput('note', { multiline: true })),
     h('div', { class: 'actions' }, submit, notice),
   );
+  // 我遮嘛按呢講 has no 解說 field
   for (const name of ['meaning', 'note']) {
-    if (typeof draft?.[name] === 'string') form.elements[name].value = draft[name];
+    if (typeof draft?.[name] === 'string' && form.elements[name]) form.elements[name].value = draft[name];
   }
 
   // Editing a row or a field clears its error line at once; the next 提交 checks everything again.
@@ -125,8 +199,11 @@ export function renderSubmit({ edit = null } = {}) {
     const rowElements = [...words.children];
     const exampleRows = [...examples.children].filter((row) => !isBlankRow(row));
     const shared = readShared(form, examples);
-    const { entries, errors } = await checkBatch(shared, rowElements.map(wordValues));
-    showErrors(form, rowElements, exampleRows, errors);
+    const pairsTyped = attest ? [{ hanji: attest.hanji, tl: attest.tl }] : rowElements.map(wordValues);
+    const { entries, errors } = await checkBatch(shared, pairsTyped);
+    // 我遮嘛按呢講 has no word row to mark: an error on its locked reading goes to the notice line
+    showErrors(form, rowElements, exampleRows, errors.filter((e) => !attest || e.row === undefined));
+    if (attest && errors.some((e) => e.row !== undefined)) say(errors.filter((e) => e.row !== undefined).map((e) => e.text).join('；'));
     if (errors.length > 0) return;
     const signedIn = await session;
 
@@ -148,9 +225,11 @@ export function renderSubmit({ edit = null } = {}) {
       say(t('data.loadError'));
       return;
     }
-    if (mine.length > 0) return showErrors(form, rowElements, exampleRows, mine);
+    // 我遮嘛按呢講 has no word row to mark: the line says it
+    if (mine.length > 0) return attest ? say(t('form.mine')) : showErrors(form, rowElements, exampleRows, mine);
     const keys = entries.map((e) => e.key).join(',');
-    if (already.length > 0 && confirmedKeys !== keys) {
+    // attesting another contributor's reading is the point of 我遮嘛按呢講, not something to confirm
+    if (already.length > 0 && !attest && confirmedKeys !== keys) {
       confirmedKeys = keys;
       say(t('form.attestedAdvice', { list: sentenceJoin(already) }));
       return;
@@ -158,7 +237,7 @@ export function renderSubmit({ edit = null } = {}) {
     // signing in leaves the page; the draft brings the 提交新詞 form back as it was (the 修改 form
     // reloads its entry)
     const goSignIn = () => {
-      if (!edit) saveDraft(form, words, examples);
+      if (!edit) saveDraft(form, words, examples, location.hash);
       signIn(location.hash);
     };
     if (!signedIn) return goSignIn();
@@ -167,7 +246,10 @@ export function renderSubmit({ edit = null } = {}) {
     say(t('submit.sending'));
     try {
       const pairs = entries.map(({ entry }) => ({ hanji: entry.hanji, tl: entry.tl }));
-      const pullRequest = await submitWords(edit ? { ...shared, ...pairs[0], path: edit.path } : { ...shared, words: pairs });
+      const body = edit
+        ? { ...shared, ...pairs[0], path: edit.path, ...headword?.choice() }
+        : { ...shared, words: pairs, ...(joinPath && { join: joinPath }) };
+      const pullRequest = await submitWords(body);
       renderSubmitted(pullRequest);
     } catch (err) {
       // the session ran out (24 hours) between loading the form and pressing 提交
@@ -179,10 +261,32 @@ export function renderSubmit({ edit = null } = {}) {
     }
   });
 
-  const title = t(edit ? 'edit.title' : 'submit.title');
+  const title = t(edit ? 'edit.title' : attest ? 'card.attest' : add ? 'card.addReading' : 'submit.title');
+  // 我遮嘛按呢講 names its reading under the title, 加一个讀音 the headword it joins
+  const lead = attest ? wordLabel(attest) : add ? t('add.lead', { word: wordLabel(add) }) : null;
   document.title = pageTitle(title);
-  view.replaceChildren(...[backButton(), hero(title), edit ? null : submitTips(), form].filter(Boolean));
+  view.replaceChildren(...[backButton(), hero(title, lead), edit || attest ? null : submitTips(), form].filter(Boolean));
 }
+
+// 我遮嘛按呢講 and 加一个讀音 for the reading `key` (the route names its earliest attestation's file,
+// as the card links it; the join goes by the row, whatever login the route holds): signed in or
+// not, as 提交新詞 (the button asks for a sign-in).
+function renderReadingForm(kind, key) {
+  const title = t(kind === 'attest' ? 'card.attest' : 'card.addReading');
+  document.title = pageTitle(title);
+  const body = h('p', { class: 'empty' }, t('data.loading'));
+  view.replaceChildren(backButton(), hero(title), body);
+  loadRows()
+    .then((rows) => {
+      if (!body.isConnected) return;
+      const row = rows.find((r) => r.key === key);
+      if (!row) return body.replaceWith(h('p', { class: 'empty' }, t('edit.notFound')));
+      renderSubmit({ [kind]: row });
+    })
+    .catch(() => body.isConnected && body.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
+}
+export const renderAttest = (key) => renderReadingForm('attest', key);
+export const renderAddReading = (key) => renderReadingForm('add', key);
 
 // After a submission: the pull request the Worker opened, where the maintainer reviews the words.
 function renderSubmitted(pullRequest) {

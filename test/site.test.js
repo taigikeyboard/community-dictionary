@@ -2,14 +2,18 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { groupEntries } from '../scripts/compile.js';
 import {
+  addReadingRoute,
+  attestRoute,
   checkBatch,
   checkForm,
   contributorRoute,
   editRoute,
   duplicateStatus,
+  earliestPath,
   findExisting,
   foldSearch,
   formToRaw,
+  headwordGroups,
   indexRows,
   packCircles,
   parseRoute,
@@ -149,6 +153,16 @@ test('one word list: search order (exact, prefix, rest) and the card-page lookup
   assert.deepEqual(wordsByContributor(index, 'taigikeyboard'), []);
 });
 
+test('headwordGroups: a picked reading brings its headword’s other readings, placed where it first appears', () => {
+  const row = (key, tl, headword) => ({ key, hanji: '出來', tl, ...(headword && { headword }), attestations: [{ contributor: 'octocat' }] });
+  const rows = [row('a1', 'tshuaih'), row('b2', 'tshaih', 'a1'), row('c3', 'tshut-lâi'), row('d4', 'tshuah', 'a1')];
+  const keys = (groups) => groups.map((group) => group.map((r) => r.key));
+  // a picked later reading pulls in the headword's first one; a headword is listed once
+  assert.deepEqual(keys(headwordGroups([rows[2], rows[1], rows[0]], rows)), [['c3'], ['a1', 'b2', 'd4']]);
+  assert.deepEqual(keys(headwordGroups([], rows)), []);
+  assert.equal(earliestPath(rows[1]), 'entries/octocat/b2.json');
+});
+
 test('a display name credits the word; the login page still lists it', () => {
   const index = indexRows(groupEntries([{ key: KEY, entry: { ...accentEntry(), display_name: '阿明' } }]));
   assert.deepEqual(wordsByContributor(index, '阿明').map((r) => r.key), [KEY]);
@@ -160,6 +174,9 @@ test('routes: tag and word pages round-trip, anything else is the homepage', () 
   assert.deepEqual(parseRoute('#/search'), { page: 'search' });
   assert.deepEqual(parseRoute('#/mine'), { page: 'mine' });
   assert.deepEqual(parseRoute(editRoute('octocat', KEY)), { page: 'edit', login: 'octocat', key: KEY });
+  assert.deepEqual(parseRoute(attestRoute('octocat', KEY)), { page: 'attest', login: 'octocat', key: KEY });
+  assert.deepEqual(parseRoute(addReadingRoute('octocat', KEY)), { page: 'add', login: 'octocat', key: KEY });
+  for (const hash of ['#/attest/-bad-/0123456789abcdef', '#/add/octocat/xyz', '#/attest/octocat']) assert.deepEqual(parseRoute(hash), { page: 'home' });
   // only a login and a 16-hex key make an edit route
   for (const hash of ['#/edit/octocat/xyz', '#/edit/-bad-/0123456789abcdef', '#/edit/../0123456789abcdef']) assert.deepEqual(parseRoute(hash), { page: 'home' });
   // the 說明 page is gone (2026-11-26): its old link lands on the homepage

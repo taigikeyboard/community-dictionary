@@ -56,12 +56,15 @@ const attestation = (fields) => {
   return rest;
 };
 
-function renderCard(row, user = null) {
+// `rows`: one search.json row, or the readings of one headword
+function renderCard(rows, user = null) {
   const list = new FakeElement('div');
-  cardList(list, [row], { headword: true, user });
+  cardList(list, [[rows].flat()], { headword: true, user });
   const card = list.children[0];
-  const byClass = (name) => [...card.walk()].find((el) => el.attributes.class === name);
-  return { card, byClass, edit: [...card.walk()].find((el) => el.attributes.href?.startsWith('#/edit/')) };
+  const all = (name) => [...card.walk()].filter((el) => el.attributes.class === name);
+  const byClass = (name) => all(name)[0];
+  const linksTo = (prefix) => [...card.walk()].filter((el) => el.attributes.href?.startsWith(prefix)).map((el) => el.attributes.href);
+  return { card, all, byClass, linksTo, edit: [...card.walk()].find((el) => el.attributes.href?.startsWith('#/edit/')) };
 }
 
 test('a community card credits the GitHub login and offers 修改', () => {
@@ -85,4 +88,36 @@ test('an iTaigi card credits its iTaigi contributors, links iTaigi, lists editor
   assert.match(credit, /octocat/);
   assert.doesNotMatch(credit, /taigikeyboard/);
   assert.equal(edit.attributes.href, `#/edit/taigikeyboard/${KEY}`);
+});
+
+test('a headword card holds each reading with its own 我遮嘛按呢講, then 加一个讀音', () => {
+  const tshuaih = { key: KEY, hanji: '出來', tl: 'tshuaih', attestations: [attestation({ provenance: 'heard' })] };
+  const tshaih = { key: 'b'.repeat(16), hanji: '出來', tl: 'tshaih', headword: KEY, attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
+  const { all, linksTo } = renderCard([tshuaih, tshaih]);
+  assert.equal(all('card-reading').length, 2);
+  // one card title for the headword; each reading on its own line
+  assert.equal(all('card-hanji').length, 1);
+  assert.deepEqual(all('card-readings').map((el) => el.textContent), ['tshuaih', 'tshaih']);
+  // 我遮嘛按呢講 aims at each reading's earliest attestation; 加一个讀音 at the first reading's
+  assert.deepEqual(linksTo('#/attest/'), [`#/attest/octocat/${KEY}`, `#/attest/someone/${'b'.repeat(16)}`]);
+  assert.deepEqual(linksTo('#/add/'), [`#/add/octocat/${KEY}`]);
+  // the byline says how its contributor knows the word, when they said
+  assert.match(all('card-credit')[0].textContent, /octocat（聽人講過）/);
+  assert.doesNotMatch(all('card-credit')[1].textContent, /（/);
+  // a later reading of the same Hanji names only its Tâi-lô, kept in sight with the 台羅 switch off
+  assert.equal(all('result-tl tl').length, 1);
+  assert.equal(all('reading-hanji').length, 0);
+});
+
+test('a later reading written with other Hanji names them', () => {
+  const first = { key: KEY, hanji: '鵝卵石', tl: 'gô-nn̄g-tsio̍h', attestations: [attestation({})] };
+  const variant = { key: 'c'.repeat(16), hanji: '鵝蛋石', tl: 'gô-nn̄g-tsio̍h', headword: KEY, attestations: [attestation({})] };
+  const { all } = renderCard([first, variant]);
+  assert.deepEqual(all('reading-hanji').map((el) => el.textContent), ['鵝蛋石']);
+});
+
+test('one’s own reading offers 修改 instead of 我遮嘛按呢講', () => {
+  const { linksTo } = renderCard({ key: KEY, hanji: '八', tl: 'pueh', attestations: [attestation({})] }, { id: 583231, login: 'octocat' });
+  assert.deepEqual(linksTo('#/attest/'), []);
+  assert.deepEqual(linksTo('#/edit/'), [`#/edit/octocat/${KEY}`]);
 });

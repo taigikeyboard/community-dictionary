@@ -34,13 +34,15 @@ const env = {
   CAP_TOTAL: '100',
 };
 
-// three collected words of the fake contributor, on the fake main branch and in dist/search.json
+// collected words of the fake contributor, on the fake main branch and in dist/search.json
 const FAKE_WORDS = [
   { hanji: '測試', tl: 'tshik-tshì', meaning: '假資料：試看覓', tags: ['讀冊'] },
   // shows a card's 修改：… line
   { hanji: '假資料', tl: 'ké tsu-liāu', meaning: '假資料：毋是真 ê 詞', tags: [], editors: [{ login: 'editor-demo', id: 1000002 }] },
   // shows a display name on the card and the grey default picture on the homepage
   { hanji: '署名', tl: 'sū-miâ', meaning: '假資料：用顯示 ê 名', tags: [], displayName: '測試社團' },
+  // a second reading of kuragegurashi's 出來 tshuaih: shows a headword card with two readings
+  { hanji: '出來', tl: 'tshaih', meaning: '假資料：tshuaih 無 u ê 講法', tags: [], headword: '3d8f42b33e76096d', provenance: 'heard' },
 ];
 const gh = fakeGitHub(USER);
 globalThis.fetch = gh.fetch;
@@ -56,14 +58,14 @@ for (const word of FAKE_WORDS) {
   const entry = {
     hanji: word.hanji,
     tl: word.tl,
-    headword: key,
+    headword: word.headword ?? key,
     accents: [],
     tags: word.tags,
     place: '',
     meaning: word.meaning,
     examples: [],
     note: '',
-    provenance: '',
+    provenance: word.provenance ?? '',
     contributor: USER.login,
     contributor_id: USER.id,
     display_name: word.displayName ?? '',
@@ -74,7 +76,7 @@ for (const word of FAKE_WORDS) {
   gh.branches.get('main').set(`entries/${USER.login}/${key}.json`, serializeEntry(entry));
   const { hanji, tl, headword, ...attestation } = entry;
   // a restart without a new build finds them already added
-  if (!rows.some((row) => row.key === key)) rows.push({ key, hanji, tl, attestations: [attestation], poj: '', tps: '' });
+  if (!rows.some((row) => row.key === key)) rows.push({ key, hanji, tl, ...(headword !== key && { headword }), attestations: [attestation], poj: '', tps: '' });
 }
 writeFileSync(join(dist, 'search.json'), JSON.stringify(rows));
 // the homepage pictures and word counts include the fake words (the tag counts stay as built)

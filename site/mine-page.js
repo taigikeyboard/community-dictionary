@@ -102,7 +102,7 @@ export function renderEdit(login, key) {
       const found = submissions.map(inReview).find((word) => word.login === login && word.key === key)
         ?? (collected && { entry: { hanji: row.hanji, tl: row.tl, ...collected } });
       if (!found) return body.replaceChildren(h('p', { class: 'empty' }, t('edit.notFound')));
-      renderSubmit({ edit: { path, key, entry: found.entry } });
+      renderSubmit({ edit: { path, key, entry: found.entry, isOwner: found.entry.contributor_id === user.id, rows } });
     } catch {
       body.replaceChildren(h('p', { class: 'empty' }, t('data.loadError')));
     }

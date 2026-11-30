@@ -519,7 +519,7 @@ input::placeholder, textarea::placeholder { color: var(--secondary); opacity: 0.
 .pill-add::after { content: "\200b"; }
 .pill-add:hover, .pill-add[aria-expanded="true"] { background: var(--ghost-hover); color: var(--text); }
 .pill-add:active { background: var(--ghost-active); transform: var(--button-press); }
-.pill-add:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.pill-add:focus-visible, .card-attest:focus-visible, .card-add:focus-visible, .text-button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
 .pill-add .icon { font-size: 1rem; }
 /* opens leftward (.align-end) when it would leave the column; the base text input's 48px floor
    would make it taller than a pill */
@@ -668,6 +668,7 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-actions { display: flex; flex: none; gap: 0.125rem; margin: -0.25rem -0.75rem 0 0; }
 .card-readings { display: flex; flex-wrap: wrap; gap: 0.125rem 0.75rem; margin: 0; }
 .card-readings .poj, .card-readings .tps { color: var(--secondary); font-size: 0.9375rem; }
+.reading-hanji { color: var(--heading); font-weight: 600; }
 .card-details { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; margin: 0.25rem 0 0; font-size: 0.9375rem; }
 .card-details dt { color: var(--secondary); }
 .card-details dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
@@ -679,7 +680,24 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-credit { margin: 0 0 0 auto; color: var(--secondary); text-align: right; }
 .card-credit .person, .card-credit .card-source { color: var(--secondary); }
 .card-credit .card-source:hover { color: var(--accent); text-decoration: none; }
+/* a headword card's readings: one section each, a hairline between; the last one grows, so the
+   card's foot still sits at the bottom of an equal-height grid cell */
+.card-reading { display: flex; flex-direction: column; gap: 0.5rem; }
+.card-reading:last-of-type { flex: 1; }
+.card-reading + .card-reading { padding-top: 1rem; border-top: 1px solid var(--hairline); }
+/* 我遮嘛按呢講: a small soft pill under its reading; 加一个讀音: a quiet text link at the card's end */
+.card-attest { align-self: flex-start; padding: 0.25rem 0.75rem; border-radius: var(--radius-control); background: var(--button-soft); color: var(--button-soft-text); font-size: 0.875rem; transition: var(--button-transition); }
+.card-attest:hover { background: var(--button-soft-hover); text-decoration: none; }
+.card-attest:active { background: var(--button-soft-active); transform: var(--button-press); }
+.card-add { display: inline-flex; align-items: center; gap: 0.25rem; align-self: flex-start; margin: 0.25rem 0 0 -0.5rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-inner); color: var(--secondary); font-size: 0.875rem; transition: var(--button-transition); }
+.card-add:hover { background: var(--ghost-hover); color: var(--text); text-decoration: none; }
+.card-provenance { white-space: nowrap; }
 .empty { color: var(--secondary); text-align: center; }
+/* 修改's 詞目 field: a search for another reading to join, its results as text buttons */
+.join-results { margin: 0.25rem 0 0; padding: 0; list-style: none; }
+.join-results:empty { display: none; }
+.text-button { padding: 0.125rem 0; border: 0; border-radius: var(--radius-inner); background: none; color: var(--accent); font: inherit; cursor: pointer; }
+.text-button:hover { text-decoration: underline; }
 /* a word page holds a card or two: one centred column instead of a sparse grid */
 .cards-word { grid-template-columns: minmax(0, 36rem); justify-content: center; }
 

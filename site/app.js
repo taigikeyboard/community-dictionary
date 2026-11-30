@@ -2,7 +2,7 @@ import { currentUser, signOut } from './account.js';
 import { cardList, closeWordTip, openWordTip } from './cards.js';
 import { loadRows, loadStats, loadTagMap } from './data.js';
 import { h } from './dom.js';
-import { parseRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
+import { headwordGroups, parseRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
 import { backButton, hero, noteNavigation, pageTitle, view } from './page.js';
 import { renderEdit, renderMine } from './mine-page.js';
 import { searchBox } from './search-box.js';
@@ -10,7 +10,7 @@ import { initSettings } from './settings.js';
 import { initSidebar } from './sidebar.js';
 import { storySections } from './story.js';
 import { HTML_LANG, language, setLanguage, t, tagLabel } from './strings.js';
-import { renderSubmit } from './submit-page.js';
+import { renderAddReading, renderAttest, renderSubmit } from './submit-page.js';
 import { tagMap } from './tag-map.js';
 import { TAGS } from './tags.js';
 import { tagLink } from './word-parts.js';
@@ -40,7 +40,8 @@ function renderSearch() {
 }
 
 // A cards page: `title` over a lead line (a tag's Tâi-lô), then the words `pick(rows)` chooses,
-// as cards; a failed load says so in place of the cards. Without
+// as headword cards (each with every reading of its headword); a failed load says so in place of
+// the cards. Without
 // `headword` (the word page, whose title already names the word) the list is the word page's own.
 function renderCards(title, lead, pick, { headword = true } = {}) {
   document.title = pageTitle(title);
@@ -48,7 +49,7 @@ function renderCards(title, lead, pick, { headword = true } = {}) {
   view.replaceChildren(backButton(), hero(title, lead, { isReading: true }), list);
   // the session decides which attestation a card's 修改 edits (one's own, else the earliest)
   Promise.all([loadRows(), currentUser()])
-    .then(([rows, user]) => cardList(list, pick(rows), { headword, user }))
+    .then(([rows, user]) => cardList(list, headwordGroups(pick(rows), rows), { headword, user }))
     .catch(() => list.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
 }
 
@@ -64,7 +65,7 @@ const renderWord = (hanji, tl) =>
   renderCards(wordTitle({ hanji, tl }), null, (rows) => wordsSpelled(rows, hanji, tl), { headword: false });
 
 // Hash routes (logic.js parseRoute): the homepage at #/ and any unknown hash, the 揣詞 page at
-// #/search, the form at #/submit, 我貢獻 ê 詞 at #/mine, 修改 at #/edit/<login>/<key>, cards at #/tag/<name>, #/contributor/<name> and
+// #/search, the form at #/submit, 我貢獻 ê 詞 at #/mine, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<login>/<key>, 加一个讀音 at #/add/<login>/<key>, cards at #/tag/<name>, #/contributor/<name> and
 // #/word/<hanji>/<tl>.
 function route() {
   const target = parseRoute(location.hash);
@@ -74,6 +75,8 @@ function route() {
   else if (target.page === 'search') renderSearch();
   else if (target.page === 'mine') renderMine();
   else if (target.page === 'edit') renderEdit(target.login, target.key);
+  else if (target.page === 'attest') renderAttest(target.key);
+  else if (target.page === 'add') renderAddReading(target.key);
   else if (target.page === 'tag') renderTag(target.tag);
   else if (target.page === 'contributor') renderContributor(target.name);
   else if (target.page === 'word') renderWord(target.hanji, target.tl);

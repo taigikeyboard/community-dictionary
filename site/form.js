@@ -1,4 +1,4 @@
-import { ACCENT_OTHER, ACCENTS, LIMITS, MAX_EXAMPLES, MAX_WORDS, TAG_LIMIT } from '../lib/entry.js';
+import { ACCENT_OTHER, ACCENTS, LIMITS, MAX_EXAMPLES, MAX_WORDS, PROVENANCES, TAG_LIMIT } from '../lib/entry.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
 import { isBlankWord } from './logic.js';
@@ -26,7 +26,7 @@ export function textInput(name, { multiline = false, romanized = false } = {}) {
 }
 
 // One checkbox pill.
-const pill = (name, value, text, { checked = false } = {}) =>
+export const pill = (name, value, text, { checked = false } = {}) =>
   h('label', {}, h('input', { type: 'checkbox', name, value, checked }), h('span', {}, text));
 
 function choiceGroup(name, label, content) {
@@ -35,7 +35,7 @@ function choiceGroup(name, label, content) {
 
 // A key pressed while an IME is composing (or the Enter that commits a candidate in Safari, which
 // reports keyCode 229 with isComposing already false) belongs to the IME, not the form.
-const imeKey = (event) => event.isComposing || event.keyCode === 229;
+export const imeKey = (event) => event.isComposing || event.keyCode === 229;
 
 // The ＋ after a row of pills: it opens an input floating under it, so opening it never reflows the
 // pills. `start()` gives the text the input opens with; `commit(text)` takes what was typed (NFC,
@@ -125,6 +125,17 @@ export function accentGroup({ accents = [], place = '' } = {}) {
   const pills = h('div', { class: 'pills' }, ACCENTS.filter((a) => a !== ACCENT_OTHER).map((a) => pill('accents', a, a, { checked: accents.includes(a) })), slot);
   if (place !== '') setOther(place, accents.includes(ACCENT_OTHER));
   return choiceGroup('accents', t('field.accents'), h('div', {}, pills, errorSlot('place')));
+}
+
+// 這个講法: 聽人講過 / 家己創 ê as two pills, at most one ticked (ticking one unticks the other, a
+// second click unticks it): none ticked is "not said" (lib/entry.js PROVENANCES).
+export function provenanceGroup(value = '') {
+  const pills = h('div', { class: 'pills' }, PROVENANCES.filter(Boolean).map((p) => pill('provenance', p, t(`provenance.${p}`), { checked: p === value })));
+  pills.addEventListener('change', (event) => {
+    if (!event.target.checked) return;
+    for (const box of pills.querySelectorAll('input')) if (box !== event.target) box.checked = false;
+  });
+  return choiceGroup('provenance', t('field.provenance'), pills);
 }
 
 // 標籤: the site's tags as pills, several may be picked, and a ＋ pill after the last one; an added
@@ -296,6 +307,7 @@ export function readShared(form, exampleList) {
     meaning: data.get('meaning') ?? '',
     examples: filledPairs(exampleList),
     note: data.get('note') ?? '',
+    provenance: data.get('provenance') ?? '',
   };
 }
 
@@ -329,17 +341,19 @@ export function showErrors(form, rowElements, exampleRows, errors) {
   }
 }
 
-// The form's words and fields, kept in sessionStorage across the GitHub sign-in round trip.
-const DRAFT_KEY = 'submit-draft';
+// The form's words and fields, kept in sessionStorage across the GitHub sign-in round trip, one key
+// per page (`hash`): 提交新詞, 我遮嘛按呢講 and 加一个讀音 never take each other's.
+const draftKey = (hash) => `submit-draft:${hash}`;
 
-export function saveDraft(form, wordList, exampleList) {
-  sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ words: filledPairs(wordList), ...readShared(form, exampleList) }));
+export function saveDraft(form, wordList, exampleList, hash) {
+  sessionStorage.setItem(draftKey(hash), JSON.stringify({ words: filledPairs(wordList), ...readShared(form, exampleList) }));
 }
 
-// The saved draft, once (it is removed as it is read); null when there is none or it is unreadable.
-export function takeDraft() {
-  const text = sessionStorage.getItem(DRAFT_KEY);
-  sessionStorage.removeItem(DRAFT_KEY);
+// The draft saved on page `hash`, once (it is removed as it is read); null when there is none or it
+// is unreadable.
+export function takeDraft(hash) {
+  const text = sessionStorage.getItem(draftKey(hash));
+  sessionStorage.removeItem(draftKey(hash));
   try {
     const draft = JSON.parse(text);
     const strings = (list) => Array.isArray(list) && list.every((v) => typeof v === 'string');

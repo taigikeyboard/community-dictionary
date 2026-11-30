@@ -4,7 +4,7 @@ import { REPO_URL } from './config.js';
 import { loadRows } from './data.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { editRoute, wordLabel, wordRoute, wordsSpelled, wordTitle } from './logic.js';
+import { addReadingRoute, attestRoute, earliestLogin, editRoute, headwordGroups, wordLabel, wordRoute, wordsSpelled, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
 import { listJoin, t } from './strings.js';
 import { contributorLinks, readings, tagLink, tlSpan } from './word-parts.js';
@@ -85,14 +85,31 @@ function cardActions(row, route, target) {
   );
 }
 
-// One word card: a row merges its attestations (accents, meaning, examples, note, who is credited;
-// a word brought over from iTaigi credits its iTaigi contributors and links iTaigi). With `headword`
-// the card leads with the word, linked to its own page (tag pages); a word page already names it
-// in the heading. `user` is the signed-in contributor, or null: 修改 edits their own attestation,
-// else the earliest (compile.js orders attestations by date).
-function wordCard(row, { headword, user = null }) {
+// The byline's names, each linked, with how its contributor knows the word (這个講法) after it.
+function creditLinks(attestations, names) {
+  return names.flatMap((name, i) => {
+    const provenance = attestations.find((a) => credit(a).includes(name))?.provenance;
+    return [
+      i > 0 ? t('list.separator') : null,
+      ...contributorLinks([name]),
+      provenance ? h('span', { class: 'card-provenance' }, t('card.provenance', { label: t(`provenance.${provenance}`) })) : null,
+    ].filter(Boolean);
+  });
+}
+
+// One reading of a headword card: a row merges its attestations (accents, meaning, examples, note,
+// who is credited; a word brought over from iTaigi credits its iTaigi contributors and links
+// iTaigi). `title`, on the first reading of a card that leads with its headword, shares the head
+// line with the buttons and puts the reading under it; otherwise the reading is the head line, and
+// on a later reading of a card (`titleHanji`, the card title's Hanji) it names its own Hanji when
+// they differ and keeps its Tâi-lô in sight with the 台羅 switch off, since the reading is what sets
+// it apart.
+// `user` is the signed-in contributor, or null: 修改 edits their own attestation, else the earliest
+// (compile.js orders attestations by date); 我遮嘛按呢講 shows unless they already attest it.
+function readingSection(row, { title = null, user = null, titleHanji = null }) {
   const { attestations } = row;
-  const target = (user && attestations.find((a) => a.contributor_id === user.id)) ?? attestations[0] ?? null;
+  const own = user ? attestations.find((a) => a.contributor_id === user.id) : null;
+  const target = own ?? attestations[0] ?? null;
   const pick = (field) => unique(attestations.map((a) => a[field]));
   const tags = unique(attestations.flatMap((a) => a.tags));
   const accents = unique(attestations.flatMap((a) => a.accents.map((accent) => (accent === ACCENT_OTHER && a.place ? a.place : accent))));
@@ -115,33 +132,56 @@ function wordCard(row, { headword, user = null }) {
           'p',
           { class: 'card-credit', title: t('card.contributors') },
           h('span', { class: 'unseen' }, t('card.byline')),
-          contributorLinks(contributors),
+          creditLinks(attestations, contributors),
           editors.length > 0 ? [' · ', t('card.editors'), ...contributorLinks(editors)] : null,
           // an iTaigi word names its source after its contributors, as a link to iTaigi
           itaigiWord ? [' · ', h('a', { class: 'card-source', href: 'https://itaigi.tw/', rel: 'noopener' }, 'iTaigi')] : null,
         )
       : null;
   const tagList = tags.length > 0 ? h('nav', { class: 'card-tags', 'aria-label': t('field.tags') }, tags.map((name) => tagLink(name))) : null;
-  const readingLine = h('p', { class: 'card-readings' }, tlSpan(row), readings(row));
-  // the card's first line (the headword, or the readings on a word page) shares a row with the
-  // buttons, so a long word wraps before them instead of running under them
+  const later = titleHanji !== null;
+  const readingLine = h(
+    'p',
+    { class: 'card-readings' },
+    later && row.hanji !== titleHanji ? h('span', { class: 'reading-hanji' }, row.hanji) : null,
+    tlSpan(row, later ? { switchable: false } : {}),
+    readings(row),
+  );
+  // the head line (the headword, or the reading) shares a row with the buttons, so a long word
+  // wraps before them instead of running under them
   const route = wordRoute(row.hanji, row.tl);
-  const [first, second] = headword ? [h('a', { class: 'card-hanji', href: route }, wordTitle(row)), readingLine] : [readingLine, null];
+  const first = title ?? readingLine;
+  const second = title ? readingLine : null;
   return h(
-    'article',
-    { class: 'word-card' },
+    'section',
+    { class: 'card-reading' },
     h('div', { class: 'card-head' }, first, cardActions(row, route, target)),
     second,
     details.length > 0 ? h('dl', { class: 'card-details' }, details.flatMap(([label, value]) => [h('dt', {}, label), h('dd', {}, value)])) : null,
     tagList || byline ? h('footer', { class: 'card-foot' }, tagList, byline) : null,
+    own ? null : h('a', { class: 'card-attest', href: attestRoute(earliestLogin(row), row.key) }, t('card.attest')),
+  );
+}
+
+// One headword card: its readings (`group`, search.json rows sharing a headword), one section each,
+// then 加一个讀音. With `headword` the card leads with the word, linked to its own page (tag
+// pages); a word page already names it in the heading.
+function wordCard(group, { headword, user = null }) {
+  const [first] = group;
+  const title = headword ? h('a', { class: 'card-hanji', href: wordRoute(first.hanji, first.tl) }, wordTitle(first)) : null;
+  return h(
+    'article',
+    { class: 'word-card' },
+    group.map((row, i) => readingSection(row, { title: i === 0 ? title : null, user, titleHanji: i > 0 ? first.hanji : null })),
+    h('a', { class: 'card-add', href: addReadingRoute(earliestLogin(first), first.key) }, icon('plus'), t('card.addReading')),
   );
 }
 
 const CARD_PAGE_SIZE = 60;
 
-// Fills `list` with cards for `words` (in search.json's order: community words first),
-// CARD_PAGE_SIZE at a time, since one tag can hold a few thousand words: the next batch loads as
-// the reader scrolls near the end of the list.
+// Fills `list` with cards for `words` (headword groups, logic.js headwordGroups, in search.json's
+// order: community words first), CARD_PAGE_SIZE at a time, since one tag can hold a few thousand
+// words: the next batch loads as the reader scrolls near the end of the list.
 export function cardList(list, words, options) {
   if (words.length === 0) {
     list.replaceWith(h('p', { class: 'empty' }, t('data.empty')));
@@ -221,7 +261,7 @@ export function openWordTip({ hanji, tl }, link) {
   Promise.all([loadRows(), currentUser()])
     .then(([rows, user]) => {
       if (!tip.isConnected) return;
-      tip.replaceChildren(...wordsSpelled(rows, hanji, tl).map((row) => wordCard(row, { headword: true, user })));
+      tip.replaceChildren(...headwordGroups(wordsSpelled(rows, hanji, tl), rows).map((group) => wordCard(group, { headword: true, user })));
       place();
       tip.focus({ preventScroll: true });
     })

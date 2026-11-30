@@ -449,10 +449,10 @@ existing reading); the Worker reads that file from main in one more `Blobs` call
 `headword` (absent `join` → a new random ID; a joined file without a valid ID is refused). The
 commit message names the reading joined, or says the reading splits off, in words instead of 16 hex
 characters for the reviewer (D8); per commit, so a later edit on the same pull request cannot leave
-it stale. A row follows its earliest attestation's headword, so H3 must send `join` = the earliest
-attestation's path whenever the form attests an existing pair, and aim 仝一个詞目 / 家己一个詞目 at the
-earliest attestation (an attestation sent without `join` gets its own random ID, which the row
-ignores).
+it stale. A row follows its earliest attestation's headword, so 我遮嘛按呢講, 加一个讀音 and
+修改's 仝一个詞目 / 家己一个詞目 aim at the earliest attestation (the site's `earliestPath`), and the 詞目
+field shows only when editing it. 提交新詞 sends no `join` for a pair someone already holds: the new
+attestation gets its own random ID, which the row ignores (H3, 2026-11-30).
 
 **Provenance.** New entry field `provenance`: `""` (not said), `heard` (聽人講過), `coined` (家己創
 ê) — not `origin`, which collides with the HTTP `Origin` checks in greps and logs. A first-person
@@ -460,7 +460,7 @@ claim, so `scripts/validate.js` lets only the contributor change it (the `displa
 `validate.js:87-88`). Existing files get `""`.
 
 **我遮嘛按呢講.** A button on every reading opens the form prefilled with that reading's Hanji and
-Tâi-lô and `join` = its path, focused on accents; it posts the existing `/submit` (an attestation,
+Tâi-lô and `join` = its path, with accents, 這个講法 and 說明 only (maintainer 2026-11-30); it posts the existing `/submit` (an attestation,
 D10). One's own reading shows 修改 instead. Still a pull request and a maintainer merge (D8); each
 one counts against `CAP_PER_CONTRIBUTOR` (5 open, `worker/wrangler.jsonc:20`).
 
@@ -528,7 +528,7 @@ local callback URL on the App for `make worker-dev`.
 | H0 | `docs` | This section + project memory | Done 2026-11-30 |
 | H1 | — | Folded into H4 (maintainer 2026-11-30: H2 and H3 do not depend on it; the checks run at H4's start through `make worker-dev` and the normal sign-in, no Device Flow). Live checks, extending `scripts/graphql-check.js`: (1) the App creates a discussion with its installation token; (2) a real App user token, scoped via `/token/scoped`, runs `addDiscussionComment` — a community report says Discussions mutations can fail with "Resource not accessible by integration" for App user tokens; if so, stop and re-plan; (3) search finds the discussion by a 16-hex ID, including an all-digit ID, and how long the index lags; (4) what a comment author can do to the discussion; (5) Workers Rate Limiting binding on the Free plan | Moved to H4 |
 | H2 | `feat(schema)` | `lib/entry.js`: `headword` (after `tl`), `provenance` (after `note`), issue codes; `checkTree` shape; `scripts/validate.js` owner-only `provenance`; Worker: `join` read in `Blobs`, random ID otherwise, edits keep the headword unless the body joins or splits; `compile` / CSV / `search.json`; migration script for ~17,950 files. Callers: `scripts/import-batch.js` (a batch row gets its own random ID; several readings of one new headword in a batch stay out of scope), `scripts/mock-worker.js`, `site/logic.js` `formToRaw`, `test/fixtures.js`, `test/entry.test.js`, `test/worker.test.js`, `test/scripts.test.js`; CSV `headword` is the last column. New issue codes (`not_headword_id`, `join_and_split`) fall to `issue.other` on the site until H3 sends `join` / `split` and adds their strings. Deploy: `gh pr list` shows no open `submit/` pull request right before the push and again right before `npm --prefix worker run deploy` (an old-Worker pull request stays green but would break main and the Pages build when merged; close and resubmit it); keep the push-to-deploy window short; `scripts/migrate-headword.js` stays until then as the one-command repair | Done 2026-11-30 |
-| H3 | `feat(site)` | Headword cards: `site/cards.js` groups rows by `headword` after search ranking — a group sits where its best-ranked reading sits, the 60-card paging (`cards.js:140`) counts groups; `wordsSpelled` (`site/app.js:63`, `cards.js:224`), `site/search-box.js`, `site/mine-page.js:27,103` (rebuilds entries from rows), `scripts/stats.js` and `scripts/tag-map.js:41` (count readings or headwords — stays readings), `test/cards.test.js`. Form: 我遮嘛按呢講, 加一个讀音, 仝一个詞目 search, 家己一个詞目, provenance choice; `join` survives the sign-in round trip (`site/form.js` `saveDraft` / `takeDraft`, `site/logic.js:219` `parseRoute`, `site/submit-page.js:170`) | Pending |
+| H3 | `feat(site)` | Headword cards: `site/cards.js` groups rows by `headword` after search ranking — a group sits where its best-ranked reading sits, the 60-card paging (`cards.js:140`) counts groups; `wordsSpelled` (`site/app.js:63`, `cards.js:224`), `site/search-box.js`, `site/mine-page.js:27,103` (rebuilds entries from rows), `scripts/stats.js` and `scripts/tag-map.js:41` (count readings or headwords — stays readings), `test/cards.test.js`. Form: 我遮嘛按呢講, 加一个讀音, 仝一个詞目 search, 家己一个詞目, provenance choice; `join` survives the sign-in round trip (`site/form.js` `saveDraft` / `takeDraft`, `site/logic.js:219` `parseRoute`, `site/submit-page.js:170`) | Done 2026-11-30 — maintainer UI choices: one card per headword with readings stacked, 我遮嘛按呢講 as a text button, its form = accents + 這个講法 + 說明, provenance as two exclusive pills; routes `#/attest/<login>/<key>`, `#/add/<login>/<key>`; drafts keyed per page |
 | H4 | `feat(worker)` | First H1's live checks (stop and re-plan if a scoped App user token cannot comment); then scoped encrypted user-token cookie, revoke on sign-out, `GET /discussion`, `POST /comment`, cache, rate limit, `reauth`; `fetch(request, env, ctx)`; `test/fake-github.js` answers the new operations; call counts tested as in § Worker budget. Docs made true again: roadmap Architecture (user token dropped) and Phase 2, `worker/src/github.js:3-4`, `worker/src/index.js:78` | Pending |
 | H5 | `feat(site)` | Discussion panel on the headword card: closed by default, loads on open (fetch without credentials for reads), write when signed in, comment kept across `reauth` | Pending |
 | H6 | `feat(worker)` + `feat(site)` | 提問 page: list, ask (also offered when a search finds nothing), answers shown as on the headword panel; maintainer step: Q&A category 提問 | Pending |

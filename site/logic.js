@@ -2,6 +2,7 @@ import {
   ACCENT_OTHER,
   credit,
   entryKey,
+  entryPath,
   fromItaigi,
   LOGIN_RE,
   MAX_WORDS,
@@ -130,6 +131,37 @@ export function wordsByContributor(rows, name) {
   );
 }
 
+// A row's headword ID: search.json leaves it out when it is the row's own key (scripts/compile.js).
+export const headwordOf = (row) => row.headword ?? row.key;
+
+// Every headword's readings, in search.json order, for one rows array (built once per array).
+const readingsIndex = new WeakMap();
+export function readingsByHeadword(rows) {
+  let index = readingsIndex.get(rows);
+  if (!index) {
+    index = Map.groupBy(rows, headwordOf);
+    readingsIndex.set(rows, index);
+  }
+  return index;
+}
+
+// The picked rows as headwords: each picked row brings every reading of its headword (from `rows`,
+// all of them), and a headword sits where its first picked reading sits; [[row, …], …].
+export function headwordGroups(picked, rows) {
+  const index = readingsByHeadword(rows);
+  const groups = new Map();
+  for (const row of picked) {
+    const id = headwordOf(row);
+    if (!groups.has(id)) groups.set(id, index.get(id));
+  }
+  return [...groups.values()];
+}
+
+// The file of a row's earliest attestation (compile.js orders them by date): the row follows its
+// headword, so a join or a split aims at it (roadmap § Headwords).
+export const earliestLogin = (row) => row.attestations[0].contributor;
+export const earliestPath = (row) => entryPath(earliestLogin(row), row.key);
+
 // The word spelled (hanji, tl), for its card page, among indexed rows: matched by the key's
 // normalization, so a link written with other spacing or case still finds it.
 export function wordsSpelled(rows, hanji, tl) {
@@ -206,8 +238,13 @@ export function tagCircles(counts, width, height, { fill = 0.55, gap = 6, minRad
 export const tagRoute = (tag) => `#/tag/${encodeURIComponent(tag)}`;
 export const contributorRoute = (name) => `#/contributor/${encodeURIComponent(name)}`;
 export const wordRoute = (hanji, tl) => `#/word/${encodeURIComponent(hanji)}/${encodeURIComponent(tl)}`;
-// the 修改 page of any community entry, by its file (entries/<login>/<key>.json)
+// the 修改 page of any community entry, by its file (entries/<login>/<key>.json); 我遮嘛按呢講 (an
+// attestation of that reading) and 加一个讀音 (a new reading of its headword) name the file the
+// same way
 export const editRoute = (login, key) => `#/edit/${login}/${key}`;
+export const attestRoute = (login, key) => `#/attest/${login}/${key}`;
+export const addReadingRoute = (login, key) => `#/add/${login}/${key}`;
+const FILE_ROUTE_RE = /^#\/(edit|attest|add)\/([^/]+)\/([0-9a-f]{16})$/;
 
 // A word as one line, "Hanji Tâi-lô" (either may be empty), as 複製詞目 copies it and the form names it.
 export const wordLabel = ({ hanji, tl }) => [hanji, tl].filter(Boolean).join(' ');
@@ -219,8 +256,8 @@ export function parseRoute(hash) {
   if (hash === '#/submit') return { page: 'submit' };
   if (hash === '#/search') return { page: 'search' };
   if (hash === '#/mine') return { page: 'mine' };
-  const edit = /^#\/edit\/([^/]+)\/([0-9a-f]{16})$/.exec(hash);
-  if (edit && LOGIN_RE.test(edit[1])) return { page: 'edit', login: edit[1], key: edit[2] };
+  const file = FILE_ROUTE_RE.exec(hash);
+  if (file && LOGIN_RE.test(file[2])) return { page: file[1], login: file[2], key: file[3] };
   const parts = hash.split('/');
   try {
     if (parts[0] === '#' && parts[1] === 'tag' && parts.length === 3 && parts[2] !== '') {

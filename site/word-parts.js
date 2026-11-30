@@ -6,8 +6,8 @@ import { t, tagLabel } from './strings.js';
 // the search results and the homepage.
 
 // A word's Tâi-lô: hidden with the 台羅 switch (class tl), unless the word has no Hanji, when it is
-// the word itself.
-export const tlSpan = (row) => h('span', { class: row.hanji ? 'result-tl tl' : 'result-tl' }, row.tl);
+// the word itself, or `switchable` is false (a card's later reading, which its Tâi-lô sets apart).
+export const tlSpan = (row, { switchable = Boolean(row.hanji) } = {}) => h('span', { class: switchable ? 'result-tl tl' : 'result-tl' }, row.tl);
 
 // Pe̍h-ōe-jī (only where it differs) and 方音符號, which the sidebar's 選單顯示 switches hide
 // through <html data-poj / data-tps>.
