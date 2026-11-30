@@ -3,10 +3,13 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { credit, fromItaigi } from '../lib/entry.js';
 import { foldSearch } from '../site/logic.js';
-import { checkTree } from './check-tree.js';
+import { packOfficialRow } from '../lib/official.js';
+import { checkOfficial, checkTree } from './check-tree.js';
 
-// Compiles entries/ into dist/dictionary.csv and dist/search.json, one row per (Hanji, Tâi-lô)
-// key listing every attesting contributor and the headword the row belongs to.
+// Compiles entries/ and official/ into the site's rows, one per (Hanji, Tâi-lô) key listing every
+// attesting contributor and the headword the row belongs to: dist/search.json (every row with an
+// attestation), dist/official.json (official readings no one has attested) and dist/dictionary.csv
+// (community data only, CC0).
 
 // headword last, so a reader that counts columns keeps working
 const CSV_HEADER = 'key,hanji,tl,accents,tags,place,meaning,examples,note,contributors,headword';
@@ -30,17 +33,44 @@ export function groupEntries(checked) {
     const attestations = entries.map(({ hanji, tl, headword, ...attestation }) => attestation);
     rows.push({ key, hanji: entries[0].hanji, tl: entries[0].tl, headword: entries[0].headword, attestations });
   }
-  // community words first (maintainer 2026-11-28: 「社群詞優先，再照台羅字母」), then by case- and
-  // tone-free Tâi-lô, words starting with a letter before those starting with punctuation or Hanji
+  return orderRows(rows);
+}
+
+// Community words first (maintainer 2026-11-28: 「社群詞優先，再照台羅字母」), then iTaigi's, then
+// official readings no one has attested; each by case- and tone-free Tâi-lô, words starting with a
+// letter before those starting with punctuation or Hanji.
+function orderRows(rows) {
+  const tier = (row) => (row.attestations.length === 0 ? 2 : row.attestations.every(fromItaigi) ? 1 : 0);
   const order = new Map(rows.map((row) => {
     const folded = foldSearch(row.tl);
-    return [row, [row.attestations.every(fromItaigi) ? 1 : 0, /^[a-z]/.test(folded) ? 0 : 1, folded]];
+    return [row, [tier(row), /^[a-z]/.test(folded) ? 0 : 1, folded]];
   }));
   rows.sort((a, b) => {
     const [x, y] = [order.get(a), order.get(b)];
     return x[0] - y[0] || x[1] - y[1] || compare(x[2], y[2]) || compare(a.hanji, b.hanji) || compare(a.key, b.key);
   });
   return rows;
+}
+
+// Community rows plus the official readings (official/*.jsonl): a reading lends a row of its key
+// its spelling, its headword (it outranks every attestation's) and `official` { sources, accents };
+// a reading no one attests becomes a row of its own with no attestations.
+// A row whose contributed spelling differs (case, spaces) keeps it in `spelled`, so 修改 starts from
+// the entry as written (site/mine-page.js).
+export function withOfficial(rows, readings) {
+  const merged = rows.map((row) => ({ ...row }));
+  const index = new Map(merged.map((row) => [row.key, row]));
+  for (const { key, hanji, tl, headword, sources, accents } of readings) {
+    const official = { sources, accents };
+    const row = index.get(key);
+    if (!row) {
+      merged.push({ key, hanji, tl, headword, official, attestations: [] });
+      continue;
+    }
+    const spelled = row.hanji === hanji && row.tl === tl ? {} : { spelled: { hanji: row.hanji, tl: row.tl } };
+    Object.assign(row, { hanji, tl, headword, official, ...spelled });
+  }
+  return orderRows(merged);
 }
 
 const unique = (values) => [...new Set(values.filter((v) => v !== ''))];
@@ -81,23 +111,29 @@ export function searchRow({ headword, ...row }, romanize) {
   return { ...row, ...(headword !== row.key && { headword }), ...romanize?.(row.tl) };
 }
 
-// Writes dist/dictionary.csv and dist/search.json; returns false (after logging) on invalid entries.
+// Writes dist/dictionary.csv, dist/search.json and dist/official.json; returns false (after logging)
+// on invalid entries or official readings.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
 // command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule.
 export async function compile(root, { romanize } = {}) {
-  const { checked, errors, count } = await checkTree(root);
-  if (errors.length > 0) {
-    for (const e of errors) console.error(e);
-    console.error(`compile: ${errors.length} errors in entries/; run npm run validate`);
+  const [{ checked, errors, count }, official] = await Promise.all([checkTree(root), checkOfficial(root)]);
+  const problems = [...errors, ...official.errors];
+  if (problems.length > 0) {
+    for (const e of problems) console.error(e);
+    console.error(`compile: ${problems.length} errors in entries/ or official/; run npm run validate`);
     return false;
   }
-  const rows = groupEntries(checked);
+  const community = groupEntries(checked);
+  const rows = withOfficial(community, official.readings);
   const outDir = join(root, 'dist');
   await mkdir(outDir, { recursive: true });
-  await writeFile(join(outDir, 'dictionary.csv'), toCsv(rows));
-  const searchRows = rows.map((row) => searchRow(row, romanize));
-  await writeFile(join(outDir, 'search.json'), `${JSON.stringify(searchRows)}\n`);
-  console.log(`compile: ${count} entry files → ${rows.length} rows in dist/`);
+  await writeFile(join(outDir, 'dictionary.csv'), toCsv(community));
+  const attested = rows.filter((row) => row.attestations.length > 0).map((row) => searchRow(row, romanize));
+  // packed (lib/official.js); the site unpacks them (site/data.js)
+  const unattested = rows.filter((row) => row.attestations.length === 0).map((row) => packOfficialRow({ ...row, ...romanize?.(row.tl) }));
+  await writeFile(join(outDir, 'search.json'), `${JSON.stringify(attested)}\n`);
+  await writeFile(join(outDir, 'official.json'), `${JSON.stringify(unattested)}\n`);
+  console.log(`compile: ${count} entry files + ${official.readings.length} official readings → ${attested.length} + ${unattested.length} rows in dist/`);
   return true;
 }
 

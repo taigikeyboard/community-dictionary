@@ -98,9 +98,9 @@ test('a headword card holds each reading with its own 我遮嘛按呢講, then �
   // one card title for the headword; each reading on its own line
   assert.equal(all('card-hanji').length, 1);
   assert.deepEqual(all('card-readings').map((el) => el.textContent), ['tshuaih', 'tshaih']);
-  // 我遮嘛按呢講 aims at each reading's earliest attestation; 加一个讀音 at the first reading's
-  assert.deepEqual(linksTo('#/attest/'), [`#/attest/octocat/${KEY}`, `#/attest/someone/${'b'.repeat(16)}`]);
-  assert.deepEqual(linksTo('#/add/'), [`#/add/octocat/${KEY}`]);
+  // 我遮嘛按呢講 names each reading by its key; 加一个讀音 the first reading
+  assert.deepEqual(linksTo('#/attest/'), [`#/attest/${KEY}`, `#/attest/${'b'.repeat(16)}`]);
+  assert.deepEqual(linksTo('#/add/'), [`#/add/${KEY}`]);
   // the byline says how its contributor knows the word, when they said
   assert.match(all('card-credit')[0].textContent, /octocat（聽人講過）/);
   assert.doesNotMatch(all('card-credit')[1].textContent, /（/);
@@ -120,4 +120,19 @@ test('one’s own reading offers 修改 instead of 我遮嘛按呢講', () => {
   const { linksTo } = renderCard({ key: KEY, hanji: '八', tl: 'pueh', attestations: [attestation({})] }, { id: 583231, login: 'octocat' });
   assert.deepEqual(linksTo('#/attest/'), []);
   assert.deepEqual(linksTo('#/edit/'), [`#/edit/octocat/${KEY}`]);
+});
+
+test('an official reading shows its accents and source apart, with no 修改 and no byline', () => {
+  const official = { sources: [{ source: 'kautian', id: '49' }, { source: 'stti', id: '100001-1' }], accents: ['鹿港偏泉腔'] };
+  const alone = { key: KEY, hanji: '八', tl: 'pueh', headword: 'f'.repeat(16), official, attestations: [] };
+  const attested = { key: 'b'.repeat(16), hanji: '八', tl: 'peh', headword: 'f'.repeat(16), official: { ...official, accents: [] }, attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
+  const { all, linksTo } = renderCard([alone, attested]);
+  assert.equal(all('card-official').length, 2);
+  assert.match(all('card-official')[0].textContent, /鹿港偏泉腔/);
+  assert.match(all('card-official-source')[0].textContent, /來源：教育部臺灣台語常用詞辭典 CC BY-ND 3.0 TW、學科術語辭典 CC BY-ND 3.0 TW/);
+  assert.deepEqual(linksTo('https://sutian'), ['https://sutian.moe.edu.tw/zh-hant/su/49/', 'https://sutian.moe.edu.tw/zh-hant/su/49/']);
+  // the attested reading keeps its contributor's byline and 修改; the official one has neither
+  assert.equal(all('card-credit').length, 1);
+  assert.deepEqual(linksTo('#/edit/'), [`#/edit/someone/${'b'.repeat(16)}`]);
+  assert.deepEqual(linksTo('#/attest/'), [`#/attest/${KEY}`, `#/attest/${'b'.repeat(16)}`]);
 });

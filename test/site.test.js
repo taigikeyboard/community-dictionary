@@ -9,7 +9,7 @@ import {
   contributorRoute,
   editRoute,
   duplicateStatus,
-  earliestPath,
+  joinTarget,
   findExisting,
   foldSearch,
   formToRaw,
@@ -26,8 +26,11 @@ import {
   wordRoute,
   wordsByContributor,
   wordsSpelled,
+  officialSources,
   wordsWithTag,
 } from '../site/logic.js';
+import { entryKey } from '../lib/entry.js';
+import { OFFICIAL_SOURCES } from '../lib/official.js';
 import { describeIssues, setLanguage, STRINGS, tagLabel, t } from '../site/strings.js';
 import { accentEntry, KEY } from './fixtures.js';
 
@@ -80,6 +83,13 @@ test('duplicateStatus: new, attested by others, mine', async () => {
   const attested = await duplicateStatus(rows, '八', 'Pueh');
   assert.deepEqual([attested.status, attested.contributors], ['attested', ['octocat']]);
   assert.equal((await duplicateStatus(rows, '八', 'pueh', 583231)).status, 'mine');
+  // a pair only an official dictionary lists, named by its sources
+  const key = await entryKey('九', 'káu');
+  const official = { key, hanji: '九', tl: 'káu', official: { sources: [{ source: 'kautian', id: '41' }], accents: [] }, attestations: [] };
+  const listed = await duplicateStatus([...rows, official], '九', 'káu');
+  assert.equal(listed.status, 'official');
+  const { name, licence, licenceUrl } = OFFICIAL_SOURCES.kautian;
+  assert.deepEqual(officialSources(listed.row), [{ name, licence, licenceUrl, href: 'https://sutian.moe.edu.tw/zh-hant/su/41/' }]);
 });
 
 test('findExisting: exact pair first, both fields searched', () => {
@@ -162,7 +172,9 @@ test('headwordGroups: a picked reading brings its headword’s other readings, p
   // a picked later reading pulls in the headword's first one; a headword is listed once
   assert.deepEqual(keys(headwordGroups([rows[2], rows[1], rows[0]], rows)), [['c3'], ['a1', 'b2', 'd4']]);
   assert.deepEqual(keys(headwordGroups([], rows)), []);
-  assert.equal(earliestPath(rows[1]), 'entries/octocat/b2.json');
+  assert.equal(joinTarget(rows[1]), 'entries/octocat/b2.json');
+  // an official row follows its official reading
+  assert.equal(joinTarget({ ...rows[1], official: { sources: [], accents: [] } }), 'official/b2');
 });
 
 test('a display name credits the word; the login page still lists it', () => {
@@ -176,8 +188,9 @@ test('routes: tag and word pages round-trip, anything else is the homepage', () 
   assert.deepEqual(parseRoute('#/search'), { page: 'search' });
   assert.deepEqual(parseRoute('#/mine'), { page: 'mine' });
   assert.deepEqual(parseRoute(editRoute('octocat', KEY)), { page: 'edit', login: 'octocat', key: KEY });
-  assert.deepEqual(parseRoute(attestRoute('octocat', KEY)), { page: 'attest', login: 'octocat', key: KEY });
-  assert.deepEqual(parseRoute(addReadingRoute('octocat', KEY)), { page: 'add', login: 'octocat', key: KEY });
+  assert.deepEqual(parseRoute(attestRoute(KEY)), { page: 'attest', key: KEY });
+  assert.deepEqual(parseRoute(addReadingRoute(KEY)), { page: 'add', key: KEY });
+
   for (const hash of ['#/attest/-bad-/0123456789abcdef', '#/add/octocat/xyz', '#/attest/octocat']) assert.deepEqual(parseRoute(hash), { page: 'home' });
   // only a login and a 16-hex key make an edit route
   for (const hash of ['#/edit/octocat/xyz', '#/edit/-bad-/0123456789abcdef', '#/edit/../0123456789abcdef']) assert.deepEqual(parseRoute(hash), { page: 'home' });

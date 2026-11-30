@@ -59,6 +59,9 @@ for (const login of readdirSync(entriesDir)) {
     gh.branches.get('main').set(`entries/${login}/${file}`, readFileSync(join(entriesDir, login, file), 'utf8'));
   }
 }
+// the official readings too, so a join onto an official headword reads its shard
+const officialDir = fileURLToPath(new URL('../official', import.meta.url));
+for (const file of readdirSync(officialDir)) gh.branches.get('main').set(`official/${file}`, readFileSync(join(officialDir, file), 'utf8'));
 for (const word of FAKE_WORDS) {
   const key = await entryKey(word.hanji, word.tl);
   const entry = {

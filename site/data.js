@@ -1,3 +1,4 @@
+import { unpackOfficialRow } from '../lib/official.js';
 import { indexRows } from './logic.js';
 
 // The site's data files (built into dist/ by scripts/build-site.js), each fetched once and cached.
@@ -23,10 +24,14 @@ function cachedJson(path) {
 export const loadTagMap = cachedJson('tag-map.json');
 export const loadStats = cachedJson('stats.json');
 const loadSearch = cachedJson('search.json');
+// official readings no one has attested yet, packed (lib/official.js)
+const loadOfficial = cachedJson('official.json');
 
-// Every word (community and iTaigi alike) with its search index (logic.js indexRows), built once
-// from the first load.
+// Every word (community, iTaigi and official alike) with its search index (logic.js indexRows),
+// built once both files are in, so cards never grow after they are drawn (roadmap § Official base
+// words: two files fetched in parallel).
 export const loadRows = (() => {
   let index = null;
-  return () => loadSearch().then((rows) => (index ??= indexRows(rows)));
+  return () =>
+    Promise.all([loadSearch(), loadOfficial()]).then(([rows, official]) => (index ??= indexRows([...rows, ...official.map(unpackOfficialRow)])));
 })();

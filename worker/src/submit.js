@@ -1,4 +1,5 @@
 import { entryKey, entryPath, isHeadwordId, issue, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEntry, serializeEntry } from '../../lib/entry.js';
+import { findReading, readingKey, shardPath } from '../../lib/official.js';
 import { api, GitHubError, graphql, installationToken } from './github.js';
 
 // New and edit submissions (any entry may be edited, D11), and the contributor's own open ones:
@@ -265,11 +266,29 @@ export async function readEntry(repo, oid, path) {
   return JSON.parse(text);
 }
 
+// A reading a join or a discussion names (roadmap § Official base words): an entry file, or an
+// official reading (lib/official.js readingPath). Edits name entry files only (entryLocation).
+export function checkReadingPath(path, field) {
+  if (readingKey(path) === null) entryLocation(path, field);
+}
+
+// The reading at `path` (checkReadingPath) in commit `oid`, or a 404: an official one from its
+// shard, one Blobs call either way.
+export async function readReading(repo, oid, path) {
+  const key = readingKey(path);
+  if (key === null) return readEntry(repo, oid, path);
+  const [text] = await repo.blobs([`${oid}:${shardPath(key)}`], 'text');
+  const reading = text === null ? null : findReading(text, key);
+  if (!reading) throw new SubmitError(404, 'not_found');
+  return reading;
+}
+
 // The form's headword choice, checked before GitHub is called: `join` names a reading (an entry
-// path) whose headword to take, `split` asks for a new one (a new word always gets one); never both.
+// file or an official reading) whose headword to take, `split` asks for a new one (a new word
+// always gets one); never both.
 function checkHeadwordChoice(body) {
   if (body.join === undefined) return;
-  entryLocation(body.join, 'join');
+  checkReadingPath(body.join, 'join');
   if (body.split === true) throw new SubmitError(400, 'invalid', { issues: [issue('join', 'join_and_split')] });
 }
 
@@ -277,7 +296,7 @@ function checkHeadwordChoice(body) {
 // reading, never an ID, so the Worker reads its headword. One Blobs call, only when the form joins.
 async function joinedReading(repo, base, join) {
   if (join === undefined) return null;
-  const reading = await readEntry(repo, base.oid, join);
+  const reading = await readReading(repo, base.oid, join);
   if (!isHeadwordId(reading.headword)) throw new SubmitError(400, 'invalid', { issues: [issue('join', 'not_headword_id')] });
   return reading;
 }

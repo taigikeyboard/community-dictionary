@@ -1,7 +1,7 @@
 import { COMMENT_LIMIT, QUESTION_TITLE_LIMIT, taiwanDate } from '../lib/entry.js';
 import { postComment, readDiscussion, signIn, submitErrorText, WorkerError } from './account.js';
 import { h } from './dom.js';
-import { earliestPath, headwordOf, wordLabel } from './logic.js';
+import { headwordOf, joinTarget, wordLabel } from './logic.js';
 import { t } from './strings.js';
 
 // A headword's discussion under its card on the word page (roadmap § Headwords, Discussion): a box
@@ -85,7 +85,7 @@ export function commentBox(draftId, user, post, { placeholder = t('discuss.place
   return form;
 }
 
-// `group`: the headword's readings (search.json rows); its first reading's earliest attestation
+// `group`: the headword's readings (search.json rows); its first reading (logic.js joinTarget)
 // titles the discussion when the first comment creates it. `user`: the session, or null. `named`:
 // the word page holds several headwords, so the heading names this one.
 export function discussionSection(group, user, { named = false } = {}) {
@@ -101,7 +101,7 @@ export function discussionSection(group, user, { named = false } = {}) {
     onGitHub.hidden = false;
   };
   const post = async ({ text }) => {
-    const result = await postComment({ headword, body: text, ...(discussionId ? { discussion: discussionId } : { path: earliestPath(group[0]) }) });
+    const result = await postComment({ headword, body: text, ...(discussionId ? { discussion: discussionId } : { path: joinTarget(group[0]) }) });
     showDiscussion(result.discussion);
     list.append(commentItem(result.comment));
     note.hidden = true;

@@ -10,6 +10,7 @@ import {
   normalizeTl,
   prepareEntry,
 } from '../lib/entry.js';
+import { OFFICIAL_SOURCES, readingPath } from '../lib/official.js';
 import { describeIssues, t } from './strings.js';
 import { TAG_NAMES, TAGS } from './tags.js';
 
@@ -48,12 +49,15 @@ const foldReading = (text) => `-${foldSearch(text.replaceAll('/', ' '))}`;
 export function indexRows(rows) {
   return rows.map((row) => {
     const folded = foldReading(row.tl);
+    const whole = compact(folded);
     return {
       ...row,
       // the (Hanji, Tâi-lô) pair normalized as the key is, for a word page's lookup
       pair: pairKey(row.hanji, row.tl),
-      variants: row.tl.split('/').map((variant) => compact(foldReading(variant))),
-      folded: compact(folded),
+      // a reading without "/" is its own one variant (index 85 → 61 ms over 54k rows, Node, review
+      // 2026-12-01)
+      variants: row.tl.includes('/') ? row.tl.split('/').map((variant) => compact(foldReading(variant))) : [whole],
+      folded: whole,
       tails: syllableTails(folded),
     };
   });
@@ -157,10 +161,18 @@ export function headwordGroups(picked, rows) {
   return [...groups.values()];
 }
 
-// The file of a row's earliest attestation (compile.js orders them by date): the row follows its
-// headword, so a join or a split aims at it (roadmap § Headwords).
-export const earliestLogin = (row) => row.attestations[0].contributor;
-export const earliestPath = (row) => entryPath(earliestLogin(row), row.key);
+// An official row's sources as a card credits them: { name, licence, licenceUrl, href }; [] for
+// other rows.
+export const officialSources = (row) =>
+  row.official?.sources.map(({ source, id }) => {
+    const { name, licence, licenceUrl, page } = OFFICIAL_SOURCES[source];
+    return { name, licence, licenceUrl, href: page(id) };
+  }) ?? [];
+
+// The reading a join or a discussion names for a row (roadmap § Headwords, § Official base words):
+// an official row follows its official reading's headword, so `official/<key>`; any other row
+// follows its earliest attestation (compile.js orders them by date), so that entry's file.
+export const joinTarget = (row) => (row.official ? readingPath(row.key) : entryPath(row.attestations[0].contributor, row.key));
 
 // The word spelled (hanji, tl), for its card page, among indexed rows: matched by the key's
 // normalization, so a link written with other spacing or case still finds it.
@@ -239,12 +251,13 @@ export const tagRoute = (tag) => `#/tag/${encodeURIComponent(tag)}`;
 export const contributorRoute = (name) => `#/contributor/${encodeURIComponent(name)}`;
 export const wordRoute = (hanji, tl) => `#/word/${encodeURIComponent(hanji)}/${encodeURIComponent(tl)}`;
 // the 修改 page of any community entry, by its file (entries/<login>/<key>.json); 我遮嘛按呢講 (an
-// attestation of that reading) and 加一个讀音 (a new reading of its headword) name the file the
-// same way
+// attestation of a reading) and 加一个讀音 (a new reading of its headword) by the reading's key,
+// which official readings have too
 export const editRoute = (login, key) => `#/edit/${login}/${key}`;
-export const attestRoute = (login, key) => `#/attest/${login}/${key}`;
-export const addReadingRoute = (login, key) => `#/add/${login}/${key}`;
-const FILE_ROUTE_RE = /^#\/(edit|attest|add)\/([^/]+)\/([0-9a-f]{16})$/;
+export const attestRoute = (key) => `#/attest/${key}`;
+export const addReadingRoute = (key) => `#/add/${key}`;
+const EDIT_ROUTE_RE = /^#\/edit\/([^/]+)\/([0-9a-f]{16})$/;
+const READING_ROUTE_RE = /^#\/(attest|add)\/([0-9a-f]{16})$/;
 // 問問題: the list and ask box, with the box's title prefilled from `ask` (the 揣詞 page's query), and
 // one question by its discussion number
 export function questionsRoute(ask = '') {
@@ -270,8 +283,10 @@ export function parseRoute(hash) {
   }
   const question = QUESTION_ROUTE_RE.exec(hash);
   if (question) return { page: 'question', number: Number(question[1]) };
-  const file = FILE_ROUTE_RE.exec(hash);
-  if (file && LOGIN_RE.test(file[2])) return { page: file[1], login: file[2], key: file[3] };
+  const reading = READING_ROUTE_RE.exec(hash);
+  if (reading) return { page: reading[1], key: reading[2] };
+  const edit = EDIT_ROUTE_RE.exec(hash);
+  if (edit && LOGIN_RE.test(edit[1])) return { page: 'edit', login: edit[1], key: edit[2] };
   const parts = hash.split('/');
   try {
     if (parts[0] === '#' && parts[1] === 'tag' && parts.length === 3 && parts[2] !== '') {
@@ -372,11 +387,13 @@ export async function checkBatch(shared, words, identity = PLACEHOLDER_IDENTITY)
   return { entries, errors };
 }
 
-// D10 on the form: one's own pair is refused; another contributor's pair is an attestation.
+// D10 on the form: one's own pair is refused; another contributor's pair is an attestation, and so
+// is a pair only an official dictionary lists (`official`, its sources).
 export async function duplicateStatus(rows, hanji, tl, contributorId) {
   const key = await entryKey(hanji, tl);
   const row = rows.find((r) => r.key === key);
   if (!row) return { status: 'new', key };
+  if (row.attestations.length === 0) return { status: 'official', key, row };
   if (contributorId && row.attestations.some((a) => a.contributor_id === contributorId)) {
     return { status: 'mine', key, row };
   }

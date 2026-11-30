@@ -1,6 +1,6 @@
 import { COMMENT_LIMIT, isHeadwordId, issue, prepareComment, prepareQuestion, QUESTION_NUMBER_RE } from '../../lib/entry.js';
 import { GitHubError, graphql, installationToken } from './github.js';
-import { entryLocation, readEntry, Repo, safeLabel, SubmitError } from './submit.js';
+import { checkReadingPath, readReading, Repo, safeLabel, SubmitError } from './submit.js';
 
 // A headword's discussion (roadmap § Headwords, Discussion): one GitHub Discussion per headword in
 // the category DISCUSSION_CATEGORY, created by the App (installation token) with the title
@@ -144,10 +144,10 @@ async function targetDiscussion(env, token, headword, { id, path }, proveUser) {
   }
   const [oldest] = await findDiscussions(env, token, headword);
   if (oldest) return oldest;
-  entryLocation(path, 'path');
+  checkReadingPath(path, 'path');
   await proveUser();
   const repo = new Repo(env, token);
-  const reading = await readEntry(repo, repo.base, path);
+  const reading = await readReading(repo, repo.base, path);
   if (reading.headword !== headword) throw new SubmitError(400, 'invalid', { issues: [issue('path', 'not_headword_id')] });
   const label = safeLabel(reading);
   return createDiscussion(repo, env.DISCUSSION_CATEGORY, {

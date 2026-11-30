@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { entryKey } from '../lib/entry.js';
-import { checkShard, officialHeadword, serializeReading, shardPath } from '../lib/official.js';
+import { checkShard, findReading, officialHeadword, serializeReading, shardPath } from '../lib/official.js';
 import { checkOfficial } from '../scripts/check-tree.js';
 import { countErrors, gitBlobSha, kautianReadings, mergeReadings, pairWords, readOdsSheets, sttiReadings, taigitvReadings } from '../scripts/import-official.js';
 
@@ -155,4 +155,12 @@ test('checkOfficial: stray files and directories', async (t) => {
 test('countErrors flags a count more than 10% from the last import', () => {
   assert.deepEqual(countErrors({ a: 100, b: 100 }, { a: 111, b: 90, c: 5 }), ['a: 111 rows, last import had 100']);
   assert.deepEqual(countErrors(undefined, { a: 1 }), []);
+});
+
+test('findReading picks a line by its whole key, first, middle or last without a newline', () => {
+  const line = (key) => `{"key":"${key}","x":1}`;
+  const text = [line('aa'), line('ab'), line('b')].join('\n');
+  // the Worker's lookup relies on a snapshot line starting with its key
+  assert.match(serializeReading({ accents: [], key: 'aa', hanji: '', tl: 'a' }), /^\{"key":"aa",/);
+  assert.deepEqual(['aa', 'ab', 'b', 'a', 'c'].map((key) => findReading(text, key)?.key ?? null), ['aa', 'ab', 'b', null, null]);
 });

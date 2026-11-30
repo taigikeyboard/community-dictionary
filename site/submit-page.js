@@ -23,7 +23,7 @@ import {
   WORD_LIST,
   wordValues,
 } from './form.js';
-import { checkBatch, duplicateStatus, earliestPath, headwordOf, readingsByHeadword, searchRows, wordLabel } from './logic.js';
+import { checkBatch, duplicateStatus, headwordOf, joinTarget, officialSources, readingsByHeadword, searchRows, wordLabel } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { matchesPopover } from './search-box.js';
 import { listJoin, sentenceJoin, t, tParts } from './strings.js';
@@ -50,7 +50,7 @@ const submitTips = () => {
 const entryDraft = (entry) => ({ ...entry, words: [{ hanji: entry.hanji, tl: entry.tl }] });
 
 // 修改's 詞目 field, for the earliest attestation of a reading only (the row follows its headword,
-// roadmap § Headwords): the headword's other readings, a search for a reading to join, and
+// roadmap § Headwords), and never on an official reading's row (it follows the official headword): the headword's other readings, a search for a reading to join, and
 // 家己一个詞目 (split) when there are other readings. `choice()` → { join } / { split: true } / {}.
 function headwordField(rows, row) {
   let join = null;
@@ -95,7 +95,7 @@ function headwordField(rows, row) {
     chosen,
     split,
   );
-  const choice = () => (join ? { join: earliestPath(join) } : splitBox?.checked ? { split: true } : {});
+  const choice = () => (join ? { join: joinTarget(join) } : splitBox?.checked ? { split: true } : {});
   return { element, choice };
 }
 
@@ -104,10 +104,10 @@ function headwordField(rows, row) {
 // form.
 export function renderSubmit({ edit = null, attest = null, add = null } = {}) {
   const draft = edit ? entryDraft(edit.entry) : takeDraft(location.hash);
-  // the reading whose headword the submission joins (我遮嘛按呢講 joins its own), by its earliest
-  // attestation (roadmap § Headwords)
+  // the reading whose headword the submission joins (我遮嘛按呢講 joins its own): its official
+  // reading, else its earliest attestation (roadmap § Headwords)
   const joinRow = attest ?? add;
-  const joinPath = joinRow ? earliestPath(joinRow) : null;
+  const joinPath = joinRow ? joinTarget(joinRow) : null;
   const notice = h('p', { class: 'form-notice', role: 'status', hidden: true });
   const say = (text) => {
     notice.textContent = text;
@@ -138,7 +138,7 @@ export function renderSubmit({ edit = null, attest = null, add = null } = {}) {
   });
   const headword = edit?.rows ? (() => {
     const row = edit.rows.find((r) => r.key === edit.key);
-    return row && earliestPath(row) === edit.path ? headwordField(edit.rows, row) : null;
+    return row && joinTarget(row) === edit.path ? headwordField(edit.rows, row) : null;
   })() : null;
   // 這个講法 is the contributor's own claim: their own entry, or a new one
   const provenance = !edit || edit.isOwner ? provenanceGroup(draft?.provenance) : null;
@@ -220,6 +220,7 @@ export function renderSubmit({ edit = null, attest = null, add = null } = {}) {
         // an edit that keeps its pair finds itself, which is no conflict
         if (dup.status === 'mine' && dup.key !== edit?.key) mine.push({ field: 'tl', row, text: t(ownerId === signedIn?.id ? 'form.mine' : 'form.contributorHas') });
         if (dup.status === 'attested') already.push(t('form.attested', { word: wordLabel(entry), people: listJoin(dup.contributors) }));
+        if (dup.status === 'official') already.push(t('form.official', { word: wordLabel(entry), source: listJoin(officialSources(dup.row).map((s) => s.name)) }));
       }
     } catch {
       say(t('data.loadError'));
@@ -268,9 +269,8 @@ export function renderSubmit({ edit = null, attest = null, add = null } = {}) {
   view.replaceChildren(...[backButton(), hero(title, lead), edit || attest ? null : submitTips(), form].filter(Boolean));
 }
 
-// 我遮嘛按呢講 and 加一个讀音 for the reading `key` (the route names its earliest attestation's file,
-// as the card links it; the join goes by the row, whatever login the route holds): signed in or
-// not, as 提交新詞 (the button asks for a sign-in).
+// 我遮嘛按呢講 and 加一个讀音 for the reading `key` (the join goes by the row, logic.js joinTarget):
+// signed in or not, as 提交新詞 (the button asks for a sign-in).
 function renderReadingForm(kind, key) {
   const title = t(kind === 'attest' ? 'card.attest' : 'card.addReading');
   document.title = pageTitle(title);

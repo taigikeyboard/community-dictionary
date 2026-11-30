@@ -8,7 +8,7 @@ import { buildStats } from './stats.js';
 import { buildTagMap } from './tag-map.js';
 
 // Builds the static site into dist/: the pages, the shared lib/ (native ES modules, no bundler)
-// and the data compiled from entries/ (community and iTaigi words alike). dist/ mirrors the repo layout so site/*.js can import ../lib/entry.js.
+// and the data compiled from entries/ (community and iTaigi words alike) and official/. dist/ mirrors the repo layout so site/*.js can import ../lib/entry.js.
 
 // repo root from this file's location, so the build works from any working directory
 const root = fileURLToPath(new URL('..', import.meta.url));

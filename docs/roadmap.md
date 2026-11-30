@@ -615,7 +615,9 @@ rewrite spellings). 語音差異: each accent column's reading becomes a reading
 the 詞目 headword with that accent; equal readings merge accents. Same key in two sources → one
 reading, headword by priority kautian > taigitv > stti, `sources` lists both. Known limit: a taigitv /
 stti word later added to 教典 changes headword; readings joined to the old ID stay on their own card
-(no alias table).
+(no alias table). Likewise an import that adds a key a community row already holds moves that row to
+the official headword: readings joined to its old headword, and its discussion, stay with the old
+one (at launch none had joined readings or a discussion).
 
 **Rows and cards.** `groupEntries` takes official readings as rows with `official` set and possibly
 no attestations. One function `joinTarget(row)` (site) returns `official/<key>` for an official row,
@@ -629,10 +631,9 @@ Ordering: community rows, then iTaigi, then official-only.
 **CSV and stats.** `dictionary.csv`: attestations only, each row with its attestation's own
 spelling; official-only rows skipped. Stats count community words only.
 
-**Worker.** A separate `readingLocation` accepts `official/<key>` (anchored `^[0-9a-f]{16}$`) or an
-entry path, used only by join and discussion; edit keeps `parseEntryPath`. `readReading` reads the
-shard by one `Blobs` call and picks the line by key. `scripts/graphql-check.js` adds a shard read
-checking `isTruncated`. Deploy order: Worker before the site (the old Worker answers
+**Worker.** `checkReadingPath` accepts `official/<key>` (anchored `^[0-9a-f]{16}$`) or an entry
+path, used only by join and discussion; edit keeps `entryLocation`. `readReading` reads the shard by
+one `Blobs` call and picks the line by key (shards ≤ 30 KB, so no truncation check). Deploy order: Worker before the site (the old Worker answers
 `not_entry_path`). `scripts/mock-worker.js:59,85`, `test/fake-github.js` follow.
 
 **CI.** `validate.yml` passes the head ref through `env`; `validate.js` import mode = head branch
@@ -654,8 +655,10 @@ read + pull-requests write, from a second private key kept as Actions secrets (m
 
 1. Payload: two files loaded together — community rows in `search.json`, official-only rows in
    `official.json`; both fetched in parallel and cards drawn once both are in (no layout shift,
-   [[no-layout-shift]]); `build-site` preloads both. Shared-key rows stay in `search.json` with their
-   official fields.
+   [[no-layout-shift]]). Not preloaded (built): the homepage needs no rows until a bubble zooms in.
+   Shared-key rows stay in `search.json` with their official fields, the contributed spelling in
+   `spelled` where it differs (for 修改). Within a card the attested reading comes first, as rows are
+   ordered (community, iTaigi, official-only).
 2. stti: same licence as 教典, CC BY-ND 3.0 TW (maintainer 2026-11-30) — read-only like 教典; README
    records it as the maintainer's statement.
 3. Homepage word total: community words only (stats filter official-only rows).
@@ -667,10 +670,10 @@ read + pull-requests write, from a second private key kept as Actions secrets (m
 | Phase | Commit | Scope | Status |
 |---|---|---|---|
 | O0 | `docs` | This section + project memory | Done 2026-11-30 |
-| O1 | `feat(data)` | `scripts/import-official.js`, `lib/official.js`, `official/` shards + README + `sources.json` + `dropped.tsv`, `validate.js` + `validate.yml` import mode, outside mode refuses `official/`, tests. Inert: nothing reads `official/` yet, so it lands alone | Code done 2026-12-01 — 40,026 readings (kautian 33,980, taigitv 2,209, stti 3,837) in 256 shards, 921 dropped (892 詞目 without Tâi-lô, 22 又唸作 naming another word, 3 stti cells that do not pair, 4 stti rows with control or private-use characters); `validate` reads them in ≈0.5 s. Decisions while building: raw files for all three sources (maintainer 2026-12-01, after review found the cleaned CSVs drop and rewrite words); stti `id` = `<序號>-<word number>` with a syllable-matching split of each synonym cell (`pairWords`); a key several 詞目id share goes to the 詞目 sheet first (then 又唸作, 語音差異), then the lowest id; the licence note sits in `README.md` + `official/README.md`, not in `LICENSE-DATA` (bare CC0 legal text); row counts in `official/sources.json`, a move past ±10 % stops the import (`--force`); `lib/official.js` is copied to the site and modulepreloaded by `build-site` (every `lib/*.js` is) before O4 uses it |
-| O2 | `feat(build)` | `compile` / `searchRow` / CSV / ordering, `official.json` split, stats community-only | Pending |
-| O3 | `feat(worker)` | `readingLocation`, shard read, join + discussion, graphql-check, mock-worker, fake-github; deploy | Pending |
-| O4 | `feat(site)` | `site/data.js` loads `search.json` + `official.json` in parallel, `joinTarget`, official line and spelling on cards, no 修改 / hidden 詞目 field, `duplicateStatus`, licence line, strings nan/ja/en | Pending |
+| O1 | `feat(data)` | `scripts/import-official.js`, `lib/official.js`, `official/` shards + README + `sources.json` + `dropped.tsv`, `validate.js` + `validate.yml` import mode, outside mode refuses `official/`, tests. Inert: nothing reads `official/` yet, so it lands alone | Pushed b02e2995 2026-12-01 (validate, pages green) — 40,026 readings (kautian 33,980, taigitv 2,209, stti 3,837) in 256 shards, 921 dropped (892 詞目 without Tâi-lô, 22 又唸作 naming another word, 3 stti cells that do not pair, 4 stti rows with control or private-use characters); `validate` reads them in ≈0.5 s. Decisions while building: raw files for all three sources (maintainer 2026-12-01, after review found the cleaned CSVs drop and rewrite words); stti `id` = `<序號>-<word number>` with a syllable-matching split of each synonym cell (`pairWords`); a key several 詞目id share goes to the 詞目 sheet first (then 又唸作, 語音差異), then the lowest id; the licence note sits in `README.md` + `official/README.md`, not in `LICENSE-DATA` (bare CC0 legal text); row counts in `official/sources.json`, a move past ±10 % stops the import (`--force`); `lib/official.js` is copied to the site and modulepreloaded by `build-site` (every `lib/*.js` is) before O4 uses it |
+| O2 | `feat(build)` | `compile` / `searchRow` / CSV / ordering, `official.json` split, stats community-only | Code done 2026-12-01 — 17,946 rows in `search.json` (933 KB gzip; 3,288 share a key with an official reading and carry `official`), 36,738 in `official.json` packed as arrays (1.62 MB gzip; objects were 1.71 MB — the 16-hex key and headword are ~0.8 MB of it and do not compress); desktop parse + index 71 → ≈280 ms (Node) |
+| O3 | `feat(worker)` | `checkReadingPath` / `readReading`, shard read, join + discussion, mock-worker; deploy | Code done 2026-12-01 — `checkReadingPath` / `readReading` in `worker/src/submit.js`; `findReading` back in `lib/official.js`; graphql-check not extended (shards ≤ 30 KB, far under Blob.text truncation) |
+| O4 | `feat(site)` | `site/data.js` loads `search.json` + `official.json` in parallel, `joinTarget`, official line and spelling on cards, no 修改 / hidden 詞目 field, `duplicateStatus`, licence line, strings nan/ja/en | Code done 2026-12-01 — routes `#/attest/<key>`, `#/add/<key>` (an older link with a login still opens); `joinTarget` replaces `earliestLogin` / `earliestPath`; 提交新詞 on an official-only pair says 「{word}：{source} 有收錄」 |
 | O5 | `ci` | weekly import workflow: blob-SHA fingerprint check (stop when unchanged), verified download, import, PR; maintainer secrets | Pending |
 
 O2–O4 land in one push, Worker deployed first (O2 alone crashes the site: `earliestLogin` on an

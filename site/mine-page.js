@@ -19,12 +19,16 @@ function signInPrompt() {
   return h('div', { class: 'mine-signin' }, h('p', {}, t('mine.signInHint')), button);
 }
 
+// A row's words as its contributors wrote them (compile.js withOfficial keeps them in `spelled`
+// where an official reading spells the row).
+const spelling = (row) => row.spelled ?? { hanji: row.hanji, tl: row.tl };
+
 // The attestations that carry this contributor's id, as { key, login, hanji, tl, entry }.
 function collectedBy(rows, user) {
   return rows.flatMap((row) =>
     row.attestations
       .filter((a) => a.contributor_id === user.id)
-      .map((a) => ({ key: row.key, login: a.contributor, hanji: row.hanji, tl: row.tl, entry: { hanji: row.hanji, tl: row.tl, ...a } })),
+      .map((a) => ({ key: row.key, login: a.contributor, ...spelling(row), entry: { ...spelling(row), ...a } })),
   );
 }
 
@@ -100,7 +104,7 @@ export function renderEdit(login, key) {
       const row = rows.find((r) => r.key === key);
       const collected = row?.attestations.find((a) => a.contributor === login);
       const found = submissions.map(inReview).find((word) => word.login === login && word.key === key)
-        ?? (collected && { entry: { hanji: row.hanji, tl: row.tl, ...collected } });
+        ?? (collected && { entry: { ...spelling(row), ...collected } });
       if (!found) return body.replaceChildren(h('p', { class: 'empty' }, t('edit.notFound')));
       renderSubmit({ edit: { path, key, entry: found.entry, isOwner: found.entry.contributor_id === user.id, rows } });
     } catch {

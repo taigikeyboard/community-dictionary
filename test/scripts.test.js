@@ -7,7 +7,8 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { entryKey, NOREPLY_RE, serializeEntry } from '../lib/entry.js';
 import { checkTree } from '../scripts/check-tree.js';
-import { groupEntries, searchRow, toCsv } from '../scripts/compile.js';
+import { groupEntries, searchRow, toCsv, withOfficial } from '../scripts/compile.js';
+import { packOfficialRow, unpackOfficialRow } from '../lib/official.js';
 import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
 import { buildStats, LONGEST } from '../scripts/stats.js';
@@ -483,4 +484,21 @@ test('import-batch finds the CSV attached or pasted in the issue body', () => {
   assert.deepEqual(csvSource(attached), { url: 'https://github.com/user-attachments/files/123/w.csv' });
   assert.deepEqual(csvSource('### CSV\n\n```csv\ntl\nsiann\n```\n\n### 授權 Licence\n'), { text: 'tl\nsiann' });
   assert.equal(csvSource('### CSV\n\n_No response_\n'), null);
+});
+
+test('withOfficial: an official reading lends a row its spelling and headword, or stands alone last', () => {
+  const community = groupEntries([{ key: KEY, entry: { ...accentEntry(), tl: 'Pueh' } }]);
+  const official = (key, tl) => ({ key, hanji: '八', tl, headword: 'f'.repeat(16), sources: [{ source: 'kautian', id: '49' }], accents: ['鹿港偏泉腔'] });
+  const rows = withOfficial(community, [official('a'.repeat(16), 'a'), official(KEY, 'pueh')]);
+  assert.deepEqual(rows.map((r) => [r.key, r.tl, r.headword, r.attestations.length]), [[KEY, 'pueh', 'f'.repeat(16), 1], ['a'.repeat(16), 'a', 'f'.repeat(16), 0]]);
+  assert.deepEqual(rows[0].official, { sources: [{ source: 'kautian', id: '49' }], accents: ['鹿港偏泉腔'] });
+  // the community rows stay as they were: dictionary.csv is built from them, spelled as contributed;
+  // the merged row keeps that spelling for 修改
+  assert.equal(community[0].tl, 'Pueh');
+  assert.deepEqual(rows[0].spelled, { hanji: '八', tl: 'Pueh' });
+  assert.ok(!('official' in community[0]));
+  // official.json's packed row round-trips to a row the site reads like search.json's
+  const packed = packOfficialRow({ ...rows[1], poj: '', tps: 'ㄚ' });
+  assert.deepEqual(packed, ['a'.repeat(16), '八', 'a', 'f'.repeat(16), 'kautian:49', '鹿港偏泉腔', '', 'ㄚ']);
+  assert.deepEqual(unpackOfficialRow(packed), { ...rows[1], poj: '', tps: 'ㄚ' });
 });

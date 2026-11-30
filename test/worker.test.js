@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import { entryKey, serializeEntry } from '../lib/entry.js';
+import { serializeReading, shardPath } from '../lib/official.js';
 import worker from '../worker/src/index.js';
 import { clearTokenCache } from '../worker/src/github.js';
 import { sign } from '../worker/src/session.js';
@@ -245,6 +246,24 @@ describe('new submission', () => {
     // the reviewer sees the joined reading's words, not its ID
     assert.equal(gh.commits[0].message, 'add 八 pueh\n\njoins the headword of 八 peh');
     assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 3);
+  });
+
+  it('joins an official reading’s headword, read from its shard', async () => {
+    const key = await entryKey('八', 'peh');
+    const official = { key, hanji: '八', tl: 'peh', headword: 'bbbbbbbbbbbbbbbb', sources: [{ source: 'kautian', id: '49' }], accents: [] };
+    gh.branches.get('main').set(shardPath(key), `{"key":"${key.slice(0, 2)}00000000000000","hanji":"x"}\n${serializeReading(official)}\n`);
+    gh.calls.length = 0;
+    const res = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], join: `official/${key}`, ...form });
+    assert.equal(res.status, 200);
+    assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(`entries/octocat/${KEY}.json`)).headword, 'bbbbbbbbbbbbbbbb');
+    assert.equal(gh.commits[0].message, 'add 八 pueh\n\njoins the headword of 八 peh');
+    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 3);
+    closePulls();
+    const missing = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], join: 'official/0000000000000000', ...form });
+    assert.deepEqual([missing.status, missing.data.error], [404, 'not_found']);
+    // an edit names an entry file, never an official reading
+    const edit = await post('/submit', { path: `official/${key}`, hanji: '八', tl: 'peh', ...form });
+    assert.deepEqual([edit.status, edit.data.issues[0].code], [400, 'not_entry_path']);
   });
 
   it('answers not_found for a joined reading that is not on main, invalid for a bad path', async () => {
@@ -691,6 +710,19 @@ describe('discussion', () => {
     assert.ok(gh.calls.includes('POST /applications/Iv1.test/token/scoped'));
     gh.expiresIn = null;
     assert.ok(!(await signIn()).some((c) => c.startsWith('__Host-token=')));
+  });
+
+  it('titles an official headword’s discussion from its official reading', async () => {
+    const official = { key: KEY, hanji: '八', tl: 'pueh', headword: 'b'.repeat(16), sources: [{ source: 'kautian', id: '49' }], accents: [] };
+    gh.branches.get('main').set(shardPath(KEY), `${serializeReading(official)}\n`);
+    const cookies = await signIn();
+    const res = await send('/comment', { headword: 'b'.repeat(16), path: `official/${KEY}`, body: 'hi' }, cookies);
+    assert.equal(res.status, 200, JSON.stringify(res.data));
+    assert.equal(gh.discussions[0].title, `八 pueh · ${'b'.repeat(16)}`);
+    // the reading names another headword: nothing is created
+    const other = await send('/comment', { headword: 'c'.repeat(16), path: `official/${KEY}`, body: 'hi' }, cookies);
+    assert.deepEqual([other.status, other.data.issues[0].code], [400, 'not_headword_id']);
+    assert.equal(gh.discussions.length, 1);
   });
 
   it('creates the discussion as the App on the first comment, titled from the stored reading; the comment is the person’s', async () => {

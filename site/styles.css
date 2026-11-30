@@ -672,6 +672,13 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-details { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; margin: 0.25rem 0 0; font-size: 0.9375rem; }
 .card-details dt { color: var(--secondary); }
 .card-details dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+/* an official reading's accents and 來源 line (roadmap § Official base words): the source in the
+   byline's quiet colour, its licence after it; kept above the community's details */
+.card-official { display: flex; flex-direction: column; gap: 0.25rem; }
+.card-official-source { margin: 0; font-size: 0.875rem; line-height: 1.5rem; color: var(--secondary); overflow-wrap: anywhere; }
+.card-official-source a { color: var(--secondary); }
+.card-official-source a:hover { color: var(--accent); text-decoration: none; }
+.card-licence { white-space: nowrap; }
 /* the card's foot, held at the bottom: tags left, contributor byline right (wraps to its own line,
    still right-aligned, when the tags fill the row); line-height 1.5rem keeps each link a 24px target */
 .card-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-top: auto; padding-top: 0.5rem; font-size: 0.875rem; line-height: 1.5rem; }

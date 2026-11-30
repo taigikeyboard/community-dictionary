@@ -4,7 +4,7 @@ import { REPO_URL } from './config.js';
 import { loadRows } from './data.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { addReadingRoute, attestRoute, earliestLogin, editRoute, headwordGroups, wordLabel, wordRoute, wordsSpelled, wordTitle } from './logic.js';
+import { addReadingRoute, attestRoute, editRoute, headwordGroups, officialSources, wordLabel, wordRoute, wordsSpelled, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
 import { listJoin, t } from './strings.js';
 import { contributorLinks, readings, tagLink, tlSpan } from './word-parts.js';
@@ -97,6 +97,31 @@ function creditLinks(attestations, names) {
   });
 }
 
+// An official reading's own lines (roadmap § Official base words): the accents its dictionary
+// lists, then 來源: each source linked (教典 to the word's page) with its licence. Kept apart from
+// the community's details below it, so no one's words read as the dictionary's.
+function officialBlock(row) {
+  const sources = officialSources(row);
+  if (sources.length === 0) return null;
+  const { accents } = row.official;
+  return h(
+    'div',
+    { class: 'card-official' },
+    accents.length > 0 ? h('dl', { class: 'card-details' }, h('dt', {}, t('field.accents')), h('dd', {}, listJoin(accents))) : null,
+    h(
+      'p',
+      { class: 'card-official-source' },
+      t('card.officialSource'),
+      sources.flatMap(({ name, licence, licenceUrl, href }, i) => [
+        i > 0 ? t('list.separator') : null,
+        h('a', { href, target: '_blank', rel: 'noopener' }, name),
+        ' ',
+        h('a', { class: 'card-licence', href: licenceUrl, target: '_blank', rel: 'noopener', lang: 'en' }, licence),
+      ]),
+    ),
+  );
+}
+
 // One reading of a headword card: a row merges its attestations (accents, meaning, examples, note,
 // who is credited; a word brought over from iTaigi credits its iTaigi contributors and links
 // iTaigi). `title`, on the first reading of a card that leads with its headword, shares the head
@@ -157,9 +182,10 @@ function readingSection(row, { title = null, user = null, titleHanji = null }) {
     { class: 'card-reading' },
     h('div', { class: 'card-head' }, first, cardActions(row, route, target)),
     second,
+    officialBlock(row),
     details.length > 0 ? h('dl', { class: 'card-details' }, details.flatMap(([label, value]) => [h('dt', {}, label), h('dd', {}, value)])) : null,
     tagList || byline ? h('footer', { class: 'card-foot' }, tagList, byline) : null,
-    own ? null : h('a', { class: 'card-attest', href: attestRoute(earliestLogin(row), row.key) }, t('card.attest')),
+    own ? null : h('a', { class: 'card-attest', href: attestRoute(row.key) }, t('card.attest')),
   );
 }
 
@@ -174,7 +200,7 @@ function wordCard(group, { headword, user = null }) {
     'article',
     { class: 'word-card' },
     group.map((row, i) => readingSection(row, { title: i === 0 ? title : null, user, titleHanji: i > 0 ? first.hanji : null })),
-    h('a', { class: 'card-add', href: addReadingRoute(earliestLogin(first), first.key) }, icon('plus'), t('card.addReading')),
+    h('a', { class: 'card-add', href: addReadingRoute(first.key) }, icon('plus'), t('card.addReading')),
   );
 }
 
