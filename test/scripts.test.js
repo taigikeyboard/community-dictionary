@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { entryKey, NOREPLY_RE, serializeEntry } from '../lib/entry.js';
 import { checkTree } from '../scripts/check-tree.js';
-import { groupEntries, toCsv } from '../scripts/compile.js';
+import { groupEntries, searchRow, toCsv } from '../scripts/compile.js';
 import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
 import { buildStats, LONGEST } from '../scripts/stats.js';
@@ -51,6 +51,9 @@ function makeRepo(t) {
   const base = commit(OCTOCAT, 'base');
   return { root, git, write, commit, base };
 }
+
+// CI's error for a change only the entry's contributor may make
+const ownerOnly = (sha, path, owner) => `${sha}: ${path} changes who contributed contributor ${owner}'s entry, when, or what only they may say`;
 
 test('checkTree accepts a valid tree', async (t) => {
   const { root } = makeRepo(t);
@@ -116,7 +119,7 @@ test('validatePullRequest (submission): another contributor takes over, skips th
   rmSync(join(root, `entries/octocat/${KEY}.json`));
   const remove = commit(MALLORY, 'delete');
   const errorsOf = (head) => validatePullRequest(root, base, head, 'submission').errors;
-  assert.deepEqual(errorsOf(takeover), [`${takeover}: entries/octocat/${KEY}.json changes who contributed contributor 583231's entry or when`]);
+  assert.deepEqual(errorsOf(takeover), [ownerOnly(takeover, `entries/octocat/${KEY}.json`, 583231)]);
   assert.deepEqual(errorsOf(unlisted), [`${unlisted}: entries/octocat/${KEY}.json editors must be [{"login":"mallory","id":999}]`]);
   assert.deepEqual(errorsOf(remove), [`${remove}: entries/octocat/${KEY}.json belongs to contributor 583231; only they may delete it`]);
 });
@@ -132,8 +135,8 @@ test('validatePullRequest (submission): a symlink round trip cannot take over a 
   write(path, serializeEntry({ ...accentEntry(), contributor: 'mallory', contributor_id: 999 }));
   const back = commit(MALLORY, 'back to file');
   assert.deepEqual(validatePullRequest(root, base, back, 'submission').errors, [
-    `${link}: ${path} changes who contributed contributor 583231's entry or when`,
-    `${back}: ${path} changes who contributed contributor 999's entry or when`,
+    ownerOnly(link, path, 583231),
+    ownerOnly(back, path, 999),
   ]);
 });
 
@@ -149,7 +152,7 @@ test('validatePullRequest (submission): no change answers to an unreadable previ
   write('entries/mallory/e5a555f359c2404d.json', '{"editors":[]}');
   const moved = commit(MALLORY, 'move without id');
   assert.deepEqual(validatePullRequest(root, base, moved, 'submission').errors, [
-    `${broken}: ${path} changes who contributed contributor 583231's entry or when`,
+    ownerOnly(broken, path, 583231),
     `${after}: ${path} replaces a file that is not a readable entry`,
     `${moved}: entries/mallory/e5a555f359c2404d.json is not under the contributor's own directory entries/undefined/`,
     `${moved}: entries/mallory/e5a555f359c2404d.json belongs to contributor unknown, not commit author 999`,
@@ -179,7 +182,7 @@ test('validatePullRequest (submission): iTaigi names stay with the entry', async
   }));
   const added = commit(MALLORY, 'new with names');
   const errorsOf = (head) => validatePullRequest(root, base, head, 'submission').errors;
-  assert.deepEqual(errorsOf(rename), [`${rename}: ${path} changes who contributed contributor 583231's entry or when`]);
+  assert.deepEqual(errorsOf(rename), [ownerOnly(rename, path, 583231)]);
   assert.deepEqual(errorsOf(added), [`${added}: entries/mallory/e5a555f359c2404d.json is a new entry, so it has no iTaigi contributors`]);
 });
 
@@ -193,8 +196,27 @@ test('validatePullRequest (submission): only the contributor changes the display
   write(path, serializeEntry({ ...accentEntry(), display_name: '阿明' }));
   const own = commit(OCTOCAT, 'rename myself');
   const errorsOf = (head) => validatePullRequest(root, base, head, 'submission').errors;
-  assert.deepEqual(errorsOf(foreign), [`${foreign}: ${path} changes who contributed contributor 583231's entry or when`]);
+  assert.deepEqual(errorsOf(foreign), [ownerOnly(foreign, path, 583231)]);
   assert.deepEqual(errorsOf(own), []);
+});
+
+test('validatePullRequest (submission): only the contributor changes the provenance', async (t) => {
+  const { root, write, commit, git, base } = makeRepo(t);
+  git(['checkout', '-q', '-b', 'submit/999/x']);
+  const path = `entries/octocat/${KEY}.json`;
+  write(path, serializeEntry({ ...accentEntry(), provenance: 'coined', editors: [{ login: 'mallory', id: 999 }] }));
+  const foreign = commit(MALLORY, 'relabel someone else');
+  git(['reset', '-q', '--hard', base]);
+  write(path, serializeEntry({ ...accentEntry(), provenance: 'heard' }));
+  const own = commit(OCTOCAT, 'say where I heard it');
+  // another editor may still join it to another headword
+  git(['reset', '-q', '--hard', base]);
+  write(path, serializeEntry({ ...accentEntry(), headword: 'aaaaaaaaaaaaaaaa', editors: [{ login: 'mallory', id: 999 }] }));
+  const joined = commit(MALLORY, 'join a headword');
+  const errorsOf = (head) => validatePullRequest(root, base, head, 'submission').errors;
+  assert.deepEqual(errorsOf(foreign), [ownerOnly(foreign, path, 583231)]);
+  assert.deepEqual(errorsOf(own), []);
+  assert.deepEqual(errorsOf(joined), []);
 });
 
 test('validatePullRequest (submission): a new entry lists no editors', async (t) => {
@@ -239,9 +261,20 @@ test('compile merges attestations of one pair into one row', async () => {
   assert.deepEqual(rows[0].attestations.map((a) => a.contributor), ['mallory', 'octocat']);
   assert.equal(
     toCsv(rows),
-    'key,hanji,tl,accents,tags,place,meaning,examples,note,contributors\r\n' +
-      `${KEY},八,pueh,三峽偏泉腔; 鹿港偏泉腔,食食; 𨑨迌,,,,"a, ""b""\n鹿港講 pueh。",mallory; octocat\r\n`,
+    'key,hanji,tl,accents,tags,place,meaning,examples,note,contributors,headword\r\n' +
+      `${KEY},八,pueh,三峽偏泉腔; 鹿港偏泉腔,食食; 𨑨迌,,,,"a, ""b""\n鹿港講 pueh。",mallory; octocat,${KEY}\r\n`,
   );
+});
+
+test('compile: a row takes its earliest attestation’s headword; search.json writes it only when it is not the key', () => {
+  const joined = { ...accentEntry(), headword: 'aaaaaaaaaaaaaaaa', submitted: '2026-11-19', contributor: 'mallory', contributor_id: 999 };
+  const [row] = groupEntries([{ key: KEY, entry: accentEntry() }, { key: KEY, entry: joined }]);
+  assert.equal(row.headword, 'aaaaaaaaaaaaaaaa');
+  assert.ok(row.attestations.every((a) => !('headword' in a)));
+  assert.equal(searchRow(row).headword, 'aaaaaaaaaaaaaaaa');
+  const [own] = groupEntries([{ key: KEY, entry: accentEntry() }]);
+  assert.ok(!('headword' in searchRow(own)));
+  assert.match(toCsv([row]), /,mallory; octocat,aaaaaaaaaaaaaaaa\r\n$/);
 });
 
 test('pullRequestMode', () => {
@@ -286,7 +319,7 @@ test('NOREPLY_RE rejects a zero-padded id', () => {
 
 test('CSV neutralizes formula-like cells', () => {
   const rows = groupEntries([{ key: KEY, entry: { ...accentEntry(), note: '=HYPERLINK("x")' } }]);
-  assert.match(toCsv(rows), /,"'=HYPERLINK\(""x""\)",octocat\r\n$/);
+  assert.match(toCsv(rows), new RegExp(`,"'=HYPERLINK\\(""x""\\)",octocat,${KEY}\r\n$`));
 });
 
 test('groupEntries: community words first, then case- and tone-free Tâi-lô, punctuation last', async () => {

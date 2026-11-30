@@ -1,4 +1,4 @@
-import { entryKey, entryPath, issue, MAX_WORDS, nextEditors, parseEntryPath, prepareEntry, serializeEntry } from '../../lib/entry.js';
+import { entryKey, entryPath, isHeadwordId, issue, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEntry, serializeEntry } from '../../lib/entry.js';
 import { api, GitHubError, graphql, installationToken } from './github.js';
 
 // New and edit submissions (any entry may be edited, D11), and the contributor's own open ones:
@@ -14,7 +14,7 @@ const MAX_SUBMISSION_COMMITS = 20;
 // open pull requests are read 100 to a GraphQL page; past this many pages (fork spam) the Worker
 // refuses to work rather than miss a submission
 const MAX_PULL_REQUEST_PAGES = 3;
-const ENTRY_FIELDS = ['accents', 'tags', 'place', 'meaning', 'examples', 'note'];
+const ENTRY_FIELDS = ['accents', 'tags', 'place', 'meaning', 'examples', 'note', 'provenance'];
 
 // Every entry path a submission's commits have written or deleted, kept in its pull request body
 // (GitHub's file listing would cost a call per pull request, and reports a changed pair as a rename
@@ -256,6 +256,44 @@ async function refuseHeldKeys(repo, base, login, own, keys) {
   if (held.length > 0) throw new SubmitError(409, 'already_submitted', { keys: held });
 }
 
+// `path` as { login, key }, or a 400 naming `field`.
+function entryLocation(path, field) {
+  const location = typeof path === 'string' ? parseEntryPath(path) : null;
+  if (!location) throw new SubmitError(400, 'invalid', { issues: [issue(field, 'not_entry_path')] });
+  return location;
+}
+
+// The entry file at `path` in commit `oid`, or a 404.
+async function readEntry(repo, oid, path) {
+  const [text] = await repo.blobs([`${oid}:${path}`], 'text');
+  if (text === null) throw new SubmitError(404, 'not_found');
+  return JSON.parse(text);
+}
+
+// The form's headword choice, checked before GitHub is called: `join` names a reading (an entry
+// path) whose headword to take, `split` asks for a new one (a new word always gets one); never both.
+function checkHeadwordChoice(body) {
+  if (body.join === undefined) return;
+  entryLocation(body.join, 'join');
+  if (body.split === true) throw new SubmitError(400, 'invalid', { issues: [issue('join', 'join_and_split')] });
+}
+
+// The reading the form joins, read from the base branch (roadmap § Headwords): the form names a
+// reading, never an ID, so the Worker reads its headword. One Blobs call, only when the form joins.
+async function joinedReading(repo, base, join) {
+  if (join === undefined) return null;
+  const reading = await readEntry(repo, base.oid, join);
+  if (!isHeadwordId(reading.headword)) throw new SubmitError(400, 'invalid', { issues: [issue('join', 'not_headword_id')] });
+  return reading;
+}
+
+// The commit message line that tells the reviewer (D8) about a headword change, in words rather
+// than an ID; per commit, so a later edit on the same pull request cannot leave it stale.
+function headwordNote(joined, split) {
+  if (joined) return `\n\njoins the headword of ${safeLabel(joined)}`;
+  return split ? '\n\nsplits off into a headword of its own' : '';
+}
+
 export async function submitNew(env, user, body, now = Date.now()) {
   const words = body.words;
   if (!Array.isArray(words) || words.length === 0 || words.length > MAX_WORDS) {
@@ -263,24 +301,29 @@ export async function submitNew(env, user, body, now = Date.now()) {
   }
   // the site's form has no display name (maintainer 2026-11-29: it is for words collected through the app)
   const identity = { contributor: user.login, contributor_id: user.id, display_name: '', submitted: taiwanDate(now), editors: [], itaigi_contributors: [] };
-  const prepared = words.map((word) => draftEntry(body, word, identity));
+  // checked before GitHub is called; the joined headword replaces the placeholder further down
+  const prepared = words.map((word) => draftEntry(body, word, { ...identity, headword: newHeadwordId() }));
   const issues = prepared.flatMap(({ issues: list }, i) => list.map((found) => ({ ...found, field: `words[${i}].${found.field}` })));
   if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
 
-  const entries = prepared.map(({ entry }) => entry);
+  let entries = prepared.map(({ entry }) => entry);
   const keys = await Promise.all(entries.map((e) => entryKey(e.hanji, e.tl)));
   if (new Set(keys).size !== keys.length) throw new SubmitError(400, 'invalid', { issues: [issue('words', 'repeated_word')] });
+  checkHeadwordChoice(body);
 
   const repo = new Repo(env, await installationToken(env));
   const { base, submissions } = await repo.snapshot();
   checkCaps(env, user, submissions);
+  // every word of a submission that joins a headword becomes one more reading of it
+  const joined = await joinedReading(repo, base, body.join);
+  if (joined) entries = entries.map((entry) => ({ ...entry, headword: joined.headword }));
   const paths = keys.map((key) => entryPath(user.login, key));
   // one's own earlier word is "already submitted" before anyone's open submission is "in review"
   await refuseHeldKeys(repo, base, user.login, submissions.filter(isOwn(user)), keys);
   refuseInReview(submissions, paths);
 
   const title = entries.length === 1 ? `add ${safeLabel(entries[0])}` : `add ${entries.length} words`;
-  const message = entries.length === 1 ? title : `${title}\n\n${entries.map(safeLabel).join('\n')}`;
+  const message = (entries.length === 1 ? title : `${title}\n\n${entries.map(safeLabel).join('\n')}`) + headwordNote(joined, false);
   const sha = await repo.createCommit(base, new Map(entries.map((entry, i) => [paths[i], entry])), message, user);
   const branch = await repo.createBranch(ownBranch(user, keys[0]), sha, submissions);
   const lines = codeBlock(entries.map(wordLabel));
@@ -291,15 +334,13 @@ export async function submitNew(env, user, body, now = Date.now()) {
 // that touched it (so a second edit lands as one more commit there; gone from it after the
 // editor's own pair change) or else from the base branch.
 async function editTarget(repo, base, own, path) {
-  const location = parseEntryPath(path);
-  if (!location) throw new SubmitError(400, 'invalid', { issues: [issue('path', 'not_entry_path')] });
+  const location = entryLocation(path, 'path');
   const submission = own.find((s) => s.paths.includes(path)) ?? null;
-  const [text] = await repo.blobs([`${(submission?.head ?? base).oid}:${path}`], 'text');
-  if (text === null) throw new SubmitError(404, 'not_found');
-  return { entry: JSON.parse(text), location, submission };
+  return { entry: await readEntry(repo, (submission?.head ?? base).oid, path), location, submission };
 }
 
 export async function submitEdit(env, user, body) {
+  checkHeadwordChoice(body);
   const repo = new Repo(env, await installationToken(env));
   const { base, submissions } = await repo.snapshot();
   const own = submissions.filter(isOwn(user));
@@ -307,10 +348,23 @@ export async function submitEdit(env, user, body) {
   const old = target.entry;
   const isOwner = old.contributor_id === user.id;
 
-  // the stored entry keeps its contributor, display name and date; anyone else who edits joins its
-  // editors
-  const identity = { contributor: old.contributor, contributor_id: old.contributor_id, display_name: old.display_name, submitted: old.submitted, itaigi_contributors: old.itaigi_contributors };
-  const draft = draftEntry(body, body, { ...identity, editors: old.editors });
+  // the headword stays unless the edit joins another reading's or splits off into a new one
+  const joined = await joinedReading(repo, base, body.join);
+  const headword = joined?.headword ?? (body.split === true ? newHeadwordId() : old.headword);
+  // the stored entry keeps its contributor, display name and date; the provenance is the
+  // contributor's own claim, so only they change it (a form without the field keeps it); anyone
+  // else who edits joins its editors
+  const identity = {
+    contributor: old.contributor,
+    contributor_id: old.contributor_id,
+    display_name: old.display_name,
+    submitted: old.submitted,
+    itaigi_contributors: old.itaigi_contributors,
+    editors: old.editors,
+    headword,
+    provenance: isOwner && body.provenance !== undefined ? body.provenance : old.provenance,
+  };
+  const draft = draftEntry(body, body, identity);
   if (draft.issues.length > 0) throw new SubmitError(400, 'invalid', { issues: draft.issues });
   let entry = draft.entry;
   const newKey = await entryKey(entry.hanji, entry.tl);
@@ -327,7 +381,8 @@ export async function submitEdit(env, user, body) {
   if (!target.submission) checkCaps(env, user, submissions);
   else if (target.submission.commits >= MAX_SUBMISSION_COMMITS) throw new SubmitError(429, 'cap_contributor');
 
-  const message = `edit ${safeLabel(old)}`;
+  const title = `edit ${safeLabel(old)}`;
+  const message = title + headwordNote(joined, body.split === true);
   // A changed pair adds the new file and deletes the old one in the same commit.
   const changes = pairChanged ? new Map([[newPath, entry], [body.path, null]]) : new Map([[body.path, entry]]);
   const sha = await repo.createCommit(target.submission?.head ?? base, changes, message, user);
@@ -345,7 +400,7 @@ export async function submitEdit(env, user, body) {
   }
   const branch = await repo.createBranch(ownBranch(user, target.location.key), sha, submissions);
   const lines = codeBlock(pairChanged ? [`${wordLabel(old)} → ${wordLabel(entry)}`] : [body.path]);
-  return repo.openPullRequest(branch, message, prBody(user, lines, paths));
+  return repo.openPullRequest(branch, title, prBody(user, lines, paths));
 }
 
 // The signed-in contributor's open submissions, entry by entry: what `search.json` cannot show yet.

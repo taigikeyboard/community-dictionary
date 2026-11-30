@@ -48,8 +48,8 @@ function entryAt(root, rev, path) {
 // maintainer 2026-11-28). Every file the commit leaves behind is either new — then it is the
 // author's own, under their directory, with no editors — or the next version of an entry: the same
 // file modified, or a file it deletes in the same commit (a changed pair). A next version keeps the
-// entry's contributor id, date, directory login and display name (the owner may refile it under
-// their current login and change their display name), and its editors are the old list plus the
+// entry's contributor id, date, directory login, display name and provenance (the owner may refile
+// it under their current login and change their display name and provenance), and its editors are the old list plus the
 // author unless the author is the contributor or already listed. A file the commit only deletes must be the author's own.
 function commitOwnershipErrors(root, sha, author, changes) {
   const errors = [];
@@ -83,11 +83,12 @@ function commitOwnershipErrors(root, sha, author, changes) {
     // the owner moving their entry files it under their current login
     const refiled = status === 'A' && old.contributor_id === author.id;
     const contributor = refiled ? author.login : old.contributor;
-    // the names a card credits: iTaigi's stay, the display name changes only by its contributor
+    // the names a card credits: iTaigi's stay; the display name and the provenance (a first-person
+    // claim) change only by their contributor
     const sameCredit = JSON.stringify(entry?.itaigi_contributors) === JSON.stringify(old.itaigi_contributors)
-      && (old.contributor_id === author.id || entry?.display_name === old.display_name);
+      && (old.contributor_id === author.id || (entry?.display_name === old.display_name && entry?.provenance === old.provenance));
     if (!entry || entry.contributor_id !== old.contributor_id || entry.submitted !== old.submitted || entry.contributor !== contributor || !sameCredit) {
-      errors.push(`${sha}: ${path} changes who contributed contributor ${owner(old)}'s entry or when`);
+      errors.push(`${sha}: ${path} changes who contributed contributor ${owner(old)}'s entry, when, or what only they may say`);
       continue;
     }
     const expected = nextEditors(old, author);

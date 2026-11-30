@@ -5,6 +5,7 @@ import {
   entryPath,
   credit,
   entryKey,
+  newHeadwordId,
   nextEditors,
   normalizeTl,
   parseEntryPath,
@@ -116,6 +117,21 @@ test('display_name: optional one-line text, at most 50 characters', () => {
   assert.deepEqual(errorsFor({ display_name: 'a\nb' }), ['display_name: must be one line']);
   assert.deepEqual(errorsFor({ display_name: '名'.repeat(51) }), ['display_name: longer than 50 characters']);
   assert.deepEqual(prepareEntry(withFields({ display_name: ' 阿明 ' })).entry.display_name, '阿明');
+});
+
+test('headword: 16 lowercase hex characters, unrelated to the pair', () => {
+  assert.deepEqual(errorsFor({ headword: 'aaaaaaaaaaaaaaaa' }), []);
+  for (const bad of ['', 'AAAAAAAAAAAAAAAA', 'aaaa', 'gggggggggggggggg', 7]) {
+    assert.deepEqual(errorsFor({ headword: bad }), ['headword: must be 16 lowercase hex characters']);
+  }
+  const ids = new Set(Array.from({ length: 50 }, newHeadwordId));
+  assert.equal(ids.size, 50);
+  for (const id of ids) assert.deepEqual(errorsFor({ headword: id }), []);
+});
+
+test('provenance: not said, heard or coined', () => {
+  for (const ok of ['', 'heard', 'coined']) assert.deepEqual(errorsFor({ provenance: ok }), []);
+  assert.deepEqual(errorsFor({ provenance: 'dreamt' }), ['provenance: unknown choice "dreamt"']);
 });
 
 test('credit names the iTaigi contributors, else the display name, else the GitHub login', () => {

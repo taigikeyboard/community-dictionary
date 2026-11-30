@@ -257,6 +257,9 @@ export function findExisting(rows, hanji, tl, limit = 50) {
   return found.sort((x, y) => Number(y.exact) - Number(x.exact)).slice(0, limit);
 }
 
+// The Worker assigns the headword; a value of the right shape stands in for the site's check.
+const PLACEHOLDER_HEADWORD = '0000000000000000';
+
 // Form values → raw entry with every field present; place stays empty unless 其他 is among the
 // accents, so unticking it never leaves a stale place behind.
 export function formToRaw(values, identity) {
@@ -264,12 +267,14 @@ export function formToRaw(values, identity) {
   return {
     hanji: values.hanji ?? '',
     tl: values.tl ?? '',
+    headword: PLACEHOLDER_HEADWORD,
     accents,
     tags: values.tags ?? [],
     place: accents.includes(ACCENT_OTHER) ? (values.place ?? '') : '',
     meaning: values.meaning ?? '',
     examples: values.examples ?? [],
     note: values.note ?? '',
+    provenance: values.provenance ?? '',
     contributor: identity.login,
     contributor_id: identity.id,
     display_name: '',

@@ -67,12 +67,14 @@ One JSON file per entry: `entries/<login>/<key>.json`. `<login>` is the contribu
 {
   "hanji": "八",
   "tl": "pueh",
+  "headword": "0a15ee4ada350df8",
   "accents": ["鹿港偏泉腔"],
   "tags": ["食食"],
   "place": "",
   "meaning": "",
   "examples": [{ "hanji": "…", "tl": "…" }],
   "note": "…the contributor's explanation…",
+  "provenance": "",
   "contributor": "octocat",
   "contributor_id": 583231,
   "display_name": "",
@@ -88,11 +90,13 @@ Ownership is `contributor_id`, never the directory name: a contributor who renam
 |---|---|---|
 | `tl` | yes | Tâi-lô |
 | `hanji` | no | Hanji or kana; empty when the word has no Hanji |
+| `headword` | yes | 16 lowercase hex characters, an opaque label shared by the readings of one headword (§ Headwords, 2026-11-30): the Worker gives a new word a random one, or the joined reading's; files that predate it carry their own key |
 | `accents`, `place` | no; `place` when `accents` has 其他 | the ten accents used by the Ministry of Education dictionary, or 其他 with free text (form: a ＋ after the accents, like the tags', opens a floating input; the text becomes one more ticked pill, stored as 其他 + `place`; maintainer 2026-11-26, replaces the 其他：… pill, which replaced the 所在 field) |
 | `tags` | no | up to 5 semantic tags (maintainer 2026-11-21): the site's list (`site/tags.js`) or the contributor's own, each ≤ 10 characters of Han ideographs, kana, Tâi-lô letters and hyphens; whether an own tag is good Taiwanese is checked at review, as with Tâi-lô (D8) |
 | `meaning` | no | Mandarin or English equivalent (no separate source field since 2026-11-20: where the word was seen goes in `note`) |
 | `examples` | no | Example sentences (maintainer 2026-11-20): up to 5, each `{ hanji, tl }` — the sentence in Hanji (or kana) and in Tâi-lô, either may be empty but not both (maintainer 2026-11-26: two columns, several rows like the words). Sentences, so no script rule: punctuation is allowed |
 | `note` | no | the contributor's explanation |
+| `provenance` | yes (may be empty) | `""` not said, `heard` 聽人講過, `coined` 家己創 ê (2026-11-30); only the contributor changes it (Worker and CI) |
 | `display_name` | yes (may be empty) | a name to credit instead of the GitHub login, one line ≤ 50 characters (2026-11-29): reserved for words collected through the app (maintainer 2026-11-29), e.g. people who share one account each signing their own words; the site's form does not set it, so the Worker writes "" on new words and keeps the stored one on every edit, and CI rejects a change by anyone but the contributor; `#/contributor/<login>` still lists the account's words; the homepage pictures go by the credited name: a login shows its GitHub picture, a display name the site's grey default picture; iTaigi names follow the community ones, grey too (2026-11-29) |
 | `editors` | yes (may be empty) | everyone else who changed the entry, `{ login, id }` in order of first edit (D11, 2026-11-28) |
 | `itaigi_contributors` | yes (may be empty) | the names itaigi.tw credits an entry brought over from iTaigi (2026-11-28); cards credit them instead of `contributor` |
@@ -318,8 +322,8 @@ two operations through `gh api graphql`; a missing `object(expression:)` is plai
 
 | Request | GitHub calls (installation token: +2 once per isolate-hour) |
 |---|---|
-| New submission (≤ 20 words) | `Submissions` + `Blobs` (oid of the ≤ 20 target paths on main) → `POST /git/trees`, `POST /git/commits`, `POST /git/refs` (+ `PATCH` to reset a closed pull request's leftover branch), `POST /pulls` = 6–7 |
-| Edit | `Submissions` + `Blobs` (the target, from the editor's own submission head or main) (+ `Blobs` for a changed pair's new path) → tree, commit, then a new branch + `POST /pulls`, or (`PATCH /pulls/{n}` when the file list grows) + fast-forward `PATCH` of the editor's branch = 5–8 |
+| New submission (≤ 20 words) | `Submissions` + `Blobs` (oid of the ≤ 20 target paths on main) → `POST /git/trees`, `POST /git/commits`, `POST /git/refs` (+ `PATCH` to reset a closed pull request's leftover branch), `POST /pulls` = 6–7 (+1 `Blobs` when the form joins a headword) |
+| Edit | `Submissions` + `Blobs` (the target, from the editor's own submission head or main) (+ `Blobs` for a changed pair's new path) → tree, commit, then a new branch + `POST /pulls`, or (`PATCH /pulls/{n}` when the file list grows) + fast-forward `PATCH` of the editor's branch = 5–8 (+1 `Blobs` when the edit joins a headword) |
 | `GET /mine` | `Submissions` (+ one `Blobs` read of every own file, `<head oid>:<path>`) = 1–2 |
 
 Open pull requests are read newest first, 100 to a GraphQL page (each page past the first is one
@@ -434,16 +438,21 @@ after). Checks:
 
 - `checkTree`: shape only (no tree-wide "dangling" rule — two green pull requests merged in turn
   must never turn main red; the `validate` check is not strict, line 210).
-- `scripts/validate.js`, per commit: a new or changed `headword` must be one that already exists in
-  the parent tree, or a fresh ID that no file in the parent tree carries (a new headword).
+- No existence rule in `scripts/validate.js` (dropped while building H2): "exists in the parent tree
+  or is fresh" admits every value, and in submission mode the Worker is the only writer — it copies a
+  joined reading's ID or draws a random one; the form never sends an ID.
 - `compile`: a row (key) takes the earliest attestation's `headword`, as it takes its spelling;
   `search.json` writes `headword` only when it differs from `key` (+72 KB gzip otherwise).
 
 **Joining, not retyping.** The form never sends a headword ID. It sends `join: <entry path>` (an
-existing reading); the Worker reads that file in its `Blobs` call and copies its `headword` (absent
-`join` → a new random ID). So an attestation of an existing pair (D10) always lands in its row's
-headword, and the pull request body names the reading joined (「加入 出來 tshuaih ê 詞目」) instead
-of 16 hex characters for the reviewer (D8).
+existing reading); the Worker reads that file from main in one more `Blobs` call and copies its
+`headword` (absent `join` → a new random ID; a joined file without a valid ID is refused). The
+commit message names the reading joined, or says the reading splits off, in words instead of 16 hex
+characters for the reviewer (D8); per commit, so a later edit on the same pull request cannot leave
+it stale. A row follows its earliest attestation's headword, so H3 must send `join` = the earliest
+attestation's path whenever the form attests an existing pair, and aim 仝一个詞目 / 家己一个詞目 at the
+earliest attestation (an attestation sent without `join` gets its own random ID, which the row
+ignores).
 
 **Provenance.** New entry field `provenance`: `""` (not said), `heard` (聽人講過), `coined` (家己創
 ê) — not `origin`, which collides with the HTTP `Origin` checks in greps and logs. A first-person
@@ -510,18 +519,17 @@ random ID, which works for any reading, the first one included. Any editor may d
 
 ### Phases
 
-Maintainer steps before H1: enable Discussions on the repository; create the category 詞目討論
-(open-ended; whether an announcement-format category — only maintainers and the App create — works
-for the App is checked in H1); add `discussions: write` to the App and accept it on the installation;
-`wrangler secret put TOKEN_KEY` before H4.
+Maintainer steps: done 2026-11-30 — Discussions enabled, category 詞目討論 (open-ended), App
+`discussions: write` accepted on the installation. Before H4: `wrangler secret put TOKEN_KEY`, and a
+local callback URL on the App for `make worker-dev`.
 
 | Phase | Commit | Scope (grounded in code) | Status |
 |---|---|---|---|
 | H0 | `docs` | This section + project memory | Done 2026-11-30 |
-| H1 | `chore` (spike, no merge) | Live checks before any code, extending `scripts/graphql-check.js`: (1) the App creates a discussion with its installation token; (2) a real App user token, scoped via `/token/scoped`, runs `addDiscussionComment` — a community report says Discussions mutations can fail with "Resource not accessible by integration" for App user tokens; if so, stop and re-plan; (3) search finds the discussion by a 16-hex ID, including an all-digit ID, and how long the index lags; (4) what a comment author can do to the discussion; (5) Workers Rate Limiting binding on the Free plan | Pending |
-| H2 | `feat(schema)` | `lib/entry.js`: `headword` (after `tl`), `provenance` (after `note`), issue codes; `checkTree` shape; `scripts/validate.js` per-commit headword rule and owner-only `provenance`; Worker: `join` read in `Blobs`, random ID otherwise, edits keep the headword unless the body joins or splits; `compile` / CSV / `search.json`; migration script for ~17,950 files. Callers: `scripts/import-batch.js` (a batch row gets its own random ID; several readings of one new headword in a batch stay out of scope), `scripts/mock-worker.js`, `site/logic.js` `formToRaw`, `site/strings.js` (three languages + `make check-hanji`), `test/fixtures.js`, `test/entry.test.js`, `test/fake-github.js`, `test/worker.test.js`, `test/scripts.test.js`, `test/site.test.js`. Deploy: no open `submit/` pull requests, push, `npm --prefix worker run deploy` | Pending |
+| H1 | — | Folded into H4 (maintainer 2026-11-30: H2 and H3 do not depend on it; the checks run at H4's start through `make worker-dev` and the normal sign-in, no Device Flow). Live checks, extending `scripts/graphql-check.js`: (1) the App creates a discussion with its installation token; (2) a real App user token, scoped via `/token/scoped`, runs `addDiscussionComment` — a community report says Discussions mutations can fail with "Resource not accessible by integration" for App user tokens; if so, stop and re-plan; (3) search finds the discussion by a 16-hex ID, including an all-digit ID, and how long the index lags; (4) what a comment author can do to the discussion; (5) Workers Rate Limiting binding on the Free plan | Moved to H4 |
+| H2 | `feat(schema)` | `lib/entry.js`: `headword` (after `tl`), `provenance` (after `note`), issue codes; `checkTree` shape; `scripts/validate.js` owner-only `provenance`; Worker: `join` read in `Blobs`, random ID otherwise, edits keep the headword unless the body joins or splits; `compile` / CSV / `search.json`; migration script for ~17,950 files. Callers: `scripts/import-batch.js` (a batch row gets its own random ID; several readings of one new headword in a batch stay out of scope), `scripts/mock-worker.js`, `site/logic.js` `formToRaw`, `test/fixtures.js`, `test/entry.test.js`, `test/worker.test.js`, `test/scripts.test.js`; CSV `headword` is the last column. New issue codes (`not_headword_id`, `join_and_split`) fall to `issue.other` on the site until H3 sends `join` / `split` and adds their strings. Deploy: `gh pr list` shows no open `submit/` pull request right before the push and again right before `npm --prefix worker run deploy` (an old-Worker pull request stays green but would break main and the Pages build when merged; close and resubmit it); keep the push-to-deploy window short; `scripts/migrate-headword.js` stays until then as the one-command repair | Done 2026-11-30 |
 | H3 | `feat(site)` | Headword cards: `site/cards.js` groups rows by `headword` after search ranking — a group sits where its best-ranked reading sits, the 60-card paging (`cards.js:140`) counts groups; `wordsSpelled` (`site/app.js:63`, `cards.js:224`), `site/search-box.js`, `site/mine-page.js:27,103` (rebuilds entries from rows), `scripts/stats.js` and `scripts/tag-map.js:41` (count readings or headwords — stays readings), `test/cards.test.js`. Form: 我遮嘛按呢講, 加一个讀音, 仝一个詞目 search, 家己一个詞目, provenance choice; `join` survives the sign-in round trip (`site/form.js` `saveDraft` / `takeDraft`, `site/logic.js:219` `parseRoute`, `site/submit-page.js:170`) | Pending |
-| H4 | `feat(worker)` | Scoped encrypted user-token cookie, revoke on sign-out, `GET /discussion`, `POST /comment`, cache, rate limit, `reauth`; `fetch(request, env, ctx)`; `test/fake-github.js` answers the new operations; call counts tested as in § Worker budget. Docs made true again: roadmap Architecture (user token dropped) and Phase 2, `worker/src/github.js:3-4`, `worker/src/index.js:78` | Pending |
+| H4 | `feat(worker)` | First H1's live checks (stop and re-plan if a scoped App user token cannot comment); then scoped encrypted user-token cookie, revoke on sign-out, `GET /discussion`, `POST /comment`, cache, rate limit, `reauth`; `fetch(request, env, ctx)`; `test/fake-github.js` answers the new operations; call counts tested as in § Worker budget. Docs made true again: roadmap Architecture (user token dropped) and Phase 2, `worker/src/github.js:3-4`, `worker/src/index.js:78` | Pending |
 | H5 | `feat(site)` | Discussion panel on the headword card: closed by default, loads on open (fetch without credentials for reads), write when signed in, comment kept across `reauth` | Pending |
 | H6 | `feat(worker)` + `feat(site)` | 提問 page: list, ask (also offered when a search finds nothing), answers shown as on the headword panel; maintainer step: Q&A category 提問 | Pending |
 

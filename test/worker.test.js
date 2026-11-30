@@ -51,6 +51,15 @@ async function post(path, body, { origin = SITE, user = USER } = {}) {
   return { status: res.status, data: await res.json(), headers: res.headers };
 }
 
+// another contributor's reading 八 peh on main, of headword JOINED, for joins; returns its path
+const JOINED = 'aaaaaaaaaaaaaaaa';
+async function seedReading() {
+  const path = `entries/someone/${await entryKey('八', 'peh')}.json`;
+  gh.branches.get('main').set(path, serializeEntry({ ...accentEntry(), tl: 'peh', headword: JOINED, contributor: 'someone', contributor_id: 1 }));
+  return path;
+}
+const closePulls = () => gh.pulls.forEach((pr) => (pr.state = 'closed'));
+
 const form = { accents: ['鹿港偏泉腔'], tags: ['食食'], place: '', meaning: '', examples: [], note: '鹿港講 pueh。' };
 
 describe('sign-in', () => {
@@ -190,16 +199,48 @@ describe('new submission', () => {
     assert.equal(pr.head.ref, `submit/${USER.id}/${KEY}`);
     assert.match(pr.body, /CC0 1\.0/);
     const branch = gh.branches.get(pr.head.ref);
-    // The stored file equals the fixture entry, except the date the Worker stamps.
+    // The stored file equals the fixture entry, except the date and the new headword the Worker stamps.
     const stored = JSON.parse(branch.get(`entries/octocat/${KEY}.json`));
-    assert.equal(branch.get(`entries/octocat/${KEY}.json`), serializeEntry({ ...accentEntry(), submitted: stored.submitted }));
+    assert.equal(branch.get(`entries/octocat/${KEY}.json`), serializeEntry({ ...accentEntry(), submitted: stored.submitted, headword: stored.headword }));
     assert.match(stored.submitted, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(branch.has(`entries/octocat/${await entryKey('', 'sim-mih')}.json`));
+    // each word is a headword of its own, with a random ID
+    const second = JSON.parse(branch.get(`entries/octocat/${await entryKey('', 'sim-mih')}.json`));
+    assert.match(stored.headword, /^[0-9a-f]{16}$/);
+    assert.notEqual(stored.headword, KEY);
+    assert.notEqual(second.headword, stored.headword);
     assert.equal(gh.commits.length, 1);
     assert.equal(gh.commits[0].author.email, '583231+octocat@users.noreply.github.com');
     assert.equal(gh.commits[0].message, 'add 2 words\n\n八 pueh\nsim-mih');
     assert.equal(gh.commits[0].changes.length, 2);
     assert.equal(gh.branches.get('main').size, 0);
+  });
+
+  it('joins the headword of the reading the form names, in one more read', async () => {
+    const other = await seedReading();
+    gh.calls.length = 0;
+    const res = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], join: other, ...form });
+    assert.equal(res.status, 200);
+    assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(`entries/octocat/${KEY}.json`)).headword, JOINED);
+    // the reviewer sees the joined reading's words, not its ID
+    assert.equal(gh.commits[0].message, 'add 八 pueh\n\njoins the headword of 八 peh');
+    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 3);
+  });
+
+  it('answers not_found for a joined reading that is not on main, invalid for a bad path', async () => {
+    const missing = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], join: 'entries/someone/0000000000000000.json', ...form });
+    assert.deepEqual([missing.status, missing.data.error], [404, 'not_found']);
+    gh.calls.length = 0;
+    const bad = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], join: '../etc/passwd', ...form });
+    assert.deepEqual([bad.status, bad.data.issues[0].code], [400, 'not_entry_path']);
+    // a bad path is refused before GitHub is called
+    assert.deepEqual(gh.calls, []);
+    // a reading without a headword (an old-format file) is never joined
+    const old = `entries/someone/${await entryKey('八', 'peh')}.json`;
+    const { headword, ...oldFormat } = { ...accentEntry(), tl: 'peh', contributor: 'someone', contributor_id: 1 };
+    gh.branches.get('main').set(old, JSON.stringify(oldFormat));
+    const stale = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], join: old, ...form });
+    assert.deepEqual([stale.status, stale.data.issues[0].code], [400, 'not_headword_id']);
+    assert.equal(gh.pulls.length, 0);
   });
 
   it('takes no display name from the form', async () => {
@@ -321,6 +362,52 @@ describe('edit', () => {
     assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(path)).note, 'two');
     // The second edit is one more commit on top of the first, on the same branch.
     assert.deepEqual(gh.commits[1].parents, [gh.commits[0].sha]);
+  });
+
+  it('keeps the headword, joins another reading’s, or splits off into a new one', async () => {
+    const other = await seedReading();
+    const stored = () => JSON.parse(gh.branches.get(gh.pulls.at(-1).head.ref).get(path));
+    const edit = async (body, user) => {
+      closePulls();
+      const res = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, ...body }, { user });
+      assert.equal(res.status, 200, JSON.stringify(res.data));
+      return stored();
+    };
+    assert.equal((await edit({ note: 'kept' })).headword, KEY);
+    assert.equal((await edit({ join: other }, OTHER)).headword, JOINED);
+    assert.equal(gh.commits.at(-1).message, 'edit 八 pueh\n\njoins the headword of 八 peh');
+    // split works from the main branch's entry, which still has its own key as headword
+    const split = await edit({ split: true }, { id: 2, login: 'second' });
+    assert.match(split.headword, /^[0-9a-f]{16}$/);
+    assert.ok(![KEY, JOINED].includes(split.headword));
+    assert.equal(gh.commits.at(-1).message, 'edit 八 pueh\n\nsplits off into a headword of its own');
+    gh.calls.length = 0;
+    const both = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, join: other, split: true });
+    assert.deepEqual([both.status, both.data.issues[0].code], [400, 'join_and_split']);
+    assert.deepEqual(gh.calls, []);
+  });
+
+  it('joins a headword in the same edit that changes the pair', async () => {
+    const other = await seedReading();
+    const res = await post('/submit', { path, hanji: '捌', tl: 'pueh', ...form, join: other });
+    assert.equal(res.status, 200);
+    const newPath = `entries/octocat/${await entryKey('捌', 'pueh')}.json`;
+    const branch = gh.branches.get(gh.pulls[0].head.ref);
+    assert.equal(JSON.parse(branch.get(newPath)).headword, JOINED);
+    assert.ok(!branch.has(path));
+  });
+
+  it('lets only the contributor change the provenance', async () => {
+    await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'x', provenance: 'coined' }, { user: OTHER });
+    assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(path)).provenance, '');
+    closePulls();
+    await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, provenance: 'heard' });
+    assert.equal(JSON.parse(gh.branches.get(gh.pulls[1].head.ref).get(path)).provenance, 'heard');
+    // a form that does not send the field keeps it
+    const again = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'again' });
+    assert.equal(again.status, 200);
+    const stored = JSON.parse(gh.branches.get(gh.pulls[1].head.ref).get(path));
+    assert.deepEqual([stored.note, stored.provenance], ['again', 'heard']);
   });
 
   it('refuses an unchanged edit', async () => {
@@ -452,7 +539,7 @@ describe('GitHub call budget (Workers Free plan)', () => {
       edit: await callsFor(() => post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'x' }, { user: OTHER })),
       mine: await callsFor(() => get('/mine')),
     };
-    gh.pulls.forEach((pr) => (pr.state = 'closed'));
+    closePulls();
     await fillQueue(50);
     const busy = {
       add: await callsFor(() => post('/submit', { words: twenty.map((w) => ({ ...w, tl: `${w.tl}b` })), ...form })),
@@ -463,6 +550,10 @@ describe('GitHub call budget (Workers Free plan)', () => {
     assert.deepEqual(busy, quiet);
     // 2 GraphQL reads + tree, commit, ref, pull request; edit the same; /mine 2 reads
     assert.deepEqual([quiet.add.length, quiet.edit.length, quiet.mine.length], [6, 6, 2]);
+    // joining a headword reads the joined reading: one call more
+    closePulls();
+    const joined = await callsFor(() => post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'z', join: path }, { user: { id: 3, login: 'third' } }));
+    assert.equal(joined.length, 7);
   });
 
   it('reads past 100 open pull requests and fails closed past 300', async () => {

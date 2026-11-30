@@ -52,15 +52,18 @@ for (const login of readdirSync(entriesDir)) {
   }
 }
 for (const word of FAKE_WORDS) {
+  const key = await entryKey(word.hanji, word.tl);
   const entry = {
     hanji: word.hanji,
     tl: word.tl,
+    headword: key,
     accents: [],
     tags: word.tags,
     place: '',
     meaning: word.meaning,
     examples: [],
     note: '',
+    provenance: '',
     contributor: USER.login,
     contributor_id: USER.id,
     display_name: word.displayName ?? '',
@@ -68,9 +71,8 @@ for (const word of FAKE_WORDS) {
     editors: word.editors ?? [],
     itaigi_contributors: [],
   };
-  const key = await entryKey(entry.hanji, entry.tl);
   gh.branches.get('main').set(`entries/${USER.login}/${key}.json`, serializeEntry(entry));
-  const { hanji, tl, ...attestation } = entry;
+  const { hanji, tl, headword, ...attestation } = entry;
   // a restart without a new build finds them already added
   if (!rows.some((row) => row.key === key)) rows.push({ key, hanji, tl, attestations: [attestation], poj: '', tps: '' });
 }

@@ -6,9 +6,10 @@ import { foldSearch } from '../site/logic.js';
 import { checkTree } from './check-tree.js';
 
 // Compiles entries/ into dist/dictionary.csv and dist/search.json, one row per (Hanji, Tâi-lô)
-// key listing every attesting contributor.
+// key listing every attesting contributor and the headword the row belongs to.
 
-const CSV_HEADER = 'key,hanji,tl,accents,tags,place,meaning,examples,note,contributors';
+// headword last, so a reader that counts columns keeps working
+const CSV_HEADER = 'key,hanji,tl,accents,tags,place,meaning,examples,note,contributors,headword';
 const FORMULA_START_RE = /^[=+\-@\t\r]/;
 const NEEDS_QUOTES_RE = /[",\n]/;
 
@@ -18,15 +19,16 @@ function compare(a, b) {
 }
 
 // Groups valid entries by key. Attestations are ordered by submission date, then login; the
-// earliest one supplies the row's display spelling of hanji and tl.
+// earliest one supplies the row's display spelling of hanji and tl and its headword (attestations
+// of one pair may carry different headwords after a join; the row follows its first).
 export function groupEntries(checked) {
   const byKey = Map.groupBy(checked, (c) => c.key);
   const rows = [];
   for (const [key, group] of byKey) {
     const entries = group.map((c) => c.entry);
     entries.sort((a, b) => compare(a.submitted, b.submitted) || compare(a.contributor, b.contributor));
-    const attestations = entries.map(({ hanji, tl, ...attestation }) => attestation);
-    rows.push({ key, hanji: entries[0].hanji, tl: entries[0].tl, attestations });
+    const attestations = entries.map(({ hanji, tl, headword, ...attestation }) => attestation);
+    rows.push({ key, hanji: entries[0].hanji, tl: entries[0].tl, headword: entries[0].headword, attestations });
   }
   // community words first (maintainer 2026-11-28: 「社群詞優先，再照台羅字母」), then by case- and
   // tone-free Tâi-lô, words starting with a letter before those starting with punctuation or Hanji
@@ -52,7 +54,7 @@ function csvCell(value) {
 // List-valued columns join with "; "; free-text columns join distinct values with a newline.
 export function toCsv(rows) {
   const lines = [CSV_HEADER];
-  for (const { key, hanji, tl, attestations } of rows) {
+  for (const { key, headword, hanji, tl, attestations } of rows) {
     const pick = (field) => attestations.map((a) => a[field]);
     const cells = [
       key,
@@ -66,10 +68,17 @@ export function toCsv(rows) {
       unique(pick('examples').flat().map((e) => [e.hanji, e.tl].filter(Boolean).join(' / '))).join('\n'),
       unique(pick('note')).join('\n'),
       unique(attestations.flatMap(credit)).join('; '),
+      headword,
     ];
     lines.push(cells.map(csvCell).join(','));
   }
   return `${lines.join('\r\n')}\r\n`;
+}
+
+// A row as search.json stores it: `headword` only when it is not the row's own key (most rows;
+// −72 KB gzip), plus display readings when `romanize` is given.
+export function searchRow({ headword, ...row }, romanize) {
+  return { ...row, ...(headword !== row.key && { headword }), ...romanize?.(row.tl) };
 }
 
 // Writes dist/dictionary.csv and dist/search.json; returns false (after logging) on invalid entries.
@@ -86,7 +95,7 @@ export async function compile(root, { romanize } = {}) {
   const outDir = join(root, 'dist');
   await mkdir(outDir, { recursive: true });
   await writeFile(join(outDir, 'dictionary.csv'), toCsv(rows));
-  const searchRows = romanize ? rows.map((row) => ({ ...row, ...romanize(row.tl) })) : rows;
+  const searchRows = rows.map((row) => searchRow(row, romanize));
   await writeFile(join(outDir, 'search.json'), `${JSON.stringify(searchRows)}\n`);
   console.log(`compile: ${count} entry files → ${rows.length} rows in dist/`);
   return true;

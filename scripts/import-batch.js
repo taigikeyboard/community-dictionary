@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { entryKey, entryPath, issueText, prepareEntry, serializeEntry } from '../lib/entry.js';
+import { entryKey, entryPath, issueText, newHeadwordId, prepareEntry, serializeEntry } from '../lib/entry.js';
 
 // Maintainer tool: turns a contributor's CSV (filed through the 大批提交 issue form,
 // .github/ISSUE_TEMPLATE/batch.yml) into entry files under entries/<login>/, credited to the
@@ -67,12 +67,15 @@ export async function rowsToEntries(rows, identity) {
     const { entry, issues } = prepareEntry({
       hanji: v.hanji,
       tl: v.tl,
+      // each row is its own headword; joining readings is an edit on the site
+      headword: newHeadwordId(),
       accents: splitList(v.accents),
       tags: splitList(v.tags),
       place: v.place,
       meaning: v.meaning,
       examples: [{ hanji: v.example_hanji, tl: v.example_tl }],
       note: v.note,
+      provenance: '',
       ...identity,
     });
     for (const found of issues) errors.push(`line ${line}: ${issueText(found)}`);
