@@ -396,3 +396,157 @@ one file per key, D10, and the names ride along); re-classifying the recovered r
 `claude -p` (editors can add tags); an `ITAIGI_ACCOUNT` constant in shared code (a non-empty
 `itaigi_contributors` is the one marker; the account appears only in the migration script);
 dropping empty fields from `search.json` (2% of gzip).
+
+## Headwords, accent reports and discussion (planned 2026-11-30)
+
+Source: Discord thread 「接提案2，提案3: 一个替代 iTaigi ê community」 (2026-11-28 – 2026-11-30). A
+contributor asked for (a) one headword holding several readings, each reading with its own accents,
+any number of readings per accent (出來 tshuaih / tshaih; 鵝卵石's two readings); (b) "we say it
+this way here too" on an existing reading; (c) a mark for "heard it" versus "coined it"; (d) a
+discussion under every headword, so a rare accent is asked about instead of voted "odd" as on
+iTaigi; (e) a place to ask about a word the dictionary lacks. Maintainer decisions 2026-11-30:
+accounts are GitHub accounts only, commenting needs a sign-in (keeps bots out), comments live in
+GitHub Discussions reached through the existing GitHub App and Worker (not giscus: a second OAuth
+consent, an iframe the site cannot style); readings group by a headword ID, not by Hanji (one word
+may be written several ways; two words may share Hanji); 芋圓字典 keeps consuming word data only — the
+discussion stays on the site and GitHub, its outcome reaches the data through the usual pull request.
+
+Pre-implementation review 2026-11-30: go with revisions; every finding is folded in below.
+
+### Today (grounded in code)
+
+| Need | What exists | Gap |
+|---|---|---|
+| (a) | Entry identity = (Hanji, Tâi-lô) key (`lib/entry.js:176` `entryKey`); `compile` groups files by that key into one row (`scripts/compile.js:22-29`); each attestation keeps its own `accents` | Two readings are two keys → two rows, two cards; nothing links them |
+| (b) | A second contributor may submit the same pair; it becomes an attestation (D10, `duplicatePairErrors` `lib/entry.js:381`) | Only through the full form, retyping the word |
+| (c) | — (`note` free text) | no field |
+| (d), (e) | Reports are GitHub issues from an issue form (§ My submissions step 4); the Worker never touches issues or discussions; the App has `contents` + `pull_requests` only (`worker/src/github.js:105`) | no discussion |
+| sign-in | Worker reads `id` + `login` once and drops the user token (`worker/src/index.js:77-79`) | posting as the user needs the user token |
+
+### Design
+
+**Headword ID = a label.** New entry field `headword`: 16 lowercase hex characters, opaque. A new
+headword gets a random ID from the Worker (`crypto.getRandomValues`), so it never depends on the
+founding reading's spelling: a Tâi-lô fix, a merge or a split never leaves another file pointing at
+a vanished ID, and a later word with the same pair does not silently join an old group. Migration:
+every existing file gets `"headword": "<own key>"` (labels like any other; rerunnable script, deleted
+after). Checks:
+
+- `checkTree`: shape only (no tree-wide "dangling" rule — two green pull requests merged in turn
+  must never turn main red; the `validate` check is not strict, line 210).
+- `scripts/validate.js`, per commit: a new or changed `headword` must be one that already exists in
+  the parent tree, or a fresh ID that no file in the parent tree carries (a new headword).
+- `compile`: a row (key) takes the earliest attestation's `headword`, as it takes its spelling;
+  `search.json` writes `headword` only when it differs from `key` (+72 KB gzip otherwise).
+
+**Joining, not retyping.** The form never sends a headword ID. It sends `join: <entry path>` (an
+existing reading); the Worker reads that file in its `Blobs` call and copies its `headword` (absent
+`join` → a new random ID). So an attestation of an existing pair (D10) always lands in its row's
+headword, and the pull request body names the reading joined (「加入 出來 tshuaih ê 詞目」) instead
+of 16 hex characters for the reviewer (D8).
+
+**Provenance.** New entry field `provenance`: `""` (not said), `heard` (聽人講過), `coined` (家己創
+ê) — not `origin`, which collides with the HTTP `Origin` checks in greps and logs. A first-person
+claim, so `scripts/validate.js` lets only the contributor change it (the `display_name` rule,
+`validate.js:87-88`). Existing files get `""`.
+
+**我遮嘛按呢講.** A button on every reading opens the form prefilled with that reading's Hanji and
+Tâi-lô and `join` = its path, focused on accents; it posts the existing `/submit` (an attestation,
+D10). One's own reading shows 修改 instead. Still a pull request and a maintainer merge (D8); each
+one counts against `CAP_PER_CONTRIBUTOR` (5 open, `worker/wrangler.jsonc:20`).
+
+**加一个讀音.** A button on the headword card opens the form with the headword's Hanji and `join` =
+one of its readings; the contributor types the new Tâi-lô and accents.
+
+**Merging and splitting.** The edit form gets 「仝一个詞目」: a search box over `search.json` (Hanji
+or Tâi-lô, so variant spellings can be joined, not only same-Hanji rows — 563 Hanji are shared by
+1,199 rows today) that picks another reading → `join`. 「家己一个詞目」 asks the Worker for a fresh
+random ID, which works for any reading, the first one included. Any editor may do either (D11).
+
+**Discussion.** One GitHub Discussion per headword in a category 詞目討論.
+
+- **The App creates the discussion** with its installation token, as giscus does
+  (`pages/api/discussions/index.ts`, `getAppAccessToken`): the title is built by the Worker from the
+  stored entry through `safeLabel` (`worker/src/submit.js:83`) plus `· <headword ID>`. Users only
+  comment, with their own token. A visitor who is the discussion author could retitle or delete it;
+  the bot as author closes that. Lookup accepts only results authored by the App whose title ends in
+  `· <id>`, so a hand-made discussion with a copied title is ignored.
+- **Reads happen only when the reader opens the panel** (never per card view, which would spend the
+  Worker's 100,000 requests a day and the installation token's 5,000 points an hour that `/submit`
+  and `/mine` share).
+
+| Request | Who | GitHub calls |
+|---|---|---|
+| `GET /discussion?headword=<id>` | anyone, no sign-in | id checked `^[0-9a-f]{16}$` before any query (else the route is an open search proxy); 1 GraphQL `search(type: DISCUSSION, …)` with the 30 newest comments; cached 60 s in the Cloudflare Cache API under a key built from the id alone (the response itself is `no-store` toward the browser; CORS headers added per request, so a curl without `Origin` cannot poison it); `ctx.waitUntil` for the put; rate limit per IP (Workers Rate Limiting binding, confirmed in H1) |
+| `POST /comment {headword, discussion?, body}` | signed in | without `discussion`: the search (uncached), then `createDiscussion` by the App when none exists; then `addDiscussionComment` with the user's token. Answers the discussion ID and the new comment; the site appends it and sends `discussion` on later posts, so a retry never makes a second discussion |
+| `GET /questions`, `POST /question {title, body}` (H6) | anyone / signed in | on-site form (maintainer 2026-11-30, over a github.com link: contributors are speakers, not developers): 1 search of the App-created discussions in a Q&A category 提問, cached like `/discussion`; asking = `createDiscussion` by the App (title from the form, `safeLabel`-cut; a fixed body) then the question text as the asker's first comment with their token, so the words are theirs and GitHub notifies them of answers |
+
+- **User token, scoped.** At `/callback` the user token is exchanged through
+  `POST /applications/{client_id}/token/scoped` for one limited to this repository and
+  `discussions: write` (without it, the token reaches App permissions ∩ the user's access, which for
+  the maintainer includes `contents: write`). Only the scoped token is kept, in a second `__Host-`
+  HttpOnly cookie, AES-GCM-encrypted under a new secret `TOKEN_KEY`, with the user ID inside and
+  checked against the session. A token exchange without `expires_in` (expiry turned off on the App)
+  is refused. No refresh token: an expired token answers `reauth`; the site keeps the typed comment
+  (as `saveDraft` keeps a form) and sends the person through `/login` — GitHub skips the consent
+  screen for an App already authorized. Sign-out clears both cookies and revokes the token
+  (`DELETE /applications/{client_id}/token`).
+- **Trusted origin.** § My submissions accepted the whole-origin trust of `taigikeyboard.tw` because
+  every edit waits for review; a comment is published at once under the visitor's name, so any
+  script on any `taigikeyboard.tw` page could post as a signed-in visitor. Accepted (maintainer
+  2026-11-30): every page on the origin is the maintainer's own static site, and the scoped token
+  limits misuse to a comment GitHub moderation can hide or delete.
+- **Comments are plain text.** The site renders `body` as text with line breaks (never `bodyHTML`),
+  cut at 2,000 characters (comments written on github.com have no limit); author login + avatar +
+  date; 「佇 GitHub 看」 links to the discussion for older comments, edits, reactions and reports.
+- **Moderation is GitHub's**: hide, lock, delete, block a user from the organisation, interaction
+  limits. The Worker adds a 2,000-character body limit and the `Origin` check every POST has
+  (`worker/src/index.js:116`).
+- **Search lag**: measured in H1. The returned discussion ID (above) covers one person's retry;
+  two people's first comments inside the lag window can still make two discussions — the panel
+  shows every App-authored match, oldest first.
+- **App permission**: `discussions: write` (installation token creates discussions; user tokens
+  comment); `installationToken` asks for it (`worker/src/github.js:105`).
+
+### Phases
+
+Maintainer steps before H1: enable Discussions on the repository; create the category 詞目討論
+(open-ended; whether an announcement-format category — only maintainers and the App create — works
+for the App is checked in H1); add `discussions: write` to the App and accept it on the installation;
+`wrangler secret put TOKEN_KEY` before H4.
+
+| Phase | Commit | Scope (grounded in code) | Status |
+|---|---|---|---|
+| H0 | `docs` | This section + project memory | Done 2026-11-30 |
+| H1 | `chore` (spike, no merge) | Live checks before any code, extending `scripts/graphql-check.js`: (1) the App creates a discussion with its installation token; (2) a real App user token, scoped via `/token/scoped`, runs `addDiscussionComment` — a community report says Discussions mutations can fail with "Resource not accessible by integration" for App user tokens; if so, stop and re-plan; (3) search finds the discussion by a 16-hex ID, including an all-digit ID, and how long the index lags; (4) what a comment author can do to the discussion; (5) Workers Rate Limiting binding on the Free plan | Pending |
+| H2 | `feat(schema)` | `lib/entry.js`: `headword` (after `tl`), `provenance` (after `note`), issue codes; `checkTree` shape; `scripts/validate.js` per-commit headword rule and owner-only `provenance`; Worker: `join` read in `Blobs`, random ID otherwise, edits keep the headword unless the body joins or splits; `compile` / CSV / `search.json`; migration script for ~17,950 files. Callers: `scripts/import-batch.js` (a batch row gets its own random ID; several readings of one new headword in a batch stay out of scope), `scripts/mock-worker.js`, `site/logic.js` `formToRaw`, `site/strings.js` (three languages + `make check-hanji`), `test/fixtures.js`, `test/entry.test.js`, `test/fake-github.js`, `test/worker.test.js`, `test/scripts.test.js`, `test/site.test.js`. Deploy: no open `submit/` pull requests, push, `npm --prefix worker run deploy` | Pending |
+| H3 | `feat(site)` | Headword cards: `site/cards.js` groups rows by `headword` after search ranking — a group sits where its best-ranked reading sits, the 60-card paging (`cards.js:140`) counts groups; `wordsSpelled` (`site/app.js:63`, `cards.js:224`), `site/search-box.js`, `site/mine-page.js:27,103` (rebuilds entries from rows), `scripts/stats.js` and `scripts/tag-map.js:41` (count readings or headwords — stays readings), `test/cards.test.js`. Form: 我遮嘛按呢講, 加一个讀音, 仝一个詞目 search, 家己一个詞目, provenance choice; `join` survives the sign-in round trip (`site/form.js` `saveDraft` / `takeDraft`, `site/logic.js:219` `parseRoute`, `site/submit-page.js:170`) | Pending |
+| H4 | `feat(worker)` | Scoped encrypted user-token cookie, revoke on sign-out, `GET /discussion`, `POST /comment`, cache, rate limit, `reauth`; `fetch(request, env, ctx)`; `test/fake-github.js` answers the new operations; call counts tested as in § Worker budget. Docs made true again: roadmap Architecture (user token dropped) and Phase 2, `worker/src/github.js:3-4`, `worker/src/index.js:78` | Pending |
+| H5 | `feat(site)` | Discussion panel on the headword card: closed by default, loads on open (fetch without credentials for reads), write when signed in, comment kept across `reauth` | Pending |
+| H6 | `feat(worker)` + `feat(site)` | 提問 page: list, ask (also offered when a search finds nothing), answers shown as on the headword panel; maintainer step: Q&A category 提問 | Pending |
+
+### Best practices alignment
+
+| Mainstream practice | Source | This plan |
+|---|---|---|
+| Page comments stored in GitHub Discussions; the App creates the discussion, the visitor's own App user token comments; App permission Discussions read-write | giscus (`github.com/giscus/giscus`, `pages/api/discussions/index.ts`) | Discussion |
+| Narrow a GitHub App user token to one repository and the permissions needed | GitHub REST § Create a scoped access token (`POST /applications/{client_id}/token/scoped`) | User token |
+| Keep a token server-side or in an encrypted HttpOnly cookie, never readable by page scripts | OWASP Session Management Cheat Sheet § Cookies | User token |
+| Stable opaque IDs for dictionary headwords, readings as children | no single file reference (Wiktionary and 教典 both key entries by ID with several readings) | Headword ID |
+
+Rules: `planning.md` § Grounded in actual code (tables above), § No redundant fallback (H1's
+fallback is a re-plan, not a second path kept alive); `code-review-rules.md` §5 (callers per phase).
+
+Deliberately not adopted:
+
+- **giscus embed** — second OAuth consent, iframe styling, a third party in the path.
+- **Our own account system or comment store** — maintainer: GitHub accounts only; moderation comes free.
+- **Grouping by Hanji** — homographs and variant spellings (maintainer 2026-11-30).
+- **Headword ID = the founding reading's key** — breaks on a Tâi-lô fix, on merging the founder, and lets a re-added old pair join silently (review 2026-11-30).
+- **A tree-wide dangling-ID check** — two green pull requests could turn main red (review 2026-11-30).
+- **Users creating discussions** — the author could retitle or delete them; the App creates them.
+- **Comments in the app** — 芋圓字典 has no discussion area; its product line stays (maintainer 2026-11-30).
+- **Votes (按呢講好 / 怪怪)** — the thread's point: votes push rare accents out; discussion replaces them.
+- **A refresh token** — would need storage that outlives the cookie; one silent re-sign-in is cheaper.
+- **Loading discussions per card view** — Worker request and GitHub point budgets.
+- **Listing a category's discussions** to map IDs — grows with the number of headwords (§ Worker budget).
