@@ -29,6 +29,7 @@ const env = {
   TOKEN_KEY: 'test-token-key-of-some-length',
   DISCUSSION_CATEGORY: '詞目討論',
   DISCUSSION_BOT: 'taigikeyboard',
+  QUESTION_CATEGORY: '問問題',
 };
 
 
@@ -41,7 +42,7 @@ const fakeLimiter = (max) => {
 let gh;
 const realFetch = globalThis.fetch;
 beforeEach(() => {
-  Object.assign(env, { DISCUSSION_LIMITER: fakeLimiter(30), DISCUSSION_MISS_LIMITER: fakeLimiter(10), COMMENT_LIMITER: fakeLimiter(5) });
+  Object.assign(env, { DISCUSSION_LIMITER: fakeLimiter(30), DISCUSSION_MISS_LIMITER: fakeLimiter(10), COMMENT_LIMITER: fakeLimiter(5), QUESTION_LIMITER: fakeLimiter(5) });
   gh = fakeGitHub();
   globalThis.fetch = gh.fetch;
   clearTokenCache();
@@ -113,6 +114,16 @@ describe('sign-in', () => {
     assert.equal(done.status, 302);
     assert.equal(done.headers.get('Location'), `${SITE}/community-dictionary/#/tag/%E9%A3%9F%E9%A3%9F`);
     assert.ok(!done.headers.getSetCookie().some((c) => c.startsWith('__Host-session=')));
+  });
+
+  it('returns to a hash the browser already percent-encoded without encoding it twice', async () => {
+    // what location.hash holds on #/questions?ask=鵝: the site sends it through encodeURIComponent
+    const hash = '#/questions?ask=%E9%B5%9D';
+    const start = await worker.fetch(new Request(`${WORKER}/login?return=${encodeURIComponent(hash)}`), env);
+    const oauth = start.headers.get('Set-Cookie').split(';')[0];
+    const state = new URL(start.headers.get('Location')).searchParams.get('state');
+    const done = await worker.fetch(new Request(`${WORKER}/callback?code=junk&state=${state}`, { headers: { Cookie: oauth } }), env);
+    assert.equal(done.headers.get('Location'), `${SITE}/community-dictionary/${hash}`);
   });
 
   it('never returns to a page outside the site', async () => {
@@ -664,10 +675,13 @@ describe('discussion', () => {
     const res = await worker.fetch(new Request(`${WORKER}${route}`, { method: 'POST', headers: { Origin: SITE, 'Content-Type': 'application/json', Cookie: cookies.join('; ') }, body: JSON.stringify(body) }), env);
     return { status: res.status, data: await res.json(), headers: res.headers };
   }
-  const read = async (headword) => {
-    const res = await worker.fetch(new Request(`${WORKER}/discussion?headword=${headword}`, { headers: { Origin: SITE } }), env);
+  // a GET of a public read (`route`, query included)
+  const get = async (route) => {
+    const res = await worker.fetch(new Request(`${WORKER}${route}`, { headers: { Origin: SITE } }), env);
     return { status: res.status, data: await res.json() };
   };
+  const read = (headword) => get(`/discussion?headword=${headword}`);
+  const graphqlCalls = () => gh.calls.filter((c) => c === 'POST /graphql').length;
 
   it('keeps only a scoped token, encrypted, from sign-in; none when the App’s tokens never expire', async () => {
     const cookies = await signIn();
@@ -710,7 +724,6 @@ describe('discussion', () => {
 
   it('spends a fixed handful of GitHub calls: 6 for a first comment, 2 after it, 2 for a read', async () => {
     const cookies = await signIn();
-    const graphqlCalls = () => gh.calls.filter((c) => c === 'POST /graphql').length;
     gh.calls.length = 0;
     const first = await send('/comment', { headword: HEADWORD, path, body: 'one' }, cookies);
     // Discussions, Viewer, Blobs (the reading), DiscussionTarget, CreateDiscussion, AddComment
@@ -786,5 +799,93 @@ describe('discussion', () => {
     // the cookie copied before sign-out: GitHub refuses the revoked token
     const res = await send('/comment', { headword: HEADWORD, path, body: 'hi' }, cookies);
     assert.deepEqual([res.status, res.data.error], [401, 'reauth']);
+  });
+  describe('questions (問問題)', () => {
+    it('opens a question as the App in 問問題, the question the asker’s first comment; answers go to it', async () => {
+      const cookies = await signIn();
+      gh.calls.length = 0;
+      const asked = await send('/question', { title: ' 鵝卵石 ', body: '這个詞按怎講？' }, cookies);
+      assert.equal(asked.status, 200, JSON.stringify(asked.data));
+      // Viewer, DiscussionTarget, CreateDiscussion, AddComment
+      assert.equal(graphqlCalls(), 4);
+      const [question] = gh.discussions;
+      assert.deepEqual([question.title, question.category.name, question.author.login], ['鵝卵石', '問問題', 'taigikeyboard']);
+      assert.deepEqual([asked.data.question.title, asked.data.comment.author, asked.data.comment.body], ['鵝卵石', 'octocat', '這个詞按怎講？']);
+
+      gh.calls.length = 0;
+      const answered = await send('/answer', { question: asked.data.question.number, body: 'gô-nn̄g-tsio̍h' }, cookies);
+      assert.equal(answered.status, 200, JSON.stringify(answered.data));
+      // QuestionTarget, AddComment
+      assert.equal(graphqlCalls(), 2);
+      gh.calls.length = 0;
+      const list = await get('/questions');
+      // DiscussionTarget, Questions
+      assert.equal(graphqlCalls(), 2);
+      assert.deepEqual(list.data.questions.map(({ title, asker, answers, answered: done }) => ({ title, asker, answers, done })), [
+        { title: '鵝卵石', asker: 'octocat', answers: 1, done: false },
+      ]);
+      gh.calls.length = 0;
+      const one = await get(`/question?number=${asked.data.question.number}`);
+      assert.equal(graphqlCalls(), 1);
+      assert.deepEqual(one.data.comments.map((c) => c.body), ['這个詞按怎講？', 'gô-nn̄g-tsio̍h']);
+    });
+
+    it('lists and answers only the App’s questions, never a headword discussion or a hand-made one', async () => {
+      const cookies = await signIn();
+      const headword = await send('/comment', { headword: HEADWORD, path, body: 'hi' }, cookies);
+      gh.discussions.push({ id: 'X1', number: 50, url: 'u', title: 'spam', createdAt: '2026-11-01T00:00:00Z', author: { __typename: 'User', login: 'mallory' }, category: { name: '問問題' }, comments: { nodes: [] } });
+      assert.deepEqual((await get('/questions')).data, { questions: [] });
+      assert.deepEqual((await get('/question?number=50')).status, 404);
+      assert.deepEqual((await get(`/question?number=${headword.data.discussion.number}`)).status, 404);
+      const onHeadword = await send('/answer', { question: headword.data.discussion.number, body: 'hi' }, cookies);
+      assert.deepEqual([onHeadword.status, onHeadword.data.error], [404, 'not_found']);
+      const onHandMade = await send('/answer', { question: 50, body: 'hi' }, cookies);
+      assert.equal(onHandMade.status, 404);
+    });
+
+    it('refuses a bad question before GitHub, and takes a question away when its first comment fails', async () => {
+      const cookies = await signIn();
+      gh.calls.length = 0;
+      for (const [title, code] of [['', 'required'], ['兩\n逝', 'one_line'], ['字'.repeat(81), 'too_long']]) {
+        const res = await send('/question', { title, body: '問' }, cookies);
+        assert.deepEqual([res.status, res.data.issues[0].field, res.data.issues[0].code], [400, 'title', code]);
+      }
+      assert.equal((await send('/question', { title: '詞', body: ' ' }, cookies)).data.issues[0].code, 'required');
+      assert.equal((await get('/question?number=0x1')).status, 404);
+      assert.equal((await get('/question?number=99')).status, 404);
+      assert.equal(graphqlCalls(), 1);
+      gh.lockNew = true;
+      const refused = await send('/question', { title: '詞', body: '問' }, cookies);
+      assert.deepEqual([refused.status, refused.data.error], [403, 'comment_refused']);
+      assert.equal(gh.discussions.length, 0);
+    });
+
+    it('keeps a question and a headword discussion apart both ways, and lists who asked and what is answered', async () => {
+      const cookies = await signIn();
+      const asked = await send('/question', { title: '詞', body: '問' }, cookies);
+      const onQuestion = await send('/comment', { headword: HEADWORD, discussion: asked.data.question.id, body: 'hi' }, cookies);
+      assert.deepEqual([onQuestion.status, onQuestion.data.error], [404, 'not_found']);
+      // the asker's comment gone (deleted on GitHub), the answer marked by a maintainer
+      gh.discussions[0].comments.nodes = [];
+      gh.discussions[0].answered = true;
+      const [listed] = (await get('/questions')).data.questions;
+      assert.deepEqual([listed.asker, listed.answers, listed.answered], [null, 0, true]);
+      // the body names the asker
+      assert.match(gh.discussions[0].body, /octocat/);
+    });
+
+    it('lets an account ask only as often as QUESTION_LIMITER allows', async () => {
+      env.QUESTION_LIMITER = fakeLimiter(1);
+      const cookies = await signIn();
+      assert.equal((await send('/question', { title: '詞', body: '問' }, cookies)).status, 200);
+      assert.deepEqual((await send('/question', { title: '詞二', body: '問' }, cookies)).data, { error: 'try_later' });
+      assert.equal(gh.discussions.length, 1);
+    });
+
+    it('needs a commenting token to ask', async () => {
+      const res = await send('/question', { title: '詞', body: '問' }, [await sessionCookie()]);
+      assert.deepEqual([res.status, res.data.error], [401, 'reauth']);
+      assert.equal(gh.discussions.length, 0);
+    });
   });
 });

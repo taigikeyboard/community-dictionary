@@ -1,4 +1,4 @@
-import { COMMENT_LIMIT, isHeadwordId, issue, prepareComment } from '../../lib/entry.js';
+import { COMMENT_LIMIT, isHeadwordId, issue, prepareComment, prepareQuestion, QUESTION_NUMBER_RE } from '../../lib/entry.js';
 import { GitHubError, graphql, installationToken } from './github.js';
 import { entryLocation, readEntry, Repo, safeLabel, SubmitError } from './submit.js';
 
@@ -6,10 +6,16 @@ import { entryLocation, readEntry, Repo, safeLabel, SubmitError } from './submit
 // the category DISCUSSION_CATEGORY, created by the App (installation token) with the title
 // `<word> · <headword ID>`; people comment with their own scoped user token, so GitHub shows them
 // as the author. Only discussions the App's bot created in that category whose title ends in the
-// ID count, so a hand-made discussion with a copied title is ignored.
+// ID count, so a hand-made discussion with a copied title is ignored. A 問問題 (H6) is the same kind of
+// discussion in QUESTION_CATEGORY, titled by the asker, its question the asker's first comment.
 
-// newest comments a read returns; older ones, and replies to comments, are a link away on GitHub
+// comments a read returns: a headword's newest, a question's oldest (its first comment asks it);
+// the rest, and replies to comments, are a link away on GitHub
 const COMMENTS_SHOWN = 30;
+// newest questions the 問問題 page lists, picked from the newest QUESTIONS_READ discussions of the
+// category (anyone may open a discussion there; theirs are skipped, so a few cannot empty the list)
+const QUESTIONS_SHOWN = 30;
+const QUESTIONS_READ = 100;
 // search results looked at: hand-made discussions with a copied title could push the App's out of
 // a shorter page
 const SEARCH_RESULTS = 20;
@@ -32,6 +38,30 @@ const DISCUSSION_QUERY = `query Discussion($id: ID!) { node(id: $id) { ... on Di
 // the cheapest call that proves a user token works, before the App spends anything for it
 const VIEWER_QUERY = 'query Viewer { viewer { login } }';
 
+// a question's own comments are read oldest first, so the question (its first comment) is always
+// among them
+export const QUESTION_QUERY = `query Question($owner: String!, $name: String!, $number: Int!) {
+  repository(owner: $owner, name: $name) { discussion(number: $number) {
+    ${discussionFields} comments(first: ${COMMENTS_SHOWN}) { nodes { ${commentFields} } }
+  } }
+}`;
+
+// a question to answer: what tells it apart, no comments
+const QUESTION_TARGET_QUERY = `query QuestionTarget($owner: String!, $name: String!, $number: Int!) {
+  repository(owner: $owner, name: $name) { discussion(number: $number) { ${discussionFields} } }
+}`;
+
+// the asker is the first comment's author; answers are the rest
+export const QUESTIONS_QUERY = `query Questions($owner: String!, $name: String!, $categoryId: ID!) {
+  repository(owner: $owner, name: $name) {
+    discussions(categoryId: $categoryId, first: ${QUESTIONS_READ}, orderBy: { field: CREATED_AT, direction: DESC }) {
+      nodes { ${discussionFields} createdAt isAnswered comments(first: 1) { totalCount nodes { author { login } } } }
+    }
+  }
+}`;
+
+const DELETE_MUTATION = `mutation DeleteDiscussion($id: ID!) { deleteDiscussion(input: { id: $id }) { discussion { id } } }`;
+
 export const TARGET_QUERY = `query DiscussionTarget($owner: String!, $name: String!) {
   repository(owner: $owner, name: $name) { id discussionCategories(first: 25) { nodes { id name } } }
 }`;
@@ -51,17 +81,17 @@ const COMMENT_MUTATION = `mutation AddComment($discussionId: ID!, $body: String!
 // The App's own discussion for `headword`: authored by a bot whose login (GraphQL: the slug; REST:
 // `<slug>[bot]`) is DISCUSSION_BOT, in DISCUSSION_CATEGORY, its title ending in ` · <id>`.
 const titleSuffix = (headword) => ` · ${headword}`;
-const belongs = (env, headword, d) =>
-  d?.author?.__typename === 'Bot' &&
-  d.author.login.replace(/\[bot\]$/, '') === env.DISCUSSION_BOT &&
-  d.category?.name === env.DISCUSSION_CATEGORY &&
-  d.title.endsWith(titleSuffix(headword));
+const byApp = (env, d) => d?.author?.__typename === 'Bot' && d.author.login.replace(/\[bot\]$/, '') === env.DISCUSSION_BOT;
+const belongs = (env, headword, d) => byApp(env, d) && d.category?.name === env.DISCUSSION_CATEGORY && d.title.endsWith(titleSuffix(headword));
+// a 問問題: the App's, in QUESTION_CATEGORY (its title is the asker's)
+const isQuestion = (env, d) => byApp(env, d) && d.category?.name === env.QUESTION_CATEGORY;
 
 // comments written on github.com are not held to COMMENT_LIMIT: cut in code units first (cheap),
 // then in characters
 const cut = (text) => Array.from(text.slice(0, COMMENT_LIMIT * 2)).slice(0, COMMENT_LIMIT).join('');
 const commentView = (c) => ({ author: c.author?.login ?? null, createdAt: c.createdAt, url: c.url, body: cut(c.body) });
 const discussionView = (d) => ({ id: d.id, number: d.number, url: d.url });
+const questionView = (d) => ({ ...discussionView(d), title: d.title });
 
 function checkHeadword(headword) {
   if (!isHeadwordId(headword)) throw new SubmitError(400, 'invalid', { issues: [issue('headword', 'not_headword_id')] });
@@ -69,6 +99,16 @@ function checkHeadword(headword) {
 
 // The type of a GraphQL error GitHub answered (NOT_FOUND, FORBIDDEN, …), or null.
 const graphqlErrorType = (err) => (err instanceof GitHubError ? err.errors?.[0]?.type ?? null : null);
+
+// What `read` resolves to, or null when GitHub answers NOT_FOUND (deleted, or never there).
+async function orNotFound(read) {
+  try {
+    return await read;
+  } catch (err) {
+    if (graphqlErrorType(err) !== 'NOT_FOUND') throw err;
+    return null;
+  }
+}
 
 // The headword's discussions, oldest first (two first comments inside GitHub's search lag can make
 // two; every one is shown).
@@ -97,15 +137,10 @@ export async function readDiscussion(env, headword) {
 async function targetDiscussion(env, token, headword, { id, path }, proveUser) {
   if (id !== undefined) {
     if (typeof id !== 'string') throw new SubmitError(400, 'invalid', { issues: [issue('discussion', 'not_found')] });
-    let node = null;
-    try {
-      ({ node } = await graphql(token, 'Discussion', DISCUSSION_QUERY, { id }));
-    } catch (err) {
-      if (graphqlErrorType(err) !== 'NOT_FOUND') throw err;
-    }
+    const found = await orNotFound(graphql(token, 'Discussion', DISCUSSION_QUERY, { id }));
     // deleted, or never the App's discussion for this headword
-    if (!belongs(env, headword, node)) throw new SubmitError(404, 'not_found');
-    return node;
+    if (!belongs(env, headword, found?.node)) throw new SubmitError(404, 'not_found');
+    return found.node;
   }
   const [oldest] = await findDiscussions(env, token, headword);
   if (oldest) return oldest;
@@ -114,17 +149,26 @@ async function targetDiscussion(env, token, headword, { id, path }, proveUser) {
   const repo = new Repo(env, token);
   const reading = await readEntry(repo, repo.base, path);
   if (reading.headword !== headword) throw new SubmitError(400, 'invalid', { issues: [issue('path', 'not_headword_id')] });
-  const target = await repo.query('DiscussionTarget', TARGET_QUERY);
-  const category = target.repository.discussionCategories.nodes.find((c) => c.name === env.DISCUSSION_CATEGORY);
-  if (!category) throw new Error(`discussion category ${env.DISCUSSION_CATEGORY} not found`);
   const label = safeLabel(reading);
-  const created = await graphql(token, 'CreateDiscussion', CREATE_MUTATION, {
-    repositoryId: target.repository.id,
-    categoryId: category.id,
+  return createDiscussion(repo, env.DISCUSSION_CATEGORY, {
     title: `${label}${titleSuffix(headword)}`,
     // the word as inline code: Hanji and Tâi-lô take any text, none of it should become Markdown
     body: `\`${label.replaceAll('`', 'ˋ')}\` ê 討論。Discussion of this headword on the community dictionary.`,
   });
+}
+
+// The repository's ID and the ID of its category named `name` (a missing category is a setup
+// error on GitHub, not the visitor's).
+async function categoryTarget(repo, name) {
+  const target = await repo.query('DiscussionTarget', TARGET_QUERY);
+  const category = target.repository.discussionCategories.nodes.find((c) => c.name === name);
+  if (!category) throw new Error(`discussion category ${name} not found`);
+  return { repositoryId: target.repository.id, categoryId: category.id };
+}
+
+// A new discussion by the App in the category named `categoryName`.
+async function createDiscussion(repo, categoryName, { title, body }) {
+  const created = await graphql(repo.token, 'CreateDiscussion', CREATE_MUTATION, { ...(await categoryTarget(repo, categoryName)), title, body });
   return created.createDiscussion.discussion;
 }
 
@@ -139,21 +183,104 @@ async function asUser(userToken, ...call) {
   }
 }
 
-// POST /comment { headword, body, discussion?, path? } with the commenter's scoped token
-// (`userToken`): → { discussion: { id, number, url }, comment }. A locked discussion or a user
-// GitHub blocks from commenting answers `comment_refused`.
-export async function postComment(env, userToken, body) {
-  checkHeadword(body.headword);
-  const { text, issues } = prepareComment(body.body);
-  if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
-  const proveUser = () => asUser(userToken, 'Viewer', VIEWER_QUERY, {});
-  const discussion = await targetDiscussion(env, await installationToken(env), body.headword, { id: body.discussion, path: body.path }, proveUser);
-  let added;
+// The user's comment `text` on the discussion `discussionId`; a locked discussion or a user GitHub
+// blocks from commenting answers `comment_refused`.
+async function addComment(userToken, discussionId, text) {
   try {
-    added = await asUser(userToken, 'AddComment', COMMENT_MUTATION, { discussionId: discussion.id, body: text });
+    const added = await asUser(userToken, 'AddComment', COMMENT_MUTATION, { discussionId, body: text });
+    return commentView(added.addDiscussionComment.comment);
   } catch (err) {
     if (graphqlErrorType(err) === 'FORBIDDEN') throw new SubmitError(403, 'comment_refused');
     throw err;
   }
-  return { discussion: discussionView(discussion), comment: commentView(added.addDiscussionComment.comment) };
+}
+
+const proveUser = (userToken) => asUser(userToken, 'Viewer', VIEWER_QUERY, {});
+
+// The comment text of a POST body, or 400 `invalid`.
+function commentText(body) {
+  const { text, issues } = prepareComment(body.body);
+  if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
+  return text;
+}
+
+// POST /comment { headword, body, discussion?, path? } with the commenter's scoped token
+// (`userToken`): → { discussion: { id, number, url }, comment }.
+export async function postComment(env, userToken, body) {
+  checkHeadword(body.headword);
+  const text = commentText(body);
+  const token = await installationToken(env);
+  const discussion = await targetDiscussion(env, token, body.headword, { id: body.discussion, path: body.path }, () => proveUser(userToken));
+  return { discussion: discussionView(discussion), comment: await addComment(userToken, discussion.id, text) };
+}
+
+// The App's question number `number` (a QUESTION_NUMBER_RE match) read with `query`, or 404.
+async function questionByNumber(env, repo, operationName, query, number) {
+  const found = await orNotFound(repo.query(operationName, query, { number }));
+  if (!isQuestion(env, found?.repository.discussion)) throw new SubmitError(404, 'not_found');
+  return found.repository.discussion;
+}
+
+// POST /answer { question: <number>, body } with the answerer's scoped token: → { discussion:
+// { id, number, url }, comment }.
+export async function answerQuestion(env, userToken, body) {
+  if (!Number.isInteger(body.question) || !QUESTION_NUMBER_RE.test(String(body.question))) throw new SubmitError(404, 'not_found');
+  const text = commentText(body);
+  const repo = new Repo(env, await installationToken(env));
+  const question = await questionByNumber(env, repo, 'QuestionTarget', QUESTION_TARGET_QUERY, body.question);
+  return { discussion: discussionView(question), comment: await addComment(userToken, question.id, text) };
+}
+
+// GET /questions: the newest QUESTIONS_SHOWN questions, newest first: [{ id, number, url, title,
+// createdAt, asker, answers, answered }]. Anyone may read; the caller caches it.
+export async function readQuestions(env) {
+  const repo = new Repo(env, await installationToken(env));
+  const { categoryId } = await categoryTarget(repo, env.QUESTION_CATEGORY);
+  const data = await repo.query('Questions', QUESTIONS_QUERY, { categoryId });
+  return {
+    questions: data.repository.discussions.nodes
+      .filter((d) => isQuestion(env, d))
+      .slice(0, QUESTIONS_SHOWN)
+      .map((d) => ({
+        ...questionView(d),
+        createdAt: d.createdAt,
+        asker: d.comments.nodes[0]?.author?.login ?? null,
+        answers: Math.max(0, d.comments.totalCount - 1),
+        answered: d.isAnswered === true,
+      })),
+  };
+}
+
+// GET /question?number=<n>: { question: { id, number, url, title }, comments } — its first comment
+// is the question, oldest first; not one of the App's questions → not_found.
+export async function readQuestion(env, number) {
+  const repo = new Repo(env, await installationToken(env));
+  const discussion = await questionByNumber(env, repo, 'Question', QUESTION_QUERY, number);
+  return { question: questionView(discussion), comments: discussion.comments.nodes.map(commentView) };
+}
+
+// POST /question { title, body } by `user` with their scoped token: the App opens the question
+// (title as typed; the body names the asker, so the title stays traceable to them if their comment
+// goes) and the asker's text goes in as their first comment, so the words are theirs and GitHub
+// tells them of answers. A first comment that fails takes the empty question away again.
+// → { question: { id, number, url, title }, comment }.
+export async function askQuestion(env, userToken, body, user) {
+  const { title, text, issues } = prepareQuestion(body.title, body.body);
+  if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
+  const [, token] = await Promise.all([proveUser(userToken), installationToken(env)]);
+  const repo = new Repo(env, token);
+  const question = await createDiscussion(repo, env.QUESTION_CATEGORY, {
+    title,
+    // a login matches LOGIN_RE (the session is checked), so it carries no Markdown; no @, so no
+    // extra notification
+    body: `${user.login} 問 ê 問題，佇下面第一則留言。Asked by ${user.login} (GitHub user ${user.id}) on the community dictionary: the question is the first comment below.`,
+  });
+  try {
+    return { question: questionView(question), comment: await addComment(userToken, question.id, text) };
+  } catch (err) {
+    await graphql(repo.token, 'DeleteDiscussion', DELETE_MUTATION, { id: question.id }).catch((cleanup) =>
+      console.error(`worker: removing question #${question.number} after a failed first comment: ${cleanup.message}`),
+    );
+    throw err;
+  }
 }

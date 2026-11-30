@@ -34,9 +34,10 @@ const env = {
   CAP_TOTAL: '100',
   TOKEN_KEY: 'mock-token-key-of-some-length',
   // no limits locally: every Rate Limiting binding lets the call through
-  ...Object.fromEntries(['DISCUSSION_LIMITER', 'DISCUSSION_MISS_LIMITER', 'COMMENT_LIMITER'].map((name) => [name, { limit: async () => ({ success: true }) }])),
+  ...Object.fromEntries(['DISCUSSION_LIMITER', 'DISCUSSION_MISS_LIMITER', 'COMMENT_LIMITER', 'QUESTION_LIMITER'].map((name) => [name, { limit: async () => ({ success: true }) }])),
   DISCUSSION_CATEGORY: '詞目討論',
   DISCUSSION_BOT: 'taigikeyboard',
+  QUESTION_CATEGORY: '問問題',
 };
 
 // collected words of the fake contributor, on the fake main branch and in dist/search.json

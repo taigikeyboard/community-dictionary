@@ -245,6 +245,15 @@ export const editRoute = (login, key) => `#/edit/${login}/${key}`;
 export const attestRoute = (login, key) => `#/attest/${login}/${key}`;
 export const addReadingRoute = (login, key) => `#/add/${login}/${key}`;
 const FILE_ROUTE_RE = /^#\/(edit|attest|add)\/([^/]+)\/([0-9a-f]{16})$/;
+// 問問題: the list and ask box, with the box's title prefilled from `ask` (the 揣詞 page's query), and
+// one question by its discussion number
+export function questionsRoute(ask = '') {
+  const word = ask.trim();
+  return word === '' ? '#/questions' : `#/questions?ask=${encodeURIComponent(word)}`;
+}
+export const questionRoute = (number) => `#/questions/${number}`;
+// the number as QUESTION_NUMBER_RE (lib/entry.js) has it
+const QUESTION_ROUTE_RE = /^#\/questions\/([1-9][0-9]{0,8})$/;
 
 // A word as one line, "Hanji Tâi-lô" (either may be empty), as 複製詞目 copies it and the form names it.
 export const wordLabel = ({ hanji, tl }) => [hanji, tl].filter(Boolean).join(' ');
@@ -256,6 +265,11 @@ export function parseRoute(hash) {
   if (hash === '#/submit') return { page: 'submit' };
   if (hash === '#/search') return { page: 'search' };
   if (hash === '#/mine') return { page: 'mine' };
+  if (/^#\/questions(\?|$)/.test(hash)) {
+    return { page: 'questions', ask: new URLSearchParams(hash.slice('#/questions'.length)).get('ask') ?? '' };
+  }
+  const question = QUESTION_ROUTE_RE.exec(hash);
+  if (question) return { page: 'question', number: Number(question[1]) };
   const file = FILE_ROUTE_RE.exec(hash);
   if (file && LOGIN_RE.test(file[2])) return { page: file[1], login: file[2], key: file[3] };
   const parts = hash.split('/');

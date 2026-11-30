@@ -17,6 +17,8 @@ import {
   indexRows,
   packCircles,
   parseRoute,
+  questionRoute,
+  questionsRoute,
   searchRows,
   searchTags,
   tagCircles,
@@ -188,6 +190,14 @@ test('routes: tag and word pages round-trip, anything else is the homepage', () 
   // community words may have no Hanji
   assert.deepEqual(parseRoute(wordRoute('', 'pueh')), { page: 'word', hanji: '', tl: 'pueh' });
   for (const hash of ['', '#/', '#/tag/', '#/tag/%E0', '#/word/x', '#/nothing']) assert.deepEqual(parseRoute(hash), { page: 'home' });
+});
+
+test('routes: 問問題 carries what 揣詞 searched for; a question is its discussion number', () => {
+  assert.equal(questionsRoute('  '), '#/questions');
+  assert.deepEqual(parseRoute(questionsRoute(' 鵝卵石 a+b ')), { page: 'questions', ask: '鵝卵石 a+b' });
+  assert.deepEqual(parseRoute('#/questions'), { page: 'questions', ask: '' });
+  assert.deepEqual(parseRoute(questionRoute(12)), { page: 'question', number: 12 });
+  for (const hash of ['#/questions/0', '#/questions/012', '#/questions/x', '#/questions/1234567890', '#/questions/']) assert.deepEqual(parseRoute(hash), { page: 'home' });
 });
 
 test('packCircles: no two circles overlap, the largest sits at the centre, same input → same layout', () => {

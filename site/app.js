@@ -3,9 +3,10 @@ import { cardList, closeWordTip, openWordTip } from './cards.js';
 import { discussionSection } from './discussion.js';
 import { loadRows, loadStats, loadTagMap } from './data.js';
 import { h } from './dom.js';
-import { headwordGroups, parseRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
+import { headwordGroups, parseRoute, questionsRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
 import { backButton, hero, noteNavigation, pageTitle, view } from './page.js';
 import { renderEdit, renderMine } from './mine-page.js';
+import { renderQuestion, renderQuestions } from './questions-page.js';
 import { searchBox } from './search-box.js';
 import { initSettings } from './settings.js';
 import { initSidebar } from './sidebar.js';
@@ -35,9 +36,17 @@ function renderHome() {
 }
 
 // The 揣詞 page: a search box of its own under the title; its menu lists and links the words.
+// Under the box, always there (so nothing moves as results come and go): a way to ask about a word
+// the dictionary lacks, carrying what was typed.
 function renderSearch() {
   document.title = pageTitle(t('search.title'));
-  view.replaceChildren(backButton(), hero(t('search.title')), searchBox());
+  const box = searchBox();
+  const ask = h('a', { href: questionsRoute() }, t('questions.ask'));
+  const input = box.querySelector('input');
+  input.addEventListener('input', () => {
+    ask.href = questionsRoute(input.value);
+  });
+  view.replaceChildren(backButton(), hero(t('search.title')), box, h('p', { class: 'search-ask' }, t('search.ask'), ' ', ask));
 }
 
 // A cards page: `title` over a lead line (a tag's Tâi-lô), then the words `pick(rows)` chooses,
@@ -72,7 +81,7 @@ const renderWord = (hanji, tl) =>
 
 // Hash routes (logic.js parseRoute): the homepage at #/ and any unknown hash, the 揣詞 page at
 // #/search, the form at #/submit, 我貢獻 ê 詞 at #/mine, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<login>/<key>, 加一个讀音 at #/add/<login>/<key>, cards at #/tag/<name>, #/contributor/<name> and
-// #/word/<hanji>/<tl>.
+// #/word/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
 function route() {
   const target = parseRoute(location.hash);
   // the homepage widens the column for the bubble map (styles.css main[data-page="home"])
@@ -80,6 +89,8 @@ function route() {
   if (target.page === 'submit') renderSubmit();
   else if (target.page === 'search') renderSearch();
   else if (target.page === 'mine') renderMine();
+  else if (target.page === 'questions') renderQuestions(target.ask);
+  else if (target.page === 'question') renderQuestion(target.number);
   else if (target.page === 'edit') renderEdit(target.login, target.key);
   else if (target.page === 'attest') renderAttest(target.key);
   else if (target.page === 'add') renderAddReading(target.key);

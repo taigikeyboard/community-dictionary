@@ -38,11 +38,15 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
     expiresIn: 28800,
     // user tokens GitHub currently accepts (scoped ones are added as they are made)
     liveTokens: new Set(),
-    categories: [{ id: 'DIC_1', name: '詞目討論' }],
+    categories: [{ id: 'DIC_1', name: '詞目討論' }, { id: 'DIC_2', name: '問問題' }],
     // true: the token endpoint refuses to scope (a sign-in then sets no commenting token)
     scopeFails: false,
+    // true: discussions are created locked (a first comment on them is refused)
+    lockNew: false,
   };
   let clock = 0;
+  // discussion numbers are never reused, as on GitHub (a deleted one leaves a gap)
+  let lastNumber = 0;
   const now = () => new Date(Date.UTC(2026, 10, 30, 0, 0, clock++)).toISOString();
   const reply = (status, data) => new Response(data === undefined ? null : JSON.stringify(data), { status });
   const shaOf = (text) => `sha-${Buffer.from(text).toString('hex').slice(0, 40)}`;
@@ -84,13 +88,29 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
     }
     if (operationName === 'CreateDiscussion') {
       assert.ok(gh.categories.some((c) => c.id === variables.categoryId));
-      const number = gh.discussions.length + 1;
+      const number = ++lastNumber;
       const category = gh.categories.find((c) => c.id === variables.categoryId);
-      const discussion = { id: `D${number}`, number, url: `https://github.com/${REPO}/discussions/${number}`, title: variables.title, body: variables.body, createdAt: now(), author: { __typename: 'Bot', login: 'taigikeyboard' }, category: { name: category.name }, comments: { nodes: [] } };
+      const discussion = { id: `D${number}`, number, url: `https://github.com/${REPO}/discussions/${number}`, title: variables.title, body: variables.body, createdAt: now(), author: { __typename: 'Bot', login: 'taigikeyboard' }, category: { name: category.name }, comments: { nodes: [] }, locked: gh.lockNew };
       gh.discussions.push(discussion);
       return { data: { createDiscussion: { discussion } } };
     }
+    if (operationName === 'DeleteDiscussion') {
+      gh.discussions = gh.discussions.filter((d) => d.id !== variables.id);
+      return { data: { deleteDiscussion: { discussion: { id: variables.id } } } };
+    }
     assert.deepEqual([variables.owner, variables.name], REPO.split('/'));
+    if (operationName === 'Question' || operationName === 'QuestionTarget') {
+      const discussion = gh.discussions.find((d) => d.number === variables.number);
+      return discussion ? { data: { repository: { discussion } } } : { data: { repository: { discussion: null } }, errors: [{ type: 'NOT_FOUND', message: `Could not resolve to a Discussion with the number of ${variables.number}.` }] };
+    }
+    if (operationName === 'Questions') {
+      const category = gh.categories.find((c) => c.id === variables.categoryId);
+      const nodes = gh.discussions
+        .filter((d) => d.category.name === category.name)
+        .toReversed()
+        .map((d) => ({ ...d, isAnswered: Boolean(d.answered), comments: { totalCount: d.comments.nodes.length, nodes: d.comments.nodes.slice(0, 1) } }));
+      return { data: { repository: { discussions: { nodes } } } };
+    }
     if (operationName === 'DiscussionTarget') return { data: { repository: { id: 'R_1', discussionCategories: { nodes: gh.categories } } } };
     if (operationName === 'Submissions') {
       assert.equal(variables.base, 'refs/heads/main');

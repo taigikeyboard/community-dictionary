@@ -706,6 +706,14 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .comment-form { display: grid; gap: 0.75rem; margin-bottom: 1.5rem; }
 .discussion > .button { margin-bottom: 1.5rem; }
 .comment-form textarea { min-height: 6rem; }
+/* 問問題 (site/questions-page.js): the list of questions, one card each, and a question's own page */
+.questions { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.questions:empty { display: none; }
+.question { padding: 0.875rem 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); }
+.question-title { display: block; margin-bottom: 0.25rem; font-weight: 600; overflow-wrap: anywhere; }
+.question-page { width: min(100%, 36rem); margin: 0 auto; }
+.question-heading { margin: 0 0 1rem; color: var(--heading); font-size: 1.5rem; overflow-wrap: anywhere; }
+.question-page .discussion { margin-top: 2rem; }
 .empty { color: var(--secondary); text-align: center; }
 /* 修改's 詞目 field: a search for another reading to join, its results as text buttons */
 .join-results { margin: 0.25rem 0 0; padding: 0; list-style: none; }
@@ -748,6 +756,9 @@ body:has(> main[data-page="search"]) .announce-find { visibility: hidden; }
 .link-button:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: 0 0 0 3px var(--ring); }
 .link-button:disabled { opacity: 0.6; cursor: default; }
 body:has(> main[data-page="mine"]) .announce-mine { visibility: hidden; }
+body:has(> main[data-page="questions"]) .announce-questions { visibility: hidden; }
+/* under the 揣詞 page's box: the way to 問問題 (its menu floats over it) */
+.search-ask { max-width: 36rem; margin: 1rem auto 0; color: var(--secondary); text-align: center; }
 /* the 揣詞 page's box: as wide as a reading line under the title, its menu exactly as wide */
 main > .search { max-width: 36rem; margin: 0 auto; }
 /* the box matches the form's fields: the 12px radius, white, lifted by the surface shadow */
@@ -760,7 +771,7 @@ main > .search > .matches { left: 0; right: 0; }
 @media (max-width: 40rem) {
   .topbar-inner { gap: 0.75rem; padding: 1rem; }
   .announce-text { display: none; }
-  /* three buttons may not fit one line on a narrow phone */
+  /* four buttons may not fit one line on a narrow phone */
   .announce { flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
 }
 

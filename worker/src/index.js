@@ -1,20 +1,20 @@
 import { authorizeUrl, exchangeCode, api, revokeToken, scopeToken } from './github.js';
 import { cookie, randomToken, readCookie, seal, sign, unseal, verify, base64url } from './session.js';
-import { isHeadwordId, issue, isAccountId, LOGIN_RE } from '../../lib/entry.js';
-import { postComment, readDiscussion } from './discussion.js';
+import { isHeadwordId, issue, isAccountId, LOGIN_RE, QUESTION_NUMBER_RE } from '../../lib/entry.js';
+import { answerQuestion, askQuestion, postComment, readDiscussion, readQuestion, readQuestions } from './discussion.js';
 import { listOwn, submitEdit, submitNew, SubmitError } from './submit.js';
 
 // Submission Worker: GitHub sign-in for the static site, the endpoints that turn a filled-in form
-// into a pull request, and a headword's discussion. Routes: GET /login, /callback, /session,
-// /mine, /discussion; POST /logout, /submit (new, or an edit when the body names a path),
-// /comment.
+// into a pull request, a headword's discussion and the 問問題 questions. Routes: GET /login,
+// /callback, /session, /mine, /discussion, /questions, /question; POST /logout, /submit (new, or
+// an edit when the body names a path), /comment, /question, /answer.
 
 // __Host-: Secure, Path=/ and no Domain, so a sibling *.taigikeyboard.tw page cannot plant one.
 const SESSION_COOKIE = '__Host-session';
 const OAUTH_COOKIE = '__Host-oauth';
 // the commenter's scoped GitHub token, encrypted (roadmap § Headwords, Discussion)
 const TOKEN_COOKIE = '__Host-token';
-// a read of a headword's discussion is shared from the Cloudflare cache this long
+// a read of a discussion or of the questions is shared from the Cloudflare cache this long
 const DISCUSSION_CACHE_SECONDS = 60;
 const SESSION_SECONDS = 24 * 3600;
 const OAUTH_SECONDS = 10 * 60;
@@ -55,10 +55,12 @@ function redirect(location, cookies = []) {
   return new Response(null, { status: 302, headers });
 }
 
-// Where the browser lands after sign-in: a hash route of the site, nothing else (percent-encoded,
-// since a Location header takes ASCII only).
+// Where the browser lands after sign-in: a hash route of the site, nothing else. A Location header
+// takes ASCII only, so other characters are percent-encoded; escapes already there (a browser's
+// location.hash keeps them) stay as they are, never encoded twice. A lone surrogate → the homepage.
 function returnUrl(env, ret) {
-  return env.SITE_URL + (typeof ret === 'string' && /^#\/[^\s]*$/.test(ret) ? encodeURI(ret) : '#/');
+  if (typeof ret !== 'string' || !/^#\/[^\s]*$/.test(ret) || !ret.isWellFormed()) return `${env.SITE_URL}#/`;
+  return env.SITE_URL + ret.replace(/[^\x21-\x7e]/gu, encodeURIComponent);
 }
 
 async function login(env, request) {
@@ -165,34 +167,57 @@ async function readBody(request) {
 }
 
 const ACTIONS = { '/submit': submitNew };
-const POST_ROUTES = new Set(['/logout', '/comment', ...Object.keys(ACTIONS)]);
+// Cache keys: built from validated values alone, never the request (so no header or query string
+// can make a second copy): `headword/<id>`, `question/<number>` or `questions` (the list).
+const cacheKey = (path) => new Request(`https://discussion.cache.invalid/${path}`);
 
-// The cache key of a headword's discussion: the validated id alone, never the request (so no
-// header or query string can make a second copy).
-const discussionCacheKey = (headword) => new Request(`https://discussion.cache.invalid/${headword}`);
+// Routes that write to GitHub Discussions with the commenter's scoped token: the per-account
+// limiter each spends (a signed-in account may not spend the App's budget faster than a person
+// types; a question also has the App author a discussion, so it gets its own, stricter one), the
+// handler, and the cached reads it changes, forgotten so a read here shows the new text (the
+// cache is per Cloudflare location: elsewhere the old copy lives out its DISCUSSION_CACHE_SECONDS).
+const COMMENTING = {
+  '/comment': { limiter: 'COMMENT_LIMITER', run: postComment, changes: (body) => [`headword/${body.headword}`] },
+  '/answer': { limiter: 'COMMENT_LIMITER', run: answerQuestion, changes: (body) => [`question/${body.question}`, 'questions'] },
+  '/question': { limiter: 'QUESTION_LIMITER', run: askQuestion, changes: () => ['questions'] },
+};
+const POST_ROUTES = new Set(['/logout', ...Object.keys(COMMENTING), ...Object.keys(ACTIONS)]);
 
-// GET /discussion?headword=<id>: anyone may read; a reply is shared from the Cloudflare cache for
-// DISCUSSION_CACHE_SECONDS. What reaches GitHub is limited twice: per visitor IP
+
+// A public read, `read()` → data: anyone may read; a reply is shared from the Cloudflare cache for
+// DISCUSSION_CACHE_SECONDS under `key`. What reaches GitHub is limited twice: per visitor IP
 // (DISCUSSION_LIMITER) and, whoever asks, per Cloudflare location (DISCUSSION_MISS_LIMITER), well
 // under the installation token's hourly budget, so loops over every headword slow reads down and
 // never stop /submit.
-async function discussion(env, request, ctx) {
-  const headword = new URL(request.url).searchParams.get('headword');
-  if (!isHeadwordId(headword)) return json(env, request, 400, { error: 'invalid', issues: [issue('headword', 'not_headword_id')] });
+async function cachedRead(env, request, ctx, key, read) {
   const cache = globalThis.caches?.default;
-  const key = discussionCacheKey(headword);
   const hit = cache ? await cache.match(key) : null;
   if (hit) return jsonText(env, request, await hit.text());
   const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
   if (!(await withinLimit(env, 'DISCUSSION_LIMITER', ip)) || !(await withinLimit(env, 'DISCUSSION_MISS_LIMITER', 'all'))) {
     return json(env, request, 429, { error: 'try_later' });
   }
-  const text = JSON.stringify(await readDiscussion(env, headword));
+  const text = JSON.stringify(await read());
   if (cache) {
     const stored = new Response(text, { headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${DISCUSSION_CACHE_SECONDS}` } });
     ctx?.waitUntil(cache.put(key, stored));
   }
   return jsonText(env, request, text);
+}
+
+// GET /discussion?headword=<id>
+function discussion(env, request, ctx) {
+  const headword = new URL(request.url).searchParams.get('headword');
+  if (!isHeadwordId(headword)) return json(env, request, 400, { error: 'invalid', issues: [issue('headword', 'not_headword_id')] });
+  return cachedRead(env, request, ctx, cacheKey(`headword/${headword}`), () => readDiscussion(env, headword));
+}
+
+// GET /question?number=<n>
+function question(env, request, ctx) {
+  const value = new URL(request.url).searchParams.get('number');
+  if (!QUESTION_NUMBER_RE.test(value ?? '')) return json(env, request, 404, { error: 'not_found' });
+  const number = Number(value);
+  return cachedRead(env, request, ctx, cacheKey(`question/${number}`), () => readQuestion(env, number));
 }
 
 async function post(env, request, path) {
@@ -209,15 +234,14 @@ async function post(env, request, path) {
   const user = await currentUser(env, request);
   if (!user) return json(env, request, 401, { error: 'signed_out' });
   const body = await readBody(request);
-  if (path === '/comment') {
+  const commenting = COMMENTING[path];
+  if (commenting) {
     const token = await userToken(env, request, user);
     if (!token) return json(env, request, 401, { error: 'reauth' });
-    // a signed-in account may not spend the App's budget faster than a person types
-    if (!(await withinLimit(env, 'COMMENT_LIMITER', String(user.id)))) return json(env, request, 429, { error: 'try_later' });
-    const result = await postComment(env, token, body);
-    // a read here shows the new comment instead of a cached copy (the cache is per Cloudflare
-    // location: elsewhere the old copy lives out its DISCUSSION_CACHE_SECONDS)
-    await globalThis.caches?.default?.delete(discussionCacheKey(body.headword));
+    if (!(await withinLimit(env, commenting.limiter, String(user.id)))) return json(env, request, 429, { error: 'try_later' });
+    const result = await commenting.run(env, token, body, user);
+    const cache = globalThis.caches?.default;
+    if (cache) await Promise.all(commenting.changes(body).map((key) => cache.delete(cacheKey(key))));
     return json(env, request, 200, result);
   }
   const action = path === '/submit' && body.path !== undefined ? submitEdit : ACTIONS[path];
@@ -235,6 +259,8 @@ async function route(env, request, ctx) {
       return user ? json(env, request, 200, user) : json(env, request, 401, { error: 'signed_out' });
     }
     if (pathname === '/discussion') return discussion(env, request, ctx);
+    if (pathname === '/questions') return cachedRead(env, request, ctx, cacheKey('questions'), () => readQuestions(env));
+    if (pathname === '/question') return question(env, request, ctx);
     if (pathname === '/mine') {
       const user = await currentUser(env, request);
       if (!user) return json(env, request, 401, { error: 'signed_out' });

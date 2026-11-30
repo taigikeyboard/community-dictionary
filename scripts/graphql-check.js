@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { DISCUSSIONS_QUERY, TARGET_QUERY } from '../worker/src/discussion.js';
+import { DISCUSSIONS_QUERY, QUESTION_QUERY, QUESTIONS_QUERY, TARGET_QUERY } from '../worker/src/discussion.js';
 import { blobsQuery, SUBMISSIONS_QUERY } from '../worker/src/submit.js';
 
 // Sends the Worker's own GraphQL operations (worker/src/submit.js) to the live repository through
@@ -15,7 +15,8 @@ const [owner, name] = setting('GITHUB_REPO').split('/');
 
 function run(operationName, query, variables) {
   const args = ['api', 'graphql', '-f', `query=${query}`, '-f', `operationName=${operationName}`];
-  for (const [key, value] of Object.entries({ owner, name, ...variables })) args.push('-f', `${key}=${value}`);
+  // a number goes as a typed field (-F), so GraphQL gets an Int, not a String
+  for (const [key, value] of Object.entries({ owner, name, ...variables })) args.push(typeof value === 'number' ? '-F' : '-f', `${key}=${value}`);
   const { data, errors } = JSON.parse(execFileSync('gh', args, { encoding: 'utf8' }));
   if (errors?.length) throw new Error(`${operationName}: ${JSON.stringify(errors)}`);
   return data.repository;
@@ -42,3 +43,11 @@ if (!hasCategory) process.exitCode = 1;
 const search = JSON.parse(execFileSync('gh', ['api', 'graphql', '-f', `query=${DISCUSSIONS_QUERY}`, '-f', 'operationName=Discussions', '-f', `q=repo:${owner}/${name} in:title 0000000000000000`], { encoding: 'utf8' }));
 if (search.errors?.length) throw new Error(`Discussions: ${JSON.stringify(search.errors)}`);
 console.log(`Discussions: search ran, ${search.data.search.nodes.length} results`);
+
+// the 問問題 reads: the category exists, its newest questions list, and one discussion by number
+// (the oldest, #10, a headword discussion: the query's shape is what is checked)
+const questionCategory = target.discussionCategories.nodes.find((c) => c.name === setting('QUESTION_CATEGORY'));
+console.log(`DiscussionTarget: category ${setting('QUESTION_CATEGORY')} ${questionCategory ? 'found' : 'MISSING'}`);
+if (!questionCategory) process.exitCode = 1;
+else console.log(`Questions: ${run('Questions', QUESTIONS_QUERY, { categoryId: questionCategory.id }).discussions.nodes.length} listed`);
+console.log(`Question: #10 ${run('Question', QUESTION_QUERY, { number: 10 }).discussion.comments.nodes.length} comments`);

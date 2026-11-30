@@ -14,10 +14,11 @@ export class WorkerError extends Error {
   }
 }
 
-async function call(method, path, body) {
+// `credentials`: false for a read anyone may make (discussions and questions), which sends no cookie.
+async function call(method, path, body, { credentials = true } = {}) {
   const res = await fetch(`${WORKER_URL}${path}`, {
     method,
-    credentials: 'include',
+    credentials: credentials ? 'include' : 'omit',
     headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
@@ -55,20 +56,27 @@ export async function submitWords(body) {
   return (await call('POST', '/submit', body)).pullRequest;
 }
 
+const publicRead = (path) => call('GET', path, undefined, { credentials: false });
+
 // A headword's discussion: { discussions: [{ id, number, url }], comments: [{ author, createdAt,
-// url, body }] }. Anyone may read it, so no credentials go with it.
-export async function readDiscussion(headword) {
-  const res = await fetch(`${WORKER_URL}/discussion?headword=${encodeURIComponent(headword)}`);
-  const data = await res.json().catch(() => null);
-  if (!res.ok) throw new WorkerError(res.status, data);
-  return data;
-}
+// url, body }] }.
+export const readDiscussion = (headword) => publicRead(`/discussion?headword=${encodeURIComponent(headword)}`);
+
+// The newest questions: [{ id, number, url, title, createdAt, asker, answers, answered }].
+export const readQuestions = async () => (await publicRead('/questions')).questions;
+
+// One question: { question: { id, number, url, title }, comments } (the first comment asks it).
+export const readQuestion = (number) => publicRead(`/question?number=${encodeURIComponent(number)}`);
 
 // → { discussion: { id, number, url }, comment }. A 401 (`signed_out`, or `reauth` when the
 // commenting token is gone) asks for a sign-in.
-export async function postComment(body) {
-  return call('POST', '/comment', body);
-}
+export const postComment = (body) => call('POST', '/comment', body);
+
+// { question: <number>, body } → { discussion, comment }; a 401 as postComment.
+export const answerQuestion = (body) => call('POST', '/answer', body);
+
+// { title, body } → { question: { id, number, url, title }, comment }; a 401 as postComment.
+export const askQuestion = (body) => call('POST', '/question', body);
 
 // What the form says for a failed submission; `labelOf(key)` names a word by its key.
 export function submitErrorText(err, labelOf) {
