@@ -48,7 +48,7 @@ export function commentBox(draftId, user, post, { placeholder = t('discuss.place
   const titleField =
     title === undefined
       ? null
-      : h('input', { name: 'title', maxlength: QUESTION_TITLE_LIMIT, placeholder: t('questions.titlePlaceholder'), 'aria-label': t('questions.titlePlaceholder'), autocomplete: 'off' });
+      : h('input', { type: 'text', name: 'title', maxlength: QUESTION_TITLE_LIMIT, placeholder: t('questions.titlePlaceholder'), 'aria-label': t('questions.titlePlaceholder'), autocomplete: 'off' });
   if (titleField) titleField.value = typeof saved?.title === 'string' ? saved.title : title;
   const text = h('textarea', { name: 'comment', maxlength: COMMENT_LIMIT, placeholder, 'aria-label': placeholder });
   text.value = typeof saved?.text === 'string' ? saved.text : '';

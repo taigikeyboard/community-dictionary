@@ -706,11 +706,21 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .comment-form { display: grid; gap: 0.75rem; margin-bottom: 1.5rem; }
 .discussion > .button { margin-bottom: 1.5rem; }
 .comment-form textarea { min-height: 6rem; }
+/* a question (the form with a title) has more to say than a comment */
+.comment-form:has(> input[name="title"]) textarea { min-height: 10rem; }
 /* 問問題 (site/questions-page.js): the list of questions, one card each, and a question's own page */
-.questions { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+/* after culturedcode.com/things/support (maintainer 2026-11-30): each question a tinted link card
+   with a faint chevron, lifting a pixel on hover; the 問問題 pages' fields filled, borderless */
+.questions { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .questions:empty { display: none; }
-.question { padding: 0.875rem 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); }
-.question-title { display: block; margin-bottom: 0.25rem; font-weight: 600; overflow-wrap: anywhere; }
+.question-link { position: relative; display: block; padding: 0.875rem 2.5rem 0.875rem 1.125rem; border: 1px solid light-dark(rgba(0, 28, 70, 0.06), rgba(255, 255, 255, 0.06)); border-radius: var(--radius); background: light-dark(rgba(0, 52, 126, 0.04), rgba(255, 255, 255, 0.04)); color: var(--text); line-height: 1.3; transition: background var(--duration-ui), border-color var(--duration-ui), box-shadow 0.12s ease-out, transform 0.12s ease-out; }
+.question-link::after { content: ""; position: absolute; top: 50%; right: 1.125rem; width: 0.5rem; height: 0.5rem; border-top: 2px solid currentColor; border-right: 2px solid currentColor; opacity: 0.25; transform: translateY(-50%) rotate(45deg); }
+.question-link:hover { border-color: light-dark(#dde9ff, rgba(100, 159, 255, 0.25)); background: light-dark(#ebf1ff, rgba(100, 159, 255, 0.12)); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.06); text-decoration: none; transform: translateY(-1px); }
+.question-link:active { background: light-dark(#e2ebff, rgba(100, 159, 255, 0.18)); transform: none; }
+.question-title { display: block; margin-bottom: 0.125rem; color: var(--heading); font-weight: 700; overflow-wrap: anywhere; }
+.question-meta { display: block; color: var(--secondary); font-size: 0.875rem; }
+main[data-page^="question"] .comment-form :is(input, textarea) { border-color: transparent; background: light-dark(rgba(0, 29, 71, 0.06), rgba(255, 255, 255, 0.06)); }
+main[data-page^="question"] .comment-form :is(input, textarea):focus { border-color: var(--accent); background: var(--card); }
 .question-page { width: min(100%, 36rem); margin: 0 auto; }
 .question-heading { margin: 0 0 1rem; color: var(--heading); font-size: 1.5rem; overflow-wrap: anywhere; }
 .question-page .discussion { margin-top: 2rem; }

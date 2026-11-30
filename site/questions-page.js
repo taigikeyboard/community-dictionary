@@ -15,9 +15,13 @@ function questionItem(question) {
   if (question.answered) meta.push(t('questions.answered'));
   return h(
     'li',
-    { class: 'question' },
-    h('a', { class: 'question-title', href: questionRoute(question.number) }, question.title),
-    h('p', { class: 'comment-meta' }, meta.filter(Boolean).join(' · ')),
+    {},
+    h(
+      'a',
+      { class: 'question-link', href: questionRoute(question.number) },
+      h('span', { class: 'question-title' }, question.title),
+      h('span', { class: 'question-meta' }, meta.filter(Boolean).join(' · ')),
+    ),
   );
 }
 

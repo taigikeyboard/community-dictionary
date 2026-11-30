@@ -161,7 +161,7 @@ export const STRINGS = Object.freeze({
     'questions.bodyPlaceholder': '問題：佇佗位聽著、意思是啥、你想欲知影啥',
     'questions.send': '送出問題',
     'questions.signIn': '登入 GitHub 問問題',
-    'questions.recent': '最近 ê 問題',
+    'questions.recent': '最近問 ê 問題',
     'questions.empty': '猶無人問問題。',
     'questions.answers': '{count} 个回應',
     'questions.answered': '已經解決',
