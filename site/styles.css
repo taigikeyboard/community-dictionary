@@ -689,7 +689,10 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-head { display: flex; align-items: flex-start; gap: 0.5rem; }
 .card-head > :first-child { min-width: 0; margin-right: auto; }
 .card-actions { display: flex; flex: none; gap: 0.125rem; margin: -0.25rem -0.75rem 0 0; }
-.card-readings { display: flex; flex-wrap: wrap; gap: 0.125rem 0.75rem; margin: 0; }
+.card-readings { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem 0.75rem; margin: 0; }
+/* a card's Tâi-lô is what sets its readings apart (pēnn-ìnn / pēnn-īnn): text colour, larger, so
+   the tone marks read at a glance; POJ / 方音符號 stay quiet beside it */
+.card-readings .result-tl { color: var(--text); font-size: 1.125rem; font-weight: 600; }
 .card-readings .poj, .card-readings .tps { color: var(--secondary); font-size: 0.9375rem; }
 .reading-hanji { color: var(--heading); font-weight: 600; }
 .card-details { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; margin: 0.25rem 0 0; font-size: 0.9375rem; }
