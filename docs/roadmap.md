@@ -194,10 +194,10 @@ Built (2026-11-26; maintainer: build and test locally now, deploy together with 
 
 Current state (2026-11-27). Superseded wording and dated decisions live in git history.
 
-- **Build**: static, no bundler; native ES modules, `dist/` mirrors the repo so `site/*.js` imports `../lib/entry.js` directly. `scripts/build-site.js` copies every `site/*.js`, writes the import map and modulepreload list, builds `search.json` (every entry, community and iTaigi alike, since 2026-11-28), `tag-map.json` and `stats.json`, and adds Pe̍h-ōe-jī and 方音符號 at build time through the `vendor/taigi-converter` submodule. D3 (`d3-*` npm packages, exact pins) ships from `dist/vendor/`, no CDN. Fonts come from kautian-mirror on the same origin. Local preview: `make preview` (`scripts/serve.js`).
-- **Modules**: `app.js` router and page shells; `page.js` frame (title, back button); `data.js` cached loaders; `search-box.js`; `form.js` widgets; `submit-page.js`; `cards.js` (cards, word tip); `word-parts.js`; `tag-map.js` bubble map; `story.js` statistics; `strings.js` UI text; `logic.js` DOM-free logic shared with the build scripts.
-- **Pages**: `#/` home — site title, D3 force bubble map of the 27 tags: each tag's 150-word pool packed inside it, first words largest; free zoom (trackpad pinch, Ctrl + wheel, two-finger pinch, ＋ / − buttons) or a click on a tag, and words fade in as they grow readable on screen (level of detail, 2026-11-27); click a word for its cards, then statistics revealed on scroll (totals, words per tag, word length, tag pairs, contributors' pictures: every community contributor first, then iTaigi's (匿名 left out); GitHub picture for a login, grey default for a display name or an iTaigi name). `#/search` — 揣詞 page with its own search box (community entries first, then iTaigi; `/` focuses it). `#/submit` — the form. `#/tag/<name>`, `#/contributor/<name>`, `#/word/<hanji>/<tl>` — card pages, 60 cards then more on scroll. Subpages have a back button above the title.
-- **Top bar**: a dark announcement strip with what the site is, a 提交新詞 button and a 揣詞 button; each hides (keeping its place) on its own page.
+- **Build**: static, no bundler; native ES modules, `dist/` mirrors the repo so `site/*.js` imports `../lib/entry.js` directly. `scripts/build-site.js` copies every `site/*.js`, writes the modulepreload list, builds `search.json` (every entry, community and iTaigi alike, since 2026-11-28) and `home.json` (`scripts/home.js`: the newest community words and the word-of-the-day pool), and adds Pe̍h-ōe-jī and 方音符號 at build time through the `vendor/taigi-converter` submodule. No npm dependencies (D3 removed with the bubble map, 2026-12-02). Fonts come from kautian-mirror on the same origin. Local preview: `make preview` (`scripts/serve.js`).
+- **Modules**: `app.js` router and page shells; `page.js` frame (title, back button); `data.js` cached loaders; `search-box.js`; `home.js` homepage words; `form.js` widgets; `submit-page.js`; `cards.js` cards; `word-parts.js` (incl. contributor pictures); `strings.js` UI text; `logic.js` DOM-free logic shared with the build scripts.
+- **Pages** (homepage redesign 2026-12-02: bubble map and statistics removed, maintainer — most dictionary sites show neither): `#/` home — the slogan, a search box, then set like a printed dictionary (no cards): 今仔日 ê 詞 (one entry a day, community words every 7th day), 新貢獻 ê 詞 (the newest community readings, a ruled list with picture and date), every tag with its Tâi-lô (as 教典's 分類索引). Wide screens put the entry beside the list. `#/search` — 揣詞 page with its own search box (no longer linked from the bar, maintainer 2026-12-02). `#/submit` — the form. `#/tag/<name>`, `#/contributor/<name>` (both in the wide column), `#/word/<hanji>/<tl>` — card pages, 60 cards then more on scroll. Subpages have a back button above the title.
+- **Top bar** (2026-12-02): a light site bar — the site name at the left (the way home), 我貢獻 ê 詞 and 問問題 as text links and 提交新詞 the one filled button at the right, with the signed-in greeting; under 48rem the links and greeting fold into a ☰ popover. The announcement strip was removed (maintainer).
 - **Sidebar**: 語言, 外觀, 字型, 台羅 / 白話字 / 方音符號 switches. Docked and collapsible on wide screens, a drawer on phones. Choices are `<html data-*>` attributes restored before first paint. 外觀 and the reading switches share kautian-mirror's `settings` key; 字型 and 語言 are this site's own (`community-settings`), since kautian-mirror saves its 芫荽 default into the shared key (2026-11-27).
 - **Languages** (2026-11-27): Taiwanese (default), Japanese, English for all interface text and the 27 tag names (`site/strings.js`, `site/tags.js` labels); entry data is never translated. Every Hanji of the Taiwanese text occurs in a 教典 headword (`make check-hanji ODS=kautian.ods`); 台語 is kept although 教典 writes 臺語 (maintainer 2026-11-27).
 - **Tags**: 27 semantic tags named with 教典 headwords; the tag is the stored key and the route, translations are display labels. iTaigi pairs were tagged once (教典 categories, then Claude) before they became entries; the tags are part of their entry files.
@@ -663,7 +663,7 @@ read + pull-requests write, from a second private key kept as Actions secrets (m
 
 1. Payload: two files loaded together — community rows in `search.json`, official-only rows in
    `official.json`; both fetched in parallel and cards drawn once both are in (no layout shift,
-   [[no-layout-shift]]). Not preloaded (built): the homepage needs no rows until a bubble zooms in.
+   [[no-layout-shift]]). Not preloaded (built): the homepage needs no rows until something is searched.
    Shared-key rows stay in `search.json` with their official fields, the contributed spelling in
    `spelled` where it differs (for 修改). Within a card the attested reading comes first, as rows are
    ordered (community, iTaigi, official-only).
@@ -749,9 +749,9 @@ tags map to none (countries hold 拜登 and 漢堡, 流行語 社畜, 生物 木
 word spelled so (中和: district, station and the chemistry verb), never of another 詞目's 語音差異. No cap
 (iTaigi was capped at 2): 401 lines carry three or more. 24,252 of 40,026 readings get tags.
 
-Cards and tag pages show them (`site/logic.js` `rowTags`); the homepage bubbles keep counting
-contributors' tags only (`scripts/tag-map.js`), so official words do not swamp community ones, and the
-bubble link reads 看全部 ê 詞 with no count (the page now lists more than the bubble counts).
+Cards and tag pages show them (`site/logic.js` `rowTags`); the word of the day shows contributors'
+tags only (`scripts/home.js`), so official words do not swamp community ones. (The bubble map that
+counted them the same way was removed 2026-12-02.)
 `official.json` puts tags last in a packed row, so a cached page from before reads the new file
 (1.69 → 1.72 MB gzip). The Worker reads lines by key only (`findReading`); no deploy.
 
@@ -790,7 +790,7 @@ readings sharing one headword, each with accents).
 
 Pre-implementation review 2026-12-02: go with revisions; every finding is folded in below.
 
-**Routes.** `#/submit` = a choice of two (the announcement bar's 提交新詞 link keeps pointing there):
+**Routes.** `#/submit` = a choice of two (the site bar's 提交新詞 button points there):
 腔口差 → `#/submit/accent` (a new headword), 新詞 → `#/submit/word`. `#/add/<key>` is the 腔口差 form
 with that reading's headword chosen (maintainer 2026-12-02: one reading form, not two); picking a
 headword in `#/submit/accent` navigates there, so the hash carries the `join` across the sign-in

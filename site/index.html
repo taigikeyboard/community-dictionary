@@ -45,11 +45,10 @@
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <!-- scripts/build-site.js writes here: the import map for the D3 modules the homepage's tag
-       bubbles load (they import one another by name), and a modulepreload for every module, so all
-       are fetched at once instead of one import level after another -->
+  <!-- scripts/build-site.js writes here: a modulepreload for every module, so all are fetched at
+       once instead of one import level after another -->
   <!-- build-site:modules -->
-  <link rel="preload" href="tag-map.json" as="fetch" crossorigin>
+  <link rel="preload" href="home.json" as="fetch" crossorigin>
   <script type="module" src="site/app.js"></script>
 </head>
 <body>
@@ -121,33 +120,22 @@
     </svg>
     </button>
   </aside>
-  <!-- the announcement bar across the top: the announcement and the ways to the form, the 揣詞
-       page, 我貢獻 ê 詞 and 問問題, centred; at the left end the site name (the way home), at the
-       right end the signed-in greeting -->
+  <!-- the top of every page, the site bar: the site name (the way home) at the left, the pages as
+       plain links (the signed-in greeting and 登出 first) and 提交新詞 the one filled button at the right.
+       On a phone the links and the greeting fold into a ☰ menu (a popover); 提交新詞 stays in the bar -->
   <header class="topbar">
-    <div class="topbar-inner">
+    <nav class="topbar-inner" aria-label="網站" data-i18n-aria-label="nav.site">
       <a class="topbar-brand" href="#/" data-i18n="site.title">台語齒盤群眾辭典</a>
-      <p class="announce">
-        <span class="announce-text"><span data-i18n="announce.about">這个網站是一項群眾辭典實驗，目的是予「群眾台語辭典」佮「群眾台語齒盤」連起來，做伙貢獻一般辭典無收錄 ê 台語新詞、腔口差。收錄 ê 詞會自動入去台語齒盤，增加輸入法 ê 詞彙量。</span><span data-i18n="announce.invite">目前因為收集 ê 資料猶無濟，圖表猶無夠腥臊，歡迎逐家鬥陣提供台語詞，予資料庫愈來愈完整！</span></span>
-        <a class="announce-cta announce-submit" href="#/submit">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span data-i18n="submit.title">提交新詞</span>
-        </a>
-        <a class="announce-cta announce-outline announce-find" href="#/search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span data-i18n="search.title">揣詞</span>
-        </a>
-        <a class="announce-cta announce-outline announce-mine" href="#/mine">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span data-i18n="mine.title">我貢獻 ê 詞</span>
-        </a>
-        <a class="announce-cta announce-outline announce-questions" href="#/questions">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 9a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1.1-1.3 2v.6M12 17.5v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          <span data-i18n="questions.title">問問題</span>
-        </a>
-      </p>
-      <p class="account-greeting"><span class="greeting-text"></span><button class="link-button" type="button" hidden data-i18n="account.signOut">登出</button></p>
-    </div>
+      <button class="nav-menu-button" type="button" popovertarget="nav-links" aria-label="選單" title="選單" data-i18n-aria-label="nav.menu" data-i18n-title="nav.menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <ul id="nav-links" class="nav-links" popover>
+        <li class="account-greeting"><span class="greeting-text"></span><button class="link-button" type="button" hidden data-i18n="account.signOut">登出</button></li>
+        <li><a href="#/mine" data-i18n="mine.title">我貢獻 ê 詞</a></li>
+        <li><a href="#/questions" data-i18n="questions.title">問問題</a></li>
+      </ul>
+      <a class="nav-submit" href="#/submit" data-i18n="submit.title">提交新詞</a>
+    </nav>
   </header>
   <!-- read aloud, never drawn: short confirmations such as 已複製 (site/cards.js) -->
   <p id="status" class="unseen" role="status"></p>

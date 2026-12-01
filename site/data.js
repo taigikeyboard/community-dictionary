@@ -21,8 +21,7 @@ function cachedJson(path) {
   };
 }
 
-export const loadTagMap = cachedJson('tag-map.json');
-export const loadStats = cachedJson('stats.json');
+export const loadHome = cachedJson('home.json');
 const loadSearch = cachedJson('search.json');
 // official readings no one has attested yet, packed (lib/official.js)
 const loadOfficial = cachedJson('official.json');

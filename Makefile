@@ -5,9 +5,8 @@ ARGS ?=
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
 
-setup: ## Fetch the taigi-converter submodule and the npm packages (D3 for the tag bubbles)
+setup: ## Fetch the taigi-converter submodule
 	git submodule update --init --recursive
-	npm ci
 	$(MAKE) hooks
 
 hooks: ## Block commits that stage a secret (gitleaks pre-commit hook)

@@ -1,16 +1,13 @@
 import { credit, fromItaigi } from '../lib/entry.js';
-import { currentUser } from './account.js';
 import { REPO_URL } from './config.js';
-import { loadRows } from './data.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { addReadingRoute, attestRoute, editRoute, headwordGroups, officialSources, rowAccents, rowTags, wordLabel, wordRoute, wordsSpelled, wordTitle } from './logic.js';
+import { addReadingRoute, attestRoute, editRoute, officialSources, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
 import { listJoin, t } from './strings.js';
 import { contributorLinks, readings, tagLink, tlSpan } from './word-parts.js';
 
-// Word cards: one card with its copy / share buttons, a paged list of them, and the card a word
-// bubble opens on the homepage.
+// Word cards: one card with its copy / share buttons, and a paged list of them.
 
 const unique = (values) => [...new Set(values.filter((v) => v !== ''))];
 
@@ -222,57 +219,3 @@ export function cardList(list, words, options) {
   observer.observe(end);
 }
 
-// The open word card's close, or nothing when none is open.
-let closeOpenTip = () => {};
-// Closes the word bubble's card, if one is open (app.js runs it on leaving the page).
-export const closeWordTip = () => closeOpenTip();
-
-// The card a word bubble opens (tag-map.js onWord): the word's cards as its word page shows them
-// (readings, meaning, tags, contributors, 複製詞目 / 分享連結), in a panel beside the bubble. Escape,
-// a click outside it, another word or leaving the page closes it; focus moves into it once it is
-// filled and back to the bubble on Escape.
-export function openWordTip({ hanji, tl }, link) {
-  closeOpenTip();
-  const section = link.closest('.tag-map-section');
-  const tip = h('div', { class: 'word-tip', role: 'dialog', 'aria-label': wordTitle({ hanji, tl }), tabindex: '-1' }, h('p', { class: 'word-tip-note' }, t('data.loading')));
-  // beside the bubble (right if it fits, else left), centred on it, kept inside the map section
-  const place = () => {
-    const area = section.getBoundingClientRect();
-    const at = link.getBoundingClientRect();
-    const gap = 12;
-    let left = at.right - area.left + gap;
-    if (left + tip.offsetWidth > area.width) left = at.left - area.left - gap - tip.offsetWidth;
-    const top = at.top - area.top + at.height / 2 - tip.offsetHeight / 2;
-    tip.style.left = `${Math.max(0, Math.min(area.width - tip.offsetWidth, left))}px`;
-    tip.style.top = `${Math.max(0, Math.min(area.height - tip.offsetHeight, top))}px`;
-  };
-  const outside = (event) => {
-    if (!tip.contains(event.target)) close();
-  };
-  // Escape closes the card before the map would zoom out on the same key
-  const onKey = (event) => {
-    if (event.key !== 'Escape') return;
-    event.stopPropagation();
-    close();
-    link.focus({ preventScroll: true });
-  };
-  const close = () => {
-    tip.remove();
-    document.removeEventListener('pointerdown', outside, true);
-    document.removeEventListener('keydown', onKey, true);
-    closeOpenTip = () => {};
-  };
-  closeOpenTip = close;
-  document.addEventListener('pointerdown', outside, true);
-  document.addEventListener('keydown', onKey, true);
-  section.append(tip);
-  place();
-  Promise.all([loadRows(), currentUser()])
-    .then(([rows, user]) => {
-      if (!tip.isConnected) return;
-      tip.replaceChildren(...headwordGroups(wordsSpelled(rows, hanji, tl), rows).map((group) => wordCard(group, { headword: true, user })));
-      place();
-      tip.focus({ preventScroll: true });
-    })
-    .catch(() => tip.isConnected && tip.replaceChildren(h('p', { class: 'word-tip-note' }, t('data.loadError'))));
-}

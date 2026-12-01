@@ -7,6 +7,7 @@ import {
   checkBatch,
   checkForm,
   contributorRoute,
+  dailyWord,
   editRoute,
   duplicateStatus,
   joinTarget,
@@ -15,13 +16,11 @@ import {
   formToRaw,
   headwordGroups,
   indexRows,
-  packCircles,
   parseRoute,
   questionRoute,
   questionsRoute,
   searchRows,
   searchTags,
-  tagCircles,
   tagRoute,
   wordRoute,
   wordsByContributor,
@@ -37,6 +36,16 @@ import { accentEntry, KEY } from './fixtures.js';
 // Tests for the browser-free site logic.
 
 const rows = indexRows(groupEntries([{ key: KEY, entry: accentEntry() }]));
+
+test('dailyWord: one word per local calendar day, round the pool', () => {
+  const pool = ['a', 'b', 'c'];
+  const morning = new Date(2026, 11, 2, 0, 5);
+  const night = new Date(2026, 11, 2, 23, 55);
+  const tomorrow = new Date(2026, 11, 3, 0, 5);
+  assert.equal(dailyWord(pool, morning), dailyWord(pool, night));
+  assert.equal(pool.indexOf(dailyWord(pool, tomorrow)), (pool.indexOf(dailyWord(pool, morning)) + 1) % pool.length);
+  assert.equal(dailyWord([], morning), null);
+});
 
 test('foldSearch drops tone marks, digits, case and spacing', () => {
   assert.equal(foldSearch('Tsa̍p-pueh'), 'tsap-pueh');
@@ -183,7 +192,7 @@ test('one word list: search order (exact, prefix, rest) and the card-page lookup
   assert.deepEqual(wordsWithTag(index, '植物').map((r) => r.hanji), ['青花', '花蕊', '花']);
   assert.deepEqual(wordsWithTag(index, '食食').map((r) => r.hanji), ['八', '青花']);
   assert.deepEqual(wordsWithTag(index, '夜市仔'), []);
-  // an official reading's tags put it on the tag's page, not in the homepage bubbles' count
+  // an official reading's tags put it on the tag's page; `official: false` leaves them out
   const officialRow = { key: 'o1', hanji: '九', tl: 'káu', official: { sources: [], accents: [], tags: ['形容'] }, attestations: [] };
   assert.deepEqual(wordsWithTag([officialRow], '形容'), [officialRow]);
   assert.deepEqual(wordsWithTag([officialRow], '形容', { official: false }), []);
@@ -265,39 +274,16 @@ test('routes: 問問題 carries what 揣詞 searched for; a question is its disc
   for (const hash of ['#/questions/0', '#/questions/012', '#/questions/x', '#/questions/1234567890', '#/questions/']) assert.deepEqual(parseRoute(hash), { page: 'home' });
 });
 
-test('packCircles: no two circles overlap, the largest sits at the centre, same input → same layout', () => {
-  const radii = [12, 40, 25, 25, 8, 30, 18, 22, 15, 10, 35, 20];
-  const gap = 4;
-  const centres = packCircles(radii, { aspect: 2, gap });
-  assert.equal(centres.length, radii.length);
-  for (let a = 0; a < radii.length; a += 1) {
-    for (let b = a + 1; b < radii.length; b += 1) {
-      const d = Math.hypot(centres[a].x - centres[b].x, centres[a].y - centres[b].y);
-      assert.ok(d >= radii[a] + radii[b] + gap - 1e-6, `circles ${a} and ${b} overlap`);
-    }
-  }
-  assert.deepEqual(centres[1], { x: 0, y: 0 });
-  assert.deepEqual(packCircles(radii, { aspect: 2, gap }), centres);
-});
-
-test('tagCircles: area follows the count above the minimum radius, the box holds every circle', () => {
-  const { box, circles } = tagCircles([400, 100, 1], 900, 450, { minRadius: 20 });
-  // 4× the words → 2× the radius
-  assert.ok(Math.abs(circles[0].r / circles[1].r - 2) < 1e-9);
-  // trace: scale = sqrt(0.55·900·450 / (π·501)) ≈ 11.9, so 1 word → r ≈ 11.9, raised to the 20 floor
-  assert.equal(circles[2].r, 20);
-  for (const { x, y, r } of circles) {
-    assert.ok(x - r >= box.left - 1e-9 && x + r <= box.right + 1e-9 && y - r >= box.top - 1e-9 && y + r <= box.bottom + 1e-9);
-  }
-});
-
 test('strings: every language has every key; issues and tags follow the language', (context) => {
   context.after(() => setLanguage('nan'));
   for (const lang of ['ja', 'en']) assert.deepEqual(Object.keys(STRINGS[lang]).sort(), Object.keys(STRINGS.nan).sort(), lang);
   const issues = checkForm({ tl: 'pueh', tags: ['food!'] }).issues;
   setLanguage('en');
   assert.deepEqual(describeIssues(issues), [{ field: 'tags', text: 'Tags: "food!" only Hanji, kana, Tâi-lô letters and "-"' }]);
-  assert.equal(t('story.wordCount', { count: 3 }), '3 words');
+  assert.equal(t('home.date', { month: 11, day: 27 }), '11/27');
+  setLanguage('nan');
+  assert.equal(t('home.date', { month: 11, day: 27 }), '11月27日');
+  setLanguage('en');
   // site tags get labels, a contributor's own tag keeps its name
   assert.deepEqual(['食食', '夜市仔'].map(tagLabel), ['Food', '夜市仔']);
   setLanguage('ja');

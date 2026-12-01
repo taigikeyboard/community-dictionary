@@ -17,7 +17,7 @@ const FORMULA_START_RE = /^[=+\-@\t\r]/;
 const NEEDS_QUOTES_RE = /[",\n]/;
 
 // Code-unit order, so the output is identical on every machine regardless of locale.
-function compare(a, b) {
+export function compare(a, b) {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 

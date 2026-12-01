@@ -7,12 +7,12 @@ import { entryKey, serializeEntry } from '../lib/entry.js';
 import { fakeGitHub, pkcs8Pem, REPO } from '../test/fake-github.js';
 import worker from '../worker/src/index.js';
 import { seal, sign } from '../worker/src/session.js';
-import { buildStats } from './stats.js';
+import { buildHome } from './home.js';
 
 // Local test of sign-in, 我的提交, 修改, submitting and commenting, with fake data and no GitHub: the real
 // Worker (worker/src) runs at http://127.0.0.1:8787 against the in-memory GitHub of the tests,
 // /login signs in at once as the fake contributor `tester`, and dist/ is pointed at it, with three
-// fake collected words added to dist/search.json (and dist/stats.json recounted); the repository's own entries/ sit on the fake main
+// fake collected words added to dist/search.json (and dist/home.json rebuilt); the repository's own entries/ sit on the fake main
 // branch too, so 修改 works on anyone's word. Nothing leaves this machine; restarting forgets
 // every submission. Run after a build: `make preview-mock`.
 
@@ -79,7 +79,8 @@ for (const word of FAKE_WORDS) {
     contributor: USER.login,
     contributor_id: USER.id,
     display_name: word.displayName ?? '',
-    submitted: '2026-11-27',
+    // today: the newest words, so they top home.json's list and the deploy guard (pages.yml) sees them
+    submitted: new Date().toISOString().slice(0, 10),
     editors: word.editors ?? [],
     itaigi_contributors: [],
   };
@@ -89,8 +90,8 @@ for (const word of FAKE_WORDS) {
   if (!rows.some((row) => row.key === key)) rows.push({ key, hanji, tl, ...(headword !== key && { headword }), attestations: [attestation], poj: '', tps: '' });
 }
 writeFileSync(join(dist, 'search.json'), JSON.stringify(rows));
-// the homepage pictures and word counts include the fake words (the tag counts stay as built)
-writeFileSync(join(dist, 'stats.json'), JSON.stringify(buildStats(rows, JSON.parse(readFileSync(join(dist, 'tag-map.json'), 'utf8')))));
+// the homepage's newest words include the fake ones (the tag counts stay as built)
+writeFileSync(join(dist, 'home.json'), JSON.stringify(buildHome(rows)));
 const config = join(dist, 'site', 'config.js');
 writeFileSync(config, readFileSync(config, 'utf8').replace(/WORKER_URL = '[^']*'/, `WORKER_URL = 'http://127.0.0.1:${PORT}'`));
 

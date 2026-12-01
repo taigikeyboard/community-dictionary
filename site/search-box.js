@@ -148,7 +148,7 @@ function menuKeys(input, panel, results) {
   };
 }
 
-// The 揣詞 page's search box; results open in the same popover as the form's word rows.
+// The search box of the homepage and the 揣詞 page; results open in the same popover as the form's word rows.
 export function searchBox() {
   // the blank placeholder only drives :placeholder-shown, which hides the 揤 / 揣詞 hint once
   // something is typed (a placeholder cannot draw the key's box)

@@ -11,8 +11,8 @@ import { groupEntries, searchRow, toCsv, withOfficial, withOtherHeadwords } from
 import { officialHeadword, packOfficialRow, unpackOfficialRow } from '../lib/official.js';
 import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
-import { buildStats, LONGEST } from '../scripts/stats.js';
-import { buildTagMap, sampleWords } from '../scripts/tag-map.js';
+import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST } from '../scripts/home.js';
+import { HOME_RECENT } from '../site/logic.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
 import { accentEntry, KEY } from './fixtures.js';
 
@@ -370,85 +370,58 @@ test('entries/taigikeyboard: every iTaigi entry credits its iTaigi contributors'
   }
 });
 
-test('tag-map sampleWords: 2 to 4 characters, no spaces, one per Hanji, a stable pick', () => {
-  const rows = [
-    { hanji: '食', tl: 'tsia̍h' },
-    { hanji: '食飯', tl: 'tsia̍h-pn̄g' },
-    { hanji: '食飯', tl: 'tsia̍h-png' },
-    { hanji: '番薯葉仔', tl: 'han-tsî-hio̍h-á' },
-    { hanji: '食飽未閣' + '啊', tl: 'x' },
-    { hanji: '卵 包', tl: 'nn̄g pau' },
-  ];
-  // trace: 食 too short, 食飽未閣啊 too long, 卵 包 has a space, the second 食飯 a repeat
-  assert.deepEqual(sampleWords(rows).map(([hanji]) => hanji).sort(), ['番薯葉仔', '食飯'].sort());
-  assert.deepEqual(sampleWords(rows), sampleWords([...rows].reverse().filter((row) => row.tl !== 'tsia̍h-png')));
-  assert.equal(sampleWords(rows, 1).length, 1);
-});
-
 // A search.json row: community (GitHub login) or iTaigi (names), with its tags.
 const communityRow = (hanji, tl, attestations) => ({ hanji, tl, attestations: attestations.map((a) => ({ itaigi_contributors: [], editors: [], ...a })) });
 const itaigiRow = (hanji, tl, tags, names) => ({
   hanji, tl, attestations: [{ tags, contributor: 'taigikeyboard', contributor_id: 241070258, editors: [], itaigi_contributors: names }],
 });
 
-test('tag-map buildTagMap: counts and samples are the words of the tag page', () => {
+// a community attestation for the homepage tests: octocat's, tagged 食食, on `submitted`
+const attest = (submitted, extra = {}) => ({ tags: ['食食'], meaning: '', contributor: 'octocat', contributor_id: 583231, display_name: '', submitted, ...extra });
+
+test('home buildHome: newest community words first, one card per attestation', () => {
   const rows = [
-    itaigiRow('食飯', 'tsia̍h-pn̄g', ['食食'], ['阿明']),
-    itaigiRow('米粉', 'bí-hún', ['食食', '身軀'], ['阿明']),
-    itaigiRow('跤頭趺', 'kha-thâu-u', ['身軀'], ['阿明']),
-    communityRow('鹹粿', 'kiâm-kué', [{ tags: ['食食'], contributor: 'octocat', contributor_id: 583231 }]),
+    { key: 'k1', ...itaigiRow('米粉', 'bí-hún', ['食食'], ['阿明']) },
+    { key: 'k4', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-20', { meaning: '鹹 ê 粿' })]) },
+    { key: 'k5', ...communityRow('', 'kué-á', [attest('2026-11-28', { contributor: 'hubot', contributor_id: 480938, display_name: '阿雲' })]) },
   ];
-  const food = buildTagMap(rows).find((tag) => tag.name === '食食');
-  assert.equal(food.count, 3);
-  assert.deepEqual(food.words.map(([hanji]) => hanji).sort(), ['米粉', '食飯', '鹹粿'].sort());
+  // trace: iTaigi left out; newest first; a display name gets the grey picture (id null)
+  assert.deepEqual(buildHome(rows).recent, [
+    { hanji: '', tl: 'kué-á', meaning: '', name: '阿雲', id: null, submitted: '2026-11-28' },
+    { hanji: '鹹粿', tl: 'kiâm-kué', meaning: '鹹 ê 粿', name: 'octocat', id: 583231, submitted: '2026-11-20' },
+  ]);
+  // more than HOME_RECENT, all on one day: capped, and the same whatever order the rows come in
+  const many = Array.from({ length: HOME_RECENT + 3 }, (_, i) => ({ key: `c${i}`, ...communityRow('粿', `kué${String(i).padStart(2, '0')}`, [attest('2026-11-10')]) }));
+  const recent = buildHome(many).recent;
+  assert.equal(recent.length, HOME_RECENT);
+  assert.deepEqual(buildHome([...many].reverse()).recent, recent);
+  // trace: same day → by Tâi-lô, kué00 … kué10
+  assert.deepEqual(recent.map((word) => word.tl), Array.from({ length: HOME_RECENT }, (_, i) => `kué${String(i).padStart(2, '0')}`));
 });
 
-test('stats buildStats: counts from the served rows, iTaigi names credited', () => {
-  const rows = [
-    itaigiRow('青花', 'tshenn-hue/tshinn-hue', ['食食', '植物'], ['阿明']),
-    itaigiRow('米粉', 'bí-hún', ['植物', '食食'], ['阿明', '阿珠']),
-    itaigiRow('跤頭趺', 'kha-thâu-u', ['身軀'], ['阿明']),
-    itaigiRow('大人𤆬囡仔去𨑨迌', 'tuā-lâng tshuā gín-á khì tshit-thô', [], ['阿華']),
-    ...['一', '二', '三', '四'].map((hanji, i) => itaigiRow(hanji, ['it', 'jī', 'sann', 'sì'][i], [], ['匿名'])),
-    communityRow('鹹粿', 'kiâm-kué', [{ tags: ['食食', '夜市仔'], contributor: 'octocat', contributor_id: 583231 }, { tags: ['食食'], contributor: 'octocat', contributor_id: 583231 }]),
-    communityRow('粿', 'kué', [{ tags: [], contributor: 'hubot', contributor_id: 480938 }]),
-    communityRow('', 'kué-á', [{ tags: [], contributor: 'octocat', contributor_id: 583231 }]),
-    communityRow('', 'tshit-thô', [{ tags: [], contributor: 'octocat', contributor_id: 583231, display_name: '阿雲' }]),
-    // another account signs "octocat" on a word octocat also gave: a separate face with the grey picture
-    communityRow('', 'kâng-miâ', [{ tags: [], contributor: 'mallory', contributor_id: 999, display_name: 'octocat' }, { tags: [], contributor: 'octocat', contributor_id: 583231 }]),
-    // a display name that is also an iTaigi name: one face, with the community
-    communityRow('', 'tâi-gí', [{ tags: [], contributor: 'hubot', contributor_id: 480938, display_name: '阿華' }]),
+test('home buildHome: the word-of-the-day pool', () => {
+  const itaigi = Array.from({ length: DAILY + 20 }, (_, i) => ({ key: `i${i}`, ...itaigiRow(`米${'粉'.repeat(1 + (i % 3))}`, `bí-hún${i}`, ['食食'], ['阿明']) }));
+  const community = [
+    { key: 'k1', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-20', { meaning: '鹹 ê 粿' })]) },
+    // the same spelling with another reading: one word of the day per spelling
+    { key: 'k2', ...communityRow('鹹粿', 'kiâm-ké', [attest('2026-11-20', { meaning: '鹹 ê 粿' })]) },
   ];
-  const tagMap = [{ name: '植物', tl: 'si̍t-bu̍t', count: 2 }, { name: '食食', tl: 'tsia̍h-si̍t', count: 3 }];
-  const stats = buildStats(rows, tagMap);
-  // trace: 14 words (8 iTaigi + 6 community); 鹹粿 counts once for octocat (two attestations); 米粉 credits 阿明 and 阿珠;
-  // 匿名 counts as a contributor; tshit-thô credits its display name 阿雲; the organisation account itself is never credited
-  assert.equal(stats.words, 14);
-  assert.equal(stats.contributors, 7);
-  // trace: community first. octocat gave 鹹粿 (twice, one word), kué-á and kâng-miâ → 3; 阿華 is a display name
-  // (tâi-gí) and an iTaigi name (the 8-character phrase) → one grey face, 2; hubot 粿 → 1; mallory signing
-  // "octocat" → its own face ("octocat", null) → 1; 阿雲 (octocat under a display name) → 1; ties by name.
-  // Then iTaigi's, all grey: 阿明 青花 米粉 跤頭趺 → 3, 阿珠 米粉 → 1; 匿名 is no person and gets no face
-  assert.deepEqual(stats.faces, [
-    { name: 'octocat', id: 583231, count: 3 },
-    { name: '阿華', id: null, count: 2 },
-    { name: 'hubot', id: 480938, count: 1 },
-    { name: 'octocat', id: null, count: 1 },
-    { name: '阿雲', id: null, count: 1 },
-    { name: '阿明', id: null, count: 3 },
-    { name: '阿珠', id: null, count: 1 },
-  ]);
-  // trace: 青花, 米粉 (two site tags each) and 鹹粿 (食食 + its own 夜市仔) carry more than one tag
-  assert.equal(stats.multiTag, 3);
-  // trace: the 食食/植物 pair on 青花 and 米粉, whatever order their tags came in; 夜市仔 is no site tag
-  assert.deepEqual(stats.pairs, [{ tags: ['食食', '植物'], count: 2 }]);
-  // trace: lengths 一二三四 粿 1, 青花 米粉 鹹粿 2, 跤頭趺 3, the 8-character phrase in the last bucket;
-  // kué-á has no Hanji and no length
-  assert.deepEqual(stats.lengths.map((b) => b.count), [5, 3, 1, 0, 0, 0, 0, 1]);
-  assert.equal(stats.lengths.at(-1).length, LONGEST);
-  assert.ok(stats.lengths.at(-1).orLonger);
-  // tags by count, most first
-  assert.deepEqual(stats.perTag.map((t) => t.name), ['食食', '植物']);
+  const refused = [
+    { key: 'x1', ...itaigiRow('一', 'it', [], ['匿名']) }, // no site tag
+    { key: 'x2', ...itaigiRow('lam-á-khóng車', 'lam-á-khóng-tshia', ['交通'], ['阿明']) }, // not all Hanji
+    { key: 'x3', ...itaigiRow('做惡做毒騎馬碌硞', 'tsò-ok-tsò-to̍k', ['俗語'], ['阿明']) }, // longer than DAILY_LONGEST
+  ];
+  const rows = [...itaigi, ...community, ...refused];
+  const daily = buildHome(rows).daily;
+  assert.equal(daily.length, DAILY);
+  assert.ok(daily.every((word) => /^\p{Script=Han}+$/u.test(word.hanji) && [...word.hanji].length <= DAILY_LONGEST && word.tags.length > 0));
+  // trace: one community spelling (鹹粿) on days 0, 7, 14, …; never on the other days
+  daily.forEach((word, day) => assert.equal(word.hanji === '鹹粿', day % COMMUNITY_EVERY === 0, `day ${day}`));
+  assert.equal(daily[0].meaning, '鹹 ê 粿');
+  assert.deepEqual(buildHome([...rows].reverse()).daily, daily);
+  // a new community word changes only the community days
+  const more = buildHome([...rows, { key: 'k3', ...communityRow('粿', 'kué', [attest('2026-12-01', { meaning: '粿', contributor: 'hubot', contributor_id: 480938 })]) }]).daily;
+  daily.forEach((word, day) => day % COMMUNITY_EVERY !== 0 && assert.deepEqual(more[day], word));
 });
 
 test('import-batch parses quoted CSV cells, CRLF and a BOM', () => {

@@ -1,4 +1,4 @@
-// Semantic tags, the homepage's bubbles, in this order. Every name is a headword of the Ministry of
+// Semantic tags, in this order. Every name is a headword of the Ministry of
 // Education dictionary (教典), with its Tâi-lô reading; the name is also the key stored in entries
 // and used in routes, so `ja` and `en` are display labels only (site/strings.js tagLabel).
 

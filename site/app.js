@@ -1,9 +1,10 @@
 import { renderAccentForm, renderAddReading } from './accent-page.js';
 import { currentUser, signOut } from './account.js';
-import { cardList, closeWordTip, openWordTip } from './cards.js';
+import { cardList } from './cards.js';
 import { discussionSection } from './discussion.js';
-import { loadRows, loadStats, loadTagMap } from './data.js';
+import { loadHome, loadRows } from './data.js';
 import { h } from './dom.js';
+import { homeWords } from './home.js';
 import { headwordGroups, parseRoute, questionsRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { renderEdit, renderMine } from './mine-page.js';
@@ -11,28 +12,21 @@ import { renderQuestion, renderQuestions } from './questions-page.js';
 import { searchBox } from './search-box.js';
 import { initSettings } from './settings.js';
 import { initSidebar } from './sidebar.js';
-import { storySections } from './story.js';
 import { HTML_LANG, language, setLanguage, t, tagLabel } from './strings.js';
 import { renderAttest, renderSubmit, renderSubmitChoice } from './submit-page.js';
-import { tagMap } from './tag-map.js';
 import { TAGS } from './tags.js';
-import { tagLink } from './word-parts.js';
 
-// The router and startup: the homepage (tag bubble map and statistics), the 揣詞 search page and
+// The router and startup: the homepage (search box and words), the 揣詞 search page and
 // the card pages for a tag, a contributor or a word; the submission form is submit-page.js.
 
 function renderHome() {
   document.title = pageTitle();
   view.replaceChildren(
-    // the title, then the tag bubbles (what the site is says the announcement bar above)
-    hero(t('site.title')),
-    tagMap(loadTagMap, () => h('div', { class: 'tags' }, TAGS.map((tag) => tagLink(tag.name, tag.tl))), {
-      onWord: openWordTip,
-      // a zoomed-in tag shows words whose cards need search.json: start loading it now
-      onZoomIn: () => loadRows().catch(() => {}),
-    }),
-    // scrolling down: the statistics, section by section
-    storySections(loadStats),
+    // search first (Baymard: a prominent search field is the one people use), then real words: the
+    // word of the day and the newest community words
+    hero(t('home.slogan')),
+    searchBox(),
+    homeWords(loadHome),
   );
 }
 
@@ -85,7 +79,7 @@ const renderWord = (hanji, tl) =>
 // #/word/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
 function route() {
   const target = parseRoute(location.hash);
-  // the homepage widens the column for the bubble map (styles.css main[data-page="home"])
+  // the homepage and the tag / contributor pages take the wide column (styles.css main[data-page])
   view.dataset.page = target.page;
   if (target.page === 'submit' && target.form === 'word') renderSubmit();
   else if (target.page === 'submit' && target.form === 'accent') renderAccentForm();
@@ -103,7 +97,7 @@ function route() {
   else renderHome();
 }
 
-// "/" anywhere outside a text field jumps to the 揣詞 page's search box (after kautian-mirror)
+// "/" anywhere outside a text field jumps to the page's search box, on the homepage or the 揣詞 page (after kautian-mirror)
 document.addEventListener('keydown', (event) => {
   if (event.key !== '/' || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
   if (event.target.closest('input, textarea, select, [contenteditable]')) return;
@@ -121,6 +115,12 @@ function translateStatic() {
   for (const el of document.querySelectorAll('[data-i18n-aria-label]')) el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel));
   for (const el of document.querySelectorAll('[data-i18n-title]')) el.setAttribute('title', t(el.dataset.i18nTitle));
 }
+
+// the ☰ menu (a phone) closes once a page is picked
+const navLinks = document.getElementById('nav-links');
+navLinks.addEventListener('click', (event) => {
+  if (event.target.closest('a') && navLinks.matches(':popover-open')) navLinks.hidePopover();
+});
 
 // The bar's 你好！ @login and 登出, once the session says who is signed in; blank while signed out.
 // 登出 ends the session and redraws the current page signed out.
@@ -152,18 +152,15 @@ initSettings(document.getElementById('settings'), (settings) => {
   setLanguage(settings.lang);
   translateStatic();
   showGreeting();
-  closeWordTip();
   route();
 });
 initSidebar(document.querySelectorAll('button[aria-controls="sidebar"]'), document.getElementById('sidebar'));
 
 window.addEventListener('hashchange', () => {
-  closeWordTip();
   route();
   window.scrollTo(0, 0);
-  // the 揣詞 page puts the reader straight in its box
-  const pageSearch = view.querySelector(':scope > .search input');
-  if (pageSearch) return pageSearch.focus({ preventScroll: true });
+  // the 揣詞 page puts the reader straight in its box (the homepage's box waits for a tap or "/")
+  if (view.dataset.page === 'search') return view.querySelector(':scope > .search input').focus({ preventScroll: true });
   // the focused link is replaced along with the page, so focus moves to the new heading instead of
   // falling back to <body>, keeping keyboard and screen-reader users in place
   const heading = view.querySelector('h1');
