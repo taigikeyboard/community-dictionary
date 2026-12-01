@@ -122,17 +122,19 @@ test('one’s own reading offers 修改 instead of 我遮嘛按呢講', () => {
   assert.deepEqual(linksTo('#/edit/'), [`#/edit/octocat/${KEY}`]);
 });
 
-test('an official reading shows its accents and source apart, with no 修改 and no byline', () => {
+test('an official reading lists its accents with the rest and its sources in the byline, with no 修改', () => {
   const official = { sources: [{ source: 'kautian', id: '49' }, { source: 'stti', id: '100001-1' }], accents: ['鹿港偏泉腔'] };
   const alone = { key: KEY, hanji: '八', tl: 'pueh', headword: 'f'.repeat(16), official, attestations: [] };
-  const attested = { key: 'b'.repeat(16), hanji: '八', tl: 'peh', headword: 'f'.repeat(16), official: { ...official, accents: [] }, attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
+  const attested = { key: 'b'.repeat(16), hanji: '八', tl: 'peh', headword: 'f'.repeat(16), official, attestations: [attestation({ contributor: 'someone', contributor_id: 1, accents: ['臺北偏泉腔', '鹿港偏泉腔'] })] };
   const { all, linksTo } = renderCard([alone, attested]);
-  assert.equal(all('card-official').length, 2);
-  assert.match(all('card-official')[0].textContent, /鹿港偏泉腔/);
-  assert.match(all('card-official-source')[0].textContent, /^來源：教育部臺灣台語常用詞辭典、學科術語辭典$/);
+  assert.match(all('card-details')[0].textContent, /鹿港偏泉腔/);
+  // the dictionary's accents come first, each accent once
+  assert.match(all('card-details')[1].textContent, /腔口鹿港偏泉腔、臺北偏泉腔(?!、)/);
+  // the official-only reading's byline is its sources alone; the attested one names them after its contributor
+  assert.equal(all('card-credit')[0].textContent, '教典 · 學科術語辭典');
+  assert.match(all('card-credit')[1].textContent, /someone.* · 教典 · 學科術語辭典$/);
   assert.deepEqual(linksTo('https://sutian'), ['https://sutian.moe.edu.tw/zh-hant/su/49/', 'https://sutian.moe.edu.tw/zh-hant/su/49/']);
-  // the attested reading keeps its contributor's byline and 修改; the official one has neither
-  assert.equal(all('card-credit').length, 1);
+  // the attested reading keeps its 修改; the official one has none
   assert.deepEqual(linksTo('#/edit/'), [`#/edit/someone/${'b'.repeat(16)}`]);
   assert.deepEqual(linksTo('#/attest/'), [`#/attest/${KEY}`, `#/attest/${'b'.repeat(16)}`]);
 });

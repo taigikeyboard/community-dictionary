@@ -97,34 +97,15 @@ function creditLinks(attestations, names) {
   });
 }
 
-// An official reading's own lines (roadmap § Official base words): the accents its dictionary
-// lists, then 來源: each source linked (教典 to the word's page); not each source's licence, which
-// the homepage footer links once (index.html). Kept apart from
-// the community's details below it, so no one's words read as the dictionary's.
-function officialBlock(row) {
-  const sources = officialSources(row);
-  if (sources.length === 0) return null;
-  const { accents } = row.official;
-  return h(
-    'div',
-    { class: 'card-official' },
-    accents.length > 0 ? h('dl', { class: 'card-details' }, h('dt', {}, t('field.accents')), h('dd', {}, listJoin(accents))) : null,
-    h(
-      'p',
-      { class: 'card-official-source' },
-      t('card.officialSource'),
-      sources.flatMap(({ name, href }, i) => [i > 0 ? t('list.separator') : null, h('a', { href, target: '_blank', rel: 'noopener' }, name)]),
-    ),
-  );
-}
-
 // One reading of a headword card: a row merges its attestations (accents, meaning, examples, note,
 // who is credited; a word brought over from iTaigi credits its iTaigi contributors and links
-// iTaigi). `title`, on the first reading of a card that leads with its headword, shares the head
-// line with the buttons and puts the reading under it; otherwise the reading is the head line, and
-// on a later reading of a card (`titleHanji`, the card title's Hanji) it names its own Hanji when
-// they differ and keeps its Tâi-lô in sight with the 台羅 switch off, since the reading is what sets
-// it apart.
+// iTaigi). An official reading (roadmap § Official base words) puts its dictionary's accents ahead
+// of the community's and names its sources (教典 linked to the word's page) with iTaigi in the
+// byline; each source's licence the homepage footer links once (index.html). `title`, on the first
+// reading of a card that leads with its headword, shares the head line with the buttons and puts the
+// reading under it; otherwise the reading is the head line, and on a later reading of a card
+// (`titleHanji`, the card title's Hanji) it names its own Hanji when they differ and keeps its
+// Tâi-lô in sight with the 台羅 switch off, since the reading is what sets it apart.
 // `user` is the signed-in contributor, or null: 修改 edits their own attestation, else the earliest
 // (compile.js orders attestations by date); 我遮嘛按呢講 shows unless they already attest it.
 function readingSection(row, { title = null, user = null, titleHanji = null }) {
@@ -133,7 +114,10 @@ function readingSection(row, { title = null, user = null, titleHanji = null }) {
   const target = own ?? attestations[0] ?? null;
   const pick = (field) => unique(attestations.map((a) => a[field]));
   const tags = unique(attestations.flatMap((a) => a.tags));
-  const accents = unique(attestations.flatMap((a) => a.accents.map((accent) => (accent === ACCENT_OTHER && a.place ? a.place : accent))));
+  const accents = unique([
+    ...(row.official?.accents ?? []),
+    ...attestations.flatMap((a) => a.accents.map((accent) => (accent === ACCENT_OTHER && a.place ? a.place : accent))),
+  ]);
   const details = [
     [t('field.accents'), listJoin(accents)],
     [t('field.meaning'), pick('meaning').join('\n')],
@@ -145,8 +129,13 @@ function readingSection(row, { title = null, user = null, titleHanji = null }) {
   const itaigiWord = attestations.some(fromItaigi);
   // everyone else who changed a community entry, after the contributors as 修改：…
   const editors = unique(attestations.flatMap((a) => a.editors.map((e) => e.login))).filter((login) => !contributors.includes(login));
+  // the word's sources (iTaigi, the official dictionaries), named after its contributors
+  const sources = [...(itaigiWord ? [{ name: 'iTaigi', href: 'https://itaigi.tw/' }] : []), ...officialSources(row)].map(({ name, href }) =>
+    h('a', { class: 'card-source', href, target: '_blank', rel: 'noopener' }, name),
+  );
   // the card's foot: tags on the left, the contributors on the right as a byline (linking to their
-  // pages); its 貢獻者 label is read aloud and shown on hover, the corner placement says it to the eye
+  // pages), then the sources; its 貢獻者 label is read aloud and shown on hover, the corner placement
+  // says it to the eye. A reading only the official dictionaries list has its sources alone.
   const byline =
     contributors.length > 0
       ? h(
@@ -155,10 +144,11 @@ function readingSection(row, { title = null, user = null, titleHanji = null }) {
           h('span', { class: 'unseen' }, t('card.byline')),
           creditLinks(attestations, contributors),
           editors.length > 0 ? [' · ', t('card.editors'), ...contributorLinks(editors)] : null,
-          // an iTaigi word names its source after its contributors, as a link to iTaigi
-          itaigiWord ? [' · ', h('a', { class: 'card-source', href: 'https://itaigi.tw/', rel: 'noopener' }, 'iTaigi')] : null,
+          sources.flatMap((link) => [' · ', link]),
         )
-      : null;
+      : sources.length > 0
+        ? h('p', { class: 'card-credit' }, sources.flatMap((link, i) => [i > 0 ? ' · ' : null, link]))
+        : null;
   const tagList = tags.length > 0 ? h('nav', { class: 'card-tags', 'aria-label': t('field.tags') }, tags.map((name) => tagLink(name))) : null;
   const later = titleHanji !== null;
   const readingLine = h(
@@ -178,7 +168,6 @@ function readingSection(row, { title = null, user = null, titleHanji = null }) {
     { class: 'card-reading' },
     h('div', { class: 'card-head' }, first, cardActions(row, route, target)),
     second,
-    officialBlock(row),
     details.length > 0 ? h('dl', { class: 'card-details' }, details.flatMap(([label, value]) => [h('dt', {}, label), h('dd', {}, value)])) : null,
     tagList || byline ? h('footer', { class: 'card-foot' }, tagList, byline) : null,
     own ? null : h('a', { class: 'card-attest', href: attestRoute(row.key) }, t('card.attest')),
