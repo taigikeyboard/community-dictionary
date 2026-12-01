@@ -654,9 +654,9 @@ upstream `main` commit and the git blob SHA of each input (`kautian/data/raw/kau
 `taigitv/data/raw/scrape-*.json`, `stti/data/raw/stti.csv`); when all match `official/sources.json`'s
 record, the run stops — no download, no pull request. Otherwise the files are downloaded from
 `raw.githubusercontent.com` at that commit, each re-hashed against its blob SHA (mismatch → fail),
-`node scripts/import-official.js <dir>` writes the shards and the new SHAs, and when `official/`
-changed: branch `official/<date>`, commit, PR. As `kautian-watch.yml`: no new run while an import PR
-is open (a `GITHUB_TOKEN` push would not trigger `validate`); the App token is minted last, contents
+saved flattened as `<dir>/<source>/<file>` (§ raw sources below), `node scripts/import-official.js
+<dir>` writes the shards and the new SHAs, and when `official/` changed: branch `official/<date>`,
+commit, PR. As `kautian-watch.yml`: no new run while an import PR is open (a `GITHUB_TOKEN` push would not trigger `validate`); the App token is minted last, contents
 read + pull-requests write, from a second private key kept as Actions secrets (maintainer step).
 
 ### Maintainer answers to the review (2026-11-30)
@@ -682,7 +682,7 @@ read + pull-requests write, from a second private key kept as Actions secrets (m
 | O2 | `feat(build)` | `compile` / `searchRow` / CSV / ordering, `official.json` split, stats community-only | Pushed 34871b3c 2026-12-01 with Worker daf19d37 (CI green, live checked) — 17,946 rows in `search.json` (933 KB gzip; 3,288 share a key with an official reading and carry `official`), 36,738 in `official.json` packed as arrays (1.62 MB gzip; objects were 1.71 MB — the 16-hex key and headword are ~0.8 MB of it and do not compress); desktop parse + index 71 → ≈280 ms (Node) |
 | O3 | `feat(worker)` | `checkReadingPath` / `readReading`, shard read, join + discussion, mock-worker; deploy | Pushed 34871b3c 2026-12-01 with Worker daf19d37 (CI green, live checked) — `checkReadingPath` / `readReading` in `worker/src/submit.js`; `findReading` back in `lib/official.js`; graphql-check not extended (shards ≤ 30 KB, far under Blob.text truncation) |
 | O4 | `feat(site)` | `site/data.js` loads `search.json` + `official.json` in parallel, `joinTarget`, official line and spelling on cards, no 修改 / hidden 詞目 field, `duplicateStatus`, licence line, strings nan/ja/en | Pushed 34871b3c 2026-12-01 with Worker daf19d37 (CI green, live checked) — routes `#/attest/<key>`, `#/add/<key>` (an older link with a login still opens); `joinTarget` replaces `earliestLogin` / `earliestPath`; 提交新詞 on an official-only pair says 「{word}：{source} 有收錄」 |
-| O5 | `ci` | weekly import workflow: blob-SHA fingerprint check (stop when unchanged), verified download, import, PR; maintainer secrets | On hold — maintainer 2026-12-01: after the site is tuned |
+| O5 | `ci` | weekly import workflow: blob-SHA fingerprint check (stop when unchanged), verified download, import, PR; maintainer secrets; `validate.js:123` import mode allows only `official/`, so it must also allow `sources/` for the PR to pass | On hold — maintainer 2026-12-01: after the site is tuned |
 
 O2–O4 land in one push, Worker deployed first (O2 alone crashes the site: `earliestLogin` on an
 empty row). O5 after.
@@ -755,10 +755,11 @@ bubble link reads 看全部 ê 詞 with no count (the page now lists more than t
 `official.json` puts tags last in a packed row, so a cached page from before reads the new file
 (1.69 → 1.72 MB gzip). The Worker reads lines by key only (`findReading`); no deploy.
 
-Raw sources kept in this repository (maintainer 2026-12-01): `sources/official/` holds the input
-files verbatim in TaigiKeyboard's layout (5.9 MB; blob SHAs equal `official/sources.json`), and
-`node scripts/import-official.js` reads it by default. The weekly import (O5, on hold) should refresh
-this copy along with `official/`.
+Raw sources kept in this repository (maintainer 2026-12-01): `sources/<source>/` holds each input
+file verbatim (TaigiKeyboard's `<source>/data/raw/` flattened, maintainer 2026-12-02; blob SHAs equal
+`official/sources.json`, whose paths are relative to `sources/`), and `node scripts/import-official.js`
+reads it by default. The weekly import (O5, on hold) should refresh this copy along with `official/`,
+saving each upstream `<source>/data/raw/<file>` as `sources/<source>/<file>`.
 
 工藝詞庫 (kungge) joins as the fourth official source (maintainer 2026-12-01: CC BY-ND, recorded as the
 maintainer's statement; TaigiKeyboard's SOURCES.md finds only the site's image licence, BY-NC-ND,

@@ -1,19 +1,19 @@
 {
   "inputs": {
     "kautian": {
-      "path": "kautian/data/raw/kautian.ods",
+      "path": "kautian/kautian.ods",
       "blob": "2bb8c2d2146953194852efbdf207bd78c716cfba"
     },
     "taigitv": {
-      "path": "taigitv/data/raw/scrape-20260319T144906Z.json",
+      "path": "taigitv/scrape-20260319T144906Z.json",
       "blob": "20e326e9ea47b8adc2339c894347b2777c14829b"
     },
     "stti": {
-      "path": "stti/data/raw/stti.csv",
+      "path": "stti/stti.csv",
       "blob": "538c3c19bd1e2bb9ddb986ece80c62284bdbd066"
     },
     "kungge": {
-      "path": "kungge/data/raw/scrape-20251210.json",
+      "path": "kungge/scrape-20251210.json",
       "blob": "468597793748d5b4a1233c81baaf98a969e1b400"
     }
   },

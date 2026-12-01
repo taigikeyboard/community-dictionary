@@ -4,7 +4,8 @@ import { execFileSync } from 'node:child_process';
 // Checks the site's Taiwanese UI text against the Ministry of Education dictionary (教典,
 // https://sutian.moe.edu.tw/zh-hant/): every Hanji must occur in a 教典 headword, and each run of
 // Hanji should split into 教典 headwords. Reads the official ODS export
-// (https://sutian.moe.edu.tw/media/senn/ods/kautian.ods), which is CC BY-ND and not committed.
+// (https://sutian.moe.edu.tw/media/senn/ods/kautian.ods); the copy the official import reads is
+// sources/kautian/kautian.ods.
 //
 //   node scripts/check-hanji.js <kautian.ods>
 //

@@ -11,25 +11,25 @@ import { parseCsv } from './import-batch.js';
 import { inTagOrder, kautianTags, kunggeTags, taigitvTags } from './official-tags.js';
 
 // Writes the official snapshot (roadmap § Official base words) from the raw sources, laid out as
-// TaigiKeyboard's dictionary/sources/official: official/<hh>.jsonl, official/sources.json (input blob
-// SHAs and row counts, read by the weekly import's fingerprint check) and official/dropped.tsv.
+// <source>/<file> (TaigiKeyboard's dictionary/sources/official without its data/raw levels):
+// official/<hh>.jsonl, official/sources.json (input blob SHAs and row counts, read by the weekly
+// import's fingerprint check) and official/dropped.tsv.
 //
 //   node scripts/import-official.js [<sources dir>] [--force]
 //
-// <sources dir> defaults to this repository's copy, sources/official (maintainer 2026-12-01).
+// <sources dir> defaults to this repository's copy, sources/ (maintainer 2026-12-01).
 // --force accepts sheet row counts more than COUNT_TOLERANCE away from the last import's.
 
 // Inputs, relative to the sources directory: each source's raw file as published (maintainer
 // 2026-12-01: TaigiKeyboard's cleaned CSVs drop long words and rewrite spellings). The taigitv and
 // kungge scrapes are named by their capture time, so they are found by pattern.
 function scrapePath(dir, source) {
-  const raw = `${source}/data/raw`;
-  const scrapes = readdirSync(join(dir, raw)).filter((name) => /^scrape-.*\.json$/.test(name));
-  if (scrapes.length !== 1) throw new Error(`${raw}: expected one scrape-*.json, found ${scrapes.length}`);
-  return `${raw}/${scrapes[0]}`;
+  const scrapes = readdirSync(join(dir, source)).filter((name) => /^scrape-.*\.json$/.test(name));
+  if (scrapes.length !== 1) throw new Error(`${source}: expected one scrape-*.json, found ${scrapes.length}`);
+  return `${source}/${scrapes[0]}`;
 }
 function inputPaths(dir) {
-  return { kautian: 'kautian/data/raw/kautian.ods', taigitv: scrapePath(dir, 'taigitv'), stti: 'stti/data/raw/stti.csv', kungge: scrapePath(dir, 'kungge') };
+  return { kautian: 'kautian/kautian.ods', taigitv: scrapePath(dir, 'taigitv'), stti: 'stti/stti.csv', kungge: scrapePath(dir, 'kungge') };
 }
 const COUNT_TOLERANCE = 0.1;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -275,7 +275,7 @@ const tsvCell = (value) => String(value).replace(/[\t\n]/g, ' ');
 
 async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: { force: { type: 'boolean' } } });
-  const [dir = join(ROOT, 'sources/official')] = positionals;
+  const [dir = join(ROOT, 'sources')] = positionals;
   const inputs = inputPaths(dir);
   const bytes = Object.fromEntries(Object.entries(inputs).map(([source, path]) => [source, readFileSync(join(dir, path))]));
 

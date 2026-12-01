@@ -12,7 +12,7 @@ node_modules/
 dist/
 .wrangler/
 .DS_Store
-# tag classification cache of the retired iTaigi import (local only)
-.classify-cache/
-# 教典 export for scripts/check-hanji.js (CC BY-ND, not redistributed)
+# ODS exports (e.g. a fresh 教典 download for scripts/check-hanji.js) stay local
 *.ods
+# 教典 raw source the official import reads (BY-ND allows verbatim copies)
+!sources/kautian/kautian.ods

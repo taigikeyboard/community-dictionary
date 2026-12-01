@@ -42,8 +42,8 @@ worker-dev: ## Run the Worker locally at http://127.0.0.1:8787 (needs worker/.de
 import-batch: ## Write entries from a 大批提交 issue CSV (ISSUE=12, or CSV=file LOGIN=octocat)
 	node scripts/import-batch.js $(if $(ISSUE),--issue $(ISSUE),--csv $(CSV) --login $(LOGIN))
 
-check-hanji: ## Check the Taiwanese UI text's Hanji against 教典 (ODS=kautian.ods from https://sutian.moe.edu.tw/media/senn/ods/kautian.ods)
-	node scripts/check-hanji.js $(ODS)
+check-hanji: ## Check the Taiwanese UI text's Hanji against 教典 (ODS=other export; default sources/kautian/kautian.ods)
+	node scripts/check-hanji.js $(or $(ODS),sources/kautian/kautian.ods)
 
 preview-mock: build ## Preview with a local fake Worker and fake GitHub: sign-in, 我的提交, 修改 (nothing is sent)
 	node scripts/mock-worker.js
