@@ -1,10 +1,11 @@
 {
   "hanji": "看無目地",
   "tl": "khuànn-bô ba̍k-tē",
-  "headword": "33d8591f2e9a03c9",
+  "headword": "642cc967d9dd5d83",
   "accents": [],
   "tags": [
-    "性地"
+    "性地",
+    "心情"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,7 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "Chenwujack Chen",
+    "匿名"
   ]
 }

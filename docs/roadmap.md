@@ -355,7 +355,7 @@ Maintainer decisions 2026-11-28: every iTaigi word becomes an entry under the or
 contributor names stay on the entry; the Hanji / Tâi-lô character rules are dropped for everyone
 ("不需要檢查格式，全部收" — slashes, spaces, punctuation all accepted; still one line, NFC, trimmed,
 no control characters, no U+FFFD or private-use characters; lengths raised to Hanji 50 / Tâi-lô
-200); slash variants stay as written; garbled characters are auto-fixed and rows still invalid are
+200); slash variants stay as written (split into readings 2026-12-01, § Accent variants on one card); garbled characters are auto-fixed and rows still invalid are
 left out and listed (8 rows: 2 with U+FFFD in the Tâi-lô, 6 with private-use Hanji — "先不收，列出清單");
 of the 57 export rows the snapshot dropped, all but the 12 with an empty 羅馬字 come back
 (「除了羅馬字欄是空的以外…都可以救回來」, plus 生番仔𡳞脬, whose Tâi-lô sits in the Hanji field after a
@@ -708,3 +708,34 @@ Deliberately not adopted:
 - **Building the snapshot at Pages build time** — the Worker needs the readings on `main` to join.
 - **Official rows in `dictionary.csv`** — TaigiKeyboard imports them from the sources directly.
 - **An alias table for headword moves between sources** — rare; documented as a known limit.
+
+## Accent variants on one card (2026-12-01)
+
+Maintainer ask 2026-12-01: readings of one word in different accents belong on one card; accent
+variants share the Hanji and differ in Tâi-lô. iTaigi's import gave every file its own headword, so
+台語 Tâi-gír and 台語 "Tâi-gí/Tâi-gú" sat on two cards. One data round,
+`scripts/migrate-accent-variants.js` (rerunnable, dry run by default; deleted once pushed):
+
+- **Slash readings split** (maintainer choice): 932 iTaigi files holding "a/b" become one file per
+  reading on the original headword. A part is a whole reading only when its syllables match the Hanji
+  characters; 44 half-written ones (`kóng Tâi-gí/gú`) are expanded by hand in the script's `HAND`
+  table; 3 with a slash in the Hanji too stay as written. Parts landing on one key fold (tags and iTaigi
+  names unioned, earliest date).
+- **Variants grouped per Hanji**: readings align character by syllable and differ only where
+  (a) 教典's 語音差異 lists both syllables for that character, (b) only the tone mark's place differs, or
+  (c) a 漳泉 correspondence holds at equal tone (initial j~l, j~g; final e~ue~er, eh~ueh~erh,
+  i~u~ir, in~un~irn, ionn~iunn, iong~iang, iok~iak, ng~uinn, enn~inn) — never when 教典 keeps the two
+  syllables as separate one-character 詞目 (這 tse / 這 tsit, 子 tsí / 子 tsú); `--` must match. A group with
+  an official reading takes its headword (maintainer choice); otherwise the earliest file's. Two
+  official headwords are never joined (6 pairs listed). Same-Hanji readings that fit no rule stay on
+  their own cards and are listed for the maintainer (一字多義, typos, variants 教典 does not list).
+- **Bare duplicates dropped** (maintainer rule): an iTaigi file whose key an official reading holds
+  and that adds nothing (no tags, meaning, examples, note, place, accent the reading lacks) is removed — 45 files.
+  Files with tags stay (the tags were auto-assigned, but the maintainer kept them).
+
+Result: 17,946 → 18,771 files; 1,089 cards gained readings (190 rule joins; the rest are iTaigi's own slash groups and keys 教典 holds). 3,247 of the 5,256 changed files only store the official headword compile already gave their row (`scripts/compile.js:72`). Old `#/word/<hanji>/<a/b>` links open an
+empty page; the form still accepts "/" (not changed).
+
+Deliberately not adopted: learning variants from every reading of a 教典 詞目 (文白 and 又唸作 pairs —
+大 tuā/tāi, 人 lâng/jîn — joined different words: 543 of 2,778 教典 same-Hanji pairs under different 詞目; the shipped rules: 59 of 2,908, mostly 文白 like 子 tsí/tsú).
+

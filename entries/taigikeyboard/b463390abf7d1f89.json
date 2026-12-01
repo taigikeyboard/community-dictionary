@@ -1,11 +1,13 @@
 {
   "hanji": "脾土袂合",
   "tl": "pî-thóo bē-ha̍h",
-  "headword": "b463390abf7d1f89",
+  "headword": "b203b97eb9f1b3a3",
   "accents": [],
   "tags": [
     "食食",
-    "身軀"
+    "身軀",
+    "病疼",
+    "俗語"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +20,7 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "Chenwujack Chen",
+    "匿名"
   ]
 }
