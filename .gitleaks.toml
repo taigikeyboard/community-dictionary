@@ -1,0 +1,11 @@
+# gitleaks config for the pre-commit hook (.githooks/pre-commit) and manual scans.
+[extend]
+useDefault = true
+
+# Entry and headword IDs ("key":"012a8a69dcca35ef") look like API keys to generic-api-key.
+# Allow only that exact shape, so a real secret in official/ or entries/ is still caught.
+[[allowlists]]
+description = "16-hex entry IDs"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^[0-9a-f]{16}$''']

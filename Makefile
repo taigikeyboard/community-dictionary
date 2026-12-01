@@ -1,4 +1,4 @@
-.PHONY: help setup test validate compile build preview ci worker-setup worker-dev check-hanji preview-mock import-batch graphql-check
+.PHONY: help setup hooks test validate compile build preview ci worker-setup worker-dev check-hanji preview-mock import-batch graphql-check
 
 ARGS ?=
 
@@ -8,6 +8,10 @@ help: ## List targets
 setup: ## Fetch the taigi-converter submodule and the npm packages (D3 for the tag bubbles)
 	git submodule update --init --recursive
 	npm ci
+	$(MAKE) hooks
+
+hooks: ## Block commits that stage a secret (gitleaks pre-commit hook)
+	git config core.hooksPath .githooks
 
 test: ## Run unit tests
 	npm test

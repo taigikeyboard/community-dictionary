@@ -1,0 +1,8 @@
+#!/bin/sh
+# Block commits that stage a secret. Installed by `make hooks` (core.hooksPath=.githooks).
+# Rules: .gitleaks.toml. Bypass a confirmed false positive once with `git commit --no-verify`.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks not found; install it (brew install gitleaks) or commit with --no-verify." >&2
+  exit 1
+fi
+exec gitleaks git --staged --redact --no-banner --verbose
