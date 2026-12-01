@@ -248,6 +248,47 @@ describe('new submission', () => {
     assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 3);
   });
 
+  it('gives each word its own accents and place, as a pair, when the word carries them', async () => {
+    const words = [
+      { hanji: '水', tl: 'tsuí', accents: ['宜蘭偏漳腔'] },
+      { hanji: '水', tl: 'suí', accents: ['其他'], place: '宜蘭' },
+    ];
+    const res = await post('/submit', { ...form, words, accents: ['其他'], place: '鹿港' });
+    assert.equal(res.status, 200);
+    const branch = gh.branches.get(gh.pulls[0].head.ref);
+    const stored = async (tl) => JSON.parse(branch.get(`entries/octocat/${await entryKey('水', tl)}.json`));
+    // the first word's place is its own (none), never the body's 鹿港
+    assert.deepEqual([(await stored('tsuí')).accents, (await stored('tsuí')).place], [['宜蘭偏漳腔'], '']);
+    assert.deepEqual([(await stored('suí')).accents, (await stored('suí')).place], [['其他'], '宜蘭']);
+  });
+
+  it('puts the words on one new headword when the form asks, and says so to the reviewer', async () => {
+    const words = [{ hanji: '水', tl: 'tsuí' }, { hanji: '水', tl: 'suí' }];
+    const res = await post('/submit', { ...form, words, sameHeadword: true });
+    assert.equal(res.status, 200);
+    const branch = gh.branches.get(gh.pulls[0].head.ref);
+    const ids = await Promise.all(['tsuí', 'suí'].map(async (tl) => JSON.parse(branch.get(`entries/octocat/${await entryKey('水', tl)}.json`)).headword));
+    assert.match(ids[0], /^[0-9a-f]{16}$/);
+    assert.equal(ids[1], ids[0]);
+    assert.equal(gh.commits[0].message, 'add 2 words\n\n水 tsuí\n水 suí\n\nreadings of one new headword');
+  });
+
+  it('lets a joined headword win over sameHeadword', async () => {
+    const other = await seedReading();
+    const res = await post('/submit', { ...form, words: [{ hanji: '八', tl: 'pueh' }, { hanji: '八', tl: 'puih' }], join: other, sameHeadword: true });
+    assert.equal(res.status, 200);
+    const branch = gh.branches.get(gh.pulls[0].head.ref);
+    assert.equal(JSON.parse(branch.get(`entries/octocat/${KEY}.json`)).headword, JOINED);
+    assert.equal(JSON.parse(branch.get(`entries/octocat/${await entryKey('八', 'puih')}.json`)).headword, JOINED);
+    assert.match(gh.commits[0].message, /joins the headword of 八 peh$/);
+  });
+
+  it('reports a word’s own accent issues under that word', async () => {
+    const res = await post('/submit', { ...form, words: [{ hanji: '水', tl: 'tsuí', accents: ['其他'] }] });
+    assert.equal(res.status, 400);
+    assert.ok(res.data.issues.some((found) => found.field.startsWith('words[0].')));
+  });
+
   it('joins an official reading’s headword, read from its shard', async () => {
     const key = await entryKey('八', 'peh');
     const official = { key, hanji: '八', tl: 'peh', headword: 'bbbbbbbbbbbbbbbb', sources: [{ source: 'kautian', id: '49' }], accents: [] };

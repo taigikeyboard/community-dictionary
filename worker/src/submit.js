@@ -89,10 +89,16 @@ function codeBlock(lines) {
   return [fence, ...lines, fence];
 }
 
-// Shared fields from the form, plus one word; identity always comes from the session.
+// Shared fields from the form, plus one word; identity always comes from the session. A word that
+// carries its own accents (the 腔口差 form, roadmap § Two submission forms) takes accents and place
+// from itself as a pair, so a row's 其他 never meets another row's place.
 function draftEntry(body, word, identity) {
   const draft = { hanji: word?.hanji ?? '', tl: word?.tl ?? '' };
   for (const field of ENTRY_FIELDS) draft[field] = body[field] ?? (['accents', 'tags', 'examples'].includes(field) ? [] : '');
+  if (word?.accents !== undefined) {
+    draft.accents = word.accents;
+    draft.place = word.place ?? '';
+  }
   return prepareEntry({ ...draft, ...identity });
 }
 
@@ -302,10 +308,12 @@ async function joinedReading(repo, base, join) {
 }
 
 // The commit message line that tells the reviewer (D8) about a headword change, in words rather
-// than an ID; per commit, so a later edit on the same pull request cannot leave it stale.
-function headwordNote(joined, split) {
+// than an ID; per commit, so a later edit on the same pull request cannot leave it stale. `fresh`:
+// 'split' (an edit leaving its headword) or 'shared' (new words founding one headword together).
+function headwordNote(joined, fresh = null) {
   if (joined) return `\n\njoins the headword of ${safeLabel(joined)}`;
-  return split ? '\n\nsplits off into a headword of its own' : '';
+  if (fresh === 'split') return '\n\nsplits off into a headword of its own';
+  return fresh === 'shared' ? '\n\nreadings of one new headword' : '';
 }
 
 export async function submitNew(env, user, body, now = Date.now()) {
@@ -315,8 +323,10 @@ export async function submitNew(env, user, body, now = Date.now()) {
   }
   // the site's form has no display name (maintainer 2026-11-29: it is for words collected through the app)
   const identity = { contributor: user.login, contributor_id: user.id, display_name: '', submitted: taiwanDate(now), editors: [], itaigi_contributors: [] };
-  // checked before GitHub is called; the joined headword replaces the placeholder further down
-  const prepared = words.map((word) => draftEntry(body, word, { ...identity, headword: newHeadwordId() }));
+  // checked before GitHub is called; the joined headword replaces the placeholder further down.
+  // `sameHeadword` (the 腔口差 form): the words are readings of one new headword
+  const shared = body.sameHeadword === true && words.length > 1 ? newHeadwordId() : null;
+  const prepared = words.map((word) => draftEntry(body, word, { ...identity, headword: shared ?? newHeadwordId() }));
   const issues = prepared.flatMap(({ issues: list }, i) => list.map((found) => ({ ...found, field: `words[${i}].${found.field}` })));
   if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
 
@@ -337,7 +347,7 @@ export async function submitNew(env, user, body, now = Date.now()) {
   refuseInReview(submissions, paths);
 
   const title = entries.length === 1 ? `add ${safeLabel(entries[0])}` : `add ${entries.length} words`;
-  const message = (entries.length === 1 ? title : `${title}\n\n${entries.map(safeLabel).join('\n')}`) + headwordNote(joined, false);
+  const message = (entries.length === 1 ? title : `${title}\n\n${entries.map(safeLabel).join('\n')}`) + headwordNote(joined, shared ? 'shared' : null);
   const sha = await repo.createCommit(base, new Map(entries.map((entry, i) => [paths[i], entry])), message, user);
   const branch = await repo.createBranch(ownBranch(user, keys[0]), sha, submissions);
   const lines = codeBlock(entries.map(wordLabel));
@@ -396,7 +406,7 @@ export async function submitEdit(env, user, body) {
   else if (target.submission.commits >= MAX_SUBMISSION_COMMITS) throw new SubmitError(429, 'cap_contributor');
 
   const title = `edit ${safeLabel(old)}`;
-  const message = title + headwordNote(joined, body.split === true);
+  const message = title + headwordNote(joined, body.split === true ? 'split' : null);
   // A changed pair adds the new file and deletes the old one in the same commit.
   const changes = pairChanged ? new Map([[newPath, entry], [body.path, null]]) : new Map([[body.path, entry]]);
   const sha = await repo.createCommit(target.submission?.head ?? base, changes, message, user);
