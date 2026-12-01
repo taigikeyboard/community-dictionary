@@ -733,7 +733,7 @@ variants share the Hanji and differ in Tâi-lô. iTaigi's import gave every file
   and that adds nothing (no tags, meaning, examples, note, place, accent the reading lacks) is removed — 45 files.
   Files with tags stay (the tags were auto-assigned, but the maintainer kept them).
 
-Result: 17,946 → 18,771 files; 1,089 cards gained readings (190 rule joins; the rest are iTaigi's own slash groups and keys 教典 holds). 3,247 of the 5,256 changed files only store the official headword compile already gave their row (`scripts/compile.js:72`). Old `#/word/<hanji>/<a/b>` links open an
+Result (decision lists in `docs/accent-variants/`): 17,946 → 18,771 files; 1,089 cards gained readings (190 rule joins; the rest are iTaigi's own slash groups and keys 教典 holds). 3,247 of the 5,256 changed files only store the official headword compile already gave their row (`scripts/compile.js:72`). Old `#/word/<hanji>/<a/b>` links open an
 empty page; the form still accepts "/" (not changed).
 
 Deliberately not adopted: learning variants from every reading of a 教典 詞目 (文白 and 又唸作 pairs —
