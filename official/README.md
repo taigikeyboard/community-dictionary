@@ -41,6 +41,10 @@ their git blob SHAs in `sources.json`).
   character or digit, or a run of Latin letters, is one syllable); further matching readings stay
   with the word before. A one-word cell that does not match is kept as written (`110` →
   `it it khòng`); a several-word cell that does not match is left out.
+- `tags`: the site's tags (`site/tags.js`) that the source's own categories map to
+  (`scripts/official-tags.js`): 教典's 詞目 分類 (every reading of a 詞目 takes them), 台語新詞's word
+  tags; 學科術語 gives none. Categories that say nothing about meaning (泛稱, 相關用語, 副詞, 生活, …) map
+  to none. A reading two sources share takes both sources' tags.
 - A reading two sources share is one line; its spelling and headword come from the first source in
   the order kautian, taigitv, stti (within 教典: 詞目, then 又唸作, then 語音差異, then the lowest 詞目id).
 - Rows breaking the site's text rules (control or private-use characters) are left out.

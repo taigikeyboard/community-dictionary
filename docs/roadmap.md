@@ -739,3 +739,18 @@ empty page; the form still accepts "/" (not changed).
 Deliberately not adopted: learning variants from every reading of a 教典 詞目 (文白 and 又唸作 pairs —
 大 tuā/tāi, 人 lâng/jîn — joined different words: 543 of 2,778 教典 same-Hanji pairs under different 詞目; the shipped rules: 59 of 2,908, mostly 文白 like 子 tsí/tsú).
 
+## Official tags (2026-12-01)
+
+Maintainer ask 2026-12-01 (「檢查有沒有匯入 tags」 → 「匯入」, recommended defaults taken): official
+lines carry `tags`, the site tags their source's categories map to (`scripts/official-tags.js`):
+教典 詞目 分類 through the map iTaigi was tagged with (86735cf7, plus 林業鐵路 stations), 台語新詞辭庫
+word tags through a hand map; 學科術語 subject columns are left out (too coarse). Topic-only taigitv
+tags map to none (countries hold 拜登 and 漢堡, 流行語 社畜, 生物 木棉花). A line takes the tags of every
+word spelled so (中和: district, station and the chemistry verb), never of another 詞目's 語音差異. No cap
+(iTaigi was capped at 2): 401 lines carry three or more. 24,252 of 40,026 readings get tags.
+
+Cards and tag pages show them (`site/logic.js` `rowTags`); the homepage bubbles keep counting
+contributors' tags only (`scripts/tag-map.js`), so official words do not swamp community ones, and the
+bubble link reads 看全部 ê 詞 with no count (the page now lists more than the bubble counts).
+`official.json` puts tags last in a packed row, so a cached page from before reads the new file
+(1.69 → 1.72 MB gzip). The Worker reads lines by key only (`findReading`); no deploy.

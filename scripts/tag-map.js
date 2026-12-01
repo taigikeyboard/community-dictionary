@@ -1,8 +1,8 @@
 import { wordsWithTag } from '../site/logic.js';
 import { TAGS } from '../site/tags.js';
 
-// The homepage's tag bubble data: for each site tag, how many words carry it (the same words its
-// card page lists) and a fixed pool of them, from which the zoomed-in bubble draws its small word
+// The homepage's tag bubble data: for each site tag, how many words contributors gave it (its card
+// page also lists official words with it) and a fixed pool of them, from which the zoomed-in bubble draws its small word
 // bubbles at random (site/tag-map.js). The pool is picked by a hash of each word, so it changes
 // only when the data does.
 
@@ -34,10 +34,11 @@ export function sampleWords(rows, size = SAMPLE_SIZE) {
 }
 
 // rows: dist/search.json. → [{ name, tl, count, words }] in the site's tag order, words as
-// [hanji, tl] pairs.
+// [hanji, tl] pairs; counted by contributors' tags only (maintainer 2026-12-01: official tags show on
+// cards and tag pages, not in the bubbles).
 export function buildTagMap(rows) {
   return TAGS.map(({ name, tl }) => {
-    const words = wordsWithTag(rows, name);
+    const words = wordsWithTag(rows, name, { official: false });
     return { name, tl, count: words.length, words: sampleWords(words) };
   });
 }

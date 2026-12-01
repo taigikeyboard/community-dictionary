@@ -1,7 +1,7 @@
 import { h, svg } from './dom.js';
 import { icon } from './icons.js';
 import { tagCircles, tagRoute, wordRoute } from './logic.js';
-import { formatNumber, t, tagLabel } from './strings.js';
+import { t, tagLabel } from './strings.js';
 
 // The homepage's tag bubbles, drawn with D3: one circle per site tag, its area following how many
 // words carry the tag, the tag's word pool packed inside it as small bubbles (d3-hierarchy), the
@@ -462,7 +462,7 @@ function detailControls({ map, bar, all, bubbles, camera, width, height, onZoomI
     all.style.visibility = centred ? '' : 'hidden';
     if (centred && centred !== linked) {
       all.href = tagRoute(centred.tag.name);
-      all.textContent = t('map.seeAll', { count: formatNumber(centred.tag.count) });
+      all.textContent = t('map.seeAll');
     }
     linked = centred;
     if (zoomed && !wentIn) {

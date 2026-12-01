@@ -2,7 +2,7 @@ import { credit, fromItaigi } from '../lib/entry.js';
 import { TAG_NAMES } from '../site/tags.js';
 
 // The homepage's statistics (dist/stats.json), counted at build time from the same rows the site
-// serves, so every number agrees with the search, the tag pages and the bubble map. Each word is one
+// serves, so every number agrees with the search and the bubble map (tag pages add official words). Each word is one
 // row of dist/search.json.
 
 // word lengths in Hanji, bucketed 1 … LONGEST, the last bucket holding everything longer
@@ -25,8 +25,8 @@ function wordFacts(row) {
 
 const ranked = (counts) => [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
 
-// rows: dist/search.json; tagMap: dist/tag-map.json (its per-tag counts, already those of the tag
-// pages).
+// rows: dist/search.json; tagMap: dist/tag-map.json (its per-tag counts of contributors' tags, as the
+// bubbles show them).
 export function buildStats(rows, tagMap) {
   const words = rows.map(wordFacts);
   const lengths = new Array(LONGEST).fill(0);

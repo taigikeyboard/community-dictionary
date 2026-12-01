@@ -120,10 +120,17 @@ export function searchTags(rows, query, limit = 50) {
   return [...exact, ...rest].slice(0, limit);
 }
 
+// A row's tags: its contributors', then those its official reading's source gives (roadmap § Official
+// tags); `official: false` keeps the contributors' alone, as the homepage bubbles count them.
+export function rowTags(row, { official = true } = {}) {
+  return [...new Set([...row.attestations.flatMap((a) => a.tags), ...(official ? (row.official?.tags ?? []) : [])])];
+}
+
 // Every word carrying `tag` (a name: from the site's list or a contributor's own), for the tag's
-// card page.
-export function wordsWithTag(rows, tag) {
-  return rows.filter((row) => row.attestations.some((a) => a.tags.includes(tag)));
+// card page; `official` as rowTags. Checked without building each row's list: it runs per tag over
+// every row.
+export function wordsWithTag(rows, tag, { official = true } = {}) {
+  return rows.filter((row) => row.attestations.some((a) => a.tags.includes(tag)) || (official && Boolean(row.official?.tags.includes(tag))));
 }
 
 // Every word one person gave or edited, for their card page: credited (a display name, a GitHub

@@ -153,6 +153,10 @@ test('one word list: search order (exact, prefix, rest) and the card-page lookup
   assert.deepEqual(wordsWithTag(index, '植物').map((r) => r.hanji), ['青花', '花蕊', '花']);
   assert.deepEqual(wordsWithTag(index, '食食').map((r) => r.hanji), ['八', '青花']);
   assert.deepEqual(wordsWithTag(index, '夜市仔'), []);
+  // an official reading's tags put it on the tag's page, not in the homepage bubbles' count
+  const officialRow = { key: 'o1', hanji: '九', tl: 'káu', official: { sources: [], accents: [], tags: ['形容'] }, attestations: [] };
+  assert.deepEqual(wordsWithTag([officialRow], '形容'), [officialRow]);
+  assert.deepEqual(wordsWithTag([officialRow], '形容', { official: false }), []);
   // a word's page: matched by the key's normalization, so other case or spacing still finds it
   assert.deepEqual(wordsSpelled(index, '花', 'hue').map((r) => r.key), ['k3']);
   assert.deepEqual(wordsSpelled(index, '八', 'Pueh').map((r) => r.key), [KEY]);

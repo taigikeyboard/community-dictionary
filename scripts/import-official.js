@@ -8,6 +8,7 @@ import { parseArgs } from 'node:util';
 import { cleanText, entryKey, issueText, readingIssues } from '../lib/entry.js';
 import { OFFICIAL_ACCENTS, OFFICIAL_DIR, officialHeadword, serializeReading, shardPath, SOURCE_ORDER } from '../lib/official.js';
 import { parseCsv } from './import-batch.js';
+import { inTagOrder, kautianTags, taigitvTags } from './official-tags.js';
 
 // Writes the official snapshot (roadmap § Official base words) from TaigiKeyboard's
 // dictionary/sources/official directory: official/<hh>.jsonl, official/sources.json (input blob
@@ -74,9 +75,10 @@ const clean = (text) => cleanText(text.replace(MARKER_RE, ''));
 
 const KAUTIAN_SHEETS = ['詞目', '又唸作', '語音差異'];
 // the leading columns read by position; a changed layout stops the import
-const KAUTIAN_HEADERS = { 詞目: ['詞目id', '詞目類型', '漢字', '羅馬字'], 又唸作: ['詞目id', '漢字', '羅馬字'], 語音差異: ['詞目id', '漢字', ...OFFICIAL_ACCENTS] };
+const KAUTIAN_HEADERS = { 詞目: ['詞目id', '詞目類型', '漢字', '羅馬字', '分類'], 又唸作: ['詞目id', '漢字', '羅馬字'], 語音差異: ['詞目id', '漢字', ...OFFICIAL_ACCENTS] };
 
-// 教典 sheets → candidate readings { source, id, hanji, tl, accents }. 詞目 and 又唸作 cells may list
+// 教典 sheets → candidate readings { source, id, hanji, tl, accents, tags }; every reading of a 詞目
+// takes the site tags of the 詞目's 分類 (scripts/official-tags.js). 詞目 and 又唸作 cells may list
 // readings split by "/"; a 語音差異 accent cell lists them split by commas. A Hanji cell listing
 // forms split by 、 keeps its first. `sheet` ranks a reading's claim on a key several 詞目id share:
 // 詞目 before 又唸作 before 語音差異.
@@ -87,12 +89,13 @@ export function kautianReadings(sheets) {
   }
   const readings = [];
   const dropped = [];
+  const [, ...headwords] = sheets.詞目;
+  const tagsOf = new Map(headwords.map(([id, , , , categories = '']) => [id, kautianTags(categories)]));
   const add = (sheet, id, hanji, tl, accents = []) => {
-    const reading = { source: 'kautian', sheet, id, hanji: clean(hanji.split('、')[0]), tl: clean(tl), accents };
+    const reading = { source: 'kautian', sheet, id, hanji: clean(hanji.split('、')[0]), tl: clean(tl), accents, tags: tagsOf.get(id) ?? [] };
     if (OTHER_WORD_RE.test(reading.tl)) dropped.push({ ...reading, reason: `${KAUTIAN_SHEETS[sheet]}: names another word` });
     else readings.push(reading);
   };
-  const [, ...headwords] = sheets.詞目;
   for (const [id, , hanji = '', tl = ''] of headwords) for (const part of tl.split('/')) add(0, id, hanji, part);
   const [, ...alternatives] = sheets.又唸作;
   for (const [id, hanji = '', tl = ''] of alternatives) for (const part of tl.split('/')) add(1, id, hanji, part);
@@ -105,14 +108,18 @@ export function kautianReadings(sheets) {
   return { readings, dropped };
 }
 
-// 台語新詞's scrape [{ id, title, pn: [Tâi-lô] }] → candidate readings, spelled as published.
+const tagsShaped = (tags) => tags === undefined || (Array.isArray(tags) && tags.every((tag) => typeof tag?.title === 'string'));
+
+// 台語新詞's scrape [{ id, title, pn: [Tâi-lô], tags?: [{ title }] }] → candidate readings, spelled as
+// published, with the site tags of the word's own tags.
 export function taigitvReadings(words) {
   return words.flatMap((word) => {
-    if (!Number.isSafeInteger(word?.id) || typeof word.title !== 'string' || !Array.isArray(word.pn) || !word.pn.every((tl) => typeof tl === 'string')) {
+    if (!Number.isSafeInteger(word?.id) || typeof word.title !== 'string' || !Array.isArray(word.pn) || !word.pn.every((tl) => typeof tl === 'string') || !tagsShaped(word.tags)) {
       throw new Error(`taigitv: unexpected word ${JSON.stringify(word).slice(0, 200)}; the scrape layout changed`);
     }
     const hanji = cleanText(word.title);
-    return word.pn.map((tl) => ({ source: 'taigitv', id: String(word.id), hanji, tl: cleanText(tl), accents: [] }));
+    const tags = taigitvTags(word.tags ?? []);
+    return word.pn.map((tl) => ({ source: 'taigitv', id: String(word.id), hanji, tl: cleanText(tl), accents: [], tags }));
   });
 }
 
@@ -156,7 +163,7 @@ export function sttiReadings(rows) {
     const number = row[at.序號].trim();
     const words = cleanText(row[at.臺灣台語詞彙]).split(/\s+/).filter(Boolean);
     const tokens = cleanText(row[at.臺羅]).split(/\s+/).filter(Boolean);
-    const reading = (word, tl) => ({ source: 'stti', id: `${number}-${word + 1}`, hanji: words[word] ?? '', tl, accents: [] });
+    const reading = (word, tl) => ({ source: 'stti', id: `${number}-${word + 1}`, hanji: words[word] ?? '', tl, accents: [], tags: [] });
     const pairs = pairWords(words, tokens) ?? (words.length <= 1 ? [[0, tokens.join(' ')]] : null);
     if (pairs) readings.push(...pairs.map(([word, tl]) => reading(word, tl)));
     else dropped.push({ source: 'stti', id: number, hanji: words.join(' '), tl: tokens.join(' '), reason: 'stti: Hanji words and Tâi-lô do not pair' });
@@ -198,7 +205,10 @@ export async function mergeReadings(candidates) {
         otherAccents.push({ source: c.source, id: c.id, accents: accentsOf(c) });
       }
     }
-    const reading = { key, hanji: best.hanji, tl: best.tl, headword: await officialHeadword(best.source, best.id), sources, accents: accentsOf(best) };
+    // the site tags of every word spelled so (中和 is a 詞目 twice: a district and a station), except
+    // another 詞目 whose 語音差異 only happens to spell it so
+    const tags = inTagOrder(group.filter((c) => c.sheet !== 2 || sameWord(c, best)).flatMap((c) => c.tags));
+    const reading = { key, hanji: best.hanji, tl: best.tl, headword: await officialHeadword(best.source, best.id), sources, accents: accentsOf(best), tags };
     return otherAccents.length > 0 ? { ...reading, otherAccents } : reading;
   }));
   readings.sort((a, b) => (a.key < b.key ? -1 : 1));

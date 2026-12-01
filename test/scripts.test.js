@@ -488,10 +488,10 @@ test('import-batch finds the CSV attached or pasted in the issue body', () => {
 
 test('withOfficial: an official reading lends a row its spelling and headword, or stands alone last', () => {
   const community = groupEntries([{ key: KEY, entry: { ...accentEntry(), tl: 'Pueh' } }]);
-  const official = (key, tl) => ({ key, hanji: '八', tl, headword: 'f'.repeat(16), sources: [{ source: 'kautian', id: '49' }], accents: ['鹿港偏泉腔'] });
+  const official = (key, tl) => ({ key, hanji: '八', tl, headword: 'f'.repeat(16), sources: [{ source: 'kautian', id: '49' }], accents: ['鹿港偏泉腔'], tags: ['形容'] });
   const rows = withOfficial(community, [official('a'.repeat(16), 'a'), official(KEY, 'pueh')]);
   assert.deepEqual(rows.map((r) => [r.key, r.tl, r.headword, r.attestations.length]), [[KEY, 'pueh', 'f'.repeat(16), 1], ['a'.repeat(16), 'a', 'f'.repeat(16), 0]]);
-  assert.deepEqual(rows[0].official, { sources: [{ source: 'kautian', id: '49' }], accents: ['鹿港偏泉腔'] });
+  assert.deepEqual(rows[0].official, { sources: [{ source: 'kautian', id: '49' }], accents: ['鹿港偏泉腔'], tags: ['形容'] });
   // the community rows stay as they were: dictionary.csv is built from them, spelled as contributed;
   // the merged row keeps that spelling for 修改
   assert.equal(community[0].tl, 'Pueh');
@@ -499,12 +499,12 @@ test('withOfficial: an official reading lends a row its spelling and headword, o
   assert.ok(!('official' in community[0]));
   // official.json's packed row round-trips to a row the site reads like search.json's
   const packed = packOfficialRow({ ...rows[1], poj: '', tps: 'ㄚ' });
-  assert.deepEqual(packed, ['a'.repeat(16), '八', 'a', 'f'.repeat(16), 'kautian:49', '鹿港偏泉腔', '', 'ㄚ']);
+  assert.deepEqual(packed, ['a'.repeat(16), '八', 'a', 'f'.repeat(16), 'kautian:49', '鹿港偏泉腔', '', 'ㄚ', [], '形容']);
   assert.deepEqual(unpackOfficialRow(packed), { ...rows[1], poj: '', tps: 'ㄚ' });
 });
 
 test('withOtherHeadwords: another word’s accents carry its headword through official.json', async () => {
-  const reading = { key: 'a'.repeat(16), hanji: '毛', tl: 'moo', headword: 'f'.repeat(16), sources: [{ source: 'kautian', id: '14664' }], accents: [], otherAccents: [{ source: 'kautian', id: '811', accents: ['宜蘭偏漳腔', '臺南混合腔'] }] };
+  const reading = { key: 'a'.repeat(16), hanji: '毛', tl: 'moo', headword: 'f'.repeat(16), sources: [{ source: 'kautian', id: '14664' }], accents: [], tags: [], otherAccents: [{ source: 'kautian', id: '811', accents: ['宜蘭偏漳腔', '臺南混合腔'] }] };
   const [withHeadword] = await withOtherHeadwords([reading]);
   const other = { headword: await officialHeadword('kautian', '811'), source: 'kautian', id: '811', accents: ['宜蘭偏漳腔', '臺南混合腔'] };
   assert.deepEqual(withHeadword.otherAccents, [other]);
