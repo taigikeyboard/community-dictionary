@@ -16,7 +16,7 @@ Maintainer decisions, 2026-11-20 unless dated otherwise:
 |---|---|
 | D1 | Repository `taigikeyboard/community-dictionary`, site at `taigikeyboard.tw/community-dictionary/`, styled like `taigikeyboard.tw/kautian-mirror/`. Data, site and Worker live in this one repository. |
 | D2 | Replaces the paused accent-variation contribution plan in the TaigiKeyboard repository; accent variation is one kind of entry here. |
-| D3 | No categories (2026-11-20, replacing an earlier list of 腔口差 / 台語新詞 / 一般詞目補充 / 其他): one form holds all fields, and only Tâi-lô is required. An accent variation fills the accents, a new word the meaning (where it was heard goes in the note), a missing word only Hanji and Tâi-lô. |
+| D3 | No categories in the data (2026-11-20, replacing an earlier list of 腔口差 / 台語新詞 / 一般詞目補充 / 其他; since 2026-12-02 the site offers two forms, 腔口差 and 新詞, § Two submission forms, while the data stays without categories): one form held all fields, and only Tâi-lô is required. An accent variation fills the accents, a new word the meaning (where it was heard goes in the note), a missing word only Hanji and Tâi-lô. |
 | D4 | Contributed data is CC0. No consent checkbox (maintainer 2026-11-20); the CC0 terms must still reach contributors another way before Phase 2 opens submissions (sign-in screen or PR body). |
 | D5 | A GitHub account is required for every submission (2026-11-12). No anonymous path. |
 | D6 | Submit path = Cloudflare Worker + GitHub sign-in (2026-11-12): contributors are speakers, not developers. |
@@ -769,3 +769,78 @@ syllable-level "/" cells split; 18 cells listing two synonyms split by ；become
 `B1015-2`, as 學科術語's). Tools and equipment tagged 家私, so 10 shared readings gain it (暗號, a
 hallmark stamp in 工藝詞庫). Priority kautian > taigitv > stti > kungge. Card bylines skip a source a
 cached older page does not know.
+
+## Two submission forms — 腔口差 and 新詞 (planned 2026-12-02)
+
+Maintainer ask 2026-12-02: two forms, one for 腔口差 (the same word, its readings in different
+accents) and one for ordinary and new words. Revises D3 at the UI only: the data stays without
+categories (maintainer choice 2026-12-02 — no `kind` field; a 腔口差 submission shows in its data as
+readings sharing one headword, each with accents).
+
+### Today (grounded in code)
+
+| Need | What exists | Gap |
+|---|---|---|
+| Each reading its own accents | `accents` / `place` are form-wide: `readShared` (`site/form.js:301`), `draftEntry` takes them from the body (`worker/src/submit.js:93-97`) | tsuí 偏漳 + tsí 偏泉 cannot go in one submission |
+| Readings of a new word on one card | A submission without `join` draws one random headword per word (`worker/src/submit.js:319`) | Three readings of a new word land on three cards |
+| Readings of an existing word | 加一个讀音 `#/add/<key>` (`site/submit-page.js:110`, `READING_ROUTE_RE` `site/logic.js:293`) joins the headword; accents still form-wide | as above |
+| Site check per word | `checkBatch` spreads `{ ...shared, ...word }` (`site/logic.js:406`) | takes a word's own accents, but drops the row from non-Hanji/Tâi-lô errors (`site/logic.js:408-409`) |
+
+### Design
+
+Pre-implementation review 2026-12-02: go with revisions; every finding is folded in below.
+
+**Routes.** `#/submit` = a choice of two (the announcement bar's 提交新詞 link keeps pointing there):
+腔口差 → `#/submit/accent` (a new headword), 新詞 → `#/submit/word`. `#/add/<key>` is the 腔口差 form
+with that reading's headword chosen (maintainer 2026-12-02: one reading form, not two); picking a
+headword in `#/submit/accent` navigates there, so the hash carries the `join` across the sign-in
+round trip. `#/attest/<key>` (我遮嘛按呢講) unchanged. Drafts stay keyed by hash.
+
+**腔口差 form** (`#/submit/accent`, `#/add/<key>`):
+
+1. 詞目 — on `#/submit/accent`, a search over the loaded rows by Hanji or Tâi-lô (`searchRows`, as
+   修改's 仝一个詞目 box in `headwordField`); picking a reading goes to `#/add/<its key>`. Not found →
+   the contributor types the Hanji; the readings found a new headword together. On `#/add/<key>` the
+   lead names the headword and its readings are listed as plain text with their accents (no link:
+   leaving the form drops typed rows, `site/search-box.js:16-18`).
+2. Readings: its own list (not `pairList`, which is wired to Hanji + Tâi-lô inputs): one row each =
+   Tâi-lô + its own accent pills (+ ＋ for 其他), pill names suffixed per row so `FormData` keeps
+   rows apart; errors on the row's own line. At least one accent per row (maintainer 2026-12-02):
+   a `checkBatch` option, site only — the Worker and CI keep accepting an entry without accents (D3).
+   Hanji is one field for all rows, prefilled from the chosen headword and editable.
+3. Without a chosen headword, a typed pair that already exists is refused on its row (its row follows
+   its earliest attestation's or the official headword, `scripts/compile.js:34,72`, so it would not
+   join the new one): the contributor searches for it in 詞目 instead.
+4. Shared: 這个講法 (provenance), 說明. No 解說 / 例句 / 標籤 — they belong to the headword.
+
+**新詞 form** (`#/submit/word`): today's 提交新詞 form unchanged in fields; 腔口 stays optional
+(maintainer 2026-12-02). Several words in it still each get their own headword (they are different
+words of one meaning, `form.wordsHint`).
+
+**Worker** (`submitNew`): a word carrying `accents` takes `accents` and `place` from the word as a
+pair (`place` defaults to `""`, never the body's — a mixed pair fails `place_without_other`); new body
+flag `sameHeadword: true` → without `join`, every word takes one fresh ID (with `join` the joined
+headword wins as today), and the commit message says `readings of one new headword`. An old Worker
+ignores both silently (green pull request, empty accents, one card per reading), so **deploy the
+Worker first**, then push the site.
+
+### Phases (one branch `feat/two-forms`, worktree `../community-dictionary-forms`)
+
+| Phase | Commit | Scope | Status |
+|---|---|---|---|
+| F0 | `docs` | This section; D3 note | In progress |
+| F1 | `feat(worker)` | per-word `accents` + `place` pair, `sameHeadword` + commit note; `test/worker.test.js` | Pending |
+| F2 | `feat(site)` | chooser `#/submit`, `#/submit/accent` + `#/add`, `#/submit/word`; reading list with per-row accent pills; `checkBatch` per-row accent errors + required-accent option; draft adds per-word `accents` / `place`; existing-pair refusal; strings nan/ja/en (labels checked with `scripts/check-hanji.js`); comments made true (`site/app.js:82-84`, `site/logic.js:281`, `site/submit-page.js:31-33,102-104`, `site/form.js:344-345`, `worker/src/submit.js:92`); `test/site.test.js` | Pending |
+
+### Best practices alignment
+
+No mainstream reference covers splitting a dictionary submission form by contribution kind; the
+choice follows the maintainer. Rules: `planning.md` § Grounded in actual code (table above),
+`code-review-rules.md` §5 (callers: `site/submit-page.js`, `site/form.js`, `site/logic.js`
+`parseRoute` / `checkBatch`, `worker/src/submit.js`, tests; `scripts/mock-worker.js` runs the real Worker, no change).
+
+Deliberately not adopted:
+
+- **A `kind` field in entries** — 18k-file migration and CI rules for a distinction the data already shows.
+- **Requiring accents in the Worker / CI** — would make a category part of the data (D3).
+- **Keeping 加一个讀音 as a separate form** — two forms for one job.
