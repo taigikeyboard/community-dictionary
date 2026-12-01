@@ -15,6 +15,7 @@ const sheets = (rows = {}) => ({
   詞目: [['詞目id', '詞目類型', '漢字', '羅馬字', '分類'], ...(rows.詞目 ?? [])],
   又唸作: [['詞目id', '漢字', '羅馬字'], ...(rows.又唸作 ?? [])],
   語音差異: [ACCENT_HEADER, ...(rows.語音差異 ?? [])],
+  詞彙比較: [['華語詞目id', '華語詞目', '腔', '漢字', '羅馬字'], ...(rows.詞彙比較 ?? [])],
 });
 
 test('readOdsSheets: float cells give office:value, text cells their paragraphs', () => {
@@ -55,6 +56,7 @@ test('kautianReadings: markers, "/" lists, 、 forms, accent cells, another word
 test('kautianReadings refuses a changed sheet layout', () => {
   assert.throws(() => kautianReadings({ ...sheets(), 語音差異: [['詞目id', '漢字', '臺北偏泉腔']] }), /語音差異 columns/);
   assert.throws(() => kautianReadings({ ...sheets(), 又唸作: [['詞目id', '羅馬字', '漢字']] }), /又唸作 columns/);
+  assert.throws(() => kautianReadings(sheets({ 詞彙比較: [['1', '醫院', '臺北腔', '病院', 'pīnn-īnn']] })), /詞彙比較 accent 臺北腔/);
 });
 
 test('taigitvReadings: one reading per pn, spelled as published', () => {
@@ -169,6 +171,53 @@ test('mergeReadings: another 詞目’s 語音差異 reading keeps its accents a
   // CI takes the line as written
   const text = `${serializeReading(moo)}\n`;
   assert.deepEqual((await checkShard(shardPath(moo.key), text)).errors, []);
+});
+
+test('mergeReadings: 詞彙比較 accents join 教典 readings, add readings of one 詞目, the rest dropped', async () => {
+  const { readings: kautian } = kautianReadings(sheets({
+    詞目: [
+      ['49', '主詞目', '病院', 'pīnn-īnn'], ['5', '主詞目', '講古', 'kóng-kóo'], ['7', '主詞目', '中和', 'Tiong-hô'], ['8', '主詞目', '中和', 'tiong-hô'],
+      ['9', '主詞目', '柴梳', 'tshâ-se'], ['17944', '近反義詞不單列詞目者', '日婆', ''],
+    ],
+    詞彙比較: [
+      ['1', '醫院', '臺北偏泉腔', '病院', 'pīnn-īnn'],
+      ['1', '醫院', '鹿港偏泉腔', '病院', 'pǐnn-ǐnn'],
+      ['1', '醫院', '新竹偏泉腔', '病院', 'pǐnn-ǐnn'],
+      ['2', '看醫生', '臺北偏泉腔', '予醫生看', 'hōo i-sing khuànn'],
+      ['3', '中和', '宜蘭偏漳腔', '中和', 'tiong-hô'],
+      ['4', '講古', '臺北偏泉腔', '講古', 'káng-kóo'],
+      ['4', '講古', '宜蘭偏漳腔', '講古', 'káng-kóo'],
+      ['5', '梳', '鹿港偏泉腔', '柴梳', 'tshâ-se(大)'],
+      ['6', '蝙蝠', '臺中偏漳腔', '日婆', 'gi̍t-pô'],
+      ['7', '中和', '臺南混合腔', '中和', 'tiong-hô-á'],
+    ],
+  }));
+  const { readings: stti } = sttiReadings([['序號', '臺灣台語詞彙', '臺羅'], ['100001', '講古', 'káng-kóo']]);
+  const { readings, dropped } = await mergeReadings([...kautian, ...stti]);
+  const spelled = (tl) => readings.find((r) => r.tl === tl);
+  // an existing 教典 reading takes the accent, keeps its sources
+  assert.deepEqual(spelled('pīnn-īnn').accents, ['臺北偏泉腔']);
+  assert.deepEqual(spelled('pīnn-īnn').sources, [{ source: 'kautian', id: '49' }]);
+  // a new reading joins the one 詞目 spelled 病院, accents in the sheet's column order
+  assert.equal(spelled('pǐnn-ǐnn').headword, await officialHeadword('kautian', '49'));
+  assert.deepEqual(spelled('pǐnn-ǐnn').accents, ['鹿港偏泉腔', '新竹偏泉腔']);
+  // trace: two 詞目 share 中和, so the row has no 詞目id; Tiong-hô / tiong-hô are one key (case folds), 教典's line takes it
+  assert.deepEqual(readings.find((r) => r.hanji === '中和').accents, ['宜蘭偏漳腔']);
+  assert.deepEqual(spelled('káng-kóo').accents, []);
+  assert.equal(spelled('hōo i-sing khuànn'), undefined);
+  // a usage note is left out of the reading
+  assert.deepEqual(spelled('tshâ-se').accents, ['鹿港偏泉腔']);
+  // trace: 日婆 17944 has no Tâi-lô (no line, no page), so it owns nothing; 中和 tiong-hô-á: two 詞目
+  assert.equal(spelled('gi̍t-pô'), undefined);
+  assert.equal(spelled('tiong-hô-á'), undefined);
+  // every row is listed, with its accent
+  assert.deepEqual(dropped.filter((d) => d.concept).map((d) => d.reason).sort(), [
+    '詞彙比較 中和 臺南混合腔: several 教典 詞目 have this Hanji',
+    '詞彙比較 看醫生 臺北偏泉腔: no 教典 詞目 has this Hanji',
+    '詞彙比較 蝙蝠 臺中偏漳腔: no 教典 詞目 has this Hanji',
+    '詞彙比較 講古 宜蘭偏漳腔: only 學科術語辭典 lists the reading',
+    '詞彙比較 講古 臺北偏泉腔: only 學科術語辭典 lists the reading',
+  ]);
 });
 
 test('checkShard: otherAccents shape, owner and order', async () => {

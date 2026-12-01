@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { cleanText, entryKey, issueText, readingIssues } from '../lib/entry.js';
-import { OFFICIAL_ACCENTS, OFFICIAL_DIR, officialHeadword, serializeReading, shardPath, SOURCE_ORDER } from '../lib/official.js';
+import { OFFICIAL_ACCENTS, OFFICIAL_DIR, OFFICIAL_SOURCES, officialHeadword, serializeReading, shardPath, SOURCE_ORDER } from '../lib/official.js';
 import { parseCsv } from './import-batch.js';
 import { inTagOrder, kautianTags, kunggeTags, taigitvTags } from './official-tags.js';
 
@@ -77,16 +77,32 @@ const MARKER_RE = /【[^】]*】/g;
 // a 又唸作 reading that names another word, as 草山's `Iûnn-bîng-suann(陽明山)`: dropped, listed
 const OTHER_WORD_RE = /[(（][^)）]*\p{Script=Han}[^)）]*[)）]$/u;
 const clean = (text) => cleanText(text.replace(MARKER_RE, ''));
+// a Hanji cell listing forms split by 、 → its first
+const firstForm = (hanji) => clean(hanji.split('、')[0]);
 
-const KAUTIAN_SHEETS = ['詞目', '又唸作', '語音差異'];
+const KAUTIAN_SHEETS = ['詞目', '又唸作', '語音差異', '詞彙比較'];
+// a candidate's `sheet` is its index in KAUTIAN_SHEETS
+const HEADWORD_SHEET = KAUTIAN_SHEETS.indexOf('詞目');
+const ALTERNATIVE_SHEET = KAUTIAN_SHEETS.indexOf('又唸作');
+const ACCENT_SHEET = KAUTIAN_SHEETS.indexOf('語音差異');
+const COMPARED = KAUTIAN_SHEETS.indexOf('詞彙比較');
+// a 詞彙比較 cell's usage note, as 柴梳 `tshâ-se(大)` or `（透）中晝`: not part of the word
+const NOTE_RE = /^\s*[(（][^)）]*[)）]|[(（][^)）]*[)）]\s*$/gu;
 // the leading columns read by position; a changed layout stops the import
-const KAUTIAN_HEADERS = { 詞目: ['詞目id', '詞目類型', '漢字', '羅馬字', '分類'], 又唸作: ['詞目id', '漢字', '羅馬字'], 語音差異: ['詞目id', '漢字', ...OFFICIAL_ACCENTS] };
+const KAUTIAN_HEADERS = {
+  詞目: ['詞目id', '詞目類型', '漢字', '羅馬字', '分類'],
+  又唸作: ['詞目id', '漢字', '羅馬字'],
+  語音差異: ['詞目id', '漢字', ...OFFICIAL_ACCENTS],
+  詞彙比較: ['華語詞目id', '華語詞目', '腔', '漢字', '羅馬字'],
+};
 
 // 教典 sheets → candidate readings { source, id, hanji, tl, accents, tags }; every reading of a 詞目
 // takes the site tags of the 詞目's 分類 (scripts/official-tags.js). 詞目 and 又唸作 cells may list
 // readings split by "/"; a 語音差異 accent cell lists them split by commas. A Hanji cell listing
 // forms split by 、 keeps its first. `sheet` ranks a reading's claim on a key several 詞目id share:
-// 詞目 before 又唸作 before 語音差異.
+// 詞目 before 又唸作 before 語音差異. A 詞彙比較 row (the word one accent uses for a Mandarin word,
+// maintainer 2026-12-02) has no 詞目id: it takes the one 詞目 whose Hanji it shares, or none (id '',
+// `unowned` says why); mergeReadings ranks it after every other candidate.
 export function kautianReadings(sheets) {
   for (const [name, expected] of Object.entries(KAUTIAN_HEADERS)) {
     const header = sheets[name][0].slice(0, expected.length);
@@ -96,19 +112,30 @@ export function kautianReadings(sheets) {
   const dropped = [];
   const [, ...headwords] = sheets.詞目;
   const tagsOf = new Map(headwords.map(([id, , , , categories = '']) => [id, kautianTags(categories)]));
-  const add = (sheet, id, hanji, tl, accents = []) => {
-    const reading = { source: 'kautian', sheet, id, hanji: clean(hanji.split('、')[0]), tl: clean(tl), accents, tags: tagsOf.get(id) ?? [] };
+  const add = (sheet, id, hanji, tl, accents = [], extra = {}) => {
+    const reading = { source: 'kautian', sheet, id, hanji: firstForm(hanji), tl: clean(tl), accents, tags: tagsOf.get(id) ?? [], ...extra };
     if (OTHER_WORD_RE.test(reading.tl)) dropped.push({ ...reading, reason: `${KAUTIAN_SHEETS[sheet]}: names another word` });
     else readings.push(reading);
   };
-  for (const [id, , hanji = '', tl = ''] of headwords) for (const part of tl.split('/')) add(0, id, hanji, part);
+  for (const [id, , hanji = '', tl = ''] of headwords) for (const part of tl.split('/')) add(HEADWORD_SHEET, id, hanji, part);
   const [, ...alternatives] = sheets.又唸作;
-  for (const [id, hanji = '', tl = ''] of alternatives) for (const part of tl.split('/')) add(1, id, hanji, part);
+  for (const [id, hanji = '', tl = ''] of alternatives) for (const part of tl.split('/')) add(ALTERNATIVE_SHEET, id, hanji, part);
   const [, ...accents] = sheets.語音差異;
   for (const [id, hanji = '', ...cells] of accents) {
     cells.slice(0, OFFICIAL_ACCENTS.length).forEach((cell, i) => {
-      for (const part of cell.split(/[,，]/)) if (part.trim() !== '') add(2, id, hanji, part, [OFFICIAL_ACCENTS[i]]);
+      for (const part of cell.split(/[,，]/)) if (part.trim() !== '') add(ACCENT_SHEET, id, hanji, part, [OFFICIAL_ACCENTS[i]]);
     });
+  }
+  // only 詞目 with a reading: one without Tâi-lô (近反義詞不單列詞目者) has no line and no 教典 page
+  const idsByHanji = new Map();
+  for (const [id, , hanji = '', tl = ''] of headwords) if (tl.trim() !== '') idsByHanji.set(firstForm(hanji), [...(idsByHanji.get(firstForm(hanji)) ?? []), id]);
+  const [, ...compared] = sheets.詞彙比較;
+  for (const [, concept, accent, noted = '', notedTl = ''] of compared) {
+    if (!OFFICIAL_ACCENTS.includes(accent)) throw new Error(`ODS: 詞彙比較 accent ${accent} is not one of the ten; the export layout changed`);
+    const [hanji, tl] = [noted, notedTl].map((cell) => cell.replace(NOTE_RE, ''));
+    const owners = idsByHanji.get(firstForm(hanji)) ?? [];
+    const unowned = owners.length !== 1 && { unowned: owners.length === 0 ? 'no 教典 詞目 has this Hanji' : 'several 教典 詞目 have this Hanji' };
+    add(COMPARED, owners.length === 1 ? owners[0] : '', hanji, tl, [accent], { concept, ...unowned });
   }
   return { readings, dropped };
 }
@@ -219,7 +246,7 @@ export function kunggeReadings(words) {
 
 // IDs compare by their numbers: 9 before 10, 100083-2 before 100083-10
 const ids = new Intl.Collator('en', { numeric: true });
-// only 教典 candidates carry a `sheet` (詞目 0, 又唸作 1, 語音差異 2)
+// only 教典 candidates carry a `sheet` (詞目 0, 又唸作 1, 語音差異 2, 詞彙比較 3)
 const byRank = (a, b) =>
   SOURCE_ORDER.indexOf(a.source) - SOURCE_ORDER.indexOf(b.source)
   || (a.sheet ?? 0) - (b.sheet ?? 0)
@@ -233,14 +260,10 @@ const sameWord = (a, b) => a.source === b.source && a.id === b.id;
 // `accents` are those its own headword's 語音差異 lists for it; a 語音差異 reading of another 詞目
 // that is spelled the same keeps its accents apart in `otherAccents` [{ source, id, accents }], so
 // they show on that 詞目's card, not on this one (毛 811 宜蘭 moo is not 毛 14664 moo).
-export async function mergeReadings(candidates) {
-  const checked = candidates.map((candidate) => ({ candidate, issues: readingIssues(candidate) }));
-  const dropped = checked.filter((c) => c.issues.length > 0).map(({ candidate, issues }) => ({ ...candidate, reason: issues.map(issueText).join('; ') }));
-  const valid = checked.filter((c) => c.issues.length === 0).map((c) => c.candidate);
-  const keys = await Promise.all(valid.map((c) => entryKey(c.hanji, c.tl)));
-  const groups = Map.groupBy(valid.keys(), (i) => keys[i]);
-  const readings = await Promise.all([...groups].map(async ([key, indexes]) => {
-    const group = indexes.map((i) => valid[i]).sort(byRank);
+async function mergeGroups(candidates, keys) {
+  const groups = Map.groupBy(candidates.keys(), (i) => keys[i]);
+  return Promise.all([...groups].map(async ([key, indexes]) => {
+    const group = indexes.map((i) => candidates[i]).sort(byRank);
     const [best] = group;
     const sources = [];
     for (const { source, id } of group) if (!sources.some((s) => s.source === source)) sources.push({ source, id });
@@ -253,10 +276,38 @@ export async function mergeReadings(candidates) {
     }
     // the site tags of every word spelled so (中和 is a 詞目 twice: a district and a station), except
     // another 詞目 whose 語音差異 only happens to spell it so
-    const tags = inTagOrder(group.filter((c) => c.sheet !== 2 || sameWord(c, best)).flatMap((c) => c.tags));
+    const tags = inTagOrder(group.filter((c) => c.sheet !== ACCENT_SHEET || sameWord(c, best)).flatMap((c) => c.tags));
     const reading = { key, hanji: best.hanji, tl: best.tl, headword: await officialHeadword(best.source, best.id), sources, accents: accentsOf(best), tags };
     return otherAccents.length > 0 ? { ...reading, otherAccents } : reading;
   }));
+}
+
+// Candidates → { readings (snapshot lines, sorted by key), dropped [{ source, id, hanji, tl, reason }] }.
+// Every candidate but 詞彙比較's merges by key (mergeGroups). A 詞彙比較 row then only adds its
+// accent (an accent says where the spelling is used): to the 教典 line holding its key, or, where no
+// line holds it, to a new reading of its one 詞目. A row with no 詞目, or on a key only another
+// source lists (an accent there would read as that source's), is dropped and listed.
+export async function mergeReadings(candidates) {
+  const checked = candidates.map((candidate) => ({ candidate, issues: readingIssues(candidate) }));
+  const dropped = checked.filter((c) => c.issues.length > 0).map(({ candidate, issues }) => ({ ...candidate, reason: issues.map(issueText).join('; ') }));
+  const valid = checked.filter((c) => c.issues.length === 0).map((c) => c.candidate);
+  const keys = await Promise.all(valid.map((c) => entryKey(c.hanji, c.tl)));
+  const isCompared = (i) => valid[i].sheet === COMPARED;
+  const listed = [...valid.keys()].filter((i) => !isCompared(i));
+  const readings = await mergeGroups(listed.map((i) => valid[i]), listed.map((i) => keys[i]));
+  const lineOf = new Map(readings.map((reading) => [reading.key, reading]));
+  const fresh = [];
+  for (const i of valid.keys()) {
+    if (!isCompared(i)) continue;
+    const row = valid[i];
+    const line = lineOf.get(keys[i]);
+    const drop = (why) => dropped.push({ ...row, reason: `詞彙比較 ${row.concept} ${row.accents[0]}: ${why}` });
+    if (line?.sources[0].source === 'kautian') line.accents = OFFICIAL_ACCENTS.filter((a) => line.accents.includes(a) || row.accents.includes(a));
+    else if (line) drop(`only ${OFFICIAL_SOURCES[line.sources[0].source].name} lists the reading`);
+    else if (row.unowned) drop(row.unowned);
+    else fresh.push(i);
+  }
+  readings.push(...(await mergeGroups(fresh.map((i) => valid[i]), fresh.map((i) => keys[i]))));
   readings.sort((a, b) => (a.key < b.key ? -1 : 1));
   return { readings, dropped };
 }

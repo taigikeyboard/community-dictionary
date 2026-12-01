@@ -846,3 +846,23 @@ Deliberately not adopted:
 - **A `kind` field in entries** — 18k-file migration and CI rules for a distinction the data already shows.
 - **Requiring accents in the Worker / CI** — would make a category part of the data (D3).
 - **Keeping 加一个讀音 as a separate form** — two forms for one job.
+## 詞彙比較 accents (2026-12-02)
+
+Maintainer ask 2026-12-02: 「根據教典原始資料,補充字詞腔調tags」. The 教典 ODS sheet 詞彙比較
+(12,271 rows: 華語詞目id, 華語詞目, 腔, 漢字, 羅馬字 — the word each of the ten accents uses for a
+Mandarin word) is read as a fourth 教典 sheet by `scripts/import-official.js` (`kautianReadings`,
+`mergeReadings`). Maintainer chose the middle scope: existing readings plus new readings of one 詞目.
+
+| 詞彙比較 row's (Hanji, Tâi-lô) key | Result |
+|---|---|
+| a 教典 reading holds the key | the row's accent joins that line's `accents` (sources, spelling, headword unchanged) |
+| no line holds it; exactly one 詞目 with a Tâi-lô reading has that Hanji | a new reading of that 詞目 (`sources` kautian + its 詞目id, its tags) |
+| no line holds it; no 詞目 or several 詞目 have that Hanji | dropped, listed in `official/dropped.tsv` (`詞彙比較 <華語詞目> <腔>: …`, one line per row) |
+| only another source (stti, taigitv, kungge) holds it | dropped, listed — an accent there would read as that source's |
+
+詞彙比較 candidates rank after every other candidate, so they never take a key's spelling or
+headword. A cell's usage note in brackets (柴梳 `tshâ-se(大)`, `（透）中晝`) is left out of the reading.
+詞目 without Tâi-lô (近反義詞不單列詞目者, no 教典 page) own no 詞彙比較 row. Result: 1,980 lines gained
+7,999 accents; 1,191 new readings; 2,148 rows dropped (1,964 no 詞目, 113 several 詞目, 71 on
+other-source keys); no existing line changed headword, sources, spelling or tags. Rows whose Hanji
+several 詞目 share still join a 教典 line holding their key (the line's own headword; maintainer scope). The 華語詞目 itself is not imported (no Mandarin on the site).

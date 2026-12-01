@@ -14,8 +14,9 @@
 {"key":"9416702e34403019","hanji":"諳","tl":"am","headword":"ee48393c01b945bc","sources":[{"source":"kautian","id":"16991"}],"accents":[],"tags":[]}
 {"key":"9419467e4b648129","hanji":"堅痡","tl":"kian-pôo","headword":"077bd21294afe4af","sources":[{"source":"kautian","id":"18932"}],"accents":[],"tags":[]}
 {"key":"94198ea38a7b69e3","hanji":"埠","tl":"pōo","headword":"77c229d8ad42dfc2","sources":[{"source":"kautian","id":"15682"}],"accents":[],"tags":[]}
+{"key":"941a4a9f3fd1655d","hanji":"粿粞","tl":"kér-tsherè","headword":"c0347ec9eecc1967","sources":[{"source":"kautian","id":"10732"}],"accents":["三峽偏泉腔"],"tags":["食食"]}
 {"key":"941acb8ce2a53065","hanji":"奸細","tl":"kan-sè","headword":"dd223d1d5cd74ff1","sources":[{"source":"kautian","id":"2366"}],"accents":[],"tags":[]}
-{"key":"941ae4fa259e80b9","hanji":"戇的","tl":"gōng--ê","headword":"a4927cb8a55667cf","sources":[{"source":"kautian","id":"13419"}],"accents":[],"tags":["性地"]}
+{"key":"941ae4fa259e80b9","hanji":"戇的","tl":"gōng--ê","headword":"a4927cb8a55667cf","sources":[{"source":"kautian","id":"13419"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","馬公偏泉腔","臺中偏漳腔"],"tags":["性地"]}
 {"key":"941afdaceb6387ff","hanji":"用戶","tl":"iōng-hōo","headword":"af16158c8ce52031","sources":[{"source":"kautian","id":"23202"}],"accents":[],"tags":["社會"]}
 {"key":"941d4f5dbf8bc18a","hanji":"公平貿易","tl":"kong-pênn bōo-i̍k","headword":"f0d0a8d36222a68c","sources":[{"source":"stti","id":"100221-1"}],"accents":[],"tags":[]}
 {"key":"9422b424b0a0e347","hanji":"厝地","tl":"tshù-tuē","headword":"c98416a88d7a2ae0","sources":[{"source":"kautian","id":"5816"}],"accents":[],"tags":["厝宅"]}
@@ -42,7 +43,7 @@
 {"key":"944ba36264ec8f71","hanji":"脾","tl":"phî","headword":"fdd2a5fbb87e50be","sources":[{"source":"kautian","id":"16127"}],"accents":[],"tags":[]}
 {"key":"945127049d8ba0ff","hanji":"二七仔","tl":"jī-tshit-á","headword":"2bc192447262fcad","sources":[{"source":"taigitv","id":"745"}],"accents":[],"tags":["食食"]}
 {"key":"9453507be5f082ad","hanji":"郵筒","tl":"iû-tâng","headword":"1e47ba9e27c5b4ed","sources":[{"source":"kautian","id":"9130"}],"accents":[],"tags":["科技"]}
-{"key":"945408493c1d8a3d","hanji":"姊夫","tl":"tsé-hu","headword":"b3ef0e60a8127410","sources":[{"source":"kautian","id":"3770"}],"accents":[],"tags":["親情"]}
+{"key":"945408493c1d8a3d","hanji":"姊夫","tl":"tsé-hu","headword":"b3ef0e60a8127410","sources":[{"source":"kautian","id":"3770"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["親情"]}
 {"key":"94543df29fe9afb6","hanji":"簿仔","tl":"phōo-á","headword":"884b3566d3b02c20","sources":[{"source":"kautian","id":"12819"}],"accents":[],"tags":["家私"]}
 {"key":"9454c0c2b5ef8516","hanji":"欲望","tl":"io̍k-bōng","headword":"8325121f8597caa0","sources":[{"source":"kautian","id":"24856"}],"accents":[],"tags":["心情"]}
 {"key":"9456b20e8e859e78","hanji":"大肚仔","tl":"tuā-tōo-á","headword":"bdbe37d778766ac8","sources":[{"source":"stti","id":"102811-2"}],"accents":[],"tags":[]}
@@ -54,7 +55,7 @@
 {"key":"945fad34f1a19f13","hanji":"惡面","tl":"ok-bīn","headword":"02b3ddc7d1fa55c8","sources":[{"source":"kautian","id":"29863"}],"accents":[],"tags":[]}
 {"key":"946222bfb7553ecd","hanji":"財團","tl":"tsâi-thuân","headword":"e376e0f899590268","sources":[{"source":"kautian","id":"6765"}],"accents":[],"tags":["生理"]}
 {"key":"94627e5b6e639f17","hanji":"守","tl":"tsiú","headword":"eb24c285ecd0753c","sources":[{"source":"kautian","id":"2279"}],"accents":[],"tags":["動作"]}
-{"key":"9467a60c64d5d9ab","hanji":"大灶","tl":"tuā-tsàu","headword":"61ed73aa819ca99d","sources":[{"source":"kautian","id":"13890"}],"accents":[],"tags":[]}
+{"key":"9467a60c64d5d9ab","hanji":"大灶","tl":"tuā-tsàu","headword":"61ed73aa819ca99d","sources":[{"source":"kautian","id":"13890"}],"accents":["三峽偏泉腔"],"tags":[]}
 {"key":"946902e9389fa041","hanji":"𢯾鼻","tl":"mooh-phīnn","headword":"c3c45889736cf2ba","sources":[{"source":"kautian","id":"28406"}],"accents":[],"tags":["身軀"]}
 {"key":"946a56cde42c79f3","hanji":"臨時","tl":"lîm-sî","headword":"b9d78c22bf009336","sources":[{"source":"kautian","id":"12316"}],"accents":[],"tags":["時間","頭路"]}
 {"key":"946b144b17f614b7","hanji":"銀幣","tl":"gîn-pè","headword":"db427e3bdb31c508","sources":[{"source":"kautian","id":"30238"}],"accents":[],"tags":["生理"]}
@@ -83,8 +84,8 @@
 {"key":"9484b4d4ddbd64cd","hanji":"斜","tl":"tshua̍h","headword":"e7157868a39111f5","sources":[{"source":"kautian","id":"7429"}],"accents":[],"tags":[]}
 {"key":"948606f2ad1d4acf","hanji":"政務","tl":"tsìng-bū","headword":"fd875d3ec0436393","sources":[{"source":"kautian","id":"26241"}],"accents":[],"tags":["社會"]}
 {"key":"94876c95e2a44038","hanji":"驗傷","tl":"giām siong","headword":"61da8b470b8ca0bf","sources":[{"source":"kautian","id":"13315"}],"accents":[],"tags":["病疼"]}
-{"key":"9489b3d5ab0714dd","hanji":"老母","tl":"lāu-bó","headword":"5bbb110a55477a0b","sources":[{"source":"kautian","id":"2642"}],"accents":[],"tags":["親情"]}
-{"key":"948ac5eb0397cf53","hanji":"雞髻","tl":"kue-kè","headword":"253b848d597ab583","sources":[{"source":"kautian","id":"12729"}],"accents":[],"tags":["動物"]}
+{"key":"9489b3d5ab0714dd","hanji":"老母","tl":"lāu-bó","headword":"5bbb110a55477a0b","sources":[{"source":"kautian","id":"2642"}],"accents":["宜蘭偏漳腔"],"tags":["親情"]}
+{"key":"948ac5eb0397cf53","hanji":"雞髻","tl":"kue-kè","headword":"253b848d597ab583","sources":[{"source":"kautian","id":"12729"}],"accents":["臺北偏泉腔","馬公偏泉腔"],"tags":["動物"]}
 {"key":"948afce4ae308c3b","hanji":"西醫","tl":"se-i","headword":"0a39fa516f97f8c3","sources":[{"source":"kautian","id":"2847"},{"source":"stti","id":"103406-1"}],"accents":[],"tags":["病疼","頭路"]}
 {"key":"948b14104b4af1be","hanji":"機密","tl":"ki-bi̍t","headword":"8e96f86266ce9ad2","sources":[{"source":"kautian","id":"11717"}],"accents":[],"tags":[]}
 {"key":"948b2d6d6449b83f","hanji":"儼硬","tl":"giám-ngē","headword":"a9c1ae6a3078de63","sources":[{"source":"kautian","id":"14548"}],"accents":[],"tags":["身軀","性地"]}
@@ -93,7 +94,7 @@
 {"key":"948ebefb491e93d0","hanji":"選","tl":"suán","headword":"dc88b2997f691ba4","sources":[{"source":"kautian","id":"11949"}],"accents":[],"tags":[]}
 {"key":"9495d4f0a2745329","hanji":"賰","tl":"tshun","headword":"c1d8979fd64685a7","sources":[{"source":"kautian","id":"11906"}],"accents":[],"tags":["形容"]}
 {"key":"9496a8a9a47aed70","hanji":"羅針","tl":"lô-tsiam","headword":"fef6e522697b8923","sources":[{"source":"stti","id":"100194-2"}],"accents":[],"tags":[]}
-{"key":"9498c1c6bcaf3889","hanji":"跤數","tl":"kha-siàu","headword":"e2eda1a52eb2189c","sources":[{"source":"kautian","id":"10121"}],"accents":[],"tags":[]}
+{"key":"9498c1c6bcaf3889","hanji":"跤數","tl":"kha-siàu","headword":"e2eda1a52eb2189c","sources":[{"source":"kautian","id":"10121"}],"accents":["鹿港偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":[]}
 {"key":"949b85e44ecafc93","hanji":"腦中風","tl":"náu-tiòng-hong","headword":"17c7c45964e3ece7","sources":[{"source":"stti","id":"104591-1"}],"accents":[],"tags":[]}
 {"key":"949d9f4e14c8cba1","hanji":"月色","tl":"gue̍h-sik","headword":"f09e4d440d6b51e5","sources":[{"source":"kautian","id":"917"}],"accents":[],"tags":["自然"]}
 {"key":"949e8cf195efebc1","hanji":"庄跤","tl":"hiong-tshuan","headword":"9d1a701a97eeebd4","sources":[{"source":"stti","id":"101899-2"}],"accents":[],"tags":[]}
@@ -145,7 +146,7 @@
 {"key":"94ebf5768689285c","hanji":"陰鴆狗，咬人袂吼。","tl":"Im-thim káu, kā lâng bē háu.","headword":"d52e2a143b16df97","sources":[{"source":"kautian","id":"27859"}],"accents":[],"tags":[]}
 {"key":"94ec494e7939acd8","hanji":"膁","tl":"liám","headword":"c5575dfbe7ef4a61","sources":[{"source":"kautian","id":"16599"}],"accents":[],"tags":[]}
 {"key":"94eca4a40811e8fd","hanji":"楊梅壢","tl":"Iûnn-muî-li̍k","headword":"4f4d849ca4e954e7","sources":[{"source":"kautian","id":"21750"}],"accents":[],"tags":["地號名"]}
-{"key":"94eeb159c8bde223","hanji":"地動","tl":"tuē-tāng","headword":"b5bacd338fb531de","sources":[{"source":"kautian","id":"2357"}],"accents":[],"tags":["自然"]}
+{"key":"94eeb159c8bde223","hanji":"地動","tl":"tuē-tāng","headword":"b5bacd338fb531de","sources":[{"source":"kautian","id":"2357"}],"accents":["鹿港偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["自然"]}
 {"key":"94f0d4b3ba9af3eb","hanji":"厚紙坯","tl":"kāu-tsuá-phe","headword":"9713416433155ede","sources":[{"source":"kautian","id":"4802"}],"accents":[],"tags":["家私"]}
 {"key":"94f2ad57657b4886","hanji":"官司","tl":"kuann-si","headword":"17e18b2b4170d314","sources":[{"source":"kautian","id":"3831"}],"accents":[],"tags":["社會"]}
 {"key":"94f3f854039f1835","hanji":"蝕塗岸","tl":"si̍t-thôo-gān","headword":"87d091b3d8a007c0","sources":[{"source":"stti","id":"100419-2"}],"accents":[],"tags":[]}
@@ -157,3 +158,4 @@
 {"key":"94f8b45ab7afda1d","hanji":"診所","tl":"tsín-sóo","headword":"0e971671429c8fb4","sources":[{"source":"kautian","id":"9002"},{"source":"stti","id":"104465-1"}],"accents":[],"tags":["病疼","厝宅"]}
 {"key":"94fbf19bc33f617a","hanji":"追思","tl":"tui-su","headword":"302b05f7069d7d02","sources":[{"source":"kautian","id":"25199"}],"accents":[],"tags":["宗教"]}
 {"key":"94fbf767072529a3","hanji":"海瓜子","tl":"hái-kue-tsí","headword":"5487a94d996987a6","sources":[{"source":"kautian","id":"6168"}],"accents":[],"tags":["食食","動物"]}
+{"key":"94fdb212f6b5e1fd","hanji":"煞尾仔囝","tl":"suah-bér-á-kiánn","headword":"fabe3d0c173864e7","sources":[{"source":"kautian","id":"13775"}],"accents":["金門偏泉腔"],"tags":[]}
