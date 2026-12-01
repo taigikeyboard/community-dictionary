@@ -89,16 +89,14 @@ function codeBlock(lines) {
   return [fence, ...lines, fence];
 }
 
-// Shared fields from the form, plus one word; identity always comes from the session. A word that
-// carries its own accents (the 腔口差 form, roadmap § Two submission forms) takes accents and place
-// from itself as a pair, so a row's 其他 never meets another row's place.
+// One word plus the form's shared fields (a field the word carries wins, as the site's checkBatch
+// merges them: the 腔口差 form's readings carry their own accents, roadmap § Two submission forms);
+// identity always comes from the session. A word's accents and place go as a pair, so a reading's
+// 其他 never takes the body's place.
 function draftEntry(body, word, identity) {
   const draft = { hanji: word?.hanji ?? '', tl: word?.tl ?? '' };
-  for (const field of ENTRY_FIELDS) draft[field] = body[field] ?? (['accents', 'tags', 'examples'].includes(field) ? [] : '');
-  if (word?.accents !== undefined) {
-    draft.accents = word.accents;
-    draft.place = word.place ?? '';
-  }
+  for (const field of ENTRY_FIELDS) draft[field] = word?.[field] ?? body[field] ?? (['accents', 'tags', 'examples'].includes(field) ? [] : '');
+  if (word?.accents !== undefined) draft.place = word.place ?? '';
   return prepareEntry({ ...draft, ...identity });
 }
 
@@ -324,7 +322,8 @@ export async function submitNew(env, user, body, now = Date.now()) {
   // the site's form has no display name (maintainer 2026-11-29: it is for words collected through the app)
   const identity = { contributor: user.login, contributor_id: user.id, display_name: '', submitted: taiwanDate(now), editors: [], itaigi_contributors: [] };
   // checked before GitHub is called; the joined headword replaces the placeholder further down.
-  // `sameHeadword` (the 腔口差 form): the words are readings of one new headword
+  // `sameHeadword` (the 腔口差 form): the words are readings of one new headword (one word is a
+  // new headword anyway, and its commit needs no note)
   const shared = body.sameHeadword === true && words.length > 1 ? newHeadwordId() : null;
   const prepared = words.map((word) => draftEntry(body, word, { ...identity, headword: shared ?? newHeadwordId() }));
   const issues = prepared.flatMap(({ issues: list }, i) => list.map((found) => ({ ...found, field: `words[${i}].${found.field}` })));
