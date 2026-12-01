@@ -31,7 +31,7 @@ const shortDate = (date) => {
   return t('home.date', { month, day });
 };
 
-// One of the newest words: the word (a link to its page) and its Tâi-lô on one line, the meaning,
+// One of the newest words: the word (a link to its page) and its readings on one line, the meaning,
 // then who gave it and when.
 const recentRow = (word) =>
   h(
@@ -40,8 +40,8 @@ const recentRow = (word) =>
     h(
       'p',
       { class: 'recent-head' },
-      h('a', { class: 'recent-hanji', href: wordRoute(word.hanji, word.tl) }, word.hanji || word.tl),
-      word.hanji ? tlSpan(word) : null,
+      h('a', { class: 'recent-hanji', href: wordRoute(word.hanji, word.tls[0]) }, word.hanji || word.tls.join(' / ')),
+      word.hanji ? h('span', { class: 'result-tl tl' }, word.tls.join(' / ')) : null,
     ),
     h('p', { class: 'recent-meaning' }, word.meaning),
     h('p', { class: 'recent-by' }, h('a', { class: 'recent-person', href: contributorRoute(word.name) }, face(word.id, 20), word.name), h('span', { class: 'recent-date' }, shortDate(word.submitted))),

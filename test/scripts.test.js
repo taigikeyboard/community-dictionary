@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -11,6 +11,7 @@ import { groupEntries, searchRow, toCsv, withOfficial, withOtherHeadwords } from
 import { officialHeadword, packOfficialRow, unpackOfficialRow } from '../lib/official.js';
 import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
+import { candidateLine, findCandidates, parseDecisions, planJoin, writeJoin } from '../scripts/accent-review.js';
 import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST } from '../scripts/home.js';
 import { HOME_RECENT } from '../site/logic.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
@@ -379,24 +380,91 @@ const itaigiRow = (hanji, tl, tags, names) => ({
 // a community attestation for the homepage tests: octocat's, tagged 食食, on `submitted`
 const attest = (submitted, extra = {}) => ({ tags: ['食食'], meaning: '', contributor: 'octocat', contributor_id: 583231, display_name: '', submitted, ...extra });
 
-test('home buildHome: newest community words first, one card per attestation', () => {
+test('home buildHome: newest community words first, one row per headword', () => {
   const rows = [
     { key: 'k1', ...itaigiRow('米粉', 'bí-hún', ['食食'], ['阿明']) },
     { key: 'k4', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-20', { meaning: '鹹 ê 粿' })]) },
     { key: 'k5', ...communityRow('', 'kué-á', [attest('2026-11-28', { contributor: 'hubot', contributor_id: 480938, display_name: '阿雲' })]) },
+    // another reading of 鹹粿's headword, newer: one row for both, its reading first
+    { key: 'k6', headword: 'k4', ...communityRow('鹹粿', 'kiâm-ké', [attest('2026-11-22')]) },
   ];
-  // trace: iTaigi left out; newest first; a display name gets the grey picture (id null)
+  // trace: iTaigi left out; newest first; a display name gets the grey picture (id null); k4 + k6 share
+  // headword k4 → one row, newest (k6, 11-22) first, meaning from k4
   assert.deepEqual(buildHome(rows).recent, [
-    { hanji: '', tl: 'kué-á', meaning: '', name: '阿雲', id: null, submitted: '2026-11-28' },
-    { hanji: '鹹粿', tl: 'kiâm-kué', meaning: '鹹 ê 粿', name: 'octocat', id: 583231, submitted: '2026-11-20' },
+    { hanji: '', tls: ['kué-á'], meaning: '', name: '阿雲', id: null, submitted: '2026-11-28' },
+    { hanji: '鹹粿', tls: ['kiâm-ké', 'kiâm-kué'], meaning: '鹹 ê 粿', name: 'octocat', id: 583231, submitted: '2026-11-22' },
   ]);
+  // the newest reading has no Hanji, an older one does → the row shows the Hanji
+  const noHanji = [{ key: 'n1', ...communityRow('粿', 'kué', [attest('2026-11-20')]) }, { key: 'n2', headword: 'n1', ...communityRow('', 'ké', [attest('2026-11-25')]) }];
+  assert.deepEqual(buildHome(noHanji).recent.map((word) => [word.hanji, word.tls]), [['粿', ['ké', 'kué']]]);
   // more than HOME_RECENT, all on one day: capped, and the same whatever order the rows come in
   const many = Array.from({ length: HOME_RECENT + 3 }, (_, i) => ({ key: `c${i}`, ...communityRow('粿', `kué${String(i).padStart(2, '0')}`, [attest('2026-11-10')]) }));
   const recent = buildHome(many).recent;
   assert.equal(recent.length, HOME_RECENT);
   assert.deepEqual(buildHome([...many].reverse()).recent, recent);
   // trace: same day → by Tâi-lô, kué00 … kué10
-  assert.deepEqual(recent.map((word) => word.tl), Array.from({ length: HOME_RECENT }, (_, i) => `kué${String(i).padStart(2, '0')}`));
+  assert.deepEqual(recent.map((word) => word.tls[0]), Array.from({ length: HOME_RECENT }, (_, i) => `kué${String(i).padStart(2, '0')}`));
+});
+
+test('accent-review: candidates, decisions and the join plan', () => {
+  const official = (key, hanji, tl, headword) => ({ key, hanji, tl, headword, official: { sources: [], accents: [], tags: [] }, attestations: [] });
+  const rows = [
+    // 紅麴: an official reading and an iTaigi reading on their own headword → a candidate
+    official('o1', '紅麴', 'âng-khak', 'H1'),
+    { key: 'i1', ...itaigiRow('紅麴', 'âng-kiok', ['食食'], ['阿明']) },
+    // 鵝卵石: already one headword → not a candidate
+    { key: 'c1', ...communityRow('鵝卵石', 'gô-nn̄g-tsio̍h', [attest('2026-11-27')]) },
+    { key: 'c2', headword: 'c1', ...communityRow('鵝卵石', 'giâ-nn̄g-tsio̍h', [attest('2026-11-27')]) },
+    // 被: two official headwords only → never joined, not a candidate
+    official('o2', '被', 'phē', 'H2'),
+    official('o3', '被', 'pī', 'H3'),
+    // 上媠: two iTaigi readings → a candidate
+    { key: 'i2', ...itaigiRow('上媠', 'siāng-suí', [], ['阿明']) },
+    { key: 'i3', ...itaigiRow('上媠', 'siōng-suí', [], ['阿珠']) },
+  ];
+  assert.deepEqual(findCandidates(rows).map((group) => group.hanji), ['上媠', '紅麴']);
+  // trace: the official headword is listed first
+  assert.equal(candidateLine(findCandidates(rows)[1]), '紅麴 ‖ 官 âng-khak[官] ‖ âng-kiok (iTaigi)');
+  const decisions = parseDecisions('date\thanji\tverdict\treadings\tnote\n2026-12-02\t紅麴\tjoin\tâng-khak / âng-kiok\t漳泉\n');
+  assert.deepEqual(findCandidates(rows, decisions).map((group) => group.hanji), ['上媠']);
+  assert.throws(() => parseDecisions('header\n2026-12-02\t紅麴\tmerge\tâng-khak\t\n'), /unknown verdict "merge"/);
+  assert.throws(() => parseDecisions('header\n2026-12-02\t紅麴\tjoin\n'), /:2: needs date, hanji, verdict and readings/);
+  assert.equal(parseDecisions('header\r\n2026-12-02\t紅麴\tjoin\tâng-khak\t漳泉\r\n')[0].note, '漳泉');
+  // trace: the official reading's headword H1 wins; only the iTaigi file moves
+  assert.deepEqual(planJoin(rows, decisions[0]), { hanji: '紅麴', target: 'H1', files: ['entries/taigikeyboard/i1.json'] });
+  // trace: no official reading, no dates → the first listed reading's headword; the other file moves
+  assert.deepEqual(planJoin(rows, { hanji: '上媠', readings: ['siōng-suí', 'siāng-suí'] }), { hanji: '上媠', target: 'i3', files: ['entries/taigikeyboard/i2.json'] });
+  assert.throws(() => planJoin(rows, { hanji: '被', readings: ['phē', 'pī'] }), /two official headwords/);
+  assert.throws(() => planJoin(rows, { hanji: '紅麴', readings: ['âng-kiak'] }), /not a reading/);
+});
+
+test('accent-review: the earliest reading leads, every file of a moving reading moves, nothing is left behind', (context) => {
+  const rows = [
+    // 鹹粿: kiâm-ké (11-25) and kiâm-kué (11-20, two givers) → kiâm-kué's headword, kiâm-ké's file moves
+    { key: 'c1', ...communityRow('鹹粿', 'kiâm-ké', [attest('2026-11-25')]) },
+    { key: 'c2', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-20'), attest('2026-11-26', { contributor: 'hubot', contributor_id: 480938 })]) },
+    // 粿: kué-á (c3) and ké-á share c3's headword with another Hanji's reading (c5) → moving them would leave c5
+    { key: 'c3', ...communityRow('粿', 'kué-á', [attest('2026-11-29')]) },
+    { key: 'c4', ...communityRow('粿', 'ké-á', [attest('2026-11-20')]) },
+    { key: 'c5', headword: 'c3', ...communityRow('粿仔', 'kué-á', [attest('2026-11-29')]) },
+  ];
+  // trace: kiâm-kué earliest (11-20) → target c2; kiâm-ké (c1, octocat) moves
+  assert.deepEqual(planJoin(rows, { hanji: '鹹粿', readings: ['kiâm-ké', 'kiâm-kué'] }), { hanji: '鹹粿', target: 'c2', files: ['entries/octocat/c1.json'] });
+  // listed the other way round: the earliest reading (kiâm-kué) still leads
+  assert.deepEqual(planJoin(rows, { hanji: '鹹粿', readings: ['kiâm-kué', 'kiâm-ké'] }).target, 'c2');
+  // trace: ké-á earliest → target c4; kué-á moves off c3, which still holds 粿仔 kué-á → refused
+  assert.throws(() => planJoin(rows, { hanji: '粿', readings: ['kué-á', 'ké-á'] }), /leaves 粿仔 kué-á behind on c3/);
+  // a contributor's own file could move → flagged for the maintainer
+  assert.match(candidateLine(findCandidates(rows).find((group) => group.hanji === '鹹粿')), /^\[社群\] 鹹粿 ‖ /);
+  // writeJoin: only the headword changes, in canonical form; a file already on the target is left alone
+  const base = mkdtempSync(join(tmpdir(), 'accent-review-'));
+  context.after(() => rmSync(base, { recursive: true, force: true }));
+  const entry = { hanji: '鹹粿', tl: 'kiâm-ké', headword: 'c1', accents: [], tags: [], place: '', meaning: '鹹', examples: [], note: '', provenance: '', contributor: 'octocat', contributor_id: 583231, display_name: '', submitted: '2026-11-25', editors: [] };
+  mkdirSync(join(base, 'entries', 'octocat'), { recursive: true });
+  writeFileSync(join(base, 'entries', 'octocat', 'c1.json'), serializeEntry(entry));
+  assert.deepEqual(writeJoin({ target: 'c2', files: ['entries/octocat/c1.json'] }, base), ['entries/octocat/c1.json']);
+  assert.equal(readFileSync(join(base, 'entries', 'octocat', 'c1.json'), 'utf8'), serializeEntry({ ...entry, headword: 'c2' }));
+  assert.deepEqual(writeJoin({ target: 'c2', files: ['entries/octocat/c1.json'] }, base), []);
 });
 
 test('home buildHome: the word-of-the-day pool', () => {

@@ -33,14 +33,17 @@ const byHash = (words) =>
 
 // rows: dist/search.json.
 export function buildHome(rows) {
-  // one card per community attestation (a word two people gave shows twice, each with its giver),
-  // newest first (same day: by Tâi-lô, so the build is stable), under the name the cards credit; a
-  // display name gets the grey picture (id null), as on the cards
-  const recent = rows
+  // one row per headword, as its card holds all its readings (鵝卵石 giâ / gô once): every community
+  // attestation, newest first (same day: by Tâi-lô, so the build is stable), and a headword's row
+  // takes its newest attestation's spelling, giver and date (under the name the cards credit; a
+  // display name gets the grey picture, id null), its readings newest first, the first meaning, and
+  // an older reading's Hanji when the newest has none
+  const attestations = rows
     .flatMap((row) =>
       row.attestations
         .filter((a) => !fromItaigi(a))
         .map((a) => ({
+          headword: row.headword ?? row.key,
           hanji: row.hanji,
           tl: row.tl,
           meaning: a.meaning,
@@ -49,8 +52,16 @@ export function buildHome(rows) {
           submitted: a.submitted,
         })),
     )
-    .sort((a, b) => compare(b.submitted, a.submitted) || compare(a.tl, b.tl) || compare(a.name, b.name))
-    .slice(0, HOME_RECENT);
+    .sort((a, b) => compare(b.submitted, a.submitted) || compare(a.tl, b.tl) || compare(a.name, b.name));
+  const byHeadword = new Map();
+  for (const { headword, tl, meaning, ...newest } of attestations) {
+    const word = byHeadword.get(headword) ?? { ...newest, tls: [], meaning: '' };
+    if (!word.tls.includes(tl)) word.tls.push(tl);
+    word.meaning ||= meaning;
+    word.hanji ||= newest.hanji;
+    byHeadword.set(headword, word);
+  }
+  const recent = [...byHeadword.values()].slice(0, HOME_RECENT);
 
   // a word of the day is all Hanji (its Tâi-lô goes under it), short enough for the card, and has a
   // site tag to show (in the site's tag order)
