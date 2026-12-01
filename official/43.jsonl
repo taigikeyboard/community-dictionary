@@ -12,6 +12,7 @@
 {"key":"4316d33b87f3f196","hanji":"強硬","tl":"kiông-ngī","headword":"d95ea1be03b5a0dc","sources":[{"source":"kautian","id":"7214"}],"accents":[],"tags":["性地"]}
 {"key":"4316f9e007378f4f","hanji":"樊","tl":"Huân","headword":"eb453e446e3cf58c","sources":[{"source":"kautian","id":"22041"}],"accents":[],"tags":[]}
 {"key":"4318983d5734bde3","hanji":"圖形","tl":"tôo-hîng","headword":"40b4119327d20832","sources":[{"source":"kautian","id":"22948"},{"source":"stti","id":"102124-1"}],"accents":[],"tags":["𨑨迌"]}
+{"key":"431ad30a52763cc8","hanji":"蔥線","tl":"tshong-suànn","headword":"e9b34dfda7b99f03","sources":[{"source":"kungge","id":"F3074"}],"accents":[],"tags":[]}
 {"key":"431cc9ffb2023e54","hanji":"亞軍","tl":"a-kun","headword":"fbea6f5c031dc985","sources":[{"source":"kautian","id":"25609"}],"accents":[],"tags":["人物","性地"]}
 {"key":"431d164d87677d4a","hanji":"裂開","tl":"li̍h--khui","headword":"184d064a8931f0ae","sources":[{"source":"kautian","id":"9016"}],"accents":[],"tags":[]}
 {"key":"431e80b3f32068e2","hanji":"塗球","tl":"thôo-kiû","headword":"2bb538af4e49d9fe","sources":[{"source":"stti","id":"100103-1"}],"accents":[],"tags":[]}
@@ -20,7 +21,7 @@
 {"key":"43213a54a1df17c2","hanji":"茉莉花","tl":"ba̍k-nī-hue","headword":"e7fa265dd39cdc38","sources":[{"source":"kautian","id":"5479"}],"accents":[],"tags":["植物"]}
 {"key":"4324916d930a6aec","hanji":"一齊","tl":"tsi̍t-tsê","headword":"6a3782c8d3a6fc23","sources":[{"source":"kautian","id":"17733"}],"accents":[],"tags":[]}
 {"key":"4324e97c1311c122","hanji":"拋魚","tl":"pha-hî","headword":"0998521f056f82f4","sources":[{"source":"kautian","id":"4096"}],"accents":[],"tags":["頭路"]}
-{"key":"43250859663a072c","hanji":"喙舌","tl":"tshuì-tsi̍h","headword":"e60f7e48877a32ba","sources":[{"source":"kautian","id":"8192"}],"accents":[],"tags":["身軀"]}
+{"key":"43250859663a072c","hanji":"喙舌","tl":"tshuì-tsi̍h","headword":"e60f7e48877a32ba","sources":[{"source":"kautian","id":"8192"},{"source":"kungge","id":"F5026"}],"accents":[],"tags":["身軀"]}
 {"key":"432514ce61738141","hanji":"還願","tl":"hîng-guān","headword":"881a922bfc64a8d3","sources":[{"source":"kautian","id":"28668"}],"accents":[],"tags":[]}
 {"key":"4327a526cfad6ff1","hanji":"武裝","tl":"bú-tsong","headword":"97d4a1af33f81f3f","sources":[{"source":"kautian","id":"24240"}],"accents":[],"tags":["性地"]}
 {"key":"432a2aa84ed6c508","hanji":"三角六尖","tl":"sann-kak-la̍k-tsiam","headword":"f21d6a3c39ecaf32","sources":[{"source":"kautian","id":"29278"}],"accents":[],"tags":[]}
@@ -134,6 +135,7 @@
 {"key":"43cbb53eeed94b02","hanji":"呔","tl":"thài","headword":"95a212a46d88589b","sources":[{"source":"kautian","id":"18305"}],"accents":[],"tags":[]}
 {"key":"43cbe5dcc1e42dce","hanji":"內湖區","tl":"Lāi-ôo-khu","headword":"55e0a3604c720ca6","sources":[{"source":"kautian","id":"20889"}],"accents":[],"tags":["地號名"]}
 {"key":"43cc21f3ab22a33e","hanji":"菜瓜摖","tl":"tshài-kue-tshè","headword":"18930dfc0e47fb1b","sources":[{"source":"kautian","id":"8942"}],"accents":[],"tags":["家私"]}
+{"key":"43d209890237a1ab","hanji":"薄仔瓦","tl":"po̍h-á-hiā","headword":"cccf8f7649c204ed","sources":[{"source":"kungge","id":"C3009"}],"accents":[],"tags":[]}
 {"key":"43d50a83daa49592","hanji":"魚類","tl":"hî-luī","headword":"3797544fcf009e07","sources":[{"source":"kautian","id":"26467"}],"accents":[],"tags":["動物"]}
 {"key":"43d5cdba9c58ad00","hanji":"靶心","tl":"pé-sim","headword":"039e63ce32b49513","sources":[{"source":"taigitv","id":"1315"}],"accents":[],"tags":["運動"]}
 {"key":"43d73a5c1af9faaa","hanji":"海岸地區","tl":"hái-gān tē-khu","headword":"5b87a9b7273c6142","sources":[{"source":"stti","id":"101418-1"}],"accents":[],"tags":[]}
@@ -160,10 +162,12 @@
 {"key":"43f13894d03480cf","hanji":"售","tl":"siū","headword":"5140a4991dc43771","sources":[{"source":"kautian","id":"15669"}],"accents":[],"tags":[]}
 {"key":"43f17b30d7c0fb46","hanji":"青春","tl":"tshing-tshun","headword":"88093ba8b8461c3c","sources":[{"source":"kautian","id":"4569"}],"accents":[],"tags":[]}
 {"key":"43f230f0e1b96b09","hanji":"捏","tl":"lia̍p","headword":"d79781e9bc21c47f","sources":[{"source":"kautian","id":"5995"}],"accents":[],"tags":["動作"]}
+{"key":"43f352c941a11dba","hanji":"iōng碗","tl":"iōng-uánn","headword":"39903955bfbb56d8","sources":[{"source":"kungge","id":"C3012"}],"accents":[],"tags":[]}
 {"key":"43f57eedb9c4ef79","hanji":"炭屎","tl":"thuànn-sái","headword":"c518c02a51bd7adf","sources":[{"source":"kautian","id":"5190"}],"accents":[],"tags":[]}
 {"key":"43f5dc94ffe10bb0","hanji":"議程","tl":"gī-tîng","headword":"e10e513543255bcf","sources":[{"source":"kautian","id":"24175"}],"accents":[],"tags":[]}
 {"key":"43f5dfc95862f7f7","hanji":"對立","tl":"tuì-li̍p","headword":"10efcf5570f5c505","sources":[{"source":"kautian","id":"10454"}],"accents":[],"tags":[]}
 {"key":"43f5e95c4db9b376","hanji":"奢","tl":"tshia","headword":"e284efa9d1f6d878","sources":[{"source":"kautian","id":"15688"}],"accents":[],"tags":[]}
+{"key":"43f63f1df22588fb","hanji":"臺灣赤楊","tl":"Tâi-uân-tshik-iông","headword":"879f587ea450b9ed","sources":[{"source":"kungge","id":"F3032"}],"accents":[],"tags":[]}
 {"key":"43f8dbd449db8c87","hanji":"膁肚","tl":"liám-tóo","headword":"ca21026affd2414a","sources":[{"source":"kautian","id":"10761"}],"accents":[],"tags":["食食"]}
 {"key":"43fa071b3459069c","hanji":"呸","tl":"phuì","headword":"ba9244bfa8514759","sources":[{"source":"kautian","id":"3689"}],"accents":[],"tags":["動作"]}
 {"key":"43fac43a8f259819","hanji":"話語","tl":"uē-gú","headword":"f6124d8d99ba241d","sources":[{"source":"kautian","id":"25298"}],"accents":[],"tags":["讀冊"]}

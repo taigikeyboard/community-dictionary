@@ -66,6 +66,7 @@
 {"key":"79620c0ea732b11c","hanji":"掠","tl":"lio̍k","headword":"a9d9ae0eef780e58","sources":[{"source":"kautian","id":"15747"}],"accents":[],"tags":[]}
 {"key":"796703329eb76e3e","hanji":"相爭","tl":"sann-tsenn","headword":"2a1e2e1ff6055b35","sources":[{"source":"kautian","id":"5252"}],"accents":[],"tags":["動作"]}
 {"key":"796734ca6d44eda5","hanji":"分組","tl":"hun-tsoo","headword":"bda518027fcc86f5","sources":[{"source":"kautian","id":"26026"}],"accents":[],"tags":["動作"]}
+{"key":"7968a747e0509721","hanji":"過轎","tl":"kuè-kiō","headword":"079a4aca594b2000","sources":[{"source":"kungge","id":"G4004"}],"accents":[],"tags":[]}
 {"key":"796b062d2119eca7","hanji":"扞數","tl":"huānn-siàu","headword":"8b36a14e89a03c6c","sources":[{"source":"kautian","id":"2556"}],"accents":[],"tags":["生理"]}
 {"key":"796b50a67d0427a4","hanji":"長期","tl":"tn̂g-kî","headword":"fd9d46200b775a9d","sources":[{"source":"kautian","id":"22181"}],"accents":[],"tags":["時間"]}
 {"key":"796d7e40eb925b51","hanji":"難產","tl":"lân-sán","headword":"87b438fcc5acd46e","sources":[{"source":"kautian","id":"28761"}],"accents":[],"tags":[]}
@@ -133,6 +134,7 @@
 {"key":"79d5352a0da98d3b","hanji":"另工","tl":"līng-kang","headword":"720be2da8b68298f","sources":[{"source":"kautian","id":"18004"}],"accents":[],"tags":["時間"]}
 {"key":"79d74c9e80122cf4","hanji":"擬定","tl":"gí-tīng","headword":"18bf4517ea460402","sources":[{"source":"kautian","id":"23993"}],"accents":[],"tags":["動作"]}
 {"key":"79d822780b63f5af","hanji":"捋頭毛","tl":"lua̍h thâu-mn̂g","headword":"3805e6a457f20416","sources":[{"source":"kautian","id":"6068"}],"accents":[],"tags":["家私","動作"]}
+{"key":"79d843f8083b4336","hanji":"牛角薰具組合","tl":"gû-kak hun-kū tsóo-hap","headword":"d3b16b68642ade03","sources":[{"source":"kungge","id":"O1185"}],"accents":[],"tags":[]}
 {"key":"79d9dd1198d259ea","hanji":"抽","tl":"thiu","headword":"50a90019b3700cdd","sources":[{"source":"kautian","id":"3944"}],"accents":[],"tags":["動作"]}
 {"key":"79da278c8d3340cb","hanji":"鼠","tl":"tshú","headword":"115965f3b9a89245","sources":[{"source":"kautian","id":"10356"}],"accents":["臺北偏泉腔","臺南混合腔","馬公偏泉腔"],"tags":["動物"]}
 {"key":"79dac013d16eacf0","hanji":"人格","tl":"jîn-keh","headword":"9e79c56c2a94baaf","sources":[{"source":"kautian","id":"129"}],"accents":[],"tags":["性地"]}

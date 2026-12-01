@@ -6,14 +6,18 @@
 {"key":"7c0a3e7f6ac9e258","hanji":"專利","tl":"tsuan-lī","headword":"d277d0e867503c26","sources":[{"source":"kautian","id":"23628"}],"accents":[],"tags":["社會"]}
 {"key":"7c1170db15abf4c7","hanji":"公族","tl":"kong-tso̍k","headword":"ea393a64da46aaab","sources":[{"source":"kautian","id":"28386"}],"accents":[],"tags":[]}
 {"key":"7c1584958039ab30","hanji":"公務員考試","tl":"kong-bū-uân khó-tshì","headword":"6b2292fbbbfc4f4a","sources":[{"source":"stti","id":"100238-2"}],"accents":[],"tags":[]}
+{"key":"7c16f508d7436d24","hanji":"飯攕仔","tl":"pn̄g-tshiám-á","headword":"97d4cfc50615f58f","sources":[{"source":"kungge","id":"B1030"}],"accents":[],"tags":[]}
 {"key":"7c1a51cc3cfc2002","hanji":"成績","tl":"sîng-tsik","headword":"6afb074e2124508e","sources":[{"source":"kautian","id":"2575"},{"source":"stti","id":"103336-1"}],"accents":[],"tags":["讀冊","形容"]}
 {"key":"7c1fcfd8334fd16e","hanji":"沿岸","tl":"iân-huānn","headword":"25f219a3dcb7e7af","sources":[{"source":"kautian","id":"25120"}],"accents":[],"tags":["自然"]}
 {"key":"7c1ffb5757ede063","hanji":"任職","tl":"jīm-tsit","headword":"2636c26a3778c5c0","sources":[{"source":"kautian","id":"23867"}],"accents":[],"tags":[]}
+{"key":"7c21355f1a405d09","hanji":"利利安","tl":"li-li-an","headword":"13efb97ad52dbbe9","sources":[{"source":"kungge","id":"F3078"}],"accents":[],"tags":[]}
 {"key":"7c2574e30181bafc","hanji":"鐵釘夾","tl":"thih-ting-ngeh","headword":"9746da26b33894df","sources":[{"source":"kautian","id":"20290"}],"accents":[],"tags":[]}
 {"key":"7c284c9cca0ce88f","hanji":"反種","tl":"huán-tsíng","headword":"e9b0fb26aca4e223","sources":[{"source":"kautian","id":"13907"}],"accents":[],"tags":[]}
 {"key":"7c2b2d218e243e8f","hanji":"搵水","tl":"ùn tsuí","headword":"46e07d471db34678","sources":[{"source":"kautian","id":"9502"}],"accents":[],"tags":["動作"]}
 {"key":"7c2bc83329ebbd29","hanji":"喑","tl":"ìnn","headword":"b6c1fcae75102d11","sources":[{"source":"kautian","id":"15944"}],"accents":[],"tags":[]}
+{"key":"7c2bcce75ac33777","hanji":"蒼布","tl":"tshong-pòo","headword":"2168561d6026277f","sources":[{"source":"kungge","id":"F3077"}],"accents":[],"tags":[]}
 {"key":"7c2d18e38520551f","hanji":"卡","tl":"khah","headword":"175af43cdd6c94d2","sources":[{"source":"kautian","id":"1390"}],"accents":[],"tags":["家私"]}
+{"key":"7c2d51ec37ed8b2f","hanji":"香港秤仔","tl":"Hiong-káng-tshìn-á","headword":"d2f5b60f1721b60f","sources":[{"source":"kungge","id":"M6023"}],"accents":[],"tags":["家私"]}
 {"key":"7c2f38ec48f8aaf7","hanji":"壁","tl":"piah","headword":"ca6b7544af194be1","sources":[{"source":"kautian","id":"11605"}],"accents":[],"tags":["厝宅"]}
 {"key":"7c30ace8220b785b","hanji":"文化創意產業","tl":"bûn-huà tshòng-ì sán-gia̍p","headword":"d30977c65bc690b9","sources":[{"source":"stti","id":"100320-1"}],"accents":[],"tags":[]}
 {"key":"7c3271e3cf38babc","hanji":"山尾溜","tl":"suann-bué-liu","headword":"9989e8adf0709132","sources":[{"source":"kautian","id":"318"}],"accents":[],"tags":["自然"]}
@@ -32,6 +36,7 @@
 {"key":"7c4692f12eeab1ae","hanji":"沖浴","tl":"tshiâng-i̍k","headword":"5569503341e85006","sources":[{"source":"stti","id":"104192-2"}],"accents":[],"tags":[]}
 {"key":"7c48ee864936897f","hanji":"角柱","tl":"kak-thiāu","headword":"2c89c3a8eab91d43","sources":[{"source":"stti","id":"100892-1"}],"accents":[],"tags":[]}
 {"key":"7c4aab7538aa31b1","hanji":"韌","tl":"jūn","headword":"3fbb12d90dda6bdf","sources":[{"source":"kautian","id":"9218"}],"accents":[],"tags":["形容"]}
+{"key":"7c4c566edc6395a9","hanji":"凹剾","tl":"nah-khau","headword":"fc76b70e5f5d0aa6","sources":[{"source":"kungge","id":"W2016"}],"accents":[],"tags":["家私"]}
 {"key":"7c4d4933c6e15759","hanji":"棧房","tl":"tsàn-pâng","headword":"8c7ff5b59b4e5fc7","sources":[{"source":"stti","id":"103890-3"}],"accents":[],"tags":[]}
 {"key":"7c525c673549548c","hanji":"報鳥鼠仔冤","tl":"pò-niáu-tshú-á-uan","headword":"eb81a47e93bdbfa2","sources":[{"source":"kautian","id":"14315"}],"accents":[],"tags":[]}
 {"key":"7c54ac3743249ce2","hanji":"摔技","tl":"siak-ki","headword":"374d4242574ea959","sources":[{"source":"taigitv","id":"1308"}],"accents":[],"tags":["運動"]}
@@ -77,6 +82,7 @@
 {"key":"7ca0105c4e58b84f","hanji":"碟仔","tl":"ti̍h-á","headword":"18193fe51709978e","sources":[{"source":"kautian","id":"10664"}],"accents":[],"tags":["家私"]}
 {"key":"7ca1f6c8c5b240c6","hanji":"重複","tl":"tiông-ho̍k","headword":"bc4e303d2a4b09b6","sources":[{"source":"kautian","id":"22596"}],"accents":[],"tags":["動作","形容"]}
 {"key":"7ca44c1ea3867fd2","hanji":"澎湖縣","tl":"Phînn-ôo-kuān","headword":"ca2c726376216ac8","sources":[{"source":"kautian","id":"21219"}],"accents":[],"tags":["地號名"]}
+{"key":"7ca59ae8913cd3fc","hanji":"捶篾仔","tl":"tuî-bi̍h-á","headword":"d257e16a3316bfc1","sources":[{"source":"kungge","id":"P4002"}],"accents":[],"tags":[]}
 {"key":"7ca67d3c8623ffdf","hanji":"遠距教學","tl":"uán-kī kàu-ha̍k","headword":"6a5b0cd3a37ff477","sources":[{"source":"stti","id":"104742-1"}],"accents":[],"tags":[]}
 {"key":"7ca6ef24669ab8dc","hanji":"三四拍","tl":"sam-sù-phik","headword":"03960eabda2de809","sources":[{"source":"stti","id":"100067-1"}],"accents":[],"tags":[]}
 {"key":"7caa3a127b245389","hanji":"歹竹出好筍，好竹出痀崙。","tl":"Pháinn tik tshut hó sún, hó tik tshut ku-lún.","headword":"805934127bf0b62a","sources":[{"source":"kautian","id":"26956"}],"accents":[],"tags":[]}
@@ -126,6 +132,7 @@
 {"key":"7cf18e6591f69754","hanji":"見真","tl":"kìnn-tsin","headword":"0320da582cc45899","sources":[{"source":"kautian","id":"29172"}],"accents":[],"tags":[]}
 {"key":"7cf1b89f0e299d28","hanji":"心甘情願","tl":"sim-kam-tsîng-guān","headword":"ef1490f470f408a5","sources":[{"source":"kautian","id":"17918"}],"accents":[],"tags":["心情"]}
 {"key":"7cf3c4c6053dfac8","hanji":"到今","tl":"kàu-tann","headword":"7d915c182fe543ca","sources":[{"source":"kautian","id":"3614"}],"accents":[],"tags":[]}
+{"key":"7cf3f846c300ae0a","hanji":"火鉗仔","tl":"hué-khînn-á","headword":"4f9575ab481ae49d","sources":[{"source":"kungge","id":"G2002"}],"accents":[],"tags":["家私"]}
 {"key":"7cf44b0e2adec93a","hanji":"銅鼎仔","tl":"tâng-tiánn-á","headword":"1f87177b43444ecf","sources":[{"source":"kautian","id":"29513"}],"accents":[],"tags":["家私"]}
 {"key":"7cf9ef31219800ea","hanji":"這號","tl":"tsit-hō","headword":"1bb3a5a69999bb30","sources":[{"source":"kautian","id":"27307"}],"accents":[],"tags":[]}
 {"key":"7cfafd0705ee1e7b","hanji":"瑜","tl":"jû","headword":"7d5b6010d53aabe3","sources":[{"source":"kautian","id":"16315"}],"accents":[],"tags":[]}

@@ -9,7 +9,7 @@
 {"key":"e90978f456484192","hanji":"幼稚園","tl":"iù-tī-hn̂g","headword":"400e0b3e6d95dba0","sources":[{"source":"kautian","id":"1791"}],"accents":[],"tags":["厝宅","讀冊"]}
 {"key":"e90b13fc6b1106b4","hanji":"新型","tl":"sin-hîng","headword":"c28eeaa564eec6be","sources":[{"source":"kautian","id":"25830"}],"accents":[],"tags":["形容"]}
 {"key":"e90bd178fbfd7f29","hanji":"起毛管","tl":"khí-môo-kńg","headword":"4118e5e0202b2e4a","sources":[{"source":"kautian","id":"18868"}],"accents":[],"tags":[]}
-{"key":"e90c2381630b273a","hanji":"割","tl":"kuah","headword":"abe9c4545e1cd19d","sources":[{"source":"kautian","id":"8156"}],"accents":[],"tags":["動作"]}
+{"key":"e90c2381630b273a","hanji":"割","tl":"kuah","headword":"abe9c4545e1cd19d","sources":[{"source":"kautian","id":"8156"},{"source":"kungge","id":"C4017"}],"accents":[],"tags":["動作"]}
 {"key":"e90deca272133a12","hanji":"雪花冰","tl":"seh-hue-ping","headword":"4866a04dcf0ea8af","sources":[{"source":"taigitv","id":"894"}],"accents":[],"tags":["食食"]}
 {"key":"e90eb188f43ff6ad","hanji":"慢慢","tl":"bān-bān","headword":"f3a1254a4b1f2c80","sources":[{"source":"kautian","id":"22425"}],"accents":[],"tags":["心情"]}
 {"key":"e911cbf9fa9384f1","hanji":"碗斗","tl":"uánn-táu","headword":"067d132500c66c39","sources":[{"source":"kautian","id":"9783"}],"accents":[],"tags":["家私"]}
@@ -31,6 +31,7 @@
 {"key":"e92fc3cdee6f17eb","hanji":"芭蕾","tl":"pa-lé","headword":"9b9b0da6d615fe5a","sources":[{"source":"kautian","id":"23071"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"e92ff933265b8c59","hanji":"扣","tl":"khàu","headword":"f6d5eb3d98d4c499","sources":[{"source":"kautian","id":"2432"}],"accents":[],"tags":["社會","動作"]}
 {"key":"e93008c77470af04","hanji":"豬流感","tl":"tu-liû-kám","headword":"5ec71e61e465e8d8","sources":[{"source":"taigitv","id":"117"}],"accents":[],"tags":["病疼","頭路"]}
+{"key":"e930c2360632a991","hanji":"紅寶石","tl":"âng-pó-tsio̍h","headword":"91783796defe926a","sources":[{"source":"kungge","id":"M3001"}],"accents":[],"tags":[]}
 {"key":"e932911b4b3284d5","hanji":"出外人","tl":"tshut-guā-lâng","headword":"89aba0ffd0bb8266","sources":[{"source":"kautian","id":"27384"}],"accents":[],"tags":[]}
 {"key":"e932a08e1a261344","hanji":"薄 tshì-sìr","tl":"po̍h tshì-sìr","headword":"6597f620ecaf6018","sources":[{"source":"taigitv","id":"850"}],"accents":[],"tags":["食食"]}
 {"key":"e932d4f0ca247b50","hanji":"造字方法","tl":"tsō-jī hong-huat","headword":"b31866fb56dd3b4c","sources":[{"source":"stti","id":"101720-1"}],"accents":[],"tags":[]}
@@ -100,6 +101,7 @@
 {"key":"e97c7264edbb4d8b","hanji":"發條","tl":"huat-tiâu","headword":"81980e787f11f28f","sources":[{"source":"kautian","id":"28682"}],"accents":[],"tags":["家私"]}
 {"key":"e97e4d7fda65bb76","hanji":"放帖仔","tl":"pàng-thiap-á","headword":"ba6852c217305f6e","sources":[{"source":"kautian","id":"4030"}],"accents":[],"tags":["宗教"]}
 {"key":"e97e9589021b6c2d","hanji":"讀取","tl":"tho̍k-tshí","headword":"49b0c23c4bf91bac","sources":[{"source":"taigitv","id":"1805"}],"accents":[],"tags":["科技"]}
+{"key":"e97e9b08b9a03ad2","hanji":"電動織鍊仔機","tl":"tiān-tōng tsit-liān-á-ki","headword":"da7f12aea6085ad3","sources":[{"source":"kungge","id":"M6025"}],"accents":[],"tags":["家私"]}
 {"key":"e97fb67e28618076","hanji":"鹿","tl":"lo̍k","headword":"f98e32cdba292032","sources":[{"source":"kautian","id":"8086"},{"source":"stti","id":"104311-1"}],"accents":[],"tags":["動物"]}
 {"key":"e97fc611f2ff6853","hanji":"摻","tl":"tshàm","headword":"e20dfe28c96bd6fe","sources":[{"source":"kautian","id":"10526"}],"accents":[],"tags":["動作"]}
 {"key":"e97fc8e84d7c4381","hanji":"循","tl":"sūn","headword":"540274b93712ab84","sources":[{"source":"kautian","id":"8325"}],"accents":[],"tags":["動作"]}
@@ -121,7 +123,7 @@
 {"key":"e9a587a84d00c7fc","hanji":"播放","tl":"pò-hòng","headword":"56815f19a6afd35a","sources":[{"source":"kautian","id":"22738"}],"accents":[],"tags":["科技"]}
 {"key":"e9a6d566837c46ee","hanji":"自在","tl":"tsū-tsāi","headword":"7ae842e0d2d491ea","sources":[{"source":"kautian","id":"2650"}],"accents":[],"tags":["心情"]}
 {"key":"e9a7e13d376ee6fa","hanji":"平日","tl":"pîng-ji̍t","headword":"a6e2483735b0c081","sources":[{"source":"kautian","id":"23281"}],"accents":[],"tags":["時間"]}
-{"key":"e9a8447ac496279f","hanji":"拗彎","tl":"áu-uan","headword":"b827f03d9d2d538d","sources":[{"source":"kautian","id":"4173"}],"accents":[],"tags":["動作"]}
+{"key":"e9a8447ac496279f","hanji":"拗彎","tl":"áu-uan","headword":"b827f03d9d2d538d","sources":[{"source":"kautian","id":"4173"},{"source":"kungge","id":"B4020"}],"accents":[],"tags":["動作"]}
 {"key":"e9a8bf9e19db3a16","hanji":"兄","tl":"hiann","headword":"8eb1e8d7bdabb7e8","sources":[{"source":"kautian","id":"1311"}],"accents":[],"tags":["親情"]}
 {"key":"e9abf7929eb7b909","hanji":"中埔鄉","tl":"Tiong-poo-hiong","headword":"ad95456445cb8911","sources":[{"source":"kautian","id":"21090"}],"accents":[],"tags":["地號名"]}
 {"key":"e9ae79a0ba3a638e","hanji":"藍光光碟","tl":"nâ-kng kong-tia̍p","headword":"dafc565da2f264ec","sources":[{"source":"taigitv","id":"1612"}],"accents":[],"tags":["科技"]}
@@ -129,7 +131,9 @@
 {"key":"e9b5a256f6cf2421","hanji":"寮仔","tl":"liâu-á","headword":"2670e730c0f34bca","sources":[{"source":"kautian","id":"11024"}],"accents":[],"tags":["厝宅"]}
 {"key":"e9b5b358c0b6172b","hanji":"才","tl":"tshâi","headword":"776a98450beeb23e","sources":[{"source":"kautian","id":"208"}],"accents":[],"tags":["形容"]}
 {"key":"e9b8156c38e4a8a1","hanji":"夢境","tl":"bāng-kíng","headword":"55abd2548de9dfe6","sources":[{"source":"kautian","id":"24341"}],"accents":[],"tags":["心情"]}
+{"key":"e9b86a52165e289f","hanji":"八獅座","tl":"pat-sai-tsō","headword":"3e8aa8a8e52c32eb","sources":[{"source":"kungge","id":"O5034"}],"accents":[],"tags":[]}
 {"key":"e9b8d0e090eff363","hanji":"米糕𣻸","tl":"bí-ko-siûnn","headword":"98c87e56cbe5f0ce","sources":[{"source":"kautian","id":"2796"}],"accents":[],"tags":["親情"]}
+{"key":"e9b9390836b81b0d","hanji":"文轎","tl":"bûn-kiō","headword":"bdb9aaee6742d747","sources":[{"source":"kungge","id":"W1002"}],"accents":[],"tags":[]}
 {"key":"e9bb6d428ab1b0f3","hanji":"譬如","tl":"phì-jû","headword":"2202c136c8f6cc48","sources":[{"source":"kautian","id":"22432"}],"accents":[],"tags":["動作"]}
 {"key":"e9bb7e6e2634acc3","hanji":"加薦仔","tl":"ka-tsù-á","headword":"445f19327f27b591","sources":[{"source":"kautian","id":"1619"}],"accents":[],"tags":["家私"]}
 {"key":"e9bbaa2fca2a0e6a","hanji":"選情","tl":"suán-tsîng","headword":"f94f5e03c9874ab7","sources":[{"source":"kautian","id":"24646"}],"accents":[],"tags":["社會"]}

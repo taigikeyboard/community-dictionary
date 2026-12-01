@@ -57,8 +57,10 @@
 {"key":"bd439fd9efe52f39","hanji":"死炸","tl":"sí-tsuànn","headword":"ae75a3e191a0e27c","sources":[{"source":"kautian","id":"29897"}],"accents":[],"tags":["動作"]}
 {"key":"bd4412fb718d9af4","hanji":"鞋","tl":"hâi","headword":"4f3cd49623d4063a","sources":[{"source":"kautian","id":"16866"}],"accents":[],"tags":[]}
 {"key":"bd4604a3ddf00690","hanji":"太太","tl":"thài-thài","headword":"139c13ee246f82ec","sources":[{"source":"kautian","id":"849"}],"accents":[],"tags":["親情"]}
+{"key":"bd49098a5ff40547","hanji":"湯匙","tl":"thng-sî","headword":"1f0e1c7ee2d4aea1","sources":[{"source":"kungge","id":"B1010"}],"accents":[],"tags":[]}
 {"key":"bd4a6125142ae280","hanji":"重建","tl":"tiông-kiàn","headword":"a87b8dc60416b740","sources":[{"source":"kautian","id":"24077"}],"accents":[],"tags":[]}
 {"key":"bd4b39de56cddf71","hanji":"吟詩","tl":"gîm-si","headword":"aeaa48db4b18368c","sources":[{"source":"kautian","id":"26801"}],"accents":[],"tags":["𨑨迌"]}
+{"key":"bd4b8e7a1cce320d","hanji":"茶米黜仔","tl":"tê-bí-thuh-á","headword":"df0a591c90728e39","sources":[{"source":"kungge","id":"B1026"}],"accents":[],"tags":[]}
 {"key":"bd4bc9503c2a4cdf","hanji":"陰謀","tl":"im-bôo","headword":"5206a5b726b77e6e","sources":[{"source":"kautian","id":"8076"}],"accents":[],"tags":["心情"]}
 {"key":"bd4d7a738b37afc6","hanji":"日產","tl":"Li̍t-sán","headword":"479eeef04e3e8233","sources":[{"source":"kautian","id":"23568"}],"accents":[],"tags":[]}
 {"key":"bd506bb4e8d7b3a0","hanji":"鮑魚","tl":"pau-hî","headword":"8fdc3489cf3ea852","sources":[{"source":"kautian","id":"12109"}],"accents":[],"tags":["病疼","食食","動物"]}
@@ -97,6 +99,7 @@
 {"key":"bda1ba4691c88590","hanji":"拚死","tl":"piànn-sí","headword":"c3e79c1e33b0ee12","sources":[{"source":"kautian","id":"29895"}],"accents":[],"tags":[]}
 {"key":"bda337d9de86770b","hanji":"尾局","tl":"bué-kio̍k","headword":"7601f42b13a0501a","sources":[{"source":"stti","id":"103454-2"}],"accents":[],"tags":[]}
 {"key":"bda565a89e9ae68b","hanji":"耳屎","tl":"hī-sái","headword":"a61105fd26a301f9","sources":[{"source":"kautian","id":"2690"}],"accents":[],"tags":["病疼"]}
+{"key":"bda68fae9e1e17e4","hanji":"南投瓷的批筒","tl":"Lâm-tâu-huî--ê phue-tâng","headword":"c432ac6ebeaaa0c5","sources":[{"source":"kungge","id":"O1141"}],"accents":[],"tags":[]}
 {"key":"bda8178b2d06731d","hanji":"用法","tl":"iōng-huat","headword":"adc63b04c4f00d3a","sources":[{"source":"kautian","id":"26094"}],"accents":[],"tags":[]}
 {"key":"bdaaa5304634e3a0","hanji":"應","tl":"ing","headword":"98ac22a6ba18a5fa","sources":[{"source":"kautian","id":"17075"}],"accents":[],"tags":[]}
 {"key":"bdaf3de0204fb0e4","hanji":"爾","tl":"niā","headword":"d477b2935c9b9e8b","sources":[{"source":"kautian","id":"16547"}],"accents":[],"tags":[]}

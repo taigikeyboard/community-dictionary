@@ -81,6 +81,7 @@
 {"key":"f1882b91389d2a3f","hanji":"還稅於民","tl":"hîng-sè-î-bîn","headword":"301813b428ffa822","sources":[{"source":"taigitv","id":"241"}],"accents":[],"tags":["生理","社會"]}
 {"key":"f189709c2f6dd9cd","hanji":"捌","tl":"pat","headword":"5c48fd37649a5f29","sources":[{"source":"kautian","id":"5993"}],"accents":[],"tags":["動作"]}
 {"key":"f18acbfb16b9e818","hanji":"群","tl":"kûn","headword":"0e29fb8f10a30ce6","sources":[{"source":"kautian","id":"9815"}],"accents":[],"tags":["形容"]}
+{"key":"f18af0c99d4adc16","hanji":"粗剾","tl":"tshoo-khau","headword":"69de5bcd9341041b","sources":[{"source":"kungge","id":"W2012"}],"accents":[],"tags":["家私"]}
 {"key":"f18c44380a325e72","hanji":"抾錢","tl":"khioh-tsînn","headword":"aaffd801cfd619f6","sources":[{"source":"kautian","id":"4152"}],"accents":[],"tags":["生理"]}
 {"key":"f190e5df236de13b","hanji":"古老","tl":"kóo-ló","headword":"82c1e716ba4bdc23","sources":[{"source":"kautian","id":"22858"}],"accents":[],"tags":["時間"]}
 {"key":"f1920cd1f293dc45","hanji":"塌肚","tl":"lap-tóo","headword":"3439f800b1290920","sources":[{"source":"kautian","id":"29802"}],"accents":[],"tags":[]}
@@ -93,6 +94,7 @@
 {"key":"f1a54a8ee516c1fb","hanji":"童","tl":"tông","headword":"8cd19532e1241517","sources":[{"source":"kautian","id":"8775"}],"accents":[],"tags":[]}
 {"key":"f1a7a194f0d72f78","hanji":"太陽能","tl":"thài-iông-lîng","headword":"7a0b2c7afd9c6be5","sources":[{"source":"stti","id":"100296-1"}],"accents":[],"tags":[]}
 {"key":"f1a94321ca659a79","hanji":"霜仔","tl":"sng-á","headword":"aecb6329775d426c","sources":[{"source":"kautian","id":"27633"}],"accents":[],"tags":["食食"]}
+{"key":"f1aac1f72549c1ef","hanji":"水族","tl":"tsuí-tso̍k","headword":"a2cb4a78d99314df","sources":[{"source":"kungge","id":"C1034"}],"accents":[],"tags":[]}
 {"key":"f1ad3f66f1721c8c","hanji":"過宅","tl":"kè-the̍h","headword":"1532020fdcd289c5","sources":[{"source":"kautian","id":"28174"}],"accents":[],"tags":[]}
 {"key":"f1ae05175c666131","hanji":"囉","tl":"lô","headword":"72779869e8f28a34","sources":[{"source":"kautian","id":"17483"}],"accents":[],"tags":[]}
 {"key":"f1ae14ef36abfde6","hanji":"人工","tl":"lâng-kang","headword":"a2c62969f0d82df6","sources":[{"source":"kautian","id":"71"}],"accents":[],"tags":["頭路","生理"]}
@@ -113,7 +115,7 @@
 {"key":"f1c7502cda265ce0","hanji":"將","tl":"tsiong","headword":"c36ac1b993c7235f","sources":[{"source":"kautian","id":"7139"}],"accents":[],"tags":[]}
 {"key":"f1c91dfe5276ea73","hanji":"好喙","tl":"hó-tshuì","headword":"c1f3197d95f508c6","sources":[{"source":"kautian","id":"2369"}],"accents":[],"tags":["讀冊","性地"]}
 {"key":"f1cdb4e1b7c34fa3","hanji":"床鋪","tl":"tshn̂g-phoo","headword":"f6412ea32d2c5cad","sources":[{"source":"kautian","id":"26151"}],"accents":[],"tags":["家私"]}
-{"key":"f1cf487be5504fc9","hanji":"鑿空","tl":"tsha̍k-khang","headword":"afb3a415ca37e254","sources":[{"source":"kautian","id":"19719"}],"accents":[],"tags":[]}
+{"key":"f1cf487be5504fc9","hanji":"鑿空","tl":"tsha̍k-khang","headword":"afb3a415ca37e254","sources":[{"source":"kautian","id":"19719"},{"source":"kungge","id":"B4004"}],"accents":[],"tags":[]}
 {"key":"f1cfda84d1cd359b","hanji":"禮盒","tl":"lé-a̍p","headword":"a59e373704f937db","sources":[{"source":"kautian","id":"25943"}],"accents":[],"tags":["家私"]}
 {"key":"f1d2d24647f58aa1","hanji":"青恂恂","tl":"tshinn-sún-sún","headword":"9fc5b6a8c0f55e81","sources":[{"source":"kautian","id":"4568"}],"accents":[],"tags":["病疼","心情"]}
 {"key":"f1d5b9b0aa04b809","hanji":"手抱孩兒，才知爸母時。","tl":"Tshiú phō hâi-jî, tsiah tsai pē-bú sî.","headword":"26d7b8b20d7a22db","sources":[{"source":"kautian","id":"26952"}],"accents":[],"tags":[]}

@@ -43,7 +43,7 @@
 {"key":"fe3fa061d199fe01","hanji":"犀牛","tl":"sai-gû","headword":"5cc7439146bfcd36","sources":[{"source":"kautian","id":"8585"}],"accents":[],"tags":["動物"]}
 {"key":"fe4062cac3bdd6f7","hanji":"毛","tl":"môo","headword":"d70b323cc13b92c5","sources":[{"source":"kautian","id":"812"}],"accents":[],"tags":["動物","植物","親情"]}
 {"key":"fe41aa68b9b52e39","hanji":"的","tl":"tik","headword":"32f23a24663b9a56","sources":[{"source":"kautian","id":"15111"}],"accents":[],"tags":[]}
-{"key":"fe41c95d4e591064","hanji":"水管","tl":"tsuí-kóng","headword":"8e79fb61ba99e048","sources":[{"source":"kautian","id":"1134"}],"accents":[],"tags":["家私"]}
+{"key":"fe41c95d4e591064","hanji":"水管","tl":"tsuí-kóng","headword":"8e79fb61ba99e048","sources":[{"source":"kautian","id":"1134"},{"source":"kungge","id":"F2002"}],"accents":[],"tags":["家私"]}
 {"key":"fe437edf13bdfce4","hanji":"弟子","tl":"tē-tsú","headword":"9cc58937f584d472","sources":[{"source":"kautian","id":"3155"}],"accents":[],"tags":["親情","讀冊","宗教"]}
 {"key":"fe45115014cf83d3","hanji":"生鉎","tl":"senn-sian","headword":"874c793fc267a87d","sources":[{"source":"kautian","id":"1992"},{"source":"stti","id":"100579-1"}],"accents":[],"tags":["自然"]}
 {"key":"fe45be9ecb9bdc89","hanji":"缺陷","tl":"khuat-hām","headword":"d51696aee503a55e","sources":[{"source":"kautian","id":"24824"}],"accents":[],"tags":["性地","形容"]}
@@ -108,6 +108,8 @@
 {"key":"fea10d228aaf4330","hanji":"執死煞","tl":"tsip-sí-suah","headword":"854063a9bddea1db","sources":[{"source":"kautian","id":"29869"}],"accents":[],"tags":[]}
 {"key":"fea2b04f083854a9","hanji":"渡頭","tl":"tōo-thâu","headword":"745583ef2f7cf404","sources":[{"source":"kautian","id":"8542"}],"accents":[],"tags":["交通"]}
 {"key":"fea3ffda1de32904","hanji":"副刊","tl":"hù-khan","headword":"81aff47fd5c83869","sources":[{"source":"kautian","id":"26382"}],"accents":[],"tags":["家私"]}
+{"key":"fea4f6fd3bd155d4","hanji":"銅雕的祥獸","tl":"tâng-tiau ê siông-siù","headword":"16a4dd205d8fc6b1","sources":[{"source":"kungge","id":"O1193"}],"accents":[],"tags":[]}
+{"key":"fea68bddb65ae6f5","hanji":"戮空的","tl":"lak-khang--ê","headword":"2e3116150432b830","sources":[{"source":"kungge","id":"W6004"}],"accents":[],"tags":["家私"]}
 {"key":"fea751a4393e9fda","hanji":"毒素","tl":"to̍k-sòo","headword":"6a52a8f792be10ee","sources":[{"source":"kautian","id":"26248"}],"accents":[],"tags":["病疼","自然"]}
 {"key":"fea8bbbb29e4fb19","hanji":"批殼","tl":"phue-khak","headword":"9f7d3bbd55acbe0c","sources":[{"source":"kautian","id":"3252"},{"source":"stti","id":"101139-2"}],"accents":[],"tags":["科技"]}
 {"key":"feaa7038205e8961","hanji":"旨","tl":"tsí","headword":"d79a0416c40cdebf","sources":[{"source":"kautian","id":"14778"}],"accents":[],"tags":[]}

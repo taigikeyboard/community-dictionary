@@ -35,6 +35,7 @@
 {"key":"803c9f73ae90f165","hanji":"史前時代","tl":"Sú-tsiân Sî-tāi","headword":"2682b7d1a5218206","sources":[{"source":"stti","id":"100460-1"}],"accents":[],"tags":[]}
 {"key":"803f0307301d6d84","hanji":"比並","tl":"pí-phīng","headword":"33eb5bb48a63beb2","sources":[{"source":"kautian","id":"952"}],"accents":[],"tags":["讀冊","動作"]}
 {"key":"804031f46d539424","hanji":"煞心","tl":"sannh-sim","headword":"06f6bf9e4f3857a9","sources":[{"source":"kautian","id":"9696"}],"accents":[],"tags":["心情"]}
+{"key":"80416788939ddd9a","hanji":"龍罐","tl":"liông-kuàn","headword":"3f825f3f8533344e","sources":[{"source":"kungge","id":"O1116"}],"accents":[],"tags":[]}
 {"key":"8041cbf4762bfa79","hanji":"毋值","tl":"m̄-ta̍t","headword":"abd2f0fb92d020b8","sources":[{"source":"kautian","id":"1009"}],"accents":[],"tags":["形容"]}
 {"key":"80421475be2662cb","hanji":"經線","tl":"king-suànn","headword":"042501f650c2ef6c","sources":[{"source":"stti","id":"102028-1"}],"accents":[],"tags":[]}
 {"key":"80431d6cb17ad1fe","hanji":"孤兒","tl":"koo-lî","headword":"77beeaaaf31b340e","sources":[{"source":"kautian","id":"3836"}],"accents":[],"tags":[]}
@@ -89,6 +90,7 @@
 {"key":"808cd9e335fe2e47","hanji":"小心","tl":"sió-sim","headword":"75dade7c5bdeec05","sources":[{"source":"kautian","id":"260"}],"accents":[],"tags":["心情"]}
 {"key":"808d6803aefc61ca","hanji":"範圍","tl":"huān-uî","headword":"ae8baac4760b3ad8","sources":[{"source":"kautian","id":"11294"}],"accents":[],"tags":[]}
 {"key":"808d6939141adc8c","hanji":"考試","tl":"khó-tshì","headword":"2bb5ccaeee0d13ea","sources":[{"source":"kautian","id":"2763"},{"source":"stti","id":"100747-1"}],"accents":[],"tags":["讀冊"]}
+{"key":"808f90d77b6811b8","hanji":"鐵線","tl":"thih-suànn","headword":"aaaa8a60316b49c0","sources":[{"source":"kungge","id":"F3068"}],"accents":[],"tags":[]}
 {"key":"808fa02b5de9b17d","hanji":"排骨酥","tl":"pâi-kut-soo","headword":"85924fc258bfaa2b","sources":[{"source":"kautian","id":"7370"}],"accents":[],"tags":["食食"]}
 {"key":"8090086fd22e09c5","hanji":"醬菜","tl":"tsiùnn-tshài","headword":"550a3adff12571c0","sources":[{"source":"kautian","id":"12710"}],"accents":[],"tags":["食食"]}
 {"key":"809012fe46865805","hanji":"輕輕鬆鬆","tl":"khin-khin-sang-sang","headword":"0fbd173ca55f8ac5","sources":[{"source":"kautian","id":"24915"}],"accents":[],"tags":["心情","性地","形容"]}
@@ -146,6 +148,8 @@
 {"key":"80e772fc2c17ed68","hanji":"河流","tl":"hô-liû","headword":"686484066214b706","sources":[{"source":"kautian","id":"24496"},{"source":"stti","id":"103614-1"}],"accents":[],"tags":["自然"]}
 {"key":"80e861655cf6b3f8","hanji":"海菜","tl":"hái-tshài","headword":"5d372ef4e7d5f656","sources":[{"source":"kautian","id":"6202"}],"accents":[],"tags":["植物"]}
 {"key":"80ea04000f481746","hanji":"賴賴行","tl":"luā-luā-kiânn","headword":"a1d039cc9c6176bd","sources":[{"source":"kautian","id":"20257"}],"accents":[],"tags":[]}
+{"key":"80ea1036e33a26a9","hanji":"閘榫","tl":"tsa̍h -sún","headword":"444dde59714ae21e","sources":[{"source":"kungge","id":"B5007"}],"accents":[],"tags":[]}
+{"key":"80ea87ee1199b42a","hanji":"火鍋爐","tl":"hué-ko-lôo","headword":"f8ff8df64535e9ed","sources":[{"source":"kungge","id":"O1120"}],"accents":[],"tags":[]}
 {"key":"80eacf2808e98cbc","hanji":"指事符號","tl":"tsí-sū hû-hō","headword":"39b8e7975f120b78","sources":[{"source":"stti","id":"101179-1"}],"accents":[],"tags":[]}
 {"key":"80eae1c53e3df3b2","hanji":"組頭","tl":"tsoo-thâu","headword":"79cf395fa9db49f3","sources":[{"source":"kautian","id":"7775"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"80ebae92bac1d613","hanji":"複審","tl":"ho̍k-sím","headword":"2c0d96015fcc03b6","sources":[{"source":"kautian","id":"28670"}],"accents":[],"tags":["動作"]}

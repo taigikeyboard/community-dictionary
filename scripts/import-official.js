@@ -8,7 +8,7 @@ import { parseArgs } from 'node:util';
 import { cleanText, entryKey, issueText, readingIssues } from '../lib/entry.js';
 import { OFFICIAL_ACCENTS, OFFICIAL_DIR, officialHeadword, serializeReading, shardPath, SOURCE_ORDER } from '../lib/official.js';
 import { parseCsv } from './import-batch.js';
-import { inTagOrder, kautianTags, taigitvTags } from './official-tags.js';
+import { inTagOrder, kautianTags, kunggeTags, taigitvTags } from './official-tags.js';
 
 // Writes the official snapshot (roadmap § Official base words) from the raw sources, laid out as
 // TaigiKeyboard's dictionary/sources/official: official/<hh>.jsonl, official/sources.json (input blob
@@ -20,12 +20,16 @@ import { inTagOrder, kautianTags, taigitvTags } from './official-tags.js';
 // --force accepts sheet row counts more than COUNT_TOLERANCE away from the last import's.
 
 // Inputs, relative to the sources directory: each source's raw file as published (maintainer
-// 2026-12-01: TaigiKeyboard's cleaned CSVs drop long words and rewrite spellings). taigitv's
-// scrape is named by its capture time, so it is found by pattern.
+// 2026-12-01: TaigiKeyboard's cleaned CSVs drop long words and rewrite spellings). The taigitv and
+// kungge scrapes are named by their capture time, so they are found by pattern.
+function scrapePath(dir, source) {
+  const raw = `${source}/data/raw`;
+  const scrapes = readdirSync(join(dir, raw)).filter((name) => /^scrape-.*\.json$/.test(name));
+  if (scrapes.length !== 1) throw new Error(`${raw}: expected one scrape-*.json, found ${scrapes.length}`);
+  return `${raw}/${scrapes[0]}`;
+}
 function inputPaths(dir) {
-  const scrapes = readdirSync(join(dir, 'taigitv/data/raw')).filter((name) => /^scrape-.*\.json$/.test(name));
-  if (scrapes.length !== 1) throw new Error(`taigitv/data/raw: expected one scrape-*.json, found ${scrapes.length}`);
-  return { kautian: 'kautian/data/raw/kautian.ods', taigitv: `taigitv/data/raw/${scrapes[0]}`, stti: 'stti/data/raw/stti.csv' };
+  return { kautian: 'kautian/data/raw/kautian.ods', taigitv: scrapePath(dir, 'taigitv'), stti: 'stti/data/raw/stti.csv', kungge: scrapePath(dir, 'kungge') };
 }
 const COUNT_TOLERANCE = 0.1;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -172,6 +176,47 @@ export function sttiReadings(rows) {
   return { readings, dropped };
 }
 
+// A Tâi-lô cell whose syllables offer alternatives (`siū-jī/lī`, 工藝詞庫) → one reading per
+// alternative; several such syllables pair by position (the first with the first). An empty
+// alternative (`siū-jī/`, `a / b`) or alternatives in unequal numbers → null.
+export function slashReadings(tl) {
+  const parts = tl.split(/([\s-]+)/);
+  const choices = parts.map((part) => part.split('/'));
+  const count = Math.max(...choices.map((c) => c.length));
+  const malformed = (c) => (c.length !== 1 && c.length !== count) || (c.length > 1 && c.some((alternative) => alternative.trim() === ''));
+  if (choices.some(malformed)) return null;
+  return Array.from({ length: count }, (_, i) => choices.map((c) => c[c.length === 1 ? 0 : i]).join(''));
+}
+
+// 工藝詞庫's scrape [{ entriesBaseId, taiwaneseCharacters, romanizationSystem, childTypeName, … }] →
+// candidate readings; the Mandarin name, note, audio and pictures stay out.
+export function kunggeReadings(words) {
+  const readings = [];
+  const dropped = [];
+  for (const word of words) {
+    const fields = [word?.entriesBaseId, word?.taiwaneseCharacters, word?.romanizationSystem, word?.childTypeName];
+    if (!fields.every((field) => typeof field === 'string')) {
+      throw new Error(`kungge: unexpected word ${JSON.stringify(word).slice(0, 200)}; the scrape layout changed`);
+    }
+    // a cell may list synonyms split by ；(熏吹；熏斗 / hun-tshue; hun-táu): each its own headword,
+    // id <entriesBaseId>-<n> as 學科術語's
+    const hanjis = word.taiwaneseCharacters.split(/[;；]/).map(cleanText);
+    const tlCells = word.romanizationSystem.split(/[;；]/).map(cleanText);
+    const base = { source: 'kungge', id: word.entriesBaseId, hanji: cleanText(word.taiwaneseCharacters), accents: [], tags: kunggeTags(word) };
+    if (hanjis.length !== tlCells.length) {
+      dropped.push({ ...base, tl: word.romanizationSystem, reason: 'kungge: Hanji and Tâi-lô list different numbers of words' });
+      continue;
+    }
+    hanjis.forEach((hanji, i) => {
+      const synonym = { ...base, hanji, ...(hanjis.length > 1 && { id: `${word.entriesBaseId}-${i + 1}` }) };
+      const tls = slashReadings(tlCells[i]);
+      if (tls) readings.push(...tls.map((tl) => ({ ...synonym, tl })));
+      else dropped.push({ ...synonym, tl: tlCells[i], reason: 'kungge: "/" alternatives do not pair' });
+    });
+  }
+  return { readings, dropped };
+}
+
 // IDs compare by their numbers: 9 before 10, 100083-2 before 100083-10
 const ids = new Intl.Collator('en', { numeric: true });
 // only 教典 candidates carry a `sheet` (詞目 0, 又唸作 1, 語音差異 2)
@@ -238,10 +283,12 @@ async function main() {
   const sheets = readOdsSheets(xml, KAUTIAN_SHEETS);
   const taigitvWords = JSON.parse(bytes.taigitv.toString('utf8'));
   const sttiRows = parseCsv(bytes.stti.toString('utf8'));
+  const kunggeWords = JSON.parse(bytes.kungge.toString('utf8'));
   const counts = {
     ...Object.fromEntries(KAUTIAN_SHEETS.map((name) => [`kautian ${name}`, sheets[name].length - 1])),
     taigitv: taigitvWords.length,
     stti: sttiRows.length - 1,
+    kungge: kunggeWords.length,
   };
 
   const statePath = join(OUT, 'sources.json');
@@ -253,9 +300,10 @@ async function main() {
 
   const kautian = kautianReadings(sheets);
   const stti = sttiReadings(sttiRows);
-  const merged = await mergeReadings([...kautian.readings, ...taigitvReadings(taigitvWords), ...stti.readings]);
+  const kungge = kunggeReadings(kunggeWords);
+  const merged = await mergeReadings([...kautian.readings, ...taigitvReadings(taigitvWords), ...stti.readings, ...kungge.readings]);
   const { readings } = merged;
-  const dropped = [...kautian.dropped, ...stti.dropped, ...merged.dropped];
+  const dropped = [...kautian.dropped, ...stti.dropped, ...kungge.dropped, ...merged.dropped];
 
   for (const name of readdirSync(OUT)) if (name.endsWith('.jsonl')) rmSync(join(OUT, name));
   const shards = Map.groupBy(readings, (r) => shardPath(r.key));

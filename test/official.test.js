@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { entryKey } from '../lib/entry.js';
 import { checkShard, findReading, officialHeadword, serializeReading, shardPath } from '../lib/official.js';
 import { checkOfficial } from '../scripts/check-tree.js';
-import { countErrors, gitBlobSha, kautianReadings, mergeReadings, pairWords, readOdsSheets, sttiReadings, taigitvReadings } from '../scripts/import-official.js';
+import { countErrors, gitBlobSha, kautianReadings, kunggeReadings, mergeReadings, pairWords, readOdsSheets, slashReadings, sttiReadings, taigitvReadings } from '../scripts/import-official.js';
 
 // Tests for the official snapshot: the importer's ODS reading and merge rules, and CI's shard check.
 
@@ -69,6 +69,40 @@ test('pairWords: synonyms take their syllables in order, extra readings stay wit
   assert.deepEqual(pairWords(['上下平分', 'N極'], ['siōng-hā', 'pîng-hun', 'N-ki̍k']), [[0, 'siōng-hā pîng-hun'], [1, 'N-ki̍k']]);
   assert.deepEqual(pairWords(['讀冊', '上學'], ['tha̍k-tsheh', 'tsiūnn-ha̍k', 'tsiūnn-o̍h']), [[0, 'tha̍k-tsheh'], [1, 'tsiūnn-ha̍k'], [1, 'tsiūnn-o̍h']]);
   assert.equal(pairWords(['受精卵', '有雄卵(家禽)'], ['siū-tsing-luán', 'ū-hîng-nn̄g']), null);
+});
+
+test('slashReadings: syllable alternatives pair by position', () => {
+  assert.deepEqual(slashReadings('siū-jī/lī'), ['siū-jī', 'siū-lī']);
+  assert.deepEqual(slashReadings('tik-pinn ê pin/pun-nn̂g-nâ-á'), ['tik-pinn ê pin-nn̂g-nâ-á', 'tik-pinn ê pun-nn̂g-nâ-á']);
+  assert.deepEqual(slashReadings('tshê/tshuê-ke/kue'), ['tshê-ke', 'tshuê-kue']);
+  assert.deepEqual(slashReadings('a/b/c-ke/kue'), null);
+  assert.deepEqual(slashReadings('siū-jī/'), null);
+  assert.deepEqual(slashReadings('a / b'), null);
+  assert.deepEqual(slashReadings('a--ê/e'), ['a--ê', 'a--e']);
+  assert.deepEqual(slashReadings('tshat-uánn'), ['tshat-uánn']);
+});
+
+test('kunggeReadings: Hanji and Tâi-lô of each word, tools tagged 家私', () => {
+  const word = (id, hanji, tl, childTypeName) => ({ entriesBaseId: id, chineseCharacters: '', taiwaneseCharacters: hanji, romanizationSystem: tl, memo: 'x', childTypeName });
+  const { readings, dropped } = kunggeReadings([
+    word('A1001', '漆碗', 'tshat-uánn', '品名'),
+    word('M1002', '壽字', 'siū-jī/lī', '工具'),
+    word('W1003', '甲', 'a/b/c-d/e', '技法'),
+    word('B1015', '熏吹；熏斗', 'hun-tshue; hun-táu', '工具'),
+    word('B1016', '甲；乙', 'kah', '品名'),
+  ]);
+  assert.deepEqual(readings.map(({ id, hanji, tl, tags }) => [id, hanji, tl, tags]), [
+    ['A1001', '漆碗', 'tshat-uánn', []],
+    ['M1002', '壽字', 'siū-jī', ['家私']],
+    ['M1002', '壽字', 'siū-lī', ['家私']],
+    ['B1015-1', '熏吹', 'hun-tshue', ['家私']],
+    ['B1015-2', '熏斗', 'hun-táu', ['家私']],
+  ]);
+  assert.deepEqual(dropped.map((d) => [d.id, d.reason]), [
+    ['W1003', 'kungge: "/" alternatives do not pair'],
+    ['B1016', 'kungge: Hanji and Tâi-lô list different numbers of words'],
+  ]);
+  assert.throws(() => kunggeReadings([{ entriesBaseId: 'A1' }]), /scrape layout changed/);
 });
 
 test('sttiReadings: one headword per word, one-word cells as written, the rest dropped', () => {
@@ -172,9 +206,9 @@ test('checkShard: wrong shard, order, forged headword, unknown source, foreign a
   assert.deepEqual((await checkShard(own, `${line({ headword: 'aaaaaaaaaaaaaaaa' })}\n`)).errors, [`${at}: headword: must be the first source's headword ID`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, tags: ['食食', '食食'] })}\n`)).errors, [`${at}: tags: distinct, in the site's order`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, tags: ['夜市仔'] })}\n`)).errors, [`${at}: tags: only the site's tags (site/tags.js)`]);
-  assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'itaigi', id: '1' }] })}\n`)).errors, [`${at}: sources: unknown source (known: kautian, taigitv, stti)`]);
+  assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'itaigi', id: '1' }] })}\n`)).errors, [`${at}: sources: unknown source (known: kautian, taigitv, stti, kungge)`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'kautian', id: 'javascript:x' }] })}\n`)).errors, [`${at}: sources: each must be { source, id } with an id of its source's shape`]);
-  assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'stti', id: '1-1' }, { source: 'kautian', id: '49' }] })}\n`)).errors, [`${at}: sources: distinct, in the order kautian, taigitv, stti`]);
+  assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'stti', id: '1-1' }, { source: 'kautian', id: '49' }] })}\n`)).errors, [`${at}: sources: distinct, in the order kautian, taigitv, stti, kungge`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, accents: ['臺北偏泉腔', '鹿港偏泉腔'] })}\n`)).errors, [`${at}: accents: distinct, in the dictionary's order`]);
   assert.deepEqual((await checkShard(own, `${JSON.stringify({ hanji: '八', key })}\n`)).errors, [`${at}: line: fields must be key, hanji, tl, headword, sources, accents, tags in that order (then otherAccents)`]);
   assert.deepEqual((await checkShard(own, `${line({ headword }).replace('{', '{ ')}\n`)).errors, [`${at}: line: not in canonical form`]);

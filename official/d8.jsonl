@@ -23,6 +23,7 @@
 {"key":"d82783eaa09f5b91","hanji":"酸甘甜","tl":"sng-lam-tinn","headword":"d0b6b90f5f4d53fe","sources":[{"source":"kautian","id":"10873"}],"accents":[],"tags":["形容"]}
 {"key":"d82b6e1665911fd4","hanji":"礦工","tl":"khòng-kang","headword":"849e3892617dd320","sources":[{"source":"kautian","id":"29605"}],"accents":[],"tags":[]}
 {"key":"d82c6898f9b0a1f6","hanji":"草鍥仔","tl":"tsháu-keh-á","headword":"1414098a79563874","sources":[{"source":"kautian","id":"6622"}],"accents":[],"tags":["頭路"]}
+{"key":"d82f6e05f169838d","hanji":"刮青","tl":"kueh-tshenn","headword":"f67a5f38ef82f8f8","sources":[{"source":"kungge","id":"B4008"}],"accents":[],"tags":[]}
 {"key":"d82ffcf88570187f","hanji":"包管","tl":"pau-kuán","headword":"745f3ae519182ac1","sources":[{"source":"kautian","id":"18047"}],"accents":[],"tags":["生理"]}
 {"key":"d83139d3eeecad0c","hanji":"廬山","tl":"Lôo-san","headword":"9d902a058e63a232","sources":[{"source":"kautian","id":"20582"}],"accents":[],"tags":["地號名"]}
 {"key":"d832b3cee48f1387","hanji":"平正","tl":"pênn-tsiànn","headword":"273e9cf1661ad72c","sources":[{"source":"kautian","id":"27345"}],"accents":[],"tags":["性地","形容"]}
@@ -40,7 +41,7 @@
 {"key":"d84510e7b71211eb","hanji":"盍會","tl":"khah ē","headword":"ef8905a8ac2369f0","sources":[{"source":"kautian","id":"19989"}],"accents":[],"tags":[]}
 {"key":"d84638f3cfe3f008","hanji":"假做","tl":"ké-tsuè","headword":"7b0fa4dadbc867e8","sources":[{"source":"kautian","id":"27388"}],"accents":[],"tags":["動作"]}
 {"key":"d84a726dfd3fdb83","hanji":"翕相館","tl":"hip-siòng-kuán","headword":"a281cd7ff95065f5","sources":[{"source":"kautian","id":"8915"}],"accents":[],"tags":["𨑨迌"]}
-{"key":"d84cab3543c9f2b3","hanji":"敲","tl":"khà","headword":"96ddacf6a7d146e7","sources":[{"source":"kautian","id":"10530"}],"accents":[],"tags":[]}
+{"key":"d84cab3543c9f2b3","hanji":"敲","tl":"khà","headword":"96ddacf6a7d146e7","sources":[{"source":"kautian","id":"10530"},{"source":"kungge","id":"S4003"}],"accents":[],"tags":[]}
 {"key":"d84dbc55b4083d15","hanji":"唱奏","tl":"tshiùnn-tsàu","headword":"ec78e192e5c24101","sources":[{"source":"stti","id":"104098-1"}],"accents":[],"tags":[]}
 {"key":"d84dd1137b0f951a","hanji":"家口","tl":"ke-kháu","headword":"58b59a309dcb2b88","sources":[{"source":"kautian","id":"29538"}],"accents":[],"tags":["社會"]}
 {"key":"d84f350487bcf35d","hanji":"bi-tá-bín","tl":"bi-tá-bín","headword":"3206dc1156cf9999","sources":[{"source":"kautian","id":"20384"},{"source":"stti","id":"104719-2"}],"accents":[],"tags":["外來語"]}
@@ -103,6 +104,7 @@
 {"key":"d8a8d682f134fe8e","hanji":"暖男","tl":"luán-lâm","headword":"ebff107f405cb1ee","sources":[{"source":"taigitv","id":"1631"}],"accents":[],"tags":[]}
 {"key":"d8aa15d55ca850df","hanji":"半立體","tl":"puànn-li̍p-thé","headword":"6a81e7566734f950","sources":[{"source":"stti","id":"100440-1"}],"accents":[],"tags":[]}
 {"key":"d8ab348f3f00bbb4","hanji":"批評","tl":"phue-phîng","headword":"3e961877809e977d","sources":[{"source":"kautian","id":"3255"}],"accents":[],"tags":["讀冊"]}
+{"key":"d8b1eb86086f815d","hanji":"古錢甲","tl":"kóo-tsînn-kah","headword":"1a5847b0f99d0412","sources":[{"source":"kungge","id":"O5016"}],"accents":[],"tags":[]}
 {"key":"d8b3c5eb62ca63e3","hanji":"車位","tl":"tshia-uī","headword":"619c23eba06bf3b9","sources":[{"source":"kautian","id":"24748"}],"accents":[],"tags":["交通"]}
 {"key":"d8b675e124d11823","hanji":"算會和","tl":"sǹg-ē-hô","headword":"7ddd305e6b5217d0","sources":[{"source":"kautian","id":"13805"}],"accents":[],"tags":[]}
 {"key":"d8b8529182f06784","hanji":"搧腹肚邊","tl":"siàn-pak-tóo-pinn","headword":"1de61f1cc7df35d8","sources":[{"source":"kautian","id":"29166"}],"accents":[],"tags":["動作"]}

@@ -30,7 +30,9 @@
 {"key":"6d2e65db579974ff","hanji":"語音","tl":"gí-im","headword":"88db34c5dc2e7613","sources":[{"source":"kautian","id":"24152"},{"source":"stti","id":"102269-1"}],"accents":[],"tags":["讀冊"]}
 {"key":"6d2ee546a34260ec","hanji":"吸鐵S極","tl":"khi̍p-tsio̍h S-ki̍k","headword":"629c4d32887e8038","sources":[{"source":"stti","id":"102200-2"}],"accents":[],"tags":[]}
 {"key":"6d2fca37e9776c60","hanji":"查埔人","tl":"tsa-poo-lâng","headword":"793a94f8026ec38e","sources":[{"source":"kautian","id":"5106"}],"accents":[],"tags":[]}
+{"key":"6d32545d49d4dbef","hanji":"絳衣","tl":"kàng-i","headword":"7ac1bf0598486687","sources":[{"source":"kungge","id":"F1018"}],"accents":[],"tags":[]}
 {"key":"6d32b13bfe0d75d5","hanji":"合理","tl":"ha̍p-lí","headword":"a69e6151c337300c","sources":[{"source":"kautian","id":"2213"}],"accents":[],"tags":["形容"]}
+{"key":"6d33770ea741a75e","hanji":"粉筒","tl":"hún-tâng","headword":"2cfcc1aa2ed515b9","sources":[{"source":"kungge","id":"A2002"}],"accents":[],"tags":["家私"]}
 {"key":"6d376e8ecd9c21ac","hanji":"嫌犯","tl":"hiâm-huān","headword":"6ed3e01b7895b7c1","sources":[{"source":"kautian","id":"23093"}],"accents":[],"tags":["社會"]}
 {"key":"6d3814d6698dfdc6","hanji":"伴唱","tl":"phuānn-tshiùnn","headword":"fbc35f41654d19cc","sources":[{"source":"kautian","id":"24732"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"6d39812626360170","hanji":"烏鶖目","tl":"oo-tshiu-ba̍k","headword":"91f34d6c707f9d63","sources":[{"source":"taigitv","id":"1421"}],"accents":[],"tags":["家私","形容"]}
@@ -52,6 +54,7 @@
 {"key":"6d5029038619cf58","hanji":"日中晝","tl":"li̍t-tiong-tàu","headword":"d314cf371dba1da3","sources":[{"source":"kautian","id":"27587"}],"accents":[],"tags":[]}
 {"key":"6d50c6e209767ae4","hanji":"錄音室","tl":"lo̍k-im-sik","headword":"999c1edddc469397","sources":[{"source":"kautian","id":"30067"}],"accents":[],"tags":["厝宅","𨑨迌"]}
 {"key":"6d51ca6c9612c4f3","hanji":"典","tl":"tián","headword":"69a6c74baaf1956f","sources":[{"source":"kautian","id":"3587"}],"accents":[],"tags":["社會"]}
+{"key":"6d537eb90d6646eb","hanji":"大葉楠仔","tl":"tuā-hio̍h-lâm-á","headword":"484a41c84e3b90e0","sources":[{"source":"kungge","id":"F3010"}],"accents":[],"tags":[]}
 {"key":"6d548066bf0fab57","hanji":"歹代","tl":"pháinn-tāi","headword":"28fc4c522f6b22c8","sources":[{"source":"kautian","id":"865"}],"accents":[],"tags":[]}
 {"key":"6d578e5d90571b27","hanji":"芽","tl":"gê","headword":"f8755dc7b7b773bd","sources":[{"source":"kautian","id":"4481"}],"accents":[],"tags":["植物"]}
 {"key":"6d5845aae56f3a45","hanji":"中獎","tl":"tiòng-tsióng","headword":"25d8c0c064d0ed14","sources":[{"source":"kautian","id":"20163"}],"accents":[],"tags":["動作"]}
@@ -131,5 +134,5 @@
 {"key":"6df288c56cf8b143","hanji":"衰尾道人","tl":"sue-bé-tō-lîn","headword":"acd2295be1dc70f2","sources":[{"source":"kautian","id":"6640"}],"accents":[],"tags":["性地"]}
 {"key":"6df396cbd649fffe","hanji":"先發 phit-tsiah","tl":"sian-huat phit-tsiah","headword":"3da421bfca517786","sources":[{"source":"taigitv","id":"1552"}],"accents":[],"tags":["運動"]}
 {"key":"6df3b54e5986e78b","hanji":"科員","tl":"kho-guân","headword":"9b0526767ca1bb4e","sources":[{"source":"kautian","id":"5337"}],"accents":[],"tags":["人物"]}
-{"key":"6dfaef2a9d0714dd","hanji":"涼椅","tl":"liâng-í","headword":"d1ce596ce349fce3","sources":[{"source":"kautian","id":"30048"}],"accents":[],"tags":["家私"]}
+{"key":"6dfaef2a9d0714dd","hanji":"涼椅","tl":"liâng-í","headword":"d1ce596ce349fce3","sources":[{"source":"kautian","id":"30048"},{"source":"kungge","id":"B1056-1"}],"accents":[],"tags":["家私"]}
 {"key":"6dfb6a520551f302","hanji":"如來佛祖","tl":"Jû-lâi-hu̍t-tsóo","headword":"1c11c316ed1676f3","sources":[{"source":"kautian","id":"2333"}],"accents":[],"tags":["宗教"]}

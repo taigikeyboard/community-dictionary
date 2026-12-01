@@ -1,5 +1,5 @@
 {"key":"4f00199aef19d57a","hanji":"商店","tl":"siong-tiàm","headword":"fba80f9e88f2dcfe","sources":[{"source":"kautian","id":"7039"},{"source":"stti","id":"104099-1"}],"accents":[],"tags":["厝宅","生理"]}
-{"key":"4f0158ca3753a3c0","hanji":"菜砧","tl":"tshài-tiam","headword":"567516e75a8c09b1","sources":[{"source":"kautian","id":"14349"}],"accents":[],"tags":[]}
+{"key":"4f0158ca3753a3c0","hanji":"菜砧","tl":"tshài-tiam","headword":"567516e75a8c09b1","sources":[{"source":"kautian","id":"14349"},{"source":"kungge","id":"B1048"}],"accents":[],"tags":[]}
 {"key":"4f022072bba1b51d","hanji":"刁難","tl":"thiau-lân","headword":"cacb99cbe20cca1d","sources":[{"source":"kautian","id":"159"}],"accents":[],"tags":["心情","性地"]}
 {"key":"4f026c72fd875afd","hanji":"𨑨迌物","tl":"thit-thô-mi̍h","headword":"8dbe7514bc80e636","sources":[{"source":"kautian","id":"13525"},{"source":"stti","id":"101038-2"}],"accents":[],"tags":["家私","𨑨迌"]}
 {"key":"4f03b8e02440dc16","hanji":"穿","tl":"tshuan","headword":"0c3b25a4c2f4dcc8","sources":[{"source":"kautian","id":"15333"}],"accents":[],"tags":[]}
@@ -41,6 +41,7 @@
 {"key":"4f3760c4a99ac020","hanji":"失明","tl":"sit-bîng","headword":"d4140e1f88bd7de7","sources":[{"source":"kautian","id":"1728"}],"accents":[],"tags":["病疼"]}
 {"key":"4f389b3ee907cc74","hanji":"孤跤跍","tl":"koo-kha-khû","headword":"1e6fffaff6f360a6","sources":[{"source":"taigitv","id":"1842"}],"accents":[],"tags":["運動"]}
 {"key":"4f38b9f938da4bd5","hanji":"區","tl":"khu","headword":"b99378c595ae7ddd","sources":[{"source":"kautian","id":"7010"}],"accents":[],"tags":["社會"]}
+{"key":"4f39048d3a9f81cd","hanji":"徛柱","tl":"khiā-thiāu","headword":"b30d9c25ada3382c","sources":[{"source":"kungge","id":"P4006"}],"accents":[],"tags":[]}
 {"key":"4f393c7de6408a9a","hanji":"龔","tl":"Kíng","headword":"cbe2f32b198a41bf","sources":[{"source":"kautian","id":"22097"}],"accents":[],"tags":[]}
 {"key":"4f3a0e1663cf8397","hanji":"測驗","tl":"tshik-giām","headword":"50d2a06250983f1e","sources":[{"source":"kautian","id":"8560"}],"accents":[],"tags":["讀冊"]}
 {"key":"4f3cd49669fe3812","hanji":"召鏡","tl":"tiàu-kiànn","headword":"52e4948049bfddae","sources":[{"source":"kautian","id":"1628"},{"source":"stti","id":"101621-1"}],"accents":[],"tags":["家私","自然","科技"]}
@@ -66,6 +67,7 @@
 {"key":"4f5ba2fea1c37839","hanji":"亞","tl":"a","headword":"c109ebc263b55d5a","sources":[{"source":"kautian","id":"14930"}],"accents":[],"tags":[]}
 {"key":"4f5d6af5fc94f0f0","hanji":"逐工","tl":"ta̍k-kang","headword":"c24c27b560b313d0","sources":[{"source":"kautian","id":"14301"}],"accents":[],"tags":[]}
 {"key":"4f5fae842118f2a2","hanji":"文光尺","tl":"bûn-kong-tshioh","headword":"cc7399ee4407f488","sources":[{"source":"kautian","id":"14120"}],"accents":[],"tags":[]}
+{"key":"4f63a7e6e1d9fec2","hanji":"戰甲人字甲","tl":"tsiàn-kah jîn-jī-kah","headword":"ad941191957c9f44","sources":[{"source":"kungge","id":"W5002"}],"accents":[],"tags":[]}
 {"key":"4f655e690cd152e9","hanji":"袂當","tl":"bē-tàng","headword":"962a22a4aa23a0b6","sources":[{"source":"kautian","id":"6656"}],"accents":[],"tags":["形容"]}
 {"key":"4f67eb78240c60aa","hanji":"執照","tl":"tsip-tsiàu","headword":"5367d8d0fb110f85","sources":[{"source":"kautian","id":"7118"}],"accents":[],"tags":[]}
 {"key":"4f682debdbdb4c7f","hanji":"甓","tl":"phia̍h","headword":"2295dab082a5b27c","sources":[{"source":"kautian","id":"12517"}],"accents":[],"tags":["厝宅"]}

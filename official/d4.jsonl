@@ -9,7 +9,7 @@
 {"key":"d40ceb6764c36869","hanji":"翕貼機","tl":"hip-tah-ki","headword":"d2a86be14e299712","sources":[{"source":"taigitv","id":"1661"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"d40d657d9c95529f","hanji":"駛","tl":"sái","headword":"144815e8f4ee21a2","sources":[{"source":"kautian","id":"11538"}],"accents":[],"tags":["交通"]}
 {"key":"d41017cb3efad7ec","hanji":"公共資源","tl":"kong-kiōng tsu-guân","headword":"d51b2bd0e66cc65e","sources":[{"source":"stti","id":"100226-1"}],"accents":[],"tags":[]}
-{"key":"d4130d4119892fc4","hanji":"疊","tl":"tha̍h","headword":"c5f8315501f08db9","sources":[{"source":"kautian","id":"13213"},{"source":"taigitv","id":"1380"}],"accents":[],"tags":["家私","形容"]}
+{"key":"d4130d4119892fc4","hanji":"疊","tl":"tha̍h","headword":"c5f8315501f08db9","sources":[{"source":"kautian","id":"13213"},{"source":"taigitv","id":"1380"},{"source":"kungge","id":"C4011"}],"accents":[],"tags":["家私","形容"]}
 {"key":"d41712980244a3ba","hanji":"後擴","tl":"āu-khok","headword":"49d0bd20a2298bf7","sources":[{"source":"kautian","id":"4973"}],"accents":[],"tags":["身軀"]}
 {"key":"d4188fd660af1d13","hanji":"梯形","tl":"thui-hîng","headword":"8a3f3fc7e42c75c2","sources":[{"source":"stti","id":"101626-1"}],"accents":[],"tags":[]}
 {"key":"d41d12ddcaee9523","hanji":"工地","tl":"kang-tē","headword":"c0d6eaab3312ba78","sources":[{"source":"kautian","id":"24677"}],"accents":[],"tags":[]}
@@ -55,7 +55,9 @@
 {"key":"d4697e711b277081","hanji":"小快板","tl":"sió-khuài-pán","headword":"c4f72e6e73b48e78","sources":[{"source":"stti","id":"101840-1"}],"accents":[],"tags":[]}
 {"key":"d46c43dce2dcdb5a","hanji":"總","tl":"tsáng","headword":"94b3ef3490831a79","sources":[{"source":"kautian","id":"12251"}],"accents":[],"tags":[]}
 {"key":"d46e9b7fc86b2ba2","hanji":"展開","tl":"thián-khui","headword":"8a30feb275ffccac","sources":[{"source":"kautian","id":"5929"}],"accents":[],"tags":["動作"]}
+{"key":"d4719a6f86af7285","hanji":"耐火磚","tl":"nāi-hué-tsng","headword":"63595ee8f8eca480","sources":[{"source":"kungge","id":"C6017"}],"accents":[],"tags":["家私"]}
 {"key":"d47239b00ca2a2c2","hanji":"之間","tl":"tsi-kan","headword":"f17ba785c95ca64d","sources":[{"source":"kautian","id":"22282"}],"accents":[],"tags":[]}
+{"key":"d474572617fafd08","hanji":"璇針","tl":"suān-tsiam","headword":"18a9237e2a933923","sources":[{"source":"kungge","id":"S2013"}],"accents":[],"tags":["家私"]}
 {"key":"d476112d9ac8f78c","hanji":"勻勻仔是","tl":"ûn-ûn-á-sī","headword":"1ec27191561bec72","sources":[{"source":"kautian","id":"17856"}],"accents":[],"tags":[]}
 {"key":"d478e894a7be5629","hanji":"火車站","tl":"hé-tshia-tsām","headword":"481a4a9772e398c5","sources":[{"source":"kautian","id":"1245"}],"accents":[],"tags":["交通"]}
 {"key":"d478fcdeccc567a4","hanji":"海蝕洞","tl":"hái-si̍t-tōng","headword":"d7f6bd40d976b485","sources":[{"source":"stti","id":"101429-1"}],"accents":[],"tags":[]}
@@ -119,6 +121,7 @@
 {"key":"d4e6696e81b16111","hanji":"扁擔","tl":"pín-tann","headword":"99bc7ef837b9448a","sources":[{"source":"kautian","id":"4969"}],"accents":[],"tags":["家私"]}
 {"key":"d4e7cabe1bb4a75d","hanji":"除權","tl":"tû-khuân","headword":"482d39dd94e90283","sources":[{"source":"kautian","id":"23623"}],"accents":[],"tags":["社會"]}
 {"key":"d4eacaaea27ccd4b","hanji":"簽到","tl":"tshiam-tò","headword":"94c9e201535a3f24","sources":[{"source":"kautian","id":"24389"}],"accents":[],"tags":["動作"]}
+{"key":"d4eb7f8fa46b094f","hanji":"批塗","tl":"phi-thôo","headword":"d34197d891a6ef52","sources":[{"source":"kungge","id":"B4001"}],"accents":[],"tags":[]}
 {"key":"d4eede0ca241c911","hanji":"ha̋ng-góo","tl":"ha̋ng-góo","headword":"5f96eaa8c73cf449","sources":[{"source":"kautian","id":"20405"}],"accents":[],"tags":["外來語"]}
 {"key":"d4f1cb7d433fba7e","hanji":"過路線","tl":"kuè-lōo-suànn","headword":"f5ab70593442e549","sources":[{"source":"kautian","id":"19363"}],"accents":[],"tags":[]}
 {"key":"d4f261268522e8ea","hanji":"腔口","tl":"khiunn-kháu","headword":"4e5611b443a15bbc","sources":[{"source":"kautian","id":"8906"}],"accents":[],"tags":["讀冊"]}

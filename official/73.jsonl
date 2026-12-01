@@ -36,10 +36,11 @@
 {"key":"734184a9bb990aca","hanji":"相姦","tl":"sio-kàn","headword":"53fb8a02a1a7a665","sources":[{"source":"kautian","id":"5255"}],"accents":[],"tags":["親情"]}
 {"key":"73433e9ebb6a5db5","hanji":"停滯性通貨膨脹","tl":"thîng-tù-sìng thong-hè-phòng-tiòng","headword":"cc86cb1a34aea458","sources":[{"source":"taigitv","id":"143"}],"accents":[],"tags":["生理","社會"]}
 {"key":"734657b08a0aa6b0","hanji":"愛人仔","tl":"ài-jîn-á","headword":"383aef0acf410487","sources":[{"source":"kautian","id":"9431"}],"accents":[],"tags":["親情"]}
-{"key":"7349b6266334d9b8","hanji":"phiàn-tsih","tl":"phiàn-tsih","headword":"e5e5dab804a38e41","sources":[{"source":"kautian","id":"20484"}],"accents":[],"tags":["外來語"]}
+{"key":"7349b6266334d9b8","hanji":"phiàn-tsih","tl":"phiàn-tsih","headword":"e5e5dab804a38e41","sources":[{"source":"kautian","id":"20484"},{"source":"kungge","id":"C2035-1"}],"accents":[],"tags":["家私","外來語"]}
 {"key":"734a851d9abb7f12","hanji":"後壁厝","tl":"Āu-piah-tshù","headword":"04f368b3e197c9d9","sources":[{"source":"kautian","id":"21669"}],"accents":[],"tags":["地號名"]}
 {"key":"734bedc125f0c4f0","hanji":"媽","tl":"má","headword":"99c25b9b290a9235","sources":[{"source":"kautian","id":"9406"}],"accents":[],"tags":[]}
 {"key":"734c8bb390c97db1","hanji":"欣","tl":"him","headword":"484de1078ea305ee","sources":[{"source":"kautian","id":"15081"}],"accents":[],"tags":[]}
+{"key":"734c997d55ab82cc","hanji":"松節油","tl":"siông-tsiat-iû","headword":"64ad23a46aa5be59","sources":[{"source":"kungge","id":"A3007"}],"accents":[],"tags":[]}
 {"key":"734cbf31a494d4d9","hanji":"閻王","tl":"Giâm-ông","headword":"63be3c16a8180956","sources":[{"source":"kautian","id":"26837"}],"accents":[],"tags":["宗教"]}
 {"key":"7351a872695e6b81","hanji":"匹","tl":"phit","headword":"b4a8e5f428851cde","sources":[{"source":"kautian","id":"773"}],"accents":[],"tags":["形容"]}
 {"key":"73522e4300d15595","hanji":"白血球","tl":"pe̍h-hueh-kiû","headword":"f7bcaeb8498580d4","sources":[{"source":"kautian","id":"28800"}],"accents":[],"tags":["身軀"]}
@@ -53,6 +54,7 @@
 {"key":"736071512cd94a7d","hanji":"鐵骨仔生","tl":"thih-kut-á-senn","headword":"bdbc2baa94a2d10f","sources":[{"source":"kautian","id":"13150"}],"accents":[],"tags":["身軀"]}
 {"key":"7360a0ad731237e2","hanji":"天地會","tl":"Thian-tī-huē","headword":"95415ce6df3be78f","sources":[{"source":"stti","id":"100276-1"}],"accents":[],"tags":[]}
 {"key":"7360fa5014ded4df","hanji":"鷺","tl":"lōo","headword":"1af74ef4b31fb88d","sources":[{"source":"kautian","id":"17545"}],"accents":[],"tags":[]}
+{"key":"736308e01d3b6d0d","hanji":"會當轉的拍空的工具","tl":"ē-tàng-tsuān ê phah-khang ê kang-kū","headword":"5e84d1368e8d418b","sources":[{"source":"kungge","id":"P2017"}],"accents":[],"tags":["家私"]}
 {"key":"736aa642e5db6017","hanji":"身體重塑","tl":"sin-thé tîng-sok","headword":"de1aa6870412b138","sources":[{"source":"taigitv","id":"1862"}],"accents":[],"tags":["運動"]}
 {"key":"736ba5ca706d3fb7","hanji":"摘要","tl":"tiah-iàu","headword":"0742c176e4475ac4","sources":[{"source":"kautian","id":"23967"},{"source":"stti","id":"104687-1"}],"accents":[],"tags":["形容"]}
 {"key":"736c8a8e5782f4ef","hanji":"還","tl":"hâinn","headword":"182b00b9dc4ab717","sources":[{"source":"kautian","id":"12411"}],"accents":[],"tags":[]}
@@ -138,6 +140,7 @@
 {"key":"73ecd7e534a8b466","hanji":"季節","tl":"kuì-tsueh","headword":"a8022f5d4aed083c","sources":[{"source":"kautian","id":"3855"}],"accents":[],"tags":["時間"]}
 {"key":"73ee6c7a29604ccf","hanji":"齪","tl":"tsak","headword":"d290ded320e7bbac","sources":[{"source":"kautian","id":"13255"}],"accents":[],"tags":[]}
 {"key":"73f22764fa3ab094","hanji":"滴管","tl":"tih-kńg","headword":"a9ecb4c2b18480bc","sources":[{"source":"stti","id":"102166-1"}],"accents":[],"tags":[]}
+{"key":"73f5c18ed5e5ad0f","hanji":"南極仙翁箸盒仔","tl":"lâm-ki̍k sian-ong tī-a̍p-á","headword":"d78e25f2b445bd67","sources":[{"source":"kungge","id":"O1202"}],"accents":[],"tags":[]}
 {"key":"73f8276e0facd674","hanji":"翱","tl":"kō","headword":"02d6a5b46905d11e","sources":[{"source":"kautian","id":"16962"}],"accents":[],"tags":[]}
 {"key":"73f85f506b5337fe","hanji":"順月","tl":"sūn-gue̍h","headword":"c8adda574c586654","sources":[{"source":"kautian","id":"9229"}],"accents":[],"tags":[]}
 {"key":"73fb6567219f08f6","hanji":"頗略仔","tl":"phó-lio̍k-á","headword":"505c8d3dd3aefeac","sources":[{"source":"kautian","id":"10933"}],"accents":[],"tags":["形容"]}

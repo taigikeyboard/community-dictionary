@@ -40,6 +40,7 @@
 {"key":"eb399b657faa3d0b","hanji":"百二","tl":"pah-lī","headword":"6f033e09764e4635","sources":[{"source":"kautian","id":"2610"}],"accents":[],"tags":["形容"]}
 {"key":"eb3df45b0b39558c","hanji":"街路","tl":"kue-lōo","headword":"391ee50c27bfe818","sources":[{"source":"kautian","id":"14063"}],"accents":[],"tags":[]}
 {"key":"eb4094d74f89ed15","hanji":"指點","tl":"tsí-tiám","headword":"1685e5fba255c247","sources":[{"source":"kautian","id":"5057"}],"accents":[],"tags":["性地"]}
+{"key":"eb41665e48fc1798","hanji":"栽喙鬚","tl":"tsai-tshuì-tshiu","headword":"f3f32d98c9695340","sources":[{"source":"kungge","id":"F5029"}],"accents":[],"tags":[]}
 {"key":"eb41f77b44e098f7","hanji":"美德","tl":"bí-tik","headword":"0e4782da7bc36a2f","sources":[{"source":"kautian","id":"5425"}],"accents":[],"tags":["性地"]}
 {"key":"eb424116d05dc378","hanji":"犒軍","tl":"khò-kun","headword":"5ca179fd67aeae07","sources":[{"source":"kautian","id":"27497"}],"accents":[],"tags":["社會"]}
 {"key":"eb42c7cd8ca1f5b1","hanji":"停","tl":"thîng","headword":"0a7fcde9d9522cac","sources":[{"source":"kautian","id":"6914"}],"accents":[],"tags":[]}
@@ -63,6 +64,7 @@
 {"key":"eb5397510c04e635","hanji":"福利社","tl":"hok-lī-siā","headword":"9f36a429c6b95d8a","sources":[{"source":"kautian","id":"26832"}],"accents":[],"tags":["讀冊"]}
 {"key":"eb53e8426fa4ecd7","hanji":"粉拭仔","tl":"hún-tshit-á","headword":"ea08fdbdd19e7eb1","sources":[{"source":"taigitv","id":"1401"}],"accents":[],"tags":["家私"]}
 {"key":"eb5462fa5d4828a6","hanji":"享有","tl":"hióng-iú","headword":"11910097fe068108","sources":[{"source":"kautian","id":"23727"}],"accents":[],"tags":[]}
+{"key":"eb55ddd2a73ecff7","hanji":"浮字","tl":"phok-lī","headword":"21c077d60c103298","sources":[{"source":"kungge","id":"O5042"}],"accents":[],"tags":[]}
 {"key":"eb56812f9c9cb009","hanji":"有閒","tl":"ū-îng","headword":"2b7ffcef9ed5fb0b","sources":[{"source":"kautian","id":"2534"}],"accents":[],"tags":[]}
 {"key":"eb56b12b745fada3","hanji":"人字淺拖","tl":"lîn-lī tshián-thua","headword":"01f7b0b029e6d5de","sources":[{"source":"taigitv","id":"44"}],"accents":[],"tags":["家私"]}
 {"key":"eb572d1ca11f342c","hanji":"馬公市","tl":"Má-king-tshī","headword":"b8985995d4d2e0e2","sources":[{"source":"kautian","id":"21220"}],"accents":[],"tags":["地號名"]}
@@ -160,7 +162,7 @@
 {"key":"ebd874424a3f780f","hanji":"爍爁","tl":"sih-nah","headword":"1360180aa941ad9c","sources":[{"source":"kautian","id":"12803"}],"accents":[],"tags":["自然"]}
 {"key":"ebd8fe46e6f67780","hanji":"成格","tl":"tshiânn-keh","headword":"8aad176d1a324f15","sources":[{"source":"kautian","id":"14009"}],"accents":[],"tags":[]}
 {"key":"ebdac5c324c6decb","hanji":"副標題","tl":"hù-phiau-tê","headword":"f1eabc5d8fb55388","sources":[{"source":"stti","id":"101538-1"}],"accents":[],"tags":[]}
-{"key":"ebdc1264a57d1d89","hanji":"扁擔","tl":"pún-tann","headword":"99bc7ef837b9448a","sources":[{"source":"kautian","id":"4969"}],"accents":[],"tags":["家私"]}
+{"key":"ebdc1264a57d1d89","hanji":"扁擔","tl":"pún-tann","headword":"99bc7ef837b9448a","sources":[{"source":"kautian","id":"4969"},{"source":"kungge","id":"B1041"}],"accents":[],"tags":["家私"]}
 {"key":"ebde29f7b945e37b","hanji":"尾溜","tl":"bué-liu","headword":"8a8f5e96a4ab0ec6","sources":[{"source":"kautian","id":"3115"},{"source":"stti","id":"103449-1"}],"accents":[],"tags":["身軀","動物","形容"]}
 {"key":"ebde99742eb31317","hanji":"獻紙","tl":"hiàn-tsuá","headword":"1b4883ca5313f574","sources":[{"source":"kautian","id":"19676"}],"accents":[],"tags":[]}
 {"key":"ebdeef08e3e81c5f","hanji":"一肩擔雞，雙頭啼。","tl":"Tsi̍t king tann ke, siang-thâu thî.","headword":"6929223c09ae756a","sources":[{"source":"kautian","id":"29614"}],"accents":[],"tags":[]}

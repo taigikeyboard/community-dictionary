@@ -37,6 +37,7 @@
 {"key":"4233d0a02ce3a338","hanji":"如意","tl":"lû-ì","headword":"8134fe698e28ab8b","sources":[{"source":"kautian","id":"24720"}],"accents":[],"tags":["心情"]}
 {"key":"4233fd70e7ec0940","hanji":"稻草人","tl":"tiū-tsháu-lâng","headword":"65b560e153544cb5","sources":[{"source":"kautian","id":"11263"}],"accents":[],"tags":["頭路"]}
 {"key":"4235782369724295","hanji":"製片","tl":"tsè-phìnn","headword":"e1a9c4d4dc1f98c2","sources":[{"source":"kautian","id":"24151"}],"accents":[],"tags":[]}
+{"key":"42375ba6960b9af5","hanji":"練塗機","tl":"liān-thôo-ki","headword":"f4380d3c5cc0b248","sources":[{"source":"kungge","id":"C6004"}],"accents":[],"tags":["家私"]}
 {"key":"423b63e15c0afb79","hanji":"擇","tl":"ti̍k","headword":"fd41bd0400d6551b","sources":[{"source":"kautian","id":"11643"}],"accents":[],"tags":["動作"]}
 {"key":"423d7a76b7ccea10","hanji":"濫","tl":"lām","headword":"dfcae913fd0af93a","sources":[{"source":"kautian","id":"12205"}],"accents":[],"tags":["動作"]}
 {"key":"423debe56f2b94cd","hanji":"廣播劇","tl":"kóng-pòo-kio̍k","headword":"a88c008097e60d51","sources":[{"source":"kautian","id":"11047"},{"source":"stti","id":"102315-1"}],"accents":[],"tags":["𨑨迌"]}
@@ -77,9 +78,12 @@
 {"key":"4278a24be4c76c4b","hanji":"鄉鎮","tl":"hiong-tìn","headword":"005212b2cce32020","sources":[{"source":"kautian","id":"9133"}],"accents":[],"tags":["厝宅","社會"]}
 {"key":"42794f2066ff43cc","hanji":"中","tl":"tìng","headword":"13218b0e698b3650","sources":[{"source":"kautian","id":"559"}],"accents":[],"tags":["動作"]}
 {"key":"427ad841073cbe8f","hanji":"大筆","tl":"tuā-pit","headword":"c2d641cd26ea6f34","sources":[{"source":"kautian","id":"25438"}],"accents":[],"tags":["形容"]}
+{"key":"427c1d081e35e809","hanji":"紙尺","tl":"tsuá-tshioh","headword":"0042b0afebcade69","sources":[{"source":"kungge","id":"F2011"}],"accents":[],"tags":["家私"]}
+{"key":"427d3a8ccc71855f","hanji":"魚鱗甲","tl":"hî-lân-kah","headword":"f440864ae0a50a9a","sources":[{"source":"kungge","id":"O5043"}],"accents":[],"tags":[]}
 {"key":"4283c6b0f6cb9891","hanji":"無人機","tl":"bô-lâng-ki","headword":"9569a788b991ec48","sources":[{"source":"taigitv","id":"41"}],"accents":[],"tags":["社會","科技"]}
 {"key":"428402e28924ddf9","hanji":"厚藻鹽","tl":"kāu-tsó-iâm","headword":"9c84a30863ea2c03","sources":[{"source":"taigitv","id":"1737"}],"accents":[],"tags":["食食"]}
 {"key":"428970eb991df283","hanji":"三不服","tl":"sam-put-ho̍k","headword":"b683f30a6a1e7c44","sources":[{"source":"kautian","id":"28217"}],"accents":[],"tags":["性地"]}
+{"key":"428ad3d11dc6bba4","hanji":"戕仔","tl":"tshiâng-á","headword":"04c113e70ca50be3","sources":[{"source":"kungge","id":"G2005"}],"accents":[],"tags":["家私"]}
 {"key":"428bb511499eb61f","hanji":"摳","tl":"kha̍unnh","headword":"4eefe139c28f8b8c","sources":[{"source":"kautian","id":"10522"}],"accents":[],"tags":["形容"]}
 {"key":"428bc859597c0651","hanji":"新劇","tl":"sin-kio̍k","headword":"7946144083b04dea","sources":[{"source":"kautian","id":"27475"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"428d9f82995f6dd7","hanji":"平埔族","tl":"Pênn-poo-tso̍k","headword":"881473372000ba34","sources":[{"source":"kautian","id":"28470"},{"source":"stti","id":"100510-1"}],"accents":[],"tags":["人物"]}
@@ -115,6 +119,7 @@
 {"key":"42b30b98f9e94bd3","hanji":"笑詼齣","tl":"tshiò-khue-tshut","headword":"3b9b2f5387ad096e","sources":[{"source":"kautian","id":"14226"}],"accents":[],"tags":[]}
 {"key":"42b3b9460d02b8f1","hanji":"做旱","tl":"tsuè-uānn","headword":"97d99385423ec724","sources":[{"source":"kautian","id":"20112"}],"accents":[],"tags":[]}
 {"key":"42b5f08e0377ea7f","hanji":"㾀","tl":"khiap","headword":"3912e031540d6849","sources":[{"source":"kautian","id":"13461"}],"accents":[],"tags":[]}
+{"key":"42b62211aeb249cc","hanji":"竹仔枕頭","tl":"tik-á-tsím-thâu","headword":"6249664870bd7631","sources":[{"source":"kungge","id":"B1044"}],"accents":[],"tags":[]}
 {"key":"42b830aca57c3434","hanji":"平面圖形","tl":"pênn-bīn tôo-hîng","headword":"fa7db2a9917b14e4","sources":[{"source":"stti","id":"100508-1"}],"accents":[],"tags":[]}
 {"key":"42b94daa9354a193","hanji":"聊聊仔是","tl":"liâu-liâu-á-sī","headword":"6283ca174d076b18","sources":[{"source":"kautian","id":"19028"}],"accents":[],"tags":[]}
 {"key":"42ba5b640006140c","hanji":"收工","tl":"siu-kang","headword":"fd18cef1f7251cb7","sources":[{"source":"kautian","id":"2456"}],"accents":[],"tags":[]}

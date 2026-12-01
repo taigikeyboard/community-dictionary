@@ -39,7 +39,7 @@
 {"key":"cd36fa8df42c941a","hanji":"袂見袂笑","tl":"buē-kiàn-buē-siàu","headword":"d2fac7cbb059d7f5","sources":[{"source":"kautian","id":"20099"}],"accents":[],"tags":[]}
 {"key":"cd3708008674bf0e","hanji":"代打","tl":"tāi-tánn","headword":"71cce84c712ffbbc","sources":[{"source":"taigitv","id":"2028"}],"accents":[],"tags":["運動"]}
 {"key":"cd390a651a5b32dd","hanji":"課","tl":"khè","headword":"6f53bebc8fae4de0","sources":[{"source":"kautian","id":"16827"}],"accents":["臺北偏泉腔","馬公偏泉腔"],"tags":[]}
-{"key":"cd3a0c69be78495f","hanji":"簽仔","tl":"tshiam-á","headword":"fa012a8b60daa166","sources":[{"source":"kautian","id":"12818"}],"accents":[],"tags":["家私"]}
+{"key":"cd3a0c69be78495f","hanji":"簽仔","tl":"tshiam-á","headword":"fa012a8b60daa166","sources":[{"source":"kautian","id":"12818"},{"source":"kungge","id":"C3002"}],"accents":[],"tags":["家私"]}
 {"key":"cd3cfc8c78d91dbd","hanji":"字勻","tl":"gī-ûn","headword":"55d5d887b770fd3f","sources":[{"source":"kautian","id":"14007"}],"accents":[],"tags":[]}
 {"key":"cd3ebf391ef27cd0","hanji":"爸母疼囝長流水，囝疼爸母樹尾風。","tl":"Pē-bú thiànn kiánn tn̂g lâu-tsuí, kiánn thiànn pē-bú tshiū-bué hong.","headword":"79fe812cb376c17f","sources":[{"source":"kautian","id":"27035"}],"accents":[],"tags":[]}
 {"key":"cd4084461ccd1481","hanji":"戇工","tl":"gōng-kang","headword":"4f76767d5723a455","sources":[{"source":"kautian","id":"13860"}],"accents":[],"tags":[]}
@@ -64,6 +64,7 @@
 {"key":"cd57105b30ee0abe","hanji":"卓溪鄉","tl":"Toh-khe-hiong","headword":"a4b6768a60452a1b","sources":[{"source":"kautian","id":"21218"}],"accents":[],"tags":["地號名"]}
 {"key":"cd57cd24050915f1","hanji":"表小弟","tl":"piáu-sió-tī","headword":"8e0b47135d895c09","sources":[{"source":"kautian","id":"4506"}],"accents":[],"tags":["親情"]}
 {"key":"cd58a29ec03f0303","hanji":"一軍","tl":"it-kun","headword":"570379da0e158b0c","sources":[{"source":"taigitv","id":"2052"}],"accents":[],"tags":["運動"]}
+{"key":"cd59d6a2f4247abc","hanji":"竹尺","tl":"tik-tshioh","headword":"010f9b74b77531eb","sources":[{"source":"kungge","id":"B2007"}],"accents":[],"tags":["家私"]}
 {"key":"cd5bfa55f1b7a747","hanji":"督學","tl":"tok-ha̍k","headword":"c1acce8f4538f92f","sources":[{"source":"kautian","id":"9764"}],"accents":[],"tags":["頭路","讀冊"]}
 {"key":"cd5f6c0cab59d352","hanji":"地理","tl":"tē-lí","headword":"3263e4119584ac1e","sources":[{"source":"kautian","id":"2363"}],"accents":[],"tags":["自然"]}
 {"key":"cd63afb87cb8875e","hanji":"巴士海峽","tl":"Pa-sū Hái-kiap","headword":"b4cc45739d9ef142","sources":[{"source":"stti","id":"100307-1"}],"accents":[],"tags":[]}
@@ -99,6 +100,7 @@
 {"key":"cd93ed21d0d73ea9","hanji":"好性地","tl":"hó-sìng-tuē","headword":"d25e6270189b1f78","sources":[{"source":"kautian","id":"2338"}],"accents":[],"tags":["性地"]}
 {"key":"cd9536b1935d93ef","hanji":"違規","tl":"uî-kui","headword":"93b33a8fa7109b07","sources":[{"source":"kautian","id":"22814"}],"accents":[],"tags":["形容"]}
 {"key":"cd962acfc34de434","hanji":"關鍵句","tl":"kuan-kiān-kù","headword":"7e4e4452572b0af7","sources":[{"source":"stti","id":"102606-1"}],"accents":[],"tags":[]}
+{"key":"cd9636fd3614c205","hanji":"偏廳關公的玻璃畫","tl":"phian-thiann Kuan-kong ê po-lê-uē","headword":"5b065581a9080016","sources":[{"source":"kungge","id":"O1117"}],"accents":[],"tags":[]}
 {"key":"cd964498daa6eae3","hanji":"供","tl":"king","headword":"67fde47a74f829fc","sources":[{"source":"kautian","id":"3531"}],"accents":[],"tags":["社會","動作"]}
 {"key":"cd9654e0e433af9c","hanji":"二結","tl":"Jī-kiat","headword":"a8d0c178c058f67d","sources":[{"source":"kautian","id":"20771"}],"accents":[],"tags":["地號名"]}
 {"key":"cd96e515b78dc16e","hanji":"三","tl":"sann","headword":"a0e6e1202791b3bc","sources":[{"source":"kautian","id":"163"}],"accents":[],"tags":["形容"]}
@@ -140,6 +142,7 @@
 {"key":"cdee7d22bb8e8526","hanji":"錫","tl":"sik","headword":"8fbb05c706beeac6","sources":[{"source":"kautian","id":"17020"}],"accents":[],"tags":[]}
 {"key":"cdefbbe25b2888c4","hanji":"雞胿仔","tl":"kue-kui-á","headword":"74249ff3288bb838","sources":[{"source":"kautian","id":"12699"}],"accents":[],"tags":["家私","𨑨迌"]}
 {"key":"cdf21d258ca2df0c","hanji":"慢性疾病","tl":"bān-sìng tsi̍t-pēnn","headword":"290c21796d29b140","sources":[{"source":"stti","id":"104683-1"}],"accents":[],"tags":[]}
+{"key":"cdf2c49b082c9167","hanji":"石膏碗","tl":"tsio̍h-ko-uánn","headword":"a1102046865e4f32","sources":[{"source":"kungge","id":"M2017"}],"accents":[],"tags":["家私"]}
 {"key":"cdf44190bbc6091b","hanji":"八里坌","tl":"Pat-lí-hun","headword":"d0f3bea8cabb3104","sources":[{"source":"kautian","id":"21544"}],"accents":[],"tags":["地號名"]}
 {"key":"cdf4fb532f3627d2","hanji":"馬拉松游泳","tl":"ma-lá-sóng iû-íng","headword":"4276177995cfbd8f","sources":[{"source":"taigitv","id":"1043"}],"accents":[],"tags":["運動"]}
 {"key":"cdf9eb5cc2964952","hanji":"綴會仔","tl":"tuè-huē-á","headword":"2e4a9db7815ca272","sources":[{"source":"kautian","id":"10773"}],"accents":[],"tags":["生理"]}

@@ -23,6 +23,7 @@
 {"key":"022debf6e92ed29d","hanji":"一壘審","tl":"it-luí-sím","headword":"e687bd895a18f22c","sources":[{"source":"taigitv","id":"2086"}],"accents":[],"tags":["運動"]}
 {"key":"022e7da29cbfdd43","hanji":"犯","tl":"huān","headword":"059ded8ed81a00b4","sources":[{"source":"kautian","id":"1834"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["性地","動作"]}
 {"key":"0230b9b655d74e40","hanji":"自認","tl":"tsū-līn","headword":"d003107eb96c0a36","sources":[{"source":"kautian","id":"24463"}],"accents":[],"tags":["心情"]}
+{"key":"0231cb8530eea4d8","hanji":"粗胚","tl":"tshoo-phue","headword":"04b62734ffe8dc9c","sources":[{"source":"kungge","id":"C4020"}],"accents":[],"tags":[]}
 {"key":"0233ef9e28990d19","hanji":"物配","tl":"mi̍h-phuè","headword":"35f71ebeda684238","sources":[{"source":"kautian","id":"4357"}],"accents":[],"tags":["食食"]}
 {"key":"0235367a80331d07","hanji":"虧損","tl":"khui-sún","headword":"16e50cdc733072bb","sources":[{"source":"kautian","id":"12363"}],"accents":[],"tags":["生理"]}
 {"key":"0237eafb9493e35d","hanji":"跳動","tl":"thiàu-tōng","headword":"516fe28b4db3922b","sources":[{"source":"kautian","id":"26573"}],"accents":[],"tags":["動作"]}
@@ -135,6 +136,7 @@
 {"key":"02dc139893203153","hanji":"中線","tl":"tiong-suànn","headword":"5412c0b5c78a815c","sources":[{"source":"taigitv","id":"1266"}],"accents":[],"tags":["運動"]}
 {"key":"02deab1ef2c42e13","hanji":"遮罩","tl":"jia-tàu","headword":"ecec47e5326ef588","sources":[{"source":"taigitv","id":"1923"}],"accents":[],"tags":["社會","科技"]}
 {"key":"02def4795620314d","hanji":"性格","tl":"sìng-keh","headword":"fad88a3c4d211e1b","sources":[{"source":"kautian","id":"3914"},{"source":"stti","id":"103586-1"}],"accents":[],"tags":["性地"]}
+{"key":"02e04d0b1239bc6c","hanji":"南投瓷的筆筒","tl":"Lâm-tâu-huî--ê pit-tâng","headword":"ba0ecccc8a142bda","sources":[{"source":"kungge","id":"O1147"}],"accents":[],"tags":[]}
 {"key":"02e249125abdf55e","hanji":"古典","tl":"kóo-tián","headword":"1c01563cdefa7d0c","sources":[{"source":"kautian","id":"23451"}],"accents":[],"tags":["性地","形容"]}
 {"key":"02e35d4edef81e60","hanji":"裕","tl":"jū","headword":"6a15010ec69f792d","sources":[{"source":"kautian","id":"16404"}],"accents":[],"tags":[]}
 {"key":"02e46c9818d81c7d","hanji":"餌","tl":"jī","headword":"981a41a25f54c450","sources":[{"source":"kautian","id":"10918"}],"accents":[],"tags":[]}

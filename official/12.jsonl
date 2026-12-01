@@ -49,6 +49,7 @@
 {"key":"1241c7643e1846d9","hanji":"傳輸","tl":"thuân-su","headword":"28371f3cf39149f5","sources":[{"source":"kautian","id":"22946"}],"accents":[],"tags":["交通"]}
 {"key":"124288766f67cb0a","hanji":"思","tl":"si","headword":"02d9dd0e56e7f7d5","sources":[{"source":"kautian","id":"15240"}],"accents":[],"tags":[]}
 {"key":"1245566599c2a473","hanji":"跋臭","tl":"pua̍h-tshàu","headword":"200d3554dd69ce00","sources":[{"source":"kautian","id":"28596"}],"accents":[],"tags":["心情"]}
+{"key":"124a98fe4a8d7f65","hanji":"木苧仔麻","tl":"bo̍k-tē-á-muâ","headword":"054aea6e9442b75c","sources":[{"source":"kungge","id":"F3018"}],"accents":[],"tags":[]}
 {"key":"124ff5592124e250","hanji":"完成","tl":"uân-sîng","headword":"c98a7b7eab06acf3","sources":[{"source":"kautian","id":"3080"}],"accents":[],"tags":["動作"]}
 {"key":"12535a23d2cbf91a","hanji":"貓面","tl":"niau-bīn","headword":"8580774196cdebd4","sources":[{"source":"kautian","id":"11927"}],"accents":[],"tags":["身軀"]}
 {"key":"1254ea97af1f6c8c","hanji":"水尺","tl":"tsuí-tshioh","headword":"1794dcf2da19fdf6","sources":[{"source":"kautian","id":"13936"}],"accents":[],"tags":[]}
@@ -96,9 +97,10 @@
 {"key":"128eb31323a93012","hanji":"糋路","tl":"tsìnn-lōo","headword":"4f2a4b41997925f8","sources":[{"source":"taigitv","id":"312"}],"accents":[],"tags":["食食"]}
 {"key":"128f136ddd472f6f","hanji":"oo-nè-sàng","tl":"oo-nè-sàng","headword":"42bb8372f4aa41f1","sources":[{"source":"kautian","id":"20476"}],"accents":[],"tags":["外來語"]}
 {"key":"128fa2293dff5913","hanji":"土生仔","tl":"thóo-sinn-á","headword":"406434140f341d64","sources":[{"source":"kautian","id":"28161"}],"accents":[],"tags":[]}
-{"key":"12918bffc3b2a898","hanji":"印花","tl":"ìn-hue","headword":"6b234f8e63e85d4d","sources":[{"source":"kautian","id":"24716"}],"accents":[],"tags":["家私"]}
+{"key":"12918bffc3b2a898","hanji":"印花","tl":"ìn-hue","headword":"6b234f8e63e85d4d","sources":[{"source":"kautian","id":"24716"},{"source":"kungge","id":"L4002"}],"accents":[],"tags":["家私"]}
 {"key":"12938a60a5b6898a","hanji":"指導","tl":"tsí-tō","headword":"fbad1865c9b52f65","sources":[{"source":"kautian","id":"5051"}],"accents":[],"tags":["讀冊","性地"]}
 {"key":"1296a8a1350ef377","hanji":"預","tl":"ū","headword":"0a0a393d9f8412fc","sources":[{"source":"kautian","id":"16451"}],"accents":["臺北偏泉腔","馬公偏泉腔"],"tags":[]}
+{"key":"1296a9e5128656cf","hanji":"鉛枋仔","tl":"iân-pang-á","headword":"f439a28f300ec767","sources":[{"source":"kungge","id":"M2045"}],"accents":[],"tags":["家私"]}
 {"key":"129978643a572380","hanji":"蓋","tl":"kah","headword":"5e9dd6c74fae4e90","sources":[{"source":"kautian","id":"10785"}],"accents":[],"tags":["動作"]}
 {"key":"129988209a72b7b1","hanji":"醬瓜","tl":"tsiùnn-kue","headword":"fc9f93cc234b8095","sources":[{"source":"kautian","id":"19641"}],"accents":[],"tags":[]}
 {"key":"129a8fa197391c7c","hanji":"剾風","tl":"khau-hong","headword":"c7a4de28824396cf","sources":[{"source":"kautian","id":"9323"}],"accents":[],"tags":["動作"]}
@@ -129,7 +131,7 @@
 {"key":"12cfcbda81099584","hanji":"漢草","tl":"hàn-tsháu","headword":"f60374704e87f30c","sources":[{"source":"kautian","id":"10626"}],"accents":[],"tags":["身軀"]}
 {"key":"12d143ea7f0d7064","hanji":"祀","tl":"sāi","headword":"1bceea33bcd4c083","sources":[{"source":"kautian","id":"15115"}],"accents":[],"tags":[]}
 {"key":"12d2cfcdd34a5beb","hanji":"特約","tl":"ti̍k-iok","headword":"190463006f3f0248","sources":[{"source":"kautian","id":"25697"}],"accents":[],"tags":[]}
-{"key":"12d457e6a5bc0b23","hanji":"頭手","tl":"thâu-tshiú","headword":"75df8e56275a004e","sources":[{"source":"kautian","id":"12040"}],"accents":[],"tags":["人物"]}
+{"key":"12d457e6a5bc0b23","hanji":"頭手","tl":"thâu-tshiú","headword":"75df8e56275a004e","sources":[{"source":"kautian","id":"12040"},{"source":"kungge","id":"S7001"}],"accents":[],"tags":["人物"]}
 {"key":"12d6b59803df245b","hanji":"雞牢","tl":"kue-tiâu","headword":"4d9ff0620144e95c","sources":[{"source":"kautian","id":"12684"}],"accents":[],"tags":["厝宅","頭路"]}
 {"key":"12d95187f87b3a30","hanji":"雯","tl":"bûn","headword":"fa5a2c289781377e","sources":[{"source":"kautian","id":"16210"}],"accents":[],"tags":[]}
 {"key":"12d9fb5bf54b9962","hanji":"起火","tl":"khí-hé","headword":"81adab423cdd1485","sources":[{"source":"kautian","id":"6694"}],"accents":[],"tags":["食食"]}

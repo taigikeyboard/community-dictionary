@@ -59,6 +59,7 @@
 {"key":"7b6a6307df22bb38","hanji":"贊","tl":"tsàn","headword":"0fcd07c60eab8ab6","sources":[{"source":"kautian","id":"17349"}],"accents":[],"tags":[]}
 {"key":"7b6d7d95d397cfa0","hanji":"除名","tl":"tû-miâ","headword":"b4a265d81558c41d","sources":[{"source":"kautian","id":"6818"}],"accents":[],"tags":[]}
 {"key":"7b705fab863e044e","hanji":"怨慼","tl":"uàn-tshueh","headword":"f401e7488f912c8c","sources":[{"source":"kautian","id":"4965"}],"accents":[],"tags":["心情"]}
+{"key":"7b715bdc4573c1d6","hanji":"摃空","tl":"kòng-khang","headword":"03915147f382c68b","sources":[{"source":"kungge","id":"L2004"}],"accents":[],"tags":["家私"]}
 {"key":"7b7397baab69fb59","hanji":"長男","tl":"tióng-lâm","headword":"c010ad8dde1da56a","sources":[{"source":"kautian","id":"4544"}],"accents":[],"tags":["親情"]}
 {"key":"7b74d69299b9ae3f","hanji":"試驗","tl":"tshì-giām","headword":"767e82a40508a0cd","sources":[{"source":"kautian","id":"10050"}],"accents":[],"tags":["讀冊"]}
 {"key":"7b75e4a359d1f2f3","hanji":"塊根","tl":"khuài-kin","headword":"b26d721a3f8d1f09","sources":[{"source":"stti","id":"104531-1"}],"accents":[],"tags":[]}
@@ -91,7 +92,7 @@
 {"key":"7b978644d54b0bd2","hanji":"名譽","tl":"miâ-ū","headword":"53b5c75dbec1df50","sources":[{"source":"kautian","id":"26109"}],"accents":[],"tags":["性地"]}
 {"key":"7b98c29f7d29bd10","hanji":"軸","tl":"ti̍k","headword":"6115c3aed490e321","sources":[{"source":"kautian","id":"16187"},{"source":"stti","id":"101888-1"}],"accents":[],"tags":[]}
 {"key":"7b9b06f40ce53155","hanji":"膏","tl":"kô","headword":"73bc0b4f22ddce78","sources":[{"source":"kautian","id":"16602"}],"accents":[],"tags":[]}
-{"key":"7b9e0b5bcb0ee786","hanji":"雞鵤仔車","tl":"ke-kak-á-tshia","headword":"7f5a6b6e32d27569","sources":[{"source":"kautian","id":"12685"}],"accents":[],"tags":["𨑨迌"]}
+{"key":"7b9e0b5bcb0ee786","hanji":"雞鵤仔車","tl":"ke-kak-á-tshia","headword":"7f5a6b6e32d27569","sources":[{"source":"kautian","id":"12685"},{"source":"kungge","id":"O1022"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"7b9e1b2fa5801c3d","hanji":"撚寶","tl":"lián-pó","headword":"8f2e0091f873484a","sources":[{"source":"kautian","id":"11093"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"7b9e4910b1925aad","hanji":"幼秀跤，好命底。","tl":"Iù-siù kha, hó-miā té.","headword":"120ff50be96215ad","sources":[{"source":"kautian","id":"26969"}],"accents":[],"tags":[]}
 {"key":"7ba0620cf05dbb35","hanji":"攄仔","tl":"lu-á","headword":"750db44578c83471","sources":[{"source":"kautian","id":"12489"}],"accents":[],"tags":["家私"]}
@@ -99,7 +100,7 @@
 {"key":"7ba1e74bc22a0059","hanji":"疑","tl":"gî","headword":"0dbf1cdeef8d4634","sources":[{"source":"kautian","id":"10648"}],"accents":[],"tags":["心情"]}
 {"key":"7ba4bb754fa67e9d","hanji":"濁口溪","tl":"Lô-kháu-khe","headword":"a6e21a122fa31e45","sources":[{"source":"kautian","id":"21465"}],"accents":[],"tags":["地號名"]}
 {"key":"7ba50c860c002b80","hanji":"燒杯","tl":"sio-pue","headword":"577f44d877d60b7e","sources":[{"source":"stti","id":"102469-1"}],"accents":[],"tags":[]}
-{"key":"7ba68380f7ceade5","hanji":"堆","tl":"tui","headword":"d28f8978e245119b","sources":[{"source":"kautian","id":"7078"}],"accents":[],"tags":["動作","形容"]}
+{"key":"7ba68380f7ceade5","hanji":"堆","tl":"tui","headword":"d28f8978e245119b","sources":[{"source":"kautian","id":"7078"},{"source":"kungge","id":"C4022"}],"accents":[],"tags":["動作","形容"]}
 {"key":"7ba707e7cc722ab5","hanji":"大學","tl":"tāi-ha̍k","headword":"6c4bbb511b8fdcd3","sources":[{"source":"kautian","id":"527"}],"accents":[],"tags":["讀冊"]}
 {"key":"7ba8add1444e5600","hanji":"下令","tl":"hā-līng","headword":"1d3b40c7f91f2867","sources":[{"source":"kautian","id":"25422"}],"accents":[],"tags":["動作"]}
 {"key":"7ba910535866ad77","hanji":"發","tl":"hua̍t","headword":"b3ce209a80b7758d","sources":[{"source":"kautian","id":"16095"}],"accents":[],"tags":[]}

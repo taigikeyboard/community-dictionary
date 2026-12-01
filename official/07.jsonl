@@ -67,6 +67,7 @@
 {"key":"075bc657d2d9c463","hanji":"目屎","tl":"ba̍k-sái","headword":"ec7d79106b631118","sources":[{"source":"kautian","id":"1918"}],"accents":[],"tags":["心情"]}
 {"key":"075c66d07f02cdd6","hanji":"凡間","tl":"hān-kan","headword":"6297d2342d38121e","sources":[{"source":"kautian","id":"17828"}],"accents":[],"tags":[]}
 {"key":"075c6aea40304375","hanji":"鋼鐵","tl":"kǹg-thih","headword":"3ceaffc21d86e5a2","sources":[{"source":"kautian","id":"11984"}],"accents":[],"tags":["自然"]}
+{"key":"075f20841c569f77","hanji":"竹編","tl":"tik-pinn","headword":"c1bda3f70b0630cb","sources":[{"source":"kungge","id":"B5005"}],"accents":[],"tags":[]}
 {"key":"075ff9bbda7e1072","hanji":"崗","tl":"kang","headword":"a0ff6392fcb5aa87","sources":[{"source":"kautian","id":"15706"}],"accents":[],"tags":[]}
 {"key":"07617dd6b09ac744","hanji":"弄龍","tl":"lāng-lîng","headword":"9b4afa5bf1dd369f","sources":[{"source":"kautian","id":"3192"},{"source":"stti","id":"104735-1"}],"accents":[],"tags":[]}
 {"key":"0761f70a4283653e","hanji":"孽","tl":"gia̍t","headword":"581923c18e7e44a2","sources":[{"source":"kautian","id":"17383"}],"accents":[],"tags":[]}
@@ -97,6 +98,7 @@
 {"key":"078e2c90274fbdcd","hanji":"戮銃術","tl":"lak-tshìng-su̍t","headword":"bb781d5cd1baf2e9","sources":[{"source":"taigitv","id":"224"}],"accents":[],"tags":["社會"]}
 {"key":"078ef2d38636ee2f","hanji":"大自然","tl":"tāi-tsū-jiân","headword":"815a97cd563ad40c","sources":[{"source":"kautian","id":"22824"},{"source":"stti","id":"100108-1"}],"accents":[],"tags":["自然"]}
 {"key":"078f2c26d9b3c806","hanji":"遠景","tl":"uán-kíng","headword":"f9ab4f9b23ef24cb","sources":[{"source":"kautian","id":"24917"}],"accents":[],"tags":["形容"]}
+{"key":"078fd573b4031ec8","hanji":"跨台","tl":"khuà-tâi","headword":"3648512e7b215b25","sources":[{"source":"kungge","id":"G6006"}],"accents":[],"tags":["家私"]}
 {"key":"07919f9cd3c62139","hanji":"瞪力","tl":"tìnn-la̍t","headword":"90e1b715ccfb3e24","sources":[{"source":"kautian","id":"12235"}],"accents":[],"tags":["動作"]}
 {"key":"0791fec9be3c1b5a","hanji":"午時","tl":"gōo-sî","headword":"bb4680846f2874dd","sources":[{"source":"kautian","id":"1017"}],"accents":[],"tags":["時間"]}
 {"key":"07922ac8e9d05065","hanji":"延燒","tl":"iân-sio","headword":"4b205450ff384151","sources":[{"source":"kautian","id":"26180"}],"accents":[],"tags":["動作"]}
@@ -114,6 +116,7 @@
 {"key":"07b89f59607269b2","hanji":"門跤口","tl":"mn̂g-kha-kháu","headword":"bd2866c9779c65ef","sources":[{"source":"kautian","id":"4627"}],"accents":[],"tags":["厝宅"]}
 {"key":"07ba6e0ff3be41be","hanji":"直角記號","tl":"ti̍t-kak kì-hō","headword":"a1fd93faf8c4993e","sources":[{"source":"stti","id":"103634-1"}],"accents":[],"tags":[]}
 {"key":"07bac5276cdbeb07","hanji":"伊斯蘭","tl":"I-su-lân","headword":"f15333d07e407148","sources":[{"source":"taigitv","id":"413"}],"accents":[],"tags":["宗教"]}
+{"key":"07bc8b2144fb725d","hanji":"竹編的防風的油燈","tl":"tik-pinn ê hông-hong ê iû-ting","headword":"d83561083533ac17","sources":[{"source":"kungge","id":"O1128"}],"accents":[],"tags":[]}
 {"key":"07be0bd914e03b72","hanji":"漚鹹菜","tl":"au-kiâm-tshài","headword":"cd54f3b3518ad535","sources":[{"source":"kautian","id":"10642"}],"accents":[],"tags":["動作"]}
 {"key":"07bea6fca919fa20","hanji":"種田","tl":"tsìng-tshân","headword":"628f7c644683537b","sources":[{"source":"kautian","id":"23809"}],"accents":[],"tags":["頭路"]}
 {"key":"07c14bf43e0766d4","hanji":"草字","tl":"tshó-jī","headword":"b5b2ee186a0eff38","sources":[{"source":"stti","id":"101482-2"}],"accents":[],"tags":[]}
@@ -139,6 +142,7 @@
 {"key":"07e76d148882d3c6","hanji":"幼齒","tl":"iù-khí","headword":"cc6ce1ef08d432f4","sources":[{"source":"kautian","id":"1808"}],"accents":[],"tags":["身軀","頭路","社會","性地"]}
 {"key":"07e81c81a54e2abd","hanji":"莧","tl":"hīng","headword":"1a815b35d702a93e","sources":[{"source":"kautian","id":"15866"}],"accents":["三峽偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":[]}
 {"key":"07eac8a312caa2fc","hanji":"檔案","tl":"tóng-àn","headword":"bd714a0897d36bb0","sources":[{"source":"kautian","id":"12196"}],"accents":[],"tags":["社會","科技"]}
+{"key":"07ebe00d9016d577","hanji":"補鐵仔的紹興甕仔","tl":"póo-thih-á ê siāu-hing-àng-á","headword":"65e74b99faab82e0","sources":[{"source":"kungge","id":"O1032"}],"accents":[],"tags":[]}
 {"key":"07ec9a426156e0f8","hanji":"水流屍","tl":"tsuí-lâu-si","headword":"e77e432eafe4c459","sources":[{"source":"taigitv","id":"446"}],"accents":[],"tags":["自然","社會"]}
 {"key":"07ed3a503eeffa81","hanji":"清洗","tl":"tshing-sué","headword":"c3649335d58f1f14","sources":[{"source":"kautian","id":"25754"}],"accents":[],"tags":["動作"]}
 {"key":"07ed7007ef0c7aac","hanji":"不而過","tl":"put-jî-kò","headword":"1a396078858c8319","sources":[{"source":"kautian","id":"655"}],"accents":[],"tags":[]}

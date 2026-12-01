@@ -46,9 +46,10 @@
 {"key":"d3522b49eb948fb1","hanji":"粗氣","tl":"tshoo-khì","headword":"1048fe4236595b4a","sources":[{"source":"kautian","id":"19019"}],"accents":[],"tags":[]}
 {"key":"d3530bc479c91d1e","hanji":"美人","tl":"bí-lîn","headword":"f474d0c3a2033f93","sources":[{"source":"kautian","id":"5379"}],"accents":[],"tags":[]}
 {"key":"d35629592a15f01d","hanji":"新同學","tl":"sin tâng-ha̍k","headword":"775d0b891459905c","sources":[{"source":"stti","id":"101984-1"}],"accents":[],"tags":[]}
+{"key":"d357235327e9be08","hanji":"鑢橋枋","tl":"lē-kiô-pang","headword":"f066571fd2f39239","sources":[{"source":"kungge","id":"M6014"}],"accents":[],"tags":["家私"]}
 {"key":"d3576ef8be5101d9","hanji":"厝尾頂","tl":"tshù-bé-tíng","headword":"f5a1dda6875fac95","sources":[{"source":"kautian","id":"14192"}],"accents":[],"tags":[]}
 {"key":"d35780ebf151183c","hanji":"土地開發","tl":"thóo-tē khai-huat","headword":"8a059aad2cad0736","sources":[{"source":"stti","id":"100100-1"}],"accents":[],"tags":[]}
-{"key":"d3579eb99dfa594f","hanji":"畫稿","tl":"uē-kó","headword":"17701c2a5402010d","sources":[{"source":"kautian","id":"28968"}],"accents":[],"tags":["家私","𨑨迌"]}
+{"key":"d3579eb99dfa594f","hanji":"畫稿","tl":"uē-kó","headword":"17701c2a5402010d","sources":[{"source":"kautian","id":"28968"},{"source":"kungge","id":"C4012"}],"accents":[],"tags":["家私","𨑨迌"]}
 {"key":"d359944e1a29283d","hanji":"功勞","tl":"kong-lô","headword":"cc5db5485e9daff2","sources":[{"source":"kautian","id":"1545"}],"accents":[],"tags":[]}
 {"key":"d359c6fe60d76509","hanji":"求才","tl":"kiû-tsâi","headword":"562d6f57f19a5970","sources":[{"source":"kautian","id":"28769"}],"accents":[],"tags":[]}
 {"key":"d359e114d51144cd","hanji":"洗喙","tl":"sué-tshuì","headword":"d59deba685de1e3d","sources":[{"source":"kautian","id":"5155"}],"accents":[],"tags":["病疼","家私"]}
@@ -68,7 +69,7 @@
 {"key":"d36753ccd9b8f18a","hanji":"老步定","tl":"lāu-pōo-tiānn","headword":"f5dd8bfa214183fe","sources":[{"source":"kautian","id":"2661"}],"accents":[],"tags":["性地"]}
 {"key":"d3679f129588c67f","hanji":"胚命","tl":"phe-miā","headword":"23a41ff0910baf8f","sources":[{"source":"kautian","id":"29896"}],"accents":[],"tags":["性地"]}
 {"key":"d36a1bd23fb5e3cd","hanji":"禾","tl":"hô","headword":"b066ed13aa3c757b","sources":[{"source":"kautian","id":"14732"}],"accents":[],"tags":[]}
-{"key":"d36b7d9001095e69","hanji":"捏","tl":"liap","headword":"65377f55b3d4a660","sources":[{"source":"kautian","id":"15483"}],"accents":[],"tags":[]}
+{"key":"d36b7d9001095e69","hanji":"捏","tl":"liap","headword":"65377f55b3d4a660","sources":[{"source":"kautian","id":"15483"},{"source":"kungge","id":"C4006"}],"accents":[],"tags":[]}
 {"key":"d36bcd350113755f","hanji":"警察仔","tl":"kíng-tshat-á","headword":"5f4e874865e3af52","sources":[{"source":"kautian","id":"19680"}],"accents":[],"tags":[]}
 {"key":"d36d785d0706b14c","hanji":"不八不七","tl":"put-pat-put-tshit","headword":"ed6173310905a27f","sources":[{"source":"kautian","id":"17855"}],"accents":[],"tags":[]}
 {"key":"d36d935c4f4e79dd","hanji":"景美","tl":"Kíng-bí","headword":"30b48dfb5539d34e","sources":[{"source":"kautian","id":"20788"}],"accents":[],"tags":["地號名"]}
@@ -92,6 +93,7 @@
 {"key":"d38e12a51fa2b4ac","hanji":"和順","tl":"hô-sūn","headword":"f26579cacca7af61","sources":[{"source":"kautian","id":"3737"}],"accents":[],"tags":["性地"]}
 {"key":"d38f1df604a69cf2","hanji":"散凶","tl":"sàn-hiong","headword":"216273b362a7307a","sources":[{"source":"kautian","id":"8425"}],"accents":[],"tags":[]}
 {"key":"d39156734f984761","hanji":"溪哥仔","tl":"khe-ko-á","headword":"3b68bdacbdb9248e","sources":[{"source":"kautian","id":"9655"}],"accents":[],"tags":["動物"]}
+{"key":"d396c31d04c2e0de","hanji":"捀盤","tl":"phâng-puânn","headword":"6d0cd02911d4c141","sources":[{"source":"kungge","id":"B1046"}],"accents":[],"tags":[]}
 {"key":"d399e4af9f74738d","hanji":"乘","tl":"sīng","headword":"d3c187602af36dc8","sources":[{"source":"kautian","id":"15397"}],"accents":[],"tags":[]}
 {"key":"d39aab29fa49b71d","hanji":"磅針","tl":"pōng-tsiam","headword":"686d9b0a719698cb","sources":[{"source":"kautian","id":"13818"},{"source":"stti","id":"102004-2"}],"accents":[],"tags":[]}
 {"key":"d39b49aca478af96","hanji":"漿","tl":"tsionn","headword":"5ed0fa912deb3e3f","sources":[{"source":"kautian","id":"11156"}],"accents":["臺南混合腔"],"tags":[]}

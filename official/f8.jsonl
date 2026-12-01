@@ -16,10 +16,12 @@
 {"key":"f81ddd2a14d79c2b","hanji":"臭賤","tl":"tshàu-tsiān","headword":"11ba12306bf104d5","sources":[{"source":"kautian","id":"6612"}],"accents":[],"tags":[]}
 {"key":"f81edb6b69c77727","hanji":"年節","tl":"nî-tseh","headword":"d025d6b8ae083013","sources":[{"source":"kautian","id":"2385"}],"accents":[],"tags":["時間"]}
 {"key":"f81f183687b18af9","hanji":"政策","tl":"tsìng-tshik","headword":"53ce545d10cacb60","sources":[{"source":"kautian","id":"5039"}],"accents":[],"tags":["社會"]}
+{"key":"f81f6bf4549cbc9d","hanji":"寶石碭","tl":"pó-tsio̍h-thn̄g","headword":"795fae2d91642ae7","sources":[{"source":"kungge","id":"C3013"}],"accents":[],"tags":[]}
 {"key":"f8227a35acb1b4fc","hanji":"銷售","tl":"siau-siū","headword":"3e91867230c6b25f","sources":[{"source":"kautian","id":"11521"}],"accents":[],"tags":["生理"]}
 {"key":"f8240b178b543828","hanji":"落成","tl":"lo̍k-sîng","headword":"422f9059546e5094","sources":[{"source":"kautian","id":"9901"}],"accents":[],"tags":["厝宅"]}
 {"key":"f82ab1ae323e9125","hanji":"日劇","tl":"Ji̍t-ki̍k","headword":"282dc1e101b651e8","sources":[{"source":"kautian","id":"23360"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"f82bb973b2b5e04f","hanji":"駕","tl":"kà","headword":"5e74e6a9987c08d3","sources":[{"source":"kautian","id":"16874"}],"accents":[],"tags":[]}
+{"key":"f82fbf21199d03b3","hanji":"塗捏的魁星踢斗","tl":"thôo-lia̍p ê khue-tshinn that-táu","headword":"5cbaaa9845a06a64","sources":[{"source":"kungge","id":"O1191"}],"accents":[],"tags":[]}
 {"key":"f83134353dfa154c","hanji":"鵁鴒順便空。","tl":"Ka-līng sūn piān khang.","headword":"eec5fe0b656f50b2","sources":[{"source":"kautian","id":"29070"}],"accents":[],"tags":[]}
 {"key":"f83185922eea4f89","hanji":"頭前番","tl":"thâu-tsîng-huan","headword":"8b5c7517f8f05a33","sources":[{"source":"taigitv","id":"2040"}],"accents":[],"tags":["運動"]}
 {"key":"f833b513119db30d","hanji":"主體","tl":"tsú-thé","headword":"27e718d37f8331a7","sources":[{"source":"kautian","id":"23854"}],"accents":[],"tags":["形容"]}
@@ -90,6 +92,7 @@
 {"key":"f8902ee620469554","hanji":"參詳","tl":"tsham-siông","headword":"75934b865f9532b1","sources":[{"source":"kautian","id":"7058"},{"source":"stti","id":"104101-2"}],"accents":[],"tags":["動作"]}
 {"key":"f89216a2a7f79e27","hanji":"微","tl":"bui","headword":"4b8e6de184c9816e","sources":[{"source":"kautian","id":"16247"}],"accents":[],"tags":[]}
 {"key":"f8926ed2084a3db7","hanji":"世家","tl":"sè-ka","headword":"18132a9a1febb9ee","sources":[{"source":"kautian","id":"26054"}],"accents":[],"tags":["親情"]}
+{"key":"f8977781b5a5185e","hanji":"染桶","tl":"ní-tháng","headword":"f5dc4375960a0924","sources":[{"source":"kungge","id":"F6001"}],"accents":[],"tags":["家私"]}
 {"key":"f898d1417a40c4d4","hanji":"蛛","tl":"tu","headword":"3a59c42d07847d6c","sources":[{"source":"kautian","id":"16162"}],"accents":[],"tags":[]}
 {"key":"f899bfcce44754f8","hanji":"突變","tl":"tu̍t-piàn","headword":"26a00f96a6cba281","sources":[{"source":"kautian","id":"26265"}],"accents":[],"tags":["形容"]}
 {"key":"f89a2d6c78604400","hanji":"牛種仔","tl":"gû-tsíng-á","headword":"83fb767efdcd8029","sources":[{"source":"kautian","id":"1274"}],"accents":[],"tags":["動物"]}

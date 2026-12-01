@@ -31,6 +31,7 @@
 {"key":"2d3af3aed908002f","hanji":"番社","tl":"huan-siā","headword":"2e3cf078734c406c","sources":[{"source":"kautian","id":"8722"}],"accents":[],"tags":["社會"]}
 {"key":"2d3b98f319b3afbc","hanji":"邏","tl":"lô","headword":"a7ece3c0fa53ce9f","sources":[{"source":"kautian","id":"17682"}],"accents":[],"tags":[]}
 {"key":"2d3c3afc3114d06b","hanji":"時機","tl":"sî-ki","headword":"2992d1f6d2709d47","sources":[{"source":"kautian","id":"6063"}],"accents":[],"tags":[]}
+{"key":"2d405b7561bc954a","hanji":"柴的敲槌仔","tl":"tshâ ê khà-thuî-á","headword":"707f1ed2ea53c78c","sources":[{"source":"kungge","id":"O2011"}],"accents":[],"tags":["家私"]}
 {"key":"2d40815616c9c6ed","hanji":"佳作","tl":"ka-tsok","headword":"66891a8a5158f81f","sources":[{"source":"kautian","id":"24233"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"2d411439cfca573f","hanji":"狗母魚","tl":"káu-bú-hî","headword":"1c39623274b5d270","sources":[{"source":"kautian","id":"4340"}],"accents":[],"tags":["食食","動物"]}
 {"key":"2d43239b3cf87440","hanji":"捒做堆","tl":"sak-tsò-tui","headword":"a0a7d2c56717c621","sources":[{"source":"kautian","id":"6037"}],"accents":[],"tags":["親情","宗教"]}
@@ -40,6 +41,7 @@
 {"key":"2d4683d1c0d63fef","hanji":"文壇","tl":"bûn-tuânn","headword":"049f226519987b2b","sources":[{"source":"kautian","id":"26040"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"2d4c0f539c6127f2","hanji":"情結","tl":"tsîng-kat","headword":"4c9f050f21376807","sources":[{"source":"kautian","id":"23312"}],"accents":[],"tags":["心情"]}
 {"key":"2d4c4a5ff92367e7","hanji":"注重","tl":"tsù-tiōng","headword":"c1a6b43f93a99904","sources":[{"source":"kautian","id":"22924"}],"accents":[],"tags":["動作"]}
+{"key":"2d4cdeab79258e94","hanji":"走獸","tl":"tsáu-siù","headword":"d8589a22418b5147","sources":[{"source":"kungge","id":"C1038"}],"accents":[],"tags":[]}
 {"key":"2d4fd07a86955c02","hanji":"公撮","tl":"kong-tshok","headword":"2bf446f50770c0d9","sources":[{"source":"stti","id":"102953-1"}],"accents":[],"tags":[]}
 {"key":"2d50672213ea6bb6","hanji":"尻川空","tl":"kha-tshng-khang","headword":"4b7979d72e225fe0","sources":[{"source":"kautian","id":"18054"}],"accents":[],"tags":[]}
 {"key":"2d51c14fd85050b6","hanji":"心行","tl":"sim-hīng","headword":"e9c2895929552510","sources":[{"source":"kautian","id":"916"}],"accents":[],"tags":["性地"]}
@@ -129,6 +131,7 @@
 {"key":"2dc5e601664cb4d8","hanji":"嶺","tl":"niá","headword":"7f86533e38e19871","sources":[{"source":"kautian","id":"12135"}],"accents":[],"tags":["自然"]}
 {"key":"2dc92dec1481b22f","hanji":"拌","tl":"puǎnn","headword":"3a7ae68e5e2c50c7","sources":[{"source":"kautian","id":"3955"}],"accents":["鹿港偏泉腔"],"tags":["動作"]}
 {"key":"2dcbc700610d97ca","hanji":"樹栽","tl":"tshiū-tsai","headword":"a6893bed7b21e728","sources":[{"source":"kautian","id":"11716"}],"accents":[],"tags":["植物"]}
+{"key":"2dd1708bb6e4444b","hanji":"馬椅","tl":"bé-í","headword":"bf3a2e9756d70995","sources":[{"source":"kungge","id":"G6005"}],"accents":[],"tags":["家私"]}
 {"key":"2dd2550f149bea31","hanji":"命數","tl":"miā-sòo","headword":"ee7a0d557177563c","sources":[{"source":"kautian","id":"29977"}],"accents":[],"tags":[]}
 {"key":"2dd2665214a06244","hanji":"花天酒地","tl":"hua-thian-tsiú-tē","headword":"3a46279575f371fb","sources":[{"source":"kautian","id":"28681"}],"accents":[],"tags":[]}
 {"key":"2dd402a484aec4a7","hanji":"縛","tl":"pa̍k","headword":"0d4942fec966bd54","sources":[{"source":"kautian","id":"11830"}],"accents":[],"tags":["形容"]}
@@ -150,5 +153,6 @@
 {"key":"2df34d615c1d0aec","hanji":"情景","tl":"tsîng-kíng","headword":"733a55eac3cab8c4","sources":[{"source":"kautian","id":"24846"}],"accents":[],"tags":["自然"]}
 {"key":"2df3638b629f7204","hanji":"陽物","tl":"iông-khū","headword":"2a45dd516dd3ce2a","sources":[{"source":"stti","id":"101742-3"}],"accents":[],"tags":[]}
 {"key":"2df8f7e79f319228","hanji":"烏煙","tl":"oo-ian","headword":"fb069cadfda280a6","sources":[{"source":"kautian","id":"6301"}],"accents":[],"tags":["自然"]}
+{"key":"2dfa37a6adfa5989","hanji":"竹編的火籠","tl":"tik-pinn-ê hué-lang","headword":"6bfdfca42001495a","sources":[{"source":"kungge","id":"O1028"}],"accents":[],"tags":[]}
 {"key":"2dfe3dee37dfa24b","hanji":"火母","tl":"hé-bú","headword":"e78c43be40347278","sources":[{"source":"kautian","id":"13944"}],"accents":[],"tags":[]}
 {"key":"2dff937e23242967","hanji":"臭火薰","tl":"tshàu-hué-hun","headword":"8b5d0e70941083a2","sources":[{"source":"kautian","id":"6550"}],"accents":[],"tags":["形容"]}

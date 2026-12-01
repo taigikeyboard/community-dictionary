@@ -40,6 +40,7 @@
 {"key":"fd37e0c3cb360495","hanji":"中性溶液","tl":"tiong-sìng iông-i̍k","headword":"14ed6745bad2cb3c","sources":[{"source":"stti","id":"102899-1"}],"accents":[],"tags":[]}
 {"key":"fd3c602369de9bc3","hanji":"白糖蔥","tl":"pe̍h-thn̂g-tshang","headword":"a719f084266ca875","sources":[{"source":"kautian","id":"2012"}],"accents":[],"tags":["食食"]}
 {"key":"fd3ca776f08958f1","hanji":"了錢生理無人做，刣頭生理有人做。","tl":"Liáu-tsînn sing-lí bô lâng tsò, thâi-thâu sing-lí ū lâng tsò.","headword":"d6237f6b5538ce30","sources":[{"source":"kautian","id":"26886"}],"accents":[],"tags":[]}
+{"key":"fd3caffc3fbfabea","hanji":"美工刀的刀片","tl":"bí-kang-to-ê to-phìnn","headword":"5c81660e73a18030","sources":[{"source":"kungge","id":"P2004"}],"accents":[],"tags":["家私"]}
 {"key":"fd3e57774428eef7","hanji":"拚血","tl":"piànn-huih","headword":"7fb552c85f3b9e51","sources":[{"source":"kautian","id":"4012"}],"accents":[],"tags":["病疼"]}
 {"key":"fd3ef137121fed25","hanji":"安","tl":"uann","headword":"279566c50c0dd972","sources":[{"source":"kautian","id":"14771"}],"accents":[],"tags":[]}
 {"key":"fd45945439628a21","hanji":"相嚷","tl":"sio-lióng","headword":"8bfe6426f17d1df9","sources":[{"source":"kautian","id":"5300"}],"accents":[],"tags":["動作"]}
@@ -52,7 +53,7 @@
 {"key":"fd53b96c9319dd9c","hanji":"咳","tl":"kha","headword":"3a473e9cc3a537ba","sources":[{"source":"kautian","id":"15194"}],"accents":[],"tags":[]}
 {"key":"fd55d619aaca4b3c","hanji":"匙","tl":"sî","headword":"dbcc163c2f378ed4","sources":[{"source":"kautian","id":"7008"}],"accents":[],"tags":["家私","形容"]}
 {"key":"fd56a4021ab57a0a","hanji":"暖化","tl":"luán-huà","headword":"41c31cd58eaf8539","sources":[{"source":"stti","id":"101990-1"}],"accents":[],"tags":[]}
-{"key":"fd56e7d9a5e74efd","hanji":"立體","tl":"li̍p-thé","headword":"aa09297cec4ec608","sources":[{"source":"kautian","id":"2036"},{"source":"stti","id":"103251-1"}],"accents":[],"tags":["形容"]}
+{"key":"fd56e7d9a5e74efd","hanji":"立體","tl":"li̍p-thé","headword":"aa09297cec4ec608","sources":[{"source":"kautian","id":"2036"},{"source":"stti","id":"103251-1"},{"source":"kungge","id":"C5009"}],"accents":[],"tags":["形容"]}
 {"key":"fd56ff468af0ae72","hanji":"織女","tl":"Tsit-lí","headword":"d18a0b8ae7584df9","sources":[{"source":"kautian","id":"12555"}],"accents":[],"tags":["自然","𨑨迌"]}
 {"key":"fd57762ee88cd48f","hanji":"得勢","tl":"tik-sè","headword":"ee9781bac2478d7c","sources":[{"source":"kautian","id":"7216"}],"accents":[],"tags":[]}
 {"key":"fd596fe0889678ca","hanji":"素描","tl":"sòo-biâu","headword":"fa0ed6a27132e9e1","sources":[{"source":"kautian","id":"22440"},{"source":"stti","id":"101470-1"}],"accents":[],"tags":["𨑨迌"]}
@@ -143,6 +144,7 @@
 {"key":"fdcf59d4085cdfc1","hanji":"世間人","tl":"sè-kan-lâng","headword":"45bde5ade51a9204","sources":[{"source":"kautian","id":"1363"}],"accents":[],"tags":[]}
 {"key":"fdd45a84cf28ec17","hanji":"超距力","tl":"tshiau-kī-li̍k","headword":"dc4c09df2047122a","sources":[{"source":"stti","id":"104477-1"}],"accents":[],"tags":[]}
 {"key":"fdd514e56a8ecaab","hanji":"匏","tl":"pû","headword":"7189441c06e3d5d6","sources":[{"source":"kautian","id":"7007"}],"accents":[],"tags":["食食","植物"]}
+{"key":"fdd6ba14829b7254","hanji":"花鳥","tl":"hue-tsiáu","headword":"b52c8adb4489e763","sources":[{"source":"kungge","id":"C1033"}],"accents":[],"tags":[]}
 {"key":"fdd77e5c5fcb0916","hanji":"鐵觀音","tl":"thih-kuan-im","headword":"d6a630e36b542586","sources":[{"source":"taigitv","id":"746"}],"accents":[],"tags":["食食"]}
 {"key":"fdd9ec43ea1611d5","hanji":"開破","tl":"khui-phuà","headword":"91c765f207907beb","sources":[{"source":"kautian","id":"9180"}],"accents":[],"tags":["動作"]}
 {"key":"fddad3200ed50c7c","hanji":"史前時期","tl":"Sú-tsiân Sî-kî","headword":"8a9f4d10c8fd5db3","sources":[{"source":"stti","id":"100461-1"}],"accents":[],"tags":[]}

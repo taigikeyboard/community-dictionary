@@ -9,6 +9,7 @@
 {"key":"ed12628a87419cd5","hanji":"境地","tl":"kíng-tuē","headword":"11f3fbc80ca385db","sources":[{"source":"kautian","id":"25861"}],"accents":[],"tags":[]}
 {"key":"ed13286046f4c803","hanji":"khóo-pih","tl":"khóo-pih","headword":"9b0dd8f7c75a98cc","sources":[{"source":"taigitv","id":"1725"}],"accents":[],"tags":["科技"]}
 {"key":"ed155914db41871d","hanji":"落來","tl":"lo̍h-lâi","headword":"90acf8dce590a189","sources":[{"source":"kautian","id":"9912"}],"accents":[],"tags":[]}
+{"key":"ed15733a5bc591c7","hanji":"抾板","tl":"khioh-pán","headword":"5e113e16ea0ffc56","sources":[{"source":"kungge","id":"C2013"}],"accents":[],"tags":["家私"]}
 {"key":"ed15802b785d7b26","hanji":"關山鎮","tl":"Kuan-san-tìn","headword":"43e90bc2cd6c0bca","sources":[{"source":"kautian","id":"21191"}],"accents":[],"tags":["地號名"]}
 {"key":"ed16f0ac2a2eff5c","hanji":"焦水期","tl":"ta-tsuí-kî","headword":"dd0e5cae06d9ed3b","sources":[{"source":"stti","id":"103762-1"}],"accents":[],"tags":[]}
 {"key":"ed19dc1f5097b355","hanji":"皇帝","tl":"hông-tè","headword":"d7576034c87bbd8b","sources":[{"source":"kautian","id":"5256"}],"accents":[],"tags":["人物","社會"]}
@@ -69,6 +70,7 @@
 {"key":"ed75b82a8d371181","hanji":"巳","tl":"sū","headword":"1a974a3d16c043f7","sources":[{"source":"kautian","id":"14632"}],"accents":[],"tags":[]}
 {"key":"ed7c2e2a0effdf7e","hanji":"解悶","tl":"kái-būn","headword":"80e51ca69ad90fc0","sources":[{"source":"kautian","id":"10030"}],"accents":[],"tags":["心情"]}
 {"key":"ed7c6a069480c0d9","hanji":"母妗","tl":"bú-kīm","headword":"84547a74659b9c53","sources":[{"source":"kautian","id":"1707"}],"accents":[],"tags":["親情"]}
+{"key":"ed7c936f5ec902bd","hanji":"玻璃粒仔","tl":"po-lê-lia̍p-á","headword":"c125696b3c232ad8","sources":[{"source":"kungge","id":"G3002"}],"accents":[],"tags":[]}
 {"key":"ed7ccd2d4989c6a7","hanji":"字爿","tl":"lī-pîng","headword":"6b4a1eab634dfccf","sources":[{"source":"kautian","id":"2302"}],"accents":[],"tags":["讀冊"]}
 {"key":"ed7fd5c66bd4e3b9","hanji":"泱","tl":"iong","headword":"c62465fb9bc1a5ca","sources":[{"source":"kautian","id":"15096"}],"accents":[],"tags":[]}
 {"key":"ed80a18824c56706","hanji":"泥","tl":"nî","headword":"2101db3e990562a3","sources":[{"source":"kautian","id":"15095"}],"accents":[],"tags":[]}
@@ -147,6 +149,7 @@
 {"key":"edea52cabd16445a","hanji":"雞排","tl":"kue-pâi","headword":"00d20e25976d4dff","sources":[{"source":"kautian","id":"24388"}],"accents":[],"tags":["食食"]}
 {"key":"edebfb1b453e3a36","hanji":"網狀脈","tl":"bāng-tsōng-me̍h","headword":"68e9a9c34aa12f9d","sources":[{"source":"stti","id":"102222-1"}],"accents":[],"tags":[]}
 {"key":"edec148d018e0d19","hanji":"清水","tl":"tshing-tsuí","headword":"82975aea2ddd6454","sources":[{"source":"kautian","id":"7524"},{"source":"stti","id":"104201-1"}],"accents":[],"tags":["自然","地號名","社會"]}
+{"key":"eded25db2a4f4e3d","hanji":"傍仔","tl":"png-á","headword":"8b353f71b7796d57","sources":[{"source":"kungge","id":"S2005"}],"accents":[],"tags":["家私"]}
 {"key":"edf1ef69d96fde9f","hanji":"筆錄","tl":"pit-lo̍k","headword":"f9927d7c183d0a69","sources":[{"source":"kautian","id":"24873"}],"accents":[],"tags":["社會"]}
 {"key":"edf4d8352c8ff3ff","hanji":"意思","tl":"ì-sù","headword":"fee22a839d62e069","sources":[{"source":"kautian","id":"9445"}],"accents":[],"tags":["心情"]}
 {"key":"edf5027da73272f7","hanji":"超市","tl":"tshiau-tshī","headword":"9daff18c2f8bb9aa","sources":[{"source":"kautian","id":"24591"}],"accents":[],"tags":["厝宅"]}

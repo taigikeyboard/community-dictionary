@@ -1,8 +1,10 @@
 {"key":"d200108cceaef7f8","hanji":"熱心","tl":"lia̍t-sim","headword":"1a94dbbbff24bf48","sources":[{"source":"kautian","id":"11213"}],"accents":[],"tags":["性地"]}
+{"key":"d200723ae1bac521","hanji":"鐮刈仔","tl":"liâm-li̍k-á","headword":"26a3960c25ce7c49","sources":[{"source":"kungge","id":"O1062"}],"accents":[],"tags":[]}
 {"key":"d201763e875d02f4","hanji":"惹事","tl":"liá-sū","headword":"1eaa243dcd035e11","sources":[{"source":"kautian","id":"9441"}],"accents":[],"tags":["動作"]}
 {"key":"d20730c7dd0f962b","hanji":"做","tl":"tsòr","headword":"71214b8919662c70","sources":[{"source":"kautian","id":"6913"}],"accents":["臺南混合腔","高雄混合腔"],"tags":[]}
 {"key":"d209bdc8db61ecc8","hanji":"雞卷","tl":"kue-kńg","headword":"0a8a79cdc089364a","sources":[{"source":"kautian","id":"12686"}],"accents":[],"tags":["食食"]}
 {"key":"d209c414b9903361","hanji":"日文","tl":"Ji̍t-bûn","headword":"e94ada4b47eddd0f","sources":[{"source":"kautian","id":"25007"}],"accents":[],"tags":["讀冊"]}
+{"key":"d209d5f5292c02af","hanji":"捲枋","tl":"kńg-pang","headword":"925091bc576782a2","sources":[{"source":"kungge","id":"F4023"}],"accents":[],"tags":[]}
 {"key":"d20b98ae2be0e7b6","hanji":"旅遊","tl":"lú-iû","headword":"bb28d1ac3e910c96","sources":[{"source":"kautian","id":"22330"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"d20f323baca2a932","hanji":"高峰","tl":"ko-hong","headword":"591e2d95f070dbc0","sources":[{"source":"kautian","id":"22976"}],"accents":[],"tags":["形容"]}
 {"key":"d21242335f8699fa","hanji":"肉質","tl":"bah-tsit","headword":"c5a45c56a87b2568","sources":[{"source":"kautian","id":"24460"}],"accents":[],"tags":["食食"]}
@@ -55,6 +57,7 @@
 {"key":"d260e2b2d00e10e8","hanji":"敵人","tl":"ti̍k-lîn","headword":"acbf41767f08293a","sources":[{"source":"kautian","id":"11112"}],"accents":[],"tags":["社會"]}
 {"key":"d2647aa924d752e7","hanji":"暴動","tl":"po̍k-tōng","headword":"8ab08775b7940a2a","sources":[{"source":"kautian","id":"23528"}],"accents":[],"tags":[]}
 {"key":"d2648ac1ab36ceed","hanji":"內重巡","tl":"lāi-tîng-sûn","headword":"87c8c54c5881fdba","sources":[{"source":"taigitv","id":"1433"}],"accents":[],"tags":["身軀","家私"]}
+{"key":"d266236dc7fb44c4","hanji":"連鏡批筒","tl":"liân-kiànn-phue-tháng","headword":"5c1318154b5e3ed4","sources":[{"source":"kungge","id":"O1087"}],"accents":[],"tags":[]}
 {"key":"d267273e7d9f19ba","hanji":"降低","tl":"kàng-kē","headword":"870e90443254b126","sources":[{"source":"kautian","id":"22217"}],"accents":[],"tags":["動作"]}
 {"key":"d26bb17baf6c1028","hanji":"後輩","tl":"hiō-puè","headword":"649b69886e7f8828","sources":[{"source":"kautian","id":"4967"}],"accents":[],"tags":["親情"]}
 {"key":"d2714b64c82ae1b1","hanji":"警界","tl":"kíng-kài","headword":"22d46c5060b7507a","sources":[{"source":"kautian","id":"26757"}],"accents":[],"tags":[]}
@@ -64,6 +67,7 @@
 {"key":"d27685cff3c8e3c8","hanji":"大隻雞慢啼。","tl":"Tuā tsiah ke bān thî.","headword":"4b0673a10a24750e","sources":[{"source":"kautian","id":"29674"}],"accents":[],"tags":[]}
 {"key":"d27714da6829ff29","hanji":"燃料","tl":"jiân-liāu","headword":"a23ae9b3615fd02c","sources":[{"source":"kautian","id":"23669"},{"source":"stti","id":"102463-1"}],"accents":[],"tags":["自然"]}
 {"key":"d2792e0023bf861f","hanji":"販貨","tl":"phuà-hè","headword":"dad55e0d42ea6ca7","sources":[{"source":"kautian","id":"7963"}],"accents":[],"tags":[]}
+{"key":"d27b4ced625475cb","hanji":"山枇杷","tl":"suann-gî-pê","headword":"c5d5b1aecbd12e5c","sources":[{"source":"kungge","id":"F3027-2"}],"accents":[],"tags":[]}
 {"key":"d27d7636f8fbfaa0","hanji":"貴庚","tl":"kuì-kenn","headword":"154c1bbc7e5be421","sources":[{"source":"kautian","id":"9065"}],"accents":[],"tags":["形容"]}
 {"key":"d27dd816c29b05d9","hanji":"落屎","tl":"làu-sái","headword":"e05589ba214bbe5d","sources":[{"source":"kautian","id":"9923"}],"accents":[],"tags":["病疼"]}
 {"key":"d27ec45fb62e9ecb","hanji":"廟公","tl":"biō-kong","headword":"43712b40781a84ad","sources":[{"source":"kautian","id":"11020"}],"accents":[],"tags":["宗教"]}

@@ -41,6 +41,7 @@
 {"key":"7a50c190bfebe9b1","hanji":"食醋","tl":"tsia̍h-tshòo","headword":"b2de5b455a80f61b","sources":[{"source":"kautian","id":"5671"}],"accents":[],"tags":["心情"]}
 {"key":"7a52d2114fb68414","hanji":"大概","tl":"tāi-kài","headword":"d1ed22b8e16f4632","sources":[{"source":"kautian","id":"22380"}],"accents":[],"tags":["形容"]}
 {"key":"7a569090efd6d909","hanji":"運鈔車","tl":"ūn-tshau-tshia","headword":"bd9b15c844131054","sources":[{"source":"kautian","id":"25301"}],"accents":[],"tags":["交通"]}
+{"key":"7a5722c4b5d7c57b","hanji":"噴膠","tl":"phùn-ka","headword":"ed3d703af5e36a24","sources":[{"source":"kungge","id":"P3008"}],"accents":[],"tags":[]}
 {"key":"7a57e45d2453a792","hanji":"西經","tl":"se-king","headword":"4411fb51a2bccdef","sources":[{"source":"stti","id":"100789-1"}],"accents":[],"tags":[]}
 {"key":"7a5960beee5d2fad","hanji":"蒼","tl":"tshong","headword":"a11f035eebef5f36","sources":[{"source":"kautian","id":"16609"}],"accents":[],"tags":[]}
 {"key":"7a599c338097c4ec","hanji":"心爽","tl":"sin-sóng","headword":"eacb6e5d1edb9d79","sources":[{"source":"kautian","id":"1051"}],"accents":[],"tags":["心情"]}
@@ -112,6 +113,7 @@
 {"key":"7accae95ebf1af34","hanji":"佛教","tl":"Pu̍t-kàu","headword":"d99a4ae70f55a9d7","sources":[{"source":"kautian","id":"2920"},{"source":"stti","id":"100801-1"}],"accents":[],"tags":["宗教"]}
 {"key":"7acdc89356f35114","hanji":"落苦心","tl":"lo̍h-khóo-sim","headword":"145e816c0c049b20","sources":[{"source":"kautian","id":"29407"}],"accents":[],"tags":[]}
 {"key":"7acea2d25d811631","hanji":"發電量","tl":"huat-tiān-liōng","headword":"d6de532876398b18","sources":[{"source":"stti","id":"101827-1"}],"accents":[],"tags":[]}
+{"key":"7aced6a37b3a2532","hanji":"攕尾刀仔","tl":"tshiám-bué-to-á","headword":"b4ee425ef87b878c","sources":[{"source":"kungge","id":"B2002-2"}],"accents":[],"tags":["家私"]}
 {"key":"7ad158217be8aa2f","hanji":"百日","tl":"pah-li̍t","headword":"d38b328e804a1866","sources":[{"source":"kautian","id":"2621"}],"accents":[],"tags":["時間","宗教"]}
 {"key":"7ad2ccf2812e0af3","hanji":"許","tl":"hír","headword":"2386cfe228a9d8b3","sources":[{"source":"kautian","id":"15882"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":[]}
 {"key":"7ad4d1ba4b6c659e","hanji":"圓輾輾","tl":"înn-liàn-liàn","headword":"72ad87111350f94d","sources":[{"source":"kautian","id":"27424"}],"accents":[],"tags":["形容"]}

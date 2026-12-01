@@ -58,6 +58,8 @@
 {"key":"f75569d2edfb5eb1","hanji":"動箸","tl":"tāng-tī","headword":"a46308cef2ef0257","sources":[{"source":"kautian","id":"7059"}],"accents":[],"tags":["食食"]}
 {"key":"f755c10312d0f03f","hanji":"浙","tl":"tsiat","headword":"cc34e1766d7ffa98","sources":[{"source":"kautian","id":"15520"}],"accents":[],"tags":[]}
 {"key":"f75646d48109b82f","hanji":"栓仔","tl":"sng-á","headword":"32d371c8720129c4","sources":[{"source":"kautian","id":"6098"}],"accents":[],"tags":[]}
+{"key":"f759c2a13e444f44","hanji":"麻姑獻壽","tl":"mâ-koo hiàn-siū","headword":"7f7d966a35a23d7e","sources":[{"source":"kungge","id":"O1200"}],"accents":[],"tags":[]}
+{"key":"f75a88ca3e19fe14","hanji":"花枱仔","tl":"hue-tâi-á","headword":"d6a27fc9f89cc485","sources":[{"source":"kungge","id":"B1049"}],"accents":[],"tags":[]}
 {"key":"f75e701564196d09","hanji":"烏西","tl":"oo-se","headword":"9d545ce9485c695c","sources":[{"source":"kautian","id":"6254"}],"accents":[],"tags":["生理"]}
 {"key":"f75efa2fdc49f244","hanji":"疊句","tl":"tha̍h-kù","headword":"ff12bf820a71843e","sources":[{"source":"stti","id":"102651-1"}],"accents":[],"tags":[]}
 {"key":"f760c334a336c752","hanji":"大肚胿","tl":"tuā-tōo-kui","headword":"4d4538046b497279","sources":[{"source":"kautian","id":"326"}],"accents":[],"tags":["身軀","親情"]}
@@ -98,6 +100,7 @@
 {"key":"f7969b1c5bb5d8e3","hanji":"風潮","tl":"hong-tiâu","headword":"ef012910766902f2","sources":[{"source":"kautian","id":"22930"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"f79897dedecd60e6","hanji":"塌落","tl":"lap--lo̍h","headword":"049f251b803fbc27","sources":[{"source":"kautian","id":"9391"}],"accents":[],"tags":["形容"]}
 {"key":"f79950916e80a72c","hanji":"崁頂","tl":"khàm-tíng","headword":"c2224b25bb462a50","sources":[{"source":"kautian","id":"5926"}],"accents":[],"tags":["自然","地號名"]}
+{"key":"f79e13d152885b62","hanji":"水波","tl":"tsuí-pho","headword":"f94631fbc66ffcca","sources":[{"source":"kungge","id":"O5011"}],"accents":[],"tags":[]}
 {"key":"f79e26d2bb43a9eb","hanji":"忖","tl":"tshún","headword":"5d71d223f633cb2d","sources":[{"source":"kautian","id":"14774"}],"accents":[],"tags":[]}
 {"key":"f7a1a7a1b06be95e","hanji":"煙火","tl":"ian-hé","headword":"5f4764c6abc98592","sources":[{"source":"kautian","id":"9697"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"f7a45fb81d48b56a","hanji":"厝尾頂","tl":"tshù-bué-tíng","headword":"f5a1dda6875fac95","sources":[{"source":"kautian","id":"14192"}],"accents":[],"tags":[]}

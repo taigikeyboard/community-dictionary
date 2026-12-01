@@ -95,3 +95,8 @@ export function kautianTags(cell) {
 
 // 台語新詞辭庫 word's tags [{ id, title }] → site tags.
 export const taigitvTags = (tags) => inTagOrder(tags.flatMap(({ title }) => TAIGITV_TAGS[title] ?? []));
+
+// 工藝詞庫 word → site tags: its tools and equipment are 家私; product names, materials, techniques
+// and jargon get none (they range from bowls to 壽字 motifs, and 頭路 would put 時鐘 among trades).
+const KUNGGE_TOOL_TYPES = new Set(['工具', '設備']);
+export const kunggeTags = ({ childTypeName }) => (KUNGGE_TOOL_TYPES.has(childTypeName) ? ['家私'] : []);

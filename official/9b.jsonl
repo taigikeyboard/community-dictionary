@@ -29,6 +29,7 @@
 {"key":"9b39d8afdc22f4f2","hanji":"撆手䘼","tl":"pih-tshiú-ńg","headword":"bd0c272fc3a35c4e","sources":[{"source":"kautian","id":"11065"}],"accents":[],"tags":["動作"]}
 {"key":"9b39ef68d1aa5849","hanji":"mù-sìr","tl":"mù-sìr","headword":"3a5a562b3559a89f","sources":[{"source":"taigitv","id":"1356"}],"accents":[],"tags":["家私"]}
 {"key":"9b3b1612e1168cce","hanji":"疧","tl":"khî","headword":"5aa76b2bfd69b6b2","sources":[{"source":"kautian","id":"5219"}],"accents":[],"tags":["病疼"]}
+{"key":"9b402c1372e8f4a6","hanji":"刻花的柴箱仔","tl":"khik-hue ê tshâ-siunn-á","headword":"a48e579308c9070c","sources":[{"source":"kungge","id":"O1086"}],"accents":[],"tags":[]}
 {"key":"9b425af894a2c0b6","hanji":"剪仔龜","tl":"tsián-á-ku","headword":"d17d0b699ade6590","sources":[{"source":"kautian","id":"14261"}],"accents":[],"tags":[]}
 {"key":"9b44860d76fd0ae3","hanji":"施力臂","tl":"si-li̍k-pì","headword":"3c8de5cf0b56a949","sources":[{"source":"stti","id":"101189-1"}],"accents":[],"tags":[]}
 {"key":"9b46868e3c7fd941","hanji":"遞","tl":"tē","headword":"bcfc071145735ab2","sources":[{"source":"kautian","id":"16638"}],"accents":[],"tags":[]}
@@ -58,9 +59,10 @@
 {"key":"9b6415d548fb29e0","hanji":"脈","tl":"bi̍k","headword":"dea80fc63692e5d1","sources":[{"source":"kautian","id":"15602"}],"accents":[],"tags":[]}
 {"key":"9b6603587be7eb58","hanji":"毋值著","tl":"m̄-ta̍t-tio̍h","headword":"754e19ef9ed38622","sources":[{"source":"kautian","id":"17938"}],"accents":[],"tags":[]}
 {"key":"9b665cc7f4b32a5c","hanji":"sio̍k-pháng","tl":"sio̍k-pháng","headword":"525d4fd3155e57f1","sources":[{"source":"kautian","id":"20503"}],"accents":[],"tags":["外來語"]}
-{"key":"9b67c4e1c673c47d","hanji":"抹刀","tl":"buah-to","headword":"c81247e63c5f7e4d","sources":[{"source":"kautian","id":"3973"}],"accents":[],"tags":["家私"]}
+{"key":"9b67c4e1c673c47d","hanji":"抹刀","tl":"buah-to","headword":"c81247e63c5f7e4d","sources":[{"source":"kautian","id":"3973"},{"source":"kungge","id":"C2031"}],"accents":[],"tags":["家私"]}
 {"key":"9b6a2a1bf976578d","hanji":"夫","tl":"hu","headword":"07c9db94da26d2bc","sources":[{"source":"kautian","id":"786"}],"accents":[],"tags":["親情"]}
 {"key":"9b6a9e6720c1c164","hanji":"跤尾","tl":"kha-bué","headword":"92da18d0bd4cb253","sources":[{"source":"kautian","id":"10078"},{"source":"stti","id":"103512-1"}],"accents":[],"tags":["身軀"]}
+{"key":"9b6c4ac36037cd0e","hanji":"姜太公釣魚刻花橫梁","tl":"Kiong-thài-kong tiò-hî khik-hue huâinn-niû","headword":"7a684249af6321ef","sources":[{"source":"kungge","id":"O1179"}],"accents":[],"tags":[]}
 {"key":"9b6cf78478b3fb70","hanji":"線尾","tl":"suànn-bué","headword":"d30ec884af96a174","sources":[{"source":"kautian","id":"28307"},{"source":"stti","id":"103452-1"}],"accents":[],"tags":[]}
 {"key":"9b6d6e9d11aec580","hanji":"尿道","tl":"jiō-tō","headword":"4454348af6ea159c","sources":[{"source":"kautian","id":"3118"},{"source":"stti","id":"103456-1"}],"accents":[],"tags":["身軀"]}
 {"key":"9b6f9be30234337e","hanji":"大人","tl":"tāi-jîn","headword":"add706ce55f1ea94","sources":[{"source":"kautian","id":"213"}],"accents":[],"tags":["親情"]}
@@ -125,6 +127,7 @@
 {"key":"9bc91e9212aa391c","hanji":"三壘審","tl":"sann-luí-sím","headword":"5da8f56ae8b01f06","sources":[{"source":"taigitv","id":"2088"}],"accents":[],"tags":["運動"]}
 {"key":"9bc9ba17bba10c0b","hanji":"顯目","tl":"hiánn-ba̍k","headword":"d70b43808e3cea03","sources":[{"source":"kautian","id":"13288"}],"accents":[],"tags":["形容"]}
 {"key":"9bca8d6b59ccef8d","hanji":"癸","tl":"kuí","headword":"b4b2a973a255ca59","sources":[{"source":"kautian","id":"5220"}],"accents":[],"tags":["時間"]}
+{"key":"9bcc4fdb1daac074","hanji":"磨跳舞鍊仔","tl":"buâ-thiàu-bú-liān-á","headword":"54563e76ac6cdccd","sources":[{"source":"kungge","id":"M2049"}],"accents":[],"tags":["家私"]}
 {"key":"9bcd12e4b91a10f0","hanji":"蜊","tl":"lâ","headword":"f78dc11dd4b93078","sources":[{"source":"kautian","id":"9990"}],"accents":[],"tags":["病疼","食食","動物"]}
 {"key":"9bcd6f2285939e78","hanji":"過路線","tl":"kè-lōo-suànn","headword":"f5ab70593442e549","sources":[{"source":"kautian","id":"19363"}],"accents":[],"tags":[]}
 {"key":"9bcddd4f68bde74f","hanji":"結莓","tl":"kiat-m̂","headword":"43641fd111a59259","sources":[{"source":"kautian","id":"27301"},{"source":"stti","id":"103438-2"}],"accents":[],"tags":[]}

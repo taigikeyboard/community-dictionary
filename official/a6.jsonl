@@ -6,6 +6,7 @@
 {"key":"a6075eb0df846925","hanji":"晚輩","tl":"buán-puè","headword":"86bda491584b9c6c","sources":[{"source":"kautian","id":"18984"}],"accents":[],"tags":["親情"]}
 {"key":"a609426d784cfeb9","hanji":"急病","tl":"kip-pēnn","headword":"11a1af941e480ca8","sources":[{"source":"kautian","id":"18594"}],"accents":[],"tags":[]}
 {"key":"a60a5b8997adf57c","hanji":"雪","tl":"sap","headword":"67451530639dd4e7","sources":[{"source":"kautian","id":"15915"}],"accents":[],"tags":[]}
+{"key":"a60afb5e815926e9","hanji":"白匏仔","tl":"pe̍h-pû-á","headword":"d3b9e074593f02b6","sources":[{"source":"kungge","id":"F3026"}],"accents":[],"tags":[]}
 {"key":"a60c0fe4a6ed9e0e","hanji":"遺產","tl":"uî-sán","headword":"856badccaa87a6ce","sources":[{"source":"kautian","id":"11974"}],"accents":[],"tags":["家私","生理"]}
 {"key":"a60c33692deab2fe","hanji":"牆仔","tl":"tshiûnn-á","headword":"7fc217f347a0e80b","sources":[{"source":"kautian","id":"12214"}],"accents":[],"tags":["厝宅"]}
 {"key":"a60c8a1fca9ee7ac","hanji":"電動","tl":"tiān-tōng","headword":"e45aa5771ae09c42","sources":[{"source":"kautian","id":"23803"}],"accents":[],"tags":["科技"]}
@@ -25,6 +26,7 @@
 {"key":"a62a1d13fc3aa995","hanji":"擔憂","tl":"tam-iu","headword":"7f4aed819e44f759","sources":[{"source":"kautian","id":"11691"}],"accents":[],"tags":["心情"]}
 {"key":"a62d30926f0bec71","hanji":"過期","tl":"kuè-kî","headword":"63d4f12f7a1a00dc","sources":[{"source":"kautian","id":"28743"}],"accents":[],"tags":[]}
 {"key":"a62e3c33d39a2872","hanji":"犯錯","tl":"huān-tshò","headword":"7480ab02186b206a","sources":[{"source":"kautian","id":"25033"}],"accents":[],"tags":["性地"]}
+{"key":"a62eab3b61ce4617","hanji":"拍漿","tl":"phah-tsiunn","headword":"84952b0048062f7b","sources":[{"source":"kungge","id":"F4012"}],"accents":[],"tags":[]}
 {"key":"a62fa4cc579f5ba3","hanji":"院區","tl":"īnn-khu","headword":"1ccb3a4f76e2ecd4","sources":[{"source":"kautian","id":"26372"}],"accents":[],"tags":["厝宅"]}
 {"key":"a631668f8f7b83c8","hanji":"萬善公","tl":"bān-siān-kong","headword":"9ba93c5e1bccb624","sources":[{"source":"kautian","id":"19323"}],"accents":[],"tags":[]}
 {"key":"a634cee040166d3c","hanji":"拖布","tl":"thua-pòo","headword":"0ceb0d6aa0fa66cd","sources":[{"source":"kautian","id":"19947"}],"accents":[],"tags":[]}
@@ -37,6 +39,7 @@
 {"key":"a63dcb2bab19ccfd","hanji":"學府","tl":"ha̍k-hú","headword":"826839b289d89cee","sources":[{"source":"kautian","id":"26675"}],"accents":[],"tags":["讀冊"]}
 {"key":"a63f361c088a5c29","hanji":"蟮蟲仔","tl":"siān-thâng-á","headword":"1ba68df8d2e38722","sources":[{"source":"kautian","id":"12611"}],"accents":[],"tags":["動物"]}
 {"key":"a6402be794afcd35","hanji":"大人","tl":"tāi-lîn","headword":"add706ce55f1ea94","sources":[{"source":"kautian","id":"213"}],"accents":[],"tags":["親情"]}
+{"key":"a6404fc73acb215b","hanji":"火炭的熨斗","tl":"hué-thuànn ê ut-táu","headword":"29c589545e5e7c5b","sources":[{"source":"kungge","id":"O1129"}],"accents":[],"tags":[]}
 {"key":"a641216b99d6b4c0","hanji":"相挨相推","tl":"sio-e-sio-the","headword":"4678f77ae4e260f7","sources":[{"source":"kautian","id":"29332"}],"accents":[],"tags":[]}
 {"key":"a64160f8935b82ed","hanji":"而且","tl":"jî-tshiánn","headword":"b427fa76c5f9df08","sources":[{"source":"kautian","id":"2632"}],"accents":[],"tags":[]}
 {"key":"a643ca4797d294dc","hanji":"懍膽","tl":"lún-tánn","headword":"e0e8437bc0353f30","sources":[{"source":"kautian","id":"28236"}],"accents":[],"tags":[]}
@@ -64,6 +67,7 @@
 {"key":"a66e63b5742ee049","hanji":"嬈","tl":"hiâu","headword":"d9fc062aaf88ceba","sources":[{"source":"kautian","id":"11002"}],"accents":[],"tags":[]}
 {"key":"a670026c69e1d37d","hanji":"玲","tl":"lîng","headword":"6f7a239f2e7ba91d","sources":[{"source":"kautian","id":"15305"}],"accents":[],"tags":[]}
 {"key":"a67004aef72a11d4","hanji":"杭","tl":"hâng","headword":"6083c2ca5fec9097","sources":[{"source":"kautian","id":"15069"}],"accents":[],"tags":[]}
+{"key":"a6739e064545ff69","hanji":"南投瓷的筒仔米糕","tl":"Lâm-tâu-huî--ê tâng-á-bí-ko","headword":"e47f64b8fcbca7dc","sources":[{"source":"kungge","id":"O1134"}],"accents":[],"tags":[]}
 {"key":"a675fe6fa55d21bb","hanji":"好歹在心內，喙脣皮相款待。","tl":"Hó-pháinn tsāi sim-lāi, tshuì-tûn-phuê sio khuán-thāi.","headword":"cb4d3305ff8ea06b","sources":[{"source":"kautian","id":"26994"}],"accents":[],"tags":[]}
 {"key":"a67619ef3fa7c9b5","hanji":"òo-tah","tl":"òo-tah","headword":"8be393a2273a6324","sources":[{"source":"taigitv","id":"2035"}],"accents":[],"tags":["運動"]}
 {"key":"a6772e319296c8cb","hanji":"sàng-sòo","tl":"sàng-sòo","headword":"c9370b593b7657e5","sources":[{"source":"stti","id":"101412-1"}],"accents":[],"tags":[]}
@@ -71,6 +75,7 @@
 {"key":"a678d69cc177f6f2","hanji":"何必","tl":"hô-pit","headword":"bfd30538e1346fda","sources":[{"source":"kautian","id":"2889"}],"accents":[],"tags":[]}
 {"key":"a679bde8355924d4","hanji":"華","tl":"hua","headword":"ee8b82d6a0bbc86f","sources":[{"source":"kautian","id":"16149"}],"accents":[],"tags":[]}
 {"key":"a679d4ed6be445ee","hanji":"刣","tl":"thâi","headword":"f251a527f5ffd62d","sources":[{"source":"kautian","id":"2946"}],"accents":[],"tags":["生理","動作"]}
+{"key":"a67a7fe49aba6304","hanji":"龍椅手","tl":"liông-í-tshiú","headword":"4ffc3a402f7abb2d","sources":[{"source":"kungge","id":"O5031"}],"accents":[],"tags":[]}
 {"key":"a67e71f8a62b2336","hanji":"喙瀾","tl":"tshuì-nuā","headword":"8bd81ddd5bd5ef97","sources":[{"source":"kautian","id":"8243"}],"accents":[],"tags":["身軀"]}
 {"key":"a682e33475d0c09f","hanji":"蘆薈凝膠","tl":"lôo-huē gîng-ka","headword":"ab5a705d0aed2938","sources":[{"source":"taigitv","id":"1352"}],"accents":[],"tags":["家私"]}
 {"key":"a682e342ca2d6468","hanji":"母妗","tl":"bó-kīm","headword":"84547a74659b9c53","sources":[{"source":"kautian","id":"1707"}],"accents":[],"tags":["親情"]}
@@ -81,6 +86,7 @@
 {"key":"a6885298909ccaf0","hanji":"神桌","tl":"sîn-toh","headword":"f960ddf09345b5e1","sources":[{"source":"kautian","id":"6447"}],"accents":[],"tags":[]}
 {"key":"a6887b966149107f","hanji":"藝壇","tl":"gē-tuânn","headword":"11f587a1d41e7b3c","sources":[{"source":"kautian","id":"25399"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"a68904c036218602","hanji":"便服","tl":"piān-ho̍k","headword":"8081053d1517eea6","sources":[{"source":"kautian","id":"4676"}],"accents":[],"tags":["家私"]}
+{"key":"a689354f229d9bb2","hanji":"一分丁線","tl":"tsi̍t-hun-ting-suànn","headword":"b0e14a4f97e25b2d","sources":[{"source":"kungge","id":"W2020"}],"accents":[],"tags":["家私"]}
 {"key":"a68951710495289d","hanji":"祝山","tl":"Tsiok-suann","headword":"0f8e0a5ded4d09e9","sources":[{"source":"kautian","id":"20572"}],"accents":[],"tags":["地號名"]}
 {"key":"a6899ade75a92d2e","hanji":"守暝","tl":"tsiú-mê","headword":"ad95800e0bf3e4af","sources":[{"source":"kautian","id":"2398"}],"accents":[],"tags":["動作"]}
 {"key":"a68a8b0920725aa8","hanji":"箅仔","tl":"pín-á","headword":"59179497b1ba17ba","sources":[{"source":"kautian","id":"10698"}],"accents":[],"tags":["家私"]}
@@ -90,6 +96,7 @@
 {"key":"a68f811cfaa736f7","hanji":"箭竹仔筍","tl":"tsìnn-tik-á-sún","headword":"0a571b2a68125e4b","sources":[{"source":"kautian","id":"13819"}],"accents":[],"tags":["食食","植物"]}
 {"key":"a690017996819c7a","hanji":"病蟲害","tl":"pēnn-thâng-hāi","headword":"d4724e0ef9f7760f","sources":[{"source":"kautian","id":"28804"}],"accents":[],"tags":["植物"]}
 {"key":"a6905ae9e4b8ebc2","hanji":"舌","tl":"tsi̍h","headword":"5a9caa0639c3ebe7","sources":[{"source":"kautian","id":"2599"}],"accents":[],"tags":["身軀","動物"]}
+{"key":"a6920ee4424b19b8","hanji":"膨剾","tl":"phòng-khau","headword":"01dfbe1208f8a839","sources":[{"source":"kungge","id":"W2015"}],"accents":[],"tags":["家私"]}
 {"key":"a692467dda43b3e6","hanji":"𡳞","tl":"lān","headword":"1a2bf5e8832cc42d","sources":[{"source":"kautian","id":"13485"}],"accents":[],"tags":["身軀"]}
 {"key":"a693805a9d0ceb10","hanji":"推動","tl":"thui-tōng","headword":"a15bcbb8d04c5d3f","sources":[{"source":"kautian","id":"22242"}],"accents":[],"tags":["動作"]}
 {"key":"a694119a4f963679","hanji":"鬥陣","tl":"tàu-tīn","headword":"306956533b80bc3b","sources":[{"source":"kautian","id":"6855"}],"accents":[],"tags":[]}
@@ -133,6 +140,7 @@
 {"key":"a6cafe9476cb51be","hanji":"峰","tl":"hong","headword":"db127da4616f5242","sources":[{"source":"kautian","id":"15455"}],"accents":[],"tags":[]}
 {"key":"a6cb1850afc3921e","hanji":"寬頻","tl":"khuan-pîn","headword":"8aef32b907fa6339","sources":[{"source":"kautian","id":"24920"}],"accents":[],"tags":["科技"]}
 {"key":"a6cb7f8ad5f49d89","hanji":"大細心","tl":"tuā-sè-sim","headword":"c8dc3d550f402f62","sources":[{"source":"kautian","id":"436"}],"accents":[],"tags":["心情","性地"]}
+{"key":"a6cf214d2f38b752","hanji":"神椅","tl":"sîn-í","headword":"5bcf74b69f1df398","sources":[{"source":"kungge","id":"W1012"}],"accents":[],"tags":[]}
 {"key":"a6d2e75933fb3c20","hanji":"符碼","tl":"hû-má","headword":"2755eda97f15179b","sources":[{"source":"kautian","id":"26446"}],"accents":[],"tags":["讀冊"]}
 {"key":"a6d39d97a8cfd05f","hanji":"崎頂","tl":"Kiā-tíng","headword":"08be646361e9a7e9","sources":[{"source":"kautian","id":"20654"}],"accents":[],"tags":["地號名"]}
 {"key":"a6d5a9057856428e","hanji":"西勢","tl":"Sai-sì","headword":"06d0d3da9a04446e","sources":[{"source":"kautian","id":"20734"}],"accents":[],"tags":["地號名"]}
@@ -151,6 +159,7 @@
 {"key":"a6e5e4f7989adda5","hanji":"小型","tl":"sió-hîng","headword":"ba386de1ccf969c2","sources":[{"source":"kautian","id":"24406"}],"accents":[],"tags":["形容"]}
 {"key":"a6e6a48583697180","hanji":"惡確確","tl":"ok-khia̍k-khia̍k","headword":"400ad921f32e761a","sources":[{"source":"kautian","id":"8397"}],"accents":[],"tags":["身軀","性地"]}
 {"key":"a6e711de42ffadf1","hanji":"重擔","tl":"tāng-tànn","headword":"6a5950387825fd5f","sources":[{"source":"kautian","id":"5553"}],"accents":[],"tags":[]}
+{"key":"a6e850af3a3a9c17","hanji":"粗胚的頓槌","tl":"tshoo-phue ê tǹg-thuî","headword":"0c69ad4510600537","sources":[{"source":"kungge","id":"S2004"}],"accents":[],"tags":["家私"]}
 {"key":"a6e93d272833eaac","hanji":"歹過日","tl":"pháinn kè-li̍t","headword":"f68ac696ad40c290","sources":[{"source":"kautian","id":"27242"}],"accents":[],"tags":[]}
 {"key":"a6e971dd00c94800","hanji":"會做得","tl":"ē-tsò-tit","headword":"a8d431606c6aaff7","sources":[{"source":"kautian","id":"9602"}],"accents":[],"tags":["動作"]}
 {"key":"a6eccf661fcfafd5","hanji":"公分母","tl":"kong-hun-bó","headword":"0fc9b04a36ed5b4c","sources":[{"source":"stti","id":"102935-1"}],"accents":[],"tags":[]}

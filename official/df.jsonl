@@ -17,7 +17,7 @@
 {"key":"df1825ab99597645","hanji":"後勤","tl":"āu-khûn","headword":"96653d6e3646cc25","sources":[{"source":"kautian","id":"26237"}],"accents":[],"tags":[]}
 {"key":"df186cf06ec900ba","hanji":"絕","tl":"tse̍rh","headword":"47dbfcc7ab8d315c","sources":[{"source":"kautian","id":"8829"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":[]}
 {"key":"df1c52fcb64f3787","hanji":"神主牌仔","tl":"sîn-tsú-pâi-á","headword":"6285a08f2ee3f260","sources":[{"source":"kautian","id":"6435"},{"source":"stti","id":"104390-2"}],"accents":[],"tags":["親情"]}
-{"key":"df1fb7bde5a6ac82","hanji":"錢櫃","tl":"tsînn-kuī","headword":"cb04e65bfb95f1f3","sources":[{"source":"kautian","id":"12025"}],"accents":[],"tags":["生理"]}
+{"key":"df1fb7bde5a6ac82","hanji":"錢櫃","tl":"tsînn-kuī","headword":"cb04e65bfb95f1f3","sources":[{"source":"kautian","id":"12025"},{"source":"kungge","id":"O1041"}],"accents":[],"tags":["生理"]}
 {"key":"df212a0453a1d6a6","hanji":"字目","tl":"jī-ba̍k","headword":"313f1ba1746ecfb3","sources":[{"source":"kautian","id":"18190"}],"accents":[],"tags":["讀冊"]}
 {"key":"df22c487ee421c56","hanji":"昇","tl":"sing","headword":"a093fd7b7fe2b8db","sources":[{"source":"kautian","id":"15055"}],"accents":[],"tags":[]}
 {"key":"df24d4c14a78f5c6","hanji":"退勤","tl":"thuè-khûn","headword":"877f93e21a7654a5","sources":[{"source":"kautian","id":"29652"}],"accents":[],"tags":[]}

@@ -566,7 +566,7 @@ repository (`dictionary/sources/official/`) come in as **base headwords**; contr
 readings (腔口差), 我遮嘛按呢講 attestations and discussion beside them, while the official reading
 itself keeps its own licence and stays **read-only**. Sources: 教典 (kautian, CC BY-ND 3.0 TW), 台語新詞
 (taigitv, CC BY 4.0), 學科術語 (stti, CC BY-ND 3.0 TW per the maintainer 2026-11-30; TaigiKeyboard's `SOURCES.md:127`
-records 政府資料開放授權條款 1.0 from an in-app credits screen); 工藝詞庫 (kungge) stays out (no licence statement). 教典 rows: 詞目 +
+records 政府資料開放授權條款 1.0 from an in-app credits screen); 工藝詞庫 (kungge) stays out (no licence statement; added 2026-12-01, § Official tags). 教典 rows: 詞目 +
 又唸作 + 語音差異 accent readings; 名 / 姓 (19.4k rows) stay out. Refresh: a weekly GitHub Action,
 fingerprint check first, opens a pull request through the App when something changed; the maintainer
 merges.
@@ -701,7 +701,7 @@ Rules: `planning.md` § Grounded in actual code, § No redundant fallback (one r
 Deliberately not adopted:
 
 - **Official words as `entries/` files under an account** — editable (BY-ND) and D10 duplicate rules against them.
-- **kungge** — no licence statement (maintainer 2026-11-30).
+- **kungge** — no licence statement (maintainer 2026-11-30); reversed 2026-12-01 once the maintainer gave CC BY-ND (§ Official tags).
 - **名 / 姓 sheets, 詞彙比較** — names crowd search; 詞彙比較 is keyed by 華語 words.
 - **TaigiKeyboard's cleaned CSVs** — they drop the upstream IDs, words over 4 syllables (185 taigitv words) and rewrite spellings (lowercase, brackets, hyphens); built first in O1 and replaced (maintainer 2026-12-01: raw files).
 - **Hanji as the taigitv / stti headword ID** — 98 + 33 Hanji-less rows would form one headword each.
@@ -755,7 +755,16 @@ bubble link reads 看全部 ê 詞 with no count (the page now lists more than t
 `official.json` puts tags last in a packed row, so a cached page from before reads the new file
 (1.69 → 1.72 MB gzip). The Worker reads lines by key only (`findReading`); no deploy.
 
-Raw sources kept in this repository (maintainer 2026-12-01): `sources/official/` holds the three input
+Raw sources kept in this repository (maintainer 2026-12-01): `sources/official/` holds the input
 files verbatim in TaigiKeyboard's layout (5.9 MB; blob SHAs equal `official/sources.json`), and
 `node scripts/import-official.js` reads it by default. The weekly import (O5, on hold) should refresh
 this copy along with `official/`.
+
+工藝詞庫 (kungge) joins as the fourth official source (maintainer 2026-12-01: CC BY-ND, recorded as the
+maintainer's statement; TaigiKeyboard's SOURCES.md finds only the site's image licence, BY-NC-ND,
+which is why § Official base words left it out). Raw `scrape-20251210.json` copied verbatim; 1,209
+words → 1,189 readings, 985 its own and 204 shared (the earlier source's headword wins); 6
+syllable-level "/" cells split; 18 cells listing two synonyms split by ；become one headword each (id
+`B1015-2`, as 學科術語's). Tools and equipment tagged 家私, so 10 shared readings gain it (暗號, a
+hallmark stamp in 工藝詞庫). Priority kautian > taigitv > stti > kungge. Card bylines skip a source a
+cached older page does not know.

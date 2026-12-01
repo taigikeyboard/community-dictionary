@@ -34,12 +34,14 @@
 {"key":"512f8ea7fca91204","hanji":"砒霜","tl":"phînn-sng","headword":"ab1a3f345a78e634","sources":[{"source":"kautian","id":"5358"}],"accents":[],"tags":["自然"]}
 {"key":"51323e8aa670ffe1","hanji":"哨","tl":"sàu","headword":"ed725b2e58e355cb","sources":[{"source":"kautian","id":"15427"}],"accents":[],"tags":[]}
 {"key":"5132a3d340421026","hanji":"趒跤頓地","tl":"tiô-kha-tǹg-tē","headword":"c298b0bf8022f500","sources":[{"source":"kautian","id":"19341"}],"accents":[],"tags":[]}
+{"key":"5133651cf39572a0","hanji":"鐵鎚仔","tl":"thih-thuî-á","headword":"9e4aa90687c77116","sources":[{"source":"kungge","id":"M2040"}],"accents":[],"tags":["家私"]}
 {"key":"5133d2df2682f7b4","hanji":"早鳥","tl":"tsá-niáu","headword":"9636cd92b0ecf062","sources":[{"source":"taigitv","id":"1628"}],"accents":[],"tags":["交通","𨑨迌"]}
 {"key":"51363d270d090d2d","hanji":"感化教育","tl":"kám-huà kàu-io̍k","headword":"c3fd520d1283e521","sources":[{"source":"stti","id":"104539-1"}],"accents":[],"tags":[]}
 {"key":"51363efae2534f10","hanji":"管理員","tl":"kuán-lí-guân","headword":"c942d2df57a4cc3c","sources":[{"source":"kautian","id":"30171"}],"accents":[],"tags":["頭路"]}
 {"key":"513798982d8c19bc","hanji":"張等","tl":"tng-tán","headword":"1a86a9b80ad43023","sources":[{"source":"kautian","id":"7215"}],"accents":[],"tags":["心情"]}
 {"key":"513b9517363ba94e","hanji":"北埔鄉","tl":"Pak-poo-hiong","headword":"aa851fe0fa6bfd67","sources":[{"source":"kautian","id":"20970"}],"accents":[],"tags":["地號名"]}
 {"key":"513c977e06136094","hanji":"把握","tl":"pá-ak","headword":"82e151067c3f8a17","sources":[{"source":"kautian","id":"3250"}],"accents":[],"tags":["心情"]}
+{"key":"513cf180fd02e342","hanji":"越南松梧","tl":"Ua̍t-lâm siông-ngôo","headword":"039ed5a548e1abba","sources":[{"source":"kungge","id":"W3001"}],"accents":[],"tags":[]}
 {"key":"513e12fd4a4f9c80","hanji":"粉紅仔色","tl":"hún-âng-á-sik","headword":"07022d12b63d1c02","sources":[{"source":"stti","id":"103981-1"}],"accents":[],"tags":[]}
 {"key":"513e1f5e2860a9db","hanji":"對扴","tl":"tuì-ke̍h","headword":"371d563943d84bfe","sources":[{"source":"kautian","id":"28513"}],"accents":[],"tags":["動作"]}
 {"key":"5142806de6c02e3d","hanji":"指法","tl":"tsí-huat","headword":"2eed00d6f61200ed","sources":[{"source":"stti","id":"101180-1"}],"accents":[],"tags":[]}
@@ -111,6 +113,7 @@
 {"key":"51ad4a25c3d47916","hanji":"山腹","tl":"suann-pak","headword":"ecf456f99d7c3073","sources":[{"source":"kautian","id":"13622"}],"accents":[],"tags":[]}
 {"key":"51ae4bfee4c270c1","hanji":"牽猴仔","tl":"khan-kâu-á","headword":"49aeb3875c669714","sources":[{"source":"kautian","id":"7610"}],"accents":[],"tags":[]}
 {"key":"51ae7d81264c6cb7","hanji":"後勁","tl":"Āu-ngē","headword":"b255ef7f2ae3e45d","sources":[{"source":"kautian","id":"21372"}],"accents":[],"tags":["地號名"]}
+{"key":"51af1af02e44d5a2","hanji":"平剾仔","tl":"pêng-khau-á","headword":"d25be77dcb8e40a4","sources":[{"source":"kungge","id":"W2019"}],"accents":[],"tags":["家私"]}
 {"key":"51b1783b7b5f639c","hanji":"泰山區","tl":"Thài-san-khu","headword":"93caa54e2b6f7fc5","sources":[{"source":"kautian","id":"20920"}],"accents":[],"tags":["地號名"]}
 {"key":"51b28eb1d4510f41","hanji":"生份人","tl":"sinn-hūn-lâng","headword":"09fc431dc928193f","sources":[{"source":"kautian","id":"1883"}],"accents":[],"tags":[]}
 {"key":"51b3a00f489b6d2c","hanji":"鋪排話","tl":"phoo-pâi-uē","headword":"e53fb988aacdd7c8","sources":[{"source":"kautian","id":"11523"}],"accents":[],"tags":["讀冊"]}

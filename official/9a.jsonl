@@ -49,6 +49,7 @@
 {"key":"9a4712069d8aaff6","hanji":"酒矸仔嫂","tl":"tsiú-kan-á-só","headword":"31f074db3314b367","sources":[{"source":"kautian","id":"14252"}],"accents":[],"tags":[]}
 {"key":"9a4745441a06a5db","hanji":"卷","tl":"kuàn","headword":"6d5f854c1d764a7c","sources":[{"source":"kautian","id":"3604"}],"accents":[],"tags":["形容"]}
 {"key":"9a48b3bcb3846c76","hanji":"外務","tl":"guā-bū","headword":"5300a2f2d0736c50","sources":[{"source":"kautian","id":"18035"}],"accents":[],"tags":[]}
+{"key":"9a4952e8b0659887","hanji":"圓桶","tl":"înn-táng","headword":"9188d2c98e454d58","sources":[{"source":"kungge","id":"O5063"}],"accents":[],"tags":[]}
 {"key":"9a4fc97af88fccbc","hanji":"簾","tl":"nî","headword":"238d641c527f808c","sources":[{"source":"kautian","id":"17322"}],"accents":[],"tags":["家私"]}
 {"key":"9a51eff375eb3fab","hanji":"九月颱，無人知；九月颱，慘歪歪。","tl":"Káu-gue̍h thai, bô lâng tsai; káu-gue̍h thai, tshám uai-uai.","headword":"67fad359d0886e6f","sources":[{"source":"kautian","id":"27830"}],"accents":[],"tags":[]}
 {"key":"9a53009f96715315","hanji":"美人計","tl":"bí-lîn-kè","headword":"4e937e95ac200c8e","sources":[{"source":"kautian","id":"29950"}],"accents":[],"tags":[]}
@@ -126,7 +127,7 @@
 {"key":"9aa61f4b29c32287","hanji":"佩","tl":"puē","headword":"00ca1ef1d22a3bfe","sources":[{"source":"kautian","id":"14936"}],"accents":[],"tags":[]}
 {"key":"9aa6cdf707c4f6de","hanji":"莓","tl":"muî","headword":"2e25eaae76c478b0","sources":[{"source":"kautian","id":"17626"}],"accents":[],"tags":[]}
 {"key":"9aa6e03c6804c485","hanji":"寂","tl":"tsi̍k","headword":"cb4d943150f1603e","sources":[{"source":"kautian","id":"15698"}],"accents":[],"tags":[]}
-{"key":"9aa778e00207f789","hanji":"皮鞋","tl":"phuê-ê","headword":"4adef162e1d5a16b","sources":[{"source":"kautian","id":"2009"}],"accents":[],"tags":["家私"]}
+{"key":"9aa778e00207f789","hanji":"皮鞋","tl":"phuê-ê","headword":"4adef162e1d5a16b","sources":[{"source":"kautian","id":"2009"},{"source":"kungge","id":"L1007"}],"accents":[],"tags":["家私"]}
 {"key":"9aaab37e844ffe6a","hanji":"核心家庭","tl":"hu̍t-sim ka-tîng","headword":"c259257fda9e9613","sources":[{"source":"stti","id":"103948-1"}],"accents":[],"tags":[]}
 {"key":"9aad1bb293e245a5","hanji":"肉","tl":"lio̍k","headword":"047870fb1da4146a","sources":[{"source":"kautian","id":"2596"}],"accents":[],"tags":["身軀","動物"]}
 {"key":"9aadc83b23e3e79b","hanji":"任務","tl":"līm-bū","headword":"a545e1d0c1f9bda6","sources":[{"source":"kautian","id":"22362"}],"accents":[],"tags":["動作"]}
@@ -145,6 +146,7 @@
 {"key":"9abfdf4898cd6260","hanji":"盒仔","tl":"a̍p-á","headword":"9c9a69e3a41fb2e2","sources":[{"source":"kautian","id":"7647"}],"accents":[],"tags":["家私"]}
 {"key":"9ac2d0cc614d5bd1","hanji":"分配","tl":"hun-phuè","headword":"c2580d1b2c6c2bf1","sources":[{"source":"kautian","id":"705"}],"accents":[],"tags":["動作"]}
 {"key":"9ac51def15dc21de","hanji":"身軀","tl":"sin-khu","headword":"633d5e1824174248","sources":[{"source":"kautian","id":"3508"}],"accents":[],"tags":["身軀"]}
+{"key":"9ac5c42104772185","hanji":"木雕雙龍搶珠","tl":"bo̍k-tiau siang-liông-tshiúnn-tsu","headword":"6913ce5a79f79ca1","sources":[{"source":"kungge","id":"O1198"}],"accents":[],"tags":[]}
 {"key":"9ace9a13952c6e06","hanji":"預警","tl":"ū-kíng","headword":"996acd1507194e48","sources":[{"source":"kautian","id":"25859"}],"accents":[],"tags":["動作"]}
 {"key":"9acee94f1c6821c2","hanji":"司","tl":"sai","headword":"a3f6433844250c1e","sources":[{"source":"kautian","id":"14698"}],"accents":[],"tags":[]}
 {"key":"9ad28d8f04ea4da0","hanji":"絆","tl":"puànn","headword":"d1d35e6fcf188a31","sources":[{"source":"kautian","id":"7725"}],"accents":[],"tags":[]}

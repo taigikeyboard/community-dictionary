@@ -22,6 +22,7 @@
 {"key":"aa2bc51e04a36b43","hanji":"膀胱","tl":"phông-kong","headword":"d6f9f91c409aa65a","sources":[{"source":"kautian","id":"10768"},{"source":"stti","id":"104730-1"}],"accents":[],"tags":["身軀"]}
 {"key":"aa2c1d674757d508","hanji":"半暝","tl":"puànn-mî","headword":"b9d2353401e0a869","sources":[{"source":"kautian","id":"1586"}],"accents":[],"tags":["時間"]}
 {"key":"aa2d9f0d45ae19e8","hanji":"乳突病毒","tl":"jú-tu̍t pēnn-to̍k","headword":"a441d71af77c185f","sources":[{"source":"taigitv","id":"318"}],"accents":[],"tags":["病疼"]}
+{"key":"aa2efb3aa0c97e3f","hanji":"珠仔台","tl":"tsu-á-tâi","headword":"be4837fd4b293cf9","sources":[{"source":"kungge","id":"O1043"}],"accents":[],"tags":[]}
 {"key":"aa3094934133077a","hanji":"專制","tl":"tsuan-tsè","headword":"ce1b951ff81e9aa6","sources":[{"source":"kautian","id":"25215"}],"accents":[],"tags":[]}
 {"key":"aa318e85ee66129d","hanji":"la̋i-lìn-gù","tl":"la̋i-lìn-gù","headword":"95532b34ceb02d88","sources":[{"source":"kautian","id":"20446"}],"accents":[],"tags":["外來語"]}
 {"key":"aa319ab72cdd45d2","hanji":"領袖","tl":"líng-siù","headword":"56b62151dfee4e6f","sources":[{"source":"kautian","id":"10934"}],"accents":[],"tags":["人物","社會"]}
@@ -73,6 +74,7 @@
 {"key":"aa7b2e82574f7b1c","hanji":"健","tl":"kiān","headword":"bb9e3d3bf2611032","sources":[{"source":"kautian","id":"15657"}],"accents":[],"tags":[]}
 {"key":"aa7b633ca1b0bafa","hanji":"有當時仔","tl":"ū-tang-sî-á","headword":"75052af5cce885f9","sources":[{"source":"kautian","id":"2540"}],"accents":[],"tags":["時間"]}
 {"key":"aa7f73de6b6c56fa","hanji":"面對打席數","tl":"bīn-tuì tánn-sik-sòo","headword":"ac1da50f71c90399","sources":[{"source":"taigitv","id":"2351"}],"accents":[],"tags":["運動"]}
+{"key":"aa805c8535ac3f69","hanji":"鉛字隔間號碼架","tl":"iân-jī-keh-king hō-má-kè","headword":"28c23f444f48cc57","sources":[{"source":"kungge","id":"O1081"}],"accents":[],"tags":[]}
 {"key":"aa854bfb8a99795d","hanji":"舞蹈家","tl":"bú-tō-ka","headword":"3d07b013460f6539","sources":[{"source":"kautian","id":"29965"}],"accents":[],"tags":["親情","𨑨迌"]}
 {"key":"aa859a339407627b","hanji":"山頂","tl":"suann-tíng","headword":"0434fbd7a740be6e","sources":[{"source":"kautian","id":"438"}],"accents":[],"tags":["自然"]}
 {"key":"aa8740b061b12576","hanji":"大細目，懸低耳。","tl":"Tuā-sè-ba̍k, kuân-kē-hīnn.","headword":"3d7901c0ca015e2b","sources":[{"source":"kautian","id":"26935"}],"accents":[],"tags":[]}
@@ -127,7 +129,9 @@
 {"key":"aacfbf653800b075","hanji":"舊厝","tl":"kū-tshù","headword":"26671d5eff9739c6","sources":[{"source":"kautian","id":"29588"}],"accents":[],"tags":["厝宅"]}
 {"key":"aad08445739e3aef","hanji":"雪","tl":"suat","headword":"2f18a0846e0aa88e","sources":[{"source":"kautian","id":"8012"}],"accents":[],"tags":["自然"]}
 {"key":"aad0a054af242688","hanji":"雞","tl":"kere","headword":"cdb0e608ce362887","sources":[{"source":"kautian","id":"12657"}],"accents":["三峽偏泉腔"],"tags":["食食","動物"]}
+{"key":"aad5e37f8c6099e0","hanji":"火銃","tl":"hué-tshìng","headword":"2bb7ae4e3c7862fc","sources":[{"source":"kungge","id":"G2001"}],"accents":[],"tags":["家私"]}
 {"key":"aade88f87829527a","hanji":"毯仔","tl":"thán-á","headword":"f5fe293624896cbd","sources":[{"source":"kautian","id":"8528"}],"accents":[],"tags":["家私"]}
+{"key":"aadf7beea63d4656","hanji":"四角柱仔跤","tl":"sì-kak thiāu-á-kha","headword":"f610b82869d4597b","sources":[{"source":"kungge","id":"C6009"}],"accents":[],"tags":["家私"]}
 {"key":"aae25afce54c7940","hanji":"理所當然","tl":"lí-sóo-tong-liân","headword":"228fbd2d4f9f746c","sources":[{"source":"kautian","id":"24105"}],"accents":[],"tags":["形容"]}
 {"key":"aae298a9b98bfec3","hanji":"月仔錢","tl":"gue̍h-á-tsînn","headword":"00a148459e1834e9","sources":[{"source":"kautian","id":"17912"}],"accents":[],"tags":[]}
 {"key":"aae318385b55e270","hanji":"封","tl":"pang","headword":"57e4a221642b06ae","sources":[{"source":"kautian","id":"4853"}],"accents":[],"tags":["形容"]}

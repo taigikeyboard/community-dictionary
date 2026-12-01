@@ -1,4 +1,5 @@
 {"key":"080282ffd3ec8e21","hanji":"磺火","tl":"hông-hué","headword":"7731e8dd425e2778","sources":[{"source":"kautian","id":"12237"}],"accents":[],"tags":["家私"]}
+{"key":"0802999f02fb9c25","hanji":"文肚","tl":"bûn-tōo","headword":"7ba8347a3a818dc1","sources":[{"source":"kungge","id":"C7002"}],"accents":[],"tags":[]}
 {"key":"080322fe5a59d22b","hanji":"張鳥鼠","tl":"tng niáu-tshí","headword":"20ae00902af75693","sources":[{"source":"kautian","id":"7212"}],"accents":[],"tags":["家私"]}
 {"key":"08038ea0dbaf19be","hanji":"凌勒","tl":"lîng-lik","headword":"e0cb52a5ddd4d553","sources":[{"source":"kautian","id":"14191"}],"accents":[],"tags":[]}
 {"key":"08040fb460819773","hanji":"交椅","tl":"kau-í","headword":"a41adec99a93fd50","sources":[{"source":"kautian","id":"2083"}],"accents":[],"tags":["家私"]}
@@ -42,6 +43,7 @@
 {"key":"08442e6d8dd78cc9","hanji":"批判","tl":"phue-phuànn","headword":"5be45caa86848b03","sources":[{"source":"kautian","id":"23460"}],"accents":[],"tags":["動作"]}
 {"key":"0844846c400809b0","hanji":"oo-lián","tl":"oo-lián","headword":"7f0a97f3528ddb9b","sources":[{"source":"kautian","id":"20474"}],"accents":[],"tags":["外來語"]}
 {"key":"08453685c52f9886","hanji":"蚵炱","tl":"ô-te","headword":"ed82ed6ec7748929","sources":[{"source":"kautian","id":"7828"}],"accents":[],"tags":["食食"]}
+{"key":"084724fd7b967fcb","hanji":"釘仔槌","tl":"tìng-á-thûi","headword":"c33957f859490899","sources":[{"source":"kungge","id":"W2028"}],"accents":[],"tags":["家私"]}
 {"key":"084adb7a60d11888","hanji":"褲帶","tl":"khòo-tuà","headword":"b807d0d6d9a0bd48","sources":[{"source":"kautian","id":"11890"}],"accents":[],"tags":["家私"]}
 {"key":"084c0dde3dc05cb1","hanji":"侮辱","tl":"bú-jio̍k","headword":"81eab97966951356","sources":[{"source":"kautian","id":"4680"}],"accents":[],"tags":["性地"]}
 {"key":"084ec9e99d414241","hanji":"邦交","tl":"pang-kau","headword":"54df937e47c32bec","sources":[{"source":"kautian","id":"25603"}],"accents":[],"tags":[]}
@@ -61,6 +63,7 @@
 {"key":"0868ba35e9ff2c76","hanji":"訃音","tl":"hù-im","headword":"606f70ba1cf4acb7","sources":[{"source":"kautian","id":"5526"}],"accents":[],"tags":["宗教"]}
 {"key":"0868bbc25ad93b6c","hanji":"關機","tl":"kuainn-ki","headword":"b5b22676d62cd20a","sources":[{"source":"kautian","id":"23542"}],"accents":[],"tags":[]}
 {"key":"0868c5ea165e2a44","hanji":"鈷","tl":"kóo","headword":"b71a4e8ad6257051","sources":[{"source":"kautian","id":"10251"}],"accents":[],"tags":["形容"]}
+{"key":"086907645603a73d","hanji":"石仔雙層薦盒仔","tl":"tsio̍h ê siang-tsàn tsiàn-a̍p-á","headword":"21d0fefffa7dc3bd","sources":[{"source":"kungge","id":"O1114"}],"accents":[],"tags":[]}
 {"key":"086bb425df5cb286","hanji":"裝飾音","tl":"tsong-sik-im","headword":"16e2a01caefa0045","sources":[{"source":"stti","id":"104605-1"}],"accents":[],"tags":[]}
 {"key":"086c78129d7654ab","hanji":"傳","tl":"tn̂g","headword":"a6ec498a1bf3d1b1","sources":[{"source":"kautian","id":"9286"}],"accents":[],"tags":[]}
 {"key":"086d44c765bcc25c","hanji":"鳳林","tl":"Hōng-lîm","headword":"0368fe76c31fece6","sources":[{"source":"kautian","id":"20797"}],"accents":[],"tags":["地號名"]}
@@ -93,6 +96,7 @@
 {"key":"089d9782beeab7d5","hanji":"楹仔","tl":"ênn-á","headword":"0870e55a149a4673","sources":[{"source":"kautian","id":"9645"}],"accents":[],"tags":["厝宅"]}
 {"key":"089de991c421aeae","hanji":"拆火灶","tl":"thiah-hué-tsàu","headword":"a603f35a4607fe14","sources":[{"source":"kautian","id":"20313"}],"accents":[],"tags":[]}
 {"key":"089fa609deeb8417","hanji":"程","tl":"thiânn","headword":"3fea690051af336d","sources":[{"source":"kautian","id":"16105"}],"accents":[],"tags":[]}
+{"key":"08a0501a3768928c","hanji":"漁樵耕讀刻花橫梁","tl":"gû-tsiâu king-tho̍k khik-hue huâinn-niû","headword":"5bd5f5be071267f3","sources":[{"source":"kungge","id":"O1178"}],"accents":[],"tags":[]}
 {"key":"08a218ee1a1eda6d","hanji":"鼻蹤獵狗","tl":"phīnn-tsong la̍h-káu","headword":"bd381545ae85af0f","sources":[{"source":"taigitv","id":"1959"}],"accents":[],"tags":["動物"]}
 {"key":"08a2869ae6299a83","hanji":"質地","tl":"tsit-tuē","headword":"41bcb4485e0fe070","sources":[{"source":"kautian","id":"24638"}],"accents":[],"tags":["家私"]}
 {"key":"08a2c5b45ef35a75","hanji":"病囝","tl":"pēnn-kiánn","headword":"fe782ddb3af272d5","sources":[{"source":"kautian","id":"14219"},{"source":"stti","id":"103915-1"}],"accents":[],"tags":[]}

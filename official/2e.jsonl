@@ -82,6 +82,7 @@
 {"key":"2e78fd1265dcd872","hanji":"跤仙","tl":"kha-sian","headword":"8c1219b12b65b2cb","sources":[{"source":"kautian","id":"19884"}],"accents":[],"tags":[]}
 {"key":"2e7c1695692ec2ef","hanji":"暗間仔","tl":"àm-king-á","headword":"285df81707e2bed9","sources":[{"source":"kautian","id":"9613"}],"accents":[],"tags":["頭路"]}
 {"key":"2e7efc43c199677e","hanji":"肩","tl":"kian","headword":"8fe5d5077e341b88","sources":[{"source":"kautian","id":"15126"}],"accents":[],"tags":[]}
+{"key":"2e7f0d34f9fd3603","hanji":"果子粒仔","tl":"kué-tsí-lia̍p-á","headword":"6137ca9f44b45e61","sources":[{"source":"kungge","id":"C3006"}],"accents":[],"tags":[]}
 {"key":"2e7f45801e573fd2","hanji":"田","tl":"tshân","headword":"da7e8fdf9645e461","sources":[{"source":"kautian","id":"1845"},{"source":"stti","id":"104621-1"}],"accents":[],"tags":["自然","頭路"]}
 {"key":"2e806fa9eb762579","hanji":"潭子","tl":"Thâm-tsú","headword":"313dafc8e0294019","sources":[{"source":"kautian","id":"20665"}],"accents":[],"tags":["地號名"]}
 {"key":"2e80e57bf079d0cc","hanji":"離經","tl":"lī-king","headword":"3bd5810bc582f0b5","sources":[{"source":"kautian","id":"14526"}],"accents":[],"tags":["形容"]}
@@ -106,6 +107,7 @@
 {"key":"2eaac451695a177e","hanji":"清火","tl":"tshing-hé","headword":"1c66b4066c9a2439","sources":[{"source":"kautian","id":"7525"}],"accents":[],"tags":["病疼"]}
 {"key":"2eaac85c5843b608","hanji":"簫","tl":"siau","headword":"cd42dcb41865d75b","sources":[{"source":"kautian","id":"12540"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"2eac5a1d783531c0","hanji":"成","tl":"tsiânn","headword":"a2bcc8195c9918c6","sources":[{"source":"kautian","id":"2425"}],"accents":[],"tags":[]}
+{"key":"2ead3384943a688e","hanji":"備零件","tl":"pī-lîng-kiānn","headword":"480f1813afd34b83","sources":[{"source":"kungge","id":"P7005"}],"accents":[],"tags":[]}
 {"key":"2eadcdd2e80620ba","hanji":"揚琴","tl":"iâng-khîm","headword":"b2f103a71b9714e2","sources":[{"source":"stti","id":"104358-1"}],"accents":[],"tags":[]}
 {"key":"2eb07378480dd535","hanji":"畜牧業","tl":"thiok-bo̍k-gia̍p","headword":"a476560183b9fa19","sources":[{"source":"stti","id":"101449-1"}],"accents":[],"tags":[]}
 {"key":"2eb2e99544e59ae5","hanji":"大數據","tl":"tuā sòo-kù","headword":"e2ccade7ab91ede8","sources":[{"source":"taigitv","id":"1716"}],"accents":[],"tags":["科技"]}
@@ -152,6 +154,7 @@
 {"key":"2eef7a312b447504","hanji":"冤仇","tl":"uan-siû","headword":"faa5e938904ead0a","sources":[{"source":"kautian","id":"5724"}],"accents":[],"tags":["心情"]}
 {"key":"2ef1a7a3a4c90940","hanji":"恩愛","tl":"in-ài","headword":"4e0198ae7be84b7d","sources":[{"source":"kautian","id":"5975"}],"accents":[],"tags":["親情"]}
 {"key":"2ef1d411f9ff7ba3","hanji":"客人","tl":"Kheh-lâng","headword":"1e3ffc559cb8c6a8","sources":[{"source":"kautian","id":"4860"},{"source":"stti","id":"101155-1"}],"accents":[],"tags":["人物"]}
+{"key":"2ef431b5734ce1f1","hanji":"亭仔景","tl":"tîng-á-kíng","headword":"1b21de7dc18dff6d","sources":[{"source":"kungge","id":"C1035"}],"accents":[],"tags":[]}
 {"key":"2ef5d6e8c98d7c47","hanji":"人造纖維","tl":"jîn-tsō tshiam-uî","headword":"0de4e5f098062033","sources":[{"source":"stti","id":"102743-1"}],"accents":[],"tags":[]}
 {"key":"2ef72bbbe9729176","hanji":"橋頂","tl":"kiô-tíng","headword":"833dae2067e9d552","sources":[{"source":"kautian","id":"11720"}],"accents":[],"tags":["交通"]}
 {"key":"2ef7b2b3d2f44843","hanji":"菝","tl":"pua̍t","headword":"bfb2ab73b8937a8d","sources":[{"source":"kautian","id":"16144"}],"accents":[],"tags":[]}

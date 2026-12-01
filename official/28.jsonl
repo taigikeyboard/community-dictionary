@@ -86,11 +86,13 @@
 {"key":"28843c83989ce797","hanji":"鈔仔","tl":"tshau-á","headword":"6001aed3a23cae24","sources":[{"source":"stti","id":"102857-1"}],"accents":[],"tags":[]}
 {"key":"28859e017cbaca6a","hanji":"媧","tl":"o","headword":"2a07cf10c82fe5e4","sources":[{"source":"kautian","id":"15969"}],"accents":[],"tags":[]}
 {"key":"288bcaa2877fe656","hanji":"嚙","tl":"gè","headword":"055bd7846e064f56","sources":[{"source":"kautian","id":"12474"}],"accents":[],"tags":["心情"]}
+{"key":"288d73444cca4471","hanji":"蝦仔盤","tl":"hê-á-puânn","headword":"9ec7314f4f9a998f","sources":[{"source":"kungge","id":"C1002"}],"accents":[],"tags":[]}
 {"key":"288dbdb7eb7f585f","hanji":"發動","tl":"huat-tōng","headword":"4d14f6311f51e5c1","sources":[{"source":"kautian","id":"8732"}],"accents":[],"tags":["動作"]}
 {"key":"288f4b988a2d39a9","hanji":"豪","tl":"hô","headword":"067aaad73de7395d","sources":[{"source":"kautian","id":"16627"}],"accents":[],"tags":[]}
 {"key":"289201e143d393bb","hanji":"摸","tl":"moo","headword":"8e3ed565fae9b04f","sources":[{"source":"kautian","id":"16509"}],"accents":[],"tags":[]}
 {"key":"2892678793fe3dbc","hanji":"液化","tl":"i̍k-huà","headword":"36749c6b5ebbe15d","sources":[{"source":"taigitv","id":"407"}],"accents":[],"tags":["自然","科技"]}
 {"key":"289351a0ccbb5084","hanji":"無禮貌","tl":"bô-lé-māu","headword":"103851ddb0a95c36","sources":[{"source":"kautian","id":"19158"}],"accents":[],"tags":[]}
+{"key":"28940153c4b9d2e2","hanji":"龜骿","tl":"ku-phiann","headword":"252ddb9a1a123f96","sources":[{"source":"kungge","id":"B1004"}],"accents":[],"tags":[]}
 {"key":"2895acdf43e79bea","hanji":"共謀","tl":"kiōng-bôo","headword":"0c87d0aa53ffbda1","sources":[{"source":"kautian","id":"30148"}],"accents":[],"tags":["社會","動作"]}
 {"key":"2899afc2e27a78a0","hanji":"控制變因","tl":"khòng-tsè piàn-in","headword":"2dfd0e345d22d1fc","sources":[{"source":"stti","id":"101602-1"}],"accents":[],"tags":[]}
 {"key":"289a6f287d00f16c","hanji":"行跤花","tl":"kiânn-kha-hue","headword":"06849c508d11ab3a","sources":[{"source":"kautian","id":"14033"}],"accents":[],"tags":["𨑨迌","動作"]}
@@ -109,7 +111,9 @@
 {"key":"28afb19723edf4fd","hanji":"坑崁","tl":"khenn-khàm","headword":"d1d473321220aa4c","sources":[{"source":"kautian","id":"3036"}],"accents":[],"tags":["自然"]}
 {"key":"28b133d9bb52ff0e","hanji":"丑仔","tl":"thiú-á","headword":"c394b58bb3e38d8e","sources":[{"source":"kautian","id":"627"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"28b2e86a8f1e8750","hanji":"槓桿","tl":"kǹg-kuáinn","headword":"09790b66b83bf7f8","sources":[{"source":"stti","id":"102156-1"}],"accents":[],"tags":[]}
+{"key":"28b4047d58cd5b94","hanji":"花盆仔","tl":"hue-phûn-á","headword":"df75c424933c9038","sources":[{"source":"kungge","id":"C1003"}],"accents":[],"tags":[]}
 {"key":"28b4a40517493e9b","hanji":"袂講得","tl":"bē-kóng-lit","headword":"909ee9a9d4bfe6a8","sources":[{"source":"kautian","id":"6663"}],"accents":[],"tags":["性地"]}
+{"key":"28b4cbd33399dcac","hanji":"撞璇仔","tl":"tōng-suān-á","headword":"d0ae9943a9babbbd","sources":[{"source":"kungge","id":"M2026"}],"accents":[],"tags":["家私"]}
 {"key":"28b56f4fb042b32b","hanji":"隨身碟","tl":"suî-sin-tia̍p","headword":"53b1bf0f734d48d6","sources":[{"source":"taigitv","id":"1714"}],"accents":[],"tags":["科技"]}
 {"key":"28b8e00176cbf415","hanji":"覆水泅","tl":"phak-tsuí-siû","headword":"b7ee14d353b59c81","sources":[{"source":"stti","id":"101592-1"}],"accents":[],"tags":[]}
 {"key":"28b8f5e41eeb9c8a","hanji":"猶毋過","tl":"á-m̄-kò","headword":"d01f5094ebaa4e4c","sources":[{"source":"kautian","id":"8584"}],"accents":[],"tags":[]}

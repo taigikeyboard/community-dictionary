@@ -1,10 +1,12 @@
 {"key":"f6013523a869c9b4","hanji":"雞卵","tl":"kue-nn̄g","headword":"288de09623c5383e","sources":[{"source":"kautian","id":"12679"}],"accents":[],"tags":["食食","動物"]}
 {"key":"f60300a006bd080f","hanji":"四拍指揮法","tl":"sù-phik tsí-hui-huat","headword":"41cfe587ff892994","sources":[{"source":"stti","id":"103155-1"}],"accents":[],"tags":[]}
 {"key":"f60342a62228d40b","hanji":"揣頭路","tl":"tshē thâu-lōo","headword":"4c6bb7b86599dacc","sources":[{"source":"kautian","id":"8470"}],"accents":[],"tags":[]}
+{"key":"f606b72d382fb568","hanji":"戮空的","tl":"lak-khang-ê","headword":"f08bd596054d1ec4","sources":[{"source":"kungge","id":"M6022"}],"accents":[],"tags":["家私"]}
 {"key":"f609899818395323","hanji":"農場","tl":"lông-tiûnn","headword":"bb7b5325418eb5fa","sources":[{"source":"kautian","id":"10217"}],"accents":[],"tags":["厝宅","頭路"]}
 {"key":"f60dcbaaf8a8a366","hanji":"算講","tl":"sǹg-kóng","headword":"f2b46281f43a5efc","sources":[{"source":"kautian","id":"29575"}],"accents":[],"tags":[]}
 {"key":"f611265d25226064","hanji":"俞","tl":"lû","headword":"9009e823fd64ae16","sources":[{"source":"kautian","id":"15177"}],"accents":[],"tags":[]}
 {"key":"f612704e4510ccb8","hanji":"水池","tl":"tsuí-tî","headword":"292091c1102bd254","sources":[{"source":"kautian","id":"25009"}],"accents":[],"tags":["厝宅"]}
+{"key":"f61408f1e008fc83","hanji":"桂花甲","tl":"kuì-hue-kah","headword":"5dcdcfa3144b01c1","sources":[{"source":"kungge","id":"O5017"}],"accents":[],"tags":[]}
 {"key":"f6143daa2be4e7e8","hanji":"季軍","tl":"kuì-kun","headword":"7a96ef99eeb47616","sources":[{"source":"kautian","id":"23731"}],"accents":[],"tags":["人物","性地"]}
 {"key":"f61565fa9d51b168","hanji":"網路直播","tl":"bāng-lōo ti̍t-pòo","headword":"07a642ba689b122e","sources":[{"source":"stti","id":"104724-1"}],"accents":[],"tags":[]}
 {"key":"f617847d7b53345d","hanji":"篇","tl":"phinn","headword":"363d76adbc772452","sources":[{"source":"kautian","id":"11272"}],"accents":[],"tags":["形容"]}
@@ -92,9 +94,11 @@
 {"key":"f6996fd9206a040d","hanji":"任內","tl":"jīm-lāi","headword":"45ab3851dd73fcd9","sources":[{"source":"kautian","id":"26097"}],"accents":[],"tags":["時間"]}
 {"key":"f699cd8b90a0e78f","hanji":"墳","tl":"hûn","headword":"6a4f7009be9883a3","sources":[{"source":"kautian","id":"16681"}],"accents":[],"tags":[]}
 {"key":"f69aad6664e53a27","hanji":"生牛仔","tl":"tshenn-gû-á","headword":"61a37f29ec5b6ff8","sources":[{"source":"kautian","id":"29175"}],"accents":[],"tags":[]}
+{"key":"f69ce308d15ea44f","hanji":"蔥管鼻","tl":"tshang-kóng-phīnn","headword":"9e9cca078e7c8da9","sources":[{"source":"kungge","id":"O5071"}],"accents":[],"tags":[]}
 {"key":"f69d384d91fb673c","hanji":"簡體字","tl":"kán-thé-lī","headword":"9516b7bda9a5bd90","sources":[{"source":"kautian","id":"25391"}],"accents":[],"tags":["讀冊"]}
 {"key":"f6a215d25b817208","hanji":"歹面相看","tl":"pháinn-bīn-sio-khuànn","headword":"7d891abb008817f9","sources":[{"source":"kautian","id":"13932"}],"accents":[],"tags":[]}
 {"key":"f6a2c1af08e085fa","hanji":"民間說唱","tl":"bîn-kan suat-tshiùnn","headword":"e7bc64547bae16c3","sources":[{"source":"stti","id":"103206-1"}],"accents":[],"tags":[]}
+{"key":"f6a364a733af8b25","hanji":"工作桌仔","tl":"kang-tsok-toh-á","headword":"7d0a642f115e47ba","sources":[{"source":"kungge","id":"M6010"}],"accents":[],"tags":["家私"]}
 {"key":"f6a36cb702382353","hanji":"做買賣","tl":"tsuè-bué-buē","headword":"1356508d1ed7e337","sources":[{"source":"kautian","id":"18913"}],"accents":[],"tags":[]}
 {"key":"f6a489b91fba2ed2","hanji":"橋頭火車站","tl":"Kiô-á-thâu Hué-tshia-tsām","headword":"12c73f0b545406d6","sources":[{"source":"kautian","id":"21376"}],"accents":[],"tags":["地號名"]}
 {"key":"f6a5a4cf368e87b6","hanji":"賊仔市","tl":"tsha̍t-á-tshī","headword":"cf0f80d8b59d7adf","sources":[{"source":"kautian","id":"10069"},{"source":"stti","id":"104617-2"}],"accents":[],"tags":["頭路"]}
@@ -126,6 +130,7 @@
 {"key":"f6d74ce16535ffc8","hanji":"關節","tl":"kuan-tsat","headword":"6562298a48148cbb","sources":[{"source":"kautian","id":"12917"},{"source":"stti","id":"102605-1"}],"accents":[],"tags":["身軀"]}
 {"key":"f6db96f6bd589a4e","hanji":"三親六認","tl":"sann-tshin-la̍k-līn","headword":"88d102488f63289e","sources":[{"source":"kautian","id":"29384"}],"accents":[],"tags":[]}
 {"key":"f6dbd0013d1ec4a2","hanji":"面頂百","tl":"bīn-tíng-pah","headword":"45303e4237cafc53","sources":[{"source":"kautian","id":"20270"}],"accents":[],"tags":[]}
+{"key":"f6dc705c8c7bf919","hanji":"敆內裡","tl":"kap-lāi-lí","headword":"e58db2be8ada7b56","sources":[{"source":"kungge","id":"F4027"}],"accents":[],"tags":[]}
 {"key":"f6de8f81492fd057","hanji":"貿工程","tl":"bāu-kang-tîng","headword":"9e33deaefc52e8c1","sources":[{"source":"kautian","id":"19210"}],"accents":[],"tags":[]}
 {"key":"f6e1bd128f13caab","hanji":"內視鏡","tl":"lāi-sī-kiànn","headword":"b42d07fd65b4bc02","sources":[{"source":"kautian","id":"28759"}],"accents":[],"tags":["病疼"]}
 {"key":"f6e3c0723127d9b4","hanji":"律詩","tl":"lu̍t-si","headword":"18495cf8d5dbdd00","sources":[{"source":"stti","id":"101164-1"}],"accents":[],"tags":[]}

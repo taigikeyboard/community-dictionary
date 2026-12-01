@@ -4,6 +4,7 @@
 {"key":"dc07ee569b85e0aa","hanji":"觸","tl":"tshiok","headword":"ec3e0bca6cb1093a","sources":[{"source":"kautian","id":"17413"}],"accents":[],"tags":[]}
 {"key":"dc08e0147c7a0db9","hanji":"豬仔","tl":"ti-á","headword":"c916f0a8f26ec319","sources":[{"source":"kautian","id":"11404"}],"accents":[],"tags":["動物"]}
 {"key":"dc09898d0b17232b","hanji":"會不是","tl":"huē-put-sī","headword":"de1a7ff44051998c","sources":[{"source":"kautian","id":"19832"}],"accents":[],"tags":[]}
+{"key":"dc11ceb63b615bdc","hanji":"摃手指跤","tl":"kòng-tshiú-tsí-kha","headword":"99c24da076ba4237","sources":[{"source":"kungge","id":"M2038"}],"accents":[],"tags":["家私"]}
 {"key":"dc13eed9035e979e","hanji":"一日到暗","tl":"tsi̍t-li̍t-kàu-àm","headword":"9bb342f8c1ce771d","sources":[{"source":"kautian","id":"6"}],"accents":[],"tags":["時間"]}
 {"key":"dc163ed1225bce98","hanji":"茉草","tl":"bua̍h-tsháu","headword":"9e69bedee065716c","sources":[{"source":"kautian","id":"5474"}],"accents":[],"tags":["病疼","植物"]}
 {"key":"dc165f7a4a58cd3e","hanji":"魚子","tl":"hû-tsí","headword":"fe807a2216b07ffd","sources":[{"source":"kautian","id":"8091"}],"accents":[],"tags":["食食","動物"]}
@@ -37,6 +38,7 @@
 {"key":"dc4a0609fd041220","hanji":"盤喙錦","tl":"puânn-tshuì-kím","headword":"5b7eb032c450bd15","sources":[{"source":"kautian","id":"11228"},{"source":"stti","id":"102563-1"}],"accents":[],"tags":["𨑨迌","動作"]}
 {"key":"dc4d780996223491","hanji":"千金","tl":"tshian-kim","headword":"3a0c1b42d003e041","sources":[{"source":"kautian","id":"371"}],"accents":[],"tags":["親情","形容"]}
 {"key":"dc4db4fed2052295","hanji":"姜","tl":"khiong","headword":"93acc3a49cb479d8","sources":[{"source":"kautian","id":"15207"}],"accents":[],"tags":[]}
+{"key":"dc4f2da9b7760cad","hanji":"起竹背","tl":"khí-tik-puè","headword":"25cded3c8dc9613c","sources":[{"source":"kungge","id":"B4010"}],"accents":[],"tags":[]}
 {"key":"dc51311507644617","hanji":"心肝蒂","tl":"sim-kuann-tì","headword":"54270f4cb9569ca3","sources":[{"source":"kautian","id":"17923"}],"accents":[],"tags":[]}
 {"key":"dc51aec4c9fd58e9","hanji":"人字淺拖","tl":"jîn-jī tshián-thua","headword":"01f7b0b029e6d5de","sources":[{"source":"taigitv","id":"44"}],"accents":[],"tags":["家私"]}
 {"key":"dc54274d72b84a73","hanji":"詩作","tl":"si-tsok","headword":"e9b792b22113b608","sources":[{"source":"kautian","id":"26569"},{"source":"stti","id":"102065-1"}],"accents":[],"tags":["𨑨迌"]}
@@ -124,6 +126,7 @@
 {"key":"dcd0c0127bb120fd","hanji":"埃","tl":"ia","headword":"a5ba3cdce3f276c2","sources":[{"source":"kautian","id":"15438"}],"accents":[],"tags":[]}
 {"key":"dcd181057826aaa9","hanji":"軟","tl":"luán","headword":"e3a5357043877ce5","sources":[{"source":"kautian","id":"15891"}],"accents":[],"tags":[]}
 {"key":"dcd1a2bb791c6340","hanji":"溶","tl":"iông","headword":"f4577bf0e5c70860","sources":[{"source":"kautian","id":"16293"}],"accents":[],"tags":[]}
+{"key":"dcd1a64c68d63a81","hanji":"轎底","tl":"kiō-té","headword":"0bf4e632f2bdbb8b","sources":[{"source":"kungge","id":"W1005"}],"accents":[],"tags":[]}
 {"key":"dcd2f0e92e4c8743","hanji":"勤快","tl":"khîn-khuài","headword":"a486a28a17566c3e","sources":[{"source":"kautian","id":"30201"}],"accents":[],"tags":["性地"]}
 {"key":"dcd6185cacbcabca","hanji":"吉兆","tl":"kiat-tiāu","headword":"679f146363e04498","sources":[{"source":"kautian","id":"2157"}],"accents":[],"tags":[]}
 {"key":"dcd771815b0893e8","hanji":"這種","tl":"tsit tsióng","headword":"f6357470d16e4476","sources":[{"source":"kautian","id":"22398"}],"accents":[],"tags":[]}

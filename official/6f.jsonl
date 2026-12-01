@@ -13,7 +13,9 @@
 {"key":"6f1739ddab9fdf71","hanji":"飽穗的稻仔，頭犁犁。","tl":"Pá-suī ê tiū-á, thâu-luê-luê.","headword":"b5adae543191e840","sources":[{"source":"kautian","id":"27180"}],"accents":[],"tags":[]}
 {"key":"6f1b7bd8ac111eb2","hanji":"爍","tl":"sih","headword":"774e1dbf31e20232","sources":[{"source":"kautian","id":"12795"}],"accents":[],"tags":["動作"]}
 {"key":"6f1e27c0ba72b1e6","hanji":"薄倖","tl":"po̍k-hīng","headword":"4038cabc67623e88","sources":[{"source":"kautian","id":"29936"}],"accents":[],"tags":[]}
+{"key":"6f1f1f3654fc0a6f","hanji":"做米篩目的篩仔","tl":"tsò bí-thai-ba̍k ê thai-á","headword":"9f36e7f3fa4292c6","sources":[{"source":"kungge","id":"O1035"}],"accents":[],"tags":[]}
 {"key":"6f1f906fc4f3a4be","hanji":"滿滿是","tl":"muá-muá-sī","headword":"01f662538ea23370","sources":[{"source":"kautian","id":"10596"}],"accents":[],"tags":[]}
+{"key":"6f2013a791025dcf","hanji":"保溫片","tl":"pó-un-phìnn","headword":"50a0975657845e9a","sources":[{"source":"kungge","id":"C6014-2"}],"accents":[],"tags":["家私"]}
 {"key":"6f23e8f1d58518fc","hanji":"監禁","tl":"kam-kìm","headword":"aa473d44d45aca99","sources":[{"source":"kautian","id":"10675"}],"accents":[],"tags":["社會"]}
 {"key":"6f264d410e741e7f","hanji":"趁也著趁，食也著食。","tl":"Thàn iā tio̍h thàn, tsia̍h iā tio̍h tsia̍h.","headword":"bdefc749592d6464","sources":[{"source":"kautian","id":"27153"}],"accents":[],"tags":[]}
 {"key":"6f27a5fd9f4a0a55","hanji":"鴨卵","tl":"ah-nn̄g","headword":"426810550bfaf71f","sources":[{"source":"kautian","id":"12101"}],"accents":[],"tags":["食食","動物"]}
@@ -42,15 +44,19 @@
 {"key":"6f54f78384ab1a7c","hanji":"公","tl":"kong","headword":"632d5cca4370ca8b","sources":[{"source":"kautian","id":"577"}],"accents":[],"tags":["親情","人物","形容"]}
 {"key":"6f569fbc738866cd","hanji":"隔熱","tl":"keh-lia̍t","headword":"a384ae1e063c8a20","sources":[{"source":"kautian","id":"28813"}],"accents":[],"tags":["動作"]}
 {"key":"6f585d1afba9520e","hanji":"棉仔枝","tl":"mî-á-ki","headword":"d05734f3d7074c0e","sources":[{"source":"kautian","id":"14325"}],"accents":[],"tags":["家私"]}
+{"key":"6f586fe4268423c9","hanji":"柴雕的太極八卦","tl":"tshâ-tiau ê thài-kik pat-kuà","headword":"1fc143d40dae3d6e","sources":[{"source":"kungge","id":"O1196"}],"accents":[],"tags":[]}
 {"key":"6f58d07247ca20bf","hanji":"枋山鄉","tl":"Pang-suann-hiong","headword":"c768c61ef047a796","sources":[{"source":"kautian","id":"21179"}],"accents":[],"tags":["地號名"]}
 {"key":"6f5a06be6c73c4df","hanji":"成月日","tl":"tsiânn gue̍h-ji̍t","headword":"117533624a22c9f4","sources":[{"source":"kautian","id":"2462"}],"accents":[],"tags":["時間"]}
+{"key":"6f5a086cb91349dc","hanji":"杜英","tl":"tōo-ing","headword":"8f75bf7444675cc1","sources":[{"source":"kungge","id":"F3038"}],"accents":[],"tags":[]}
 {"key":"6f5a4403baa789e5","hanji":"鴨咪仔","tl":"ah-bî-á","headword":"72e51d42e753dd36","sources":[{"source":"kautian","id":"12102"}],"accents":[],"tags":["動物"]}
+{"key":"6f5aee130362e498","hanji":"工作台","tl":"kang-tsok-tâi","headword":"642db83f5f32da2c","sources":[{"source":"kungge","id":"B6003"}],"accents":[],"tags":["家私"]}
 {"key":"6f5aeee9aaf638d3","hanji":"桑","tl":"sáng","headword":"d8802623a39e76f8","sources":[{"source":"kautian","id":"15513"}],"accents":[],"tags":[]}
 {"key":"6f5d1bbb6e6d04e0","hanji":"雞母蟲","tl":"ke-bú-thâng","headword":"6567f055c5e7b7bc","sources":[{"source":"kautian","id":"12672"}],"accents":[],"tags":["動物"]}
 {"key":"6f5ffcdb36c0b4da","hanji":"型式","tl":"hîng-sik","headword":"1db9c200108af50b","sources":[{"source":"kautian","id":"24517"}],"accents":[],"tags":["形容"]}
 {"key":"6f60b02f150294ca","hanji":"生存權","tl":"sing-tsûn-kuân","headword":"c25229bd0f72c089","sources":[{"source":"stti","id":"100560-1"}],"accents":[],"tags":[]}
 {"key":"6f62d69f369b47f0","hanji":"圓栱門","tl":"uân-kóng-mn̂g","headword":"7f144d999b2798d3","sources":[{"source":"kautian","id":"9387"}],"accents":[],"tags":["厝宅"]}
 {"key":"6f62d77f40af0d8d","hanji":"竹崎鄉","tl":"Tik-kiā-hiong","headword":"5249927c41a2b343","sources":[{"source":"kautian","id":"21091"}],"accents":[],"tags":["地號名"]}
+{"key":"6f6354505e285d98","hanji":"雙象頭三界公爐","tl":"siang-tshiūnn-thâu Sam-kài-kong-lôo","headword":"8a90c397b181956f","sources":[{"source":"kungge","id":"O1176"}],"accents":[],"tags":[]}
 {"key":"6f646c4bb6ab2d77","hanji":"樓栱","tl":"lâu-kông","headword":"70b2793e3f0d9fc1","sources":[{"source":"kautian","id":"13817"}],"accents":[],"tags":[]}
 {"key":"6f6755b91cc36b6d","hanji":"舒被","tl":"tshu-phē","headword":"cd543eb63ab4726e","sources":[{"source":"kautian","id":"8922"}],"accents":[],"tags":[]}
 {"key":"6f6bf07b272c8e3d","hanji":"驗尿","tl":"giām-liō","headword":"1a11df9e580349e9","sources":[{"source":"kautian","id":"30230"}],"accents":[],"tags":["病疼"]}
@@ -65,7 +71,7 @@
 {"key":"6f78c877d955ba4f","hanji":"德行","tl":"tik-hīng","headword":"d2d4feb8d584b5e2","sources":[{"source":"kautian","id":"28885"}],"accents":[],"tags":["性地"]}
 {"key":"6f7936cc2a0dd241","hanji":"昌","tl":"tshiong","headword":"bde8a95e1912be6f","sources":[{"source":"kautian","id":"15057"}],"accents":[],"tags":[]}
 {"key":"6f79fd77c935121f","hanji":"套話","tl":"thò-uē","headword":"11c8ecded6d82b57","sources":[{"source":"kautian","id":"5873"}],"accents":[],"tags":["動作"]}
-{"key":"6f7b84eb586a422e","hanji":"石鼓","tl":"tsio̍h-kóo","headword":"93679519a7a76223","sources":[{"source":"kautian","id":"28404"}],"accents":[],"tags":["自然"]}
+{"key":"6f7b84eb586a422e","hanji":"石鼓","tl":"tsio̍h-kóo","headword":"93679519a7a76223","sources":[{"source":"kautian","id":"28404"},{"source":"kungge","id":"S1004"}],"accents":[],"tags":["自然"]}
 {"key":"6f7cc3249494d6f3","hanji":"衛教","tl":"uē-kàu","headword":"c3a8d9eb7c148be5","sources":[{"source":"kautian","id":"25343"}],"accents":[],"tags":["讀冊"]}
 {"key":"6f7ce3af1cf8d625","hanji":"蟯","tl":"giô","headword":"845a80cda547a449","sources":[{"source":"kautian","id":"12592"}],"accents":[],"tags":["身軀","動物"]}
 {"key":"6f7ef65618259103","hanji":"su-tó-lip-puh","tl":"su-tó-lip-puh","headword":"ed7b8e950197b770","sources":[{"source":"kautian","id":"20510"}],"accents":[],"tags":["外來語"]}
@@ -131,6 +137,7 @@
 {"key":"6fd76bb6a9d048e2","hanji":"青恂恂","tl":"tshenn-sún-sún","headword":"9fc5b6a8c0f55e81","sources":[{"source":"kautian","id":"4568"}],"accents":[],"tags":["病疼","心情"]}
 {"key":"6fd7d69d47bbde90","hanji":"南勢","tl":"Lâm-sì","headword":"790465e2ad5981df","sources":[{"source":"kautian","id":"20659"}],"accents":[],"tags":["地號名"]}
 {"key":"6fda053c0733ecbf","hanji":"鹽桑仔","tl":"iâm-sng-á","headword":"f73570c3f17d925f","sources":[{"source":"kautian","id":"14559"}],"accents":[],"tags":["食食","植物"]}
+{"key":"6fdaa7d7af40ebff","hanji":"水車堵","tl":"tsuí-tshia-tóo","headword":"a5d563e63e2aa1f1","sources":[{"source":"kungge","id":"C1024"}],"accents":[],"tags":[]}
 {"key":"6fdbb593be5540c3","hanji":"譀古","tl":"hàm-kóo","headword":"459531a0fc9cd164","sources":[{"source":"kautian","id":"12877"}],"accents":[],"tags":["讀冊"]}
 {"key":"6fde77380ea2ae39","hanji":"膩","tl":"lī","headword":"81102aa7f9f9c631","sources":[{"source":"kautian","id":"16963"}],"accents":[],"tags":[]}
 {"key":"6fe07840e0e05a58","hanji":"新店溪","tl":"Sin-tiàm-khe","headword":"3fe02b4758f160cb","sources":[{"source":"kautian","id":"21426"}],"accents":[],"tags":["地號名"]}
@@ -155,5 +162,6 @@
 {"key":"6ff638fdca02c3cb","hanji":"中央尖山","tl":"Tiong-iong-tsiam-suann","headword":"ea6462ad30fa7352","sources":[{"source":"kautian","id":"20548"}],"accents":[],"tags":["地號名"]}
 {"key":"6ff6a41f96a1c78d","hanji":"致心致血","tl":"tì-sim-tì-huih","headword":"1e8ba42a3424bf1c","sources":[{"source":"kautian","id":"28288"}],"accents":[],"tags":[]}
 {"key":"6ff6dbcea610ac96","hanji":"廟仔","tl":"biō-á","headword":"ae99a1c0697b3d13","sources":[{"source":"kautian","id":"11026"}],"accents":[],"tags":["厝宅"]}
+{"key":"6ff7b15c5f4bcc3f","hanji":"五尺的花鐘","tl":"gōo-tshioh ê hue-tsing","headword":"8c0090b8632601c4","sources":[{"source":"kungge","id":"O1181"}],"accents":[],"tags":[]}
 {"key":"6ffde3104f3a16c2","hanji":"三合院","tl":"sann-ha̍p-īnn","headword":"c19ee884633d12a3","sources":[{"source":"kautian","id":"29249"},{"source":"stti","id":"100068-1"}],"accents":[],"tags":[]}
 {"key":"6fff049cbf247b59","hanji":"勞煩","tl":"lô-huân","headword":"6de5362fcda04b17","sources":[{"source":"kautian","id":"8229"}],"accents":[],"tags":[]}

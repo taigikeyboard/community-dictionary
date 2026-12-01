@@ -34,6 +34,7 @@
 {"key":"75373229e21a7b06","hanji":"貌","tl":"māu","headword":"3fee19b84088cf9b","sources":[{"source":"kautian","id":"16628"}],"accents":[],"tags":[]}
 {"key":"7537b0b351948d06","hanji":"妨","tl":"hông","headword":"370562d6706e0370","sources":[{"source":"kautian","id":"14854"}],"accents":[],"tags":[]}
 {"key":"753a7ef44eb30e72","hanji":"尺","tl":"tshik","headword":"d75c6c90596bf832","sources":[{"source":"kautian","id":"14652"}],"accents":[],"tags":[]}
+{"key":"753b2620b5d64ff4","hanji":"浮字","tl":"phok-jī","headword":"21c077d60c103298","sources":[{"source":"kungge","id":"O5042"}],"accents":[],"tags":[]}
 {"key":"753d96fa73c222ba","hanji":"入學","tl":"li̍p-o̍h","headword":"23fe06814829ced3","sources":[{"source":"kautian","id":"152"}],"accents":[],"tags":["讀冊"]}
 {"key":"753df2fbf012090b","hanji":"雙殺","tl":"siang-sat","headword":"cd5e393223d8002f","sources":[{"source":"taigitv","id":"1543"}],"accents":[],"tags":["運動"]}
 {"key":"753e90b88350c655","hanji":"數字","tl":"sòo-lī","headword":"b9631f8d3b8f95b6","sources":[{"source":"kautian","id":"11121"}],"accents":[],"tags":["讀冊"]}
@@ -69,6 +70,7 @@
 {"key":"756e18f8184fe159","hanji":"大箍把","tl":"tuā-khoo-pé","headword":"eeb01bc7d6ae0d12","sources":[{"source":"kautian","id":"28401"}],"accents":[],"tags":["身軀"]}
 {"key":"7570279e9b49cc02","hanji":"共有","tl":"kiōng-iú","headword":"735c08b4d7c1e21a","sources":[{"source":"kautian","id":"25043"}],"accents":[],"tags":["形容"]}
 {"key":"7570c2d61a18feb0","hanji":"柴杙","tl":"tshâ-khi̍t","headword":"c7cd2b211788929c","sources":[{"source":"kautian","id":"6107"}],"accents":[],"tags":["家私","頭路"]}
+{"key":"7571075796f0918c","hanji":"反手體","tl":"huán-tshiú-thé","headword":"bb94620b738beebb","sources":[{"source":"kungge","id":"O5059"}],"accents":[],"tags":[]}
 {"key":"757119d71f625133","hanji":"拔封","tl":"pue̍h-hong","headword":"ee7f552ee412506a","sources":[{"source":"stti","id":"103601-2"}],"accents":[],"tags":[]}
 {"key":"757203017ccb7dfe","hanji":"鴿","tl":"kah","headword":"1362a838366bd75a","sources":[{"source":"kautian","id":"17214"}],"accents":[],"tags":[]}
 {"key":"7572c6deb452afe2","hanji":"收成","tl":"siu-sîng","headword":"911af5e0d9c84c65","sources":[{"source":"kautian","id":"2478"},{"source":"stti","id":"103339-1"}],"accents":[],"tags":["頭路"]}
@@ -81,10 +83,11 @@
 {"key":"757f0ede04d27b4e","hanji":"抽脂","tl":"thiu-tsi","headword":"ae5fb7a59ff23789","sources":[{"source":"kautian","id":"24492"}],"accents":[],"tags":["病疼"]}
 {"key":"757fab34a58ba70c","hanji":"越武道","tl":"Ua̍t-bú-tō","headword":"2a99c069c51f9047","sources":[{"source":"taigitv","id":"1202"}],"accents":[],"tags":["運動"]}
 {"key":"7580e296446473a9","hanji":"埃","tl":"ai","headword":"0c2998a4694a3e2d","sources":[{"source":"kautian","id":"15437"}],"accents":[],"tags":[]}
-{"key":"758144bbb19e8bc5","hanji":"烏心石","tl":"oo-sim-tsio̍h","headword":"4f8127fb86ecf365","sources":[{"source":"kautian","id":"6240"}],"accents":[],"tags":["厝宅","植物"]}
+{"key":"758144bbb19e8bc5","hanji":"烏心石","tl":"oo-sim-tsio̍h","headword":"4f8127fb86ecf365","sources":[{"source":"kautian","id":"6240"},{"source":"kungge","id":"F3042"}],"accents":[],"tags":["厝宅","植物"]}
 {"key":"75843f2bd33ea9a4","hanji":"針筒","tl":"tsiam-tâng","headword":"073a26c3fef818c5","sources":[{"source":"kautian","id":"29182"},{"source":"stti","id":"101033-1"}],"accents":[],"tags":[]}
 {"key":"7584487d59269286","hanji":"小礁溪","tl":"Sió-ta-khe","headword":"beb5943ae2c04738","sources":[{"source":"kautian","id":"21422"}],"accents":[],"tags":["地號名"]}
 {"key":"7585bd8a42a3fca5","hanji":"挽脈","tl":"bán-be̍h","headword":"d1ff1d988b12df37","sources":[{"source":"kautian","id":"6032"}],"accents":[],"tags":["心情","動作"]}
+{"key":"758904efdcff6b4f","hanji":"保青","tl":"pó-tshenn","headword":"51daedce1bbcf133","sources":[{"source":"kungge","id":"B4016"}],"accents":[],"tags":[]}
 {"key":"758957c0d2183b3b","hanji":"也","tl":"iā","headword":"01e78cd890f034e0","sources":[{"source":"kautian","id":"176"}],"accents":[],"tags":[]}
 {"key":"758b82847395c0ab","hanji":"臺南市","tl":"Tâi-lâm-tshī","headword":"b43ea1779e8c0390","sources":[{"source":"kautian","id":"21250"}],"accents":[],"tags":["地號名"]}
 {"key":"758bd78356ed1371","hanji":"球箠","tl":"kiû-tshê","headword":"e3b54fd9b8920809","sources":[{"source":"kautian","id":"7617"}],"accents":[],"tags":["運動"]}
@@ -120,6 +123,7 @@
 {"key":"75ad02e7f39f7dbe","hanji":"結合律","tl":"kiat-ha̍p-lu̍t","headword":"9a626379e84ed6c7","sources":[{"source":"stti","id":"101857-1"}],"accents":[],"tags":[]}
 {"key":"75ad82c57a1cec0b","hanji":"哈唏","tl":"hah-hì","headword":"edcab0a465bbef9e","sources":[{"source":"kautian","id":"4801"}],"accents":[],"tags":["心情"]}
 {"key":"75adca6f7d78838a","hanji":"濫色紙","tl":"lām-sik-tsuá","headword":"e7c734a0b0f7e413","sources":[{"source":"stti","id":"104198-1"}],"accents":[],"tags":[]}
+{"key":"75aecc05afbf25c0","hanji":"劍指","tl":"kiàm-kí","headword":"12d6280acadd95dc","sources":[{"source":"kungge","id":"O5036"}],"accents":[],"tags":[]}
 {"key":"75af66ede7aff949","hanji":"參宿二","tl":"Tsham-siù-jī","headword":"17ab077423a2fbd8","sources":[{"source":"stti","id":"104091-1"}],"accents":[],"tags":[]}
 {"key":"75afabbf967634d0","hanji":"街","tl":"ke","headword":"17bad7a5dd7f985d","sources":[{"source":"kautian","id":"8984"},{"source":"stti","id":"104457-1"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["交通"]}
 {"key":"75b42676c38f6dc4","hanji":"一個月","tl":"tsi̍t kò ge̍h","headword":"e9fcae3ef58ff70b","sources":[{"source":"kautian","id":"17730"}],"accents":[],"tags":[]}
@@ -160,3 +164,4 @@
 {"key":"75fbbb7ea408a48a","hanji":"多位小數","tl":"to uī sió-sòo","headword":"33390fc53c71b46b","sources":[{"source":"stti","id":"100697-1"}],"accents":[],"tags":[]}
 {"key":"75fbf41dd95846db","hanji":"氣死驗無傷。","tl":"Khì-sí giām bô siong.","headword":"c19c16ef6118966b","sources":[{"source":"kautian","id":"27088"}],"accents":[],"tags":[]}
 {"key":"75fd4fcfe5c82539","hanji":"心電圖","tl":"sim-tiān-tôo","headword":"1c2ee30ea09d63c1","sources":[{"source":"kautian","id":"28845"}],"accents":[],"tags":["病疼"]}
+{"key":"75fd531fbd09fff6","hanji":"熟皮","tl":"si̍k-phuê","headword":"dc655d930fb02c48","sources":[{"source":"kungge","id":"L3002"}],"accents":[],"tags":[]}

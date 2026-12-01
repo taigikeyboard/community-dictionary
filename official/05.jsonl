@@ -26,6 +26,7 @@
 {"key":"052ed70d122125e7","hanji":"划船","tl":"kò-tsûn","headword":"4fe4b35413ce9366","sources":[{"source":"kautian","id":"2216"},{"source":"taigitv","id":"1147"}],"accents":[],"tags":["交通","運動"]}
 {"key":"05308030b4b2b45c","hanji":"客滿","tl":"kheh-muá","headword":"fe3388388030959d","sources":[{"source":"kautian","id":"14131"}],"accents":[],"tags":[]}
 {"key":"0530d94695b2569c","hanji":"幾點半","tl":"kuí tiám puànn","headword":"263b86bd232c92ce","sources":[{"source":"stti","id":"101779-1"}],"accents":[],"tags":[]}
+{"key":"0532cbf21d952ce9","hanji":"油壓模","tl":"iû-ap-bôo","headword":"ea10e3609ac09838","sources":[{"source":"kungge","id":"M2022"}],"accents":[],"tags":["家私"]}
 {"key":"0532d78f3e22cecf","hanji":"勝利投手","tl":"sìng-lī tâu-tshiú","headword":"6595a03ad1efa04a","sources":[{"source":"taigitv","id":"2205"}],"accents":[],"tags":["運動"]}
 {"key":"053453a838be63bd","hanji":"𠯗","tl":"si̍p","headword":"4c7fa7c6b5382c6e","sources":[{"source":"kautian","id":"13456"}],"accents":[],"tags":["動作"]}
 {"key":"05346721841b3c98","hanji":"全等","tl":"tsuân-tíng","headword":"548b5a47fa56e600","sources":[{"source":"stti","id":"100631-2"}],"accents":[],"tags":[]}
@@ -154,7 +155,7 @@
 {"key":"05df45ecd7e3c6b6","hanji":"大豆","tl":"tuā-tāu","headword":"3886de9d5027eb79","sources":[{"source":"kautian","id":"17788"}],"accents":[],"tags":[]}
 {"key":"05df87e78bacbc1f","hanji":"坡度","tl":"pho-tōo","headword":"b349ad93b14f0922","sources":[{"source":"stti","id":"100948-1"}],"accents":[],"tags":[]}
 {"key":"05e014aa3eabb0d1","hanji":"穎","tl":"ínn","headword":"5434333b2cc6fd00","sources":[{"source":"kautian","id":"11812"},{"source":"stti","id":"100518-2"}],"accents":[],"tags":["植物"]}
-{"key":"05e31e925cb736f1","hanji":"算盤","tl":"sǹg-puânn","headword":"b70d93ccf5f78343","sources":[{"source":"kautian","id":"10738"}],"accents":[],"tags":["家私","生理"]}
+{"key":"05e31e925cb736f1","hanji":"算盤","tl":"sǹg-puânn","headword":"b70d93ccf5f78343","sources":[{"source":"kautian","id":"10738"},{"source":"kungge","id":"O1036"}],"accents":[],"tags":["家私","生理"]}
 {"key":"05e5210b5dc3712c","hanji":"查某雨","tl":"tsa-bóo-hōo","headword":"a0e18750a46aaeff","sources":[{"source":"kautian","id":"5100"}],"accents":[],"tags":["自然"]}
 {"key":"05e5b0fee2c28521","hanji":"會堪得","tl":"ē-kham-tsit","headword":"c8f0c4d9084601df","sources":[{"source":"kautian","id":"9612"}],"accents":[],"tags":[]}
 {"key":"05e60d59c165023f","hanji":"蝶","tl":"ia̍h","headword":"4e449cff0efd2def","sources":[{"source":"kautian","id":"16818"}],"accents":[],"tags":[]}

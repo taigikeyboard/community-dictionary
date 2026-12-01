@@ -15,7 +15,7 @@
 {"key":"0a18239bcc33bf5d","hanji":"無偌久","tl":"bô-luā-kú","headword":"7b132c552783780a","sources":[{"source":"kautian","id":"8633"}],"accents":[],"tags":[]}
 {"key":"0a182ebb08751e2f","hanji":"共伴效應","tl":"kiōng-phuān hāu-ìng","headword":"626cfb83dcdeaa2b","sources":[{"source":"taigitv","id":"428"}],"accents":[],"tags":["自然","科技"]}
 {"key":"0a1aa7b6261b2046","hanji":"顧慮","tl":"kòo-lū","headword":"bf0d1beab928a743","sources":[{"source":"kautian","id":"25962"}],"accents":[],"tags":["心情"]}
-{"key":"0a1b056de67f08c9","hanji":"徛心","tl":"khiā-sim","headword":"6159a40fc977627e","sources":[{"source":"kautian","id":"28144"}],"accents":[],"tags":[]}
+{"key":"0a1b056de67f08c9","hanji":"徛心","tl":"khiā-sim","headword":"6159a40fc977627e","sources":[{"source":"kautian","id":"28144"},{"source":"kungge","id":"W6005"}],"accents":[],"tags":["家私"]}
 {"key":"0a1b5b06d821bf75","hanji":"加成","tl":"ka-siânn","headword":"5b7bb7c78323a26a","sources":[{"source":"stti","id":"103123-1"}],"accents":[],"tags":[]}
 {"key":"0a1bf195f6d7b75f","hanji":"選項","tl":"suán-hāng","headword":"69e0a0bed615574a","sources":[{"source":"kautian","id":"23990"},{"source":"taigitv","id":"1776"}],"accents":[],"tags":["讀冊","科技"]}
 {"key":"0a1c4957d8356bd2","hanji":"核心家庭","tl":"hi̍k-sim ka-tîng","headword":"c259257fda9e9613","sources":[{"source":"stti","id":"103948-1"}],"accents":[],"tags":[]}
@@ -55,6 +55,7 @@
 {"key":"0a4dc42e53f5c0ee","hanji":"舊地","tl":"kū-tē","headword":"3e1addca083fe4b3","sources":[{"source":"kautian","id":"30165"}],"accents":[],"tags":["厝宅"]}
 {"key":"0a4e43d8b7a12d49","hanji":"主力","tl":"tsú-li̍k","headword":"0517b02a445f981c","sources":[{"source":"kautian","id":"22776"}],"accents":[],"tags":["形容"]}
 {"key":"0a4fc45430d959cd","hanji":"合唱曲","tl":"ha̍p-tshiùnn-khik","headword":"52957ebccb236d5d","sources":[{"source":"stti","id":"103297-1"}],"accents":[],"tags":[]}
+{"key":"0a4fdafd2ded8641","hanji":"羊仔頭","tl":"iûnn-á-thâu","headword":"e6738756a8805d19","sources":[{"source":"kungge","id":"M6015"}],"accents":[],"tags":["家私"]}
 {"key":"0a50f240eb68a338","hanji":"參茸","tl":"sim-liông","headword":"15bcca440b5e915f","sources":[{"source":"kautian","id":"7045"}],"accents":[],"tags":["病疼","食食"]}
 {"key":"0a513faa50986060","hanji":"毋成猴","tl":"m̄-tsiânn-kâu","headword":"feeffaca554f1ebd","sources":[{"source":"kautian","id":"912"}],"accents":[],"tags":["性地","形容"]}
 {"key":"0a5322db175ed8aa","hanji":"索","tl":"soh","headword":"cddc648a76374684","sources":[{"source":"kautian","id":"6481"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["家私"]}

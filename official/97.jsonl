@@ -22,6 +22,7 @@
 {"key":"971d3f7abdeef2bd","hanji":"下早仔","tl":"e-tsái-á","headword":"90ea418b0a3d3e7e","sources":[{"source":"kautian","id":"310"}],"accents":[],"tags":["時間"]}
 {"key":"971dbfb31e39e8eb","hanji":"歇睏時仔","tl":"heh-khùn-sî-á","headword":"ad08538a938246cc","sources":[{"source":"kautian","id":"14386"}],"accents":[],"tags":[]}
 {"key":"971ebb90a330c131","hanji":"平正","tl":"pînn-tsiànn","headword":"273e9cf1661ad72c","sources":[{"source":"kautian","id":"27345"}],"accents":[],"tags":["性地","形容"]}
+{"key":"971ec5a2ea682907","hanji":"龍柱","tl":"lîng-thiāu","headword":"0b761a6476a0a15d","sources":[{"source":"kungge","id":"S1005"}],"accents":[],"tags":[]}
 {"key":"971f5b054967a384","hanji":"波長","tl":"pho-tn̂g","headword":"5f2b165f390d1875","sources":[{"source":"kautian","id":"25119"}],"accents":[],"tags":["形容"]}
 {"key":"97233ede6dc7961c","hanji":"有較縒","tl":"ū-khah-tsua̍h","headword":"c1a5988655c478b7","sources":[{"source":"kautian","id":"18248"}],"accents":[],"tags":[]}
 {"key":"9724275c78be7e3a","hanji":"起慄色","tl":"khí-lik-sik","headword":"259d53dd1f18bb76","sources":[{"source":"kautian","id":"29898"}],"accents":[],"tags":[]}
@@ -37,6 +38,7 @@
 {"key":"97334e063613e80c","hanji":"素質","tl":"sòo-tsit","headword":"5cd846e6f0a57d13","sources":[{"source":"kautian","id":"6522"}],"accents":[],"tags":["形容"]}
 {"key":"9734df4c6eda8270","hanji":"十六分休止符","tl":"tsa̍p-la̍k-hun hiu-tsí-hû","headword":"3690585e68964b1b","sources":[{"source":"stti","id":"102766-1"}],"accents":[],"tags":[]}
 {"key":"97352e05b69ffde2","hanji":"細齒輪","tl":"sè-khí-lûn","headword":"1470bb6cc34f15f3","sources":[{"source":"stti","id":"100158-4"}],"accents":[],"tags":[]}
+{"key":"9739f56c1136073b","hanji":"油性的粉彩條","tl":"iû-sìng ê hún-tsái-tiâu","headword":"9829927bc0740067","sources":[{"source":"kungge","id":"P3007"}],"accents":[],"tags":[]}
 {"key":"973b0165e5df5ae3","hanji":"肉食","tl":"bah-si̍t","headword":"242bf03e6bbeef7c","sources":[{"source":"kautian","id":"18262"}],"accents":[],"tags":[]}
 {"key":"973be62bfad4c960","hanji":"地皮","tl":"tē-phuê","headword":"84b4d4d732576cde","sources":[{"source":"kautian","id":"2310"}],"accents":[],"tags":["厝宅","自然","生理"]}
 {"key":"974210c3bac405f4","hanji":"釣話","tl":"tiò-uē","headword":"fadff80cf42fe5a4","sources":[{"source":"kautian","id":"19068"}],"accents":[],"tags":[]}
@@ -74,6 +76,7 @@
 {"key":"9777be730b21f689","hanji":"血氣","tl":"huih-khì","headword":"916d1b395e228cce","sources":[{"source":"kautian","id":"2701"}],"accents":[],"tags":["身軀","病疼"]}
 {"key":"9778deccab3fed9f","hanji":"膨疱","tl":"phòng-phā","headword":"2dbb5e4cdcfd3de8","sources":[{"source":"kautian","id":"11867"},{"source":"stti","id":"104025-1"}],"accents":[],"tags":["病疼"]}
 {"key":"977ba0e9b099ec7a","hanji":"厝場","tl":"tshù-tiûnn","headword":"73a846769b1aa00c","sources":[{"source":"kautian","id":"14193"}],"accents":[],"tags":[]}
+{"key":"977d3f66b11f1747","hanji":"椅馬仔","tl":"í-bé-á","headword":"a6d0a1e1b7870e59","sources":[{"source":"kungge","id":"F6004"}],"accents":[],"tags":["家私"]}
 {"key":"977dc5a92377ef07","hanji":"今世","tl":"kim-sè","headword":"ab48b25502f9fa3e","sources":[{"source":"kautian","id":"30136"}],"accents":[],"tags":["時間"]}
 {"key":"977ee9bfa537538f","hanji":"開演","tl":"khai-ián","headword":"1db8864d44bac4a5","sources":[{"source":"kautian","id":"30182"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"977ff1e975891ae3","hanji":"少","tl":"siàu","headword":"b70d35390ae5f2b6","sources":[{"source":"kautian","id":"14651"}],"accents":[],"tags":[]}

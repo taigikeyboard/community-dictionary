@@ -24,6 +24,7 @@
 {"key":"c629e76ad1afcae0","hanji":"手尾","tl":"tshiú-bé","headword":"9a0d6eb507db7da3","sources":[{"source":"kautian","id":"924"}],"accents":[],"tags":["身軀","生理"]}
 {"key":"c62c5dabd92b92ba","hanji":"倭","tl":"e","headword":"eaed08e2e71285d5","sources":[{"source":"kautian","id":"15414"}],"accents":[],"tags":[]}
 {"key":"c62ca19f4b1b6a10","hanji":"發財仔車","tl":"huat-tsâi-á-tshia","headword":"6f3d002ae8f2bba6","sources":[{"source":"kautian","id":"13748"}],"accents":[],"tags":[]}
+{"key":"c62fbaac5341c8d0","hanji":"鉸鍊仔機","tl":"ka-liān-á-ki","headword":"fba214ce50e05dd8","sources":[{"source":"kungge","id":"M6021"}],"accents":[],"tags":["家私"]}
 {"key":"c630e8567f7907ff","hanji":"開發","tl":"khai-huat","headword":"cfa89d76f3023ab8","sources":[{"source":"kautian","id":"9186"}],"accents":[],"tags":["動作"]}
 {"key":"c63161d264ed9c19","hanji":"胎生動物","tl":"thai-sing tōng-bu̍t","headword":"1621f5d0238e60bc","sources":[{"source":"stti","id":"101259-1"}],"accents":[],"tags":[]}
 {"key":"c631ae7b4c7c44f5","hanji":"開幕","tl":"khai-bōo","headword":"79a23d1b9eb9d4e9","sources":[{"source":"kautian","id":"9197"}],"accents":[],"tags":["𨑨迌"]}
@@ -154,7 +155,8 @@
 {"key":"c6f63b14885b9583","hanji":"一半个仔","tl":"tsi̍t-puànn-ê-á","headword":"69417bfa3b240750","sources":[{"source":"kautian","id":"9"}],"accents":[],"tags":["形容"]}
 {"key":"c6f660a20b5d0a9a","hanji":"捕手妨礙","tl":"póo-tshiú hông-gāi","headword":"377bcf7d93bb0004","sources":[{"source":"taigitv","id":"2245"}],"accents":[],"tags":["運動"]}
 {"key":"c6f6d88bd258d82e","hanji":"惡","tl":"ònn","headword":"54621d36119262ea","sources":[{"source":"kautian","id":"15990"}],"accents":[],"tags":[]}
-{"key":"c6f836efac53ef73","hanji":"瓜笠仔","tl":"kue-le̍h-á","headword":"2ac4daea4f6b47ff","sources":[{"source":"kautian","id":"9984"}],"accents":[],"tags":["家私","頭路"]}
+{"key":"c6f792716852d6f1","hanji":"拍糊仔","tl":"phah-kôo-á","headword":"53a24b56364fb74d","sources":[{"source":"kungge","id":"P4012"}],"accents":[],"tags":[]}
+{"key":"c6f836efac53ef73","hanji":"瓜笠仔","tl":"kue-le̍h-á","headword":"2ac4daea4f6b47ff","sources":[{"source":"kautian","id":"9984"},{"source":"kungge","id":"B1019"}],"accents":[],"tags":["家私","頭路"]}
 {"key":"c6f8bda37235189c","hanji":"本居","tl":"pún-ku","headword":"17ec0cf1892c928d","sources":[{"source":"kautian","id":"19759"}],"accents":[],"tags":[]}
 {"key":"c6f968dcbcbab66d","hanji":"水彩用具","tl":"tsuí-tshái iōng-kū","headword":"e27dbeaa42274f5f","sources":[{"source":"stti","id":"100377-1"}],"accents":[],"tags":[]}
 {"key":"c6f9d61cdcfa25a7","hanji":"徛名","tl":"khiā-miâ","headword":"3909334e5fdba91f","sources":[{"source":"kautian","id":"7240"},{"source":"stti","id":"102032-1"}],"accents":[],"tags":["社會","𨑨迌"]}

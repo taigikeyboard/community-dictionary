@@ -19,6 +19,7 @@
 {"key":"09130a99825e31d8","hanji":"苧","tl":"tuē","headword":"19ef9ece136b1b3d","sources":[{"source":"kautian","id":"15358"}],"accents":["鹿港偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["植物"]}
 {"key":"09146c7dbb846fb2","hanji":"竇","tl":"tōo","headword":"e913d65bea01842c","sources":[{"source":"kautian","id":"17392"}],"accents":[],"tags":[]}
 {"key":"0914ce2f10de9a11","hanji":"肉品","tl":"bah-phín","headword":"48ae51f3376db6ec","sources":[{"source":"kautian","id":"23593"}],"accents":[],"tags":["食食"]}
+{"key":"0915e6c92e9735cb","hanji":"鋸鍊仔目","tl":"kù-liān-á-ba̍k","headword":"3a9de1584c2d902e","sources":[{"source":"kungge","id":"M6026"}],"accents":[],"tags":["家私"]}
 {"key":"0915fc6866ff7aa8","hanji":"抱","tl":"phō","headword":"8d384becd42eb065","sources":[{"source":"kautian","id":"3941"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["動作"]}
 {"key":"09175782d388e033","hanji":"霖","tl":"lîm","headword":"b10b2586f5701821","sources":[{"source":"kautian","id":"17637"}],"accents":[],"tags":[]}
 {"key":"091b3a6bd0e26bd6","hanji":"預約","tl":"ī-iok","headword":"427c34ae665fbaca","sources":[{"source":"kautian","id":"25854"}],"accents":[],"tags":["動作"]}
@@ -39,7 +40,7 @@
 {"key":"09397e3713543ff2","hanji":"樂器","tl":"ga̍k-khì","headword":"2997af9d665ab3bd","sources":[{"source":"kautian","id":"22694"},{"source":"stti","id":"102339-1"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"093a0d227f5a46cb","hanji":"誰","tl":"suî","headword":"38f00029d921a0c9","sources":[{"source":"kautian","id":"16826"}],"accents":[],"tags":[]}
 {"key":"093a3e918f77f667","hanji":"走標","tl":"tsáu-pio","headword":"98749ec7957c2ad6","sources":[{"source":"kautian","id":"14066"},{"source":"stti","id":"102539-3"}],"accents":[],"tags":["運動","動作"]}
-{"key":"093bbabf008c4e12","hanji":"石舂臼","tl":"tsio̍h-tsing-khū","headword":"318501e4164e067d","sources":[{"source":"kautian","id":"1950"}],"accents":[],"tags":["家私"]}
+{"key":"093bbabf008c4e12","hanji":"石舂臼","tl":"tsio̍h-tsing-khū","headword":"318501e4164e067d","sources":[{"source":"kautian","id":"1950"},{"source":"kungge","id":"O1113"}],"accents":[],"tags":["家私"]}
 {"key":"093c5cca5a0afc08","hanji":"協商","tl":"hia̍p-siong","headword":"ed6d740c6009ca62","sources":[{"source":"kautian","id":"22635"},{"source":"stti","id":"104101-4"}],"accents":[],"tags":[]}
 {"key":"093c89b391051fd7","hanji":"否定","tl":"hóo-tīng","headword":"b9cf9901810b4e73","sources":[{"source":"kautian","id":"24739"}],"accents":[],"tags":["形容"]}
 {"key":"093dbc36abebd164","hanji":"減","tl":"kiám","headword":"9352b921b2858389","sources":[{"source":"kautian","id":"8524"},{"source":"stti","id":"101802-1"}],"accents":[],"tags":["動作","形容"]}
@@ -93,6 +94,7 @@
 {"key":"098b585ae9ceab19","hanji":"注目","tl":"tsù-bo̍k","headword":"9e3bb2f910e36766","sources":[{"source":"kautian","id":"4342"}],"accents":[],"tags":["心情","性地"]}
 {"key":"098b783023663e08","hanji":"三教","tl":"sam-kàu","headword":"d54a6b2f46054161","sources":[{"source":"kautian","id":"430"}],"accents":[],"tags":["宗教"]}
 {"key":"098bc4e6b4a761a1","hanji":"豬母奶仔","tl":"ti-bú-ling-á","headword":"567a7cb23134ecae","sources":[{"source":"kautian","id":"11407"}],"accents":[],"tags":["植物"]}
+{"key":"098d23bd3753d340","hanji":"笑鳳","tl":"tshiò-hōng","headword":"1625a9ff1896d964","sources":[{"source":"kungge","id":"W5005"}],"accents":[],"tags":[]}
 {"key":"0990938197ca6a11","hanji":"米漿","tl":"bí-tsiunn","headword":"69992c7e78863c43","sources":[{"source":"kautian","id":"2784"}],"accents":[],"tags":["食食"]}
 {"key":"09924502abd7882d","hanji":"姻","tl":"in","headword":"8a8ab9c81a9e87d5","sources":[{"source":"kautian","id":"15213"}],"accents":[],"tags":[]}
 {"key":"0992854efa0a37a1","hanji":"鑑","tl":"kàm","headword":"ea719442903bb1c9","sources":[{"source":"kautian","id":"17502"}],"accents":[],"tags":[]}
@@ -121,6 +123,7 @@
 {"key":"09bd91a176b8088f","hanji":"三角琴","tl":"sann-kak-khîm","headword":"ebef8b8005aca38c","sources":[{"source":"stti","id":"102775-1"}],"accents":[],"tags":[]}
 {"key":"09bf23c56d2983f8","hanji":"過眠","tl":"kuè-bîn","headword":"e9b6f3237aee0f63","sources":[{"source":"kautian","id":"19358"}],"accents":[],"tags":[]}
 {"key":"09c141f63fd8ed37","hanji":"鹹酥雞","tl":"kiâm-soo-ke","headword":"a6529edc5e87899d","sources":[{"source":"kautian","id":"13069"},{"source":"taigitv","id":"750"}],"accents":[],"tags":["食食"]}
+{"key":"09c17093f893dbea","hanji":"褙布","tl":"puè-pòo","headword":"1c18cfec86c0ffb7","sources":[{"source":"kungge","id":"O5003-1"}],"accents":[],"tags":[]}
 {"key":"09c3959ebecc8f61","hanji":"白癬","tl":"pe̍h-sián","headword":"a40ce1df2876ce51","sources":[{"source":"kautian","id":"2034"}],"accents":[],"tags":["病疼"]}
 {"key":"09c3ef1b8b02f561","hanji":"本事","tl":"pún-sū","headword":"e3a148caae39299a","sources":[{"source":"kautian","id":"1718"}],"accents":[],"tags":["性地"]}
 {"key":"09c503c69b94028e","hanji":"自由球","tl":"tsū-iû-kiû","headword":"cbed3f108330547e","sources":[{"source":"stti","id":"103379-1"}],"accents":[],"tags":[]}
@@ -164,6 +167,7 @@
 {"key":"09f1bd9a871ac426","hanji":"鹹梅","tl":"kiâm-m̂","headword":"1184286240afe3a3","sources":[{"source":"kautian","id":"13854"}],"accents":[],"tags":[]}
 {"key":"09f34e71271a9b57","hanji":"雙个旋，惡甲無人問。","tl":"Siang ê tsn̄g, ok kah bô lâng mn̄g.","headword":"5719774d60fd65e5","sources":[{"source":"kautian","id":"27221"}],"accents":[],"tags":[]}
 {"key":"09f38a69790fc101","hanji":"堆積","tl":"tui-tsik","headword":"e7e071481eea9cc7","sources":[{"source":"kautian","id":"24095"}],"accents":[],"tags":["動作"]}
+{"key":"09f3c7d0733cb0d2","hanji":"三花","tl":"sam-hue","headword":"c69d2fe42d5e846f","sources":[{"source":"kungge","id":"C1026"}],"accents":[],"tags":[]}
 {"key":"09f49c440ce80a5d","hanji":"貨船","tl":"hè-tsûn","headword":"7c2c416eb5aebf8e","sources":[{"source":"kautian","id":"7962"}],"accents":[],"tags":["交通"]}
 {"key":"09f644c86b56d5c3","hanji":"佛祖生","tl":"Pu̍t-tsóo-senn","headword":"1b5c42d60649c453","sources":[{"source":"kautian","id":"27486"}],"accents":[],"tags":[]}
 {"key":"09f9d185e77cc1d9","hanji":"大家口","tl":"tuā-ke-kháu","headword":"dd114700f447f259","sources":[{"source":"kautian","id":"414"},{"source":"stti","id":"100115-2"}],"accents":[],"tags":["親情"]}

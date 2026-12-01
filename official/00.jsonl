@@ -56,6 +56,7 @@
 {"key":"00524eb3c4e2fe5a","hanji":"拜年","tl":"pài-nî","headword":"f172b61848d9a35a","sources":[{"source":"kautian","id":"4926"}],"accents":[],"tags":[]}
 {"key":"0052999f20e0c533","hanji":"膏","tl":"koo","headword":"b98f301054fec2ec","sources":[{"source":"kautian","id":"16603"}],"accents":[],"tags":[]}
 {"key":"0053eeccf9fba134","hanji":"三塊","tl":"sann-tè","headword":"e1764b460d941d0e","sources":[{"source":"taigitv","id":"2268"}],"accents":[],"tags":["運動"]}
+{"key":"0056d4d368f62d70","hanji":"福在眼前","tl":"hok-tsāi-gán-tsîng","headword":"4dc2cb1621fe3761","sources":[{"source":"kungge","id":"O1201"}],"accents":[],"tags":[]}
 {"key":"005da9a92d60d8a1","hanji":"埋伏","tl":"bâi-ho̍k","headword":"624ba8177b4c6152","sources":[{"source":"kautian","id":"26310"}],"accents":[],"tags":["動作"]}
 {"key":"005e021f8c173fc7","hanji":"綴","tl":"tuè","headword":"4940b5047c2ca884","sources":[{"source":"kautian","id":"10747"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["動作"]}
 {"key":"005e845619c32975","hanji":"教員","tl":"kàu-guân","headword":"64144084720aa1c6","sources":[{"source":"kautian","id":"7359"}],"accents":[],"tags":["頭路","讀冊"]}
@@ -157,10 +158,10 @@
 {"key":"00f134b43b67403e","hanji":"起草","tl":"khí-tshó","headword":"ba7d50461dc39fea","sources":[{"source":"kautian","id":"26362"}],"accents":[],"tags":["動作"]}
 {"key":"00f2e9be47dd535e","hanji":"曝","tl":"pha̍k","headword":"a6a6b919c944bb8c","sources":[{"source":"kautian","id":"12773"}],"accents":[],"tags":["動作"]}
 {"key":"00f3133f231a68e0","hanji":"里民大會","tl":"lí-bîn tāi-huē","headword":"dfe7aaf0b65d1c07","sources":[{"source":"stti","id":"100904-1"}],"accents":[],"tags":[]}
-{"key":"00f57bfa5a41701b","hanji":"隔間","tl":"keh-king","headword":"7d26083f335563b0","sources":[{"source":"kautian","id":"10328"}],"accents":[],"tags":["厝宅"]}
+{"key":"00f57bfa5a41701b","hanji":"隔間","tl":"keh-king","headword":"7d26083f335563b0","sources":[{"source":"kautian","id":"10328"},{"source":"kungge","id":"P4007"}],"accents":[],"tags":["厝宅"]}
 {"key":"00f6481d85bfcf8b","hanji":"湖面","tl":"ôo-bīn","headword":"125d0f29e7394144","sources":[{"source":"kautian","id":"26485"}],"accents":[],"tags":[]}
 {"key":"00f6d0574dc049f4","hanji":"字義","tl":"jī-gī","headword":"2fcc4207b0da27b2","sources":[{"source":"stti","id":"100709-1"}],"accents":[],"tags":[]}
-{"key":"00fd254d60a44fc7","hanji":"時鐘","tl":"sî-tsing","headword":"a11e6e720fdca381","sources":[{"source":"kautian","id":"6073"}],"accents":[],"tags":["家私"]}
+{"key":"00fd254d60a44fc7","hanji":"時鐘","tl":"sî-tsing","headword":"a11e6e720fdca381","sources":[{"source":"kautian","id":"6073"},{"source":"kungge","id":"O1027"}],"accents":[],"tags":["家私"]}
 {"key":"00fd2ca3c3a7b4cc","hanji":"幫贊","tl":"pang-tsān","headword":"0c75bcd6653466e0","sources":[{"source":"kautian","id":"12181"}],"accents":[],"tags":[]}
 {"key":"00fe474402c130ce","hanji":"袂收山","tl":"buē-siu-suann","headword":"06edabfbb1e5bc13","sources":[{"source":"kautian","id":"6638"}],"accents":[],"tags":[]}
 {"key":"00ff85d754c71d2b","hanji":"唱聲","tl":"tshiàng-siann","headword":"b9e1376526b9ae72","sources":[{"source":"kautian","id":"7066"}],"accents":[],"tags":["性地"]}

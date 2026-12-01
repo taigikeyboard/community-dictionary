@@ -47,6 +47,7 @@
 {"key":"5048fa726c6b4885","hanji":"窯烘麭","tl":"iô-hang-pháng","headword":"19659fc412026f5e","sources":[{"source":"taigitv","id":"115"}],"accents":[],"tags":["食食"]}
 {"key":"504c0c9b3f7bf388","hanji":"千古","tl":"tshian-kóo","headword":"d1a28bf5e8872477","sources":[{"source":"kautian","id":"25987"}],"accents":[],"tags":["時間"]}
 {"key":"504c91d05d646976","hanji":"觀前顧後","tl":"kuan-tsîng-kòo-āu","headword":"978c0c1eaba66a90","sources":[{"source":"kautian","id":"13391"}],"accents":[],"tags":["性地"]}
+{"key":"504e2202f4861180","hanji":"塭仔砧","tl":"un-á-tiam","headword":"7e32865bfe3bfee8","sources":[{"source":"kungge","id":"M6002"}],"accents":[],"tags":["家私"]}
 {"key":"504ff11e108ddc21","hanji":"攑箸","tl":"gia̍h tū","headword":"1e89feae303085f8","sources":[{"source":"kautian","id":"13108"}],"accents":[],"tags":["食食"]}
 {"key":"50505771f56158d3","hanji":"產業","tl":"sán-gia̍p","headword":"a8080a68f98bb63f","sources":[{"source":"kautian","id":"7672"},{"source":"stti","id":"101649-1"}],"accents":[],"tags":["生理"]}
 {"key":"5051fd819993233a","hanji":"海墘","tl":"hái-kînn","headword":"5138e7ea4a401651","sources":[{"source":"kautian","id":"6210"}],"accents":[],"tags":["自然"]}
@@ -92,6 +93,7 @@
 {"key":"509a4476ff2bfd48","hanji":"跤腿","tl":"kha-thuí","headword":"8fef11310bb9574a","sources":[{"source":"kautian","id":"10119"}],"accents":[],"tags":["身軀"]}
 {"key":"509b0f056249185c","hanji":"符號","tl":"hû-hō","headword":"b2fd0895778b2b63","sources":[{"source":"kautian","id":"7710"},{"source":"stti","id":"101665-1"}],"accents":[],"tags":["讀冊"]}
 {"key":"50a0e1f50df4a1a6","hanji":"水壺","tl":"tsuí-ôo","headword":"b703a4d1ee71d5a1","sources":[{"source":"stti","id":"103082-1"}],"accents":[],"tags":[]}
+{"key":"50a920d60b671564","hanji":"堵頭","tl":"tóo-thâu","headword":"4d24cd66345e1d52","sources":[{"source":"kungge","id":"C1031"}],"accents":[],"tags":[]}
 {"key":"50a9ae381d6c0508","hanji":"歁呆","tl":"khám-tai","headword":"dd64c7934a8116c7","sources":[{"source":"kautian","id":"19297"}],"accents":[],"tags":[]}
 {"key":"50ab8bfb15891f9f","hanji":"食甜，憶著鹹。","tl":"Tsia̍h tinn, it-tio̍h kiâm.","headword":"af35fe93156699af","sources":[{"source":"kautian","id":"29045"}],"accents":[],"tags":[]}
 {"key":"50b53ad75c5a8fc2","hanji":"古董","tl":"kóo-tóng","headword":"b13bd4ab9e4a77a8","sources":[{"source":"kautian","id":"1574"}],"accents":[],"tags":["𨑨迌"]}

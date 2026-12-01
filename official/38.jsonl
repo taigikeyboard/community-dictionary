@@ -11,6 +11,7 @@
 {"key":"38143a3cd00fa9c6","hanji":"屑","tl":"sut","headword":"52a976655d3b2b51","sources":[{"source":"kautian","id":"5883"}],"accents":[],"tags":[]}
 {"key":"38153c7db0adf18c","hanji":"亂亂","tl":"luān-luān","headword":"5c587941a3c53529","sources":[{"source":"kautian","id":"19250"}],"accents":[],"tags":[]}
 {"key":"3819df491eb25746","hanji":"灇水","tl":"tsâng-tsuí","headword":"d0b4dfb410de36e0","sources":[{"source":"kautian","id":"14537"}],"accents":[],"tags":["動作"]}
+{"key":"381cb848dcf9600c","hanji":"純銀的秤仔","tl":"sûn-gîn-ê tshìn-á","headword":"220f257fe267642e","sources":[{"source":"kungge","id":"M2015"}],"accents":[],"tags":["家私"]}
 {"key":"38201a7b7367ed44","hanji":"推測","tl":"thui-tshik","headword":"cb041963827b5396","sources":[{"source":"kautian","id":"7383"}],"accents":[],"tags":["心情"]}
 {"key":"382134825713fe80","hanji":"頂一步","tl":"tíng-tsi̍t-pōo","headword":"898d246dfd0cc24e","sources":[{"source":"taigitv","id":"1819"}],"accents":[],"tags":["科技"]}
 {"key":"3822172ac77c3ada","hanji":"軍事防禦","tl":"kun-sū hông-gū","headword":"2f2f8cdcc719737d","sources":[{"source":"stti","id":"101271-1"}],"accents":[],"tags":[]}
@@ -20,11 +21,12 @@
 {"key":"38254351a69ab4ac","hanji":"出去若拍毋見，轉來若抾著。","tl":"Tshut--khì ná phah-m̄-kìnn, tńg--lâi ná khioh--tio̍h.","headword":"cf0f11837886d83f","sources":[{"source":"kautian","id":"29743"}],"accents":[],"tags":[]}
 {"key":"3826a3f8a22a706f","hanji":"發電機","tl":"huat-tiān-ki","headword":"24690483a00f4aed","sources":[{"source":"stti","id":"101828-1"}],"accents":[],"tags":[]}
 {"key":"3827a7982e76a01e","hanji":"軌道","tl":"kuí-tō","headword":"abee9953258b50e8","sources":[{"source":"kautian","id":"5547"}],"accents":[],"tags":["交通"]}
+{"key":"3827b0e788e4f461","hanji":"蟬造型的花器","tl":"siân tsō-hîng ê hue-khì","headword":"14aa71181dfec687","sources":[{"source":"kungge","id":"O1162"}],"accents":[],"tags":[]}
 {"key":"382870d02bc16b3d","hanji":"出運","tl":"tshut-ūn","headword":"a7b26ad66053ed2c","sources":[{"source":"kautian","id":"1581"}],"accents":[],"tags":[]}
 {"key":"382bbeca58a79c19","hanji":"心肝較大過王莽。","tl":"Sim-kuann khah tuā kuè Ông Bóng.","headword":"dc15d2234751ac0e","sources":[{"source":"kautian","id":"27766"}],"accents":[],"tags":[]}
 {"key":"382d0abdbb7369f7","hanji":"草蝦","tl":"tsháu-hê","headword":"f547234919e4092e","sources":[{"source":"kautian","id":"6611"}],"accents":[],"tags":["食食","動物"]}
 {"key":"382d218eceedc725","hanji":"國產車","tl":"kok-sán-tshia","headword":"f64abe2ea99417ab","sources":[{"source":"kautian","id":"23232"}],"accents":[],"tags":["交通"]}
-{"key":"382f615055455884","hanji":"鹿仔","tl":"lo̍k-á","headword":"f567df4a8332c257","sources":[{"source":"kautian","id":"8094"}],"accents":[],"tags":["動物","頭路"]}
+{"key":"382f615055455884","hanji":"鹿仔","tl":"lo̍k-á","headword":"f567df4a8332c257","sources":[{"source":"kautian","id":"8094"},{"source":"kungge","id":"F1017"}],"accents":[],"tags":["動物","頭路"]}
 {"key":"382fe49b2da9010c","hanji":"頷腮","tl":"ām-tshi","headword":"f2902423233b0c5b","sources":[{"source":"kautian","id":"12075"}],"accents":[],"tags":["身軀"]}
 {"key":"38325bcb6440ec21","hanji":"尻川仔花","tl":"kha-tshng-á-hue","headword":"8738a9b41860fd2e","sources":[{"source":"kautian","id":"29940"}],"accents":[],"tags":[]}
 {"key":"38327215c5b6d99d","hanji":"唬","tl":"hóo","headword":"8bc839f91918a8cc","sources":[{"source":"kautian","id":"7013"}],"accents":[],"tags":[]}
@@ -41,6 +43,7 @@
 {"key":"3846ad5c74de36f3","hanji":"好禮","tl":"hó-lé","headword":"bb48577d7231d55a","sources":[{"source":"kautian","id":"2417"}],"accents":[],"tags":["性地"]}
 {"key":"384766ba5da8d518","hanji":"軍階","tl":"kun-kai","headword":"50e2f0b462f01850","sources":[{"source":"kautian","id":"26282"}],"accents":[],"tags":["頭路","社會"]}
 {"key":"384ab07b4b7b6b64","hanji":"蘭嶼","tl":"Lân-sū","headword":"68b553855fe0739e","sources":[{"source":"stti","id":"102637-1"}],"accents":[],"tags":[]}
+{"key":"384b94d3e2200951","hanji":"火喙","tl":"hué-tshuì","headword":"339ffd99e058394c","sources":[{"source":"kungge","id":"M2008"}],"accents":[],"tags":["家私"]}
 {"key":"384c3e1ab21dee03","hanji":"燒氣","tl":"sio-khì","headword":"915821d54fed2992","sources":[{"source":"kautian","id":"29467"}],"accents":[],"tags":[]}
 {"key":"384e0407b706ce3f","hanji":"編","tl":"pian","headword":"3c89f2ee6c480e25","sources":[{"source":"kautian","id":"11279"}],"accents":[],"tags":[]}
 {"key":"384e109c06c86d99","hanji":"粉腸仔","tl":"hún-tn̂g-á","headword":"c88849079f48f42b","sources":[{"source":"kautian","id":"6460"}],"accents":[],"tags":["食食"]}
@@ -140,6 +143,7 @@
 {"key":"38f7e7e7da9cae83","hanji":"採收","tl":"tshái-siu","headword":"4e35286cf422343b","sources":[{"source":"kautian","id":"28948"}],"accents":[],"tags":["頭路"]}
 {"key":"38f8c2f01582d5ce","hanji":"文心中清","tl":"Bûn-sim Tiong-tshing","headword":"644f7c6ffca4ae94","sources":[{"source":"kautian","id":"27968"}],"accents":[],"tags":["地號名"]}
 {"key":"38f90844371c09aa","hanji":"正向","tl":"tsiànn-hiòng","headword":"8b59d0346c9653be","sources":[{"source":"taigitv","id":"2283"}],"accents":[],"tags":["運動"]}
+{"key":"38f94e7363cd11a5","hanji":"挲密刀","tl":"so-ba̍t-to","headword":"9eb82800b1a039f0","sources":[{"source":"kungge","id":"C2029"}],"accents":[],"tags":["家私"]}
 {"key":"38fadd76ced7fd81","hanji":"家庭暴力","tl":"ka-tîng pō-li̍k","headword":"e497261b97e4847f","sources":[{"source":"stti","id":"103918-1"}],"accents":[],"tags":[]}
 {"key":"38fb5dfc3cc2e7c1","hanji":"輸出","tl":"su-tshut","headword":"cd0ddbc8d9674b4b","sources":[{"source":"kautian","id":"11961"}],"accents":[],"tags":["交通","科技"]}
 {"key":"38fb8bf037733a8c","hanji":"胚珠","tl":"phue-tsu","headword":"219bbeb37c786d5d","sources":[{"source":"stti","id":"101262-1"}],"accents":[],"tags":[]}

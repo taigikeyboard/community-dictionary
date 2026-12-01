@@ -85,6 +85,7 @@
 {"key":"f3854582f0f4a53f","hanji":"書刊","tl":"su-khan","headword":"fe01afaef30668e7","sources":[{"source":"kautian","id":"26325"}],"accents":[],"tags":["家私"]}
 {"key":"f3862b140c532a16","hanji":"員警","tl":"uân-kíng","headword":"40d0f29ff88eef8d","sources":[{"source":"kautian","id":"22872"}],"accents":[],"tags":["頭路"]}
 {"key":"f387463423e0c1b8","hanji":"海產","tl":"hái-sán","headword":"044af3f87c9dc385","sources":[{"source":"kautian","id":"6197"}],"accents":[],"tags":["食食","動物"]}
+{"key":"f387e27ccdb840d5","hanji":"塗內走","tl":"thôo-lāi-tsáu","headword":"9990daf13897c286","sources":[{"source":"kungge","id":"C4025-2"}],"accents":[],"tags":[]}
 {"key":"f388a9472a7f0eab","hanji":"倚身球","tl":"uá-sin-kiû","headword":"ef8ed560ae070dd5","sources":[{"source":"taigitv","id":"2159"}],"accents":[],"tags":["運動"]}
 {"key":"f389894253815330","hanji":"襞","tl":"phé","headword":"a4abe60431c046b2","sources":[{"source":"kautian","id":"17342"}],"accents":[],"tags":[]}
 {"key":"f389b68504a391f8","hanji":"太魯閣大山","tl":"Thā-lóo-kooh-tuā-suann","headword":"d0c2a8bd24a2a7c3","sources":[{"source":"kautian","id":"20552"}],"accents":[],"tags":["地號名"]}
@@ -147,7 +148,7 @@
 {"key":"f3dedddb081d1afd","hanji":"被囊","tl":"phē-long","headword":"50a809f5c6de2595","sources":[{"source":"kautian","id":"7883"}],"accents":[],"tags":["家私"]}
 {"key":"f3df7626a02ff559","hanji":"被全壘打","tl":"pī tsuân-luí-tánn","headword":"ebad727db00917f7","sources":[{"source":"taigitv","id":"2368"}],"accents":[],"tags":["運動"]}
 {"key":"f3e1599a460e583b","hanji":"無安打比賽","tl":"bô an-tánn pí-sài","headword":"7b852ece644c8c64","sources":[{"source":"taigitv","id":"2210"}],"accents":[],"tags":["運動"]}
-{"key":"f3e166706543467d","hanji":"三輪車","tl":"sann-lián-tshia","headword":"6e1254441e0ccac4","sources":[{"source":"kautian","id":"525"}],"accents":[],"tags":["交通"]}
+{"key":"f3e166706543467d","hanji":"三輪車","tl":"sann-lián-tshia","headword":"6e1254441e0ccac4","sources":[{"source":"kautian","id":"525"},{"source":"kungge","id":"O1044"}],"accents":[],"tags":["交通"]}
 {"key":"f3e4d62a38dfe0a8","hanji":"夾鼎","tl":"kiap-tiánn","headword":"0249f603ba0166bd","sources":[{"source":"kautian","id":"19768"}],"accents":[],"tags":[]}
 {"key":"f3e6b118e5fe6cac","hanji":"情","tl":"tsiânn","headword":"2ebb9d85ead0e9a0","sources":[{"source":"kautian","id":"15734"}],"accents":[],"tags":[]}
 {"key":"f3e90b37c8b2b6a0","hanji":"警官","tl":"kìng-kuann","headword":"3cae0482b420e5a2","sources":[{"source":"kautian","id":"25956"}],"accents":[],"tags":[]}

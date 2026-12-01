@@ -86,6 +86,7 @@
 {"key":"f983178928d3030a","hanji":"心境","tl":"sim-kíng","headword":"3a39e2dbe2c73d9b","sources":[{"source":"kautian","id":"25479"}],"accents":[],"tags":["心情"]}
 {"key":"f9851d7ca3eaf045","hanji":"赤尾鮐","tl":"tshiah-bué-tai","headword":"22c932cd385113ef","sources":[{"source":"stti","id":"103508-2"}],"accents":[],"tags":[]}
 {"key":"f9858b0a8f02510a","hanji":"流鼻水","tl":"lâu phīnn-tsuí","headword":"014073782a8d0bc8","sources":[{"source":"kautian","id":"5203"}],"accents":[],"tags":["病疼"]}
+{"key":"f986063d812b1bea","hanji":"豬跤楠","tl":"ti-kha-lâm","headword":"aa7657c7651a0b86","sources":[{"source":"kungge","id":"F3040"}],"accents":[],"tags":[]}
 {"key":"f987c56852de9f55","hanji":"有底","tl":"ū-tué","headword":"16ca3cf9149dcf29","sources":[{"source":"kautian","id":"2487"}],"accents":[],"tags":["生理","心情","形容"]}
 {"key":"f989dc8b97949e8b","hanji":"厚 tshì-sù","tl":"kāu tshì-sù","headword":"6c11fab77b42a20e","sources":[{"source":"taigitv","id":"849"}],"accents":[],"tags":["食食"]}
 {"key":"f98a42ffacb83c00","hanji":"憢疑","tl":"giâu-gî","headword":"3172706776c9661d","sources":[{"source":"kautian","id":"11086"}],"accents":[],"tags":["心情"]}
@@ -112,6 +113,7 @@
 {"key":"f9aeb0cea099bd7a","hanji":"槤","tl":"liân","headword":"a7a226ce8f922110","sources":[{"source":"kautian","id":"16731"}],"accents":[],"tags":[]}
 {"key":"f9b08c299411025c","hanji":"少年事件處理法","tl":"Siàu-liân Sū-kiānn Tshú-lí-huat","headword":"2ac04cab9870b27b","sources":[{"source":"stti","id":"100305-1"}],"accents":[],"tags":[]}
 {"key":"f9b186d81e8e3af8","hanji":"轟","tl":"hong","headword":"9a9eaae64a5d2c23","sources":[{"source":"kautian","id":"17465"}],"accents":[],"tags":[]}
+{"key":"f9b1c59617e926f2","hanji":"仿古的銅鼎","tl":"hóng-kóo ê tâng-tiánn","headword":"15b9b992ea5fb713","sources":[{"source":"kungge","id":"O1099"}],"accents":[],"tags":[]}
 {"key":"f9b27d80912d29e0","hanji":"潮州鎮","tl":"Tiô-tsiu-tìn","headword":"6f3e9b6583e73ab5","sources":[{"source":"kautian","id":"21156"}],"accents":[],"tags":["地號名"]}
 {"key":"f9b58809b9105428","hanji":"狗空","tl":"káu-khang","headword":"30dd2b244aeb0de9","sources":[{"source":"kautian","id":"4349"}],"accents":[],"tags":["動物"]}
 {"key":"f9b732d13363b852","hanji":"面前","tl":"bīn-tsîng","headword":"9a4565c7d7600cd4","sources":[{"source":"kautian","id":"5605"}],"accents":[],"tags":["時間"]}
@@ -140,7 +142,9 @@
 {"key":"f9e751e2a7fa238d","hanji":"本葉","tl":"pún-hio̍h","headword":"4fcd327ea559bea3","sources":[{"source":"stti","id":"103193-1"}],"accents":[],"tags":[]}
 {"key":"f9eb450e417e6abb","hanji":"溉","tl":"kài","headword":"4787a0d10830b36f","sources":[{"source":"kautian","id":"16066"}],"accents":[],"tags":[]}
 {"key":"f9eb89874cf096c4","hanji":"荏身","tl":"lám-sin","headword":"8fcd10877a4132df","sources":[{"source":"kautian","id":"6641"}],"accents":[],"tags":["病疼"]}
+{"key":"f9ec441bcf78ef11","hanji":"植眉","tl":"ti̍t-bâi","headword":"41da6fce94d78d4b","sources":[{"source":"kungge","id":"O5061"}],"accents":[],"tags":[]}
 {"key":"f9ee8912ab9706fe","hanji":"學甲區","tl":"Ha̍k-kah-khu","headword":"1d3e11e599aeb1a1","sources":[{"source":"kautian","id":"21108"}],"accents":[],"tags":["地號名"]}
+{"key":"f9f0930d41fc5e3a","hanji":"栽目睭毛","tl":"tsai-ba̍k-tsiu-moo","headword":"cd5f565a410dfcee","sources":[{"source":"kungge","id":"F5040"}],"accents":[],"tags":[]}
 {"key":"f9f1cc39fc47d405","hanji":"毒蛇","tl":"to̍k-tsuâ","headword":"aea94138bebcca17","sources":[{"source":"kautian","id":"30010"}],"accents":[],"tags":["動物"]}
 {"key":"f9f536f454105798","hanji":"切換視窗","tl":"tshiat-uānn sī-thang","headword":"45a43e6424274b41","sources":[{"source":"stti","id":"102967-1"}],"accents":[],"tags":[]}
 {"key":"f9f54e306e25dec1","hanji":"累計","tl":"luí-kè","headword":"4febe1a3a66a9c6b","sources":[{"source":"kautian","id":"23779"}],"accents":[],"tags":["動作"]}

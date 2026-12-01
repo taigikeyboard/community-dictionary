@@ -26,6 +26,7 @@
 {"key":"e1374cf840a1c4a7","hanji":"網版印刷","tl":"bāng-pán ìn-suat","headword":"08d201184a8c94d3","sources":[{"source":"stti","id":"104722-1"}],"accents":[],"tags":[]}
 {"key":"e137d11d670e372c","hanji":"延續","tl":"iân-sio̍k","headword":"d8a9b444221a574c","sources":[{"source":"kautian","id":"23014"}],"accents":[],"tags":["動作"]}
 {"key":"e1388b371a33d071","hanji":"龜崙社","tl":"Ku-lun-siā","headword":"e3e8cc0425e086ff","sources":[{"source":"kautian","id":"21782"}],"accents":[],"tags":["地號名"]}
+{"key":"e138e2d277f42b3e","hanji":"洋蔥皮","tl":"iûnn-tshang-phuê","headword":"c9ac5c9c3f6e5e08","sources":[{"source":"kungge","id":"F3065"}],"accents":[],"tags":[]}
 {"key":"e138e3b75c382ca0","hanji":"瞭過","tl":"lió--kuè","headword":"2a71b7300ac33651","sources":[{"source":"stti","id":"101998-2"}],"accents":[],"tags":[]}
 {"key":"e138e93c7dc5c42b","hanji":"中正紀念堂","tl":"Tiong-tsìng Kì-liām-tn̂g","headword":"8e4a3d0816e2ad91","sources":[{"source":"kautian","id":"21304"}],"accents":[],"tags":["地號名"]}
 {"key":"e13949d3226efba4","hanji":"住所","tl":"tsū-sóo","headword":"b68b98dbc1348f37","sources":[{"source":"kautian","id":"2899"}],"accents":[],"tags":["厝宅"]}
@@ -62,6 +63,7 @@
 {"key":"e1643feddc1a97b4","hanji":"槳仔","tl":"tsiúnn-á","headword":"ff5786f95f1be8c5","sources":[{"source":"kautian","id":"11117"}],"accents":[],"tags":["交通"]}
 {"key":"e164d94bd3b7a294","hanji":"紅目","tl":"âng-ba̍k","headword":"9ded85b62045c9d1","sources":[{"source":"kautian","id":"5389"}],"accents":[],"tags":["病疼","心情"]}
 {"key":"e16510fa3cbe19d9","hanji":"在地","tl":"tsāi-tuē","headword":"5db01989bf728b5c","sources":[{"source":"kautian","id":"2162"}],"accents":[],"tags":["自然"]}
+{"key":"e166d62d336c1bd1","hanji":"洋漆","tl":"iûnn-tshat","headword":"c862ca94ba59388c","sources":[{"source":"kungge","id":"W3009"}],"accents":[],"tags":[]}
 {"key":"e168d2a361df969d","hanji":"懸發球","tl":"kuân-huat-kiû","headword":"6fd8470265e3da48","sources":[{"source":"stti","id":"103648-1"}],"accents":[],"tags":[]}
 {"key":"e1694c73bef9d2be","hanji":"江湖","tl":"kang-ôo","headword":"2990b98aff3ebd6c","sources":[{"source":"kautian","id":"2737"}],"accents":[],"tags":["社會","性地"]}
 {"key":"e16b5bdae12723ca","hanji":"部屬","tl":"pōo-sio̍k","headword":"a3e0e4b330a54dd2","sources":[{"source":"kautian","id":"22940"}],"accents":[],"tags":["親情"]}
@@ -102,6 +104,7 @@
 {"key":"e1a36cd81d9b9093","hanji":"二軍","tl":"lī-kun","headword":"7898f798f10aba74","sources":[{"source":"taigitv","id":"2053"}],"accents":[],"tags":["運動"]}
 {"key":"e1a569f5a7f289da","hanji":"心跳","tl":"sim-thiàu","headword":"1dcf4852213bfe9a","sources":[{"source":"kautian","id":"25478"},{"source":"stti","id":"103014-1"}],"accents":[],"tags":["病疼","心情"]}
 {"key":"e1a6280eeae03b2c","hanji":"生話","tl":"sinn-uē","headword":"4202c8978d346b3f","sources":[{"source":"kautian","id":"1985"}],"accents":[],"tags":["讀冊","性地"]}
+{"key":"e1a651bbe99f1c03","hanji":"花板","tl":"hue-pán","headword":"185113b0a91a0528","sources":[{"source":"kungge","id":"C2008"}],"accents":[],"tags":["家私"]}
 {"key":"e1aa261fd81025c6","hanji":"文字樣式","tl":"bûn-jī iūnn-sik","headword":"3adf199b85c1fa5c","sources":[{"source":"taigitv","id":"1771"}],"accents":[],"tags":["科技"]}
 {"key":"e1aa59feff169e08","hanji":"埔姜頭","tl":"Poo-kiunn-thâu","headword":"7f1dfc3414939aa5","sources":[{"source":"kautian","id":"21686"}],"accents":[],"tags":["地號名"]}
 {"key":"e1ab508fef5025f0","hanji":"異形仝音詞","tl":"ī-hîng-kāng-im-sû","headword":"721562097b214c98","sources":[{"source":"stti","id":"101653-2"}],"accents":[],"tags":[]}

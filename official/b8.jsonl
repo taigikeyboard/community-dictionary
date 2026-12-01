@@ -48,7 +48,7 @@
 {"key":"b839058df9aa5b15","hanji":"部門","tl":"pōo-mn̂g","headword":"6c180de8d3c6f321","sources":[{"source":"kautian","id":"22598"}],"accents":[],"tags":[]}
 {"key":"b83aea5ac71a7155","hanji":"新娘草","tl":"sin-niû-tsháu","headword":"ccec062130baa9c5","sources":[{"source":"kautian","id":"27356"}],"accents":[],"tags":[]}
 {"key":"b83af39171a57c69","hanji":"性癖","tl":"sìng-phiah","headword":"787d3e1581de9810","sources":[{"source":"kautian","id":"3932"}],"accents":[],"tags":["性地"]}
-{"key":"b83b2575ef5a3fd0","hanji":"雞卵面","tl":"ke-nn̄g-bīn","headword":"bf9110627efba688","sources":[{"source":"kautian","id":"14610"}],"accents":[],"tags":["身軀"]}
+{"key":"b83b2575ef5a3fd0","hanji":"雞卵面","tl":"ke-nn̄g-bīn","headword":"bf9110627efba688","sources":[{"source":"kautian","id":"14610"},{"source":"kungge","id":"O5007"}],"accents":[],"tags":["身軀"]}
 {"key":"b83bf610cb44c995","hanji":"合計","tl":"ha̍p-kè","headword":"cdc08c8ec6ee03de","sources":[{"source":"kautian","id":"24028"}],"accents":[],"tags":["生理"]}
 {"key":"b83dea0ef3335405","hanji":"鄰","tl":"lîn","headword":"1b0d172b2be65a60","sources":[{"source":"kautian","id":"11484"}],"accents":[],"tags":["社會"]}
 {"key":"b83e572f0354e2f0","hanji":"淺色","tl":"tshián-sik","headword":"9c066f1b90d2d17c","sources":[{"source":"kautian","id":"7530"}],"accents":[],"tags":["形容"]}
@@ -85,6 +85,7 @@
 {"key":"b87316c1c3c2c9c4","hanji":"掣一趒","tl":"tshuah tsi̍t tiô","headword":"89bfe7f5b30408b2","sources":[{"source":"kautian","id":"13737"}],"accents":[],"tags":[]}
 {"key":"b8751d93a88a7e60","hanji":"訂閱制","tl":"tīng-ua̍t-tsè","headword":"b98b45f8f3b12f66","sources":[{"source":"taigitv","id":"1812"}],"accents":[],"tags":["生理","科技"]}
 {"key":"b8751da94e26e70c","hanji":"華人","tl":"Huâ-jîn","headword":"49e5446ef76bbbd7","sources":[{"source":"kautian","id":"22944"}],"accents":[],"tags":["社會"]}
+{"key":"b8751dfe740431df","hanji":"八字彈","tl":"peh-jī-tân","headword":"d3feecf3f4554cb1","sources":[{"source":"kungge","id":"F4006"}],"accents":[],"tags":[]}
 {"key":"b876353e736fa8e2","hanji":"小蘇打","tl":"sió-soo-tánn","headword":"166d61a1eb503d4d","sources":[{"source":"stti","id":"102860-1"}],"accents":[],"tags":[]}
 {"key":"b876a1aa05869dd2","hanji":"蟳膏","tl":"tsîm-ko","headword":"8a70b92d2f037a19","sources":[{"source":"kautian","id":"14521"}],"accents":[],"tags":["食食"]}
 {"key":"b876d60640498c7a","hanji":"紅露酒","tl":"âng-lōo-tsiú","headword":"517f287a4f0ed7ac","sources":[{"source":"kautian","id":"5446"}],"accents":[],"tags":["食食"]}
@@ -144,11 +145,13 @@
 {"key":"b8cded9d045160b7","hanji":"麻虱目","tl":"muâ-sat-ba̍k","headword":"2acbd91f9b891eec","sources":[{"source":"kautian","id":"8111"}],"accents":[],"tags":["食食","動物"]}
 {"key":"b8cebc43b451e57d","hanji":"擢","tl":"tioh","headword":"750c79d5de33dc1c","sources":[{"source":"kautian","id":"12143"}],"accents":[],"tags":["動作"]}
 {"key":"b8ceffce442636bd","hanji":"吭","tl":"khngh","headword":"94fb95c40ea019c3","sources":[{"source":"kautian","id":"2960"}],"accents":[],"tags":["形容"]}
+{"key":"b8d057ffcafbe375","hanji":"鑿龍鱗的刀仔","tl":"tsha̍k-lîng-lân-ê to-á","headword":"9213378c8bd6df37","sources":[{"source":"kungge","id":"O2025"}],"accents":[],"tags":["家私"]}
 {"key":"b8d28be223a1512e","hanji":"小可仔","tl":"sió-khuá-á","headword":"4d3b685e4273e569","sources":[{"source":"kautian","id":"283"}],"accents":[],"tags":["形容"]}
 {"key":"b8d607bf98e4b09a","hanji":"梵","tl":"huān","headword":"f97f0d9578fedb1c","sources":[{"source":"kautian","id":"15773"}],"accents":[],"tags":[]}
 {"key":"b8d7d51c4a52551e","hanji":"同仁","tl":"tông-jîn","headword":"4582a87d23be8e00","sources":[{"source":"kautian","id":"23368"}],"accents":[],"tags":[]}
 {"key":"b8d882cb0fbbb5b8","hanji":"見證","tl":"kiàn-tsìng","headword":"0a5bf7dae0ec7240","sources":[{"source":"kautian","id":"25598"}],"accents":[],"tags":["動作"]}
 {"key":"b8d898f52de0e104","hanji":"圓仔粞","tl":"înn-á-tshè","headword":"29d1594eebe4f8e9","sources":[{"source":"kautian","id":"9369"}],"accents":[],"tags":["食食"]}
+{"key":"b8d8c4e187182b06","hanji":"離心機","tl":"li-sim-ki","headword":"5516162241cf0bcf","sources":[{"source":"kungge","id":"M6028"}],"accents":[],"tags":["家私"]}
 {"key":"b8dbe3610f52d7bf","hanji":"無捨施","tl":"bô-siá-sì","headword":"7415a9bf174d7a60","sources":[{"source":"kautian","id":"13743"}],"accents":[],"tags":[]}
 {"key":"b8de54689fa07785","hanji":"姜","tl":"kiong","headword":"beb38e1be3726c6c","sources":[{"source":"kautian","id":"15206"}],"accents":[],"tags":[]}
 {"key":"b8e0967971c95b77","hanji":"叨撚","tl":"lo-lián","headword":"a377a8f00fc126cd","sources":[{"source":"stti","id":"104079-2"}],"accents":[],"tags":[]}

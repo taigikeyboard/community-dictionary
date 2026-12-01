@@ -1,6 +1,6 @@
 {"key":"de018c2b6be58482","hanji":"貴賓","tl":"kuì-pin","headword":"6c389f69ea6e2a41","sources":[{"source":"kautian","id":"9090"}],"accents":[],"tags":[]}
 {"key":"de07e03effd05713","hanji":"下手","tl":"ē-tshiú","headword":"9878b3bbb3141b4e","sources":[{"source":"kautian","id":"253"}],"accents":[],"tags":["人物"]}
-{"key":"de09034ddf1428f0","hanji":"樹木","tl":"tshiū-bo̍k","headword":"1c41884357cca4fb","sources":[{"source":"kautian","id":"11705"}],"accents":[],"tags":["植物"]}
+{"key":"de09034ddf1428f0","hanji":"樹木","tl":"tshiū-bo̍k","headword":"1c41884357cca4fb","sources":[{"source":"kautian","id":"11705"},{"source":"kungge","id":"C1039"}],"accents":[],"tags":["植物"]}
 {"key":"de0a770f64fc3f80","hanji":"軟糖","tl":"nńg-thn̂g","headword":"3bc4ee2c19570f2a","sources":[{"source":"taigitv","id":"868"}],"accents":[],"tags":["食食"]}
 {"key":"de0a9db54cc28caa","hanji":"牛鼻環","tl":"gû-phīnn-khuân","headword":"468fbdfa1d2c3d28","sources":[{"source":"kautian","id":"19922"}],"accents":[],"tags":[]}
 {"key":"de0acd0692fd5ee2","hanji":"有樣看樣，無樣家己想。","tl":"Ū iūnn khuànn-iūnn, bô iūnn ka-kī siūnn.","headword":"15539b2d61681564","sources":[{"source":"kautian","id":"27009"}],"accents":[],"tags":[]}
@@ -147,6 +147,7 @@
 {"key":"def0498ba21855fd","hanji":"䢢拄䢢","tl":"tshiāng-tú-tshiāng","headword":"64fa94ef739a3a85","sources":[{"source":"kautian","id":"13564"}],"accents":[],"tags":[]}
 {"key":"def07209a61f85c4","hanji":"偝","tl":"āinn","headword":"6172ef2748044a77","sources":[{"source":"kautian","id":"6915"}],"accents":[],"tags":["動作"]}
 {"key":"def32415588698c1","hanji":"大月","tl":"tuā-ge̍h","headword":"9161e2ca8a04b6c7","sources":[{"source":"kautian","id":"258"}],"accents":[],"tags":["時間","生理"]}
+{"key":"def3548c93abc67d","hanji":"鐵筆","tl":"thih-pit","headword":"d1e4d5090aeb1181","sources":[{"source":"kungge","id":"O1079"}],"accents":[],"tags":[]}
 {"key":"def4abff012c9d7d","hanji":"遺囑","tl":"uî-tsiok","headword":"f19db90189e69825","sources":[{"source":"kautian","id":"11986"}],"accents":[],"tags":["宗教"]}
 {"key":"def9d16bc79c3173","hanji":"若甲","tl":"nā-kah","headword":"702751e315cd9bc8","sources":[{"source":"kautian","id":"29515"}],"accents":[],"tags":[]}
 {"key":"defb850d142e19c8","hanji":"二氧化碳","tl":"jī-ióng-huà-thuànn","headword":"9c3ca552fb7565f0","sources":[{"source":"kautian","id":"25978"}],"accents":[],"tags":["自然"]}

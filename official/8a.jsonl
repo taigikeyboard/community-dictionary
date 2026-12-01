@@ -64,6 +64,7 @@
 {"key":"8a5ef5316b862a8d","hanji":"作詞","tl":"tsok-sû","headword":"c013925f57767f53","sources":[{"source":"stti","id":"103424-1"}],"accents":[],"tags":[]}
 {"key":"8a6070f5e1158f1a","hanji":"烏喙筆仔","tl":"oo-tshuì-pit-á","headword":"aa968e65106009f4","sources":[{"source":"kautian","id":"6287"}],"accents":[],"tags":["動物"]}
 {"key":"8a60b195d004297e","hanji":"醒目","tl":"tshénn-ba̍k","headword":"9b9ea6113eaeb387","sources":[{"source":"kautian","id":"19554"}],"accents":[],"tags":["形容"]}
+{"key":"8a61c6e6e1ff0496","hanji":"泉州派","tl":"Tsuân-tsiu-phài","headword":"96278229fa2926b5","sources":[{"source":"kungge","id":"W7001"}],"accents":[],"tags":[]}
 {"key":"8a61cd007089ffb8","hanji":"討數","tl":"thó-siàu","headword":"a817463518cbfc42","sources":[{"source":"kautian","id":"6768"}],"accents":[],"tags":["生理"]}
 {"key":"8a624b3114a67189","hanji":"展威","tl":"tián-ui","headword":"a723e23a371613a8","sources":[{"source":"kautian","id":"5920"}],"accents":[],"tags":["動作"]}
 {"key":"8a633cd37cf63c1c","hanji":"㴙㴙唸","tl":"tsha̍p-tsha̍p-liām","headword":"6fd7720ce1848263","sources":[{"source":"kautian","id":"17719"}],"accents":[],"tags":[]}
@@ -124,7 +125,7 @@
 {"key":"8ab16c31f579bb98","hanji":"醬料","tl":"tsiùnn-liāu","headword":"2ac0f3c55e5ba20b","sources":[{"source":"kautian","id":"12695"}],"accents":[],"tags":["食食"]}
 {"key":"8ab45ec9d21d368a","hanji":"屐","tl":"khia̍h","headword":"4feea5162bdff32a","sources":[{"source":"kautian","id":"15453"}],"accents":["金門偏泉腔","馬公偏泉腔"],"tags":[]}
 {"key":"8ab4e94ccb163947","hanji":"停損","tl":"thîng-sún","headword":"797c1e8e8d502113","sources":[{"source":"kautian","id":"23768"}],"accents":[],"tags":["生理"]}
-{"key":"8ab5087588f46095","hanji":"墜仔","tl":"tuī-á","headword":"4bdf7667f06518a8","sources":[{"source":"kautian","id":"10987"}],"accents":[],"tags":["家私"]}
+{"key":"8ab5087588f46095","hanji":"墜仔","tl":"tuī-á","headword":"4bdf7667f06518a8","sources":[{"source":"kautian","id":"10987"},{"source":"kungge","id":"M1003"}],"accents":[],"tags":["家私"]}
 {"key":"8ab6604753dd0187","hanji":"束縛","tl":"sok-pa̍k","headword":"3441abecb0b7a384","sources":[{"source":"kautian","id":"3325"}],"accents":[],"tags":[]}
 {"key":"8ab6c4f5deb30dd3","hanji":"負極","tl":"hū-ki̍k","headword":"5afc0ecdf90fd2cd","sources":[{"source":"stti","id":"101270-1"}],"accents":[],"tags":[]}
 {"key":"8ab7730f9aa2b970","hanji":"麵擔仔","tl":"mī-tànn-á","headword":"5c206697197c5725","sources":[{"source":"kautian","id":"13076"}],"accents":[],"tags":["頭路"]}

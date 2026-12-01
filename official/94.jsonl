@@ -3,6 +3,7 @@
 {"key":"940641b7b762cdde","hanji":"跑","tl":"phâu","headword":"0c3e40fd03fb6b37","sources":[{"source":"kautian","id":"16185"}],"accents":[],"tags":[]}
 {"key":"940678747f30d292","hanji":"新娘衫","tl":"sin-niû-sann","headword":"bd4644de7fa0d688","sources":[{"source":"taigitv","id":"911"}],"accents":[],"tags":["食食","植物"]}
 {"key":"94076d52aede10f6","hanji":"佘","tl":"Siâ","headword":"49350742d1e49f14","sources":[{"source":"kautian","id":"21859"}],"accents":[],"tags":[]}
+{"key":"9409180d971bf589","hanji":"令旗","tl":"līng-kî","headword":"c723a8d8d2381c6d","sources":[{"source":"kungge","id":"O1197"}],"accents":[],"tags":[]}
 {"key":"940aca113c617e9d","hanji":"腰內肉","tl":"io-lāi-bah","headword":"3b04b9ed4bffc053","sources":[{"source":"kautian","id":"9879"}],"accents":[],"tags":["食食","動物"]}
 {"key":"940c10845ce1d1ee","hanji":"黍仔","tl":"sué-á","headword":"c5487af9cae994e7","sources":[{"source":"kautian","id":"9232"}],"accents":[],"tags":["食食","植物"]}
 {"key":"940d7abbebd26622","hanji":"病態","tl":"pīnn-thài","headword":"6bd049c3cea3b83a","sources":[{"source":"kautian","id":"25700"}],"accents":[],"tags":["病疼"]}
@@ -31,9 +32,11 @@
 {"key":"94369f52df7b0470","hanji":"資源","tl":"tsu-guân","headword":"7fcd95ae57dce1cd","sources":[{"source":"kautian","id":"22256"},{"source":"stti","id":"102075-1"}],"accents":[],"tags":["家私","自然"]}
 {"key":"9438d2879bf43367","hanji":"泰國菝仔","tl":"Thài-kok-pua̍t-á","headword":"dc4f90d7026b76ea","sources":[{"source":"kautian","id":"6193"}],"accents":[],"tags":["食食","植物"]}
 {"key":"943d3139ede2328d","hanji":"明講","tl":"bîng-kóng","headword":"2e7e88c2d7157309","sources":[{"source":"kautian","id":"4247"}],"accents":[],"tags":["性地"]}
+{"key":"943ea75c7a8cc746","hanji":"人面竹","tl":"lâng-bīn-tik","headword":"22ebae638ec9d5b3","sources":[{"source":"kungge","id":"B3002"}],"accents":[],"tags":[]}
 {"key":"94409c3af7af3bcb","hanji":"起火","tl":"khí-hué","headword":"81adab423cdd1485","sources":[{"source":"kautian","id":"6694"}],"accents":[],"tags":["食食"]}
 {"key":"9441d15029146b84","hanji":"思","tl":"su","headword":"69755481945ca1fd","sources":[{"source":"kautian","id":"4899"}],"accents":[],"tags":["心情"]}
 {"key":"9444b844ce17281e","hanji":"謹慎","tl":"kín-sīn","headword":"84e1d77594e4ec3c","sources":[{"source":"kautian","id":"12636"}],"accents":[],"tags":[]}
+{"key":"9445c24ed997596d","hanji":"豆腐角仔","tl":"tāu-hū-kak-á","headword":"c77be618529bb40f","sources":[{"source":"kungge","id":"C6013"}],"accents":[],"tags":["家私"]}
 {"key":"94486d074760e125","hanji":"塚山","tl":"thióng-suann","headword":"1b2b48fe76c156aa","sources":[{"source":"kautian","id":"9361"}],"accents":[],"tags":[]}
 {"key":"944b6ba59b5139b4","hanji":"萬年久遠","tl":"bān-liân-kiú-uán","headword":"95b1e779ea62ebc2","sources":[{"source":"kautian","id":"27636"}],"accents":[],"tags":["形容"]}
 {"key":"944ba36264ec8f71","hanji":"脾","tl":"phî","headword":"fdd2a5fbb87e50be","sources":[{"source":"kautian","id":"16127"}],"accents":[],"tags":[]}
@@ -56,6 +59,7 @@
 {"key":"946a56cde42c79f3","hanji":"臨時","tl":"lîm-sî","headword":"b9d78c22bf009336","sources":[{"source":"kautian","id":"12316"}],"accents":[],"tags":["時間","頭路"]}
 {"key":"946b144b17f614b7","hanji":"銀幣","tl":"gîn-pè","headword":"db427e3bdb31c508","sources":[{"source":"kautian","id":"30238"}],"accents":[],"tags":["生理"]}
 {"key":"946c02f8f85e4b08","hanji":"菜堂","tl":"tshài-tn̂g","headword":"4dac5a95d0a281b9","sources":[{"source":"kautian","id":"8957"}],"accents":[],"tags":["厝宅"]}
+{"key":"946cc09b54700e1d","hanji":"開板","tl":"khui-pán","headword":"6eb444b6f8c4dc11","sources":[{"source":"kungge","id":"C2011"}],"accents":[],"tags":["家私"]}
 {"key":"946d0c234e7373fd","hanji":"大雪山","tl":"Tuā-suat-suann","headword":"6c9d90d58f0cba4a","sources":[{"source":"kautian","id":"20543"}],"accents":[],"tags":["地號名"]}
 {"key":"946dac37c7a0b07b","hanji":"漁會","tl":"hû-huē","headword":"c4119395c4e7bc27","sources":[{"source":"kautian","id":"25869"}],"accents":[],"tags":["頭路"]}
 {"key":"946de1ab7f436e19","hanji":"紀念品","tl":"kì-liām-phín","headword":"0e20247c6abb6048","sources":[{"source":"kautian","id":"30124"}],"accents":[],"tags":["家私"]}

@@ -88,6 +88,7 @@
 {"key":"1b86703e333f575d","hanji":"鐵撬","tl":"thih-kiāu","headword":"8ccff6de671130d2","sources":[{"source":"kautian","id":"14545"}],"accents":[],"tags":["家私"]}
 {"key":"1b8941806ded5cf5","hanji":"省事事省","tl":"síng-sū-sū-síng","headword":"f514d98fb22a6525","sources":[{"source":"kautian","id":"28503"}],"accents":[],"tags":["形容"]}
 {"key":"1b8a07b60fdccb6a","hanji":"仙后座","tl":"Sian-hiō-tsō","headword":"ba5c2964529d2f34","sources":[{"source":"stti","id":"100412-1"}],"accents":[],"tags":[]}
+{"key":"1b8a1fd17c5b809b","hanji":"紙喙","tl":"tsuá-tshuì","headword":"6d158fc3cfc76b4f","sources":[{"source":"kungge","id":"P7004"}],"accents":[],"tags":[]}
 {"key":"1b8b723958fc90e4","hanji":"賽末點","tl":"sài-bua̍t-tiám","headword":"7c670a30e37132f2","sources":[{"source":"taigitv","id":"1284"}],"accents":[],"tags":["運動"]}
 {"key":"1b8bf438405453fd","hanji":"急水溪","tl":"Kip-tsuí-khe","headword":"7151bc78f329d3c6","sources":[{"source":"kautian","id":"21454"}],"accents":[],"tags":["地號名"]}
 {"key":"1b8c3592ee2ce933","hanji":"目箍暗暗","tl":"ba̍k-khoo àm-àm","headword":"0acfdd4a9629d22f","sources":[{"source":"taigitv","id":"1526"}],"accents":[],"tags":["身軀"]}
@@ -103,6 +104,7 @@
 {"key":"1b9dc05ed8eb838e","hanji":"連續乘除法","tl":"liân-sio̍k sîng-tî-huat","headword":"e6d5b3f76ccab354","sources":[{"source":"stti","id":"104291-1"}],"accents":[],"tags":[]}
 {"key":"1b9ed98e1d4e472f","hanji":"落人","tl":"làu-lâng","headword":"174a1f12e8e50cb7","sources":[{"source":"kautian","id":"13779"}],"accents":[],"tags":[]}
 {"key":"1ba16a99093df640","hanji":"頭眩目暗","tl":"thâu-hîn-ba̍k-àm","headword":"40e933ca9de76be9","sources":[{"source":"kautian","id":"12065"}],"accents":[],"tags":["病疼"]}
+{"key":"1ba1ae3faf1834e6","hanji":"大木作","tl":"tuā-ba̍k-tsok","headword":"bda5c927684bd24b","sources":[{"source":"kungge","id":"W1019"}],"accents":[],"tags":[]}
 {"key":"1ba41423bb490962","hanji":"出巡","tl":"tshut-sûn","headword":"7b507e80dc68644e","sources":[{"source":"kautian","id":"1472"}],"accents":[],"tags":[]}
 {"key":"1ba460f8e4538dd8","hanji":"營養份","tl":"îng-ióng-hūn","headword":"301a13afe6087736","sources":[{"source":"stti","id":"102421-2"}],"accents":[],"tags":[]}
 {"key":"1ba542098af16ffc","hanji":"塊","tl":"tè","headword":"2b742cbd96be9110","sources":[{"source":"kautian","id":"9353"}],"accents":["臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["形容"]}
@@ -137,6 +139,7 @@
 {"key":"1bd01bd3eec44659","hanji":"校對","tl":"kàu-tuì","headword":"f47052e118e80530","sources":[{"source":"kautian","id":"6138"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"1bd4bd78756960cb","hanji":"輪流","tl":"lûn-liû","headword":"4043140186df347f","sources":[{"source":"kautian","id":"24164"}],"accents":[],"tags":["動作"]}
 {"key":"1bd508d90693057c","hanji":"過水","tl":"kè-tsuí","headword":"0600331d3109652a","sources":[{"source":"kautian","id":"10162"}],"accents":[],"tags":[]}
+{"key":"1bd690a37d4ce4d6","hanji":"薄胎的","tl":"po̍h-thai-ê","headword":"69f8480c63b308fb","sources":[{"source":"kungge","id":"S5009"}],"accents":[],"tags":[]}
 {"key":"1bd7afe6c432b485","hanji":"眩","tl":"hîn","headword":"1e51c52b33f8cc89","sources":[{"source":"kautian","id":"6376"}],"accents":[],"tags":["病疼"]}
 {"key":"1bda163f0f32bd4e","hanji":"烏","tl":"u","headword":"79973d4aa18b935d","sources":[{"source":"kautian","id":"15532"}],"accents":[],"tags":[]}
 {"key":"1bdba82c01984d1c","hanji":"濫色效果","tl":"lām-sik hāu-kó","headword":"c3ed8272cfe31605","sources":[{"source":"stti","id":"104197-1"}],"accents":[],"tags":[]}
@@ -151,6 +154,7 @@
 {"key":"1beba48827555fc4","hanji":"落勾","tl":"làu-kau","headword":"02a7fe926627b151","sources":[{"source":"kautian","id":"9878"}],"accents":[],"tags":["動作"]}
 {"key":"1bf0e115d756968f","hanji":"文具","tl":"bûn-khū","headword":"21c90b01fb35abf7","sources":[{"source":"kautian","id":"24423"}],"accents":[],"tags":["家私"]}
 {"key":"1bf19ff5f775316f","hanji":"幾若工","tl":"kuí-ā kang","headword":"c642b9871c3f0058","sources":[{"source":"kautian","id":"8330"}],"accents":[],"tags":["時間"]}
+{"key":"1bf33f7c504a5e3a","hanji":"茶籠仔","tl":"tê-láng-á","headword":"eccd75dc97a52116","sources":[{"source":"kungge","id":"B1006"}],"accents":[],"tags":[]}
 {"key":"1bf3e1158015d550","hanji":"明","tl":"bîn","headword":"48188b7867a7fe0e","sources":[{"source":"kautian","id":"15058"}],"accents":[],"tags":[]}
 {"key":"1bf47a754587a4b0","hanji":"屠","tl":"tôo","headword":"57e8a5605751e148","sources":[{"source":"kautian","id":"15702"}],"accents":[],"tags":[]}
 {"key":"1bf47f49466f42c6","hanji":"星圖","tl":"tshenn-tôo","headword":"99cfada093af2cdd","sources":[{"source":"stti","id":"103759-1"}],"accents":[],"tags":[]}

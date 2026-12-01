@@ -10,6 +10,7 @@ Each file's git blob SHA is recorded in `official/sources.json`.
 | `kautian/data/raw/kautian.ods` | 教育部臺灣台語常用詞辭典 (教典) | 教育部 | CC BY-ND 3.0 TW |
 | `taigitv/data/raw/scrape-20260319T144906Z.json` | 台語新詞辭庫, captured 2026-03-19 | 公共電視 公視台語台 | CC BY 4.0 |
 | `stti/data/raw/stti.csv` | 學科術語辭典 | 國家教育研究院 | CC BY-ND 3.0 TW (maintainer 2026-11-30) |
+| `kungge/data/raw/scrape-20251210.json` | 臺灣台語工藝詞庫, captured 2025-12-10 | 國立臺灣工藝研究發展中心 | CC BY-ND 3.0 TW (maintainer 2026-12-01) |
 
-Copies are verbatim and unchanged (BY-ND allows that with attribution). 工藝詞庫 is not copied: it
-carries no licence statement.
+Copies are verbatim and unchanged (BY-ND allows that with attribution). 工藝詞庫 joined later that
+day, once the maintainer gave its licence.

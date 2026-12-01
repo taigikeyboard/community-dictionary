@@ -18,7 +18,7 @@
 {"key":"8e24d26fdbe3b737","hanji":"諭","tl":"jū","headword":"9f8f2e0293d71a55","sources":[{"source":"kautian","id":"16990"}],"accents":[],"tags":[]}
 {"key":"8e26235fe6cd1e89","hanji":"參宿三","tl":"Tsham-siù-sann","headword":"90d7a706e7997342","sources":[{"source":"stti","id":"104092-1"}],"accents":[],"tags":[]}
 {"key":"8e2921983719fa34","hanji":"面紙","tl":"bīn-tsuá","headword":"e8fd937d7c7c2a3b","sources":[{"source":"kautian","id":"23615"}],"accents":[],"tags":["家私"]}
-{"key":"8e297fa642d069ef","hanji":"手銬","tl":"tshiú-khàu","headword":"210988ec7a33feb0","sources":[{"source":"kautian","id":"25484"}],"accents":[],"tags":["社會"]}
+{"key":"8e297fa642d069ef","hanji":"手銬","tl":"tshiú-khàu","headword":"210988ec7a33feb0","sources":[{"source":"kautian","id":"25484"},{"source":"kungge","id":"O1021"}],"accents":[],"tags":["社會"]}
 {"key":"8e2a7663fcbfc644","hanji":"內灣線","tl":"Lāi-uan-suànn","headword":"ace0519eb6c3ba50","sources":[{"source":"kautian","id":"20842"}],"accents":[],"tags":["地號名"]}
 {"key":"8e2d004f96534c28","hanji":"機場","tl":"ki-tiûnn","headword":"762c93b7f1634aa6","sources":[{"source":"kautian","id":"11721"}],"accents":[],"tags":["交通"]}
 {"key":"8e2dab03f392e34b","hanji":"貨頭","tl":"hè-thâu","headword":"bc96a28efc5e6fd2","sources":[{"source":"kautian","id":"7990"}],"accents":[],"tags":[]}
@@ -73,6 +73,7 @@
 {"key":"8e90d4641e4ae5fc","hanji":"停留記號","tl":"thîng-liû kì-hō","headword":"68e571bc396002c8","sources":[{"source":"stti","id":"101529-1"}],"accents":[],"tags":[]}
 {"key":"8e919c9f1309ca9f","hanji":"柴蜞","tl":"tshâ-khî","headword":"4f91218dd79d6c6b","sources":[{"source":"kautian","id":"28167"}],"accents":[],"tags":[]}
 {"key":"8e928f53d6069fc8","hanji":"秀姑巒山","tl":"Siù-koo-luân-suann","headword":"9420445e17f0c269","sources":[{"source":"kautian","id":"20560"}],"accents":[],"tags":["地號名"]}
+{"key":"8e940e682407d469","hanji":"刻花","tl":"khik-hue","headword":"c6bf533d6b9e34cc","sources":[{"source":"kungge","id":"C5007"}],"accents":[],"tags":[]}
 {"key":"8e942a79ae677c36","hanji":"安定","tl":"an-tīng","headword":"974fb1d023bcae84","sources":[{"source":"kautian","id":"22780"}],"accents":[],"tags":["心情","性地","動作"]}
 {"key":"8e9593a164ef9d62","hanji":"前齒","tl":"tsîng-khí","headword":"5c4d567b8c7e6e3b","sources":[{"source":"kautian","id":"18562"}],"accents":[],"tags":[]}
 {"key":"8e9672877a4363a4","hanji":"軟","tl":"nńg","headword":"957b34b3b491ed15","sources":[{"source":"kautian","id":"7893"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["心情","性地","形容"]}
@@ -113,6 +114,7 @@
 {"key":"8ecf79a87c50d612","hanji":"決定","tl":"kuat-tīng","headword":"f3423a14f0466b96","sources":[{"source":"kautian","id":"22128"}],"accents":[],"tags":["動作"]}
 {"key":"8ed040f11941cc8a","hanji":"上細公倍數","tl":"siōng-sè kong-puē-sòo","headword":"448c0f46e8ab5acc","sources":[{"source":"stti","id":"101794-1"}],"accents":[],"tags":[]}
 {"key":"8ed427c70e6843ad","hanji":"外務員","tl":"guā-bū-uân","headword":"3572e53aa28d7846","sources":[{"source":"kautian","id":"30244"}],"accents":[],"tags":["頭路"]}
+{"key":"8ed55d1e36638a3c","hanji":"兩分鑿仔","tl":"nn̄g-hun-tsha̍k-á","headword":"ba8cd1d0e41df47a","sources":[{"source":"kungge","id":"W2004"}],"accents":[],"tags":["家私"]}
 {"key":"8ed6485992245dc3","hanji":"耳珠","tl":"hīnn-tsu","headword":"cd1d2d9162cd337d","sources":[{"source":"kautian","id":"2703"}],"accents":[],"tags":["身軀"]}
 {"key":"8ed7f88a9d0622c2","hanji":"耳扒仔","tl":"hīnn-pê-á","headword":"8027a7419f7ced49","sources":[{"source":"kautian","id":"2643"}],"accents":[],"tags":["家私"]}
 {"key":"8ed9d8e50e559632","hanji":"失聲","tl":"sit-siann","headword":"3f858ad0682124f0","sources":[{"source":"kautian","id":"1822"}],"accents":[],"tags":["心情"]}

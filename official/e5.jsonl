@@ -39,6 +39,7 @@
 {"key":"e5469488191806ba","hanji":"噶瑪蘭","tl":"Kat-má-lán","headword":"520efde59d1dc69a","sources":[{"source":"kautian","id":"21769"}],"accents":[],"tags":["地號名"]}
 {"key":"e5497c0207a4194a","hanji":"卷宗","tl":"kuàn-tsong","headword":"c80b6fde06fff21b","sources":[{"source":"kautian","id":"3643"}],"accents":[],"tags":["讀冊"]}
 {"key":"e54b4dd23687f628","hanji":"終邊","tl":"tsiong-pinn","headword":"0327e6b46d2080e8","sources":[{"source":"stti","id":"101678-1"}],"accents":[],"tags":[]}
+{"key":"e54bee916a630045","hanji":"線車","tl":"suànn-tshia","headword":"903e39a819624d16","sources":[{"source":"kungge","id":"M6024"}],"accents":[],"tags":["家私"]}
 {"key":"e54d8c5be9fb98a1","hanji":"碩士","tl":"si̍k-sū","headword":"23e55d667f2d6c05","sources":[{"source":"kautian","id":"10663"}],"accents":[],"tags":["讀冊"]}
 {"key":"e54ebd9f7f9a4fe6","hanji":"網仔篩","tl":"bāng-á-thai","headword":"37813ac268d42cde","sources":[{"source":"taigitv","id":"825"}],"accents":[],"tags":["食食"]}
 {"key":"e54fcf0a70abda89","hanji":"相信","tl":"siong-sìn","headword":"cae0cc5095dc6a62","sources":[{"source":"kautian","id":"5253"}],"accents":[],"tags":["心情"]}
@@ -135,6 +136,7 @@
 {"key":"e5f4eeeb0b0e0684","hanji":"疼風","tl":"thiànn-hong","headword":"78f5a96e6c1d86bf","sources":[{"source":"kautian","id":"29554"}],"accents":[],"tags":["病疼"]}
 {"key":"e5f629444247ff2a","hanji":"著獎","tl":"tio̍h-tsiáng","headword":"22f6ed7e23b09123","sources":[{"source":"kautian","id":"14351"}],"accents":[],"tags":["生理","動作"]}
 {"key":"e5f76114888d7d37","hanji":"側平夯","tl":"tshik-pênn-giâ","headword":"86b342b604dca1cd","sources":[{"source":"taigitv","id":"1847"}],"accents":[],"tags":["運動"]}
+{"key":"e5f936fe0ec1ee09","hanji":"樹奶桮仔","tl":"tshiū-ling-pue-á","headword":"64feda983da265db","sources":[{"source":"kungge","id":"A2004"}],"accents":[],"tags":["家私"]}
 {"key":"e5fc756ca6d93824","hanji":"爆炸","tl":"po̍k-tsah","headword":"6cbfb3f0ba2ff516","sources":[{"source":"kautian","id":"12800"}],"accents":[],"tags":["動作"]}
 {"key":"e5fe0b314adcbe41","hanji":"拔骨","tl":"pue̍h-kut","headword":"5de197a95c3592b2","sources":[{"source":"kautian","id":"20016"}],"accents":[],"tags":[]}
 {"key":"e5fff9deeb1b2f76","hanji":"風吹","tl":"hong-tshue","headword":"e8378f94da661592","sources":[{"source":"kautian","id":"5592"},{"source":"stti","id":"103870-1"}],"accents":[],"tags":["𨑨迌"]}

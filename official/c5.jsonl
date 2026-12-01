@@ -68,6 +68,7 @@
 {"key":"c5697161bfc44557","hanji":"柿","tl":"khī","headword":"0e1a94cd4f076a41","sources":[{"source":"kautian","id":"5076"}],"accents":[],"tags":["植物"]}
 {"key":"c56b58ea896b543b","hanji":"若","tl":"jio̍k","headword":"490dc2aa192864b5","sources":[{"source":"kautian","id":"15356"}],"accents":[],"tags":[]}
 {"key":"c56c06b79814e1c5","hanji":"順風","tl":"sūn-hong","headword":"2ffd9c7bf7b0938f","sources":[{"source":"kautian","id":"9250"}],"accents":[],"tags":["自然","動作"]}
+{"key":"c56c9561734ac732","hanji":"繞","tl":"liáu","headword":"5ef8db516c85e1a5","sources":[{"source":"kungge","id":"F4008"}],"accents":[],"tags":[]}
 {"key":"c56d3d5bb5dee686","hanji":"講話","tl":"kóng-uē","headword":"8e2bbec0440acdaf","sources":[{"source":"kautian","id":"12399"},{"source":"stti","id":"102283-1"}],"accents":[],"tags":["心情"]}
 {"key":"c570a8bde3ebbd37","hanji":"一大拖","tl":"tsi̍t-tuā-thua","headword":"4e01dd35e87fb644","sources":[{"source":"kautian","id":"13616"}],"accents":[],"tags":[]}
 {"key":"c5718c052e651b83","hanji":"上帝公","tl":"Siōng-tè-kong","headword":"b130cfe42a614cb5","sources":[{"source":"kautian","id":"380"}],"accents":[],"tags":["宗教"]}
@@ -85,7 +86,7 @@
 {"key":"c589efcf31d02f18","hanji":"旋律","tl":"suân-lu̍t","headword":"394367384fff03fb","sources":[{"source":"kautian","id":"23774"},{"source":"stti","id":"101613-1"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"c58a064fe925a686","hanji":"彩色筆","tl":"tshái-sik-pit","headword":"8a8dc46e3f6a677f","sources":[{"source":"stti","id":"104144-1"}],"accents":[],"tags":[]}
 {"key":"c58c8643374b2fcc","hanji":"塗壤汙染","tl":"thôo-jióng u-jiám","headword":"1d682a5dab48c1f3","sources":[{"source":"stti","id":"102802-1"}],"accents":[],"tags":[]}
-{"key":"c5917e9cc2aedc63","hanji":"鉸刀","tl":"ka-to","headword":"30f2996a868745f4","sources":[{"source":"kautian","id":"10866"}],"accents":[],"tags":["家私"]}
+{"key":"c5917e9cc2aedc63","hanji":"鉸刀","tl":"ka-to","headword":"30f2996a868745f4","sources":[{"source":"kautian","id":"10866"},{"source":"kungge","id":"F2006"}],"accents":[],"tags":["家私"]}
 {"key":"c593d19c1f2abe52","hanji":"白死白死","tl":"pe̍h-sí-pe̍h-sí","headword":"57fecebe553eed38","sources":[{"source":"kautian","id":"27594"}],"accents":[],"tags":[]}
 {"key":"c594e08003ccf8d4","hanji":"畜","tl":"thik","headword":"b46e1e1bd56f2518","sources":[{"source":"kautian","id":"6337"}],"accents":[],"tags":["動物"]}
 {"key":"c5967cd9e01e7fe3","hanji":"忍","tl":"jím","headword":"505a13ae5e7ed380","sources":[{"source":"kautian","id":"3134"}],"accents":[],"tags":["心情"]}
@@ -104,13 +105,14 @@
 {"key":"c5abc138be5a64d3","hanji":"烏頭仔車","tl":"oo-thâu-á-tshia","headword":"ef5fb1d505ed8221","sources":[{"source":"kautian","id":"6322"}],"accents":[],"tags":["交通"]}
 {"key":"c5acc92a1a597776","hanji":"金榜","tl":"kim-póng","headword":"e017b46b081e468f","sources":[{"source":"kautian","id":"4632"}],"accents":[],"tags":["讀冊"]}
 {"key":"c5af6306074d9347","hanji":"蓄水量","tl":"thiok-tsuí-liōng","headword":"cf78865be9dfdeb6","sources":[{"source":"taigitv","id":"352"}],"accents":[],"tags":["自然","社會","科技"]}
-{"key":"c5b12306fd42247f","hanji":"針空","tl":"tsiam-khang","headword":"1fc8b24cdf845041","sources":[{"source":"kautian","id":"6832"}],"accents":[],"tags":["家私"]}
+{"key":"c5b12306fd42247f","hanji":"針空","tl":"tsiam-khang","headword":"1fc8b24cdf845041","sources":[{"source":"kautian","id":"6832"},{"source":"kungge","id":"F5011"}],"accents":[],"tags":["家私"]}
 {"key":"c5b29201104f9b67","hanji":"紮","tl":"tsap","headword":"973ccbab944597ee","sources":[{"source":"kautian","id":"15832"}],"accents":[],"tags":[]}
 {"key":"c5b4cc04a98d210e","hanji":"巡航","tl":"sûn-hâng","headword":"0a5e047e2902c16c","sources":[{"source":"kautian","id":"25602"}],"accents":[],"tags":["交通"]}
 {"key":"c5b8c9698fbf75b0","hanji":"勗勉典禮","tl":"hiok-bián tián-lé","headword":"100378e3f808b43a","sources":[{"source":"taigitv","id":"229"}],"accents":[],"tags":["社會"]}
 {"key":"c5b8fd6c912bb5be","hanji":"凱達格蘭文化館","tl":"Ke-ta-ga-lán Bûn-huà-kuán","headword":"457b48742e174f6b","sources":[{"source":"kautian","id":"20624"}],"accents":[],"tags":["讀冊"]}
 {"key":"c5b9d58c43d5edc3","hanji":"榫空","tl":"sún-khang","headword":"abdcd586fd4784ad","sources":[{"source":"kautian","id":"10546"}],"accents":[],"tags":["形容"]}
 {"key":"c5bade722ad7e89a","hanji":"明星","tl":"bîng-tshinn","headword":"b62e630130c1f03f","sources":[{"source":"kautian","id":"4222"}],"accents":[],"tags":["人物","頭路","𨑨迌"]}
+{"key":"c5bbe45e8ddb7d70","hanji":"電解機仔","tl":"tiān-kái-ki-á","headword":"112f87b5e5c38bc3","sources":[{"source":"kungge","id":"M6008"}],"accents":[],"tags":["家私"]}
 {"key":"c5bf0ae6ff2444c5","hanji":"單簧管","tl":"tan-hông-kuán","headword":"2acd5bb86bdbc92d","sources":[{"source":"stti","id":"104332-1"}],"accents":[],"tags":[]}
 {"key":"c5bfaa8f1ec35d95","hanji":"救","tl":"kiù","headword":"401144644afdf2a0","sources":[{"source":"kautian","id":"7316"}],"accents":[],"tags":["病疼"]}
 {"key":"c5c1878f4623741c","hanji":"應公仔","tl":"ìng-kong-á","headword":"a316a7792585e890","sources":[{"source":"kautian","id":"12148"}],"accents":[],"tags":["宗教"]}

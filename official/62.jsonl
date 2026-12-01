@@ -53,7 +53,7 @@
 {"key":"6243c1aa98e4d262","hanji":"雙手","tl":"siang-tshiú","headword":"e02cb490fa2827c5","sources":[{"source":"kautian","id":"12662"}],"accents":[],"tags":["身軀"]}
 {"key":"6243d2b522946eaf","hanji":"中選","tl":"tiòng-suán","headword":"bb9291fe9eed76bc","sources":[{"source":"kautian","id":"17891"}],"accents":[],"tags":["動作"]}
 {"key":"6244be65099f1452","hanji":"鑽水沬","tl":"tshǹg-tsuí-bī","headword":"ba9cc78f4fe92b26","sources":[{"source":"kautian","id":"14561"}],"accents":[],"tags":["運動"]}
-{"key":"6245651c24ac032b","hanji":"玫瑰","tl":"muî-kuì","headword":"2ac1a45cdfa658d6","sources":[{"source":"kautian","id":"23736"}],"accents":[],"tags":["植物"]}
+{"key":"6245651c24ac032b","hanji":"玫瑰","tl":"muî-kuì","headword":"2ac1a45cdfa658d6","sources":[{"source":"kautian","id":"23736"},{"source":"kungge","id":"F1008"}],"accents":[],"tags":["植物"]}
 {"key":"6246810a027f53b2","hanji":"使","tl":"sái","headword":"e3ee914f3adc7eeb","sources":[{"source":"kautian","id":"3527"}],"accents":[],"tags":["動作"]}
 {"key":"62480718039f44b9","hanji":"跤後曲","tl":"kha-āu-khiau","headword":"867baa3cc409f8d7","sources":[{"source":"kautian","id":"13783"}],"accents":[],"tags":[]}
 {"key":"624ab88d2016a051","hanji":"拖選","tl":"thua-suán","headword":"088766934111a4d7","sources":[{"source":"taigitv","id":"1752"}],"accents":[],"tags":["科技"]}
@@ -87,6 +87,7 @@
 {"key":"6278b5cb3188bb83","hanji":"暴亂","tl":"pō-luān","headword":"f9eba248f1449baa","sources":[{"source":"kautian","id":"25892"}],"accents":[],"tags":["自然"]}
 {"key":"627923234e71eea3","hanji":"乞食頭","tl":"khit-tsia̍h-thâu","headword":"f3210321676de507","sources":[{"source":"kautian","id":"402"}],"accents":[],"tags":["人物"]}
 {"key":"6279cb07861eb40d","hanji":"榴槤","tl":"liû-liân","headword":"1f85c35d7c29f16d","sources":[{"source":"kautian","id":"10598"}],"accents":[],"tags":["食食","植物"]}
+{"key":"627bfba3db886823","hanji":"門眉","tl":"mn̂g-bâi","headword":"a46ff22a10cab211","sources":[{"source":"kungge","id":"C5018"}],"accents":[],"tags":[]}
 {"key":"627ea9e5f4674832","hanji":"湧","tl":"íng","headword":"a235d55828865d63","sources":[{"source":"kautian","id":"8548"}],"accents":[],"tags":["自然"]}
 {"key":"62806ca3337b14dc","hanji":"人字拖仔","tl":"lîn-lī thua-á","headword":"2fa04cf2e96f5968","sources":[{"source":"taigitv","id":"45"}],"accents":[],"tags":["家私"]}
 {"key":"62822c4e8c2179f2","hanji":"流程","tl":"liû-thîng","headword":"c80690f9eab5b6ca","sources":[{"source":"kautian","id":"23301"}],"accents":[],"tags":[]}
@@ -166,6 +167,7 @@
 {"key":"62e89470309f8fa6","hanji":"捷徑","tl":"tsia̍t-kìng","headword":"684f52db2de1c818","sources":[{"source":"stti","id":"104153-1"}],"accents":[],"tags":[]}
 {"key":"62e922b85e547d53","hanji":"菜頭","tl":"tshài-thâu","headword":"03656caad30bf110","sources":[{"source":"kautian","id":"8970"}],"accents":[],"tags":["食食","植物"]}
 {"key":"62ea01ef1c7e9208","hanji":"捋鹽","tl":"luah-iâm","headword":"c8d10846abf6b49b","sources":[{"source":"kautian","id":"18768"}],"accents":[],"tags":[]}
+{"key":"62ed6467d93eeb4a","hanji":"菜櫥仔","tl":"tshài-tû-á","headword":"c94e77bd3d1e8b6d","sources":[{"source":"kungge","id":"O1152"}],"accents":[],"tags":[]}
 {"key":"62f1c705a46656d5","hanji":"課文","tl":"khò-bûn","headword":"0d6624a47688a42f","sources":[{"source":"kautian","id":"11356"},{"source":"stti","id":"102383-1"}],"accents":[],"tags":["讀冊"]}
 {"key":"62f2630114ece5ff","hanji":"解嚴令","tl":"kái-giâm-līng","headword":"70292b8ad1e24407","sources":[{"source":"stti","id":"102060-1"}],"accents":[],"tags":[]}
 {"key":"62f399a7ac6cf762","hanji":"天時","tl":"thian-sî","headword":"4921a13bb3985dfd","sources":[{"source":"kautian","id":"1019"}],"accents":[],"tags":["時間"]}

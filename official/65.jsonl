@@ -126,6 +126,7 @@
 {"key":"65cb0846a6b21fb1","hanji":"針黹","tl":"tsiam-tsí","headword":"cb979bc0096761d4","sources":[{"source":"kautian","id":"6865"}],"accents":[],"tags":["家私"]}
 {"key":"65cb369ac9dea4c9","hanji":"確","tl":"khak","headword":"d0d0140d285ff7e5","sources":[{"source":"kautian","id":"16770"}],"accents":[],"tags":[]}
 {"key":"65cb76f9761ec1b9","hanji":"性感","tl":"sìng-kám","headword":"890b6dfc2b801899","sources":[{"source":"kautian","id":"24055"}],"accents":[],"tags":["性地"]}
+{"key":"65cc08ae7d57f2c9","hanji":"火爐","tl":"hué-lôo","headword":"7dc7e80c2c09a4b9","sources":[{"source":"kungge","id":"G6002"}],"accents":[],"tags":["家私"]}
 {"key":"65cd5bb9adb30e40","hanji":"侮辱","tl":"bú-lio̍k","headword":"81eab97966951356","sources":[{"source":"kautian","id":"4680"}],"accents":[],"tags":["性地"]}
 {"key":"65cfce8e4491d321","hanji":"絕地求生","tl":"Tsua̍t-tuē Kiû-sing","headword":"2bc3e6313697c5b2","sources":[{"source":"taigitv","id":"1127"}],"accents":[],"tags":["運動"]}
 {"key":"65d0967e042c64a2","hanji":"喙花","tl":"tshuì-hue","headword":"364fdce20b0f6779","sources":[{"source":"kautian","id":"8204"}],"accents":[],"tags":["性地"]}
@@ -135,7 +136,7 @@
 {"key":"65d668029e9ae66c","hanji":"上北","tl":"tsiūnn-pak","headword":"5d0f990802046151","sources":[{"source":"kautian","id":"280"}],"accents":[],"tags":["動作"]}
 {"key":"65d7c9f581a9435f","hanji":"土性","tl":"thóo-sìng","headword":"dc3cbd44c029a2b5","sources":[{"source":"kautian","id":"360"}],"accents":[],"tags":["性地"]}
 {"key":"65d7dd07400e845f","hanji":"閒人","tl":"îng-lâng","headword":"764d89b68fc3b3af","sources":[{"source":"kautian","id":"9154"}],"accents":[],"tags":[]}
-{"key":"65da003c3d81a0df","hanji":"草鞋","tl":"tsháu-ê","headword":"a877bb4aaed1a7f3","sources":[{"source":"kautian","id":"6613"}],"accents":[],"tags":["家私"]}
+{"key":"65da003c3d81a0df","hanji":"草鞋","tl":"tsháu-ê","headword":"a877bb4aaed1a7f3","sources":[{"source":"kautian","id":"6613"},{"source":"kungge","id":"O1047"}],"accents":[],"tags":["家私"]}
 {"key":"65da95d09d9f11fb","hanji":"海關博物館","tl":"Hái-kuan Phok-bu̍t-kuán","headword":"4db4ad17a7d21666","sources":[{"source":"kautian","id":"20613"}],"accents":[],"tags":["讀冊"]}
 {"key":"65dc4c1dcb12fd4a","hanji":"掩揜","tl":"ng-iap","headword":"1b8fa9c327c276a0","sources":[{"source":"kautian","id":"28432"}],"accents":[],"tags":["動作"]}
 {"key":"65dd4fb8e8715689","hanji":"大華","tl":"Tāi-huâ","headword":"02e1b6894fe36089","sources":[{"source":"kautian","id":"20836"}],"accents":[],"tags":["地號名"]}

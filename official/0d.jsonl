@@ -72,6 +72,7 @@
 {"key":"0d5ecf1f922be9b9","hanji":"底線","tl":"tué-suànn","headword":"d158d24158e1ccb4","sources":[{"source":"kautian","id":"26179"}],"accents":[],"tags":["形容"]}
 {"key":"0d606f00da5cdbb6","hanji":"甲狀腺激素","tl":"kah-tsōng-suànn kik-sòo","headword":"6b5b4aa34e022f4b","sources":[{"source":"stti","id":"103230-1"}],"accents":[],"tags":[]}
 {"key":"0d60923be20b60f4","hanji":"硬篤","tl":"ngī-táu","headword":"e95638c996f2149d","sources":[{"source":"kautian","id":"8809"}],"accents":[],"tags":["形容"]}
+{"key":"0d60e8a0740cbad2","hanji":"黃金染料","tl":"n̂g-kim-ní-liāu","headword":"4116ff60a749f317","sources":[{"source":"kungge","id":"M3008"}],"accents":[],"tags":[]}
 {"key":"0d617e9315ab0e59","hanji":"杖","tl":"thn̄g","headword":"c1452c29c0201c08","sources":[{"source":"kautian","id":"14883"}],"accents":[],"tags":[]}
 {"key":"0d64b280b8f9d419","hanji":"燒水罐","tl":"sio-tsuí-kuàn","headword":"f9b72533627df3ac","sources":[{"source":"kautian","id":"19516"}],"accents":[],"tags":[]}
 {"key":"0d65418b48c01344","hanji":"相加","tl":"siong-ka","headword":"a3ebc3259b56ef55","sources":[{"source":"stti","id":"103792-1"}],"accents":[],"tags":[]}
@@ -150,6 +151,7 @@
 {"key":"0dcffdbf5fca4cd0","hanji":"洗口","tl":"sué-kháu","headword":"4bb2bdb69841b862","sources":[{"source":"kautian","id":"18610"}],"accents":[],"tags":[]}
 {"key":"0dd38e7091b54432","hanji":"歇假","tl":"hioh-kà","headword":"618d40f45bc97eb7","sources":[{"source":"kautian","id":"27271"}],"accents":[],"tags":["動作"]}
 {"key":"0dd530ece9982c01","hanji":"車母","tl":"tshia-bú","headword":"33a8facaba75cf24","sources":[{"source":"kautian","id":"14071"}],"accents":[],"tags":[]}
+{"key":"0dd562563dc30b65","hanji":"螭虎草","tl":"tshu-hóo-tshó","headword":"396565be15985f21","sources":[{"source":"kungge","id":"O5078"}],"accents":[],"tags":[]}
 {"key":"0dd580cddb4c1703","hanji":"粗貨","tl":"tshoo-huè","headword":"032bc629471d10e5","sources":[{"source":"kautian","id":"19021"}],"accents":[],"tags":[]}
 {"key":"0dd587a4c537520e","hanji":"鳥隻","tl":"tsiáu-tsiah","headword":"2f45008a28de0356","sources":[{"source":"kautian","id":"14304"}],"accents":[],"tags":[]}
 {"key":"0dda01067c7a4336","hanji":"起藥蛆","tl":"khí-io̍h-tshu","headword":"e41c9c6ebd736f2d","sources":[{"source":"kautian","id":"6782"}],"accents":[],"tags":["病疼"]}
@@ -168,6 +170,7 @@
 {"key":"0df33081bfdcd6cc","hanji":"魚翅","tl":"hû-tshì","headword":"99d12f4c2367cfbd","sources":[{"source":"kautian","id":"8117"}],"accents":[],"tags":["食食","動物"]}
 {"key":"0df491c47d86b99a","hanji":"告發","tl":"kò-huat","headword":"269c1bf701840b66","sources":[{"source":"kautian","id":"28731"}],"accents":[],"tags":["動作"]}
 {"key":"0df5b1ab1ab04cbc","hanji":"超度","tl":"tshiau-tōo","headword":"da59fcf19b7d0608","sources":[{"source":"kautian","id":"9068"}],"accents":[],"tags":[]}
+{"key":"0df6ca82c77715f0","hanji":"三角溫度針","tl":"sann-kak-un-tōo-tsiam","headword":"c138b02d72f3d40b","sources":[{"source":"kungge","id":"C6008"}],"accents":[],"tags":["家私"]}
 {"key":"0dfa59fb37415b37","hanji":"矮躼伯仔","tl":"é-lò-peh--á","headword":"49bdcfa80ff7bce1","sources":[{"source":"kautian","id":"27670"}],"accents":[],"tags":[]}
 {"key":"0dfaa3bcfba64914","hanji":"底片","tl":"tué-phìnn","headword":"29077d961c1c62e2","sources":[{"source":"kautian","id":"3825"}],"accents":[],"tags":["家私","𨑨迌"]}
 {"key":"0dfd8838c22ecbcf","hanji":"處暑","tl":"tshù-sú","headword":"2484fe6f2a1eca91","sources":[{"source":"kautian","id":"20353"},{"source":"stti","id":"104261-1"}],"accents":[],"tags":["時間"]}

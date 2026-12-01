@@ -11,6 +11,10 @@
     "stti": {
       "path": "stti/data/raw/stti.csv",
       "blob": "538c3c19bd1e2bb9ddb986ece80c62284bdbd066"
+    },
+    "kungge": {
+      "path": "kungge/data/raw/scrape-20251210.json",
+      "blob": "468597793748d5b4a1233c81baaf98a969e1b400"
     }
   },
   "counts": {
@@ -18,6 +22,7 @@
     "kautian 又唸作": 1781,
     "kautian 語音差異": 407,
     "taigitv": 2157,
-    "stti": 4650
+    "stti": 4650,
+    "kungge": 1209
   }
 }

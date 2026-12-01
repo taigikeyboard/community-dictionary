@@ -26,6 +26,7 @@
 {"key":"2c0f65c745ce720b","hanji":"空氣短銃","tl":"khong-khì té-tshìng","headword":"8308758ee4ce2d47","sources":[{"source":"taigitv","id":"1203"}],"accents":[],"tags":["運動"]}
 {"key":"2c1338d845c65803","hanji":"農作物","tl":"lông-tsok-bu̍t","headword":"61a97615633795ed","sources":[{"source":"kautian","id":"10181"},{"source":"stti","id":"102084-1"}],"accents":[],"tags":["植物","頭路"]}
 {"key":"2c15eee2ed6cb4e4","hanji":"說","tl":"sueh","headword":"cb9c4ed39d90013e","sources":[{"source":"kautian","id":"10822"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":[]}
+{"key":"2c177701b6a47a4d","hanji":"芼萁編的籠仔","tl":"moo-kî pinn ê lâng-á","headword":"e15f47ece18b20a4","sources":[{"source":"kungge","id":"O1121"}],"accents":[],"tags":[]}
 {"key":"2c1ac317c2536313","hanji":"格","tl":"kik","headword":"43dd12e9ccb904b9","sources":[{"source":"kautian","id":"15503"}],"accents":[],"tags":[]}
 {"key":"2c1b9eec143938f2","hanji":"預產期","tl":"ī-sán-kî","headword":"92483294cc0837cc","sources":[{"source":"kautian","id":"25857"}],"accents":[],"tags":["病疼"]}
 {"key":"2c224f3f303badce","hanji":"笑容","tl":"tshiò-iông","headword":"f157f33fe4515f14","sources":[{"source":"kautian","id":"6446"}],"accents":[],"tags":["心情"]}
@@ -35,6 +36,7 @@
 {"key":"2c27f9e88dde17bc","hanji":"現成","tl":"hiān-sîng","headword":"3fa4076c5432508f","sources":[{"source":"kautian","id":"23315"}],"accents":[],"tags":["形容"]}
 {"key":"2c292486ab00d22e","hanji":"斃","tl":"pē","headword":"f868bb19d4b801d9","sources":[{"source":"kautian","id":"17085"}],"accents":[],"tags":[]}
 {"key":"2c2ab5e8195d2665","hanji":"米糕糜","tl":"bí-ko-muê","headword":"5c7be9ac980dc0d9","sources":[{"source":"kautian","id":"2799"}],"accents":[],"tags":["食食"]}
+{"key":"2c2d6d1984a5c947","hanji":"銅針","tl":"tâng-tsiam","headword":"9cc227ac0bc8347a","sources":[{"source":"kungge","id":"C2018"}],"accents":[],"tags":["家私"]}
 {"key":"2c2d7b961f4b5568","hanji":"興衰","tl":"hing-sue","headword":"56cb26e233cc8b29","sources":[{"source":"kautian","id":"11873"}],"accents":[],"tags":[]}
 {"key":"2c2ee35053fc2f39","hanji":"花蓮","tl":"Hua-liân","headword":"c88da13400928149","sources":[{"source":"kautian","id":"20790"}],"accents":[],"tags":["地號名"]}
 {"key":"2c2ff4d97ae46cb7","hanji":"礎","tl":"tshóo","headword":"50b66def5e9403e0","sources":[{"source":"kautian","id":"17234"}],"accents":[],"tags":[]}
@@ -96,7 +98,7 @@
 {"key":"2c8953f61297ea79","hanji":"花蓮縣","tl":"Hue-lian-kuān","headword":"6ca9838f6548145e","sources":[{"source":"kautian","id":"21205"}],"accents":[],"tags":["地號名"]}
 {"key":"2c8a88e787228346","hanji":"蕭條","tl":"siau-tiâu","headword":"e16d43be5c4e9af7","sources":[{"source":"kautian","id":"29322"}],"accents":[],"tags":[]}
 {"key":"2c8c9851fcded359","hanji":"㴙㴙滴","tl":"tsha̍p-tsha̍p-tih","headword":"e47f59a827c0b05e","sources":[{"source":"kautian","id":"13566"}],"accents":[],"tags":["形容"]}
-{"key":"2c8cebf472c62b5b","hanji":"番仔火","tl":"huan-á-hué","headword":"bdc6ede2b542b9a1","sources":[{"source":"kautian","id":"8700"}],"accents":[],"tags":["家私"]}
+{"key":"2c8cebf472c62b5b","hanji":"番仔火","tl":"huan-á-hué","headword":"bdc6ede2b542b9a1","sources":[{"source":"kautian","id":"8700"},{"source":"kungge","id":"O1020"}],"accents":[],"tags":["家私"]}
 {"key":"2c8cf4fcb4446bc4","hanji":"氣流","tl":"khì-liû","headword":"eafcfbd4b09f5bfa","sources":[{"source":"kautian","id":"25694"},{"source":"stti","id":"101397-1"}],"accents":[],"tags":["自然"]}
 {"key":"2c8d777d9e0fe541","hanji":"獨立自責分率","tl":"to̍k-li̍p tsū-tsik-hun-lu̍t","headword":"96dc32bdf0c38547","sources":[{"source":"taigitv","id":"2357"}],"accents":[],"tags":["運動"]}
 {"key":"2c8dc073725e7d31","hanji":"包心菜","tl":"pau-sim-tshài","headword":"12e13d04bcf25f2f","sources":[{"source":"kautian","id":"18012"}],"accents":[],"tags":[]}

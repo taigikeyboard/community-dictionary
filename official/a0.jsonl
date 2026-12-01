@@ -22,6 +22,7 @@
 {"key":"a022c1bc01043d4e","hanji":"可怕","tl":"khónn-phànn","headword":"9dac289146bbbe46","sources":[{"source":"kautian","id":"1482"}],"accents":[],"tags":["心情"]}
 {"key":"a025f58340ccc582","hanji":"鰗鰡","tl":"hôo-liu","headword":"489e9368c6a9938e","sources":[{"source":"kautian","id":"13051"}],"accents":[],"tags":["動物"]}
 {"key":"a02785629c52e8cc","hanji":"硬迸迸","tl":"ngē-piàng-piàng","headword":"6739ac2c3a39e266","sources":[{"source":"kautian","id":"8797"}],"accents":[],"tags":[]}
+{"key":"a02854e7351f8ee1","hanji":"黜底","tl":"thuh-té","headword":"83d1bdad64750d2a","sources":[{"source":"kungge","id":"W5006"}],"accents":[],"tags":[]}
 {"key":"a02e55502c806337","hanji":"宿命","tl":"sok-miā","headword":"50b31cbe4da1a281","sources":[{"source":"kautian","id":"26399"}],"accents":[],"tags":[]}
 {"key":"a0381a77bfc872b9","hanji":"礦物","tl":"khòng-bu̍t","headword":"0d7554b1f19ec6b5","sources":[{"source":"kautian","id":"12993"},{"source":"stti","id":"102617-1"}],"accents":[],"tags":["自然"]}
 {"key":"a03c6ac9abd95d4b","hanji":"日南","tl":"Ji̍t-lâm","headword":"7f7eabead2e01579","sources":[{"source":"kautian","id":"20716"}],"accents":[],"tags":["地號名"]}
@@ -91,6 +92,7 @@
 {"key":"a0aa14284b3a6782","hanji":"相輸","tl":"sio-su","headword":"ec5bd4e838aa0bf2","sources":[{"source":"kautian","id":"5294"}],"accents":[],"tags":["動作"]}
 {"key":"a0aaeb0d91eed810","hanji":"天狗食日","tl":"thian-káu-tsia̍h-li̍t","headword":"0cf3b3fab8c905ac","sources":[{"source":"kautian","id":"13912"}],"accents":[],"tags":[]}
 {"key":"a0ab0f8dca1abd82","hanji":"查扣","tl":"tshâ-khàu","headword":"0284210b0e2b51b2","sources":[{"source":"kautian","id":"24788"}],"accents":[],"tags":["社會"]}
+{"key":"a0ac24f20718ad8b","hanji":"鋼板","tl":"kǹg-pán","headword":"a8e1b540367de307","sources":[{"source":"kungge","id":"O1077"}],"accents":[],"tags":[]}
 {"key":"a0ac47353aa5d140","hanji":"麥","tl":"be̍h","headword":"0303f08eb49af3e7","sources":[{"source":"kautian","id":"8087"}],"accents":[],"tags":["食食","植物"]}
 {"key":"a0acdb2bfbf1ca69","hanji":"秧仔","tl":"ng-á","headword":"65bf3ba83fbf3805","sources":[{"source":"kautian","id":"6432"}],"accents":[],"tags":["植物"]}
 {"key":"a0b102bfbe364ac7","hanji":"學期","tl":"ha̍k-kî","headword":"2723408f4d249c59","sources":[{"source":"kautian","id":"11630"},{"source":"stti","id":"102436-1"}],"accents":[],"tags":["讀冊"]}
@@ -126,7 +128,7 @@
 {"key":"a0e77dfc63810bbf","hanji":"妃","tl":"hui","headword":"8d31ed39856044c9","sources":[{"source":"kautian","id":"2275"}],"accents":[],"tags":["人物"]}
 {"key":"a0e82fe3cfe609e9","hanji":"序大人","tl":"sī-tuā-lâng","headword":"65e5dd326a5cc3c2","sources":[{"source":"kautian","id":"3156"}],"accents":[],"tags":["親情"]}
 {"key":"a0ed6d92bb1d2a3d","hanji":"假鬼假怪","tl":"ké-kuí-ké-kuài","headword":"bd9e9a112d50eb5b","sources":[{"source":"kautian","id":"6972"}],"accents":[],"tags":["性地"]}
-{"key":"a0eee391cf782a2c","hanji":"弓仔","tl":"king-á","headword":"3163400ba3ed655f","sources":[{"source":"kautian","id":"276"},{"source":"stti","id":"102321-1"}],"accents":[],"tags":["家私"]}
+{"key":"a0eee391cf782a2c","hanji":"弓仔","tl":"king-á","headword":"3163400ba3ed655f","sources":[{"source":"kautian","id":"276"},{"source":"stti","id":"102321-1"},{"source":"kungge","id":"C2004"}],"accents":[],"tags":["家私"]}
 {"key":"a0f08ead2f13b80d","hanji":"預感","tl":"ū-kám","headword":"47d2fc620331d04d","sources":[{"source":"kautian","id":"28692"}],"accents":[],"tags":["心情"]}
 {"key":"a0f0bad51053d283","hanji":"頂真","tl":"tíng-tsin","headword":"e632bfa77085db36","sources":[{"source":"kautian","id":"8049"}],"accents":[],"tags":["性地"]}
 {"key":"a0f16e3377474948","hanji":"離離","tl":"lī-lī","headword":"ecb2662a97f44891","sources":[{"source":"kautian","id":"12732"}],"accents":[],"tags":["形容"]}

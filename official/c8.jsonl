@@ -29,7 +29,7 @@
 {"key":"c82d4130959e715c","hanji":"枋寮","tl":"Pang-liâu","headword":"89c39b68b943fdba","sources":[{"source":"kautian","id":"20743"}],"accents":[],"tags":["地號名"]}
 {"key":"c82e8aee9b15318e","hanji":"戰車","tl":"tsiàn-tshia","headword":"4192717e1b5b6feb","sources":[{"source":"kautian","id":"11664"}],"accents":[],"tags":["交通","社會"]}
 {"key":"c832f8a3293faf9a","hanji":"險險","tl":"hiám-hiám","headword":"478dcb542a08d576","sources":[{"source":"kautian","id":"12024"}],"accents":[],"tags":[]}
-{"key":"c8375677bd95e10d","hanji":"深刻","tl":"tshim-khik","headword":"5ddd24c6e514668c","sources":[{"source":"kautian","id":"7534"}],"accents":[],"tags":[]}
+{"key":"c8375677bd95e10d","hanji":"深刻","tl":"tshim-khik","headword":"5ddd24c6e514668c","sources":[{"source":"kautian","id":"7534"},{"source":"kungge","id":"S5002"}],"accents":[],"tags":[]}
 {"key":"c83a1b7c29b5a5d9","hanji":"等到","tl":"tán-kàu","headword":"fd43c69488710fe7","sources":[{"source":"kautian","id":"26501"}],"accents":[],"tags":["動作"]}
 {"key":"c83b3d90793209cd","hanji":"短期","tl":"té-kî","headword":"66ffcf3e4088f484","sources":[{"source":"kautian","id":"8801"}],"accents":[],"tags":["時間"]}
 {"key":"c841e22203a3318a","hanji":"凍","tl":"tàng","headword":"9ab27d15bd9f510f","sources":[{"source":"kautian","id":"5719"}],"accents":[],"tags":["自然"]}
@@ -48,11 +48,13 @@
 {"key":"c8544ee338276156","hanji":"優良","tl":"iu-liông","headword":"64869351abe7c852","sources":[{"source":"kautian","id":"22821"}],"accents":[],"tags":["形容"]}
 {"key":"c855a4e7d990c4b2","hanji":"根據","tl":"kin-kì","headword":"487d00c08e1edf5b","sources":[{"source":"kautian","id":"6141"}],"accents":[],"tags":["動作"]}
 {"key":"c85606f1967579f8","hanji":"平坦","tl":"pînn-thán","headword":"c52309b321a06985","sources":[{"source":"kautian","id":"24707"}],"accents":[],"tags":["形容"]}
+{"key":"c858b7609dcfacbc","hanji":"燈火罩","tl":"ting-hué-tà","headword":"bb0df60e36de0241","sources":[{"source":"kungge","id":"L1005"}],"accents":[],"tags":[]}
 {"key":"c859143a2776fe45","hanji":"口譯","tl":"kháu-i̍k","headword":"ea2cf379e602c74b","sources":[{"source":"kautian","id":"24667"}],"accents":[],"tags":["讀冊"]}
 {"key":"c85bc6101c19ab31","hanji":"谷","tl":"kok","headword":"b3538a72dcadcd61","sources":[{"source":"kautian","id":"14919"}],"accents":[],"tags":[]}
 {"key":"c85d741c1288a0e1","hanji":"孤立","tl":"koo-li̍p","headword":"3d6ef2d356f86bf2","sources":[{"source":"kautian","id":"25107"}],"accents":[],"tags":["形容"]}
 {"key":"c8631c17a2c3db6f","hanji":"做客","tl":"tsò-kheh","headword":"bb6d6125117a45d3","sources":[{"source":"kautian","id":"6963"}],"accents":[],"tags":["親情"]}
 {"key":"c8660acc462b7377","hanji":"內角球","tl":"lāi-kak-kiû","headword":"1dfa18687d69092d","sources":[{"source":"taigitv","id":"2150"}],"accents":[],"tags":["運動"]}
+{"key":"c86614952895f7ee","hanji":"黃塗粉","tl":"n̂g-thôo-hún","headword":"ab6559ab335d9672","sources":[{"source":"kungge","id":"A3015"}],"accents":[],"tags":[]}
 {"key":"c866f2f27d506b9c","hanji":"心理","tl":"sim-lí","headword":"392bce49789ba76d","sources":[{"source":"kautian","id":"1053"},{"source":"stti","id":"103011-1"}],"accents":[],"tags":["心情"]}
 {"key":"c867a93f8eeda792","hanji":"吩","tl":"huan","headword":"0f478e237e379168","sources":[{"source":"kautian","id":"14830"}],"accents":[],"tags":[]}
 {"key":"c86828b22d296ace","hanji":"把戲","tl":"pá-hì","headword":"60f2065837ad69ad","sources":[{"source":"kautian","id":"3265"}],"accents":[],"tags":["心情"]}
@@ -124,6 +126,7 @@
 {"key":"c8ecbf6c6866d036","hanji":"扁食","tl":"phián-si̍t","headword":"7ce282e8f1890aca","sources":[{"source":"kautian","id":"4946"}],"accents":[],"tags":["食食"]}
 {"key":"c8ef074db793ec2e","hanji":"囡仔性","tl":"gín-á-sìng","headword":"36afb423f39fb5c5","sources":[{"source":"kautian","id":"2149"}],"accents":[],"tags":["性地"]}
 {"key":"c8f20a9f942b1774","hanji":"走傱","tl":"tsáu-tsông","headword":"8520d3eab7602b7f","sources":[{"source":"kautian","id":"3477"}],"accents":[],"tags":[]}
+{"key":"c8f495a7c72ba762","hanji":"𥴊壺仔","tl":"kám-ôo-á","headword":"60eecebc7b72b7d8","sources":[{"source":"kungge","id":"O1066"}],"accents":[],"tags":[]}
 {"key":"c8f4d115e7e4abba","hanji":"人馬","tl":"jîn-má","headword":"cedb6e36346f2f22","sources":[{"source":"kautian","id":"132"}],"accents":[],"tags":["社會"]}
 {"key":"c8f4d61cea6583ef","hanji":"角球","tl":"kak-kiû","headword":"f21ba9e0db02be08","sources":[{"source":"taigitv","id":"65"},{"source":"stti","id":"103503-1"}],"accents":[],"tags":["運動"]}
 {"key":"c8f74d145bd1cc22","hanji":"衍","tl":"ián","headword":"6fd42600d92e2f05","sources":[{"source":"kautian","id":"17659"}],"accents":[],"tags":[]}

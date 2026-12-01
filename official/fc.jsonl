@@ -64,6 +64,7 @@
 {"key":"fc6823d667e1b0a7","hanji":"giāng","tl":"giāng","headword":"7c5f2867826b4795","sources":[{"source":"kautian","id":"20396"}],"accents":[],"tags":["外來語"]}
 {"key":"fc6b89259e078a51","hanji":"苳","tl":"tang","headword":"71844fdab6d90507","sources":[{"source":"kautian","id":"15361"}],"accents":[],"tags":[]}
 {"key":"fc6e0dd9935605bf","hanji":"般","tl":"puann","headword":"b178c3ae63a0acd8","sources":[{"source":"kautian","id":"15609"}],"accents":[],"tags":[]}
+{"key":"fc700571861316f2","hanji":"南投瓷的香爐","tl":"Lâm-tâu-huî--ê hiunn-lôo","headword":"85cc1cf69e989dce","sources":[{"source":"kungge","id":"O1146"}],"accents":[],"tags":[]}
 {"key":"fc70e4e861c5657b","hanji":"落貨","tl":"lo̍h-huè","headword":"97a68d12e972726f","sources":[{"source":"kautian","id":"14402"}],"accents":[],"tags":[]}
 {"key":"fc7101801f877a06","hanji":"無聲","tl":"bô-siann","headword":"3b438013926049ac","sources":[{"source":"kautian","id":"24870"}],"accents":[],"tags":["形容"]}
 {"key":"fc76d1c12d12d9f9","hanji":"郵資","tl":"iû-tsu","headword":"c23c35d9e6fc91a5","sources":[{"source":"kautian","id":"25271"}],"accents":[],"tags":["科技"]}
@@ -147,6 +148,7 @@
 {"key":"fcf4e14987bbb99d","hanji":"復工","tl":"ho̍k-kang","headword":"9293bcaaec47ae52","sources":[{"source":"kautian","id":"25783"}],"accents":[],"tags":[]}
 {"key":"fcf5e4e10f3929a3","hanji":"螺絲球","tl":"lôo-si-kiû","headword":"780c2099c936d825","sources":[{"source":"taigitv","id":"2132"}],"accents":[],"tags":["運動"]}
 {"key":"fcf83962882b954f","hanji":"腹肚尾","tl":"bak-tóo-bé","headword":"ff3b9eb0339bf443","sources":[{"source":"kautian","id":"9908"}],"accents":[],"tags":["身軀"]}
+{"key":"fcfaa2acb3f9c57e","hanji":"對破","tl":"tuì-phuà","headword":"248b5943b94bd806","sources":[{"source":"kungge","id":"B4011"}],"accents":[],"tags":[]}
 {"key":"fcfbf6ea8b8cb8c4","hanji":"烘箱","tl":"hang-siunn","headword":"e6f9aaa10bbab089","sources":[{"source":"taigitv","id":"822"}],"accents":[],"tags":["食食"]}
 {"key":"fcfe82d28dddd2e0","hanji":"無暝無日","tl":"bô-mî-bô-li̍t","headword":"cd8c484b2ad89fc7","sources":[{"source":"kautian","id":"8658"}],"accents":[],"tags":["動作"]}
 {"key":"fcfebbdb7c64fd64","hanji":"廉","tl":"liâm","headword":"1faebccd74fb9ceb","sources":[{"source":"kautian","id":"16245"}],"accents":[],"tags":[]}

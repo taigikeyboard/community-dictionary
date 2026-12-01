@@ -55,11 +55,14 @@
 {"key":"a952cd629615d60e","hanji":"漿衫","tl":"tsiunn-sann","headword":"135c8dd2c24001ae","sources":[{"source":"kautian","id":"11170"}],"accents":[],"tags":["家私"]}
 {"key":"a953a962fdbe7818","hanji":"安樂區","tl":"An-lo̍k-khu","headword":"c0e6b981b985ee86","sources":[{"source":"kautian","id":"21232"}],"accents":[],"tags":["地號名"]}
 {"key":"a953c4920a5d5de6","hanji":"未亡人","tl":"bī-bông-jîn","headword":"708026d963b6821e","sources":[{"source":"kautian","id":"1668"}],"accents":[],"tags":["宗教"]}
+{"key":"a95788df7667668e","hanji":"兩分丁線","tl":"nn̄g-hun-ting-suànn","headword":"da302dc50131eba1","sources":[{"source":"kungge","id":"W2021"}],"accents":[],"tags":["家私"]}
 {"key":"a9592f45e414f196","hanji":"下晝","tl":"ēnn-tàu","headword":"c35a47e37cd4d271","sources":[{"source":"kautian","id":"431"}],"accents":[],"tags":["時間"]}
+{"key":"a95b06d49f25a880","hanji":"牽漆線","tl":"khan-tshat-suànn","headword":"938849abaef978cd","sources":[{"source":"kungge","id":"O5001"}],"accents":[],"tags":[]}
 {"key":"a95fb7cea1141932","hanji":"弄鐃","tl":"lāng-lâu","headword":"c5a74312a72c9871","sources":[{"source":"kautian","id":"3194"}],"accents":[],"tags":[]}
 {"key":"a96116f4350264d7","hanji":"壙","tl":"khòng","headword":"c73af7bf8489cdc5","sources":[{"source":"kautian","id":"12477"}],"accents":[],"tags":["宗教"]}
 {"key":"a96299d5c61adff2","hanji":"時到","tl":"sî-kàu","headword":"77b46c1f4f5ffa5f","sources":[{"source":"kautian","id":"18763"}],"accents":[],"tags":[]}
 {"key":"a965a5ce47d3a996","hanji":"戲文","tl":"hì-bûn","headword":"d87eb3ffce3f1af9","sources":[{"source":"kautian","id":"12149"}],"accents":[],"tags":["𨑨迌"]}
+{"key":"a967661c5aebc3ee","hanji":"線鋸","tl":"suànn-kù","headword":"a5572312f7075ad7","sources":[{"source":"kungge","id":"W6003"}],"accents":[],"tags":["家私"]}
 {"key":"a96cf66bdce013bc","hanji":"文言文","tl":"bûn-giân-bûn","headword":"2cef171844ca2d8c","sources":[{"source":"stti","id":"100326-1"}],"accents":[],"tags":[]}
 {"key":"a96d361105b14568","hanji":"坑崁","tl":"khinn-khàm","headword":"d1d473321220aa4c","sources":[{"source":"kautian","id":"3036"}],"accents":[],"tags":["自然"]}
 {"key":"a96d7b6362467898","hanji":"重巡貼","tl":"tîng-sûn-tah","headword":"141426b1708c3dbd","sources":[{"source":"taigitv","id":"1434"}],"accents":[],"tags":["家私"]}
@@ -126,10 +129,11 @@
 {"key":"a9d3441cf060e44f","hanji":"栽培","tl":"tsai-puê","headword":"4833dcbccc579249","sources":[{"source":"kautian","id":"6128"}],"accents":[],"tags":["頭路","讀冊"]}
 {"key":"a9d415045a0ecf0a","hanji":"千億位","tl":"tshing-ik-uī","headword":"3ea75eaf89c7a7b9","sources":[{"source":"stti","id":"100095-1"}],"accents":[],"tags":[]}
 {"key":"a9db14d01a630192","hanji":"八角","tl":"peh-kak","headword":"2efdbd137cb2ae7f","sources":[{"source":"kautian","id":"102"},{"source":"taigitv","id":"735"}],"accents":[],"tags":["食食","植物","形容"]}
-{"key":"a9de70ed5fa7b6fe","hanji":"楓仔樹","tl":"png-á-tshiū","headword":"30ec36de478749dd","sources":[{"source":"kautian","id":"9582"}],"accents":[],"tags":["厝宅","植物"]}
+{"key":"a9de70ed5fa7b6fe","hanji":"楓仔樹","tl":"png-á-tshiū","headword":"30ec36de478749dd","sources":[{"source":"kautian","id":"9582"},{"source":"kungge","id":"F3039"}],"accents":[],"tags":["厝宅","植物"]}
 {"key":"a9e0f6d9f40d32f6","hanji":"螢幕","tl":"îng-bōo","headword":"1a73a882ed5b009b","sources":[{"source":"kautian","id":"22387"},{"source":"taigitv","id":"1669"}],"accents":[],"tags":["家私","科技"]}
 {"key":"a9e921d7d995738b","hanji":"評語","tl":"phîng-gú","headword":"5e7ed014c31dd4d5","sources":[{"source":"kautian","id":"24879"}],"accents":[],"tags":["讀冊"]}
 {"key":"a9ea65f747ce4468","hanji":"懸浮微粒","tl":"hiân-hû-bî-lia̍p","headword":"bcd3079ccf59ede3","sources":[{"source":"stti","id":"102615-1"}],"accents":[],"tags":[]}
+{"key":"a9ea7e7a1886adbb","hanji":"鶯歌的箸籠","tl":"Ing-ko ê tī-lāng","headword":"ef4f87dc34d18f44","sources":[{"source":"kungge","id":"O1148"}],"accents":[],"tags":[]}
 {"key":"a9eb6128d2bdca23","hanji":"看顧","tl":"khuànn-kòo","headword":"fd593289b8a8cde1","sources":[{"source":"kautian","id":"5363"}],"accents":[],"tags":[]}
 {"key":"a9ee8f327860093f","hanji":"地標","tl":"tē-piau","headword":"999b3c29edb76b91","sources":[{"source":"kautian","id":"26114"},{"source":"stti","id":"103314-1"}],"accents":[],"tags":["自然"]}
 {"key":"a9f09e03663b1418","hanji":"外澳","tl":"Guā-ò","headword":"e86237615b28c03d","sources":[{"source":"kautian","id":"20766"}],"accents":[],"tags":["地號名"]}

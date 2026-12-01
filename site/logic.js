@@ -194,10 +194,13 @@ export function headwordGroups(picked, rows) {
 // An official row's sources as a card credits them: { name, href }; [] for
 // other rows.
 export const officialSources = (row) =>
-  row.official?.sources.map(({ source, id }) => {
-    const { name, page } = OFFICIAL_SOURCES[source];
-    return { name, href: page(id) };
-  }) ?? [];
+  row.official?.sources
+    // a page cached from before a source was added skips it instead of failing
+    .filter(({ source }) => OFFICIAL_SOURCES[source])
+    .map(({ source, id }) => {
+      const { name, page } = OFFICIAL_SOURCES[source];
+      return { name, href: page(id) };
+    }) ?? [];
 
 // The reading a join or a discussion names for a row (roadmap § Headwords, § Official base words):
 // an official row follows its official reading's headword, so `official/<key>`; any other row

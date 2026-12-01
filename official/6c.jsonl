@@ -12,7 +12,7 @@
 {"key":"6c06d6c8b974f11c","hanji":"加護病房","tl":"ka-hōo pīnn-pâng","headword":"e33c185afa19b94b","sources":[{"source":"kautian","id":"30073"}],"accents":[],"tags":["病疼","厝宅"]}
 {"key":"6c07271c9bac90bf","hanji":"芳料","tl":"phang-liāu","headword":"5434e8f5803c5dad","sources":[{"source":"kautian","id":"4453"},{"source":"taigitv","id":"697"}],"accents":[],"tags":["食食","家私"]}
 {"key":"6c07e9ba26834070","hanji":"生鍋","tl":"sinn-e","headword":"2bb1beaa80f3f101","sources":[{"source":"kautian","id":"2021"}],"accents":[],"tags":["家私"]}
-{"key":"6c07f9a293faf4f5","hanji":"手巾仔","tl":"tshiú-kin-á","headword":"423abb7d119e227a","sources":[{"source":"kautian","id":"833"},{"source":"stti","id":"103020-1"}],"accents":[],"tags":["家私"]}
+{"key":"6c07f9a293faf4f5","hanji":"手巾仔","tl":"tshiú-kin-á","headword":"423abb7d119e227a","sources":[{"source":"kautian","id":"833"},{"source":"stti","id":"103020-1"},{"source":"kungge","id":"F1002"}],"accents":[],"tags":["家私"]}
 {"key":"6c0cf69306501c68","hanji":"忍受","tl":"lím-siū","headword":"64115048a866c620","sources":[{"source":"kautian","id":"23213"}],"accents":[],"tags":["心情"]}
 {"key":"6c118111524825a6","hanji":"附點二分休止符","tl":"hū-tiám jī-hun hiu-tsí-hû","headword":"5a1313ae9ecfcc2f","sources":[{"source":"stti","id":"103679-1"}],"accents":[],"tags":[]}
 {"key":"6c122713da25a9f3","hanji":"毫","tl":"hô","headword":"2d0ff96eb3289b7e","sources":[{"source":"kautian","id":"15776"}],"accents":[],"tags":[]}
@@ -112,6 +112,7 @@
 {"key":"6ca96f83d7f8ee64","hanji":"大手面","tl":"tuā-tshiú-bīn","headword":"1e32389f10d0763e","sources":[{"source":"kautian","id":"17765"}],"accents":[],"tags":[]}
 {"key":"6cac03df66230683","hanji":"疑人，毋成賊。","tl":"Gî lâng, m̄ tsiânn tsha̍t.","headword":"659f5d1c8c0dedf3","sources":[{"source":"kautian","id":"27184"}],"accents":[],"tags":[]}
 {"key":"6cad284ff66a2e14","hanji":"變做","tl":"piàn-tsuè","headword":"a8bd41a0c406aa7a","sources":[{"source":"kautian","id":"26840"}],"accents":[],"tags":["動作"]}
+{"key":"6cad89a7f10a30c1","hanji":"彎剾","tl":"uân-khau","headword":"c5526ea4049e6e10","sources":[{"source":"kungge","id":"W2008"}],"accents":[],"tags":["家私"]}
 {"key":"6caf43b1bc6b6415","hanji":"相送","tl":"sio-sàng","headword":"06ea783869579135","sources":[{"source":"kautian","id":"5268"}],"accents":[],"tags":["動作"]}
 {"key":"6cb16e160de92a36","hanji":"助產士","tl":"tsōo-sán-sū","headword":"2a205918350769ee","sources":[{"source":"kautian","id":"3001"}],"accents":[],"tags":["病疼","頭路"]}
 {"key":"6cb5c1c487039973","hanji":"箍絡","tl":"khoo-lo̍h","headword":"299b2b913cb36dc9","sources":[{"source":"kautian","id":"10731"}],"accents":[],"tags":["人物"]}

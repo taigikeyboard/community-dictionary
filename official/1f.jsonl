@@ -3,10 +3,12 @@
 {"key":"1f066778af84e03a","hanji":"章","tl":"tsiong","headword":"d6765ef15d51048f","sources":[{"source":"kautian","id":"7686"}],"accents":[],"tags":["讀冊","形容"]}
 {"key":"1f0817b186a6872c","hanji":"夢中","tl":"bāng-tiong","headword":"a0fbf29a70e5406b","sources":[{"source":"kautian","id":"26830"}],"accents":[],"tags":["心情"]}
 {"key":"1f087c2ff9d67198","hanji":"一戶","tl":"tsi̍t hōo","headword":"694016a988ec9932","sources":[{"source":"kautian","id":"19750"}],"accents":[],"tags":[]}
+{"key":"1f09f383b1d06334","hanji":"鑽尾","tl":"tsńg-bué","headword":"7207ce0306c7e01e","sources":[{"source":"kungge","id":"O2020"}],"accents":[],"tags":["家私"]}
 {"key":"1f0efb67aed60263","hanji":"沿路","tl":"iân-lōo","headword":"de635cec24f809c6","sources":[{"source":"kautian","id":"4298"}],"accents":[],"tags":["交通"]}
 {"key":"1f0ffaef85dc1b95","hanji":"天然氣","tl":"thian-jiân-khì","headword":"81aec394599c28d1","sources":[{"source":"taigitv","id":"406"},{"source":"stti","id":"100285-1"}],"accents":[],"tags":["社會","科技"]}
 {"key":"1f1132ebacaad73f","hanji":"第三者","tl":"tuē-sann-tsiá","headword":"f6efd0a57507e448","sources":[{"source":"kautian","id":"24573"}],"accents":[],"tags":["親情"]}
 {"key":"1f15f92e93004111","hanji":"隔工","tl":"keh-kang","headword":"f19fdb1d7a0cfd6e","sources":[{"source":"kautian","id":"14422"}],"accents":[],"tags":[]}
+{"key":"1f1626518e6c4f0d","hanji":"奶母車仔","tl":"ling-bó-tshia-á","headword":"8b3d978161808799","sources":[{"source":"kungge","id":"B1055"}],"accents":[],"tags":[]}
 {"key":"1f18d86633f0b911","hanji":"搖","tl":"iô","headword":"6497636c17d14fd9","sources":[{"source":"kautian","id":"9476"}],"accents":[],"tags":["動作"]}
 {"key":"1f19595ed1223ac8","hanji":"地域","tl":"tē-hi̍k","headword":"7b594374030ba4c8","sources":[{"source":"kautian","id":"28878"}],"accents":[],"tags":[]}
 {"key":"1f198bfed56cf2ea","hanji":"激角","tl":"kik-kak","headword":"08a19bca20bcf094","sources":[{"source":"kautian","id":"29277"}],"accents":[],"tags":[]}
@@ -24,6 +26,7 @@
 {"key":"1f252956cf45dd00","hanji":"家業","tl":"ka-gia̍p","headword":"0f140fd615eebae3","sources":[{"source":"kautian","id":"30081"}],"accents":[],"tags":["親情","生理"]}
 {"key":"1f255a8a8b604ef9","hanji":"載入中","tl":"tsài-ji̍p-tiong","headword":"8d7cf6ca5bd0d5ab","sources":[{"source":"taigitv","id":"1801"}],"accents":[],"tags":["科技"]}
 {"key":"1f26a0f7b8d83920","hanji":"進用","tl":"tsìn-iōng","headword":"60449c253a570cc3","sources":[{"source":"kautian","id":"26515"}],"accents":[],"tags":[]}
+{"key":"1f2788ba622f9f07","hanji":"和尚頭","tl":"huê-siūnn-thâu","headword":"e39d779f8a06ca79","sources":[{"source":"kungge","id":"M2055"}],"accents":[],"tags":["家私"]}
 {"key":"1f29768d0e3947ee","hanji":"圓箍仔中心角","tl":"înn-khoo-á tiong-sim-kak","headword":"2ba31a0cb416628a","sources":[{"source":"stti","id":"101953-1"}],"accents":[],"tags":[]}
 {"key":"1f299c166a0b7153","hanji":"萬全","tl":"bān-tsuân","headword":"92e3f9cbbd96e6f0","sources":[{"source":"kautian","id":"9896"}],"accents":[],"tags":["形容"]}
 {"key":"1f29c700b08f40cd","hanji":"休館","tl":"hiu-kuán","headword":"9815d17ff72c507f","sources":[{"source":"kautian","id":"25546"}],"accents":[],"tags":[]}

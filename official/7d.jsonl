@@ -11,6 +11,7 @@
 {"key":"7d1c6a2a62f4a320","hanji":"牽手","tl":"khan-tshiú","headword":"dc1228b11e0f37a6","sources":[{"source":"kautian","id":"7580"}],"accents":[],"tags":["親情","動作"]}
 {"key":"7d1d1d56e4fa725a","hanji":"海域","tl":"hái-hi̍k","headword":"c0fe08da716c7855","sources":[{"source":"kautian","id":"23920"}],"accents":[],"tags":[]}
 {"key":"7d1d640cefcc4280","hanji":"減省","tl":"kiám-síng","headword":"60fda63542e23fa1","sources":[{"source":"kautian","id":"8536"}],"accents":[],"tags":[]}
+{"key":"7d1fc456f14649b1","hanji":"漆筅","tl":"tshat-tshíng","headword":"130002a6079fb13f","sources":[{"source":"kungge","id":"A2008"}],"accents":[],"tags":["家私"]}
 {"key":"7d28637beeba1e85","hanji":"起雞母皮","tl":"khí-kue-bú-phê","headword":"d9742204df422add","sources":[{"source":"kautian","id":"6781"}],"accents":[],"tags":["心情"]}
 {"key":"7d28af83a44e3096","hanji":"新任","tl":"sin-līm","headword":"90fc0214c3711cfa","sources":[{"source":"kautian","id":"26544"}],"accents":[],"tags":["形容"]}
 {"key":"7d2a870818dd6e76","hanji":"假","tl":"ká","headword":"6d90a43a1667ebfb","sources":[{"source":"kautian","id":"6908"}],"accents":[],"tags":["讀冊"]}
@@ -104,6 +105,7 @@
 {"key":"7dc776d0c584e3a1","hanji":"頂世人","tl":"tíng-sì-lâng","headword":"ad3b106bb64ec1a9","sources":[{"source":"kautian","id":"8028"}],"accents":[],"tags":[]}
 {"key":"7dc7e28d18a9a03a","hanji":"傳導","tl":"thuân-tō","headword":"ac46c351b09a54d1","sources":[{"source":"stti","id":"101945-1"}],"accents":[],"tags":[]}
 {"key":"7dc99626497b7ee8","hanji":"討海","tl":"thó-hái","headword":"b0306e38d3cff1ab","sources":[{"source":"kautian","id":"6737"},{"source":"stti","id":"102169-2"}],"accents":[],"tags":["頭路","動作"]}
+{"key":"7dcaaadb238e2fcf","hanji":"繡剪","tl":"siù-tsián","headword":"5c2685c5d3a812eb","sources":[{"source":"kungge","id":"P2032"}],"accents":[],"tags":["家私"]}
 {"key":"7dcc37ffcc7e12ef","hanji":"𣻸塌塌","tl":"siûnn-lap-lap","headword":"10b8243b65c33cfe","sources":[{"source":"kautian","id":"14563"}],"accents":[],"tags":["形容"]}
 {"key":"7dcca96cb0c8f572","hanji":"邑","tl":"ip","headword":"344a49f1a3e00f3e","sources":[{"source":"kautian","id":"14926"}],"accents":[],"tags":[]}
 {"key":"7dcd1865dda631de","hanji":"報表","tl":"pò-pió","headword":"5cc1eed8fe442f81","sources":[{"source":"kautian","id":"24311"}],"accents":[],"tags":["家私"]}
@@ -135,7 +137,7 @@
 {"key":"7de86ce00cbbac7a","hanji":"詼仙","tl":"khue-sian","headword":"31c2da58a82a64b1","sources":[{"source":"kautian","id":"28278"}],"accents":[],"tags":["性地"]}
 {"key":"7de8d6273824f70d","hanji":"自卑","tl":"tsū-pi","headword":"faaaad4c96c83791","sources":[{"source":"kautian","id":"25069"}],"accents":[],"tags":["性地"]}
 {"key":"7de8fb55cf6f3ad3","hanji":"使用權","tl":"sú-iōng-kuân","headword":"0847c38310fd4b97","sources":[{"source":"kautian","id":"28866"}],"accents":[],"tags":[]}
-{"key":"7df07377059e777e","hanji":"塗捀","tl":"thôo-phâng","headword":"f6c20956fa802986","sources":[{"source":"kautian","id":"9386"}],"accents":[],"tags":["家私"]}
+{"key":"7df07377059e777e","hanji":"塗捀","tl":"thôo-phâng","headword":"f6c20956fa802986","sources":[{"source":"kautian","id":"9386"},{"source":"kungge","id":"C2038"}],"accents":[],"tags":["家私"]}
 {"key":"7df122e86ff8dcdc","hanji":"民法","tl":"bîn-huat","headword":"62eef75b664a588d","sources":[{"source":"kautian","id":"23705"}],"accents":[],"tags":["社會"]}
 {"key":"7df1ee50bd606c5c","hanji":"二部合奏","tl":"jī-pōo ha̍p-tsàu","headword":"2d4b3cb389b34474","sources":[{"source":"stti","id":"102733-1"}],"accents":[],"tags":[]}
 {"key":"7df3f126cdb6e674","hanji":"火引","tl":"hué-ín","headword":"61b8dbac4a28811d","sources":[{"source":"kautian","id":"13637"}],"accents":[],"tags":[]}

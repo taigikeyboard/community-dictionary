@@ -52,7 +52,9 @@
 {"key":"d65f5eaf01f4ccd1","hanji":"樟","tl":"tsionn","headword":"083787f0b2e9d3cd","sources":[{"source":"kautian","id":"11152"}],"accents":["臺南混合腔"],"tags":["厝宅","植物"]}
 {"key":"d660ec8eabd19e4a","hanji":"番鼠","tl":"huan-tshí","headword":"35ea276c77afcf87","sources":[{"source":"taigitv","id":"360"}],"accents":[],"tags":["動物"]}
 {"key":"d6610cdcd80cf0cb","hanji":"走掛拍","tl":"tsáu-kuà-phah","headword":"0e184fa962b6ce9c","sources":[{"source":"taigitv","id":"2298"}],"accents":[],"tags":["運動"]}
+{"key":"d664c262b3820b04","hanji":"包頭巾","tl":"pau-thâu-kin","headword":"365461fe08fdb274","sources":[{"source":"kungge","id":"O5066"}],"accents":[],"tags":[]}
 {"key":"d66a247259ac661a","hanji":"絡","tl":"lo̍k","headword":"e632ad64bacd2692","sources":[{"source":"kautian","id":"16117"}],"accents":[],"tags":[]}
+{"key":"d66d7b4c0d89fffb","hanji":"石鎖","tl":"tsio̍h-só","headword":"7010c617a1c8c6ce","sources":[{"source":"kungge","id":"O1112"}],"accents":[],"tags":[]}
 {"key":"d66ff0657d141195","hanji":"尖角三角形","tl":"tsiam-kak sann-kak-hîng","headword":"576fe6716a024f58","sources":[{"source":"stti","id":"102414-1"}],"accents":[],"tags":[]}
 {"key":"d67004f9f6843ea0","hanji":"牌照","tl":"pâi-tsiò","headword":"9986faac33ae6330","sources":[{"source":"kautian","id":"8653"}],"accents":[],"tags":[]}
 {"key":"d6710b082d68c428","hanji":"北管合奏","tl":"pak-kuán ha̍p-tsàu","headword":"b9f2b692730c8a75","sources":[{"source":"stti","id":"103133-1"}],"accents":[],"tags":[]}
@@ -122,6 +124,7 @@
 {"key":"d6c72775644753af","hanji":"開弓","tl":"khui-king","headword":"0bd3179066c5eda5","sources":[{"source":"taigitv","id":"1312"}],"accents":[],"tags":["運動"]}
 {"key":"d6caf7d95a1c0736","hanji":"雀","tl":"tshiok","headword":"051cd28b2dec7e4c","sources":[{"source":"kautian","id":"15914"}],"accents":[],"tags":[]}
 {"key":"d6cc3507af6e5ae8","hanji":"後代","tl":"āu-tāi","headword":"75d47ea2dbdef42d","sources":[{"source":"kautian","id":"4916"},{"source":"stti","id":"100130-1"}],"accents":[],"tags":["親情"]}
+{"key":"d6ce49491adca583","hanji":"武胸","tl":"bú-hing","headword":"14470788d9704761","sources":[{"source":"kungge","id":"C7003"}],"accents":[],"tags":[]}
 {"key":"d6d17320530fec0c","hanji":"隻","tl":"tsik","headword":"6183f8b16692cf7b","sources":[{"source":"kautian","id":"15650"}],"accents":[],"tags":[]}
 {"key":"d6d1da12df46b513","hanji":"陽明山","tl":"Iông-bîng-san","headword":"7a57be5f578e6050","sources":[{"source":"kautian","id":"20577"}],"accents":[],"tags":["地號名"]}
 {"key":"d6d2a94b60c5d82f","hanji":"三多商圈","tl":"Sam-to Siong-khuan","headword":"47509cd3c476596b","sources":[{"source":"kautian","id":"21360"}],"accents":[],"tags":["地號名"]}

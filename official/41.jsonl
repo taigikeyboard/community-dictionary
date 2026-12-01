@@ -15,6 +15,7 @@
 {"key":"411931681242f924","hanji":"花天酒地","tl":"hua-thian-tsiú-tuē","headword":"3a46279575f371fb","sources":[{"source":"kautian","id":"28681"}],"accents":[],"tags":[]}
 {"key":"411b6ee011c14aca","hanji":"勇壯","tl":"ióng-tsòng","headword":"72b2c29b99370a77","sources":[{"source":"kautian","id":"27405"}],"accents":[],"tags":["形容"]}
 {"key":"411b90dc1d7aa649","hanji":"就任","tl":"tsiū-līm","headword":"e71b5d2a589bd84b","sources":[{"source":"kautian","id":"24866"}],"accents":[],"tags":["動作"]}
+{"key":"411bf14c3e75beb1","hanji":"砂紙","tl":"sua-tsuá","headword":"f1dcd0514d8d1a24","sources":[{"source":"kungge","id":"S2022"}],"accents":[],"tags":["家私"]}
 {"key":"411f07f357da1d30","hanji":"市外","tl":"tshī-guā","headword":"23d317be1a522bca","sources":[{"source":"kautian","id":"18059"}],"accents":[],"tags":["自然"]}
 {"key":"411f2c262e8edc23","hanji":"平均溫度","tl":"pîng-kin un-tōo","headword":"e06b8201ea7bc765","sources":[{"source":"stti","id":"103178-1"}],"accents":[],"tags":[]}
 {"key":"411f348538024a20","hanji":"信教","tl":"sìn-kàu","headword":"fb111114d7629ba7","sources":[{"source":"kautian","id":"18557"}],"accents":[],"tags":[]}
@@ -65,6 +66,7 @@
 {"key":"418226e073919ee2","hanji":"打擾","tl":"tánn-liáu","headword":"c4baff467ff166dd","sources":[{"source":"kautian","id":"1825"}],"accents":[],"tags":["性地"]}
 {"key":"418462ba5b8911e5","hanji":"漁村","tl":"hî-tshuan","headword":"fc8147b5a0d98996","sources":[{"source":"kautian","id":"24910"}],"accents":[],"tags":["頭路"]}
 {"key":"41873d2202eace89","hanji":"暗報","tl":"àm-pò","headword":"6193bd83ad1bcb4a","sources":[{"source":"kautian","id":"27544"}],"accents":[],"tags":["家私"]}
+{"key":"418843bf34ec5a31","hanji":"龍旗","tl":"lîng-kî","headword":"6e8c6087bafdd8e9","sources":[{"source":"kungge","id":"C3003"}],"accents":[],"tags":[]}
 {"key":"4188f04243b14e2f","hanji":"旅途","tl":"lí-tôo","headword":"78f9e78e7309a820","sources":[{"source":"kautian","id":"24812"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"418980a7ccdff9cd","hanji":"饋","tl":"kuī","headword":"15f425331a39c7b1","sources":[{"source":"kautian","id":"17624"}],"accents":[],"tags":[]}
 {"key":"41898f47db93415c","hanji":"愛護","tl":"ài-hōo","headword":"8d5fe57cb74aafbb","sources":[{"source":"kautian","id":"25285"}],"accents":[],"tags":["心情"]}
@@ -85,6 +87,7 @@
 {"key":"41a9babb86da84c9","hanji":"傳電性","tl":"tshuân-tiān-sìng","headword":"93b637e33c3e95a8","sources":[{"source":"stti","id":"102439-1"}],"accents":[],"tags":[]}
 {"key":"41a9f17151ebc0ab","hanji":"底代","tl":"tī-tāi","headword":"df82355ae87a6828","sources":[{"source":"kautian","id":"3828"}],"accents":[],"tags":[]}
 {"key":"41aa7d6fff01f638","hanji":"往","tl":"óng","headword":"9482c015ad128bf8","sources":[{"source":"kautian","id":"3878"}],"accents":[],"tags":["動作","形容"]}
+{"key":"41aaae9650051199","hanji":"紫色的","tl":"tsí-sik-ê","headword":"15b35685b8379736","sources":[{"source":"kungge","id":"S3003"}],"accents":[],"tags":[]}
 {"key":"41ab7dc986075d78","hanji":"鑫","tl":"him","headword":"8262b5280852030b","sources":[{"source":"kautian","id":"17541"}],"accents":[],"tags":[]}
 {"key":"41abd617db42e968","hanji":"庄","tl":"tsng","headword":"d8a8a18ef8ba19a4","sources":[{"source":"kautian","id":"2289"}],"accents":[],"tags":["厝宅","自然"]}
 {"key":"41ac7656299510a6","hanji":"高樹鄉","tl":"Ko-tshiū-hiong","headword":"84b3a9245687d48c","sources":[{"source":"kautian","id":"21165"}],"accents":[],"tags":["地號名"]}
@@ -92,6 +95,7 @@
 {"key":"41b055f809564381","hanji":"親戚","tl":"tshin-tshik","headword":"7442d4bf5224c56e","sources":[{"source":"kautian","id":"11935"}],"accents":[],"tags":["親情"]}
 {"key":"41b229a2370e2356","hanji":"鬥句","tl":"tàu-kù","headword":"7eb81b7d4f6473d3","sources":[{"source":"kautian","id":"6815"},{"source":"stti","id":"100990-2"}],"accents":[],"tags":["讀冊"]}
 {"key":"41b49dabf303b468","hanji":"徛家","tl":"khiā-ke","headword":"1c571c15719631c8","sources":[{"source":"kautian","id":"7254"}],"accents":[],"tags":["厝宅"]}
+{"key":"41b4bd9abea3e86c","hanji":"文袍","tl":"bûn-phâu","headword":"11bc97d11515d4ef","sources":[{"source":"kungge","id":"O5044"}],"accents":[],"tags":[]}
 {"key":"41b68cc39c66a63a","hanji":"繳費","tl":"kiáu-huì","headword":"f3d5a21d642b72d0","sources":[{"source":"kautian","id":"26740"}],"accents":[],"tags":["生理"]}
 {"key":"41b6953e0acd5536","hanji":"爛塗袂糊得壁。","tl":"Nuā-thôo bē-kôo-tit piah.","headword":"7576e2d0c4606b20","sources":[{"source":"kautian","id":"27229"}],"accents":[],"tags":[]}
 {"key":"41b74ec8d7ec4810","hanji":"絮","tl":"sù","headword":"4754b33d93d163f0","sources":[{"source":"kautian","id":"16122"}],"accents":[],"tags":[]}
@@ -117,6 +121,7 @@
 {"key":"41d765797d8ad530","hanji":"漚翕熱","tl":"àu-hip-lua̍h","headword":"a2685329b153c982","sources":[{"source":"kautian","id":"19409"}],"accents":[],"tags":[]}
 {"key":"41d7c31d0bfd728b","hanji":"壽板","tl":"siū-pán","headword":"275466bc4975974a","sources":[{"source":"kautian","id":"10422"}],"accents":[],"tags":["宗教"]}
 {"key":"41d83ac05eb7715a","hanji":"凱旋","tl":"Khái-suân","headword":"b67eb984518aa467","sources":[{"source":"kautian","id":"21358"}],"accents":[],"tags":["地號名"]}
+{"key":"41db4ca9436c6453","hanji":"砂碖","tl":"sua-lún","headword":"256f2037129a4c71","sources":[{"source":"kungge","id":"S2012"}],"accents":[],"tags":["家私"]}
 {"key":"41dc31ba34b3e10f","hanji":"相仝","tl":"sio-kāng","headword":"4ba093855b2522ae","sources":[{"source":"kautian","id":"5234"},{"source":"stti","id":"103797-1"}],"accents":[],"tags":[]}
 {"key":"41dd951474d17fcb","hanji":"臺幣","tl":"Tâi-pè","headword":"90647f4fee33c7f7","sources":[{"source":"kautian","id":"28579"}],"accents":[],"tags":[]}
 {"key":"41ddee20066504f2","hanji":"開幕式","tl":"khui-bōo-sik","headword":"4e80904342e76d13","sources":[{"source":"kautian","id":"30180"}],"accents":[],"tags":[]}
@@ -132,10 +137,12 @@
 {"key":"41ee1ab46b26788c","hanji":"幼路","tl":"iù-lōo","headword":"5c4b6ee408f17192","sources":[{"source":"kautian","id":"1797"}],"accents":[],"tags":["形容"]}
 {"key":"41ee4c4e204dacfa","hanji":"現身","tl":"hiàn-sin","headword":"db410d826b6e2970","sources":[{"source":"kautian","id":"23944"}],"accents":[],"tags":["動作"]}
 {"key":"41eeeb80ec6e3a13","hanji":"著水蛆","tl":"tio̍h-tsuí-tshi","headword":"e6de40f74b152e77","sources":[{"source":"kautian","id":"8992"}],"accents":[],"tags":["病疼"]}
+{"key":"41ef321b191bd555","hanji":"紅花","tl":"âng-hue","headword":"92cf732f0b875f53","sources":[{"source":"kungge","id":"F3060"}],"accents":[],"tags":[]}
 {"key":"41ef54a9cdc25a60","hanji":"佛像","tl":"hu̍t-siōng","headword":"6e3542b4283e3528","sources":[{"source":"kautian","id":"2931"}],"accents":[],"tags":["宗教"]}
 {"key":"41f088a99300e380","hanji":"執意","tl":"tsip-ì","headword":"75036daf6d4c724a","sources":[{"source":"kautian","id":"24563"}],"accents":[],"tags":["心情"]}
 {"key":"41f1db8a7c2853d1","hanji":"公合","tl":"kong-kap","headword":"d2ab328cbc37f799","sources":[{"source":"stti","id":"102942-1"}],"accents":[],"tags":[]}
 {"key":"41f2d27611b5c270","hanji":"報喪","tl":"pò-song","headword":"183e40cd1bbfb415","sources":[{"source":"kautian","id":"28821"}],"accents":[],"tags":["宗教"]}
+{"key":"41f2d3d2c174500f","hanji":"油桶","tl":"iû-tháng","headword":"9881f2344827c6b9","sources":[{"source":"kungge","id":"M6004"}],"accents":[],"tags":["家私"]}
 {"key":"41f5441e2ec855f2","hanji":"尾脽","tl":"bé-tsui","headword":"53e4e736b9389210","sources":[{"source":"kautian","id":"3111"}],"accents":[],"tags":["食食","動物"]}
 {"key":"41f58bae8506872b","hanji":"節氣","tl":"tsueh-khuì","headword":"e4e6375204d37f20","sources":[{"source":"kautian","id":"9827"}],"accents":[],"tags":["時間"]}
 {"key":"41f5b946fabe7608","hanji":"報","tl":"pò","headword":"5954167e8b16ac6c","sources":[{"source":"kautian","id":"8250"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":[]}

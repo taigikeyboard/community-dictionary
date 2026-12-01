@@ -21,6 +21,7 @@
 {"key":"ad23476e3fd48d6b","hanji":"敨中氣","tl":"tháu tiong-khuì","headword":"abc371e2b723890a","sources":[{"source":"kautian","id":"8427"}],"accents":[],"tags":["病疼"]}
 {"key":"ad2649eefc6e663a","hanji":"皺襞襞","tl":"liâu-phé-phé","headword":"d8cef662cd1eaae2","sources":[{"source":"kautian","id":"11237"}],"accents":[],"tags":["形容"]}
 {"key":"ad2998b9e3eecdce","hanji":"延期","tl":"iân-kî","headword":"10b40a0f14659f9b","sources":[{"source":"kautian","id":"25109"}],"accents":[],"tags":["時間"]}
+{"key":"ad2a2735feeddf69","hanji":"如意手","tl":"jû-ì-tshiú","headword":"c7fc4dec9036e5bc","sources":[{"source":"kungge","id":"O5032"}],"accents":[],"tags":[]}
 {"key":"ad2c113a9e9a7c93","hanji":"開設","tl":"khai-siat","headword":"91e713a326f6c74d","sources":[{"source":"kautian","id":"23513"}],"accents":[],"tags":[]}
 {"key":"ad2e4f9432098aa1","hanji":"手囊","tl":"tshiú-long","headword":"754c6ba44975ac1d","sources":[{"source":"kautian","id":"1203"}],"accents":[],"tags":["家私"]}
 {"key":"ad3209151bd650ca","hanji":"最簡整數比","tl":"tsuè-kán tsíng-sòo-pí","headword":"747f0d09fde2d5c4","sources":[{"source":"stti","id":"101797-1"}],"accents":[],"tags":[]}
@@ -38,6 +39,7 @@
 {"key":"ad497f53fb64a455","hanji":"濺水","tl":"tsuānn tsuí","headword":"3755c387b532931f","sources":[{"source":"kautian","id":"12512"}],"accents":[],"tags":["動作"]}
 {"key":"ad4ad767b36ef31f","hanji":"霜仔攕","tl":"sng-á-tshiám","headword":"4e0c9b133712ed91","sources":[{"source":"kautian","id":"27640"}],"accents":[],"tags":[]}
 {"key":"ad4d2685700716f4","hanji":"集會遊行","tl":"tsi̍p-huē iû-hîng","headword":"f7be04cc7207fed2","sources":[{"source":"stti","id":"104505-1"}],"accents":[],"tags":[]}
+{"key":"ad4e48a833ed5b7a","hanji":"南投瓷的薦盒仔","tl":"Lâm-tâu-huî--ê tsiàn-a̍p-á","headword":"fd7376e7900ee387","sources":[{"source":"kungge","id":"O1149"}],"accents":[],"tags":[]}
 {"key":"ad4e8209a3c136b4","hanji":"民宿","tl":"bîn-siok","headword":"566262300438138b","sources":[{"source":"kautian","id":"29958"}],"accents":[],"tags":["厝宅"]}
 {"key":"ad4ec554b23cfdaf","hanji":"肉幼仔","tl":"bah-iù-á","headword":"c14a9b10050309cb","sources":[{"source":"kautian","id":"14023"}],"accents":[],"tags":[]}
 {"key":"ad4ec930dec051ac","hanji":"替手","tl":"thè-tshiú","headword":"80ede7c8dfe82283","sources":[{"source":"kautian","id":"8486"}],"accents":[],"tags":[]}
@@ -112,6 +114,7 @@
 {"key":"adcdc3d7079ca20f","hanji":"拔","tl":"pui̍h","headword":"10aec22974d0191a","sources":[{"source":"kautian","id":"3963"}],"accents":["臺北偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":["家私","動作"]}
 {"key":"adcebdd240da3ca8","hanji":"勻勻仔火","tl":"ûn-ûn-á-hé","headword":"152652836a627046","sources":[{"source":"kautian","id":"607"}],"accents":[],"tags":["自然"]}
 {"key":"adcfab0bfcd691fb","hanji":"人道","tl":"jîn-tō","headword":"05d12334265ba997","sources":[{"source":"kautian","id":"25981"}],"accents":[],"tags":[]}
+{"key":"add03193c3d30ceb","hanji":"文武跤","tl":"bûn-bú-kha","headword":"d86365b99d86aa42","sources":[{"source":"kungge","id":"O7002"}],"accents":[],"tags":[]}
 {"key":"add08b660565df7d","hanji":"裝貨","tl":"tsng-hè","headword":"88098305e366b58b","sources":[{"source":"kautian","id":"19334"}],"accents":[],"tags":[]}
 {"key":"add34069305cc9a2","hanji":"裁","tl":"tshâi","headword":"58577af30662fd69","sources":[{"source":"kautian","id":"8985"}],"accents":[],"tags":["家私"]}
 {"key":"add4ec03fe90c445","hanji":"構造","tl":"kòo-tsō","headword":"19f2f6f34f41f9e1","sources":[{"source":"kautian","id":"23968"},{"source":"stti","id":"102155-1"}],"accents":[],"tags":["形容"]}

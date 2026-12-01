@@ -2,6 +2,7 @@
 {"key":"6305c3ff2a624163","hanji":"農林","tl":"lông-lîm","headword":"0577dd0662815328","sources":[{"source":"kautian","id":"23415"}],"accents":[],"tags":["頭路"]}
 {"key":"630675260c4f8b29","hanji":"乎","tl":"--honnh","headword":"90cc2786419829fb","sources":[{"source":"kautian","id":"1298"}],"accents":[],"tags":[]}
 {"key":"63097fe1f6f4325e","hanji":"分歧","tl":"hun-kî","headword":"2c6d6c7ab5bf2162","sources":[{"source":"kautian","id":"26024"}],"accents":[],"tags":["形容"]}
+{"key":"630a6ddfa7b8eb40","hanji":"補塗","tl":"póo-thôo","headword":"fc2e9fc634791e8c","sources":[{"source":"kungge","id":"O3007"}],"accents":[],"tags":[]}
 {"key":"630aee57a8de2006","hanji":"入來去","tl":"li̍p-lâi-khì","headword":"ac165b883d590853","sources":[{"source":"kautian","id":"27454"}],"accents":[],"tags":[]}
 {"key":"630b03edf78c3083","hanji":"飯","tl":"pňg","headword":"2e9cfbcf8eb60c68","sources":[{"source":"kautian","id":"9222"}],"accents":["鹿港偏泉腔"],"tags":["食食"]}
 {"key":"630bb29dc7435104","hanji":"上","tl":"tshiūnn","headword":"d3a59ca65945cc17","sources":[{"source":"kautian","id":"165"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["動作"]}
@@ -85,13 +86,16 @@
 {"key":"639ba5b880a93a8c","hanji":"惡地","tl":"ok-tē","headword":"165fa2d286d0f548","sources":[{"source":"taigitv","id":"528"}],"accents":[],"tags":["自然"]}
 {"key":"639cd12c4e9122ea","hanji":"鼻空","tl":"phīnn-khang","headword":"7aa0dbddaf099325","sources":[{"source":"kautian","id":"10946"}],"accents":[],"tags":["身軀"]}
 {"key":"639e169798fbf1dc","hanji":"山崎","tl":"suann-kiā","headword":"52111e300c86719f","sources":[{"source":"kautian","id":"13868"}],"accents":[],"tags":[]}
+{"key":"63a0a3099ac52b0f","hanji":"電窯","tl":"tiān-iô","headword":"892cc8709a03f883","sources":[{"source":"kungge","id":"C6027"}],"accents":[],"tags":["家私"]}
 {"key":"63a0cddd3cc6e02e","hanji":"占","tl":"tsiàm","headword":"88c1eec4d713ba32","sources":[{"source":"kautian","id":"1389"}],"accents":[],"tags":["動作"]}
 {"key":"63a4c1904f45e8e9","hanji":"跂","tl":"kér","headword":"ad0d59f111f730e2","sources":[{"source":"kautian","id":"7892"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":["動作"]}
 {"key":"63a5194652d6f548","hanji":"鼓井水","tl":"kóo-tsínn tsuí","headword":"e0a7e0ca05e1aad0","sources":[{"source":"kautian","id":"18007"}],"accents":[],"tags":[]}
 {"key":"63a9780668a611d5","hanji":"望","tl":"bāng","headword":"813af4f518051e3a","sources":[{"source":"kautian","id":"7435"}],"accents":[],"tags":[]}
 {"key":"63a9de8bebe3ce16","hanji":"山谷","tl":"suann-kok","headword":"1cbe7b96cf82a2bf","sources":[{"source":"kautian","id":"329"}],"accents":[],"tags":["自然"]}
+{"key":"63aaab76b68d4da3","hanji":"子母椅","tl":"tsú-bú-í","headword":"87a7e63bf4a6baa1","sources":[{"source":"kungge","id":"B1057-1"}],"accents":[],"tags":[]}
 {"key":"63aab3a80bbda51d","hanji":"thia̋n-pú-lah","tl":"thia̋n-pú-lah","headword":"f5e2edcbab22b8c2","sources":[{"source":"kautian","id":"20522"}],"accents":[],"tags":["外來語"]}
 {"key":"63ab5fd59f0aa252","hanji":"豆醬湯","tl":"tāu-tsiùnn-thng","headword":"d0b2562411f129ce","sources":[{"source":"kautian","id":"3511"}],"accents":[],"tags":["食食"]}
+{"key":"63aba3146267017a","hanji":"幼路竹編的桌崁","tl":"iù-lōo tik-pinn ê toh-khàm","headword":"3c89ba168dad1d08","sources":[{"source":"kungge","id":"O1118"}],"accents":[],"tags":[]}
 {"key":"63abdb04e105cd13","hanji":"臭尿薟","tl":"tshàu-liō-hiam","headword":"17c2447a157d1427","sources":[{"source":"kautian","id":"6564"}],"accents":[],"tags":["形容"]}
 {"key":"63ad2817fa3dea1b","hanji":"行程","tl":"hîng-tîng","headword":"c3f1dfa2e35c8a97","sources":[{"source":"kautian","id":"22456"}],"accents":[],"tags":[]}
 {"key":"63adf4be2131842d","hanji":"坯","tl":"phue","headword":"7c0d6a6fce5dc211","sources":[{"source":"kautian","id":"3703"}],"accents":[],"tags":[]}
@@ -108,6 +112,7 @@
 {"key":"63c1efc7f71f458a","hanji":"苧","tl":"thú","headword":"771b84d697461d5d","sources":[{"source":"kautian","id":"15359"}],"accents":[],"tags":[]}
 {"key":"63c3bcdd3fbf9df2","hanji":"趨輪運動","tl":"tshu-lián ūn-tōng","headword":"34b740b15ffe77ce","sources":[{"source":"taigitv","id":"1116"}],"accents":[],"tags":["運動"]}
 {"key":"63c41b239d4eb2c9","hanji":"景觀","tl":"kíng-kuan","headword":"1cd692fa17c06b0c","sources":[{"source":"kautian","id":"22532"}],"accents":[],"tags":["厝宅"]}
+{"key":"63c49169c6cf72ad","hanji":"塗胚","tl":"thôo-phue","headword":"4ad410c56808a92c","sources":[{"source":"kungge","id":"A3025"}],"accents":[],"tags":[]}
 {"key":"63c4d6e9e80a0212","hanji":"下弦月","tl":"hā-hiân-gue̍h","headword":"c88455d6381d5fdc","sources":[{"source":"stti","id":"100089-1"}],"accents":[],"tags":[]}
 {"key":"63ca7af5212c92ca","hanji":"報銷","tl":"pò-siau","headword":"870d15282d551d45","sources":[{"source":"kautian","id":"8278"}],"accents":[],"tags":["生理"]}
 {"key":"63cb0acc552a5b86","hanji":"影","tl":"íng","headword":"3c230e5ef8a4d8ad","sources":[{"source":"kautian","id":"16694"}],"accents":[],"tags":[]}
@@ -120,8 +125,10 @@
 {"key":"63d70ead44a0edd0","hanji":"酵母菌","tl":"kànn-bó-khún","headword":"a5b2be4614b573f1","sources":[{"source":"stti","id":"102286-1"}],"accents":[],"tags":[]}
 {"key":"63d824cc378ed54f","hanji":"通電線圈","tl":"thong-tiān suànn-khuan","headword":"585fba5b4ccc0503","sources":[{"source":"stti","id":"101715-1"}],"accents":[],"tags":[]}
 {"key":"63d840ca3c33e5e4","hanji":"門","tl":"muî","headword":"5352286ac7beaef3","sources":[{"source":"kautian","id":"4495"}],"accents":["宜蘭偏漳腔"],"tags":["厝宅","形容"]}
+{"key":"63db32c22010707b","hanji":"gá-suh窯","tl":"gá-suh-iô","headword":"1267e95e941cf12b","sources":[{"source":"kungge","id":"C6023"}],"accents":[],"tags":["家私"]}
 {"key":"63e1c898ee7de3f8","hanji":"處份","tl":"tshú-hūn","headword":"278e89b8a8a3daf5","sources":[{"source":"kautian","id":"7825"}],"accents":[],"tags":[]}
 {"key":"63e3a11123cf22fd","hanji":"冒充","tl":"mōo-tshiong","headword":"573c90069748f3a5","sources":[{"source":"kautian","id":"29981"}],"accents":[],"tags":["動作"]}
+{"key":"63e47591731d1ce9","hanji":"漆線龍","tl":"tshat-suànn-liông","headword":"ec44a9957b7c7d28","sources":[{"source":"kungge","id":"O5008"}],"accents":[],"tags":[]}
 {"key":"63e55e958286f792","hanji":"默","tl":"bi̍k","headword":"5ea15386e09e2e59","sources":[{"source":"kautian","id":"17050"}],"accents":[],"tags":[]}
 {"key":"63eae544b4db0cf1","hanji":"天后宮","tl":"Thian-hōo-kiong","headword":"62754214c52031df","sources":[{"source":"kautian","id":"21493"}],"accents":[],"tags":["地號名"]}
 {"key":"63ed24266c4d4eb7","hanji":"記認","tl":"kì-jīn","headword":"dce3c80a8047e4d8","sources":[{"source":"kautian","id":"14244"}],"accents":[],"tags":[]}

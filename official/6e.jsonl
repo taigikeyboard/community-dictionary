@@ -57,6 +57,7 @@
 {"key":"6e6dfdb29dd44e58","hanji":"國界","tl":"kok-kài","headword":"09034376db1f7bc4","sources":[{"source":"kautian","id":"23492"}],"accents":[],"tags":["自然"]}
 {"key":"6e6e3858a3a73398","hanji":"紅鳳菜","tl":"âng-hōng-tshài","headword":"e6a6977df7755a0b","sources":[{"source":"kautian","id":"18659"}],"accents":[],"tags":[]}
 {"key":"6e6f4e170b2e5a14","hanji":"戰力","tl":"tsiàn-li̍k","headword":"eb5b4d477383c6a4","sources":[{"source":"kautian","id":"23043"}],"accents":[],"tags":["社會"]}
+{"key":"6e70f9e61f6e0054","hanji":"立板","tl":"li̍p-pán","headword":"757608207992eb93","sources":[{"source":"kungge","id":"C2012"}],"accents":[],"tags":["家私"]}
 {"key":"6e7190e7aa5f4460","hanji":"亥","tl":"hāi","headword":"234663b6480dcc4e","sources":[{"source":"kautian","id":"2041"}],"accents":[],"tags":["時間"]}
 {"key":"6e71cae735269b1a","hanji":"微微","tl":"bui-bui","headword":"4135c0205982faeb","sources":[{"source":"kautian","id":"29325"}],"accents":[],"tags":["心情"]}
 {"key":"6e72e23a15455822","hanji":"玻片夾","tl":"po-phìnn-ngeh","headword":"1170f10b3ee398cf","sources":[{"source":"stti","id":"101219-1"}],"accents":[],"tags":[]}
@@ -67,6 +68,7 @@
 {"key":"6e7dbd9a87373fa4","hanji":"頭","tl":"thôo","headword":"319f3add5f6c4c8e","sources":[{"source":"kautian","id":"17028"}],"accents":["宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔"],"tags":[],"otherAccents":[{"source":"kautian","id":"17027","accents":["宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔"]}]}
 {"key":"6e7f61761e4df28c","hanji":"直拳","tl":"ti̍t-kûn","headword":"8b4a4cc3e20438d6","sources":[{"source":"stti","id":"101046-1"}],"accents":[],"tags":[]}
 {"key":"6e7ff3c779598afe","hanji":"綠肥","tl":"li̍k-puî","headword":"c7f7cf5ca9956806","sources":[{"source":"stti","id":"104717-1"}],"accents":[],"tags":[]}
+{"key":"6e814dbdf769292a","hanji":"辦桌湯盤","tl":"pān-toh-thng-puânn","headword":"0dceb675ec0dac9a","sources":[{"source":"kungge","id":"O1029"}],"accents":[],"tags":[]}
 {"key":"6e819ef8e06eadc2","hanji":"綠色建築","tl":"li̍k-sik kiàn-tio̍k","headword":"bf7e3d77f4318b5e","sources":[{"source":"stti","id":"102215-1"}],"accents":[],"tags":[]}
 {"key":"6e83c11b654e4272","hanji":"se-khàn-tooh","tl":"se-khàn-tooh","headword":"373e89ed5e222e1a","sources":[{"source":"taigitv","id":"1592"}],"accents":[],"tags":["人物","運動"]}
 {"key":"6e856feb3a8bbbc8","hanji":"獨裁","tl":"to̍k-tshâi","headword":"bc6f9ed51b95b96c","sources":[{"source":"kautian","id":"11798"}],"accents":[],"tags":[]}
@@ -84,6 +86,7 @@
 {"key":"6ea0ee2ff0dcaebf","hanji":"夥","tl":"hué","headword":"fd3e3e013db207ca","sources":[{"source":"kautian","id":"16483"}],"accents":[],"tags":[]}
 {"key":"6ea178cfa2ba8607","hanji":"灶","tl":"tsò","headword":"8c252d9b92e19397","sources":[{"source":"kautian","id":"14896"}],"accents":[],"tags":[]}
 {"key":"6ea32117fc53e6f1","hanji":"當頭白日","tl":"tng-thâu-pe̍h-ji̍t","headword":"6bf8a78855e147af","sources":[{"source":"kautian","id":"9766"}],"accents":[],"tags":["時間"]}
+{"key":"6ea350f48eacc257","hanji":"釐仔甲","tl":"li-á-khah","headword":"37ce4be8615d6896","sources":[{"source":"kungge","id":"O1065"}],"accents":[],"tags":[]}
 {"key":"6ea38064209c702c","hanji":"倒栽","tl":"tò-tsai","headword":"0c49ecc0e9116112","sources":[{"source":"kautian","id":"18721"}],"accents":[],"tags":[]}
 {"key":"6ea45f759ac3a506","hanji":"入會","tl":"li̍p-huē","headword":"3480d87cf328fad7","sources":[{"source":"kautian","id":"25982"}],"accents":[],"tags":["動作"]}
 {"key":"6ea47d26a924df6f","hanji":"窒","tl":"that","headword":"8651a93f97b18d30","sources":[{"source":"kautian","id":"7685"}],"accents":[],"tags":[]}
@@ -140,6 +143,8 @@
 {"key":"6ef51ba3cbe52f9a","hanji":"東區","tl":"Tang-khu","headword":"52284991bc79e375","sources":[{"source":"kautian","id":"21235"}],"accents":[],"tags":["自然","地號名"]}
 {"key":"6ef5a11819ab3430","hanji":"媒人錢較貴聘金禮","tl":"hm̂-lâng tsînn khah kuì phìng-kim-lé","headword":"b934200b654aa92b","sources":[{"source":"kautian","id":"20268"}],"accents":[],"tags":[]}
 {"key":"6ef68427e30cdbeb","hanji":"疶屎星","tl":"tshuah-sái-tshinn","headword":"33c1c911d4ebac62","sources":[{"source":"kautian","id":"18805"}],"accents":[],"tags":[]}
+{"key":"6ef7b79c2e8e7478","hanji":"塔簽仔","tl":"thah-tshiam-á","headword":"01fe936707ee506d","sources":[{"source":"kungge","id":"C3007"}],"accents":[],"tags":[]}
+{"key":"6efa0a9bef837a30","hanji":"石磨仔","tl":"tsio̍h-bō-á","headword":"deee218b74508fc8","sources":[{"source":"kungge","id":"O1053"}],"accents":[],"tags":[]}
 {"key":"6efb34fd716bfb4a","hanji":"付費","tl":"hù-huì","headword":"f61190006cc1b7b6","sources":[{"source":"kautian","id":"24431"}],"accents":[],"tags":["生理"]}
 {"key":"6efc2f1a3b3f3e10","hanji":"相倚靠","tl":"sio-uá-khò","headword":"676e6dabe064bd0b","sources":[{"source":"kautian","id":"28524"}],"accents":[],"tags":[]}
 {"key":"6efc8771e98fd32d","hanji":"廟祝","tl":"biō-tsiok","headword":"4eca697996c007da","sources":[{"source":"kautian","id":"19451"}],"accents":[],"tags":[]}
