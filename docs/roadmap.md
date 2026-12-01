@@ -754,3 +754,8 @@ contributors' tags only (`scripts/tag-map.js`), so official words do not swamp c
 bubble link reads 看全部 ê 詞 with no count (the page now lists more than the bubble counts).
 `official.json` puts tags last in a packed row, so a cached page from before reads the new file
 (1.69 → 1.72 MB gzip). The Worker reads lines by key only (`findReading`); no deploy.
+
+Raw sources kept in this repository (maintainer 2026-12-01): `sources/official/` holds the three input
+files verbatim in TaigiKeyboard's layout (5.9 MB; blob SHAs equal `official/sources.json`), and
+`node scripts/import-official.js` reads it by default. The weekly import (O5, on hold) should refresh
+this copy along with `official/`.

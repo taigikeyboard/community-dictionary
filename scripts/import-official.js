@@ -10,12 +10,13 @@ import { OFFICIAL_ACCENTS, OFFICIAL_DIR, officialHeadword, serializeReading, sha
 import { parseCsv } from './import-batch.js';
 import { inTagOrder, kautianTags, taigitvTags } from './official-tags.js';
 
-// Writes the official snapshot (roadmap § Official base words) from TaigiKeyboard's
-// dictionary/sources/official directory: official/<hh>.jsonl, official/sources.json (input blob
+// Writes the official snapshot (roadmap § Official base words) from the raw sources, laid out as
+// TaigiKeyboard's dictionary/sources/official: official/<hh>.jsonl, official/sources.json (input blob
 // SHAs and row counts, read by the weekly import's fingerprint check) and official/dropped.tsv.
 //
-//   node scripts/import-official.js <taigikeyboard>/dictionary/sources/official [--force]
+//   node scripts/import-official.js [<sources dir>] [--force]
 //
+// <sources dir> defaults to this repository's copy, sources/official (maintainer 2026-12-01).
 // --force accepts sheet row counts more than COUNT_TOLERANCE away from the last import's.
 
 // Inputs, relative to the sources directory: each source's raw file as published (maintainer
@@ -229,8 +230,7 @@ const tsvCell = (value) => String(value).replace(/[\t\n]/g, ' ');
 
 async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: { force: { type: 'boolean' } } });
-  const [dir] = positionals;
-  if (!dir) throw new Error('usage: import-official.js <taigikeyboard>/dictionary/sources/official [--force]');
+  const [dir = join(ROOT, 'sources/official')] = positionals;
   const inputs = inputPaths(dir);
   const bytes = Object.fromEntries(Object.entries(inputs).map(([source, path]) => [source, readFileSync(join(dir, path))]));
 
