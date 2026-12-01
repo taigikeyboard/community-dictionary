@@ -8,7 +8,7 @@
 {"key":"9c0ca5faac01b824","hanji":"胡蠅黐","tl":"hôo-sîn-thi","headword":"32bc9f68e42ffd07","sources":[{"source":"kautian","id":"5444"}],"accents":[]}
 {"key":"9c0e765dfe6aa11a","hanji":"月票","tl":"gue̍h-phiò","headword":"2f4fbd5734a7e723","sources":[{"source":"kautian","id":"28651"}],"accents":[]}
 {"key":"9c0ecc6b9589288a","hanji":"牽羹","tl":"khan-kinn","headword":"b75dc52bbd55c602","sources":[{"source":"kautian","id":"7624"}],"accents":[]}
-{"key":"9c11b47fd856aae9","hanji":"後","tl":"hōo","headword":"525d5c9deb7b91b6","sources":[{"source":"kautian","id":"15237"}],"accents":["宜蘭偏漳腔","高雄混合腔","金門偏泉腔"]}
+{"key":"9c11b47fd856aae9","hanji":"後","tl":"hōo","headword":"525d5c9deb7b91b6","sources":[{"source":"kautian","id":"15237"}],"accents":["宜蘭偏漳腔","高雄混合腔","金門偏泉腔"],"otherAccents":[{"source":"kautian","id":"15236","accents":["宜蘭偏漳腔","高雄混合腔","金門偏泉腔"]}]}
 {"key":"9c12cf35c818e1b8","hanji":"新臺幣","tl":"Sin-tâi-pè","headword":"43002cbf2a341ab6","sources":[{"source":"kautian","id":"28580"}],"accents":[]}
 {"key":"9c1351465e802856","hanji":"載","tl":"tsáinn","headword":"05dd7f5ea27065b2","sources":[{"source":"kautian","id":"10141"}],"accents":[]}
 {"key":"9c13e0c6479df214","hanji":"滾","tl":"kún","headword":"f3b3afbc6aedf531","sources":[{"source":"kautian","id":"10567"},{"source":"stti","id":"103615-1"}],"accents":[]}

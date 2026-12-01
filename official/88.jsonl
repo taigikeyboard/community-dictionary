@@ -59,7 +59,7 @@
 {"key":"885a77a75b9a437e","hanji":"缺","tl":"kherh","headword":"e9f73e113d1f5093","sources":[{"source":"kautian","id":"6484"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","新竹偏泉腔"]}
 {"key":"885bca790b5643f6","hanji":"菜股","tl":"tshài-kóo","headword":"7a17c26e6f6b0120","sources":[{"source":"kautian","id":"27387"}],"accents":[]}
 {"key":"885c96a210751e99","hanji":"圓仔花","tl":"înn-á-hue","headword":"fbf7e7ab339e0834","sources":[{"source":"kautian","id":"9366"}],"accents":[]}
-{"key":"885e145b8b1a315b","hanji":"除","tl":"tîr","headword":"f9a6f0866faed76a","sources":[{"source":"kautian","id":"6794"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","新竹偏泉腔"]}
+{"key":"885e145b8b1a315b","hanji":"除","tl":"tîr","headword":"f9a6f0866faed76a","sources":[{"source":"kautian","id":"6794"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","新竹偏泉腔"],"otherAccents":[{"source":"kautian","id":"6795","accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","新竹偏泉腔"]}]}
 {"key":"8860267773dce4b7","hanji":"捔","tl":"ka̍k","headword":"5848e4b0b8bb9f49","sources":[{"source":"kautian","id":"15485"}],"accents":[]}
 {"key":"8860d884a9b27547","hanji":"短篇小說","tl":"té-phinn siáu-suat","headword":"78c3e6ef537686da","sources":[{"source":"stti","id":"101837-1"}],"accents":[]}
 {"key":"886156d15ae2b787","hanji":"火熥","tl":"hué-thang","headword":"041837f44c4e71fb","sources":[{"source":"kautian","id":"1279"}],"accents":[]}

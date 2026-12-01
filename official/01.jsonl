@@ -52,7 +52,7 @@
 {"key":"015bc7f3fabaa270","hanji":"白金","tl":"pe̍h-kim","headword":"0618851606f76b2a","sources":[{"source":"kautian","id":"25541"}],"accents":[]}
 {"key":"015d9003565c6403","hanji":"相公","tl":"siùnn-kang","headword":"8210efea7fada54d","sources":[{"source":"kautian","id":"5231"}],"accents":[]}
 {"key":"015ecbf169c08f14","hanji":"sè-hù","tl":"sè-hù","headword":"3701282d45cd0ec7","sources":[{"source":"kautian","id":"20498"},{"source":"taigitv","id":"2257"}],"accents":[]}
-{"key":"015fef9b18fa8450","hanji":"母","tl":"bú","headword":"82c3d16fa0432195","sources":[{"source":"kautian","id":"1659"}],"accents":["臺北偏泉腔"]}
+{"key":"015fef9b18fa8450","hanji":"母","tl":"bú","headword":"82c3d16fa0432195","sources":[{"source":"kautian","id":"1659"}],"accents":[],"otherAccents":[{"source":"kautian","id":"1657","accents":["臺北偏泉腔"]}]}
 {"key":"0163dd32e7313d4c","hanji":"金條","tl":"kim-tiâu","headword":"19c56e0946dfb656","sources":[{"source":"kautian","id":"4606"}],"accents":[]}
 {"key":"0167f2bb87adeead","hanji":"楊英風美術館","tl":"Iûnn Ing-hong Bí-su̍t-kuán","headword":"08d29a70ab6d101f","sources":[{"source":"kautian","id":"20628"}],"accents":[]}
 {"key":"016a75b92da1fbf6","hanji":"磅仔","tl":"pōng-á","headword":"8e0d59e2504f08a4","sources":[{"source":"kautian","id":"11253"}],"accents":[]}

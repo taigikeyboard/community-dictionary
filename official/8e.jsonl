@@ -82,7 +82,7 @@
 {"key":"8e9a890b5a429c8f","hanji":"燭","tl":"tsiok","headword":"00d461e00c9d9465","sources":[{"source":"kautian","id":"12210"}],"accents":[]}
 {"key":"8e9b36cb4e0f3691","hanji":"F大調音階","tl":"F tuā-tiāu im-kai","headword":"faaad4eb80664454","sources":[{"source":"stti","id":"102689-1"}],"accents":[]}
 {"key":"8e9b79b8777f5e5c","hanji":"解說員","tl":"kái-seh-guân","headword":"3e93e8d3f6057c4b","sources":[{"source":"kautian","id":"30095"}],"accents":[]}
-{"key":"8e9c6c5617f9349c","hanji":"清","tl":"tshinn","headword":"9b5d8fa5aec73a5b","sources":[{"source":"kautian","id":"15799"}],"accents":["三峽偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"]}
+{"key":"8e9c6c5617f9349c","hanji":"清","tl":"tshinn","headword":"9b5d8fa5aec73a5b","sources":[{"source":"kautian","id":"15799"}],"accents":[],"otherAccents":[{"source":"kautian","id":"7513","accents":["三峽偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"]}]}
 {"key":"8ea14370537c40fa","hanji":"專題","tl":"tsuan-tê","headword":"b679c1ed66d35958","sources":[{"source":"kautian","id":"23629"}],"accents":[]}
 {"key":"8ea3645bdf611226","hanji":"溢奶","tl":"ik-lin","headword":"b85eaa5e803d1643","sources":[{"source":"kautian","id":"9650"}],"accents":[]}
 {"key":"8ea3d2852d57d4e5","hanji":"泰式綠奶茶","tl":"thài-sik li̍k-ni-tê","headword":"8d5816dd2f4a1643","sources":[{"source":"taigitv","id":"935"}],"accents":[]}

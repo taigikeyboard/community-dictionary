@@ -19,7 +19,9 @@ their git blob SHAs in `sources.json`).
 ## Files
 
 - `<hh>.jsonl` — one reading per line, sorted by key, in the shard named by the key's first two hex
-  characters: `{ key, hanji, tl, headword, sources: [{ source, id }], accents }`. `key` is the
+  characters: `{ key, hanji, tl, headword, sources: [{ source, id }], accents }`, then
+  `otherAccents: [{ source, id, accents }]` when another 教典 詞目's 語音差異 gives the same spelling
+  (its accents belong to that 詞目, not to `headword`). `key` is the
   entry key of the Hanji and Tâi-lô (as for `entries/`); `id` is the source's own: 教典's 詞目id,
   台語新詞's word id, 學科術語's 序號 plus the word's place in its row (`100083-2`); `headword` = the
   first 16 hex characters of SHA-256 over `<source>\n<id>` of the first source.

@@ -176,6 +176,21 @@ test('headwordGroups: a picked reading brings its headword’s other readings, p
   assert.equal(joinTarget({ ...rows[1], official: { sources: [], accents: [] } }), 'official/b2');
 });
 
+test('headwordGroups: a reading another word’s 語音差異 shares shows on that word’s card, after its own readings', () => {
+  const official = (accents, otherAccents) => ({ sources: [{ source: 'kautian', id: '14664' }], accents, ...(otherAccents && { otherAccents }) });
+  const others = [{ headword: 'h811', source: 'kautian', id: '811', accents: ['宜蘭偏漳腔'] }, { headword: 'nocard', source: 'kautian', id: '5953', accents: ['臺北偏泉腔'] }];
+  const rows = [
+    { key: 'moo', hanji: '毛', tl: 'moo', headword: 'h14664', official: official([], others), attestations: [{ contributor: 'octocat' }] },
+    { key: 'mng', hanji: '毛', tl: 'mn̂g', headword: 'h811', official: official(['鹿港偏泉腔']), attestations: [] },
+  ];
+  const [[mng, view]] = headwordGroups([rows[1]], rows);
+  assert.equal(mng, rows[1]);
+  // the view row names 811 only: its accents, its source, none of 14664's community details
+  assert.deepEqual([view.key, view.headword, view.official, view.attestations], ['moo', 'h811', { sources: [{ source: 'kautian', id: '811' }], accents: ['宜蘭偏漳腔'] }, []]);
+  // 14664's own card is unchanged; a headword with no reading of its own gets no card
+  assert.deepEqual(headwordGroups([rows[0]], rows), [[rows[0]]]);
+});
+
 test('a display name credits the word; the login page still lists it', () => {
   const index = indexRows(groupEntries([{ key: KEY, entry: { ...accentEntry(), display_name: '阿明' } }]));
   assert.deepEqual(wordsByContributor(index, '阿明').map((r) => r.key), [KEY]);

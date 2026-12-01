@@ -16,7 +16,7 @@
 {"key":"471c75df65be0f98","hanji":"恩情人","tl":"in-tsîng-lâng","headword":"f97fcf3d21dd0e51","sources":[{"source":"kautian","id":"14408"}],"accents":[]}
 {"key":"471d2dc798d0b63c","hanji":"人𠢕毋值天做對頭。","tl":"Lâng gâu m̄-ta̍t thinn tsò tuì-thâu.","headword":"5618e777fe5f7caf","sources":[{"source":"kautian","id":"27815"}],"accents":[]}
 {"key":"471e3e53c07c9385","hanji":"食物","tl":"tsia̍h-mn̍gh","headword":"2aff2a8d7e3eb0ca","sources":[{"source":"kautian","id":"5602"}],"accents":[]}
-{"key":"471ed73630ffa03c","hanji":"恩","tl":"in","headword":"709faa887f7af269","sources":[{"source":"kautian","id":"5952"}],"accents":["宜蘭偏漳腔","臺南混合腔"]}
+{"key":"471ed73630ffa03c","hanji":"恩","tl":"in","headword":"709faa887f7af269","sources":[{"source":"kautian","id":"5952"}],"accents":["宜蘭偏漳腔","臺南混合腔"],"otherAccents":[{"source":"kautian","id":"5953","accents":["宜蘭偏漳腔","臺南混合腔"]}]}
 {"key":"471fd55e8ea4802d","hanji":"內分泌","tl":"lāi-hun-pì","headword":"0291e8395f015a8a","sources":[{"source":"kautian","id":"26012"},{"source":"stti","id":"102921-1"}],"accents":[]}
 {"key":"472238a3a3a5b323","hanji":"食材","tl":"si̍t-tsâi","headword":"44502ab014f772c0","sources":[{"source":"kautian","id":"24267"}],"accents":[]}
 {"key":"47225a3398eb3092","hanji":"雙糕（仔）","tl":"siang-ko(-á)","headword":"161b604eeb6cee3d","sources":[{"source":"kautian","id":"20287"}],"accents":[]}

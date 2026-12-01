@@ -47,7 +47,7 @@
 {"key":"5a51ad386e287ba9","hanji":"著時","tl":"tio̍h-sî","headword":"92fb8a8abc379b0a","sources":[{"source":"kautian","id":"9009"}],"accents":[]}
 {"key":"5a5370e3d55a9f3e","hanji":"王梨頭，西瓜尾。","tl":"Ông-lâi thâu, si-kue bué.","headword":"c64f85d8c66ea8a5","sources":[{"source":"kautian","id":"26962"}],"accents":[]}
 {"key":"5a54e8d41303fc80","hanji":"北湖","tl":"Pak-ôo","headword":"4e93a7f790276169","sources":[{"source":"kautian","id":"28060"}],"accents":[]}
-{"key":"5a57137649eb82b9","hanji":"芟","tl":"san","headword":"b7809c3804235079","sources":[{"source":"kautian","id":"15134"}],"accents":["金門偏泉腔","馬公偏泉腔"]}
+{"key":"5a57137649eb82b9","hanji":"芟","tl":"san","headword":"b7809c3804235079","sources":[{"source":"kautian","id":"15134"}],"accents":[],"otherAccents":[{"source":"kautian","id":"4423","accents":["金門偏泉腔","馬公偏泉腔"]}]}
 {"key":"5a57b2a246a0b220","hanji":"據在","tl":"kì-tsāi","headword":"0f97263036ac5e00","sources":[{"source":"kautian","id":"11661"}],"accents":[]}
 {"key":"5a58e4ae6f31a14d","hanji":"誌","tl":"tsì","headword":"4a9cdcb0ebd331dd","sources":[{"source":"kautian","id":"16623"}],"accents":[]}
 {"key":"5a5a9efb76020dc6","hanji":"附","tl":"hù","headword":"45ebd28cfd99a4c6","sources":[{"source":"kautian","id":"17655"}],"accents":[]}
@@ -127,7 +127,7 @@
 {"key":"5ac2ed8e24b4f6f5","hanji":"鑽耳","tl":"tsǹg hīnn","headword":"3207ad18b1ee9735","sources":[{"source":"kautian","id":"13405"}],"accents":[]}
 {"key":"5ac74cf63e18bcb0","hanji":"牛","tl":"giû","headword":"56aa7cfd0a46601b","sources":[{"source":"kautian","id":"14668"}],"accents":[]}
 {"key":"5ac8c1cec549ab5d","hanji":"過宅","tl":"kuè-the̍h","headword":"1532020fdcd289c5","sources":[{"source":"kautian","id":"28174"}],"accents":[]}
-{"key":"5ac9a007a1bd927f","hanji":"鄭","tl":"Tīnn","headword":"178f57622f5a60e4","sources":[{"source":"kautian","id":"22052"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"]}
+{"key":"5ac9a007a1bd927f","hanji":"鄭","tl":"Tīnn","headword":"178f57622f5a60e4","sources":[{"source":"kautian","id":"22052"}],"accents":[],"otherAccents":[{"source":"kautian","id":"16853","accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"]}]}
 {"key":"5acc004bfacce234","hanji":"金融","tl":"kim-iông","headword":"f8cd7aea02a74936","sources":[{"source":"kautian","id":"22204"}],"accents":[]}
 {"key":"5acd21b118d3336a","hanji":"收驚","tl":"siu-kiann","headword":"694e22c35b0c6aeb","sources":[{"source":"kautian","id":"2581"}],"accents":[]}
 {"key":"5acd3c2647545915","hanji":"今仔日","tl":"kin-á-li̍t","headword":"1ff6b136845369e7","sources":[{"source":"kautian","id":"629"}],"accents":[]}

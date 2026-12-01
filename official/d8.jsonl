@@ -67,7 +67,7 @@
 {"key":"d870d1949b789567","hanji":"西螺鎮","tl":"Sai-lê-tìn","headword":"6fc35f8ae8c4393b","sources":[{"source":"kautian","id":"21060"}],"accents":[]}
 {"key":"d873faa82ab20df5","hanji":"順手","tl":"sūn-tshiú","headword":"313ee07ac33c5f9f","sources":[{"source":"kautian","id":"9228"}],"accents":[]}
 {"key":"d8751c3bfb46060c","hanji":"總督府","tl":"Tsóng-tok-hú","headword":"2515170315e39139","sources":[{"source":"stti","id":"102524-1"}],"accents":[]}
-{"key":"d877f9c906508454","hanji":"后","tl":"hiōr","headword":"0d1f7a0ff85f07d6","sources":[{"source":"kautian","id":"14758"}],"accents":["臺南混合腔","高雄混合腔"]}
+{"key":"d877f9c906508454","hanji":"后","tl":"hiōr","headword":"0d1f7a0ff85f07d6","sources":[{"source":"kautian","id":"14758"}],"accents":["臺南混合腔","高雄混合腔"],"otherAccents":[{"source":"kautian","id":"14759","accents":["臺南混合腔","高雄混合腔"]}]}
 {"key":"d8788c94430c9f1f","hanji":"表達","tl":"piáu-ta̍t","headword":"66b7641dd20caaba","sources":[{"source":"kautian","id":"22224"},{"source":"stti","id":"101088-1"}],"accents":[]}
 {"key":"d878e330cc9cac57","hanji":"鬼仔","tl":"kuí-á","headword":"081ec0dfb5db277f","sources":[{"source":"kautian","id":"6813"}],"accents":[]}
 {"key":"d879668f62040807","hanji":"重","tl":"tiông","headword":"81d1e0fd1ee29bc7","sources":[{"source":"kautian","id":"5500"}],"accents":[]}

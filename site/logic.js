@@ -149,14 +149,37 @@ export function readingsByHeadword(rows) {
   return index;
 }
 
+// Readings another headword's 教典 語音差異 gives the same spelling as a row of this one
+// (official.otherAccents, lib/official.js), by the headword they belong to: a view row each, with
+// that word's source and accents only and no attestations, so its card shows no other word's
+// community details (built once per rows array).
+const borrowedIndex = new WeakMap();
+function borrowedByHeadword(rows) {
+  let index = borrowedIndex.get(rows);
+  if (!index) {
+    index = new Map();
+    for (const row of rows) {
+      for (const { headword, source, id, accents } of row.official?.otherAccents ?? []) {
+        const view = { key: row.key, hanji: row.hanji, tl: row.tl, headword, poj: row.poj, tps: row.tps, official: { sources: [{ source, id }], accents }, attestations: [] };
+        index.set(headword, [...(index.get(headword) ?? []), view]);
+      }
+    }
+    borrowedIndex.set(rows, index);
+  }
+  return index;
+}
+
 // The picked rows as headwords: each picked row brings every reading of its headword (from `rows`,
-// all of them), and a headword sits where its first picked reading sits; [[row, …], …].
+// all of them), then the readings borrowed from other headwords (a headword whose own readings all
+// belong to other words has no card), and a headword sits where its first picked reading sits;
+// [[row, …], …].
 export function headwordGroups(picked, rows) {
   const index = readingsByHeadword(rows);
+  const borrowed = borrowedByHeadword(rows);
   const groups = new Map();
   for (const row of picked) {
     const id = headwordOf(row);
-    if (!groups.has(id)) groups.set(id, index.get(id));
+    if (!groups.has(id)) groups.set(id, [...index.get(id), ...(borrowed.get(id) ?? [])]);
   }
   return [...groups.values()];
 }

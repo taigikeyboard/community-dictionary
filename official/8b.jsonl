@@ -52,7 +52,7 @@
 {"key":"8b56f566d924ec3a","hanji":"不滿","tl":"put-buán","headword":"a67224ac0ef15300","sources":[{"source":"kautian","id":"753"}],"accents":[]}
 {"key":"8b57b0751a93311e","hanji":"中元","tl":"Tiong-guân","headword":"04fbaf21711b6c98","sources":[{"source":"kautian","id":"599"},{"source":"stti","id":"100180-1"}],"accents":[]}
 {"key":"8b591776e179e0da","hanji":"歌藝","tl":"kua-gē","headword":"b1926b55c9a8cf88","sources":[{"source":"kautian","id":"30167"}],"accents":[]}
-{"key":"8b5ab458fbbcb10d","hanji":"後","tl":"hiō","headword":"493ad3cdebef4fb2","sources":[{"source":"kautian","id":"15236"}],"accents":["三峽偏泉腔","臺北偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"]}
+{"key":"8b5ab458fbbcb10d","hanji":"後","tl":"hiō","headword":"493ad3cdebef4fb2","sources":[{"source":"kautian","id":"15236"}],"accents":["三峽偏泉腔","臺北偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"otherAccents":[{"source":"kautian","id":"15237","accents":["三峽偏泉腔","臺北偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"]}]}
 {"key":"8b60c06e6488eb99","hanji":"工商業社會","tl":"kang-siong-gia̍p siā-huē","headword":"04d4b41c243c7b22","sources":[{"source":"stti","id":"100168-1"}],"accents":[]}
 {"key":"8b642ad05fd6a9b2","hanji":"安康","tl":"Àm-khinn","headword":"ebf86c9d7b2f25b5","sources":[{"source":"kautian","id":"28020"}],"accents":[]}
 {"key":"8b65b43f7e11c7c0","hanji":"割稻仔尾","tl":"kuah-tiū-á-bué","headword":"5d5f6e7b114a86ca","sources":[{"source":"kautian","id":"8237"}],"accents":[]}

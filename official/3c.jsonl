@@ -6,7 +6,7 @@
 {"key":"3c0e15d9562149ae","hanji":"刺查某","tl":"tshià-tsa-bóo","headword":"7b08c826161bf27c","sources":[{"source":"stti","id":"102815-2"}],"accents":[]}
 {"key":"3c10172ae8c13fa4","hanji":"尼姑","tl":"nî-koo","headword":"585a493d404d7e43","sources":[{"source":"kautian","id":"1723"}],"accents":[]}
 {"key":"3c102118024fcdc3","hanji":"驗算","tl":"giām-sǹg","headword":"a11894550d16f864","sources":[{"source":"stti","id":"102667-1"}],"accents":[]}
-{"key":"3c1090995f8538e9","hanji":"梅","tl":"muî","headword":"0712ab5d90519d0a","sources":[{"source":"kautian","id":"15764"}],"accents":["新竹偏泉腔"]}
+{"key":"3c1090995f8538e9","hanji":"梅","tl":"muî","headword":"0712ab5d90519d0a","sources":[{"source":"kautian","id":"15764"}],"accents":[],"otherAccents":[{"source":"kautian","id":"7443","accents":["新竹偏泉腔"]}]}
 {"key":"3c130af7170da8d1","hanji":"捌貨","tl":"pat-huè","headword":"aa97a003eb00a82a","sources":[{"source":"kautian","id":"6045"}],"accents":[]}
 {"key":"3c14e583eb14a585","hanji":"全休止符","tl":"tsuân-hiu-tsí-hû","headword":"d3028865d21a44d7","sources":[{"source":"stti","id":"103273-1"}],"accents":[]}
 {"key":"3c15862a61bdedca","hanji":"麻芳斜","tl":"muâ-phang-tshua̍h","headword":"c4dcd38c7750f045","sources":[{"source":"stti","id":"101869-1"}],"accents":[]}
@@ -53,7 +53,7 @@
 {"key":"3c4e29168c5cc69c","hanji":"如今","tl":"jû-kim","headword":"f67d198856af004a","sources":[{"source":"kautian","id":"22301"}],"accents":[]}
 {"key":"3c4e3e23e8c3deda","hanji":"隊友","tl":"tuī-iú","headword":"d8d80b5d7a19fc03","sources":[{"source":"kautian","id":"23325"},{"source":"stti","id":"104500-1"}],"accents":[]}
 {"key":"3c4ef340579ff2b6","hanji":"品寶","tl":"phín-pó","headword":"a2c3db126083ce10","sources":[{"source":"kautian","id":"20047"}],"accents":[]}
-{"key":"3c5342a98eb709a3","hanji":"參","tl":"song","headword":"3683cc38a9d575e7","sources":[{"source":"kautian","id":"15667"}],"accents":["馬公偏泉腔"]}
+{"key":"3c5342a98eb709a3","hanji":"參","tl":"song","headword":"3683cc38a9d575e7","sources":[{"source":"kautian","id":"15667"}],"accents":["馬公偏泉腔"],"otherAccents":[{"source":"kautian","id":"15668","accents":["馬公偏泉腔"]}]}
 {"key":"3c549497f186d094","hanji":"iá-mih","tl":"iá-mih","headword":"4dfa5000b7081a24","sources":[{"source":"kautian","id":"20410"}],"accents":[]}
 {"key":"3c550f26fbcb6b2b","hanji":"幌壺","tl":"hàinn-ôo","headword":"cde6fba07098aea2","sources":[{"source":"taigitv","id":"1859"}],"accents":[]}
 {"key":"3c58ccba4323be25","hanji":"秒","tl":"bió","headword":"d949d8ee79996b5c","sources":[{"source":"kautian","id":"5314"},{"source":"stti","id":"101242-1"}],"accents":[]}

@@ -145,7 +145,7 @@
 {"key":"62c8cc02a6a1fb97","hanji":"五","tl":"gōo","headword":"a12a1d5b0c5e4d30","sources":[{"source":"kautian","id":"565"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"]}
 {"key":"62ca413b927770bc","hanji":"夠","tl":"kàu","headword":"216f396dda74c150","sources":[{"source":"kautian","id":"7080"}],"accents":[]}
 {"key":"62ca62160d030c35","hanji":"閃避","tl":"siám-pī","headword":"dc86b74b2d3649ae","sources":[{"source":"kautian","id":"6892"}],"accents":[]}
-{"key":"62d0357c32741476","hanji":"罵","tl":"mā","headword":"478c648cb2bd3514","sources":[{"source":"kautian","id":"11282"}],"accents":["三峽偏泉腔","臺北偏泉腔","金門偏泉腔","新竹偏泉腔"]}
+{"key":"62d0357c32741476","hanji":"罵","tl":"mā","headword":"478c648cb2bd3514","sources":[{"source":"kautian","id":"11282"}],"accents":[],"otherAccents":[{"source":"kautian","id":"11283","accents":["三峽偏泉腔","臺北偏泉腔","金門偏泉腔","新竹偏泉腔"]}]}
 {"key":"62d2d78df394f3a5","hanji":"訂單","tl":"tīng-tuann","headword":"3383311ca41008e7","sources":[{"source":"kautian","id":"22637"}],"accents":[]}
 {"key":"62d59d9fd1d1d630","hanji":"塗質","tl":"thôo-tsit","headword":"df9740307218c523","sources":[{"source":"kautian","id":"13767"}],"accents":[]}
 {"key":"62d9abfdf53343ec","hanji":"妓女","tl":"ki-lí","headword":"53d31b4c5a7d7a59","sources":[{"source":"kautian","id":"3062"}],"accents":[]}

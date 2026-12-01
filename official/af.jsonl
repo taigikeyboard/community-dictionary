@@ -66,7 +66,7 @@
 {"key":"af7a9c0353d655cf","hanji":"轉接","tl":"tsuán-tsiap","headword":"6ff56faaabf0b0a8","sources":[{"source":"kautian","id":"26724"}],"accents":[]}
 {"key":"af7c75ac3210c78d","hanji":"鳳","tl":"hōng","headword":"b25167d8c1909194","sources":[{"source":"kautian","id":"10920"}],"accents":[]}
 {"key":"af8242b47914ee72","hanji":"擺","tl":"páinn","headword":"af89bd5273dc1307","sources":[{"source":"kautian","id":"12482"}],"accents":[]}
-{"key":"af836302875d7bb3","hanji":"參","tl":"serm","headword":"3683cc38a9d575e7","sources":[{"source":"kautian","id":"15667"}],"accents":["鹿港偏泉腔"]}
+{"key":"af836302875d7bb3","hanji":"參","tl":"serm","headword":"3683cc38a9d575e7","sources":[{"source":"kautian","id":"15667"}],"accents":["鹿港偏泉腔"],"otherAccents":[{"source":"kautian","id":"15668","accents":["鹿港偏泉腔"]}]}
 {"key":"af8480d7d6074c07","hanji":"六月賣火熥。","tl":"La̍k--gue̍h bē hué-thang.","headword":"483f18e194c02efa","sources":[{"source":"kautian","id":"29762"}],"accents":[]}
 {"key":"af852103a2ffed05","hanji":"法定","tl":"huat-tīng","headword":"57b06d553a4a56a5","sources":[{"source":"kautian","id":"26194"}],"accents":[]}
 {"key":"af892b433666a8ce","hanji":"矮仔財","tl":"é-á-tsâi","headword":"4495f78c86205b4c","sources":[{"source":"kautian","id":"27348"}],"accents":[]}

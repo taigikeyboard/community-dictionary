@@ -75,7 +75,7 @@
 {"key":"f96988f232800568","hanji":"條不而直","tl":"tiâu-put-lî-ti̍t","headword":"bd523504f32b0938","sources":[{"source":"kautian","id":"29900"}],"accents":[]}
 {"key":"f969a93a4822d98e","hanji":"陽春","tl":"iông-tshun","headword":"54568ad2639d2071","sources":[{"source":"kautian","id":"25815"}],"accents":[]}
 {"key":"f96d218d86e0e18f","hanji":"止疼","tl":"tsí-thiànn","headword":"5a6750fb38d905b3","sources":[{"source":"kautian","id":"1031"}],"accents":[]}
-{"key":"f96f5787f642ead3","hanji":"恩","tl":"irn","headword":"709faa887f7af269","sources":[{"source":"kautian","id":"5952"}],"accents":["三峽偏泉腔"]}
+{"key":"f96f5787f642ead3","hanji":"恩","tl":"irn","headword":"709faa887f7af269","sources":[{"source":"kautian","id":"5952"}],"accents":["三峽偏泉腔"],"otherAccents":[{"source":"kautian","id":"5953","accents":["三峽偏泉腔"]}]}
 {"key":"f96f94ffbc8cd861","hanji":"循環杯","tl":"sûn-khuân-pue","headword":"12dc4c7d015d673e","sources":[{"source":"taigitv","id":"93"}],"accents":[]}
 {"key":"f974175fbd246467","hanji":"頓蹬","tl":"tùn-tinn","headword":"caa5e14fb87f307a","sources":[{"source":"kautian","id":"14425"}],"accents":[]}
 {"key":"f974a5ebb0b02668","hanji":"熱翕翕","tl":"jua̍h-hip-hip","headword":"309ac74cb3565e9e","sources":[{"source":"kautian","id":"27526"}],"accents":[]}

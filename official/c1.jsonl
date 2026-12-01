@@ -91,7 +91,7 @@
 {"key":"c18c60fc35d72921","hanji":"見效","tl":"kiàn-hāu","headword":"a7c9b99175e7a80a","sources":[{"source":"kautian","id":"14058"}],"accents":[]}
 {"key":"c18df90c9fdfaf94","hanji":"倌","tl":"kuann","headword":"e0e5349dc571bf63","sources":[{"source":"kautian","id":"5694"}],"accents":[]}
 {"key":"c18dfb20e2377927","hanji":"賊仔","tl":"tsha̍t-á","headword":"af560aace7fbe3bc","sources":[{"source":"kautian","id":"10067"}],"accents":[]}
-{"key":"c18dfd0461d18b03","hanji":"蠶","tl":"thâm","headword":"2a571df2439566a8","sources":[{"source":"kautian","id":"17538"}],"accents":["臺南混合腔","高雄混合腔"]}
+{"key":"c18dfd0461d18b03","hanji":"蠶","tl":"thâm","headword":"2a571df2439566a8","sources":[{"source":"kautian","id":"17538"}],"accents":["臺南混合腔","高雄混合腔"],"otherAccents":[{"source":"kautian","id":"17537","accents":["臺南混合腔","高雄混合腔"]}]}
 {"key":"c19137ee4bdbbf68","hanji":"虧欠","tl":"khui-khiàm","headword":"b9c828da939138a5","sources":[{"source":"kautian","id":"12353"}],"accents":[]}
 {"key":"c192d75711d4ad80","hanji":"王梨","tl":"ông-lâi","headword":"c35cf0db9bde7bee","sources":[{"source":"kautian","id":"1260"}],"accents":[]}
 {"key":"c1963a3c885e575a","hanji":"食露水","tl":"tsia̍h-lōo-tsuí","headword":"8db40cc85b0005b7","sources":[{"source":"kautian","id":"18708"}],"accents":[]}

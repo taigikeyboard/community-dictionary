@@ -16,7 +16,7 @@
 {"key":"cc1bdfa29533b0dc","hanji":"權益","tl":"khuân-ik","headword":"88d9b80cb56eaa39","sources":[{"source":"kautian","id":"22851"}],"accents":[]}
 {"key":"cc1c3b9088720957","hanji":"後爸","tl":"āu-pē","headword":"cc831cbe55190ccc","sources":[{"source":"kautian","id":"4940"}],"accents":[]}
 {"key":"cc1e8cb3fe9aefd1","hanji":"鏡臂","tl":"kiànn-pì","headword":"83106217a396814b","sources":[{"source":"stti","id":"102602-1"}],"accents":[]}
-{"key":"cc1ee35a370d01f5","hanji":"參","tl":"sim","headword":"3683cc38a9d575e7","sources":[{"source":"kautian","id":"15667"}],"accents":["三峽偏泉腔","臺北偏泉腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"]}
+{"key":"cc1ee35a370d01f5","hanji":"參","tl":"sim","headword":"3683cc38a9d575e7","sources":[{"source":"kautian","id":"15667"}],"accents":["三峽偏泉腔","臺北偏泉腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"otherAccents":[{"source":"kautian","id":"15668","accents":["三峽偏泉腔","臺北偏泉腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"]}]}
 {"key":"cc2620d91e2c6795","hanji":"公引","tl":"kong-ín","headword":"0d5648bc11abaa0d","sources":[{"source":"stti","id":"102937-1"}],"accents":[]}
 {"key":"cc2929799dc2613e","hanji":"詞牌","tl":"sû-pâi","headword":"b13ecfad033fa6fe","sources":[{"source":"stti","id":"101882-1"}],"accents":[]}
 {"key":"cc2d4871a29cd730","hanji":"豐原區","tl":"Hong-guân-khu","headword":"ff8e11e7ca4ff4d5","sources":[{"source":"kautian","id":"20994"}],"accents":[]}
@@ -116,7 +116,7 @@
 {"key":"ccb352bc498e821f","hanji":"順趁","tl":"sūn-thàn","headword":"1d08e3ed9b80f1c5","sources":[{"source":"kautian","id":"29656"}],"accents":[]}
 {"key":"ccb4031903cbe0f2","hanji":"拚汗","tl":"piànn-kuānn","headword":"1a3465bfb54a5a92","sources":[{"source":"kautian","id":"28310"}],"accents":[]}
 {"key":"ccb47e7934f68c88","hanji":"張持無蝕本。","tl":"Tiunn-tî bô si̍h-pún.","headword":"86e0208c375b9fe6","sources":[{"source":"kautian","id":"27109"}],"accents":[]}
-{"key":"ccb497ba92a7a958","hanji":"危","tl":"uî","headword":"63d0b2f0cf9d3bc8","sources":[{"source":"kautian","id":"14750"}],"accents":["臺北偏泉腔"]}
+{"key":"ccb497ba92a7a958","hanji":"危","tl":"uî","headword":"63d0b2f0cf9d3bc8","sources":[{"source":"kautian","id":"14750"}],"accents":[],"otherAccents":[{"source":"kautian","id":"14749","accents":["臺北偏泉腔"]}]}
 {"key":"ccb4cf696aa25ddc","hanji":"拋","tl":"pha","headword":"3f7812d3689f05c7","sources":[{"source":"kautian","id":"3953"}],"accents":[]}
 {"key":"ccb9e86288b953dc","hanji":"各國","tl":"kok-kok","headword":"3612e20b1cf2a152","sources":[{"source":"kautian","id":"26106"}],"accents":[]}
 {"key":"ccbae27f3c3cc255","hanji":"性別平等","tl":"sìng-pia̍t pîng-tíng","headword":"c80df2631ff9de1a","sources":[{"source":"stti","id":"100984-1"}],"accents":[]}
@@ -132,7 +132,7 @@
 {"key":"ccd479fddd74f26b","hanji":"封條","tl":"pang-tiâu","headword":"fabfac5911dd2485","sources":[{"source":"kautian","id":"4877"}],"accents":[]}
 {"key":"ccd4aab125baec95","hanji":"楔手縫","tl":"seh-tshiú-phāng","headword":"1b896014984f74be","sources":[{"source":"kautian","id":"9577"}],"accents":[]}
 {"key":"ccd4f631c293e821","hanji":"任期","tl":"jīm-kî","headword":"de33e101f410fb7d","sources":[{"source":"kautian","id":"24022"}],"accents":[]}
-{"key":"ccd714b65be77bec","hanji":"除","tl":"tû","headword":"f9a6f0866faed76a","sources":[{"source":"kautian","id":"6794"}],"accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"]}
+{"key":"ccd714b65be77bec","hanji":"除","tl":"tû","headword":"f9a6f0866faed76a","sources":[{"source":"kautian","id":"6794"}],"accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"],"otherAccents":[{"source":"kautian","id":"6795","accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"]}]}
 {"key":"ccd7d68363c97832","hanji":"稅收","tl":"suè-siu","headword":"e7f1779b56c87085","sources":[{"source":"kautian","id":"24121"}],"accents":[]}
 {"key":"ccdb55b691798908","hanji":"𠕇","tl":"tān","headword":"f31f352dfbe17072","sources":[{"source":"kautian","id":"13568"}],"accents":["馬公偏泉腔"]}
 {"key":"ccdb9bbc9f50de1c","hanji":"應該然","tl":"ìng-kai-jiân","headword":"3f4c2389f53f01da","sources":[{"source":"kautian","id":"12175"}],"accents":[]}

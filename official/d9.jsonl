@@ -112,7 +112,7 @@
 {"key":"d9b11e7f1e4a2ead","hanji":"報稅","tl":"pò-suè","headword":"74f3ad98cc94e22e","sources":[{"source":"kautian","id":"24113"}],"accents":[]}
 {"key":"d9b133a479990baf","hanji":"透風","tl":"thàu-hong","headword":"6cb751b419ed1924","sources":[{"source":"kautian","id":"7944"}],"accents":[]}
 {"key":"d9b4397e1ce90525","hanji":"平坦","tl":"pînn-thánn","headword":"c52309b321a06985","sources":[{"source":"kautian","id":"24707"}],"accents":[]}
-{"key":"d9b558dc443ff5c2","hanji":"參","tl":"som","headword":"8851428496ab1155","sources":[{"source":"kautian","id":"15668"}],"accents":["三峽偏泉腔","宜蘭偏漳腔","臺南混合腔","臺中偏漳腔"]}
+{"key":"d9b558dc443ff5c2","hanji":"參","tl":"som","headword":"8851428496ab1155","sources":[{"source":"kautian","id":"15668"}],"accents":["三峽偏泉腔","宜蘭偏漳腔","臺南混合腔","臺中偏漳腔"],"otherAccents":[{"source":"kautian","id":"15667","accents":["三峽偏泉腔","宜蘭偏漳腔","臺南混合腔","臺中偏漳腔"]}]}
 {"key":"d9b5c71735ca011e","hanji":"日誌","tl":"li̍t-tsì","headword":"7158b382924a3a88","sources":[{"source":"kautian","id":"1137"}],"accents":[]}
 {"key":"d9b6992b2fb0c695","hanji":"案桌","tl":"àn-toh","headword":"5d755f512838ae4c","sources":[{"source":"kautian","id":"28494"}],"accents":[]}
 {"key":"d9b6b526a34cd11e","hanji":"萬里溪","tl":"Bān-lí-khe","headword":"a8a515bf9a0b7d5e","sources":[{"source":"kautian","id":"21481"}],"accents":[]}

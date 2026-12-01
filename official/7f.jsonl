@@ -127,7 +127,7 @@
 {"key":"7fe4b145bcfe0860","hanji":"助燃性","tl":"tsōo-jiân-sìng","headword":"51f3c8846b6343ce","sources":[{"source":"stti","id":"103434-1"}],"accents":[]}
 {"key":"7fe4d84434b93e6e","hanji":"戇的也有一項會。","tl":"Gōng--ê iā ū tsi̍t hāng ē.","headword":"14accee7f615f720","sources":[{"source":"kautian","id":"27235"}],"accents":[]}
 {"key":"7fe500f2af9338e5","hanji":"遍佈","tl":"piàn-pòo","headword":"4449ac80064bab2d","sources":[{"source":"kautian","id":"26581"}],"accents":[]}
-{"key":"7fe6140390404efb","hanji":"郭","tl":"Keh","headword":"bc882de009ec7c24","sources":[{"source":"kautian","id":"21986"}],"accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"]}
+{"key":"7fe6140390404efb","hanji":"郭","tl":"Keh","headword":"bc882de009ec7c24","sources":[{"source":"kautian","id":"21986"}],"accents":[],"otherAccents":[{"source":"kautian","id":"15900","accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"]}]}
 {"key":"7fe7408cf72a5a7f","hanji":"看有起","tl":"khuànn-ū-khí","headword":"35f12782fb313349","sources":[{"source":"kautian","id":"5327"}],"accents":[]}
 {"key":"7fea52e247861fb5","hanji":"全音","tl":"tsuân-im","headword":"06514bff51d8ec49","sources":[{"source":"stti","id":"100628-1"}],"accents":[]}
 {"key":"7fee04bf5f8264e8","hanji":"牛腩","tl":"gû-lám","headword":"74b25e870776cabc","sources":[{"source":"kautian","id":"1267"}],"accents":[]}

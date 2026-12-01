@@ -83,7 +83,7 @@
 {"key":"43750851d8a4ff9e","hanji":"嫡","tl":"tik","headword":"cc0f749fa7b659f4","sources":[{"source":"kautian","id":"16485"}],"accents":[]}
 {"key":"4378e7a8004f332c","hanji":"芬多精","tl":"hun-to-tsing","headword":"00c487ebbe2bc2e2","sources":[{"source":"taigitv","id":"458"}],"accents":[]}
 {"key":"437ebb05501089e8","hanji":"人品","tl":"lîn-phín","headword":"b12e9a7606b9e8bf","sources":[{"source":"kautian","id":"17743"}],"accents":[]}
-{"key":"438015da3e0486be","hanji":"除","tl":"tî","headword":"f9a6f0866faed76a","sources":[{"source":"kautian","id":"6794"},{"source":"stti","id":"101491-1"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"]}
+{"key":"438015da3e0486be","hanji":"除","tl":"tî","headword":"f9a6f0866faed76a","sources":[{"source":"kautian","id":"6794"},{"source":"stti","id":"101491-1"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"otherAccents":[{"source":"kautian","id":"6795","accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"]}]}
 {"key":"43822f7e6c54e267","hanji":"重聲","tl":"tāng-siann","headword":"5f9da890d8bea722","sources":[{"source":"kautian","id":"5557"}],"accents":[]}
 {"key":"4383726556fbd99c","hanji":"埋葬","tl":"bâi-tsòng","headword":"da12690923dc545d","sources":[{"source":"kautian","id":"29946"}],"accents":[]}
 {"key":"4386b6a43df59e5c","hanji":"圖騰","tl":"tôo-thîng","headword":"c1eb1fdf1f8d0fd4","sources":[{"source":"kautian","id":"26592"}],"accents":[]}

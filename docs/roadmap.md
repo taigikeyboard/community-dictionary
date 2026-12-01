@@ -593,7 +593,8 @@ on kautian.ods captured 2026-11-26).
 
 **Snapshot, not entries.** Official readings live in `official/<hh>.jsonl` (256 shards by the first
 two hex characters of the row key; ≈156 lines, ≤ 30 KB each, 6.4 MB total), sorted by key, one
-line per reading: `{ key, hanji, tl, headword, sources: [{ source, id }], accents }` — the upstream
+line per reading: `{ key, hanji, tl, headword, sources: [{ source, id }], accents }`, plus
+`otherAccents` when another 詞目's accents share the spelling (Import rules) — the upstream
 ID lets CI recompute the headword, a reviewer trace a line, and the card link to the 教典 entry. Not
 under `entries/`: no contributor, no editing (BY-ND), D10's duplicate rules untouched.
 `official/README.md`: every source, licence, URL, and the changes the importer makes (markers
@@ -612,7 +613,13 @@ import's ±10 % (a changed export layout stops the run instead of emptying `offi
 語音差異 join their 詞目); taigitv the scrape `id`, stti `<序號>-<n>` (a 序號 row lists
 synonyms, each its own headword) — read from the raw files (the cleaned CSVs drop the IDs and
 rewrite spellings). 語音差異: each accent column's reading becomes a reading of
-the 詞目 headword with that accent; equal readings merge accents. Same key in two sources → one
+the 詞目 headword with that accent; equal readings of one 詞目 merge accents. A reading whose key another 詞目
+owns (毛 811 宜蘭 moo = 毛 14664 moo; 120 of 4,179 accent cells, 26 詞目, 2026-12-01) keeps its
+accents in the line's `otherAccents` [{ source, id, accents }] instead of `accents`; the site shows
+them as a view row (that 詞目's source and accents, no attestations) after the 詞目's own readings
+(`site/logic.js` `headwordGroups`). 恩 5953 and 除 6795 own no line, so no card shows theirs.
+Known limits: the view row shares the key, so its 我遮嘛按呢講 attests that key (the other 詞目's
+row), and its share / word-page link opens the spelling's page, which lists the owning 詞目 only. Same key in two sources → one
 reading, headword by priority kautian > taigitv > stti, `sources` lists both. Known limit: a taigitv /
 stti word later added to 教典 changes headword; readings joined to the old ID stay on their own card
 (no alias table). Likewise an import that adds a key a community row already holds moves that row to

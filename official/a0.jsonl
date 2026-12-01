@@ -45,7 +45,7 @@
 {"key":"a05d25e7ddf1f2ee","hanji":"褲袋仔袋磅子。","tl":"Khòo-tē-á tē pōng-tsí.","headword":"1da0fa9e48090af7","sources":[{"source":"kautian","id":"29057"}],"accents":[]}
 {"key":"a0618ca39a84bb79","hanji":"㾀勢","tl":"khiap-sì","headword":"3d6cf972b2b01959","sources":[{"source":"kautian","id":"13462"}],"accents":[]}
 {"key":"a061e8728f4ef18a","hanji":"尻川後話","tl":"kha-tshng-āu-uē","headword":"bda68fe54d5783f0","sources":[{"source":"kautian","id":"27418"}],"accents":[]}
-{"key":"a0620724aaed775e","hanji":"後","tl":"hiǒ","headword":"493ad3cdebef4fb2","sources":[{"source":"kautian","id":"15236"}],"accents":["鹿港偏泉腔"]}
+{"key":"a0620724aaed775e","hanji":"後","tl":"hiǒ","headword":"493ad3cdebef4fb2","sources":[{"source":"kautian","id":"15236"}],"accents":["鹿港偏泉腔"],"otherAccents":[{"source":"kautian","id":"15237","accents":["鹿港偏泉腔"]}]}
 {"key":"a0636d9733475ba7","hanji":"海豹","tl":"hái-pà","headword":"51356733c1d0257a","sources":[{"source":"kautian","id":"6190"}],"accents":[]}
 {"key":"a067cbd32a825c26","hanji":"予伊","tl":"hōo i","headword":"764f07ccfb632289","sources":[{"source":"kautian","id":"643"}],"accents":[]}
 {"key":"a0685b450ff5ac41","hanji":"拔","tl":"pua̍t","headword":"fd541e664d781207","sources":[{"source":"kautian","id":"15047"}],"accents":[]}

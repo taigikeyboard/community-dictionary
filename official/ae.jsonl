@@ -10,7 +10,7 @@
 {"key":"ae0d53a234cf8f1e","hanji":"猶未","tl":"á-bē","headword":"ea848afdd4174974","sources":[{"source":"kautian","id":"8596"}],"accents":[]}
 {"key":"ae13917637f35913","hanji":"偌爾","tl":"juā-nī","headword":"5dc0929648e8cbd4","sources":[{"source":"kautian","id":"6988"}],"accents":[]}
 {"key":"ae14b2c0c82aa8c5","hanji":"手曲","tl":"tshiú-khiau","headword":"2730713b8f067881","sources":[{"source":"kautian","id":"905"}],"accents":[]}
-{"key":"ae16b558d61a70e0","hanji":"毛","tl":"moo","headword":"39edfbf89402f012","sources":[{"source":"kautian","id":"14664"}],"accents":["宜蘭偏漳腔","臺南混合腔"]}
+{"key":"ae16b558d61a70e0","hanji":"毛","tl":"moo","headword":"39edfbf89402f012","sources":[{"source":"kautian","id":"14664"}],"accents":[],"otherAccents":[{"source":"kautian","id":"811","accents":["宜蘭偏漳腔","臺南混合腔"]}]}
 {"key":"ae18ae1efaaaa761","hanji":"天公地道","tl":"thinn-kong-tuē-tō","headword":"000c615cb2128878","sources":[{"source":"kautian","id":"13909"}],"accents":[]}
 {"key":"ae1a50e0e952c103","hanji":"包辦","tl":"pau-pān","headword":"6f0d4a9040d3d542","sources":[{"source":"kautian","id":"1610"}],"accents":[]}
 {"key":"ae1af9ee12ea1b1a","hanji":"單位換算","tl":"tan-uī uānn-sǹg","headword":"67cee49c498201a5","sources":[{"source":"stti","id":"104329-1"}],"accents":[]}

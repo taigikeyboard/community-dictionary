@@ -155,7 +155,7 @@
 {"key":"bce290f5227ac29b","hanji":"經期","tl":"king-kî","headword":"643928749fecda67","sources":[{"source":"kautian","id":"9836"}],"accents":[]}
 {"key":"bce38065158a3c6d","hanji":"布料","tl":"pòo-liāu","headword":"53fb97199b511d59","sources":[{"source":"kautian","id":"1745"}],"accents":[]}
 {"key":"bce3d7166c71dd27","hanji":"卸貨底","tl":"sià-huè-té","headword":"c7ebd996a4ef3379","sources":[{"source":"kautian","id":"3666"}],"accents":[]}
-{"key":"bce4b45a2786ab6c","hanji":"寓","tl":"gū","headword":"bffdb8cf325b8cd7","sources":[{"source":"kautian","id":"15973"}],"accents":["馬公偏泉腔"]}
+{"key":"bce4b45a2786ab6c","hanji":"寓","tl":"gū","headword":"bffdb8cf325b8cd7","sources":[{"source":"kautian","id":"15973"}],"accents":[],"otherAccents":[{"source":"kautian","id":"15974","accents":["馬公偏泉腔"]}]}
 {"key":"bce5dcc33dcecae5","hanji":"生份","tl":"tshinn-hūn","headword":"b3f647c48f4a4363","sources":[{"source":"kautian","id":"1882"}],"accents":[]}
 {"key":"bce76749be8caa9b","hanji":"心算","tl":"sim-sǹg","headword":"96626b3fb6ba8a7c","sources":[{"source":"stti","id":"103015-1"}],"accents":[]}
 {"key":"bce83be8cb21feb3","hanji":"中美","tl":"Tiong-bí","headword":"cf2cae35ee50d539","sources":[{"source":"kautian","id":"26006"}],"accents":[]}

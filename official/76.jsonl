@@ -97,7 +97,7 @@
 {"key":"76afce81755468d7","hanji":"葩","tl":"pha","headword":"17df528159e9089f","sources":[{"source":"kautian","id":"9975"}],"accents":[]}
 {"key":"76b1bb2d7dff4199","hanji":"框","tl":"khing","headword":"0cf4dad544c9895a","sources":[{"source":"kautian","id":"6089"}],"accents":[]}
 {"key":"76b2b3357e6c897d","hanji":"審查","tl":"sím-tsa","headword":"5c3c690882bed2b4","sources":[{"source":"kautian","id":"11037"}],"accents":[]}
-{"key":"76b2da78bfe85405","hanji":"恨","tl":"hūn","headword":"6415704399ef6a5c","sources":[{"source":"kautian","id":"4902"}],"accents":["鹿港偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"]}
+{"key":"76b2da78bfe85405","hanji":"恨","tl":"hūn","headword":"6415704399ef6a5c","sources":[{"source":"kautian","id":"4902"}],"accents":[],"otherAccents":[{"source":"kautian","id":"15248","accents":["鹿港偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"]}]}
 {"key":"76b372e38a262a59","hanji":"收看","tl":"siu-khuànn","headword":"43bae592aa1db88e","sources":[{"source":"kautian","id":"24221"}],"accents":[]}
 {"key":"76b39746be975bda","hanji":"境內","tl":"kíng-lāi","headword":"72d5bfeed1fba76a","sources":[{"source":"kautian","id":"24905"}],"accents":[]}
 {"key":"76b547d68f1718f8","hanji":"相捌","tl":"sio-bat","headword":"0e8bbb62bfd97547","sources":[{"source":"kautian","id":"5266"}],"accents":[]}

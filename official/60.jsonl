@@ -37,7 +37,7 @@
 {"key":"6031e7e69dfd201b","hanji":"龍身借狗腹出世。","tl":"Lîng sin tsioh káu pak tshut-sì.","headword":"a3fe20f90ff97744","sources":[{"source":"kautian","id":"27715"}],"accents":[]}
 {"key":"6032c107379387af","hanji":"赤肉","tl":"tshiah-bah","headword":"72e036f72525afd7","sources":[{"source":"kautian","id":"3422"}],"accents":[]}
 {"key":"6034955cb1ad7338","hanji":"崑曲","tl":"khun-khik","headword":"5d9b793e794266be","sources":[{"source":"stti","id":"104134-1"}],"accents":[]}
-{"key":"6036ca8a95a6002e","hanji":"頭","tl":"thiôr","headword":"982d14e75c62eb05","sources":[{"source":"kautian","id":"17027"}],"accents":["臺南混合腔","高雄混合腔"]}
+{"key":"6036ca8a95a6002e","hanji":"頭","tl":"thiôr","headword":"982d14e75c62eb05","sources":[{"source":"kautian","id":"17027"}],"accents":["臺南混合腔","高雄混合腔"],"otherAccents":[{"source":"kautian","id":"17028","accents":["臺南混合腔","高雄混合腔"]}]}
 {"key":"60379ab2b103800b","hanji":"歹","tl":"tái","headword":"6be54f6bf5958f71","sources":[{"source":"kautian","id":"14663"}],"accents":[]}
 {"key":"6037d214e3f5b2f2","hanji":"總源頭","tl":"tsóng-guân-thâu","headword":"a6221746a89352e4","sources":[{"source":"kautian","id":"29544"}],"accents":[]}
 {"key":"60393aa54058e35a","hanji":"薏","tl":"ì","headword":"f4b7ac8c17086dfa","sources":[{"source":"kautian","id":"17156"}],"accents":[]}

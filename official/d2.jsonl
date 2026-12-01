@@ -95,7 +95,7 @@
 {"key":"d2ad9a50ceaf693d","hanji":"虛擬貨幣","tl":"hi-gí hè-pè","headword":"bd3a61675f1575e9","sources":[{"source":"taigitv","id":"430"}],"accents":[]}
 {"key":"d2b081f0dc9ee646","hanji":"Uí-sū-kih","tl":"Uí-sū-kih","headword":"571052a2beb8f5c4","sources":[{"source":"taigitv","id":"946"}],"accents":[]}
 {"key":"d2b8b2924ea11a11","hanji":"漉糊糜","tl":"lo̍k-kôo-muâi","headword":"6440724fd651c7a7","sources":[{"source":"kautian","id":"10635"}],"accents":[]}
-{"key":"d2be113e5ca58f27","hanji":"后","tl":"hōo","headword":"cf3e39526fa8ed6f","sources":[{"source":"kautian","id":"14759"}],"accents":["宜蘭偏漳腔","金門偏泉腔"]}
+{"key":"d2be113e5ca58f27","hanji":"后","tl":"hōo","headword":"cf3e39526fa8ed6f","sources":[{"source":"kautian","id":"14759"}],"accents":["宜蘭偏漳腔","金門偏泉腔"],"otherAccents":[{"source":"kautian","id":"14758","accents":["宜蘭偏漳腔","金門偏泉腔"]}]}
 {"key":"d2c518365facef23","hanji":"肥","tl":"puî","headword":"5b8ed2a378d74569","sources":[{"source":"kautian","id":"4420"}],"accents":[]}
 {"key":"d2c647084d62132f","hanji":"汰","tl":"thuā","headword":"4f9b4b07858b4c49","sources":[{"source":"kautian","id":"3280"}],"accents":[]}
 {"key":"d2c89290ad2c54fc","hanji":"褚","tl":"Thú","headword":"06a5f9143d669d5f","sources":[{"source":"kautian","id":"22035"}],"accents":[]}

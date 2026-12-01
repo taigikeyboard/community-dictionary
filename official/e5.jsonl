@@ -84,7 +84,7 @@
 {"key":"e59a6486aa5a3b81","hanji":"依賴","tl":"i-nāi","headword":"cd0ec2e876c01146","sources":[{"source":"kautian","id":"3575"}],"accents":[]}
 {"key":"e59b265f87d5ac60","hanji":"多邊形","tl":"to-pinn-hîng","headword":"101654fbf84c99fa","sources":[{"source":"stti","id":"100699-1"}],"accents":[]}
 {"key":"e59b74368000608c","hanji":"和平溪","tl":"Hô-pîng-khe","headword":"06dbf69f68d08a11","sources":[{"source":"kautian","id":"21484"}],"accents":[]}
-{"key":"e59cd034ff848b1a","hanji":"後","tl":"hiōr","headword":"493ad3cdebef4fb2","sources":[{"source":"kautian","id":"15236"}],"accents":["臺南混合腔","高雄混合腔"]}
+{"key":"e59cd034ff848b1a","hanji":"後","tl":"hiōr","headword":"493ad3cdebef4fb2","sources":[{"source":"kautian","id":"15236"}],"accents":["臺南混合腔","高雄混合腔"],"otherAccents":[{"source":"kautian","id":"15237","accents":["臺南混合腔","高雄混合腔"]}]}
 {"key":"e5a2cc64a0979fa4","hanji":"做惡做毒，騎馬碌硞。","tl":"Tsò ok tsò to̍k, khiâ-bé lo̍k-kho̍k.","headword":"49f37cd01c9ac633","sources":[{"source":"kautian","id":"28980"}],"accents":[]}
 {"key":"e5a3101b3231cf33","hanji":"扇形弧長","tl":"sìnn-hîng hôo-tn̂g","headword":"ac9a43b101bf7a9f","sources":[{"source":"stti","id":"103933-1"}],"accents":[]}
 {"key":"e5a3a81a51367bdd","hanji":"紀錄保持人","tl":"kì-lo̍k pó-tshî-jîn","headword":"0a908ee01e803eb7","sources":[{"source":"taigitv","id":"1275"}],"accents":[]}

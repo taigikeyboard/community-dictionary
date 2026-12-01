@@ -59,7 +59,7 @@
 {"key":"cb6aee8ab4b78442","hanji":"百葉箱","tl":"pah-hio̍h-siunn","headword":"143c627a55e32ba3","sources":[{"source":"stti","id":"100735-1"}],"accents":[]}
 {"key":"cb6ef38c705b99a4","hanji":"哭苦","tl":"khàu-khóo","headword":"d861c05e0a37614b","sources":[{"source":"kautian","id":"18730"}],"accents":[]}
 {"key":"cb70f30670d19c3c","hanji":"緊慢","tl":"kín-bān","headword":"7bd8964be90c51b6","sources":[{"source":"kautian","id":"10775"},{"source":"stti","id":"100848-1"}],"accents":[]}
-{"key":"cb7300cf37ae1809","hanji":"后","tl":"hiō","headword":"0d1f7a0ff85f07d6","sources":[{"source":"kautian","id":"14758"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"]}
+{"key":"cb7300cf37ae1809","hanji":"后","tl":"hiō","headword":"0d1f7a0ff85f07d6","sources":[{"source":"kautian","id":"14758"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"otherAccents":[{"source":"kautian","id":"14759","accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"]}]}
 {"key":"cb730811d0c64be8","hanji":"風絲","tl":"hong-si","headword":"9fcc17366aaa5628","sources":[{"source":"kautian","id":"29910"}],"accents":[]}
 {"key":"cb7455274abd24ad","hanji":"激情","tl":"kik-tsîng","headword":"d1064b0cebfa9c24","sources":[{"source":"kautian","id":"24376"}],"accents":[]}
 {"key":"cb755a8e93ab85d5","hanji":"民俗藝品","tl":"bîn-sio̍k gē-phín","headword":"90bdd5983bb04ed7","sources":[{"source":"stti","id":"100545-1"}],"accents":[]}

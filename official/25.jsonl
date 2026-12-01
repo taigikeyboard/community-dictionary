@@ -104,7 +104,7 @@
 {"key":"259630103749d9ea","hanji":"南澳","tl":"Lâm-ò","headword":"8670d2c4ca594ec8","sources":[{"source":"kautian","id":"20781"}],"accents":[]}
 {"key":"2597d4a382a4db44","hanji":"抽豬母稅","tl":"thiu-ti-bó-suè","headword":"a3c30b1383109bbf","sources":[{"source":"kautian","id":"4145"}],"accents":[]}
 {"key":"259a8b9e724df94f","hanji":"競爭","tl":"kìng-tsing","headword":"4d9c50c614592317","sources":[{"source":"kautian","id":"12994"}],"accents":[]}
-{"key":"259b41edc67e2943","hanji":"頭","tl":"thiô","headword":"982d14e75c62eb05","sources":[{"source":"kautian","id":"17027"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","新竹偏泉腔"]}
+{"key":"259b41edc67e2943","hanji":"頭","tl":"thiô","headword":"982d14e75c62eb05","sources":[{"source":"kautian","id":"17027"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","新竹偏泉腔"],"otherAccents":[{"source":"kautian","id":"17028","accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","新竹偏泉腔"]}]}
 {"key":"259c8096ebcf0212","hanji":"工程師","tl":"kang-tîng-su","headword":"dba6437a992e3b15","sources":[{"source":"kautian","id":"452"},{"source":"stti","id":"102875-1"}],"accents":[]}
 {"key":"259e0ad3790cd100","hanji":"部首","tl":"pōo-siú","headword":"7a69c148627c2080","sources":[{"source":"stti","id":"101734-1"}],"accents":[]}
 {"key":"259e153ccc8bf6b2","hanji":"一百句，五十雙。","tl":"Tsi̍t-pah kù, gōo-tsa̍p siang.","headword":"3aa4cd6ea3890fcb","sources":[{"source":"kautian","id":"27834"}],"accents":[]}

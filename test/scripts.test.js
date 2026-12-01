@@ -7,8 +7,8 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { entryKey, NOREPLY_RE, serializeEntry } from '../lib/entry.js';
 import { checkTree } from '../scripts/check-tree.js';
-import { groupEntries, searchRow, toCsv, withOfficial } from '../scripts/compile.js';
-import { packOfficialRow, unpackOfficialRow } from '../lib/official.js';
+import { groupEntries, searchRow, toCsv, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
+import { officialHeadword, packOfficialRow, unpackOfficialRow } from '../lib/official.js';
 import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
 import { buildStats, LONGEST } from '../scripts/stats.js';
@@ -501,4 +501,16 @@ test('withOfficial: an official reading lends a row its spelling and headword, o
   const packed = packOfficialRow({ ...rows[1], poj: '', tps: 'ㄚ' });
   assert.deepEqual(packed, ['a'.repeat(16), '八', 'a', 'f'.repeat(16), 'kautian:49', '鹿港偏泉腔', '', 'ㄚ']);
   assert.deepEqual(unpackOfficialRow(packed), { ...rows[1], poj: '', tps: 'ㄚ' });
+});
+
+test('withOtherHeadwords: another word’s accents carry its headword through official.json', async () => {
+  const reading = { key: 'a'.repeat(16), hanji: '毛', tl: 'moo', headword: 'f'.repeat(16), sources: [{ source: 'kautian', id: '14664' }], accents: [], otherAccents: [{ source: 'kautian', id: '811', accents: ['宜蘭偏漳腔', '臺南混合腔'] }] };
+  const [withHeadword] = await withOtherHeadwords([reading]);
+  const other = { headword: await officialHeadword('kautian', '811'), source: 'kautian', id: '811', accents: ['宜蘭偏漳腔', '臺南混合腔'] };
+  assert.deepEqual(withHeadword.otherAccents, [other]);
+  const [row] = withOfficial([], [withHeadword]);
+  assert.deepEqual(row.official.otherAccents, [other]);
+  const packed = packOfficialRow({ ...row, poj: '', tps: '' });
+  assert.deepEqual(packed.at(-1), [[other.headword, 'kautian:811', '宜蘭偏漳腔 臺南混合腔']]);
+  assert.deepEqual(unpackOfficialRow(packed), { ...row, poj: '', tps: '' });
 });

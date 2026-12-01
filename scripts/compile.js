@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { credit, fromItaigi } from '../lib/entry.js';
 import { foldSearch } from '../site/logic.js';
-import { packOfficialRow } from '../lib/official.js';
+import { officialHeadword, packOfficialRow } from '../lib/official.js';
 import { checkOfficial, checkTree } from './check-tree.js';
 
 // Compiles entries/ and official/ into the site's rows, one per (Hanji, Tâi-lô) key listing every
@@ -54,14 +54,15 @@ function orderRows(rows) {
 
 // Community rows plus the official readings (official/*.jsonl): a reading lends a row of its key
 // its spelling, its headword (it outranks every attestation's) and `official` { sources, accents };
-// a reading no one attests becomes a row of its own with no attestations.
+// a reading no one attests becomes a row of its own with no attestations. `otherAccents` entries
+// carry their headword (withOtherHeadwords), so the site can put them on that word's card.
 // A row whose contributed spelling differs (case, spaces) keeps it in `spelled`, so 修改 starts from
 // the entry as written (site/mine-page.js).
 export function withOfficial(rows, readings) {
   const merged = rows.map((row) => ({ ...row }));
   const index = new Map(merged.map((row) => [row.key, row]));
-  for (const { key, hanji, tl, headword, sources, accents } of readings) {
-    const official = { sources, accents };
+  for (const { key, hanji, tl, headword, sources, accents, otherAccents } of readings) {
+    const official = { sources, accents, ...(otherAccents && { otherAccents }) };
     const row = index.get(key);
     if (!row) {
       merged.push({ key, hanji, tl, headword, official, attestations: [] });
@@ -71,6 +72,17 @@ export function withOfficial(rows, readings) {
     Object.assign(row, { hanji, tl, headword, official, ...spelled });
   }
   return orderRows(merged);
+}
+
+// Official readings with each `otherAccents` entry's headword ID added (lib/official.js).
+export function withOtherHeadwords(readings) {
+  return Promise.all(
+    readings.map(async (reading) =>
+      reading.otherAccents
+        ? { ...reading, otherAccents: await Promise.all(reading.otherAccents.map(async (o) => ({ headword: await officialHeadword(o.source, o.id), ...o }))) }
+        : reading,
+    ),
+  );
 }
 
 const unique = (values) => [...new Set(values.filter((v) => v !== ''))];
@@ -124,7 +136,7 @@ export async function compile(root, { romanize } = {}) {
     return false;
   }
   const community = groupEntries(checked);
-  const rows = withOfficial(community, official.readings);
+  const rows = withOfficial(community, await withOtherHeadwords(official.readings));
   const outDir = join(root, 'dist');
   await mkdir(outDir, { recursive: true });
   await writeFile(join(outDir, 'dictionary.csv'), toCsv(community));

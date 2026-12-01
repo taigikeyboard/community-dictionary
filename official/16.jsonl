@@ -109,7 +109,7 @@
 {"key":"16bed7ff40b913c5","hanji":"實施","tl":"si̍t-si","headword":"f8888a929ce7b015","sources":[{"source":"kautian","id":"10467"}],"accents":[]}
 {"key":"16bf2e05a7ea3d55","hanji":"裂線綴","tl":"li̍h-suànn-tsē","headword":"d68200416acfea1b","sources":[{"source":"kautian","id":"29934"}],"accents":[]}
 {"key":"16c228672a27037d","hanji":"計","tl":"kè","headword":"6a7519f0203eb3d3","sources":[{"source":"kautian","id":"5492"}],"accents":[]}
-{"key":"16c3a30af5d21441","hanji":"吳","tl":"Gôo","headword":"e21c4bff45948b16","sources":[{"source":"kautian","id":"21863"}],"accents":["宜蘭偏漳腔","臺南混合腔","金門偏泉腔","臺中偏漳腔"]}
+{"key":"16c3a30af5d21441","hanji":"吳","tl":"Gôo","headword":"e21c4bff45948b16","sources":[{"source":"kautian","id":"21863"}],"accents":[],"otherAccents":[{"source":"kautian","id":"14833","accents":["宜蘭偏漳腔","臺南混合腔","金門偏泉腔","臺中偏漳腔"]}]}
 {"key":"16c42470eef0bb5d","hanji":"奕","tl":"i̍k","headword":"88dbc22e271fb0fd","sources":[{"source":"kautian","id":"30291"}],"accents":[]}
 {"key":"16c5faeda30af01d","hanji":"倚股","tl":"uá-kóo","headword":"76c24a357b13c23a","sources":[{"source":"kautian","id":"18719"}],"accents":[]}
 {"key":"16c675e37ffb18f9","hanji":"坐底","tl":"tsē-tué","headword":"e4442bbad9e19a97","sources":[{"source":"kautian","id":"14046"}],"accents":[]}

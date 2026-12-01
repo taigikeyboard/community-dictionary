@@ -84,7 +84,7 @@ test('sttiReadings: one headword per word, one-word cells as written, the rest d
   assert.throws(() => sttiReadings([['序號', '臺羅']]), /lacks 臺灣台語詞彙/);
 });
 
-test('mergeReadings: one line per key, accents and sources united, priority and 詞目 first', async () => {
+test('mergeReadings: one line per key, sources united, accents per 詞目, priority and 詞目 first', async () => {
   const { readings: kautian } = kautianReadings(sheets({
     詞目: [['49', '主詞目', '八', 'pueh'], ['60', '主詞目', '捌', 'pat']],
     又唸作: [['3', '八', 'pat']],
@@ -102,6 +102,52 @@ test('mergeReadings: one line per key, accents and sources united, priority and 
   assert.equal(readings.find((r) => r.tl === 'bàng-gà').headword, await officialHeadword('taigitv', '8'));
   assert.deepEqual(dropped.map((d) => d.reason), ['tl: contains a control character U+0007']);
   assert.deepEqual(readings.map((r) => r.key), [...readings.map((r) => r.key)].sort());
+});
+
+test('mergeReadings: another 詞目’s 語音差異 reading keeps its accents apart', async () => {
+  // 毛 811 (mn̂g) is read moo in 宜蘭 and 臺南; 毛 moo is also 詞目 14664's own reading
+  const { readings: kautian } = kautianReadings(sheets({
+    詞目: [['811', '主詞目', '毛', 'mn̂g'], ['14664', '主詞目', '毛', 'moo']],
+    又唸作: [],
+    語音差異: [['811', '毛', 'mn̂g', 'mn̂g', 'mn̂g', 'moo', 'mn̂g,moo', 'mn̂g', 'mn̂g', 'mn̂g', 'mn̂g', 'mn̂g']],
+  }));
+  const { readings } = await mergeReadings(kautian);
+  const moo = readings.find((r) => r.tl === 'moo');
+  assert.equal(moo.headword, await officialHeadword('kautian', '14664'));
+  assert.deepEqual(moo.accents, []);
+  assert.deepEqual(moo.otherAccents, [{ source: 'kautian', id: '811', accents: ['宜蘭偏漳腔', '臺南混合腔'] }]);
+  const mng = readings.find((r) => r.tl === 'mn̂g');
+  // trace: every column lists mn̂g except 宜蘭 (moo only) → 9 accents
+  assert.equal(mng.accents.length, 9);
+  assert.ok(!('otherAccents' in mng));
+  // two other 詞目 on one line come in 詞目id order (9 before 10), as CI checks
+  const { readings: twice } = await mergeReadings(kautianReadings(sheets({
+    詞目: [['1', '主詞目', '毛', 'moo']],
+    又唸作: [],
+    語音差異: [['10', '毛', 'moo', '', '', '', '', '', '', '', '', ''], ['9', '毛', '', 'moo', '', '', '', '', '', '', '', '']],
+  })).readings);
+  assert.deepEqual(twice[0].otherAccents.map((o) => o.id), ['9', '10']);
+  assert.deepEqual((await checkShard(shardPath(twice[0].key), `${serializeReading(twice[0])}\n`)).errors, []);
+  // CI takes the line as written
+  const text = `${serializeReading(moo)}\n`;
+  assert.deepEqual((await checkShard(shardPath(moo.key), text)).errors, []);
+});
+
+test('checkShard: otherAccents shape, owner and order', async () => {
+  const key = await entryKey('毛', 'moo');
+  const headword = await officialHeadword('kautian', '14664');
+  const line = (otherAccents) => JSON.stringify({ key, hanji: '毛', tl: 'moo', headword, sources: [{ source: 'kautian', id: '14664' }], accents: [], otherAccents });
+  const path = shardPath(key);
+  const errors = async (others) => (await checkShard(path, `${line(others)}\n`)).errors.map((e) => e.slice(`${path}:1: `.length));
+  const other = (id, accents = ['宜蘭偏漳腔']) => ({ source: 'kautian', id, accents });
+  assert.deepEqual(await errors([other('811'), other('900')]), []);
+  assert.deepEqual(await errors([]), ['otherAccents: when present, a non-empty array of { source: "kautian", id, accents }']);
+  assert.deepEqual(await errors([{ source: 'stti', id: '1-1', accents: ['宜蘭偏漳腔'] }]), ['otherAccents: when present, a non-empty array of { source: "kautian", id, accents }']);
+  assert.deepEqual(await errors([other('14664')]), ["otherAccents: must name other words than the line's headword"]);
+  assert.deepEqual(await errors([other('900'), other('811')]), ['otherAccents: distinct, in 詞目id order']);
+  assert.deepEqual(await errors([other('811', [])]), ['otherAccents: accents must be non-empty']);
+  assert.deepEqual(await errors([{ source: 'kautian', id: '811', accents: null }]), ['otherAccents: when present, a non-empty array of { source: "kautian", id, accents }']);
+  assert.deepEqual(await errors([other('811', ['臺中偏漳腔', '宜蘭偏漳腔'])]), ["otherAccents.accents: distinct, in the dictionary's order"]);
 });
 
 test('checkShard accepts the importer’s lines', async () => {
@@ -124,7 +170,7 @@ test('checkShard: wrong shard, order, forged headword, unknown source, foreign a
   assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'kautian', id: 'javascript:x' }] })}\n`)).errors, [`${at}: sources: each must be { source, id } with an id of its source's shape`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'stti', id: '1-1' }, { source: 'kautian', id: '49' }] })}\n`)).errors, [`${at}: sources: distinct, in the order kautian, taigitv, stti`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, accents: ['臺北偏泉腔', '鹿港偏泉腔'] })}\n`)).errors, [`${at}: accents: distinct, in the dictionary's order`]);
-  assert.deepEqual((await checkShard(own, `${JSON.stringify({ hanji: '八', key })}\n`)).errors, [`${at}: line: fields must be key, hanji, tl, headword, sources, accents in that order`]);
+  assert.deepEqual((await checkShard(own, `${JSON.stringify({ hanji: '八', key })}\n`)).errors, [`${at}: line: fields must be key, hanji, tl, headword, sources, accents in that order (then otherAccents)`]);
   assert.deepEqual((await checkShard(own, `${line({ headword }).replace('{', '{ ')}\n`)).errors, [`${at}: line: not in canonical form`]);
   assert.match((await checkShard(own, `${line({ headword, accents: ['其他'] })}\n`)).errors[0], /accents: only/);
   assert.deepEqual((await checkShard(own, `${line({ headword, tl: 'peh' })}\n`)).errors, [`${at}: key: must be the entry key of hanji and tl`]);

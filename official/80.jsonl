@@ -138,7 +138,7 @@
 {"key":"80d183aa86efdfef","hanji":"西洋人","tl":"Se-iûnn-lâng","headword":"0de68b9d8428e81d","sources":[{"source":"kautian","id":"2843"}],"accents":[]}
 {"key":"80d3a055ff66610d","hanji":"雞鵤仔車","tl":"kue-kak-á-tshia","headword":"7f5a6b6e32d27569","sources":[{"source":"kautian","id":"12685"}],"accents":[]}
 {"key":"80d3ea9663319eaa","hanji":"滿員","tl":"buán-uân","headword":"9f947c7c9ca9de55","sources":[{"source":"kautian","id":"20048"}],"accents":[]}
-{"key":"80d67127a0240fa4","hanji":"謝","tl":"tsiā","headword":"17ada0ad7bb0d4ec","sources":[{"source":"kautian","id":"17179"}],"accents":["三峽偏泉腔","臺南混合腔","高雄混合腔"]}
+{"key":"80d67127a0240fa4","hanji":"謝","tl":"tsiā","headword":"17ada0ad7bb0d4ec","sources":[{"source":"kautian","id":"17179"}],"accents":["三峽偏泉腔","臺南混合腔","高雄混合腔"],"otherAccents":[{"source":"kautian","id":"12370","accents":["三峽偏泉腔","臺南混合腔","高雄混合腔"]}]}
 {"key":"80d6737ab8ea79aa","hanji":"播送","tl":"pòo-sàng","headword":"6ced7fa4a7ee6c17","sources":[{"source":"kautian","id":"11129"}],"accents":[]}
 {"key":"80d74aad183c6f4a","hanji":"懷念","tl":"huâi-liām","headword":"7246678fef42fb2c","sources":[{"source":"kautian","id":"12780"}],"accents":[]}
 {"key":"80dbf54ba1fb9cc5","hanji":"禮堂","tl":"lé-tn̂g","headword":"55b0053085fb53de","sources":[{"source":"kautian","id":"12535"}],"accents":[]}

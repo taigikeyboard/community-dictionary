@@ -171,11 +171,15 @@ const byRank = (a, b) =>
   SOURCE_ORDER.indexOf(a.source) - SOURCE_ORDER.indexOf(b.source)
   || (a.sheet ?? 0) - (b.sheet ?? 0)
   || ids.compare(a.id, b.id);
+// one upstream word: a source and its ID
+const sameWord = (a, b) => a.source === b.source && a.id === b.id;
 
 // Candidates → { readings (snapshot lines, sorted by key), dropped [{ source, id, hanji, tl, reason }] }.
 // Readings with one key merge: the best-ranked candidate (source priority, then 詞目 sheet before
-// 又唸作 before 語音差異, then the lowest ID) gives the spelling and headword; accents and sources are
-// unions.
+// 又唸作 before 語音差異, then the lowest ID) gives the spelling and headword; sources are a union.
+// `accents` are those its own headword's 語音差異 lists for it; a 語音差異 reading of another 詞目
+// that is spelled the same keeps its accents apart in `otherAccents` [{ source, id, accents }], so
+// they show on that 詞目's card, not on this one (毛 811 宜蘭 moo is not 毛 14664 moo).
 export async function mergeReadings(candidates) {
   const checked = candidates.map((candidate) => ({ candidate, issues: readingIssues(candidate) }));
   const dropped = checked.filter((c) => c.issues.length > 0).map(({ candidate, issues }) => ({ ...candidate, reason: issues.map(issueText).join('; ') }));
@@ -187,8 +191,15 @@ export async function mergeReadings(candidates) {
     const [best] = group;
     const sources = [];
     for (const { source, id } of group) if (!sources.some((s) => s.source === source)) sources.push({ source, id });
-    const accents = OFFICIAL_ACCENTS.filter((a) => group.some((c) => c.accents.includes(a)));
-    return { key, hanji: best.hanji, tl: best.tl, headword: await officialHeadword(best.source, best.id), sources, accents };
+    const accentsOf = (owner) => OFFICIAL_ACCENTS.filter((a) => group.some((c) => sameWord(c, owner) && c.accents.includes(a)));
+    const otherAccents = [];
+    for (const c of group) {
+      if (c.accents.length > 0 && !sameWord(c, best) && !otherAccents.some((o) => sameWord(o, c))) {
+        otherAccents.push({ source: c.source, id: c.id, accents: accentsOf(c) });
+      }
+    }
+    const reading = { key, hanji: best.hanji, tl: best.tl, headword: await officialHeadword(best.source, best.id), sources, accents: accentsOf(best) };
+    return otherAccents.length > 0 ? { ...reading, otherAccents } : reading;
   }));
   readings.sort((a, b) => (a.key < b.key ? -1 : 1));
   return { readings, dropped };
