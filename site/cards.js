@@ -1,10 +1,10 @@
-import { ACCENT_OTHER, credit, fromItaigi } from '../lib/entry.js';
+import { credit, fromItaigi } from '../lib/entry.js';
 import { currentUser } from './account.js';
 import { REPO_URL } from './config.js';
 import { loadRows } from './data.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { addReadingRoute, attestRoute, editRoute, headwordGroups, officialSources, rowTags, wordLabel, wordRoute, wordsSpelled, wordTitle } from './logic.js';
+import { addReadingRoute, attestRoute, editRoute, headwordGroups, officialSources, rowAccents, rowTags, wordLabel, wordRoute, wordsSpelled, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
 import { listJoin, t } from './strings.js';
 import { contributorLinks, readings, tagLink, tlSpan } from './word-parts.js';
@@ -114,10 +114,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null }) {
   const target = own ?? attestations[0] ?? null;
   const pick = (field) => unique(attestations.map((a) => a[field]));
   const tags = rowTags(row);
-  const accents = unique([
-    ...(row.official?.accents ?? []),
-    ...attestations.flatMap((a) => a.accents.map((accent) => (accent === ACCENT_OTHER && a.place ? a.place : accent))),
-  ]);
+  const accents = rowAccents(row);
   const details = [
     [t('field.accents'), listJoin(accents)],
     [t('field.meaning'), pick('meaning').join('\n')],

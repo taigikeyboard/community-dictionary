@@ -16,8 +16,9 @@ import { buildStats } from './stats.js';
 // branch too, so 修改 works on anyone's word. Nothing leaves this machine; restarting forgets
 // every submission. Run after a build: `make preview-mock`.
 
-const PORT = 8787;
-const SITE = 'http://127.0.0.1:8000';
+// MOCK_PORT / SITE_PORT let a second checkout (a git worktree) preview beside the first
+const PORT = Number(process.env.MOCK_PORT ?? 8787);
+const SITE = `http://127.0.0.1:${process.env.SITE_PORT ?? 8000}`;
 const USER = { id: 1000001, login: 'tester' };
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
 

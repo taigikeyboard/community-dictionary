@@ -28,9 +28,10 @@ import { backButton, hero, pageTitle, view } from './page.js';
 import { matchesPopover } from './search-box.js';
 import { listJoin, sentenceJoin, t, tParts } from './strings.js';
 
-// The 提交新詞 page and its variants, one form: 修改 (one entry, anyone's), 我遮嘛按呢講 (an
-// attestation of a collected reading: accents, 這个講法 and 說明 only) and 加一个讀音 (new readings
-// joining a headword); its checks, sending it to the Worker, and the page after it is sent.
+// The 提交 choice (腔口差 or 新詞, roadmap § Two submission forms), the 新詞 form and its variants:
+// 修改 (one entry, anyone's) and 我遮嘛按呢講 (an attestation of a collected reading: accents, 這个講法
+// and 說明 only); its checks, sending it to the Worker, and the page after it is sent. The 腔口差
+// form and 加一个讀音 are in accent-page.js.
 
 // a word row of the form lists only the closest few words already collected
 const WORD_ROW_LIMIT = 5;
@@ -38,7 +39,7 @@ const WORD_ROW_LIMIT = 5;
 // The tips above the form, numbered: one list item per tip, the first with a sign-up link, the last
 // with the 大批提交 issue form (.github/ISSUE_TEMPLATE/batch.yml, imported with
 // scripts/import-batch.js) and the CSV template.
-const submitTips = () => {
+export const submitTips = () => {
   const signUp = h('a', { href: 'https://github.com/signup', target: '_blank', rel: 'noopener' }, t('submit.signUp'));
   const issue = h('a', { href: `${REPO_URL}/issues/new?template=batch.yml`, target: '_blank', rel: 'noopener' }, t('submit.batchIssue'));
   const template = h('a', { href: 'batch-template.csv', download: '' }, t('submit.batchTemplate'));
@@ -99,42 +100,58 @@ function headwordField(rows, row) {
   return { element, choice };
 }
 
-// `edit`: { path, entry, key, isOwner, rows } of the entry being edited; `attest`: the row
-// 我遮嘛按呢講 attests; `add`: a row of the headword 加一个讀音 adds to; none of them: the 提交新詞
-// form.
-export function renderSubmit({ edit = null, attest = null, add = null } = {}) {
-  const draft = edit ? entryDraft(edit.entry) : takeDraft(location.hash);
-  // the reading whose headword the submission joins (我遮嘛按呢講 joins its own): its official
-  // reading, else its earliest attestation (roadmap § Headwords)
-  const joinRow = attest ?? add;
-  const joinPath = joinRow ? joinTarget(joinRow) : null;
-  const notice = h('p', { class: 'form-notice', role: 'status', hidden: true });
-  const say = (text) => {
-    notice.textContent = text;
-    notice.hidden = false;
-  };
-  // the signed-out label (「登入 GitHub 提交」) while signed out, 「提交」 once signed in; a hidden copy of the longer label,
-  // stacked in the same grid cell, holds the button at that width so it never changes size when
-  // the session loads or the contributor signs out.
+// The form's send button: the signed-out label (「登入 GitHub 提交」) while signed out, 「提交」 once
+// signed in (`edit`: 修改's label throughout); a hidden copy of the longer label, stacked in the same
+// grid cell, holds the button at that width so it never changes size when the session loads or the
+// contributor signs out. → { button, showLabel(user) }.
+export function submitButton({ edit = false } = {}) {
   const signedOutLabel = edit ? t('edit.button') : t('submit.signedOut');
   const submitLabel = h('span');
   const showLabel = (user) => {
     submitLabel.textContent = edit ? t('edit.button') : user ? t('submit.button') : signedOutLabel;
   };
-  const submit = h(
+  const button = h(
     'button',
     { class: 'button button-steady', type: 'submit' },
     h('span', { class: 'button-sizer', 'aria-hidden': 'true' }, signedOutLabel),
     submitLabel,
   );
+  showLabel(null);
+  return { button, showLabel };
+}
+
+// #/submit: 腔口差 or 新詞, one link each with a line on what it is for.
+export function renderSubmitChoice() {
+  const title = t('submit.choose');
+  document.title = pageTitle(title);
+  const choice = (href, name, hint) => h('a', { class: 'submit-choice', href }, h('strong', {}, name), h('span', {}, hint));
+  view.replaceChildren(
+    backButton(),
+    hero(title),
+    h('nav', { class: 'submit-choices', 'aria-label': title }, choice('#/submit/accent', t('accent.title'), t('accent.hint')), choice('#/submit/word', t('submit.title'), t('submit.hint'))),
+  );
+}
+
+// `edit`: { path, entry, key, isOwner, rows } of the entry being edited; `attest`: the row
+// 我遮嘛按呢講 attests; neither: the 新詞 form.
+export function renderSubmit({ edit = null, attest = null } = {}) {
+  const draft = edit ? entryDraft(edit.entry) : takeDraft(location.hash);
+  // 我遮嘛按呢講 joins its reading's headword: its official reading, else its earliest attestation
+  // (roadmap § Headwords)
+  const joinPath = attest ? joinTarget(attest) : null;
+  const notice = h('p', { class: 'form-notice', role: 'status', hidden: true });
+  const say = (text) => {
+    notice.textContent = text;
+    notice.hidden = false;
+  };
+  const { button: submit, showLabel } = submitButton({ edit: Boolean(edit) });
   const session = currentUser();
   session.then(showLabel);
 
-  showLabel(null);
-  // the 修改 form holds its one word; 加一个讀音 starts with the headword's Hanji
+  // the 修改 form holds its one word
   const words = pairList(edit ? { ...WORD_LIST, max: 1 } : WORD_LIST, {
     onDropped: (dropped) => say(t('form.tooManyWords', { max: MAX_WORDS, dropped })),
-    initial: draft?.words?.length ? draft.words : add ? [{ hanji: add.hanji, tl: '' }] : [],
+    initial: draft?.words ?? [],
   });
   const headword = edit?.rows ? (() => {
     const row = edit.rows.find((r) => r.key === edit.key);
@@ -243,36 +260,40 @@ export function renderSubmit({ edit = null, attest = null, add = null } = {}) {
     };
     if (!signedIn) return goSignIn();
 
-    submit.disabled = true;
-    say(t('submit.sending'));
-    try {
-      const pairs = entries.map(({ entry }) => ({ hanji: entry.hanji, tl: entry.tl }));
-      const body = edit
-        ? { ...shared, ...pairs[0], path: edit.path, ...headword?.choice() }
-        : { ...shared, words: pairs, ...(joinPath && { join: joinPath }) };
-      const pullRequest = await submitWords(body);
-      renderSubmitted(pullRequest);
-    } catch (err) {
-      // the session ran out (24 hours) between loading the form and pressing 提交
-      if (err instanceof WorkerError && err.status === 401) return goSignIn();
-      const labelOf = (key) => wordLabel(entries.find((e) => e.key === key)?.entry ?? { hanji: key, tl: '' });
-      say(submitErrorText(err, labelOf));
-    } finally {
-      submit.disabled = false;
-    }
+    const pairs = entries.map(({ entry }) => ({ hanji: entry.hanji, tl: entry.tl }));
+    const body = edit
+      ? { ...shared, ...pairs[0], path: edit.path, ...headword?.choice() }
+      : { ...shared, words: pairs, ...(joinPath && { join: joinPath }) };
+    await sendSubmission({ submit, say, body, entries, goSignIn });
   });
 
-  const title = t(edit ? 'edit.title' : attest ? 'card.attest' : add ? 'card.addReading' : 'submit.title');
-  // 我遮嘛按呢講 names its reading under the title, 加一个讀音 the headword it joins
-  const lead = attest ? wordLabel(attest) : add ? t('add.lead', { word: wordLabel(add) }) : null;
+  const title = t(edit ? 'edit.title' : attest ? 'card.attest' : 'submit.title');
+  // 我遮嘛按呢講 names its reading under the title
+  const lead = attest ? wordLabel(attest) : null;
   document.title = pageTitle(title);
   view.replaceChildren(...[backButton(), hero(title, lead), edit || attest ? null : submitTips(), form].filter(Boolean));
 }
 
-// 我遮嘛按呢講 and 加一个讀音 for the reading `key` (the join goes by the row, logic.js joinTarget):
-// signed in or not, as 提交新詞 (the button asks for a sign-in).
-function renderReadingForm(kind, key) {
-  const title = t(kind === 'attest' ? 'card.attest' : 'card.addReading');
+// Sends a checked form's `body` to the Worker and shows the pull request; `entries` (checkBatch's)
+// name the words in an error line; a run-out session (24 hours since sign-in) signs in again.
+export async function sendSubmission({ submit, say, body, entries, goSignIn }) {
+  submit.disabled = true;
+  say(t('submit.sending'));
+  try {
+    renderSubmitted(await submitWords(body));
+  } catch (err) {
+    if (err instanceof WorkerError && err.status === 401) return goSignIn();
+    const labelOf = (key) => wordLabel(entries.find((e) => e.key === key)?.entry ?? { hanji: key, tl: '' });
+    say(submitErrorText(err, labelOf));
+  } finally {
+    submit.disabled = false;
+  }
+}
+
+// A form page for the reading `key` (我遮嘛按呢講, 加一个讀音): titled `titleKey` while the words load,
+// then `render(row, rows)`; signed in or not (the form's button asks for a sign-in).
+export function readingPage(titleKey, key, render) {
+  const title = t(titleKey);
   document.title = pageTitle(title);
   const body = h('p', { class: 'empty' }, t('data.loading'));
   view.replaceChildren(backButton(), hero(title), body);
@@ -281,15 +302,16 @@ function renderReadingForm(kind, key) {
       if (!body.isConnected) return;
       const row = rows.find((r) => r.key === key);
       if (!row) return body.replaceWith(h('p', { class: 'empty' }, t('edit.notFound')));
-      renderSubmit({ [kind]: row });
+      render(row, rows);
     })
     .catch(() => body.isConnected && body.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
 }
-export const renderAttest = (key) => renderReadingForm('attest', key);
-export const renderAddReading = (key) => renderReadingForm('add', key);
+
+// 我遮嘛按呢講 for the reading `key` (the join goes by the row, logic.js joinTarget).
+export const renderAttest = (key) => readingPage('card.attest', key, (row) => renderSubmit({ attest: row }));
 
 // After a submission: the pull request the Worker opened, where the maintainer reviews the words.
-function renderSubmitted(pullRequest) {
+export function renderSubmitted(pullRequest) {
   // only a GitHub page is linked, whatever the reply held
   const url = /^https:\/\/github\.com\//.test(pullRequest?.url) ? pullRequest.url : null;
   view.replaceChildren(

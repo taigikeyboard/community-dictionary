@@ -93,15 +93,18 @@ function addPill(label, { id = null, describedBy = null, maxlength }, { start = 
 // 腔口: one pill per accent, full names as lib/entry.js lists them, then a ＋ like the tags'. What
 // is typed under ＋ (any words, not only a place name) becomes one more pill before ＋, already
 // ticked. That pill is the accent 其他 with the text in `place` (lib/entry.js allows one), so typing
-// again replaces its text; unticking it leaves `place` out.
-export function accentGroup({ accents = [], place = '' } = {}) {
+// again replaces its text; unticking it leaves `place` out. `suffix` names one reading's pills
+// apart (`accents-2`, `place-2`, the 腔口差 form's rows) so FormData keeps rows apart; `describedBy`
+// is the error line the ＋ input points at. Returns the pills row.
+export function accentPills({ accents = [], place = '' } = {}, { suffix = '', describedBy = 'e-place' } = {}) {
+  const accentsName = `accents${suffix}`;
   // the 其他 pill, made on the first text typed; its hidden `place` is disabled (left out of the
   // form data) while the pill is unticked
   let other = null;
   const setOther = (text, checked) => {
     if (!other) {
-      other = pill('accents', ACCENT_OTHER, '');
-      const value = h('input', { type: 'hidden', name: 'place' });
+      other = pill(accentsName, ACCENT_OTHER, '');
+      const value = h('input', { type: 'hidden', name: `place${suffix}` });
       other.append(value);
       const box = other.querySelector('input[type="checkbox"]');
       box.addEventListener('change', () => {
@@ -116,15 +119,71 @@ export function accentGroup({ accents = [], place = '' } = {}) {
   };
   const slot = addPill(
     t('field.place'),
-    { id: 'f-place', describedBy: 'e-place', maxlength: LIMITS.place },
+    { id: `f-place${suffix}`, describedBy, maxlength: LIMITS.place },
     {
       start: () => other?.querySelector('input[type="hidden"]').value ?? '',
       commit: (text) => text !== '' && setOther(text, true),
     },
   );
-  const pills = h('div', { class: 'pills' }, ACCENTS.filter((a) => a !== ACCENT_OTHER).map((a) => pill('accents', a, a, { checked: accents.includes(a) })), slot);
+  const pills = h('div', { class: 'pills' }, ACCENTS.filter((a) => a !== ACCENT_OTHER).map((a) => pill(accentsName, a, a, { checked: accents.includes(a) })), slot);
   if (place !== '') setOther(place, accents.includes(ACCENT_OTHER));
-  return choiceGroup('accents', t('field.accents'), h('div', {}, pills, errorSlot('place')));
+  return pills;
+}
+
+// 腔口 as one field of the form, shared by every word.
+export const accentGroup = (values = {}) => choiceGroup('accents', t('field.accents'), h('div', {}, accentPills(values), errorSlot('place')));
+
+let nextReadingId = 0;
+
+// The 腔口差 form's readings (roadmap § Two submission forms): one row each = Tâi-lô + its own
+// accent pills + a remove button, then 加一个讀音 below the list (up to `max`). Each row has its own
+// error line. `initial`: [{ tl, accents, place }]. Returns { element, rows(), values(form) }: the row
+// elements and their [{ tl, accents, place }], both in row order (blank rows included).
+export function readingList({ max, initial = [] }) {
+  const list = h('div', { class: 'readings' });
+  const addButton = h('button', { class: 'text-button reading-add', type: 'button' }, icon('plus'), t('card.addReading'));
+  const refresh = () => {
+    addButton.hidden = list.children.length >= max;
+    for (const row of list.children) row.querySelector('.icon-button').hidden = list.children.length === 1;
+  };
+  const newRow = ({ tl = '', accents = [], place = '' } = {}) => {
+    const n = nextReadingId++;
+    const errorId = `e-reading-${n}`;
+    const remove = h('button', { class: 'icon-button', type: 'button', 'aria-label': t('form.removeReading'), title: t('form.remove') }, icon('close', 'icon icon-remove'));
+    const tlInput = h('input', { type: 'text', name: `tl-${n}`, class: 'romanized', spellcheck: 'false', autocapitalize: 'off', 'aria-label': t('field.tl'), placeholder: t('field.tl'), 'aria-describedby': errorId, value: tl });
+    const row = h(
+      'div',
+      { class: 'reading', 'data-reading': String(n) },
+      h('div', { class: 'reading-head' }, tlInput, remove),
+      accentPills({ accents, place }, { suffix: `-${n}`, describedBy: errorId }),
+      h('div', { class: 'error', id: errorId, hidden: true }),
+    );
+    remove.addEventListener('click', () => {
+      const next = row.nextElementSibling ?? row.previousElementSibling;
+      row.remove();
+      refresh();
+      next?.querySelector('input').focus();
+    });
+    // Enter in Tâi-lô never submits the form
+    tlInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !imeKey(event)) event.preventDefault();
+    });
+    return row;
+  };
+  addButton.addEventListener('click', () => {
+    const row = newRow();
+    list.append(row);
+    refresh();
+    row.querySelector('input').focus();
+  });
+  for (const reading of initial.length > 0 ? initial : [{}]) list.append(newRow(reading));
+  refresh();
+  const rows = () => [...list.children];
+  const values = (form) => {
+    const data = new FormData(form);
+    return rows().map(({ dataset: { reading: n } }) => ({ tl: data.get(`tl-${n}`) ?? '', accents: data.getAll(`accents-${n}`), place: data.get(`place-${n}`) ?? '' }));
+  };
+  return { element: h('div', {}, list, addButton), rows, values };
 }
 
 // 這个講法: 聽人講過 / 家己創 ê as two pills, at most one ticked (ticking one unticks the other, a
@@ -336,17 +395,23 @@ export function showErrors(form, rowElements, exampleRows, errors) {
       const el = rowEl.querySelector('.error');
       el.textContent = el.textContent ? `${el.textContent}；${text}` : text;
       el.hidden = false;
-      rowEl.querySelector(`[name="${name}"]`).setAttribute('aria-invalid', 'true');
+      // a reading's inputs are named per row (tl-3); a field with no text input there (a reading's
+      // accents) marks nothing
+      rowEl.querySelector(`input[type="text"][name="${name}"], input[type="text"][name^="${name}-"]`)?.setAttribute('aria-invalid', 'true');
     }
   }
 }
 
 // The form's words and fields, kept in sessionStorage across the GitHub sign-in round trip, one key
-// per page (`hash`): 提交新詞, 我遮嘛按呢講 and 加一个讀音 never take each other's.
+// per page (`hash`): 新詞, 腔口差, 加一个讀音 and 我遮嘛按呢講 never take each other's.
 const draftKey = (hash) => `submit-draft:${hash}`;
 
+// `draft` in the shape takeDraft reads: words [{ hanji, tl }, and on the 腔口差 form accents, place],
+// plus the form's other fields.
+export const storeDraft = (hash, draft) => sessionStorage.setItem(draftKey(hash), JSON.stringify(draft));
+
 export function saveDraft(form, wordList, exampleList, hash) {
-  sessionStorage.setItem(draftKey(hash), JSON.stringify({ words: filledPairs(wordList), ...readShared(form, exampleList) }));
+  storeDraft(hash, { words: filledPairs(wordList), ...readShared(form, exampleList) });
 }
 
 // The draft saved on page `hash`, once (it is removed as it is read); null when there is none or it
@@ -358,7 +423,11 @@ export function takeDraft(hash) {
     const draft = JSON.parse(text);
     const strings = (list) => Array.isArray(list) && list.every((v) => typeof v === 'string');
     const pairs = (list) => Array.isArray(list) && list.every((p) => typeof p?.hanji === 'string' && typeof p?.tl === 'string');
-    if (!draft || !pairs(draft.words) || !pairs(draft.examples) || !strings(draft.accents) || !strings(draft.tags)) return null;
+    // a 腔口差 reading's own accents and place, when it has them
+    const ownAccents = (list) => list.every((w) => (w.accents === undefined || strings(w.accents)) && (w.place === undefined || typeof w.place === 'string'));
+    // the 腔口差 form's draft has no examples, accents or tags of its own
+    const optional = (value, check) => value === undefined || check(value);
+    if (!draft || !pairs(draft.words) || !ownAccents(draft.words) || !optional(draft.examples, pairs) || !optional(draft.accents, strings) || !optional(draft.tags, strings)) return null;
     return draft;
   } catch {
     return null;

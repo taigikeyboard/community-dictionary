@@ -125,6 +125,36 @@ test('checkBatch: per-row errors, shared errors once, blank rows skipped, repeat
   assert.deepEqual(blank.errors, [{ field: 'tl', row: 0, text: '請填寫資料' }]);
 });
 
+test('checkBatch with 腔口差 readings: Hanji shared, each reading its own accents and errors', async () => {
+  const shared = { hanji: '水', note: '' };
+  const { entries, errors } = await checkBatch(shared, [
+    { tl: 'tsuí', accents: ['宜蘭偏漳腔'], place: '' },
+    { tl: '', accents: [], place: '' },
+    { tl: 'tsí', accents: ['其他'], place: '' },
+    { tl: 'sí', accents: ['其他'], place: '鹿港' },
+    { tl: 'tsuí', accents: ['臺南混合腔'], place: '' },
+  ]);
+  // trace: row 1 blank (no Tâi-lô, accent, place) → skipped, numbering kept; row 2 其他 without a
+  // place → place required on its row (lib/entry.js); row 4 repeats row 0's pair
+  assert.deepEqual(errors, [
+    { field: 'place', row: 2, text: '請填寫資料' },
+    { field: 'tl', row: 4, text: '佮第 1 个詞仝款' },
+  ]);
+  assert.deepEqual(entries.map((e) => [e.row, e.entry.hanji, e.entry.accents, e.entry.place]), [
+    [0, '水', ['宜蘭偏漳腔'], ''],
+    [3, '水', ['其他'], '鹿港'],
+  ]);
+  // an accent ticked with no Tâi-lô is not blank; a shared Hanji error is reported once, with no row
+  const bad = await checkBatch({ hanji: '' }, [
+    { tl: '', accents: ['宜蘭偏漳腔'], place: '' },
+    { tl: 'suí', accents: [], place: '' },
+  ]);
+  assert.deepEqual(bad.errors, [
+    { field: 'hanji', text: '漢字、日語：有袂當用 ê 特殊字元' },
+    { field: 'tl', row: 0, text: '請填寫資料' },
+  ]);
+});
+
 test('one word list: search order (exact, prefix, rest) and the card-page lookups', () => {
   const itaigi = (key, hanji, tl, tags, names) => ({
     key, hanji, tl, attestations: [{ ...accentEntry(), hanji: undefined, tl: undefined, tags, contributor: 'taigikeyboard', contributor_id: 241070258, itaigi_contributors: names }],
@@ -202,7 +232,11 @@ test('a display name credits the word; the login page still lists it', () => {
 });
 
 test('routes: tag and word pages round-trip, anything else is the homepage', () => {
-  assert.deepEqual(parseRoute('#/submit'), { page: 'submit' });
+  // #/submit offers the two forms (roadmap § Two submission forms)
+  assert.deepEqual(parseRoute('#/submit'), { page: 'submit', form: null });
+  assert.deepEqual(parseRoute('#/submit/word'), { page: 'submit', form: 'word' });
+  assert.deepEqual(parseRoute('#/submit/accent'), { page: 'submit', form: 'accent' });
+  assert.deepEqual(parseRoute('#/submit/other'), { page: 'home' });
   assert.deepEqual(parseRoute('#/search'), { page: 'search' });
   assert.deepEqual(parseRoute('#/mine'), { page: 'mine' });
   assert.deepEqual(parseRoute(editRoute('octocat', KEY)), { page: 'edit', login: 'octocat', key: KEY });

@@ -798,8 +798,9 @@ round trip. `#/attest/<key>` (我遮嘛按呢講) unchanged. Drafts stay keyed b
 
 **腔口差 form** (`#/submit/accent`, `#/add/<key>`):
 
-1. 詞目 — on `#/submit/accent`, a search over the loaded rows by Hanji or Tâi-lô (`searchRows`, as
-   修改's 仝一个詞目 box in `headwordField`); picking a reading goes to `#/add/<its key>`. Not found →
+1. 詞目 — on `#/submit/accent`, a search over the loaded rows by Hanji or Tâi-lô (`searchRows`), one
+   match per headword in a popover floating under the box (no layout shift); picking a reading saves
+   what is typed as the target page's draft and goes to `#/add/<its key>`. Not found →
    the contributor types the Hanji; the readings found a new headword together. On `#/add/<key>` the
    lead names the headword and its readings are listed as plain text with their accents (no link:
    leaving the form drops typed rows, `site/search-box.js:16-18`).
@@ -808,9 +809,10 @@ round trip. `#/attest/<key>` (我遮嘛按呢講) unchanged. Drafts stay keyed b
    rows apart; errors on the row's own line. At least one accent per row (maintainer 2026-12-02):
    a `checkBatch` option, site only — the Worker and CI keep accepting an entry without accents (D3).
    Hanji is one field for all rows, prefilled from the chosen headword and editable.
-3. Without a chosen headword, a typed pair that already exists is refused on its row (its row follows
-   its earliest attestation's or the official headword, `scripts/compile.js:34,72`, so it would not
-   join the new one): the contributor searches for it in 詞目 instead.
+3. A typed pair that already exists is refused on its row, on `#/add/<key>` too (its row follows its
+   earliest attestation's or the official headword, `scripts/compile.js:34,72`, so it would not join
+   this one): the row says to press 我遮嘛按呢講 on its card. The old 加一个讀音 let a pair others hold
+   through after one confirmation (`form.attestedAdvice`); that attestation never moved headword.
 4. Shared: 這个講法 (provenance), 說明. No 解說 / 例句 / 標籤 — they belong to the headword.
 
 **新詞 form** (`#/submit/word`): today's 提交新詞 form unchanged in fields; 腔口 stays optional
@@ -828,16 +830,16 @@ Worker first**, then push the site.
 
 | Phase | Commit | Scope | Status |
 |---|---|---|---|
-| F0 | `docs` | This section; D3 note | In progress |
-| F1 | `feat(worker)` | per-word `accents` + `place` pair, `sameHeadword` + commit note; `test/worker.test.js` | Pending |
-| F2 | `feat(site)` | chooser `#/submit`, `#/submit/accent` + `#/add`, `#/submit/word`; reading list with per-row accent pills; `checkBatch` per-row accent errors + required-accent option; draft adds per-word `accents` / `place`; existing-pair refusal; strings nan/ja/en (labels checked with `scripts/check-hanji.js`); comments made true (`site/app.js:82-84`, `site/logic.js:281`, `site/submit-page.js:31-33,102-104`, `site/form.js:344-345`, `worker/src/submit.js:92`); `test/site.test.js` | Pending |
+| F0 | `docs` | This section; D3 note | Done 88021235 |
+| F1 | `feat(worker)` | per-word `accents` + `place` pair, `sameHeadword` + commit note; `test/worker.test.js` | Done b96be833 (not deployed) |
+| F2 | `feat(site)` | chooser `#/submit`, `#/submit/accent` + `#/add`, `#/submit/word`; reading list with per-row accent pills; `checkBatch` per-row accent errors + required-accent option; draft adds per-word `accents` / `place`; existing-pair refusal; strings nan/ja/en (labels checked with `scripts/check-hanji.js`); comments made true (`site/app.js:82-84`, `site/logic.js:281`, `site/submit-page.js:31-33,102-104`, `site/form.js:344-345`, `worker/src/submit.js:92`); `test/site.test.js`; `scripts/mock-worker.js` ports from `MOCK_PORT` / `SITE_PORT` (a worktree previews beside the main checkout) | Code done, post-impl review + /simplify folded in (shared `readingPage`, `sendSubmission`, `matchesPopover` `href`; `checkBatch` row errors = fields the word carries) |
 
 ### Best practices alignment
 
 No mainstream reference covers splitting a dictionary submission form by contribution kind; the
 choice follows the maintainer. Rules: `planning.md` § Grounded in actual code (table above),
 `code-review-rules.md` §5 (callers: `site/submit-page.js`, `site/form.js`, `site/logic.js`
-`parseRoute` / `checkBatch`, `worker/src/submit.js`, tests; `scripts/mock-worker.js` runs the real Worker, no change).
+`parseRoute` / `checkBatch`, `worker/src/submit.js`, tests; `scripts/mock-worker.js` runs the real Worker, only its ports change).
 
 Deliberately not adopted:
 

@@ -1,3 +1,4 @@
+import { renderAccentForm, renderAddReading } from './accent-page.js';
 import { currentUser, signOut } from './account.js';
 import { cardList, closeWordTip, openWordTip } from './cards.js';
 import { discussionSection } from './discussion.js';
@@ -12,7 +13,7 @@ import { initSettings } from './settings.js';
 import { initSidebar } from './sidebar.js';
 import { storySections } from './story.js';
 import { HTML_LANG, language, setLanguage, t, tagLabel } from './strings.js';
-import { renderAddReading, renderAttest, renderSubmit } from './submit-page.js';
+import { renderAttest, renderSubmit, renderSubmitChoice } from './submit-page.js';
 import { tagMap } from './tag-map.js';
 import { TAGS } from './tags.js';
 import { tagLink } from './word-parts.js';
@@ -80,13 +81,15 @@ const renderWord = (hanji, tl) =>
   renderCards(wordTitle({ hanji, tl }), null, (rows) => wordsSpelled(rows, hanji, tl), { headword: false });
 
 // Hash routes (logic.js parseRoute): the homepage at #/ and any unknown hash, the 揣詞 page at
-// #/search, the form at #/submit, 我貢獻 ê 詞 at #/mine, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, cards at #/tag/<name>, #/contributor/<name> and
+// #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, cards at #/tag/<name>, #/contributor/<name> and
 // #/word/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
 function route() {
   const target = parseRoute(location.hash);
   // the homepage widens the column for the bubble map (styles.css main[data-page="home"])
   view.dataset.page = target.page;
-  if (target.page === 'submit') renderSubmit();
+  if (target.page === 'submit' && target.form === 'word') renderSubmit();
+  else if (target.page === 'submit' && target.form === 'accent') renderAccentForm();
+  else if (target.page === 'submit') renderSubmitChoice();
   else if (target.page === 'search') renderSearch();
   else if (target.page === 'mine') renderMine();
   else if (target.page === 'questions') renderQuestions(target.ask);

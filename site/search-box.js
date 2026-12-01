@@ -13,11 +13,12 @@ import { readings, tlSpan } from './word-parts.js';
 // few).
 const SEARCH_LIMIT = 200;
 
-// One result row: Hanji, Tâi-lô and the readings. In the search box it links to the word's cards;
-// under a word row of the form it does not, since leaving would drop what was typed.
-function resultItem(row, { exact = false, linked = false } = {}) {
+// One result row: Hanji, Tâi-lô and the readings, linked to `href(row)` when given (the search box:
+// the word's cards; the 腔口差 form's 詞目: its 加一个讀音 page); under a word row of the form it is
+// not linked, since leaving would drop what was typed.
+function resultItem(row, { exact = false, href = null } = {}) {
   const head = h('span', { class: 'result-head' }, h('span', { class: 'result-hanji' }, row.hanji), tlSpan(row), readings(row));
-  return h('li', { class: exact ? 'exact' : null }, linked ? h('a', { class: 'result-link', href: wordRoute(row.hanji, row.tl) }, head) : head);
+  return h('li', { class: exact ? 'exact' : null }, href ? h('a', { class: 'result-link', href: href(row) }, head) : head);
 }
 
 // One tag row of the search box: #label and the tag's Tâi-lô (site tags only), linked to its cards.
@@ -30,10 +31,10 @@ function tagItem(name) {
 // Popover of words already collected, under whatever field `locate` picks inside `root`:
 // locate(element) → { anchor, values() → { hanji, tl } } or null. It floats over the page, so
 // opening it never moves anything below, and it stays closed while nothing matches. Loads every
-// word on first use; the search box (`isSearch`) also lists matching tags above them and links
-// every row to its cards. A failed load is retried on the next keystroke. `onRender` runs after every update (rows replaced, opened or closed); the
+// word on first use; the search box (`isSearch`) also lists matching tags above them; `href(row)`
+// links each word row (resultItem). A failed load is retried on the next keystroke. `onRender` runs after every update (rows replaced, opened or closed); the
 // panel and its list are returned for the search box's keyboard control.
-export function matchesPopover(root, locate, limit, { isSearch = false, onRender = () => {} } = {}) {
+export function matchesPopover(root, locate, limit, { isSearch = false, href = null, onRender = () => {} } = {}) {
   const results = h('ul', { class: 'results' });
   const panel = h('section', { class: 'matches', hidden: true, 'aria-label': t(isSearch ? 'search.results' : 'search.existing') }, results);
 
@@ -49,7 +50,7 @@ export function matchesPopover(root, locate, limit, { isSearch = false, onRender
       if (panel.parentElement !== active.anchor) active.anchor.append(panel);
       results.replaceChildren(
         ...foundTags.map(tagItem),
-        ...found.map(({ row, exact }) => resultItem(row, { exact, linked: isSearch })),
+        ...found.map(({ row, exact }) => resultItem(row, { exact, href })),
       );
     }
     onRender();
@@ -157,6 +158,7 @@ export function searchBox() {
   let render = () => {};
   const { panel, results } = matchesPopover(box, () => ({ anchor: box, values: () => ({ hanji: input.value, tl: '' }) }), SEARCH_LIMIT, {
     isSearch: true,
+    href: (row) => wordRoute(row.hanji, row.tl),
     onRender: () => render(),
   });
   render = menuKeys(input, panel, results);

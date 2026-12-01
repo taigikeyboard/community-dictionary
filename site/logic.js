@@ -145,6 +145,15 @@ export function wordsByContributor(rows, name) {
 // A row's headword ID: search.json leaves it out when it is the row's own key (scripts/compile.js).
 export const headwordOf = (row) => row.headword ?? row.key;
 
+// A reading's accents as a card lists them: the official ones, then each attestation's, 其他 shown
+// as its place, once each.
+export const rowAccents = (row) => [
+  ...new Set([
+    ...(row.official?.accents ?? []),
+    ...row.attestations.flatMap((a) => a.accents.map((accent) => (accent === ACCENT_OTHER && a.place ? a.place : accent))),
+  ]),
+];
+
 // Every headword's readings, in search.json order, for one rows array (built once per array).
 const readingsIndex = new WeakMap();
 export function readingsByHeadword(rows) {
@@ -278,7 +287,8 @@ export function tagCircles(counts, width, height, { fill = 0.55, gap = 6, minRad
   return { box, circles };
 }
 
-// Hash routes: #/ the homepage, #/search the 揣詞 page, #/submit the form, #/tag/<name> a tag's cards, #/contributor/<name> a
+// Hash routes: #/ the homepage, #/search the 揣詞 page, #/submit the choice of forms (#/submit/word 新詞, #/submit/accent
+// 腔口差), #/tag/<name> a tag's cards, #/contributor/<name> a
 // contributor's cards, #/word/<hanji>/<tl> one word's cards. Parts are URI-encoded, so a "/" inside a reading never splits the route.
 export const tagRoute = (tag) => `#/tag/${encodeURIComponent(tag)}`;
 export const contributorRoute = (name) => `#/contributor/${encodeURIComponent(name)}`;
@@ -308,7 +318,9 @@ export const wordTitle = ({ hanji, tl }) => hanji || tl;
 
 // location.hash → { page, ... }; anything unknown or undecodable is the homepage.
 export function parseRoute(hash) {
-  if (hash === '#/submit') return { page: 'submit' };
+  if (hash === '#/submit') return { page: 'submit', form: null };
+  if (hash === '#/submit/word') return { page: 'submit', form: 'word' };
+  if (hash === '#/submit/accent') return { page: 'submit', form: 'accent' };
   if (hash === '#/search') return { page: 'search' };
   if (hash === '#/mine') return { page: 'mine' };
   if (/^#\/questions(\?|$)/.test(hash)) {
@@ -391,21 +403,24 @@ export function checkForm(values, identity = PLACEHOLDER_IDENTITY) {
   return prepareEntry(formToRaw(values, identity));
 }
 
-export const isBlankWord = (word) => word.hanji.trim() === '' && word.tl.trim() === '';
+// A word with every field it carries empty: { hanji, tl } on the 新詞 form, { tl, accents, place }
+// for a 腔口差 reading.
+export const isBlankWord = (word) => Object.values(word).every((value) => (Array.isArray(value) ? value.length === 0 : value.trim() === ''));
 
-// Shared form values plus [{ hanji, tl }] → { entries, errors }. Errors on hanji or tl carry the
-// word's row index; shared-field errors appear once. Blank extra rows are ignored; a pair
-// repeated within the batch is an error on the later row.
-export async function checkBatch(shared, words, identity = PLACEHOLDER_IDENTITY) {
+// Shared form values plus words → { entries, errors }. A word holds the fields that differ per row
+// ({ hanji, tl }, or a 腔口差 reading's { tl, accents, place } with Hanji shared); errors on a
+// word's own fields carry its row index, shared-field errors appear once. Blank extra rows are
+// ignored; a pair repeated within the batch is an error on the later row.
+export async function checkBatch(shared, words) {
   const entries = [];
   const errors = [];
   const firstRowOfKey = new Map();
   const filled = words.filter((word) => !isBlankWord(word));
   for (const [row, word] of words.entries()) {
     if (isBlankWord(word) && (filled.length > 0 || row > 0)) continue;
-    const { entry, issues } = checkForm({ ...shared, ...word }, identity);
+    const { entry, issues } = checkForm({ ...shared, ...word });
     for (const error of describeIssues(issues)) {
-      if (error.field === 'hanji' || error.field === 'tl') errors.push({ ...error, row });
+      if (error.field in word) errors.push({ ...error, row });
       else if (!errors.some((e) => e.field === error.field && e.example === error.example)) errors.push(error);
     }
     if (issues.length > 0) continue;
