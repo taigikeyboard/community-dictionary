@@ -12,7 +12,7 @@ export const HTML_LANG = Object.freeze({ nan: 'nan-Hant-TW', ja: 'ja', en: 'en' 
 export const STRINGS = Object.freeze({
   nan: {
     'site.title': '台語齒盤群眾辭典',
-    'nav.back': '頂一頁',
+    'nav.back': '轉去頭頁',
     'nav.sidebar': '側邊欄',
     'nav.close': '關',
     'announce.about': '這个網站是一項群眾辭典實驗，目的是予「群眾台語辭典」佮「群眾台語齒盤」連起來，做伙貢獻一般辭典無收錄 ê 台語新詞、腔口差。收錄 ê 詞會自動入去台語齒盤，增加輸入法 ê 詞彙量。',
@@ -190,7 +190,7 @@ export const STRINGS = Object.freeze({
   },
   ja: {
     'site.title': 'TaigiKeyboard みんなの台湾語辞典',
-    'nav.back': '戻る',
+    'nav.back': 'ホームへ',
     'nav.sidebar': 'サイドバー',
     'nav.close': '閉じる',
     'announce.about': 'このサイトはコミュニティ辞典の実験プロジェクトです。「みんなの台湾語辞典」と「みんなの台湾語キーボード」をつなぎ、一般の辞書に載っていない台湾語の新語や訛りの違いを一緒に集めます。収録された語は自動的に台湾語キーボードに入り、入力できる語彙が増えます。',
@@ -368,7 +368,7 @@ export const STRINGS = Object.freeze({
   },
   en: {
     'site.title': 'TaigiKeyboard Community Dictionary',
-    'nav.back': 'Back',
+    'nav.back': 'Home',
     'nav.sidebar': 'Sidebar',
     'nav.close': 'Close',
     'announce.about': 'This site is a community dictionary experiment that links a community Taiwanese dictionary with the community Taiwanese keyboard: together we collect new words and accent differences that ordinary dictionaries lack. Collected words go into TaigiKeyboard automatically, growing what it can type.',

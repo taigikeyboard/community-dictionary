@@ -4,7 +4,7 @@ import { discussionSection } from './discussion.js';
 import { loadRows, loadStats, loadTagMap } from './data.js';
 import { h } from './dom.js';
 import { headwordGroups, parseRoute, questionsRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
-import { backButton, hero, noteNavigation, pageTitle, view } from './page.js';
+import { backButton, hero, pageTitle, view } from './page.js';
 import { renderEdit, renderMine } from './mine-page.js';
 import { renderQuestion, renderQuestions } from './questions-page.js';
 import { searchBox } from './search-box.js';
@@ -155,7 +155,6 @@ initSettings(document.getElementById('settings'), (settings) => {
 initSidebar(document.querySelectorAll('button[aria-controls="sidebar"]'), document.getElementById('sidebar'));
 
 window.addEventListener('hashchange', () => {
-  noteNavigation();
   closeWordTip();
   route();
   window.scrollTo(0, 0);

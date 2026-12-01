@@ -12,20 +12,5 @@ export const pageTitle = (name) => (name ? `${name} · ${t('site.title')}` : t('
 export const hero = (title, lead, { isReading = false } = {}) =>
   h('header', { class: 'hero' }, h('h1', {}, title), lead ? h('p', { class: isReading ? 'tl' : null }, lead) : null);
 
-// whether the reader has moved between this site's pages since it loaded (the back button can then
-// step back through them); app.js marks it on the first hashchange
-let navigatedInside = false;
-export const noteNavigation = () => {
-  navigatedInside = true;
-};
-
-// The 「‹ 頂一頁」 button above a subpage's title (the top bar has no links): back to the page the reader
-// came from on this site, or the homepage when the page was opened directly.
-export function backButton() {
-  const button = h('button', { class: 'back-link', type: 'button' }, icon('back'), t('nav.back'));
-  button.addEventListener('click', () => {
-    if (navigatedInside) history.back();
-    else location.hash = '#/';
-  });
-  return button;
-}
+// The 「‹ 轉去頭頁」 link above a subpage's title: always to the homepage.
+export const backButton = () => h('a', { class: 'back-link', href: '#/' }, icon('back'), t('nav.back'));
