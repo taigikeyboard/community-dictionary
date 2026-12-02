@@ -1,11 +1,10 @@
 {
-  "hanji": "長榮大學",
-  "tl": "Tńg-îng Tāi-ha̍k",
-  "headword": "5715fa8b90394a53",
+  "hanji": "濟牛踏無糞",
+  "tl": "tsē gû ta̍h bô pùn",
+  "headword": "e68389af8824df80",
   "accents": [],
   "tags": [
-    "地號名",
-    "讀冊"
+    "俗語"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "Chenwujack Chen"
   ]
 }
