@@ -6,8 +6,7 @@ import {
   fromItaigi,
   LOGIN_RE,
   MAX_WORDS,
-  normalizeHanji,
-  normalizeTl,
+  pairText,
   prepareEntry,
 } from '../lib/entry.js';
 import { OFFICIAL_SOURCES, readingPath } from '../lib/official.js';
@@ -53,7 +52,7 @@ export function indexRows(rows) {
     return {
       ...row,
       // the (Hanji, Tâi-lô) pair normalized as the key is, for a word page's lookup
-      pair: pairKey(row.hanji, row.tl),
+      pair: pairText(row.hanji, row.tl),
       // a reading without "/" is its own one variant (index 85 → 61 ms over 54k rows, Node, review
       // 2026-12-01)
       variants: row.tl.includes('/') ? row.tl.split('/').map((variant) => compact(foldReading(variant))) : [whole],
@@ -226,7 +225,7 @@ export const joinTarget = (row) => (row.official ? readingPath(row.key) : entryP
 // The word spelled (hanji, tl), for its card page, among indexed rows: matched by the key's
 // normalization, so a link written with other spacing or case still finds it.
 export function wordsSpelled(rows, hanji, tl) {
-  const wanted = pairKey(hanji, tl);
+  const wanted = pairText(hanji, tl);
   return rows.filter((row) => row.pair === wanted);
 }
 
@@ -304,12 +303,10 @@ export function parseRoute(hash) {
   return { page: 'home' };
 }
 
-const pairKey = (hanji, tl) => `${normalizeHanji(hanji)}\n${normalizeTl(tl)}`;
-
 // Community entries matching what the form's hanji and tl fields hold, each field searched;
 // the exact (Hanji, Tâi-lô) pair comes first, the rest in search order.
 export function findExisting(rows, hanji, tl, limit = 50) {
-  const exactKey = hanji.trim() !== '' && tl.trim() !== '' ? pairKey(hanji, tl) : null;
+  const exactKey = hanji.trim() !== '' && tl.trim() !== '' ? pairText(hanji, tl) : null;
   const seen = new Set();
   const found = [];
   for (const query of [hanji, tl]) {
@@ -317,7 +314,7 @@ export function findExisting(rows, hanji, tl, limit = 50) {
     for (const row of searchRows(rows, query, limit)) {
       if (seen.has(row.key)) continue;
       seen.add(row.key);
-      found.push({ row, exact: pairKey(row.hanji, row.tl) === exactKey });
+      found.push({ row, exact: pairText(row.hanji, row.tl) === exactKey });
     }
   }
   return found.sort((x, y) => Number(y.exact) - Number(x.exact)).slice(0, limit);

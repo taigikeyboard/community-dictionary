@@ -2,15 +2,18 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { audioText, MANIFEST_PATH, parseManifest } from '../lib/audio.js';
-import { credit, fromItaigi } from '../lib/entry.js';
+import { credit, fromItaigi, pairText } from '../lib/entry.js';
 import { foldSearch } from '../site/logic.js';
 import { examplesFile, officialHeadword, packOfficialRow } from '../lib/official.js';
+import { packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
 import { checkOfficial, checkTree } from './check-tree.js';
+import { buildReference, readReference, referenceSummary } from './reference.js';
 
 // Compiles entries/ and official/ into the site's rows, one per (Hanji, Tâi-lô) key listing every
 // attesting contributor and the headword the row belongs to: dist/search.json (every row with an
 // attestation), dist/official.json (official readings no one has attested) and dist/dictionary.csv
-// (community data only, CC0).
+// (community data only, CC0); plus dist/reference.json, the reference dictionaries' readings none of
+// those rows hold (scripts/reference.js, CC BY-SA 4.0).
 
 // headword last, so a reader that counts columns keeps working
 const CSV_HEADER = 'key,hanji,tl,accents,tags,place,meaning,examples,note,contributors,headword';
@@ -42,15 +45,27 @@ export function groupEntries(checked) {
 // letter before those starting with punctuation or Hanji.
 function orderRows(rows) {
   const tier = (row) => (row.attestations.length === 0 ? 2 : row.attestations.every(fromItaigi) ? 1 : 0);
-  const order = new Map(rows.map((row) => {
-    const folded = foldSearch(row.tl);
-    return [row, [tier(row), /^[a-z]/.test(folded) ? 0 : 1, folded]];
-  }));
+  const order = new Map(rows.map((row) => [row, [tier(row), ...tlOrder(row.tl)]]));
   rows.sort((a, b) => {
     const [x, y] = [order.get(a), order.get(b)];
     return x[0] - y[0] || x[1] - y[1] || compare(x[2], y[2]) || compare(a.hanji, b.hanji) || compare(a.key, b.key);
   });
   return rows;
+}
+
+// A reading's place by Tâi-lô: [letter first ? 0 : 1, case- and tone-free Tâi-lô].
+function tlOrder(tl) {
+  const folded = foldSearch(tl);
+  return [/^[a-z]/.test(folded) ? 0 : 1, folded];
+}
+
+// Reference rows (scripts/reference.js) in the same Tâi-lô order, then by Hanji.
+export function orderReference(rows) {
+  const order = new Map(rows.map((row) => [row, tlOrder(row.tl)]));
+  return rows.toSorted((a, b) => {
+    const [x, y] = [order.get(a), order.get(b)];
+    return x[0] - y[0] || compare(x[1], y[1]) || compare(a.hanji, b.hanji);
+  });
 }
 
 // Community rows plus the official readings (official/*.jsonl): a reading lends a row of its key
@@ -144,12 +159,16 @@ async function writeExamples(outDir, lines) {
   );
 }
 
-// Writes dist/dictionary.csv, dist/search.json, dist/official.json and dist/examples/; returns false (after logging)
+// Writes the dist/ files the header names, and dist/examples/; returns false (after logging)
 // on invalid entries or official readings.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
 // command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule.
 export async function compile(root, { romanize } = {}) {
-  const [{ checked, errors, count }, official] = await Promise.all([checkTree(root), checkOfficial(root)]);
+  const [{ checked, errors, count }, official, readings] = await Promise.all([
+    checkTree(root),
+    checkOfficial(root),
+    readReference(root),
+  ]);
   const problems = [...errors, ...official.errors];
   if (problems.length > 0) {
     for (const e of problems) console.error(e);
@@ -170,6 +189,10 @@ export async function compile(root, { romanize } = {}) {
   await writeFile(join(outDir, 'search.json'), `${JSON.stringify(attested)}\n`);
   await writeFile(join(outDir, 'official.json'), `${JSON.stringify(unattested)}\n`);
   await writeExamples(outDir, official.examples);
+  const reference = buildReference(readings, new Set(rows.map((row) => pairText(row.hanji, row.tl))));
+  const packed = orderReference(reference.rows).map((row) => packReferenceRow({ ...row, ...romanize?.(row.tl) }));
+  await writeFile(join(outDir, REFERENCE_FILE), `${JSON.stringify(packed)}\n`);
+  console.log(`compile: ${referenceSummary(reference)}`);
   console.log(`compile: ${count} entry files + ${official.readings.length} official readings → ${attested.length} + ${unattested.length} rows in dist/`);
   return true;
 }

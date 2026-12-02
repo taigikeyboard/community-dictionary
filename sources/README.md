@@ -1,4 +1,6 @@
-# Raw official sources
+# Raw sources
+
+## Official
 
 The files `official/` is built from, as published, copied from TaigiKeyboard's
 `dictionary/sources/official` (commit b200f4fea, 2026-11-26) on 2026-12-01 (maintainer: keep the
@@ -15,3 +17,22 @@ directory by default. Each file's git blob SHA is recorded in `official/sources.
 
 Copies are verbatim and unchanged (BY-ND allows that with attribution). 工藝詞庫 joined later that
 day, once the maintainer gave its licence.
+
+## Reference dictionaries
+
+Read-only words the site shows in a result group of their own (roadmap § Reference dictionaries),
+copied verbatim from [ChhoeTaigiDatabase](https://github.com/ChhoeTaigi/ChhoeTaigiDatabase)
+(commit b33c6a1, 2021-08-09) on 2026-12-02. `scripts/reference.js` reads them at build time into
+`dist/reference.json`; nothing here goes into `dictionary.csv` or TaigiKeyboard.
+
+| File | Dictionary | Credit | Licence |
+|---|---|---|---|
+| `chhoetaigi/ChhoeTaigi_TaihoaSoanntengTuichiautian.csv` | 台華線頂對照典 | 鄭良偉、楊允言、眾phah字kap校對ê義工; ChhoeTaigi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `chhoetaigi/ChhoeTaigi_TaioanSitbutMialui.csv` | 台灣植物名彙 (1928) | 佐佐木舜一; 林文政、鄭智程、陳金花、蔣日盈 (digitised); ChhoeTaigi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+`reference.json` is adapted from them and shared under the same licence. Changes made: only the
+Hanji and Tâi-lô columns are kept (Mandarin, POJ, input and page columns dropped); POJ and 方音符號
+are computed from the Tâi-lô by vendor/taigi-converter; each Tâi-lô cell (台華's `KipUnicodeOthers` included) is a reading of
+its own; readings are merged by spelling (Hanji + Tâi-lô ignoring case, spaces read as hyphens), 台華
+first; a Hanji cell that only repeats one of its row's Tâi-lô cells is left empty; readings with private-use characters or no Tâi-lô are left
+out, as are readings the site already holds from contributors or the official dictionaries.
