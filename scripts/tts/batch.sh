@@ -56,3 +56,11 @@ if [ -n "$(git rev-list '@{upstream}..HEAD')" ]; then
 else
   echo "batch: nothing new to push"
 fi
+
+# the bucket serves and the pushed manifest lists these: the local copies are no longer needed
+# (pending reads the manifest, not this folder)
+removed=0
+for key in $(git show '@{upstream}:audio/manifest.tsv' | awk -F'\t' -v m="$MODEL" '$3 == "tts" && $4 == m { print $1 }'); do
+  [ -f "$OUT/$key.mp3" ] && rm "$OUT/$key.mp3" && removed=$((removed + 1))
+done
+echo "batch: removed $removed local file(s) already served and listed"
