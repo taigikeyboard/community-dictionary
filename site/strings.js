@@ -11,7 +11,7 @@ export const HTML_LANG = Object.freeze({ nan: 'nan-Hant-TW', ja: 'ja', en: 'en' 
 
 export const STRINGS = Object.freeze({
   nan: {
-    'site.title': '台語齒盤群眾辭典',
+    'site.title': '台語群眾辭典',
     'nav.back': '轉去頭頁',
     'nav.sidebar': '側邊欄',
     'nav.close': '關',
