@@ -1,6 +1,6 @@
 import { h } from './dom.js';
-import { contributorRoute, dailyWord, HOME_RECENT, tagRoute, wordRoute } from './logic.js';
-import { t, tagLabel } from './strings.js';
+import { contributorRoute, dailyWord, HOME_RECENT, wordRoute } from './logic.js';
+import { t } from './strings.js';
 import { TAGS } from './tags.js';
 import { face, tagLink, tlSpan } from './word-parts.js';
 
@@ -64,10 +64,8 @@ const tagIndex = () =>
         h(
           'li',
           {},
-          h('a', { href: tagRoute(group.name) }, tagLabel(group.name)),
-          group.children.length > 0
-            ? h('span', { class: 'index-children' }, group.children.flatMap((child, i) => [i > 0 ? ' · ' : null, h('a', { href: tagRoute(child.name) }, tagLabel(child.name))]))
-            : null,
+          tagLink(group.name),
+          group.children.length > 0 ? h('span', { class: 'index-children' }, group.children.map((child) => tagLink(child.name))) : null,
         ),
       ),
     ),
