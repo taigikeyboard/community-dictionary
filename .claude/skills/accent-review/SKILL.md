@@ -75,4 +75,47 @@ joined what these rules prove alone; what is left needs judgement):
   file and its links, so it is a separate job.
 - 無確定 when you would be guessing. Say what would settle it (教典 entry, a speaker's word).
 
+## Older dictionaries as evidence (舊辭典佐證)
+
+Before calling a group 合併, 錯字 or 無確定, check what other dictionaries record instead of guessing
+from memory. [ChhoeTaigiDatabase](https://github.com/ChhoeTaigi/ChhoeTaigiDatabase) is cloned beside
+this repo at `~/Workspace/ChhoeTaigiDatabase` (`git clone --depth 1` it there if missing). Its CSVs
+carry Tâi-lô (`KipUnicode`, `KipUnicodeOthers`) next to the Hanji (`HanLoTaibunKip` /
+`HanLoTaibunPoj`). Look a group up by Hanji and by every reading (readings match case-insensitively):
+
+```bash
+python3 -c '
+import csv, glob, os, sys
+want = set(sys.argv[1:]); fold = str.lower
+for f in sorted(glob.glob(os.path.expanduser("~/Workspace/ChhoeTaigiDatabase/ChhoeTaigiDatabase/*.csv"))):
+  src = os.path.basename(f)[11:-4]
+  if src.startswith("Kauiokpoo"): continue  # 教典: official/ already has it
+  for r in csv.DictReader(open(f, encoding="utf-8-sig")):
+    han = r.get("HanLoTaibunKip") or r.get("HanLoTaibunPoj") or ""
+    tl = [r.get("KipUnicode", "")] + [x for x in r.get("KipUnicodeOthers", "").split("/") if x]
+    if han in want or any(fold(t) in map(fold, want) for t in tl):
+      print(src, r["DictWordID"], han, " / ".join(t for t in tl if t), (r.get("HoaBun") or "")[:30], sep="\t")
+' 紅麴 âng-khak âng-kiok
+```
+
+One line a hit: `TaijitToaSutian  849  紅麴  âng-khak`. Sources: TaijitToaSutian 台日大辭典 (1932), KamJitian
+甘字典 (1913), MaryknollTaiengSutian (1976) and EmbreeTaiengSutian (1973, both reading only, no
+Hanji: matched by reading, `HoaBun` gives the Mandarin), TaihoaSoanntengTuichiautian 台華對照典,
+TaioanPehoeKichhooGiku, TaioanSitbutMialui, iTaigiHoataiTuichiautian (the same iTaigi data as
+`entries/taigikeyboard/`, so it is no independent evidence).
+
+How to weigh a hit:
+
+- Both readings in **one** entry (`KipUnicode` plus `KipUnicodeOthers`) = one word with two readings:
+  a checkable reason to 合併.
+- Each reading in its own entry of an older dictionary = both readings exist; it argues against 錯字,
+  but alone does not prove one word (文白 pairs sit in separate entries too).
+- A reading no dictionary has, next to one that many have, supports 錯字.
+- Cite what you used in 理由 and the `decisions.tsv` note as `<dictionary> <DictWordID>`, e.g.
+  `台日 849 âng-khak`.
+
+Licences differ per dictionary (台日, 甘字典, Maryknoll, Embree: CC BY-NC-SA 3.0 TW; 台華, 白話基礎語句,
+植物名彙: CC BY-SA 4.0). They are evidence for a verdict only: never copy their readings, Hanji or
+glosses into `entries/` (CC0) or `official/`.
+
 Never write `decisions.tsv` or run `apply --write` before the maintainer's OK for that batch.
