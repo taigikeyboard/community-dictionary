@@ -1,4 +1,4 @@
-import { TAG_NAMES } from '../site/tags.js';
+import { TAG_NAMES, withoutCoveredGroups } from '../site/tags.js';
 
 // The official sources' own categories → the site's tags (site/tags.js), for the importer
 // (scripts/import-official.js, maintainer 2026-12-01). 教典's 分類 map is the one iTaigi's words were
@@ -87,8 +87,9 @@ for (const tag of [...Object.values(KAUTIAN_CATEGORY_TAGS), ...Object.keys(TAIGI
   if (!TAG_NAMES.includes(tag)) throw new Error(`official-tags: ${tag} is not one of the site's tags`);
 }
 
-// Distinct tags in the site's order.
-export const inTagOrder = (tags) => TAG_NAMES.filter((name) => tags.includes(name));
+// Distinct tags in the site's order, less a group beside its own child (教典 may give the child
+// where 台語新詞 or 工藝詞庫 gives the group).
+export const inTagOrder = (tags) => withoutCoveredGroups(TAG_NAMES.filter((name) => tags.includes(name)));
 
 // 教典 詞目's 分類 cell ("a,b") → site tags.
 export function kautianTags(cell) {

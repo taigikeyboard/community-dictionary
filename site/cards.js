@@ -5,7 +5,7 @@ import { icon } from './icons.js';
 import { addReadingRoute, attestRoute, editRoute, headwordOf, officialSources, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
 import { listJoin, t } from './strings.js';
-import { contributorLinks, readings, tagLink, tlSpan } from './word-parts.js';
+import { contributorLinks, readings, tagLink, tagNav, tlSpan } from './word-parts.js';
 
 // Word cards: one card with its copy / share buttons, and a paged list of them.
 
@@ -158,7 +158,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
       : sources.length > 0
         ? h('p', { class: 'card-credit' }, sources.flatMap((link, i) => [i > 0 ? ' · ' : null, link]))
         : null;
-  const tagList = tags.length > 0 ? h('nav', { class: 'card-tags', 'aria-label': t('field.tags') }, tags.map((name) => tagLink(name))) : null;
+  const tagList = tags.length > 0 ? tagNav(tags.map((name) => tagLink(name))) : null;
   const later = titleHanji !== null;
   const readingLine = h(
     'p',

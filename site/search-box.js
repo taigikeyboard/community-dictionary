@@ -2,7 +2,7 @@ import { loadRows } from './data.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
 import { findExisting, searchTags, tagRoute, wordRoute } from './logic.js';
-import { TAGS } from './tags.js';
+import { TAG_BY_NAME } from './tags.js';
 import { t, tagLabel, tParts } from './strings.js';
 import { readings, tlSpan } from './word-parts.js';
 
@@ -12,6 +12,9 @@ import { readings, tlSpan } from './word-parts.js';
 // The search box lists up to 200 matches (a word row of the form, submit-page.js, only the closest
 // few).
 const SEARCH_LIMIT = 200;
+// Tags above the words take a few rows at most, so a short query still shows words (roadmap §
+// Two-level tags: some 145 site tags).
+const TAG_RESULTS = 5;
 
 // One result row: Hanji, Tâi-lô and the readings, linked to `href(row)` when given (the search box:
 // the word's cards; the 腔口差 form's 詞目: its 加一个讀音 page); under a word row of the form it is
@@ -23,7 +26,7 @@ function resultItem(row, { exact = false, href = null } = {}) {
 
 // One tag row of the search box: #label and the tag's Tâi-lô (site tags only), linked to its cards.
 function tagItem(name) {
-  const reading = TAGS.find((tag) => tag.name === name)?.tl;
+  const reading = TAG_BY_NAME.get(name)?.tl;
   const head = h('span', { class: 'result-head' }, h('span', { class: 'result-hanji tag' }, tagLabel(name)), reading ? h('span', { class: 'result-tl tl' }, reading) : null);
   return h('li', {}, h('a', { class: 'result-link', href: tagRoute(name) }, head));
 }
@@ -31,7 +34,7 @@ function tagItem(name) {
 // Popover of words already collected, under whatever field `locate` picks inside `root`:
 // locate(element) → { anchor, values() → { hanji, tl } } or null. It floats over the page, so
 // opening it never moves anything below, and it stays closed while nothing matches. Loads every
-// word on first use; the search box (`isSearch`) also lists matching tags above them; `href(row)`
+// word on first use; the search box (`isSearch`) also lists matching tags above them (after a word typed in full); `href(row)`
 // links each word row (resultItem). A failed load is retried on the next keystroke. `onRender` runs after every update (rows replaced, opened or closed); the
 // panel and its list are returned for the search box's keyboard control.
 export function matchesPopover(root, locate, limit, { isSearch = false, href = null, onRender = () => {} } = {}) {
@@ -44,13 +47,17 @@ export function matchesPopover(root, locate, limit, { isSearch = false, href = n
     if (active && !root.contains(active.anchor)) active = null;
     const { hanji, tl } = active ? active.values() : { hanji: '', tl: '' };
     const found = rows ? findExisting(rows, hanji, tl, limit) : [];
-    const foundTags = isSearch ? searchTags(rows ?? [], hanji, limit) : [];
+    const foundTags = isSearch ? searchTags(rows ?? [], hanji, TAG_RESULTS) : [];
     panel.hidden = found.length === 0 && foundTags.length === 0;
     if (!panel.hidden) {
       if (panel.parentElement !== active.anchor) active.anchor.append(panel);
+      // a word typed in full comes before the tags, so Enter (row 0) opens it: 魚 the word, not the
+      // tag 魚類 its name starts
+      const item = ({ row, exact }) => resultItem(row, { exact, href });
       results.replaceChildren(
+        ...found.filter(({ exact }) => exact).map(item),
         ...foundTags.map(tagItem),
-        ...found.map(({ row, exact }) => resultItem(row, { exact, href })),
+        ...found.filter(({ exact }) => !exact).map(item),
       );
     }
     onRender();

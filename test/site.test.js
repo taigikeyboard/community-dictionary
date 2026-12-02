@@ -20,6 +20,7 @@ import {
   questionRoute,
   questionsRoute,
   searchRows,
+  rowTags,
   searchTags,
   tagRoute,
   wordRoute,
@@ -296,7 +297,8 @@ test('strings: every language has every key; issues and tags follow the language
 test('searchTags matches a tag by name, ja / en label or tl, and contributors own tags by name', () => {
   const tagged = [{ attestations: [{ tags: ['身軀', '阿公 ê 話'] }] }];
   assert.deepEqual(searchTags(tagged, '身軀'), ['身軀']);
-  assert.deepEqual(searchTags(tagged, 'body'), ['身軀']);
+  // the group by substring, its children by a label the query starts: 肢體 is Body movements
+  assert.deepEqual(searchTags(tagged, 'body'), ['身軀', '肢體']);
   assert.deepEqual(searchTags(tagged, '病気'), ['病疼']);
   assert.deepEqual(searchTags(tagged, 'tshit'), ['𨑨迌']);
   assert.deepEqual(searchTags(tagged, 'kesi'), ['家私']);
@@ -306,4 +308,22 @@ test('searchTags matches a tag by name, ja / en label or tl, and contributors ow
   // 食食 too: its ja label 食べ物 holds 物
   assert.deepEqual(searchTags(tagged, '物').slice(0, 3), ['食食', '動物', '植物']);
   assert.deepEqual(searchTags(tagged, ' '), []);
+  // children only by a start of their name, label or Tâi-lô: 類 ends 魚類, 鳥類 and 球類, so none
+  assert.deepEqual(searchTags(tagged, '魚'), ['魚類']);
+  assert.deepEqual(searchTags(tagged, '類'), []);
+  assert.deepEqual(searchTags(tagged, 'iakiu'), ['野球']);
+  assert.deepEqual(searchTags(tagged, 'Pets'), ['寵物']);
+});
+
+test('two-level tags: a group page holds its children, a row drops a group beside its child', () => {
+  const row = (key, tags, officialTags = []) => ({ key, hanji: key, tl: 'a', official: { sources: [], accents: [], tags: officialTags }, attestations: [{ tags }] });
+  const rows = [row('r1', ['工具']), row('r2', ['家私']), row('r3', [], ['衫仔褲']), row('r4', ['夜市仔'])];
+  assert.deepEqual(wordsWithTag(rows, '家私').map((r) => r.key), ['r1', 'r2']);
+  assert.deepEqual(wordsWithTag(rows, '工具').map((r) => r.key), ['r1']);
+  assert.deepEqual(wordsWithTag(rows, '穿插').map((r) => r.key), ['r3']);
+  assert.deepEqual(wordsWithTag(rows, '穿插', { official: false }), []);
+  // a contributor's group beside the official line's child: the child says it
+  assert.deepEqual(rowTags(row('r5', ['家私', '夜市仔'], ['工具'])), ['夜市仔', '工具']);
+  // a group beside another group's child stays (車站 is under 交通)
+  assert.deepEqual(rowTags(row('r6', [], ['車站', '地號名'])), ['車站', '地號名']);
 });

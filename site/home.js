@@ -50,7 +50,8 @@ const recentRow = (word) =>
 // `count` empty rows, holding the space of words not (yet) there
 const emptyRows = (count) => Array.from({ length: Math.max(0, count) }, () => h('li', { class: 'recent-row is-empty', 'aria-hidden': 'true' }));
 
-// every site tag with its Tâi-lô, in the site's order
+// every site group with its Tâi-lô, its children's names after it (教典 分類索引's two levels), in
+// the site's order
 const tagIndex = () =>
   h(
     'section',
@@ -59,7 +60,18 @@ const tagIndex = () =>
     h(
       'ul',
       { class: 'index-list' },
-      TAGS.map((tag) => h('li', {}, h('a', { href: tagRoute(tag.name) }, tagLabel(tag.name)), ' ', h('span', { class: 'index-tl tl' }, tag.tl))),
+      TAGS.map((group) =>
+        h(
+          'li',
+          {},
+          h('a', { href: tagRoute(group.name) }, tagLabel(group.name)),
+          ' ',
+          h('span', { class: 'index-tl tl' }, group.tl),
+          group.children.length > 0
+            ? h('span', { class: 'index-children' }, group.children.flatMap((child, i) => [i > 0 ? ' · ' : null, h('a', { href: tagRoute(child.name) }, tagLabel(child.name))]))
+            : null,
+        ),
+      ),
     ),
   );
 

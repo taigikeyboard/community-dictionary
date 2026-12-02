@@ -16,6 +16,9 @@ export const readings = (row) => [row.poj ? h('span', { class: 'poj' }, row.poj)
 // One tag as a link to its cards page, drawn as #label (the # from styles.css).
 export const tagLink = (name, reading = null) => h('a', { class: 'tag', href: tagRoute(name), title: reading }, tagLabel(name));
 
+// Tag links in a row labelled 標籤 (a card's foot, a group's page); `className` adds to .card-tags.
+export const tagNav = (links, className = '') => h('nav', { class: `card-tags ${className}`.trim(), 'aria-label': t('field.tags') }, links);
+
 // A card's contributor byline: names as plain links to their cards pages, joined as a list.
 export const contributorLinks = (names) => names.flatMap((name, i) => [i > 0 ? t('list.separator') : null, h('a', { class: 'person', href: contributorRoute(name) }, name)]).filter(Boolean);
 

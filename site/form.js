@@ -2,8 +2,8 @@ import { ACCENT_OTHER, ACCENTS, LIMITS, MAX_EXAMPLES, MAX_WORDS, PROVENANCES, TA
 import { h } from './dom.js';
 import { icon } from './icons.js';
 import { isBlankWord } from './logic.js';
-import { t, tagLabel } from './strings.js';
-import { TAG_NAMES, TAGS } from './tags.js';
+import { listJoin, t, tagLabel } from './strings.js';
+import { TAG_BY_NAME, TAGS, withoutCoveredGroups } from './tags.js';
 
 // The submission form's widgets (fields, pill groups, pair lists), its error lines and its draft.
 
@@ -197,21 +197,92 @@ export function provenanceGroup(value = '') {
   return choiceGroup('provenance', t('field.provenance'), pills);
 }
 
-// 標籤: the site's tags as pills, several may be picked, and a ＋ pill after the last one; an added
-// tag becomes one more pill before ＋, already ticked, read and unticked like the others.
-export function tagGroup(checked = []) {
+// The label of a group's ›: its children, naming those picked (they sit in a shut panel, out of a
+// screen reader's reach).
+const childrenLabel = (name, picked = []) =>
+  t(picked.length > 0 ? 'form.tagChildrenPicked' : 'form.tagChildren', { tag: tagLabel(name), picked: listJoin(picked) });
+
+// 標籤: the site's groups as pills, several may be picked, and a ＋ pill after the last one; an
+// added tag becomes one more pill before ＋, already ticked, read and unticked like the others. A
+// group with children has a › beside its pill that opens their pills in a panel floating under that
+// row, over the page, so nothing below moves. Every child's checkbox is there from the start (a
+// restored draft or a typed name ticks it while the panel is shut); ticking a child unticks its
+// group, as the narrowest tag is the one stored (a draft holding both comes back with the child),
+// and a group with a child picked shows it with its border.
+export function tagGroup(draftTags = []) {
+  const checked = withoutCoveredGroups(draftTags);
   // a tag typed again ticks its pill instead of adding a second one
   const addTag = (name) => {
     if (name === '') return;
     const existing = [...pills.querySelectorAll('input[type="checkbox"]')].find((box) => box.value === name);
-    if (existing) existing.checked = true;
-    else slot.before(pill('tags', name, name, { checked: true }));
+    if (existing) {
+      existing.checked = true;
+      existing.dispatchEvent(new Event('change', { bubbles: true }));
+    } else slot.before(pill('tags', name, name, { checked: true }));
   };
   // Enter adds the tag and stays ready for the next one
   const slot = addPill(t('form.ownTag'), { maxlength: TAG_LIMIT }, { commit: addTag, stayOpen: true });
   // a restored draft's own tags come back as ticked pills after the site's
-  const own = checked.filter((name) => !TAG_NAMES.includes(name)).map((name) => pill('tags', name, name, { checked: true }));
-  const pills = h('div', { class: 'pills' }, TAGS.map((tag) => pill('tags', tag.name, tagLabel(tag.name), { checked: checked.includes(tag.name) })), own, slot);
+  const own = checked.filter((name) => !TAG_BY_NAME.has(name)).map((name) => pill('tags', name, name, { checked: true }));
+  const tagPill = (tag) => pill('tags', tag.name, tagLabel(tag.name), { checked: checked.includes(tag.name) });
+  const families = [];
+  let open = null;
+  let listening = null;
+  const inOpen = (node) => open.panel.contains(node) || open.more.contains(node);
+  // opens one family's panel (null: none), shutting any other. While one is open, a press or focus
+  // outside it and its › shuts it, and so does a resize, which may re-wrap the row it sits under.
+  const show = (family) => {
+    for (const each of families) {
+      const on = each === family;
+      each.more.setAttribute('aria-expanded', String(on));
+      each.panel.hidden = !on;
+      // the panel spans the pills block just under its group's row
+      if (on) each.panel.style.top = `${each.wrapper.offsetTop + each.wrapper.offsetHeight + 8}px`;
+    }
+    open = family;
+    listening?.abort();
+    listening = null;
+    if (!family) return;
+    listening = new AbortController();
+    const { signal } = listening;
+    document.addEventListener('pointerdown', (event) => !inOpen(event.target) && show(null), { signal });
+    pills.addEventListener('focusout', (event) => !inOpen(event.relatedTarget) && show(null), { signal });
+    window.addEventListener('resize', () => show(null), { signal });
+  };
+  const groupPills = TAGS.flatMap((tag) => {
+    if (tag.children.length === 0) return tagPill(tag);
+    const panel = h('div', { class: 'tag-panel pills', id: `tag-panel-${tag.name}`, role: 'group', 'aria-label': childrenLabel(tag.name), hidden: true }, tag.children.map(tagPill));
+    const more = h('button', { class: 'pill-more', type: 'button', 'aria-expanded': 'false', 'aria-controls': panel.id }, icon('more'));
+    const groupPill = tagPill(tag);
+    const wrapper = h('span', { class: 'tag-family' }, groupPill, more);
+    const family = { name: tag.name, wrapper, more, panel, groupBox: groupPill.querySelector('input') };
+    more.addEventListener('click', () => show(open === family ? null : family));
+    families.push(family);
+    return [wrapper, panel];
+  });
+  const pills = h('div', { class: 'pills tag-pills' }, groupPills, own, slot);
+  const markPicked = () => {
+    for (const { name, wrapper, more, panel } of families) {
+      const picked = [...panel.querySelectorAll('input:checked')].map((box) => tagLabel(box.value));
+      wrapper.classList.toggle('has-picked', picked.length > 0);
+      more.setAttribute('aria-label', childrenLabel(name, picked));
+      more.title = childrenLabel(name, picked);
+    }
+  };
+  // ticking a child unticks its group: the narrowest tag is the one stored
+  pills.addEventListener('change', (event) => {
+    const family = families.find(({ panel }) => panel.contains(event.target));
+    if (family && event.target.checked) family.groupBox.checked = false;
+    markPicked();
+  });
+  // Escape inside the open panel or on its › shuts it, back on the ›
+  pills.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || imeKey(event) || !open || !inOpen(event.target)) return;
+    const { more } = open;
+    show(null);
+    more.focus();
+  });
+  markPicked();
   return choiceGroup('tags', t('field.tags'), pills);
 }
 

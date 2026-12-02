@@ -264,6 +264,7 @@ test('checkShard: wrong shard, order, forged headword, unknown source, foreign a
   assert.deepEqual((await checkShard(own, `${line({ headword: 'aaaaaaaaaaaaaaaa' })}\n`)).errors, [`${at}: headword: must be the first source's headword ID`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, tags: ['食食', '食食'] })}\n`)).errors, [`${at}: tags: distinct, in the site's order`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, tags: ['夜市仔'] })}\n`)).errors, [`${at}: tags: only the site's tags (site/tags.js)`]);
+  assert.deepEqual((await checkShard(own, `${line({ headword, tags: ['家私', '工具'] })}\n`)).errors, [`${at}: tags: no group beside its own child`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'itaigi', id: '1' }] })}\n`)).errors, [`${at}: sources: unknown source (known: kautian, taigitv, stti, kungge)`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'kautian', id: 'javascript:x' }] })}\n`)).errors, [`${at}: sources: each must be { source, id } with an id of its source's shape`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'stti', id: '1-1' }, { source: 'kautian', id: '49' }] })}\n`)).errors, [`${at}: sources: distinct, in the order kautian, taigitv, stti, kungge`]);

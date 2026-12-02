@@ -1,4 +1,4 @@
-import { TAGS } from './tags.js';
+import { TAG_BY_NAME } from './tags.js';
 
 // The interface text in Taiwanese (nan, the default), Japanese and English, and the helpers that
 // word it in the reader's language. DOM-free: scripts/check-hanji.js and the tests import it.
@@ -65,6 +65,7 @@ export const STRINGS = Object.freeze({
     'form.remove': '提掉',
     'form.ownTag': '家己加標籤',
     'form.tagChildren': '{tag} ê 細目',
+    'form.tagChildrenPicked': '{tag} ê 細目：{picked}',
     'form.tooManyWords': '一擺上濟 {max} 个詞，有 {dropped} 个無貼入去。',
     'form.tooManyExamples': '例句上濟 {max} 句，有 {dropped} 句無貼入去。',
     'form.repeatOf': '佮第 {row} 个詞仝款',
@@ -244,6 +245,7 @@ export const STRINGS = Object.freeze({
     'form.remove': '削除',
     'form.ownTag': 'タグを追加',
     'form.tagChildren': '{tag}の細目',
+    'form.tagChildrenPicked': '{tag}の細目：{picked}',
     'form.tooManyWords': '一度に{max}語までです。{dropped}語は貼り付けられませんでした。',
     'form.tooManyExamples': '例文は{max}つまでです。{dropped}つは貼り付けられませんでした。',
     'form.repeatOf': '{row}番目の語と同じです',
@@ -423,6 +425,7 @@ export const STRINGS = Object.freeze({
     'form.remove': 'Remove',
     'form.ownTag': 'Add your own tag',
     'form.tagChildren': 'Narrower tags under {tag}',
+    'form.tagChildrenPicked': 'Narrower tags under {tag}: {picked}',
     'form.tooManyWords': 'Up to {max} words at a time; {dropped} were not pasted.',
     'form.tooManyExamples': 'Up to {max} examples; {dropped} were not pasted.',
     'form.repeatOf': 'Same as word {row}',
@@ -579,7 +582,6 @@ export const listJoin = (items) => items.join(t('list.separator'));
 export const sentenceJoin = (items) => items.join(t('list.sentences'));
 
 // A site tag's label in the reader's language; contributors' own tags keep their name.
-const TAG_BY_NAME = new Map(TAGS.map((tag) => [tag.name, tag]));
 export const tagLabel = (name) => (current === 'nan' ? name : (TAG_BY_NAME.get(name)?.[current] ?? name));
 
 // A validation issue (lib/entry.js issue codes) as one line for the field it sits under:

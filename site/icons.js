@@ -15,6 +15,8 @@ const PATHS = {
   // a flag on its pole
   flag: ['M6 20.5V4', 'M6 4.5h11l-2.5 4 2.5 4H6'],
   minus: ['M5 12h14'],
+  // a chevron pointing right: opens what sits under its neighbour
+  more: ['M9.5 6l6 6-6 6'],
   plus: ['M12 5v14', 'M5 12h14'],
   search: ['M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z', 'M15.5 15.5 20 20'],
   share: [

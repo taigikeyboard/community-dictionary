@@ -14,7 +14,8 @@ import { initSettings } from './settings.js';
 import { initSidebar } from './sidebar.js';
 import { HTML_LANG, language, setLanguage, t, tagLabel } from './strings.js';
 import { renderAttest, renderSubmit, renderSubmitChoice } from './submit-page.js';
-import { TAGS } from './tags.js';
+import { TAG_BY_NAME } from './tags.js';
+import { tagLink, tagNav } from './word-parts.js';
 
 // The router and startup: the homepage (search box and words), the 揣詞 search page and
 // the card pages for a tag, a contributor or a word; the submission form is submit-page.js.
@@ -48,10 +49,10 @@ function renderSearch() {
 // as headword cards (each with every reading of its headword); a failed load says so in place of
 // the cards. Without
 // `headword` (the word page, whose title already names the word) the list is the word page's own.
-function renderCards(title, lead, pick, { headword = true } = {}) {
+function renderCards(title, lead, pick, { headword = true, above = [] } = {}) {
   document.title = pageTitle(title);
   const list = h('div', { class: headword ? 'cards' : 'cards cards-word' });
-  view.replaceChildren(backButton(), hero(title, lead, { isReading: true }), list);
+  view.replaceChildren(backButton(), hero(title, lead, { isReading: true }), ...above, list);
   // the session decides which attestation a card's 修改 edits (one's own, else the earliest)
   Promise.all([loadRows(), currentUser()])
     .then(async ([rows, user]) => {
@@ -65,9 +66,13 @@ function renderCards(title, lead, pick, { headword = true } = {}) {
     .catch(() => list.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
 }
 
-// A tag's page: every word carrying it.
-const renderTag = (tag) =>
-  renderCards(tagLabel(tag), TAGS.find((listed) => listed.name === tag)?.tl, (rows) => wordsWithTag(rows, tag));
+// A tag's page: every word carrying it, or for a group one of its children, whose links sit above
+// the cards.
+function renderTag(tag) {
+  const { tl = null, children = [] } = TAG_BY_NAME.get(tag) ?? {};
+  const links = children.length > 0 ? [tagNav(children.map((child) => tagLink(child.name, child.tl)), 'tag-children')] : [];
+  renderCards(tagLabel(tag), tl, (rows) => wordsWithTag(rows, tag), { above: links });
+}
 
 // A contributor's page: every word they gave or edited.
 const renderContributor = (name) => renderCards(name, null, (rows) => wordsByContributor(rows, name));

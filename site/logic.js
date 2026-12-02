@@ -12,7 +12,7 @@ import {
 } from '../lib/entry.js';
 import { OFFICIAL_SOURCES, readingPath } from '../lib/official.js';
 import { describeIssues, t } from './strings.js';
-import { TAG_NAMES, TAGS } from './tags.js';
+import { TAG_BY_NAME, tagWithChildren, withoutCoveredGroups } from './tags.js';
 
 // Browser-free site logic: search, form → entry, duplicate rules, Taiwanese error messages.
 
@@ -90,15 +90,16 @@ export function searchRows(index, query, limit = 50) {
 const ownTagsOf = new WeakMap();
 function ownTags(rows) {
   if (!ownTagsOf.has(rows)) {
-    ownTagsOf.set(rows, new Set(rows.flatMap((row) => row.attestations.flatMap((a) => a.tags)).filter((tag) => !TAG_NAMES.includes(tag))));
+    ownTagsOf.set(rows, new Set(rows.flatMap((row) => row.attestations.flatMap((a) => a.tags)).filter((tag) => !TAG_BY_NAME.has(tag))));
   }
   return ownTagsOf.get(rows);
 }
 
-// Tags matching the query, for the search box: the site's tags by name, by ja / en label (case-free)
-// or by a tl syllable start (breaks optional), and contributors' own tags (from any row's
-// attestations) by name. Exact matches first, then the site's tags in list order, then contributors' own in
-// first-seen order.
+// Tags matching the query, for the search box: the site's groups by name, by ja / en label
+// (case-free) or by a tl syllable start (breaks optional); their children only by name, label or tl
+// that the query starts or equals (some 110 children would otherwise bury the words under loose
+// matches); contributors' own tags (from any row's attestations) by name. Exact matches first, then
+// the site's tags in list order, then contributors' own in first-seen order.
 export function searchTags(rows, query, limit = 50) {
   const q = query.trim();
   if (q === '') return [];
@@ -106,12 +107,15 @@ export function searchTags(rows, query, limit = 50) {
   const compactQuery = compact(foldSearch(q));
   const exact = [];
   const rest = [];
-  for (const tag of TAGS) {
+  for (const tag of TAG_BY_NAME.values()) {
     const labels = [tag.ja, tag.en.toLowerCase()];
+    // groups carry a children list (maybe empty), children none
+    const isGroup = Array.isArray(tag.children);
+    const hit = (text, part) => (isGroup ? text.includes(part) : text.startsWith(part));
+    const folded = foldSearch(tag.tl);
+    const tlHit = isGroup ? startsSyllable(syllableTails(folded), compactQuery) : compactQuery !== '' && compact(folded).startsWith(compactQuery);
     if (tag.name === q || labels.includes(lower)) exact.push(tag.name);
-    else if (tag.name.includes(q) || labels.some((label) => label.includes(lower)) || startsSyllable(syllableTails(foldSearch(tag.tl)), compactQuery)) {
-      rest.push(tag.name);
-    }
+    else if (hit(tag.name, q) || labels.some((label) => hit(label, lower)) || tlHit) rest.push(tag.name);
   }
   for (const tag of ownTags(rows)) {
     if (tag === q) exact.push(tag);
@@ -121,16 +125,19 @@ export function searchTags(rows, query, limit = 50) {
 }
 
 // A row's tags: its contributors', then those its official reading's source gives (roadmap § Official
-// tags); `official: false` keeps the contributors' alone, as the word of the day shows them.
+// tags), less a group whose child is there too (a contributor's 家私 beside the line's 工具);
+// `official: false` keeps the contributors' alone, as the word of the day shows them.
 export function rowTags(row, { official = true } = {}) {
-  return [...new Set([...row.attestations.flatMap((a) => a.tags), ...(official ? (row.official?.tags ?? []) : [])])];
+  return withoutCoveredGroups([...new Set([...row.attestations.flatMap((a) => a.tags), ...(official ? (row.official?.tags ?? []) : [])])]);
 }
 
-// Every word carrying `tag` (a name: from the site's list or a contributor's own), for the tag's
-// card page; `official` as rowTags. Checked without building each row's list: it runs per tag over
-// every row.
+// Every word carrying `tag` (a name: from the site's list or a contributor's own) or, for a group,
+// one of its children, for the tag's card page; `official` as rowTags. Checked without building each
+// row's list: it runs per tag over every row.
 export function wordsWithTag(rows, tag, { official = true } = {}) {
-  return rows.filter((row) => row.attestations.some((a) => a.tags.includes(tag)) || (official && Boolean(row.official?.tags.includes(tag))));
+  const names = new Set(tagWithChildren(tag));
+  const carries = (tags) => tags.some((name) => names.has(name));
+  return rows.filter((row) => row.attestations.some((a) => carries(a.tags)) || (official && Boolean(row.official) && carries(row.official.tags)));
 }
 
 // Every word one person gave or edited, for their card page: credited (a display name, a GitHub
