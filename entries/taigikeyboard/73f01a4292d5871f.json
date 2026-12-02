@@ -1,10 +1,11 @@
 {
-  "hanji": "不得開曲",
-  "tl": "put-titkhai-khiau",
-  "headword": "ec039653e858a91b",
+  "hanji": "抱去瘼",
+  "tl": "phō-khì-mo̍oh",
+  "headword": "fa6c9cecb4870eea",
   "accents": [],
   "tags": [
-    "俗語"
+    "𨑨迌",
+    "外來語"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "李孟軒"
   ]
 }

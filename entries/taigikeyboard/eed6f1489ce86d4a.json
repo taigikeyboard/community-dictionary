@@ -1,11 +1,10 @@
 {
-  "hanji": "伯牛",
-  "tl": "Pek-giû",
-  "headword": "67e9f63a894e2643",
+  "hanji": "不得開曲",
+  "tl": "put-tit-khai-khiau",
+  "headword": "ec039653e858a91b",
   "accents": [],
   "tags": [
-    "人物",
-    "讀冊"
+    "俗語"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Sîn-iông Tè"
+    "Chenwujack Chen"
   ]
 }

@@ -1,10 +1,11 @@
 {
-  "hanji": "嵊泗",
-  "tl": "Sī͘ng-sù",
-  "headword": "fdffa22bea33fc4c",
+  "hanji": "貪字貧字殼,賭字貪字心",
+  "tl": "pîn jī tham jī khak,tóo jī tham jī sim",
+  "headword": "dbfecc1a6846bacc",
   "accents": [],
   "tags": [
-    "地號名"
+    "俗語",
+    "𨑨迌"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "戴宸洋"
+    "Chenwujack Chen"
   ]
 }

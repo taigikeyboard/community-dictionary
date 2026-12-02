@@ -1,10 +1,11 @@
 {
-  "hanji": "省級",
-  "tl": "Sí͘ng-kip",
-  "headword": "84402a8323b914e7",
+  "hanji": "撇仔",
+  "tl": "phiat-á",
+  "headword": "87a9b804c79e3e5e",
   "accents": [],
   "tags": [
-    "社會"
+    "𨑨迌",
+    "家私"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "戴宸洋"
+    "Chenwujack Chen"
   ]
 }

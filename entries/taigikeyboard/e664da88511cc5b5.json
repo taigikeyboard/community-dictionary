@@ -1,11 +1,10 @@
 {
-  "hanji": "貪字貧字殼,賭字貪字心",
-  "tl": "pîn jī tham jīkhak,tóo jī tham jī sim",
-  "headword": "dbfecc1a6846bacc",
+  "hanji": "省級",
+  "tl": "Síng-kip",
+  "headword": "84402a8323b914e7",
   "accents": [],
   "tags": [
-    "俗語",
-    "𨑨迌"
+    "社會"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "戴宸洋"
   ]
 }
