@@ -1,11 +1,10 @@
 {
-  "hanji": "講話無照理路",
-  "tl": "kong-uē bô-tsiàu lí-lōo",
-  "headword": "cc8620b0ffef04fd",
+  "hanji": "老街",
+  "tl": "lāu-ke",
+  "headword": "922f65216c834005",
   "accents": [],
   "tags": [
-    "性地",
-    "俗語"
+    "地號名"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "Shen GT"
   ]
 }
