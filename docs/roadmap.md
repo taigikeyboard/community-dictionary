@@ -1276,7 +1276,7 @@ Maintainer choices (2026-12-02):
   (`feedback_no_layout_shift`).
 - **Licence statement**: `official/README.md` gains an audio section — 教典 recordings (CC BY-ND
   3.0 TW, unchanged), 「合成音」 for the rest with the model and its licence.
-- **Model choice** by pilot (W3): candidates `KaedeTai/gpt-sovits-tw` (MIT, POJ input, trained
+- **Model choice** by pilot (W3): candidates `KaedeTai/gpt-sovits-tw` (MIT, Tâi-lô input, trained
   mostly on 教典 例句), `facebook/mms-tts-nan` (CC BY-NC 4.0, VITS, input form to be tested), then
   training on SuiSiann 0.2.1 (CC BY-SA 4.0, 4.7 h, one speaker; text use limited to speech
   synthesis) if both fail. Pilot = 100 readings that have 教典 recordings, synthesized and compared
@@ -1289,8 +1289,15 @@ Maintainer choices (2026-12-02):
 | W0 | admin | this section, project memory | Done 2026-12-02 |
 | W1 | `feat(scripts)` | `scripts/audio-kautian.js`: zip (gitignored cache) → manifest rows + upload list; bucket `community-dictionary-audio` on `audio.taigikeyboard.tw` (wrangler, 2026-12-02); upload with `wrangler r2 bulk put` (the wrangler login, no API token) | Code cc30b052; uploading |
 | W2 | `feat(site)` | `audio: true` in compile, play button, licence statement (教典 part) | Live (a4465c49, e92a96ea); manifest lists only files the bucket serves |
-| W3 | `feat(scripts)` | `scripts/audio-tts.js` pilot: both models on 100 readings; maintainer listens and picks | Pending |
-| W4 | `feat(data)` | full synthesis with the picked model, upload, manifest rows, licence statement (合成音 part) | Pending |
+| W3 | `feat(scripts)` | `scripts/audio-tts.js` pilot: both models on 100 readings; maintainer listens and picks | Done (2fd7370a); maintainer picked gs-kautian 2026-12-02 |
+| W4 | `feat(data)` | full synthesis with the picked model, upload, manifest rows, licence statement (合成音 part) | In progress: licence in `sources/README.md`; synthesis running |
+
+**Picked voice (W3, maintainer 2026-12-02): gpt-sovits-tw voiced after 教典 recordings**, so
+synthesized words sound like the recorded ones beside them. Manifest id `gpt-sovits-tw-r4e15-kautian`.
+The reference must be rebuilt identically for later batches: 教典 詞目 4340 káu-bó-hî, 7754
+thīnn-sann, 10516 khóng-khài, each trimmed (`silenceremove=start_periods=1:start_threshold=-45dB`
+at both ends, `apad=pad_dur=0.35`, 32 kHz mono), joined in that order with ffmpeg `concat`
+(4.84 s); `--ref-text "káu-bó-hî, thīnn-sann, khóng-khài."`.
 
 ### Best practices alignment
 

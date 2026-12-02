@@ -39,3 +39,13 @@ are computed from the Tâi-lô by vendor/taigi-converter; each Tâi-lô cell (�
 its own; readings are merged by spelling (Hanji + Tâi-lô ignoring case, spaces read as hyphens), 台華
 first; a Hanji cell that only repeats one of its row's Tâi-lô cells is left empty; readings with private-use characters or no Tâi-lô are left
 out, as are readings the site already holds from contributors or the official dictionaries.
+
+## Word audio
+
+A word card's speaker plays `https://audio.taigikeyboard.tw/<audioKey>.mp3`; `audio/manifest.tsv`
+names each file's source (roadmap § Word audio).
+
+| Source | Files | Licence |
+|---|---|---|
+| `kautian` 教育部臺灣台語常用詞辭典 詞條音檔 | Each 詞目's recording of its main reading, copied byte for byte from `sutiau-mp3.zip` and renamed only | CC BY-ND 3.0 TW, © 中華民國教育部, <https://sutian.moe.edu.tw/> |
+| `tts` 合成音 | Readings 教典 does not record, synthesized by [KaedeTai/gpt-sovits-tw](https://huggingface.co/KaedeTai/gpt-sovits-tw) (s1_trilingual + s2_r4_e15; MIT) on [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) (MIT), voiced after a reference made of three 教典 recordings (詞目 4340, 7754, 10516) | 合成音 (machine-made); model and toolkit MIT |
