@@ -1,11 +1,10 @@
 {
-  "hanji": "趁七用十一",
-  "tl": "thàn tshit īng tsap-it",
-  "headword": "4d3dcefb3b923113",
+  "hanji": "電容",
+  "tl": "tiān-iông",
+  "headword": "8abf0b3f4de2f9cd",
   "accents": [],
   "tags": [
-    "生理",
-    "俗語"
+    "科技"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "林南賢"
   ]
 }

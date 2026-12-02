@@ -1,10 +1,11 @@
 {
-  "hanji": "電容",
-  "tl": "tian-iông",
-  "headword": "8abf0b3f4de2f9cd",
+  "hanji": "替代役",
+  "tl": "thè-tāi-i̍k",
+  "headword": "e11873d9b17a3d02",
   "accents": [],
   "tags": [
-    "科技"
+    "社會",
+    "頭路"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,7 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "林南賢"
+    "匿名",
+    "Liz Lin"
   ]
 }
