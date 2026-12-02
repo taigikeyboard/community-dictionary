@@ -1062,10 +1062,26 @@ Pre-implementation review 2026-12-02: go with revisions, folded in here.
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | T0 | admin | this section, project memory | Done 2026-12-02 |
-| T1 | admin | `docs/tags/children.tsv` (`group child tl ja en sources`): Claude proposes ~25 children a batch from the 教典 categories and 台語新詞 titles, the maintainer confirms; new groups' names | Pending |
+| T1 | admin | `docs/tags/children.tsv` (`group child tl ja en sources`): Claude proposes ~25 children a batch from the 教典 categories and 台語新詞 titles, the maintainer confirms; new groups' names | Done 2026-12-02: 114 children in 28 groups, 4 new groups (`docs/tags/groups.tsv`); all four batches confirmed as proposed |
 | T2 | `feat(site)` | two-level `TAGS` from the confirmed sheet; by-name map; group-beside-child helper (`rowTags`, `inTagOrder`, `tagsErrors`); `wordsWithTag`, `searchTags` with its own cap, home index (children without Tâi-lô), form panel, tag page children, labels; name tests. Pushed together with T3 | Pending |
 | T3 | `feat(data)` | `scripts/official-tags.js` maps to children; `import-official.js` rerun (tags only change, checked line by line as for 首字N畫) | Pending |
 | T4 | `feat(data)` | `scripts/retag-itaigi.js` (rerunnable, dry run by default, `checkEntryFile` before the first write): an iTaigi file whose reading or headword has a 教典 line swaps each tag G for the children of that line's 教典 categories whose group is G, or was G before T3 (a five-row moved-from table: 衣帽鞋襪, 珠寶飾品, 理容、化妝, 縫紉洗熨 from 家私; 婚喪喜慶 from 宗教), so a 衣帽鞋襪 word's 家私 becomes its 穿插 child; a G no category gives stays; result deduplicated, in `TAG_NAMES` order; contributors' files untouched. Files without a 教典 line keep today's groups (1,085 stay 家私, 386 宗教; a listed review of those two is the bounded follow-up) | Pending |
+
+T1 rulings (maintainer 2026-12-02, recommended options taken):
+
+- Grammar terms: an accepted list of non-headword names, as `check-hanji.js:17` keeps one — 副詞,
+  連詞, 助詞, 疑問詞, read 文讀 (代名詞 and 數詞 are headwords). Group 語詞 (gí-sû).
+- 交際應酬 → 交陪 under 社會; 生養老死 → 人生 under 人物.
+- New groups 穿插 after 家私, 風俗 after 宗教, 方位 and 語詞 after 形容. 風俗, 方位, 外來語 have no
+  children.
+- Station-line categories give 車站 (交通) and 地號名; a group beside a child of another group is
+  allowed.
+- Left at group level (no fitting headword, or one 教典 category is the whole group): 時間節令,
+  舊地名, 動物形體、行為, 爬蟲、兩棲類, 其他動物, 植物形體、狀態, 婚喪喜慶, 相關器具、活動,
+  一般動詞-行為 / 靜態 / 活動動詞. 台語新詞 titles under 20 words fold into a related child or the
+  group (田徑, 滑輪運動: no headword).
+- A combined 教典 category keeps one child, labelled for both halves (數詞 = 數詞、量詞, 色水 =
+  顏色、氣味, 戲劇 = 戲劇、音樂).
 
 ### Best practices alignment
 

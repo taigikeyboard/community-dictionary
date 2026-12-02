@@ -1,0 +1,115 @@
+group	child	tl	ja	en	sources	status
+身軀	人體	jîn-thé	人体	Anatomy	教典 生理構造	confirmed 2026-12-02
+身軀	外貌	guā-māu	外見	Appearance	教典 體態樣貌; 新詞 顏面細節, 皺紋	confirmed 2026-12-02
+病疼	病症	pēnn-tsìng	病状	Ailments	教典 傷疾病痛; 新詞 傷病, 新冠肺炎, 癌症, 禽流感	confirmed 2026-12-02
+病疼	醫療	i-liâu	医療	Medical care	教典 醫療保健; 新詞 醫療, 醫藥, 醫美	confirmed 2026-12-02
+病疼	保健	pó-kiān	健康管理	Health	新詞 健康	confirmed 2026-12-02
+食食	食物	si̍t-bu̍t	食品	Foodstuffs	教典 食物、飲料、煙酒; 新詞 食物	confirmed 2026-12-02
+食食	飲食	ím-si̍t	飲食	Eating	教典 飲食行為	confirmed 2026-12-02
+食食	點心	tiám-sim	おやつ	Snacks	新詞 甜品, 小吃, 零食, 麵包, 麭	confirmed 2026-12-02
+食食	料理	liāu-lí	料理	Cooking	新詞 料理, 料理方式, 炸物, 糋路, 調味料, 沾醬, 搵料	confirmed 2026-12-02
+食食	飲料	ím-liāu	飲み物	Drinks	新詞 飲料, 咖啡, 茶, 乳製品	confirmed 2026-12-02
+食食	早頓	tsá-tǹg	朝食	Breakfast	新詞 早餐店	confirmed 2026-12-02
+厝宅	建築	kiàn-tio̍k	建築	Buildings	教典 建築物、結構; 新詞 室內裝潢	confirmed 2026-12-02
+厝宅	厝邊	tshù-pinn	近所	Neighbourhood	教典 居住環境; 新詞 生活場域	confirmed 2026-12-02
+厝宅	稅厝	sè-tshù	賃貸	Renting	教典 房屋租賃、搬遷	confirmed 2026-12-02
+家私	用具	iōng-kū	日用品	Household items	教典 生活用品; 新詞 生活用品, 料理工具, 寵物用品	confirmed 2026-12-02
+家私	工具	kang-kū	工具	Tools	教典 生產工具; 工藝詞庫 工具, 設備	confirmed 2026-12-02
+家私	碗箸	uánn-tī	食器	Tableware	教典 飲食物具	confirmed 2026-12-02
+穿插	衫仔褲	sann-á-khòo	衣服	Clothes	教典 衣帽鞋襪; 新詞 穿著, 穿插	confirmed 2026-12-02
+穿插	珠寶	tsu-pó	宝飾	Jewellery	教典 珠寶飾品	confirmed 2026-12-02
+穿插	針黹	tsiam-tsí	裁縫	Sewing	教典 縫紉洗熨	confirmed 2026-12-02
+穿插	化妝	huà-tsong	化粧	Make-up	教典 理容、化妝; 新詞 美妝保養, 化妝品, 化妝用具, 化妝刷具, 化妝筅, 妝法, 妝容, 底妝, 定妝, 美甲, 化妝形容	confirmed 2026-12-02
+穿插	保養	pó-ióng	スキンケア	Skincare	新詞 護膚保養品	confirmed 2026-12-02
+交通	運輸	ūn-su	運輸	Transport services	教典 交通、運輸	confirmed 2026-12-02
+交通	車站	tshia-tsām	駅・空港	Stations	教典 旅運設施; 教典 station-line categories (with 地號名)	confirmed 2026-12-02
+交通	道路	tō-lōo	道路	Roads	教典 道路、橋梁	confirmed 2026-12-02
+自然	現象	hiān-siōng	自然現象	Phenomena	教典 自然現象	confirmed 2026-12-02
+自然	地理	tē-lí	地理	Geography	教典 地理	confirmed 2026-12-02
+自然	災害	tsai-hāi	災害	Disasters	教典 災禍; 新詞 災害, 地動, 地震	confirmed 2026-12-02
+自然	礦物	khòng-bu̍t	鉱物	Minerals	教典 資源礦物	confirmed 2026-12-02
+自然	天氣	thinn-khì	天気	Weather	教典 氣候溫度; 新詞 氣象, 氣候變遷	confirmed 2026-12-02
+自然	天文	thian-bûn	天文	Astronomy	教典 天文; 新詞 天文	confirmed 2026-12-02
+自然	環境	khuân-kíng	環境	Environment	新詞 環境, 生態	confirmed 2026-12-02
+自然	糞埽	pùn-sò	ごみ	Waste	教典 廢棄物 (untagged today); 新詞 垃圾, 糞埽	confirmed 2026-12-02
+時間	節氣	tseh-khuì	二十四節気	Solar terms	教典 節氣	confirmed 2026-12-02
+地號名	河川	hô-tshuan	河川	Rivers	教典 河川	confirmed 2026-12-02
+地號名	山脈	suann-me̍h	山脈	Mountains	教典 山脈	confirmed 2026-12-02
+地號名	港口	káng-kháu	港	Ports	教典 海港	confirmed 2026-12-02
+地號名	宮廟	king-biō	寺廟	Temples	教典 廟宇	confirmed 2026-12-02
+地號名	縣市	kuān-tshī	県市	Counties and cities	教典 county / city categories	confirmed 2026-12-02
+動物	魚類	hî-luī	魚介	Fish and seafood	教典 魚蝦海獸	confirmed 2026-12-02
+動物	鳥類	tsiáu-luī	鳥	Birds	教典 禽類	confirmed 2026-12-02
+動物	獸	siù	獣	Mammals	教典 獸類	confirmed 2026-12-02
+動物	昆蟲	khun-thiông	昆虫	Insects	教典 昆蟲類	confirmed 2026-12-02
+動物	寵物	thióng-bu̍t	ペット	Pets	新詞 寵物, 動物伴	confirmed 2026-12-02
+植物	作物	tsok-bu̍t	作物	Crops	教典 蔬果作物	confirmed 2026-12-02
+植物	花草	hue-tsháu	草花・樹木	Flowers and trees	教典 花草樹木	confirmed 2026-12-02
+社會	交陪	kau-puê	付き合い	Social ties	教典 交際應酬 (untagged today); maintainer 2026-12-02: under 社會	confirmed 2026-12-02
+人物	人生	jîn-sing	人生	Life events	教典 生養老死 (untagged today); maintainer 2026-12-02: under 人物	confirmed 2026-12-02
+親情	稱呼	tshing-hoo	呼称	Kinship terms	教典 稱謂輩分	confirmed 2026-12-02
+親情	家庭	ka-tîng	家庭	Household	教典 宗族、家庭; 新詞 育兒, 飼囝	confirmed 2026-12-02
+親情	婚姻	hun-in	結婚	Marriage	教典 性別、婚姻; 新詞 婚姻	confirmed 2026-12-02
+人物	身世	sin-sè	身の上	Status	教典 地位、身世、背景	confirmed 2026-12-02
+人物	民族	bîn-tso̍k	民族	Peoples	教典 人種、民族; 新詞 民族	confirmed 2026-12-02
+人物	身份	sin-hūn	身分	Roles	新詞 身分, 學生, 人名	confirmed 2026-12-02
+頭路	服務	ho̍k-bū	サービス業	Services	教典 服務業及其他	confirmed 2026-12-02
+頭路	農業	lông-gia̍p	農林業	Farming	教典 農林業; 新詞 農業	confirmed 2026-12-02
+頭路	軍公教	kun-kong-kàu	公務員	Public service	教典 軍公教業	confirmed 2026-12-02
+頭路	漁業	hî-gia̍p	漁業・牧畜	Fishing and herding	教典 漁牧業; 新詞 畜牧	confirmed 2026-12-02
+生理	財務	tsâi-bū	金融	Finance	教典 財務單位、活動	confirmed 2026-12-02
+生理	財產	tsâi-sán	財産	Wealth	教典 錢財資產	confirmed 2026-12-02
+生理	商業	siong-gia̍p	商業	Commerce	教典 商業; 新詞 商業, 品牌名, 物流	confirmed 2026-12-02
+生理	經濟	king-tsè	経済	Economy	新詞 經濟, 消費	confirmed 2026-12-02
+社會	法律	huat-lu̍t	法律	Law	教典 法律; 新詞 法律, 治安, 警察, 毒品, 弊案, 消防	confirmed 2026-12-02
+社會	軍事	kun-sū	軍事	Military	教典 軍事; 新詞 軍事, 俄烏戰爭, 露烏戰爭, 資訊戰	confirmed 2026-12-02
+社會	政治	tsìng-tī	政治	Politics	教典 政治; 新詞 政治, 兩岸	confirmed 2026-12-02
+社會	團體	thuân-thé	団体	Organisations	教典 組織團體; 新詞 組織	confirmed 2026-12-02
+社會	國家	kok-ka	国家	The nation	教典 國家、社會、民眾	confirmed 2026-12-02
+社會	外交	guā-kau	外交	Diplomacy	教典 外交	confirmed 2026-12-02
+社會	民生	bîn-sing	暮らし	Public life	新詞 民生, 公共設施, 社會新聞, 媒體	confirmed 2026-12-02
+讀冊	教育	kàu-io̍k	教育	Education	教典 教育、學術	confirmed 2026-12-02
+讀冊	語言	gí-giân	言語	Language	教典 語言、文字、符號; 新詞 字體排印, 印刷	confirmed 2026-12-02
+讀冊	學校	ha̍k-hāu	学校	Schools	教典 文教處所	confirmed 2026-12-02
+科技	網路	bāng-lōo	ネット	Internet	教典 郵電、網路; 新詞 網路, 社群媒體	confirmed 2026-12-02
+科技	工業	kang-gia̍p	工業	Industry	教典 科技、工業; 新詞 工業, 半導體	confirmed 2026-12-02
+科技	工程	kang-tîng	工学	Engineering	新詞 工程	confirmed 2026-12-02
+科技	軟體	nńg-thé	ソフトウェア	Software	新詞 軟體	confirmed 2026-12-02
+科技	資訊	tsu-sìn	情報	Information	新詞 資訊	confirmed 2026-12-02
+科技	電腦	tiān-náu	コンピュータ	Computers	新詞 電腦, 硬體, 科技產品	confirmed 2026-12-02
+科技	科學	kho-ha̍k	科学	Science	新詞 科學, 化學, 物理	confirmed 2026-12-02
+運動	野球	iá-kiû	野球	Baseball	新詞 棒球, 野球, 野球數據, 投手, 球種, 進攻, 守備, 野手, 投手分工, 投手風格, 打擊數據, 出手方式, 球員身份, 球團人員	confirmed 2026-12-02
+運動	球類	kiû-luī	球技	Ball games	新詞 球類運動, 籃球, 足球, 跤球	confirmed 2026-12-02
+運動	健身	kiān-sin	フィットネス	Fitness	新詞 健身, 有氧運動	confirmed 2026-12-02
+運動	武術	bú-su̍t	武術	Martial arts	新詞 武藝運動, 武術, 空手道, 跆拳道, 角力, 相偃, 擊劍	confirmed 2026-12-02
+運動	游泳	iû-íng	水泳	Swimming	新詞 水上運動, 游泳, 划船	confirmed 2026-12-02
+𨑨迌	戲劇	hì-kio̍k	演劇・音楽	Theatre and music	教典 戲劇、音樂; 新詞 音樂, 影視	confirmed 2026-12-02
+𨑨迌	娛樂	gôo-lo̍k	娯楽	Entertainment	教典 休閒、娛樂; 新詞 娛樂, 休閒活動	confirmed 2026-12-02
+𨑨迌	藝術	gē-su̍t	芸術	Arts	教典 文學、藝術; 新詞 藝文	confirmed 2026-12-02
+𨑨迌	旅行	lí-hîng	旅行	Travel	教典 旅行	confirmed 2026-12-02
+宗教	神明	sîn-bîng	神々	Deities	教典 神明、鬼怪、教派; 新詞 宗教	confirmed 2026-12-02
+宗教	信徒	sìn-tôo	信者・神職	Believers and clergy	教典 神職、神巫、信徒	confirmed 2026-12-02
+心情	心理	sim-lí	心の動き	Thoughts	教典 心理活動	confirmed 2026-12-02
+心情	表情	piáu-tsîng	表情	Expressions	教典 反應、表情	confirmed 2026-12-02
+心情	心境	sim-kíng	心境	Moods	教典 心理狀態	confirmed 2026-12-02
+性地	個性	kò-sìng	個性	Character	教典 個性風格	confirmed 2026-12-02
+性地	做人	tsò-lâng	人付き合い	Conduct	教典 待人處事	confirmed 2026-12-02
+性地	態度	thāi-tōo	態度	Manner	教典 氣質態度	confirmed 2026-12-02
+性地	才調	tsâi-tiāu	才能	Talent	教典 才智能力	confirmed 2026-12-02
+性地	道德	tō-tik	道徳	Morals	教典 道德評價	confirmed 2026-12-02
+動作	勞動	lô-tōng	労働	Work tasks	教典 生活勞動	confirmed 2026-12-02
+動作	肢體	ki-thé	身振り	Body movements	教典 肢體動作	confirmed 2026-12-02
+動作	感官	kám-kuan	感覚	Senses	教典 感官動作	confirmed 2026-12-02
+形容	程度	thîng-tōo	程度	Degree	教典 性質、程度	confirmed 2026-12-02
+形容	數詞	sòo-sû	数詞・量詞	Numbers and measure words	教典 數詞、量詞	confirmed 2026-12-02
+形容	形狀	hîng-tsōng	形・大きさ	Shape and size	教典 形貌、體積	confirmed 2026-12-02
+形容	狀態	tsōng-thài	状態	States	教典 境況、狀態-擬事, -擬物, -擬人	confirmed 2026-12-02
+形容	色水	sik-tsuí	色・匂い	Colours and smells	教典 顏色、氣味	confirmed 2026-12-02
+形容	聲音	siann-im	擬声・擬態	Sounds	教典 擬聲、擬態	confirmed 2026-12-02
+俗語	俗諺	sio̍k-gān	ことわざ	Proverbs	教典 附錄 首字N畫	confirmed 2026-12-02
+俗語	孽譎仔話	gia̍t-khiat-á-uē	しゃれ言葉	Wordplay	none (for contributors)	confirmed 2026-12-02
+語詞	副詞	hù-sû	副詞	Adverbs	教典 副詞 (accepted non-headword)	confirmed 2026-12-02
+語詞	連詞	liân-sû	接続詞・前置詞	Conjunctions	教典 連詞、介詞 (accepted non-headword)	confirmed 2026-12-02
+語詞	代名詞	tāi-bîng-sû	代名詞	Pronouns	教典 代名詞	confirmed 2026-12-02
+語詞	助詞	tsōo-sû	助詞・感動詞	Particles	教典 助詞、嘆詞 (accepted non-headword)	confirmed 2026-12-02
+語詞	疑問詞	gî-būn-sû	疑問詞	Question words	教典 疑問詞 (accepted non-headword)	confirmed 2026-12-02
