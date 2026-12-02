@@ -1,11 +1,10 @@
 {
-  "hanji": "保健中心",
-  "tl": "pó-kiàn tiong-sim",
-  "headword": "abe7727961812aaa",
+  "hanji": "歹粟下落好米籮",
+  "tl": "pháinn-tshik hē-lo̍h hó bí-luâ",
+  "headword": "735405996ec05c38",
   "accents": [],
   "tags": [
-    "病疼",
-    "社會"
+    "俗語"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "Chenwujack Chen"
   ]
 }
