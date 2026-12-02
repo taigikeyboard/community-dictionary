@@ -4,9 +4,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { entryKey } from '../lib/entry.js';
-import { checkShard, findReading, officialHeadword, serializeReading, shardPath } from '../lib/official.js';
+import { checkExamplesFile, checkShard, EXAMPLES_PATH, findReading, officialHeadword, serializeExamples, serializeReading, shardPath } from '../lib/official.js';
 import { checkOfficial } from '../scripts/check-tree.js';
-import { countErrors, gitBlobSha, kautianReadings, kunggeReadings, mergeReadings, pairWords, readOdsSheets, slashReadings, sttiReadings, taigitvReadings } from '../scripts/import-official.js';
+import { countErrors, gitBlobSha, kautianExamples, kautianReadings, kunggeReadings, mergeReadings, pairWords, readOdsSheets, slashReadings, sttiReadings, taigitvReadings } from '../scripts/import-official.js';
 
 // Tests for the official snapshot: the importer's ODS reading and merge rules, and CI's shard check.
 
@@ -14,6 +14,8 @@ const ACCENT_HEADER = ['詞目id', '漢字', '鹿港偏泉腔', '三峽偏泉腔
 const sheets = (rows = {}) => ({
   詞目: [['詞目id', '詞目類型', '漢字', '羅馬字', '分類'], ...(rows.詞目 ?? [])],
   又唸作: [['詞目id', '漢字', '羅馬字'], ...(rows.又唸作 ?? [])],
+  俗唸作: [['詞目id', '漢字', '羅馬字'], ...(rows.俗唸作 ?? [])],
+  合音唸作: [['詞目id', '漢字', '羅馬字'], ...(rows.合音唸作 ?? [])],
   語音差異: [ACCENT_HEADER, ...(rows.語音差異 ?? [])],
   詞彙比較: [['華語詞目id', '華語詞目', '腔', '漢字', '羅馬字'], ...(rows.詞彙比較 ?? [])],
 });
@@ -259,7 +261,7 @@ test('checkShard: wrong shard, order, forged headword, unknown source, foreign a
   assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'kautian', id: 'javascript:x' }] })}\n`)).errors, [`${at}: sources: each must be { source, id } with an id of its source's shape`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'stti', id: '1-1' }, { source: 'kautian', id: '49' }] })}\n`)).errors, [`${at}: sources: distinct, in the order kautian, taigitv, stti, kungge`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, accents: ['臺北偏泉腔', '鹿港偏泉腔'] })}\n`)).errors, [`${at}: accents: distinct, in the dictionary's order`]);
-  assert.deepEqual((await checkShard(own, `${JSON.stringify({ hanji: '八', key })}\n`)).errors, [`${at}: line: fields must be key, hanji, tl, headword, sources, accents, tags in that order (then otherAccents)`]);
+  assert.deepEqual((await checkShard(own, `${JSON.stringify({ hanji: '八', key })}\n`)).errors, [`${at}: line: fields must be key, hanji, tl, headword, sources, accents, tags in that order (then otherAccents, variant when present)`]);
   assert.deepEqual((await checkShard(own, `${line({ headword }).replace('{', '{ ')}\n`)).errors, [`${at}: line: not in canonical form`]);
   assert.match((await checkShard(own, `${line({ headword, accents: ['其他'] })}\n`)).errors[0], /accents: only/);
   assert.deepEqual((await checkShard(own, `${line({ headword, tl: 'peh' })}\n`)).errors, [`${at}: key: must be the entry key of hanji and tl`]);
@@ -277,12 +279,12 @@ test('gitBlobSha matches git hash-object', () => {
 test('checkOfficial: stray files and directories', async (t) => {
   const root = mkdtempSync(join(tmpdir(), 'official-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  assert.deepEqual(await checkOfficial(root), { readings: [], errors: [] });
+  assert.deepEqual(await checkOfficial(root), { readings: [], examples: [], errors: [] });
   mkdirSync(join(root, 'official/sub'), { recursive: true });
   writeFileSync(join(root, 'official/README.md'), 'x');
   writeFileSync(join(root, 'official/notes.txt'), 'x');
   assert.deepEqual((await checkOfficial(root)).errors, [
-    'official/notes.txt: not a shard <hh>.jsonl or one of README.md, sources.json, dropped.tsv',
+    'official/notes.txt: not a shard <hh>.jsonl or one of README.md, sources.json, dropped.tsv, examples.jsonl',
     'official/sub: not a regular file',
   ]);
 });
@@ -298,4 +300,62 @@ test('findReading picks a line by its whole key, first, middle or last without a
   // the Worker's lookup relies on a snapshot line starting with its key
   assert.match(serializeReading({ accents: [], key: 'aa', hanji: '', tl: 'a' }), /^\{"key":"aa",/);
   assert.deepEqual(['aa', 'ab', 'b', 'a', 'c'].map((key) => findReading(text, key)?.key ?? null), ['aa', 'ab', 'b', null, null]);
+});
+
+test('mergeReadings: 俗唸作 / 合音唸作 readings join their 詞目 with a variant label', async () => {
+  const { readings: kautian } = kautianReadings(sheets({
+    詞目: [['2253', '主詞目', '危險', 'huî-hiám/guî-hiám'], ['364', '主詞目', '下昏', 'ē-hng'], ['1', '主詞目', '一', 'it']],
+    俗唸作: [['2253', '危險', 'uî-hiám'], ['1', '一', 'it']],
+    // trace: 下昏 i̋ng is also 宜蘭's 語音差異 reading of 下昏 → one line, the accent kept, labelled
+    合音唸作: [['364', '下昏', 'i̋ng']],
+    語音差異: [['364', '下昏', '', '', '', 'i̋ng', '', '', '', '', '', '']],
+  }));
+  const { readings } = await mergeReadings(kautian);
+  const of = (tl) => readings.find((r) => r.tl === tl);
+  assert.equal(of('uî-hiám').variant, '俗唸作');
+  assert.equal(of('uî-hiám').headword, await officialHeadword('kautian', '2253'));
+  assert.ok(!('variant' in of('huî-hiám')));
+  assert.equal(of('i̋ng').variant, '合音唸作');
+  assert.deepEqual(of('i̋ng').accents, ['宜蘭偏漳腔']);
+  // a 俗唸作 cell repeating the 詞目's own reading adds no label
+  assert.ok(!('variant' in of('it')));
+  for (const reading of readings) assert.deepEqual((await checkShard(shardPath(reading.key), `${serializeReading(reading)}\n`)).errors, []);
+});
+
+test('checkShard: variant values and owner', async () => {
+  const key = await entryKey('危險', 'uî-hiám');
+  const errors = async (variant, source = { source: 'kautian', id: '2253' }) => {
+    const headword = await officialHeadword(source.source, source.id);
+    const text = JSON.stringify({ key, hanji: '危險', tl: 'uî-hiám', headword, sources: [source], accents: [], tags: [], variant });
+    return (await checkShard(shardPath(key), `${text}\n`)).errors.map((e) => e.replace(/^[^ ]+ /, ''));
+  };
+  assert.deepEqual(await errors('合音唸作'), []);
+  assert.deepEqual(await errors('又唸作'), ['variant: when present, one of 俗唸作, 合音唸作']);
+  assert.deepEqual(await errors('俗唸作', { source: 'taigitv', id: '7' }), ['variant: only on a line whose headword is a 教典 詞目']);
+});
+
+test('kautianExamples: by headword in 義項 then 例句順序 order; a 詞目 heading no line dropped', async () => {
+  const header = ['詞目id', '義項id', '例句順序', '漢字', '羅馬字', '華語', '音檔檔名'];
+  const rows = [header, ['1', '3', '1', '一睏仔', 'tsi̍t-khùn-á', '一下子', '1-3-1'], ['1', '2', '1', ' 一身軀汗。', 'Tsi̍t sin-khu kuānn.', '滿身大汗', '1-2-1'], ['1', '10', '1', '十', 'tsa̍p', '', ''], ['9', '1', '1', '無', 'bô', '', '']];
+  const one = await officialHeadword('kautian', '1');
+  const { examples, dropped } = await kautianExamples(rows, new Set([one]));
+  assert.deepEqual(examples, [{ headword: one, source: 'kautian', id: '1', examples: [{ hanji: '一身軀汗。', tl: 'Tsi̍t sin-khu kuānn.' }, { hanji: '一睏仔', tl: 'tsi̍t-khùn-á' }, { hanji: '十', tl: 'tsa̍p' }] }]);
+  assert.deepEqual(dropped, [{ source: 'kautian', id: '9', hanji: '無', tl: 'bô', reason: "例句: no line has this 詞目's headword" }]);
+  assert.deepEqual(await checkExamplesFile(`${serializeExamples(examples[0])}\n`, new Set([one])), { examples, errors: [] });
+  await assert.rejects(kautianExamples([['詞目id', '漢字'], ...rows.slice(1)], new Set()), /例句 columns/);
+});
+
+test('checkExamplesFile: shape, headword, order, example text', async () => {
+  const [one, two] = await Promise.all([officialHeadword('kautian', '1'), officialHeadword('kautian', '2')]);
+  const line = (id, headword, examples = [{ hanji: '一', tl: 'it' }]) => serializeExamples({ headword, source: 'kautian', id, examples });
+  const errors = async (text, headwords = new Set([one, two])) => (await checkExamplesFile(text, headwords)).errors;
+  const sorted = [line('1', one), line('2', two)].sort();
+  assert.deepEqual(await errors(`${sorted.join('\n')}\n`), []);
+  assert.deepEqual(await errors(`${sorted.toReversed().join('\n')}\n`), [`${EXAMPLES_PATH}:2: headword: lines sorted by headword, each headword once`]);
+  assert.deepEqual(await errors(`${line('1', two)}\n`), [`${EXAMPLES_PATH}:1: headword: must be the 詞目's headword ID`]);
+  assert.deepEqual(await errors(`${line('1', one)}\n`, new Set()), [`${EXAMPLES_PATH}:1: headword: no official reading has it`]);
+  assert.deepEqual(await errors(`${line('1', one, [])}\n`), [`${EXAMPLES_PATH}:1: examples: must be a non-empty array`]);
+  assert.deepEqual(await errors(`${line('1', one, [{ hanji: '', tl: '' }])}\n`), [`${EXAMPLES_PATH}:1: examples[0]: empty`]);
+  assert.deepEqual(await errors(line('1', one)), [`${EXAMPLES_PATH}: must end with a newline`]);
+  assert.deepEqual(await errors('{"headword":1}\n'), [`${EXAMPLES_PATH}:1: line: fields must be headword,source,id,examples`]);
 });

@@ -19,6 +19,7 @@
 {"key":"421a428866c91986","hanji":"顯示","tl":"hián-sī","headword":"26dc9853edc8028b","sources":[{"source":"kautian","id":"22147"}],"accents":[],"tags":["動作"]}
 {"key":"421a795e0ef19483","hanji":"鬧廳","tl":"nāu-thiann","headword":"5e7b7e11b29f4322","sources":[{"source":"kautian","id":"11590"}],"accents":[],"tags":["宗教"]}
 {"key":"421af0094b47e3ee","hanji":"草仔","tl":"tsháu-á","headword":"b32b09f5f3e96b2d","sources":[{"source":"kautian","id":"6551"}],"accents":[],"tags":["植物"]}
+{"key":"421b4028b7505362","hanji":"賠償","tl":"puê-sióng","headword":"9191c3b128c097bf","sources":[{"source":"kautian","id":"11471"}],"accents":[],"tags":["生理"],"variant":"俗唸作"}
 {"key":"421ee8b2d8f9a6d0","hanji":"離島","tl":"lī-tó","headword":"7fd31f871ad75a07","sources":[{"source":"stti","id":"102585-1"}],"accents":[],"tags":[]}
 {"key":"421faa45e0b41421","hanji":"人工生湠技術","tl":"jîn-kang senn-thuànn ki-su̍t","headword":"a22fd4cdf8577f9a","sources":[{"source":"stti","id":"100039-1"}],"accents":[],"tags":[]}
 {"key":"421ff872db218395","hanji":"水鏡","tl":"tsuí-kiànn","headword":"bafb4cfe69016324","sources":[{"source":"kautian","id":"28487"}],"accents":[],"tags":["家私"]}
@@ -128,6 +129,7 @@
 {"key":"42ba5b640006140c","hanji":"收工","tl":"siu-kang","headword":"fd18cef1f7251cb7","sources":[{"source":"kautian","id":"2456"}],"accents":[],"tags":[]}
 {"key":"42bb6befa59a80be","hanji":"票價","tl":"phiò-kè","headword":"9d1569e2850add26","sources":[{"source":"kautian","id":"24858"}],"accents":[],"tags":[]}
 {"key":"42bc3187e180d24e","hanji":"顫悶","tl":"tsùn-būn","headword":"2686f8e1a3e2270f","sources":[{"source":"kautian","id":"28488"}],"accents":[],"tags":["動作"]}
+{"key":"42bcddaa3e374fd3","hanji":"來去","tl":"laih","headword":"afff90fbb3c12da2","sources":[{"source":"kautian","id":"3538"}],"accents":[],"tags":["動作"],"variant":"合音唸作"}
 {"key":"42c14c66a1cdd31a","hanji":"專任","tl":"tsuan-līm","headword":"41048ef1cca26cb5","sources":[{"source":"kautian","id":"26400"}],"accents":[],"tags":[]}
 {"key":"42c24b3368739cf7","hanji":"天公疼戇人。","tl":"Thinn-kong thiànn gōng-lâng.","headword":"7bf1dcb0320f9676","sources":[{"source":"kautian","id":"26946"}],"accents":[],"tags":[]}
 {"key":"42c278f61e15dad4","hanji":"海口","tl":"hái-kháu","headword":"9860d407421b86c3","sources":[{"source":"kautian","id":"6160"},{"source":"stti","id":"101020-1"}],"accents":[],"tags":["自然","地號名"]}

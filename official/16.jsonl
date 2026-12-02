@@ -120,6 +120,7 @@
 {"key":"16bf2e05a7ea3d55","hanji":"裂線綴","tl":"li̍h-suànn-tsē","headword":"d68200416acfea1b","sources":[{"source":"kautian","id":"29934"}],"accents":[],"tags":["家私"]}
 {"key":"16c228672a27037d","hanji":"計","tl":"kè","headword":"6a7519f0203eb3d3","sources":[{"source":"kautian","id":"5492"}],"accents":[],"tags":["生理"]}
 {"key":"16c29166f4cf48fc","hanji":"寄生仔","tl":"kiànn-senn-á","headword":"d482a1ef21c27cb5","sources":[{"source":"kautian","id":"7149"}],"accents":["高雄混合腔"],"tags":["動物"]}
+{"key":"16c2e01e925236bb","hanji":"軍艦","tl":"kun-kàm","headword":"6abc28f474bfa88d","sources":[{"source":"kautian","id":"5560"}],"accents":[],"tags":["交通","社會"],"variant":"俗唸作"}
 {"key":"16c3a30af5d21441","hanji":"吳","tl":"Gôo","headword":"e21c4bff45948b16","sources":[{"source":"kautian","id":"21863"}],"accents":[],"tags":[],"otherAccents":[{"source":"kautian","id":"14833","accents":["宜蘭偏漳腔","臺南混合腔","金門偏泉腔","臺中偏漳腔"]}]}
 {"key":"16c42470eef0bb5d","hanji":"奕","tl":"i̍k","headword":"88dbc22e271fb0fd","sources":[{"source":"kautian","id":"30291"}],"accents":[],"tags":[]}
 {"key":"16c5faeda30af01d","hanji":"倚股","tl":"uá-kóo","headword":"76c24a357b13c23a","sources":[{"source":"kautian","id":"18719"}],"accents":[],"tags":[]}

@@ -78,7 +78,7 @@
 {"key":"1a7b11cc5c1f819f","hanji":"報警","tl":"pò-kìng","headword":"ffb3d8a4ae4eb967","sources":[{"source":"kautian","id":"24865"}],"accents":[],"tags":["動作"]}
 {"key":"1a7b4aebfc663d31","hanji":"遮崁","tl":"jia-khàm","headword":"6ec237c04f7f2328","sources":[{"source":"kautian","id":"28431"}],"accents":[],"tags":[]}
 {"key":"1a7bc82e72c9648e","hanji":"魚酥","tl":"hû-soo","headword":"6fd82fc8e7834797","sources":[{"source":"kautian","id":"14303"}],"accents":[],"tags":[]}
-{"key":"1a7cbc1cfb364809","hanji":"下昏暗","tl":"ing-àm","headword":"936d9d3438eb4f70","sources":[{"source":"kautian","id":"366"}],"accents":["鹿港偏泉腔","臺南混合腔"],"tags":["時間"]}
+{"key":"1a7cbc1cfb364809","hanji":"下昏暗","tl":"ing-àm","headword":"936d9d3438eb4f70","sources":[{"source":"kautian","id":"366"}],"accents":["鹿港偏泉腔","臺南混合腔"],"tags":["時間"],"variant":"合音唸作"}
 {"key":"1a7e9c3dc78dfe8d","hanji":"禁令","tl":"kìm-līng","headword":"b2957809d8ec7c4a","sources":[{"source":"kautian","id":"25291"},{"source":"stti","id":"104580-1"}],"accents":[],"tags":[]}
 {"key":"1a80b79cb8c6e3f8","hanji":"飽仁","tl":"pá-lîn","headword":"fe71c2fca76eafd4","sources":[{"source":"kautian","id":"10292"}],"accents":[],"tags":["植物","形容"]}
 {"key":"1a812b751f2339e6","hanji":"預備裁判","tl":"ū-pī tshâi-phuànn","headword":"35495b28a578afeb","sources":[{"source":"taigitv","id":"2091"}],"accents":[],"tags":["運動"]}

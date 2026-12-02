@@ -112,6 +112,7 @@
 {"key":"49a3e4602494e3d0","hanji":"找錢","tl":"tsāu-tsînn","headword":"1c253defe4a898ef","sources":[{"source":"kautian","id":"3264"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["生理"]}
 {"key":"49a580abde24606b","hanji":"穩定","tl":"ún-tīng","headword":"acccc9dbd044c27e","sources":[{"source":"kautian","id":"12824"}],"accents":[],"tags":["動作"]}
 {"key":"49a665142cca391e","hanji":"雙叉路","tl":"siang-tshe-lōo","headword":"fa77be043098a46f","sources":[{"source":"kautian","id":"12660"}],"accents":[],"tags":["交通"]}
+{"key":"49ab5217d8be4b42","hanji":"查某人","tl":"tsőo-lâng","headword":"6b281db930211ee1","sources":[{"source":"kautian","id":"5097"}],"accents":[],"tags":[],"variant":"合音唸作"}
 {"key":"49ac12896c5c89c5","hanji":"檯","tl":"tâi","headword":"dd2a7081c3748c16","sources":[{"source":"kautian","id":"17680"}],"accents":[],"tags":[]}
 {"key":"49acf94b2b0b3db8","hanji":"隨機","tl":"suî-ki","headword":"50aaf77df55f395d","sources":[{"source":"kautian","id":"26697"}],"accents":[],"tags":["形容"]}
 {"key":"49af45f920b1f950","hanji":"管家婆","tl":"kuán-ke-pô","headword":"a4f7aad405fb246d","sources":[{"source":"kautian","id":"10721"}],"accents":[],"tags":["性地"]}

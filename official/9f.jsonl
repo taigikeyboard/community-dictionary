@@ -91,7 +91,7 @@
 {"key":"9f8244d44b4e37f8","hanji":"引誘","tl":"ín-iú","headword":"fee330d967d85ee0","sources":[{"source":"kautian","id":"1136"}],"accents":[],"tags":["動作"]}
 {"key":"9f82b2ceec648ae1","hanji":"刣雞教猴","tl":"thâi-ke-kà-kâu","headword":"ee953c980aa2b6d8","sources":[{"source":"kautian","id":"3012"}],"accents":[],"tags":["性地","動作"]}
 {"key":"9f8496d81ca18327","hanji":"神像","tl":"sîn-siōng","headword":"728e7e270c9cd15d","sources":[{"source":"kautian","id":"6463"}],"accents":[],"tags":[]}
-{"key":"9f861fcc43b34f1d","hanji":"查某𡢃","tl":"tsőo-kán","headword":"0a86733749ae8b5f","sources":[{"source":"kautian","id":"5096"}],"accents":["高雄混合腔"],"tags":["人物"]}
+{"key":"9f861fcc43b34f1d","hanji":"查某𡢃","tl":"tsőo-kán","headword":"0a86733749ae8b5f","sources":[{"source":"kautian","id":"5096"}],"accents":["高雄混合腔"],"tags":["人物"],"variant":"合音唸作"}
 {"key":"9f873cdc10332692","hanji":"池上","tl":"Tî-siōng","headword":"4deab6055060b917","sources":[{"source":"kautian","id":"20810"}],"accents":[],"tags":["地號名"]}
 {"key":"9f88ff177e6bfd85","hanji":"起毛","tl":"khí-moo","headword":"dfa2c4f20f810f5a","sources":[{"source":"kautian","id":"6689"}],"accents":[],"tags":["心情"]}
 {"key":"9f89a7b92abac372","hanji":"國外","tl":"kok-guā","headword":"7d0a8157e2c306e4","sources":[{"source":"kautian","id":"22324"}],"accents":[],"tags":[]}

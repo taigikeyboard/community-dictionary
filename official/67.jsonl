@@ -10,7 +10,8 @@
 {"key":"67135fdae53e6531","hanji":"園","tl":"uân","headword":"1156bafa82d30683","sources":[{"source":"kautian","id":"16232"}],"accents":[],"tags":[]}
 {"key":"671363fc9e442926","hanji":"歸納","tl":"kui-la̍p","headword":"2f0a7742634bb574","sources":[{"source":"kautian","id":"25388"}],"accents":[],"tags":["動作"]}
 {"key":"6714350e54b8bbd8","hanji":"紅糟","tl":"âng-tsau","headword":"03c92c1c751329c6","sources":[{"source":"kautian","id":"5436"}],"accents":[],"tags":["食食"]}
-{"key":"6715455b68cfc49e","hanji":"昨昏","tl":"tsa̋ng","headword":"79599b1bd0a854b0","sources":[{"source":"kautian","id":"5016"}],"accents":["三峽偏泉腔","臺中偏漳腔"],"tags":["時間"]}
+{"key":"6715455b68cfc49e","hanji":"昨昏","tl":"tsa̋ng","headword":"79599b1bd0a854b0","sources":[{"source":"kautian","id":"5016"}],"accents":["三峽偏泉腔","臺中偏漳腔"],"tags":["時間"],"variant":"合音唸作"}
+{"key":"6716587a45a0cc0f","hanji":"查某𡢃","tl":"tsa̋-kán","headword":"0a86733749ae8b5f","sources":[{"source":"kautian","id":"5096"}],"accents":[],"tags":["人物"],"variant":"合音唸作"}
 {"key":"671666edd096f511","hanji":"擲掉","tl":"tàn-tiāu","headword":"3d37f4d274d54471","sources":[{"source":"kautian","id":"19781"}],"accents":[],"tags":[]}
 {"key":"6717bf134692bc5b","hanji":"內情","tl":"luē-tsîng","headword":"9a3684aba472bbb5","sources":[{"source":"kautian","id":"712"}],"accents":[],"tags":["形容"]}
 {"key":"6718102ff10e55f2","hanji":"流籠","tl":"liû-lông","headword":"61312c5ac1a46c29","sources":[{"source":"kautian","id":"9679"}],"accents":[],"tags":["交通","𨑨迌"]}

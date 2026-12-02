@@ -566,6 +566,7 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-readings .result-tl { color: var(--text); font-size: 1.125rem; font-weight: 600; }
 .card-readings .poj, .card-readings .tps { color: var(--secondary); font-size: 0.9375rem; }
 .reading-hanji { color: var(--heading); font-weight: 600; }
+.reading-variant { color: var(--secondary); font-size: 0.875rem; }
 .card-details { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; margin: 0.25rem 0 0; font-size: 0.9375rem; }
 .card-details dt { color: var(--secondary); }
 .card-details dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }

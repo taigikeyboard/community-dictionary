@@ -2,10 +2,10 @@ import { renderAccentForm, renderAddReading } from './accent-page.js';
 import { currentUser, signOut } from './account.js';
 import { cardList } from './cards.js';
 import { discussionSection } from './discussion.js';
-import { loadHome, loadRows } from './data.js';
+import { loadExamples, loadHome, loadRows } from './data.js';
 import { h } from './dom.js';
 import { homeWords } from './home.js';
-import { headwordGroups, parseRoute, questionsRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
+import { headwordGroups, headwordOf, parseRoute, questionsRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { renderEdit, renderMine } from './mine-page.js';
 import { renderQuestion, renderQuestions } from './questions-page.js';
@@ -54,9 +54,11 @@ function renderCards(title, lead, pick, { headword = true } = {}) {
   view.replaceChildren(backButton(), hero(title, lead, { isReading: true }), list);
   // the session decides which attestation a card's 修改 edits (one's own, else the earliest)
   Promise.all([loadRows(), currentUser()])
-    .then(([rows, user]) => {
+    .then(async ([rows, user]) => {
       const groups = headwordGroups(pick(rows), rows);
-      cardList(list, groups, { headword, user });
+      // the word page: its headwords' official examples, in before the cards are drawn
+      const examples = headword ? null : new Map(await Promise.all(groups.map(async ([first]) => [headwordOf(first), await loadExamples(headwordOf(first))])));
+      cardList(list, groups, { headword, user, examples });
       // the word page: each headword's discussion under the cards
       if (!headword && list.isConnected) list.after(...groups.map((group) => discussionSection(group, user, { named: groups.length > 1 })));
     })

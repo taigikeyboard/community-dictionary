@@ -143,7 +143,7 @@
 {"key":"53c6ac897c2fbce7","hanji":"難題","tl":"lân-tuê","headword":"1668388f6181df88","sources":[{"source":"kautian","id":"25954"}],"accents":[],"tags":[]}
 {"key":"53c81dbd49a19bbd","hanji":"怪怪","tl":"kuài-kuài","headword":"444ad548751d27c1","sources":[{"source":"kautian","id":"26181"}],"accents":[],"tags":[]}
 {"key":"53c84f25938c0d40","hanji":"𠕇","tl":"tǐng","headword":"f31f352dfbe17072","sources":[{"source":"kautian","id":"13568"}],"accents":["鹿港偏泉腔"],"tags":["形容"]}
-{"key":"53c8698398ccb6cc","hanji":"查某囡仔","tl":"tsa̋u gín-á","headword":"bff5d7cb332c1520","sources":[{"source":"kautian","id":"5099"}],"accents":["鹿港偏泉腔"],"tags":[]}
+{"key":"53c8698398ccb6cc","hanji":"查某囡仔","tl":"tsa̋u gín-á","headword":"bff5d7cb332c1520","sources":[{"source":"kautian","id":"5099"}],"accents":["鹿港偏泉腔"],"tags":[],"variant":"合音唸作"}
 {"key":"53c8ca5bc363d461","hanji":"底","tl":"tī","headword":"53a1903d7343edbd","sources":[{"source":"kautian","id":"3820"}],"accents":[],"tags":[]}
 {"key":"53c993e8b872187f","hanji":"斗","tl":"táu","headword":"3c596e6e2cc3bc03","sources":[{"source":"kautian","id":"797"}],"accents":[],"tags":["身軀","形容"]}
 {"key":"53cb718f725f59bb","hanji":"隔離霜","tl":"keh-lī-song","headword":"c90fc6fe4f59e394","sources":[{"source":"taigitv","id":"1372"}],"accents":[],"tags":["家私"]}

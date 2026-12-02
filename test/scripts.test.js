@@ -544,6 +544,18 @@ test('withOfficial: an official reading lends a row its spelling and headword, o
   assert.deepEqual(unpackOfficialRow(packed), { ...rows[1], poj: '', tps: 'ㄚ' });
 });
 
+test('withOfficial: a 俗唸作 reading keeps its variant through official.json, with or without tags', () => {
+  const reading = { key: 'a'.repeat(16), hanji: '危險', tl: 'uî-hiám', headword: 'f'.repeat(16), sources: [{ source: 'kautian', id: '2253' }], accents: [], tags: [], variant: '俗唸作' };
+  for (const tags of [[], ['形容']]) {
+    const [row] = withOfficial([], [{ ...reading, tags }]);
+    assert.equal(row.official.variant, '俗唸作');
+    const packed = packOfficialRow({ ...row, poj: '', tps: '' });
+    // trace: tail = [others [], tags, variant] → nothing cut, variant last
+    assert.deepEqual(packed.slice(8), [[], tags.join(' '), '俗唸作']);
+    assert.deepEqual(unpackOfficialRow(packed), { ...row, poj: '', tps: '' });
+  }
+});
+
 test('withOtherHeadwords: another word’s accents carry its headword through official.json', async () => {
   const reading = { key: 'a'.repeat(16), hanji: '毛', tl: 'moo', headword: 'f'.repeat(16), sources: [{ source: 'kautian', id: '14664' }], accents: [], tags: [], otherAccents: [{ source: 'kautian', id: '811', accents: ['宜蘭偏漳腔', '臺南混合腔'] }] };
   const [withHeadword] = await withOtherHeadwords([reading]);

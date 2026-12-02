@@ -107,7 +107,7 @@
 {"key":"a3b75646a901ed94","hanji":"戒嚴","tl":"kài-giâm","headword":"02df19fb862dd1be","sources":[{"source":"kautian","id":"24741"},{"source":"stti","id":"100850-1"}],"accents":[],"tags":["社會"]}
 {"key":"a3b77714f05cd1c8","hanji":"田僑仔","tl":"tshân-kiâu-á","headword":"917b1d311c1df188","sources":[{"source":"kautian","id":"1993"}],"accents":[],"tags":["人物"]}
 {"key":"a3b9698aaea6cddd","hanji":"連接詞","tl":"liân-tsiap-sû","headword":"a782409a51bc8891","sources":[{"source":"stti","id":"101725-1"}],"accents":[],"tags":[]}
-{"key":"a3ba4cdef96e59b2","hanji":"後嗣","tl":"hiō-sû","headword":"ebd55fd94a0c83e8","sources":[{"source":"kautian","id":"4959"}],"accents":["臺北偏泉腔"],"tags":["親情"]}
+{"key":"a3ba4cdef96e59b2","hanji":"後嗣","tl":"hiō-sû","headword":"ebd55fd94a0c83e8","sources":[{"source":"kautian","id":"4959"}],"accents":["臺北偏泉腔"],"tags":["親情"],"variant":"俗唸作"}
 {"key":"a3bcd8566df5fd18","hanji":"唆使","tl":"so-sú","headword":"338ffe48f6b55f9b","sources":[{"source":"kautian","id":"18729"}],"accents":[],"tags":[]}
 {"key":"a3bd0b98fb3bfa7e","hanji":"人聲","tl":"lâng-siann","headword":"fc011115e1fefd82","sources":[{"source":"stti","id":"100046-1"}],"accents":[],"tags":[]}
 {"key":"a3bdf226bd9a1760","hanji":"音量","tl":"im-liōng","headword":"ba5202e5d5a082a9","sources":[{"source":"kautian","id":"23913"},{"source":"taigitv","id":"1912"},{"source":"stti","id":"101288-1"}],"accents":[],"tags":["科技","形容"]}

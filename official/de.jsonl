@@ -112,7 +112,7 @@
 {"key":"deb07cb60e341f5b","hanji":"仄","tl":"tseh","headword":"e5f5ec1c47ad7dd7","sources":[{"source":"kautian","id":"569"}],"accents":[],"tags":["讀冊"]}
 {"key":"deb51709539bd6fb","hanji":"爪仔","tl":"niáu-á","headword":"a67e3edcf0700e06","sources":[{"source":"kautian","id":"1223"}],"accents":[],"tags":["動物","頭路"]}
 {"key":"deb537c7f922f238","hanji":"鄰近","tl":"lîn-kūn","headword":"9339924119cd552e","sources":[{"source":"kautian","id":"23666"}],"accents":[],"tags":[]}
-{"key":"deb66419507b50a0","hanji":"啥人","tl":"siâng","headword":"4d7f725db2defb5a","sources":[{"source":"kautian","id":"7082"}],"accents":["鹿港偏泉腔","宜蘭偏漳腔","新竹偏泉腔"],"tags":[]}
+{"key":"deb66419507b50a0","hanji":"啥人","tl":"siâng","headword":"4d7f725db2defb5a","sources":[{"source":"kautian","id":"7082"}],"accents":["鹿港偏泉腔","宜蘭偏漳腔","新竹偏泉腔"],"tags":[],"variant":"合音唸作"}
 {"key":"deb7e4ad2b86f0d9","hanji":"駁岸","tl":"phoh-huānn","headword":"796a0482fd4577db","sources":[{"source":"kautian","id":"10927"}],"accents":["臺中偏漳腔"],"tags":["厝宅"]}
 {"key":"deba63f343476da8","hanji":"魚脯","tl":"hî-póo","headword":"a61cd05da9da0be9","sources":[{"source":"kautian","id":"8121"}],"accents":[],"tags":["食食"]}
 {"key":"debc2cbdda72c3c4","hanji":"桌球","tl":"toh-kiû","headword":"8486ff5258ef7014","sources":[{"source":"kautian","id":"23074"},{"source":"taigitv","id":"1035"},{"source":"stti","id":"101394-1"}],"accents":[],"tags":["運動"]}

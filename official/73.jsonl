@@ -88,6 +88,7 @@
 {"key":"7391d252d4b8d960","hanji":"相罵","tl":"sior-mē","headword":"995b5b5672b260a4","sources":[{"source":"kautian","id":"5287"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["動作"]}
 {"key":"7391ed9f82a527c1","hanji":"曲譜","tl":"khik-phóo","headword":"96fff0374d6cc123","sources":[{"source":"stti","id":"103346-1"}],"accents":[],"tags":[]}
 {"key":"739241d7caf2664c","hanji":"透抽","tl":"thàu-thiu","headword":"b9775e61d12c76a5","sources":[{"source":"kautian","id":"13731"}],"accents":[],"tags":[]}
+{"key":"7395aba18c7ea404","hanji":"傳後嗣","tl":"thn̂g-hiō-sû","headword":"ec97b452f7b4c63f","sources":[{"source":"kautian","id":"9319"}],"accents":[],"tags":["親情"],"variant":"俗唸作"}
 {"key":"7396a6eed857759a","hanji":"襪","tl":"be̍rh","headword":"4d785a3797260ef7","sources":[{"source":"kautian","id":"13117"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":["家私"]}
 {"key":"739c8e8d906de3bc","hanji":"凱旋中華","tl":"Khái-suân Tiong-huâ","headword":"585b652b506fbf60","sources":[{"source":"kautian","id":"27984"}],"accents":[],"tags":["地號名"]}
 {"key":"739ca3330d9c8fbd","hanji":"合併","tl":"ha̍p-pìng","headword":"252ef5e7e398a6f1","sources":[{"source":"kautian","id":"2178"}],"accents":[],"tags":["動作"]}
@@ -132,6 +133,7 @@
 {"key":"73c9db80ebcd9b56","hanji":"生理錢三十年，流汗錢萬萬年。","tl":"Sing-lí tsînn sann-tsa̍p nî, lâu-kuānn tsînn bān-bān nî.","headword":"6fc11a95528ee257","sources":[{"source":"kautian","id":"27817"}],"accents":[],"tags":[]}
 {"key":"73caa1db7b1a50b0","hanji":"率","tl":"sut","headword":"797be609148aad60","sources":[{"source":"kautian","id":"15807"}],"accents":[],"tags":[]}
 {"key":"73cb33fabc2764a3","hanji":"風笛","tl":"hong-ti̍k","headword":"326f38faabdefd10","sources":[{"source":"stti","id":"103866-1"}],"accents":[],"tags":[]}
+{"key":"73cc1af36da005a2","hanji":"唱票","tl":"tshiùnn-phiò","headword":"22dc47d3127f912e","sources":[{"source":"kautian","id":"28957"}],"accents":[],"tags":["社會"],"variant":"俗唸作"}
 {"key":"73cc5fb6b6bdd983","hanji":"職訓","tl":"tsit-hùn","headword":"936f68c2ac817b55","sources":[{"source":"kautian","id":"26720"}],"accents":[],"tags":[]}
 {"key":"73d1e3939b691d19","hanji":"鈍市","tl":"tūn-tshī","headword":"fef77e276829965d","sources":[{"source":"kautian","id":"20144"}],"accents":[],"tags":[]}
 {"key":"73d6ca671feee768","hanji":"Paiwan族鼻笛；Paiwan族鼻笛仔","tl":"Pâi-uan-tso̍k phīnn-ta̍t Pâi-uan-tso̍k phīnn-ta̍t-á","headword":"67849111ed827a46","sources":[{"source":"stti","id":"104161-1"}],"accents":[],"tags":[]}

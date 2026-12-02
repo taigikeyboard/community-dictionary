@@ -866,3 +866,44 @@ headword. A cell's usage note in brackets (柴梳 `tshâ-se(大)`, `（透）中
 7,999 accents; 1,191 new readings; 2,148 rows dropped (1,964 no 詞目, 113 several 詞目, 71 on
 other-source keys); no existing line changed headword, sources, spelling or tags. Rows whose Hanji
 several 詞目 share still join a 教典 line holding their key (the line's own headword; maintainer scope). The 華語詞目 itself is not imported (no Mandarin on the site).
+
+## 俗唸作, 合音唸作 and 例句 (2026-12-02)
+
+Maintainer ask 2026-12-02: analyse the 教典 sheets 語音差異, 詞彙比較, 俗唸作, 合音唸作, 又唸作 for
+missing 腔口差, and add 例句 to the words. Audit (grounded in the ODS and official/ at 5af1e769):
+
+| Sheet | Rows | Already on the site | Gap |
+|---|---|---|---|
+| 語音差異 | 4,179 accent cells | all 4,179 (`accents` / `otherAccents`) | none |
+| 又唸作 | — | imported since O1 | none |
+| 詞彙比較 | 12,271 | joined per § 詞彙比較 accents | 1,964 rows (1,357 words) with no 詞目 — kept dropped (maintainer: keep the middle scope) |
+| 俗唸作 | 55 (56 readings) | 4 + 1 community | 51 readings (危險 uî-hiám, 避 phiah …) |
+| 合音唸作 | 48 (49 readings) | 13 + 2 community | 34 readings (查某人 tsőo-lâng, 來去 laih …) |
+| 例句 | 17,907 for 10,795 詞目 | none | all |
+
+Maintainer choices (2026-12-02, all the recommended options):
+
+- 俗唸作 / 合音唸作 readings join their 詞目 as 又唸作 readings do (rank after 又唸作, before
+  語音差異) and carry a label: an optional line field `variant` (`俗唸作` | `合音唸作`), set when such
+  a candidate is the line's own 詞目 and the line's spelling is not the 詞目's own reading. The card
+  shows the label after the reading.
+- 例句 go to `official/examples.jsonl`, one line per headword `{headword, source, id, examples:
+  [{hanji, tl}]}`, sorted by headword, examples in 義項id then 例句順序 order. The 華語 column, the
+  義項 解說 and the audio file names are not imported. A 詞目 that heads no line (no Tâi-lô, or its
+  readings all belong to a lower 詞目id) has nowhere to show them: dropped and listed in
+  `official/dropped.tsv`.
+- Loaded on the word page only: compile writes `dist/examples/<hh>.json` (hh = headword's first two
+  hex digits, `{headword: [[hanji, tl], …]}`); the word page fetches the files of the headwords it
+  shows before drawing the cards (no layout shift), and lists every official example in the 例句
+  row of the first reading 教典 credits (community readings come first on a card), after the
+  community's. No cap (community's 5 is a form limit); the official example limit is 1,000
+  characters (the longest 教典 Tâi-lô is 451).
+
+Result: 42,202 → 42,290 lines (88 new readings, 3 of them already community readings; 17 existing
+lines gained `variant` only, nothing else changed); 105 lines carry `variant`; 10,779 headwords
+hold 17,872 examples; 35 example rows of 13 homograph 詞目 dropped (閣 10907 under 10906, 甲 1848
+under 1847: their spelling's line belongs to the lower 詞目id). CI requires `examples.jsonl` once
+`official/` holds shards.
+
+No Worker change: it reads official lines with `findReading` only. Homepage / search payloads
+grow by the `variant` field alone.

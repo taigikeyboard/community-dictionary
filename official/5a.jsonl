@@ -160,6 +160,7 @@
 {"key":"5aedea71343d30c0","hanji":"電解質","tl":"tiān-kái-tsit","headword":"dfb78148bbd80190","sources":[{"source":"stti","id":"104655-1"}],"accents":[],"tags":[]}
 {"key":"5aef7bccf11b0b3c","hanji":"歹事","tl":"pháinn-sū","headword":"29284adbd2462e2d","sources":[{"source":"kautian","id":"19966"}],"accents":[],"tags":[]}
 {"key":"5aefe2317f326389","hanji":"便藥仔","tl":"piān-io̍h-á","headword":"74b955d2c0efde0f","sources":[{"source":"kautian","id":"4688"},{"source":"stti","id":"103337-2"}],"accents":[],"tags":["病疼"]}
+{"key":"5af06bdf623c4afd","hanji":"碩士","tl":"sik-sū","headword":"23e55d667f2d6c05","sources":[{"source":"kautian","id":"10663"}],"accents":[],"tags":["讀冊"],"variant":"俗唸作"}
 {"key":"5af08e33a27cd1fc","hanji":"店員","tl":"tiàm-uân","headword":"d4217379d69dd490","sources":[{"source":"kautian","id":"3842"}],"accents":[],"tags":["生理"]}
 {"key":"5af29d9bd9ce971c","hanji":"欠安","tl":"khiàm-an","headword":"446bec9e290cc19a","sources":[{"source":"kautian","id":"899"}],"accents":[],"tags":["病疼"]}
 {"key":"5af3e36f1b21f798","hanji":"輸送","tl":"su-sàng","headword":"a7eec6ee606798df","sources":[{"source":"kautian","id":"24643"}],"accents":[],"tags":["交通"]}

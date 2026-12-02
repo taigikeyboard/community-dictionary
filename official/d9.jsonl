@@ -6,6 +6,7 @@
 {"key":"d905e1593b4d7152","hanji":"烏白","tl":"oo-pe̍h","headword":"2b6fda68a3f1d6d7","sources":[{"source":"kautian","id":"6246"}],"accents":[],"tags":["性地","形容"]}
 {"key":"d907e4683cc3c1d8","hanji":"北方","tl":"pak-hong","headword":"67472f55ce0bec75","sources":[{"source":"kautian","id":"24435"}],"accents":[],"tags":["自然"]}
 {"key":"d907fc3e3fbaaa27","hanji":"喪","tl":"sòng","headword":"ffdbdb56aad73db9","sources":[{"source":"kautian","id":"17664"}],"accents":[],"tags":[]}
+{"key":"d90928b9e8f421b3","hanji":"整個","tl":"tsíng-kô","headword":"9e475c0f64f5207e","sources":[{"source":"kautian","id":"22848"}],"accents":[],"tags":["形容"],"variant":"俗唸作"}
 {"key":"d90a27fbfdec3851","hanji":"保額","tl":"pó-gia̍h","headword":"110dd1aab166a618","sources":[{"source":"kautian","id":"26223"}],"accents":[],"tags":["生理"]}
 {"key":"d90ab0303b6d144a","hanji":"七孔","tl":"tshit-khóng","headword":"9c0aad4948660f32","sources":[{"source":"kautian","id":"76"}],"accents":[],"tags":["身軀"]}
 {"key":"d90d044270ae2fdd","hanji":"落山風","tl":"lo̍h-suann-hong","headword":"0d4100fd2665d144","sources":[{"source":"kautian","id":"9873"},{"source":"stti","id":"104596-1"}],"accents":[],"tags":["自然"]}
@@ -133,7 +134,7 @@
 {"key":"d9bc554719131de0","hanji":"臺灣松梧","tl":"Tâi-uân siông-ngôo","headword":"c68581e6f71e9f2f","sources":[{"source":"kungge","id":"W3002"}],"accents":[],"tags":[]}
 {"key":"d9c25c3755702a61","hanji":"捧","tl":"phóng","headword":"0fc37265a1558efc","sources":[{"source":"kautian","id":"7236"}],"accents":[],"tags":["動作","形容"]}
 {"key":"d9c2c4ca84cb4b25","hanji":"水彩筆","tl":"tsuí-tshái-pit","headword":"c4b4441ff7ddb3cb","sources":[{"source":"stti","id":"103081-1"}],"accents":[],"tags":[]}
-{"key":"d9c37b6bd551d116","hanji":"查某𡢃","tl":"tsa̋u-kán","headword":"0a86733749ae8b5f","sources":[{"source":"kautian","id":"5096"}],"accents":["鹿港偏泉腔","臺北偏泉腔"],"tags":["人物"]}
+{"key":"d9c37b6bd551d116","hanji":"查某𡢃","tl":"tsa̋u-kán","headword":"0a86733749ae8b5f","sources":[{"source":"kautian","id":"5096"}],"accents":["鹿港偏泉腔","臺北偏泉腔"],"tags":["人物"],"variant":"合音唸作"}
 {"key":"d9c3dbaaecf670fc","hanji":"繳","tl":"kiáu","headword":"1dd5d691f914ca33","sources":[{"source":"kautian","id":"12814"}],"accents":[],"tags":["生理"]}
 {"key":"d9c49248e3bf9b73","hanji":"綁","tl":"páng","headword":"8a85d7bfa0657737","sources":[{"source":"kautian","id":"16355"}],"accents":[],"tags":[]}
 {"key":"d9c5078ccddcf333","hanji":"鋸仔","tl":"kù-á","headword":"cb448f3dd79d6438","sources":[{"source":"kautian","id":"11960"}],"accents":[],"tags":["家私"]}

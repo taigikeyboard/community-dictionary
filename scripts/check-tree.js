@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
-import { join, relative, sep } from 'node:path';
+import { basename, join, relative, sep } from 'node:path';
 import { checkEntryFile, duplicatePairErrors, ENTRIES_DIR } from '../lib/entry.js';
-import { checkShard, OFFICIAL_DIR, shardOf } from '../lib/official.js';
+import { checkExamplesFile, checkShard, EXAMPLES_PATH, OFFICIAL_DIR, shardOf } from '../lib/official.js';
 
 // Reads and checks every file under <root>/entries; the one tree gate for validate and compile.
 export async function checkTree(root) {
@@ -30,16 +30,17 @@ export async function checkTree(root) {
 }
 
 // Files official/ may hold besides its shards.
-const OFFICIAL_FILES = new Set(['README.md', 'sources.json', 'dropped.tsv']);
+const OFFICIAL_FILES = new Set(['README.md', 'sources.json', 'dropped.tsv', basename(EXAMPLES_PATH)]);
 
-// Reads and checks every shard under <root>/official (roadmap § Official base words).
+// Reads and checks every shard under <root>/official (roadmap § Official base words), then
+// examples.jsonl against the readings' headwords: { readings, examples, errors }.
 export async function checkOfficial(root) {
   const dir = join(root, OFFICIAL_DIR);
   let dirents;
   try {
     dirents = await readdir(dir, { withFileTypes: true });
   } catch (err) {
-    if (err.code === 'ENOENT') return { readings: [], errors: [] };
+    if (err.code === 'ENOENT') return { readings: [], examples: [], errors: [] };
     throw err;
   }
   const errors = [];
@@ -52,5 +53,10 @@ export async function checkOfficial(root) {
   }
   const results = await Promise.all(shards.map(async (path) => checkShard(path, await readFile(join(root, path), 'utf8'))));
   const readings = results.flatMap((r) => r.readings);
-  return { readings, errors: [...errors, ...results.flatMap((r) => r.errors)] };
+  // a snapshot with readings has its examples file (the importer always writes it)
+  const hasExamples = dirents.some((d) => d.name === basename(EXAMPLES_PATH));
+  const checked = hasExamples
+    ? await checkExamplesFile(await readFile(join(root, EXAMPLES_PATH), 'utf8'), new Set(readings.map((r) => r.headword)))
+    : { examples: [], errors: shards.length > 0 ? [`${EXAMPLES_PATH}: missing`] : [] };
+  return { readings, examples: checked.examples, errors: [...errors, ...results.flatMap((r) => r.errors), ...checked.errors] };
 }

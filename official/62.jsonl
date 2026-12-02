@@ -149,6 +149,7 @@
 {"key":"62ca62160d030c35","hanji":"閃避","tl":"siám-pī","headword":"dc86b74b2d3649ae","sources":[{"source":"kautian","id":"6892"}],"accents":[],"tags":["動作"]}
 {"key":"62d0357c32741476","hanji":"罵","tl":"mā","headword":"478c648cb2bd3514","sources":[{"source":"kautian","id":"11282"}],"accents":[],"tags":[],"otherAccents":[{"source":"kautian","id":"11283","accents":["三峽偏泉腔","臺北偏泉腔","金門偏泉腔","新竹偏泉腔"]}]}
 {"key":"62d2d78df394f3a5","hanji":"訂單","tl":"tīng-tuann","headword":"3383311ca41008e7","sources":[{"source":"kautian","id":"22637"}],"accents":[],"tags":[]}
+{"key":"62d38f363689ea5e","hanji":"查某人","tl":"tsa̋-lâng","headword":"6b281db930211ee1","sources":[{"source":"kautian","id":"5097"}],"accents":[],"tags":[],"variant":"合音唸作"}
 {"key":"62d59d9fd1d1d630","hanji":"塗質","tl":"thôo-tsit","headword":"df9740307218c523","sources":[{"source":"kautian","id":"13767"}],"accents":[],"tags":[]}
 {"key":"62d9abfdf53343ec","hanji":"妓女","tl":"ki-lí","headword":"53d31b4c5a7d7a59","sources":[{"source":"kautian","id":"3062"}],"accents":[],"tags":["頭路"]}
 {"key":"62d9b8ecd3d68df5","hanji":"通訊工具","tl":"thong-sìn kang-khū","headword":"53dd640bda0495f9","sources":[{"source":"stti","id":"101711-1"}],"accents":[],"tags":[]}

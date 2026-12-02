@@ -100,6 +100,7 @@
 {"key":"8390c1584a4c4fab","hanji":"割耙","tl":"kuah-pē","headword":"2b88efd8a6681fbb","sources":[{"source":"kautian","id":"8212"}],"accents":[],"tags":["家私","頭路"]}
 {"key":"839108ccd986fe27","hanji":"割人的稻仔尾。","tl":"Kuah lâng ê tiū-á-bué.","headword":"c5b09dabbf5b8966","sources":[{"source":"kautian","id":"29030"}],"accents":[],"tags":[]}
 {"key":"8393b629920f6645","hanji":"媽祖廟","tl":"Má-tsóo-biō","headword":"5cc3c41d19fe8f6e","sources":[{"source":"kautian","id":"21522"}],"accents":[],"tags":["地號名"]}
+{"key":"8394f4e9ab7283cf","hanji":"賠償","tl":"pê-sióng","headword":"9191c3b128c097bf","sources":[{"source":"kautian","id":"11471"}],"accents":[],"tags":["生理"],"variant":"俗唸作"}
 {"key":"8395820172a93e07","hanji":"圳溝","tl":"tsùn-kau","headword":"26eba7f75656789b","sources":[{"source":"kautian","id":"2382"}],"accents":[],"tags":["厝宅","自然","頭路"]}
 {"key":"8396ae6dfa991fa1","hanji":"害去","tl":"hāi--khì","headword":"a01f81bc6cf8ca30","sources":[{"source":"kautian","id":"5908"}],"accents":[],"tags":["形容"]}
 {"key":"839837c7b2939007","hanji":"強度","tl":"kiông-tōo","headword":"030f2dd1d867afd2","sources":[{"source":"kautian","id":"26410"}],"accents":[],"tags":["形容"]}
@@ -169,6 +170,7 @@
 {"key":"83f46a1ea1fbfdda","hanji":"空喙哺舌","tl":"khang-tshuì-pōo-tsi̍h","headword":"9498bccedafb2107","sources":[{"source":"kautian","id":"4395"}],"accents":[],"tags":["性地"]}
 {"key":"83f847752a572051","hanji":"走相逐","tl":"tsáu-sio-jik","headword":"30f7dc90641243a5","sources":[{"source":"kautian","id":"3441"}],"accents":["宜蘭偏漳腔"],"tags":["𨑨迌"]}
 {"key":"83f995e8e59bded2","hanji":"頭擴","tl":"thâu-khok","headword":"9cc36f8aa8c47b2d","sources":[{"source":"kautian","id":"19575"}],"accents":[],"tags":[]}
+{"key":"83fa6548fbc03dff","hanji":"查某囡仔","tl":"tsőo gín-á","headword":"bff5d7cb332c1520","sources":[{"source":"kautian","id":"5099"}],"accents":[],"tags":[],"variant":"合音唸作"}
 {"key":"83fa8853b21172db","hanji":"雞髻","tl":"kue-kèr","headword":"253b848d597ab583","sources":[{"source":"kautian","id":"12729"}],"accents":["鹿港偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":["動物"]}
 {"key":"83fb5fa2fe2e7a43","hanji":"馴","tl":"sûn","headword":"b828ee23663eb0bc","sources":[{"source":"kautian","id":"16459"}],"accents":[],"tags":[]}
 {"key":"83fc68625f19aa19","hanji":"薰屎","tl":"hun-sái","headword":"178b3e193f76c76f","sources":[{"source":"kautian","id":"12564"}],"accents":[],"tags":["食食"]}

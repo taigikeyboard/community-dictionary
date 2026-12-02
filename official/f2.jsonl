@@ -102,6 +102,7 @@
 {"key":"f2afc266e9143c5a","hanji":"迷人","tl":"bê-lâng","headword":"4b3765ca982dc7bd","sources":[{"source":"kautian","id":"23928"}],"accents":[],"tags":["身軀"]}
 {"key":"f2b13380b6c176e7","hanji":"腱","tl":"kiàn","headword":"000865e7de7bbcf5","sources":[{"source":"kautian","id":"16368"}],"accents":[],"tags":[]}
 {"key":"f2b259605077e881","hanji":"豬母","tl":"tu-bó","headword":"51c31bae29238a3f","sources":[{"source":"kautian","id":"11406"}],"accents":["臺北偏泉腔","馬公偏泉腔"],"tags":["動物"]}
+{"key":"f2b31d8e78e476ab","hanji":"是非","tl":"sū-hui","headword":"0c9e807d1f197621","sources":[{"source":"kautian","id":"5019"}],"accents":[],"tags":["讀冊"],"variant":"俗唸作"}
 {"key":"f2b3f838c23859e5","hanji":"膩","tl":"jī","headword":"81102aa7f9f9c631","sources":[{"source":"kautian","id":"16963"}],"accents":[],"tags":[]}
 {"key":"f2b564b682cf2e24","hanji":"拍麻雀","tl":"phah-bâ-tshiok","headword":"856179ad4ba9074f","sources":[{"source":"kautian","id":"4097"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","新竹偏泉腔"],"tags":["𨑨迌"]}
 {"key":"f2b69983b34fda6f","hanji":"海綿筅","tl":"hái-mî-tshíng","headword":"82b12c2441a31b73","sources":[{"source":"taigitv","id":"1505"}],"accents":[],"tags":["家私"]}

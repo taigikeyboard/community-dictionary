@@ -67,6 +67,7 @@
 {"key":"ed6f4aea4d05d780","hanji":"櫼","tl":"tsinn","headword":"dd987be4169821d1","sources":[{"source":"kautian","id":"13087"}],"accents":[],"tags":[]}
 {"key":"ed718db2dece06ed","hanji":"解答","tl":"kái-tap","headword":"e754bf46561aa853","sources":[{"source":"kautian","id":"10033"}],"accents":[],"tags":[]}
 {"key":"ed71d6660839748c","hanji":"平安","tl":"pîng-an","headword":"8b7ec62e33ce497c","sources":[{"source":"kautian","id":"1700"}],"accents":[],"tags":[]}
+{"key":"ed723c7794c98743","hanji":"作弊","tl":"tsoh-piah","headword":"ab67336a79c27ada","sources":[{"source":"kautian","id":"2932"}],"accents":[],"tags":["讀冊"],"variant":"俗唸作"}
 {"key":"ed7362768635d214","hanji":"約分","tl":"iok-hun","headword":"dc8c40cb9894a8fa","sources":[{"source":"stti","id":"101245-1"}],"accents":[],"tags":[]}
 {"key":"ed7393b524dc299d","hanji":"牛棚","tl":"gû-pênn","headword":"78307848bb16bb7a","sources":[{"source":"taigitv","id":"281"}],"accents":[],"tags":["運動"]}
 {"key":"ed750f4ed4ef91cd","hanji":"肅靜","tl":"siok-tsīng","headword":"ef190b8b3a00e753","sources":[{"source":"kautian","id":"8926"}],"accents":[],"tags":["厝宅","性地"]}
@@ -101,6 +102,7 @@
 {"key":"ed9a41d327b73203","hanji":"補添","tl":"póo-thinn","headword":"56736db6489b3251","sources":[{"source":"kautian","id":"10024"}],"accents":[],"tags":["動作"]}
 {"key":"ed9b15cb77ec0c3e","hanji":"千島醬","tl":"tshian-tó-tsiùnn","headword":"79e899132cdf5419","sources":[{"source":"taigitv","id":"970"}],"accents":[],"tags":["食食"]}
 {"key":"ed9f6814f96d2f6f","hanji":"頇","tl":"hân","headword":"d8b8256b02f06592","sources":[{"source":"kautian","id":"16211"}],"accents":[],"tags":[]}
+{"key":"eda051e5771b97e5","hanji":"逃避","tl":"tô-phiah","headword":"5fe347bc41f1534d","sources":[{"source":"kautian","id":"6779"}],"accents":[],"tags":["性地"],"variant":"俗唸作"}
 {"key":"eda052d109ce992e","hanji":"贏","tl":"iânn","headword":"68483f9962690cfb","sources":[{"source":"kautian","id":"13009"}],"accents":[],"tags":["運動","形容"]}
 {"key":"eda197912d26d1e0","hanji":"帕仔","tl":"phè--á","headword":"a8dad052bc5e64b8","sources":[{"source":"kautian","id":"3826"}],"accents":["馬公偏泉腔"],"tags":["家私"]}
 {"key":"eda2494195619b53","hanji":"語句擴寫","tl":"gí-kù khok-siá","headword":"d44fa158a741d134","sources":[{"source":"stti","id":"100451-1"}],"accents":[],"tags":[]}

@@ -90,7 +90,7 @@
 {"key":"f48e1154b025aebe","hanji":"公轉","tl":"kong-tsuán","headword":"64d8870ef4d364df","sources":[{"source":"kautian","id":"26023"}],"accents":[],"tags":["自然"]}
 {"key":"f48eda4c6c69fce9","hanji":"脫輪","tl":"thu̍t-lûn","headword":"fc5a100aed97f69e","sources":[{"source":"kautian","id":"7805"},{"source":"stti","id":"104255-1"}],"accents":[],"tags":["病疼"]}
 {"key":"f493257061955f1f","hanji":"竹山鎮","tl":"Tik-san-tìn","headword":"49cf71d0d0041a81","sources":[{"source":"kautian","id":"21046"}],"accents":[],"tags":["地號名"]}
-{"key":"f495a2347ff7d6bf","hanji":"查某囝","tl":"tsa̋u-kiánn","headword":"234f49de904a49cc","sources":[{"source":"kautian","id":"5098"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","臺中偏漳腔"],"tags":["親情"]}
+{"key":"f495a2347ff7d6bf","hanji":"查某囝","tl":"tsa̋u-kiánn","headword":"234f49de904a49cc","sources":[{"source":"kautian","id":"5098"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","臺中偏漳腔"],"tags":["親情"],"variant":"合音唸作"}
 {"key":"f497c20414b0dcd1","hanji":"迎","tl":"ngiâ","headword":"4338f954277f0624","sources":[{"source":"kautian","id":"4487"}],"accents":[],"tags":["動作"]}
 {"key":"f497fb7f41ddd769","hanji":"沙挑","tl":"sua-thio","headword":"3a7938f67346d29b","sources":[{"source":"kautian","id":"3307"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","新竹偏泉腔"],"tags":["家私","科技"]}
 {"key":"f4998e68148e80ec","hanji":"豬哥牙","tl":"tu-ko-gê","headword":"70f7da42f487de70","sources":[{"source":"kautian","id":"11435"}],"accents":[],"tags":["身軀"]}

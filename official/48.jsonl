@@ -14,6 +14,7 @@
 {"key":"480be5388652c319","hanji":"大車齒","tl":"tuā-tshia-khí","headword":"8e55a7df009a70bd","sources":[{"source":"stti","id":"100127-1"}],"accents":[],"tags":[]}
 {"key":"480dffb71a2d3a15","hanji":"豬母癲","tl":"ti-bó-tian","headword":"d1540925894853bd","sources":[{"source":"kautian","id":"14468"}],"accents":["宜蘭偏漳腔","臺中偏漳腔"],"tags":["病疼"]}
 {"key":"480ff19b0b40fa29","hanji":"信息","tl":"sìn-sit","headword":"3f207204cbd4d6c6","sources":[{"source":"kautian","id":"24250"}],"accents":[],"tags":["科技"]}
+{"key":"48101c26c751f592","hanji":"沙漠","tl":"sua-bôo","headword":"2c64cb3bfe1f5ef1","sources":[{"source":"kautian","id":"3320"}],"accents":[],"tags":["自然"],"variant":"俗唸作"}
 {"key":"4813168436bd4ce5","hanji":"咸豐草","tl":"hâm-hong-tsháu","headword":"3d49aaf4b9d69bd0","sources":[{"source":"kautian","id":"27401"},{"source":"stti","id":"102815-3"},{"source":"kungge","id":"F3028"}],"accents":[],"tags":[]}
 {"key":"481364f33267a7a2","hanji":"忙","tl":"bâng","headword":"0acfe7891f1bcd59","sources":[{"source":"kautian","id":"14775"}],"accents":[],"tags":[]}
 {"key":"4815436e9eef3144","hanji":"大頭狗母","tl":"tuā-thâu-káu-bó","headword":"ae6dedf9e355c73e","sources":[{"source":"kautian","id":"17850"}],"accents":[],"tags":[]}

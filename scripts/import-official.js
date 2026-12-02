@@ -6,14 +6,15 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { cleanText, entryKey, issueText, readingIssues } from '../lib/entry.js';
-import { OFFICIAL_ACCENTS, OFFICIAL_DIR, OFFICIAL_SOURCES, officialHeadword, serializeReading, shardPath, SOURCE_ORDER } from '../lib/official.js';
+import { EXAMPLES_PATH, OFFICIAL_ACCENTS, OFFICIAL_DIR, OFFICIAL_SOURCES, OFFICIAL_VARIANTS, officialHeadword, serializeExamples, serializeReading, shardPath, SOURCE_ORDER } from '../lib/official.js';
 import { parseCsv } from './import-batch.js';
 import { inTagOrder, kautianTags, kunggeTags, taigitvTags } from './official-tags.js';
 
 // Writes the official snapshot (roadmap § Official base words) from the raw sources, laid out as
 // <source>/<file> (TaigiKeyboard's dictionary/sources/official without its data/raw levels):
-// official/<hh>.jsonl, official/sources.json (input blob SHAs and row counts, read by the weekly
-// import's fingerprint check) and official/dropped.tsv.
+// official/<hh>.jsonl, official/examples.jsonl (教典 例句 by headword), official/sources.json
+// (input blob SHAs and row counts, read by the weekly import's fingerprint check) and
+// official/dropped.tsv.
 //
 //   node scripts/import-official.js [<sources dir>] [--force]
 //
@@ -80,28 +81,30 @@ const clean = (text) => cleanText(text.replace(MARKER_RE, ''));
 // a Hanji cell listing forms split by 、 → its first
 const firstForm = (hanji) => clean(hanji.split('、')[0]);
 
-const KAUTIAN_SHEETS = ['詞目', '又唸作', '語音差異', '詞彙比較'];
+const KAUTIAN_SHEETS = ['詞目', '又唸作', ...OFFICIAL_VARIANTS, '語音差異', '詞彙比較'];
 // a candidate's `sheet` is its index in KAUTIAN_SHEETS
 const HEADWORD_SHEET = KAUTIAN_SHEETS.indexOf('詞目');
-const ALTERNATIVE_SHEET = KAUTIAN_SHEETS.indexOf('又唸作');
 const ACCENT_SHEET = KAUTIAN_SHEETS.indexOf('語音差異');
 const COMPARED = KAUTIAN_SHEETS.indexOf('詞彙比較');
+// read besides the reading sheets (kautianExamples)
+const EXAMPLE_SHEET = '例句';
 // a 詞彙比較 cell's usage note, as 柴梳 `tshâ-se(大)` or `（透）中晝`: not part of the word
 const NOTE_RE = /^\s*[(（][^)）]*[)）]|[(（][^)）]*[)）]\s*$/gu;
 // the leading columns read by position; a changed layout stops the import
 const KAUTIAN_HEADERS = {
   詞目: ['詞目id', '詞目類型', '漢字', '羅馬字', '分類'],
   又唸作: ['詞目id', '漢字', '羅馬字'],
+  ...Object.fromEntries(OFFICIAL_VARIANTS.map((name) => [name, ['詞目id', '漢字', '羅馬字']])),
   語音差異: ['詞目id', '漢字', ...OFFICIAL_ACCENTS],
   詞彙比較: ['華語詞目id', '華語詞目', '腔', '漢字', '羅馬字'],
 };
 
 // 教典 sheets → candidate readings { source, id, hanji, tl, accents, tags }; every reading of a 詞目
-// takes the site tags of the 詞目's 分類 (scripts/official-tags.js). 詞目 and 又唸作 cells may list
-// readings split by "/"; a 語音差異 accent cell lists them split by commas. A Hanji cell listing
-// forms split by 、 keeps its first. `sheet` ranks a reading's claim on a key several 詞目id share:
-// 詞目 before 又唸作 before 語音差異. A 詞彙比較 row (the word one accent uses for a Mandarin word,
-// maintainer 2026-12-02) has no 詞目id: it takes the one 詞目 whose Hanji it shares, or none (id '',
+// takes the site tags of the 詞目's 分類 (scripts/official-tags.js). 詞目, 又唸作, 俗唸作 and 合音唸作
+// cells may list readings split by "/"; a 語音差異 accent cell lists them split by commas. A Hanji
+// cell listing forms split by 、 keeps its first. `sheet` ranks a reading's claim on a key several
+// 詞目id share: 詞目 before 又唸作 before 俗唸作 / 合音唸作 before 語音差異. A 詞彙比較 row (the
+// word one accent uses for a Mandarin word, maintainer 2026-12-02) has no 詞目id: it takes the one 詞目 whose Hanji it shares, or none (id '',
 // `unowned` says why); mergeReadings ranks it after every other candidate.
 export function kautianReadings(sheets) {
   for (const [name, expected] of Object.entries(KAUTIAN_HEADERS)) {
@@ -118,8 +121,11 @@ export function kautianReadings(sheets) {
     else readings.push(reading);
   };
   for (const [id, , hanji = '', tl = ''] of headwords) for (const part of tl.split('/')) add(HEADWORD_SHEET, id, hanji, part);
-  const [, ...alternatives] = sheets.又唸作;
-  for (const [id, hanji = '', tl = ''] of alternatives) for (const part of tl.split('/')) add(ALTERNATIVE_SHEET, id, hanji, part);
+  // a 詞目's other readings: 又唸作, 俗唸作, 合音唸作
+  for (const name of ['又唸作', ...OFFICIAL_VARIANTS]) {
+    const [, ...rows] = sheets[name];
+    for (const [id, hanji = '', tl = ''] of rows) for (const part of tl.split('/')) add(KAUTIAN_SHEETS.indexOf(name), id, hanji, part);
+  }
   const [, ...accents] = sheets.語音差異;
   for (const [id, hanji = '', ...cells] of accents) {
     cells.slice(0, OFFICIAL_ACCENTS.length).forEach((cell, i) => {
@@ -138,6 +144,29 @@ export function kautianReadings(sheets) {
     add(COMPARED, owners.length === 1 ? owners[0] : '', hanji, tl, [accent], { concept, ...unowned });
   }
   return { readings, dropped };
+}
+
+// The 例句 sheet → { examples: lines of official/examples.jsonl, dropped }. A 詞目's examples go to
+// its headword, in 義項id then 例句順序 order, when some snapshot line has that headword (`headwords`,
+// a Set); a 詞目 heading no line (no Tâi-lô, or every reading kept by a lower 詞目id) has no card to
+// show them on, so each of its rows is dropped and listed. The 華語 and audio columns are left out.
+export async function kautianExamples(rows, headwords) {
+  const expected = ['詞目id', '義項id', '例句順序', '漢字', '羅馬字'];
+  const [header, ...body] = rows;
+  if (header.slice(0, expected.length).join() !== expected.join()) throw new Error(`ODS: ${EXAMPLE_SHEET} columns are ${header.join(', ')}, expected ${expected.join(', ')}`);
+  const ordered = body.toSorted((a, b) => ids.compare(a[0], b[0]) || ids.compare(a[1], b[1]) || ids.compare(a[2], b[2]));
+  const examples = [];
+  const dropped = [];
+  const groups = [...Map.groupBy(ordered, (row) => row[0])];
+  const headwordOf = await Promise.all(groups.map(([id]) => officialHeadword('kautian', id)));
+  for (const [i, [id, group]] of groups.entries()) {
+    const headword = headwordOf[i];
+    const pairs = group.map(([, , , hanji = '', tl = '']) => ({ hanji: cleanText(hanji), tl: cleanText(tl) }));
+    if (headwords.has(headword)) examples.push({ headword, source: 'kautian', id, examples: pairs });
+    else dropped.push(...pairs.map((pair) => ({ source: 'kautian', id, ...pair, reason: `${EXAMPLE_SHEET}: no line has this 詞目's headword` })));
+  }
+  examples.sort((a, b) => (a.headword < b.headword ? -1 : 1));
+  return { examples, dropped };
 }
 
 const tagsShaped = (tags) => tags === undefined || (Array.isArray(tags) && tags.every((tag) => typeof tag?.title === 'string'));
@@ -246,7 +275,7 @@ export function kunggeReadings(words) {
 
 // IDs compare by their numbers: 9 before 10, 100083-2 before 100083-10
 const ids = new Intl.Collator('en', { numeric: true });
-// only 教典 candidates carry a `sheet` (詞目 0, 又唸作 1, 語音差異 2, 詞彙比較 3)
+// only 教典 candidates carry a `sheet` (its index in KAUTIAN_SHEETS)
 const byRank = (a, b) =>
   SOURCE_ORDER.indexOf(a.source) - SOURCE_ORDER.indexOf(b.source)
   || (a.sheet ?? 0) - (b.sheet ?? 0)
@@ -256,7 +285,8 @@ const sameWord = (a, b) => a.source === b.source && a.id === b.id;
 
 // Candidates → { readings (snapshot lines, sorted by key), dropped [{ source, id, hanji, tl, reason }] }.
 // Readings with one key merge: the best-ranked candidate (source priority, then 詞目 sheet before
-// 又唸作 before 語音差異, then the lowest ID) gives the spelling and headword; sources are a union.
+// 又唸作 before 俗唸作 / 合音唸作 before 語音差異, then the lowest ID) gives the spelling and
+// headword; sources are a union.
 // `accents` are those its own headword's 語音差異 lists for it; a 語音差異 reading of another 詞目
 // that is spelled the same keeps its accents apart in `otherAccents` [{ source, id, accents }], so
 // they show on that 詞目's card, not on this one (毛 811 宜蘭 moo is not 毛 14664 moo).
@@ -277,8 +307,10 @@ async function mergeGroups(candidates, keys) {
     // the site tags of every word spelled so (中和 is a 詞目 twice: a district and a station), except
     // another 詞目 whose 語音差異 only happens to spell it so
     const tags = inTagOrder(group.filter((c) => c.sheet !== ACCENT_SHEET || sameWord(c, best)).flatMap((c) => c.tags));
+    // a 俗唸作 / 合音唸作 reading of the line's own 詞目, unless it is the 詞目's own reading too
+    const variant = best.sheet === HEADWORD_SHEET ? undefined : OFFICIAL_VARIANTS.find((name) => group.some((c) => sameWord(c, best) && c.sheet === KAUTIAN_SHEETS.indexOf(name)));
     const reading = { key, hanji: best.hanji, tl: best.tl, headword: await officialHeadword(best.source, best.id), sources, accents: accentsOf(best), tags };
-    return otherAccents.length > 0 ? { ...reading, otherAccents } : reading;
+    return { ...reading, ...(otherAccents.length > 0 && { otherAccents }), ...(variant && { variant }) };
   }));
 }
 
@@ -331,12 +363,13 @@ async function main() {
   const bytes = Object.fromEntries(Object.entries(inputs).map(([source, path]) => [source, readFileSync(join(dir, path))]));
 
   const xml = execFileSync('unzip', ['-p', join(dir, inputs.kautian), 'content.xml'], { maxBuffer: 512 * 1024 * 1024 }).toString('utf8');
-  const sheets = readOdsSheets(xml, KAUTIAN_SHEETS);
+  const sheets = readOdsSheets(xml, [...KAUTIAN_SHEETS, EXAMPLE_SHEET]);
   const taigitvWords = JSON.parse(bytes.taigitv.toString('utf8'));
   const sttiRows = parseCsv(bytes.stti.toString('utf8'));
   const kunggeWords = JSON.parse(bytes.kungge.toString('utf8'));
   const counts = {
     ...Object.fromEntries(KAUTIAN_SHEETS.map((name) => [`kautian ${name}`, sheets[name].length - 1])),
+    [`kautian ${EXAMPLE_SHEET}`]: sheets[EXAMPLE_SHEET].length - 1,
     taigitv: taigitvWords.length,
     stti: sttiRows.length - 1,
     kungge: kunggeWords.length,
@@ -354,11 +387,13 @@ async function main() {
   const kungge = kunggeReadings(kunggeWords);
   const merged = await mergeReadings([...kautian.readings, ...taigitvReadings(taigitvWords), ...stti.readings, ...kungge.readings]);
   const { readings } = merged;
-  const dropped = [...kautian.dropped, ...stti.dropped, ...kungge.dropped, ...merged.dropped];
+  const examples = await kautianExamples(sheets[EXAMPLE_SHEET], new Set(readings.map((r) => r.headword)));
+  const dropped = [...kautian.dropped, ...stti.dropped, ...kungge.dropped, ...merged.dropped, ...examples.dropped];
 
   for (const name of readdirSync(OUT)) if (name.endsWith('.jsonl')) rmSync(join(OUT, name));
   const shards = Map.groupBy(readings, (r) => shardPath(r.key));
   for (const [path, lines] of shards) writeFileSync(join(ROOT, path), lines.map((r) => `${serializeReading(r)}\n`).join(''));
+  writeFileSync(join(ROOT, EXAMPLES_PATH), examples.examples.map((e) => `${serializeExamples(e)}\n`).join(''));
 
   const blobs = Object.fromEntries(Object.entries(inputs).map(([source, path]) => [source, { path, blob: gitBlobSha(bytes[source]) }]));
   writeFileSync(statePath, `${JSON.stringify({ inputs: blobs, counts }, null, 2)}\n`);

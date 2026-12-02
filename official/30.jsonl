@@ -33,6 +33,7 @@
 {"key":"303fbc2a29fe95b8","hanji":"微微仔風","tl":"bî-bî-á-hong","headword":"b6934a5a0f181835","sources":[{"source":"kautian","id":"29911"}],"accents":[],"tags":[]}
 {"key":"303ff984d3ae616c","hanji":"阮","tl":"gún","headword":"168e3e4bf60e9e0d","sources":[{"source":"kautian","id":"3401"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":[]}
 {"key":"3041f66cb631df8a","hanji":"農業社會","tl":"lông-gia̍p siā-huē","headword":"5870b08de1ee8db9","sources":[{"source":"stti","id":"102086-1"}],"accents":[],"tags":[]}
+{"key":"304332f60d2d25db","hanji":"查某間","tl":"tsőo-king","headword":"0cef85269736fb78","sources":[{"source":"kautian","id":"5103"}],"accents":[],"tags":["頭路"],"variant":"合音唸作"}
 {"key":"30434516e595285b","hanji":"楔","tl":"seh","headword":"4d734e8ed37d8f80","sources":[{"source":"kautian","id":"9569"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["動作"]}
 {"key":"304466c64515f54f","hanji":"雕刻機","tl":"tiau-khik-ki","headword":"710f50ab653a542e","sources":[{"source":"kungge","id":"S6005"}],"accents":[],"tags":["家私"]}
 {"key":"3045e3d36af4cd45","hanji":"尻川口","tl":"kha-tshng-kháu","headword":"9d9c96a84e65c270","sources":[{"source":"kautian","id":"1669"}],"accents":["金門偏泉腔","新竹偏泉腔"],"tags":["身軀"]}
@@ -71,6 +72,7 @@
 {"key":"3080316c62f83d5d","hanji":"黃色","tl":"n̂g-sik","headword":"413a346fdb8575ee","sources":[{"source":"kautian","id":"9236"}],"accents":[],"tags":["形容"]}
 {"key":"30804bcd671ae3d8","hanji":"交通工具","tl":"kau-thong-kang-kū","headword":"f0f9dfcb42dce2d9","sources":[{"source":"stti","id":"100606-1"}],"accents":[],"tags":[]}
 {"key":"308343ab92b3200a","hanji":"走閃","tl":"tsáu-siám","headword":"180c92149ba076ba","sources":[{"source":"kautian","id":"3454"}],"accents":[],"tags":["動作"]}
+{"key":"3083614e8a2ee35d","hanji":"新鮮","tl":"sin-sián","headword":"3b742fd99285b3fc","sources":[{"source":"kautian","id":"9558"}],"accents":[],"tags":[],"variant":"俗唸作"}
 {"key":"3085317747c4db5f","hanji":"緊急安置所","tl":"kín-kip an-tì-sóo","headword":"d739bbbb014783b7","sources":[{"source":"stti","id":"102228-1"}],"accents":[],"tags":[]}
 {"key":"3088e0a095a17699","hanji":"偵探","tl":"tsing-thàm","headword":"a8ed74b9a54439de","sources":[{"source":"kautian","id":"24555"}],"accents":[],"tags":[]}
 {"key":"3089cd083e320af7","hanji":"晟手的手琢仔","tl":"tshiânn-tshiú ê tshiú-tok-á","headword":"535258acbd223f4e","sources":[{"source":"kungge","id":"S2010"}],"accents":[],"tags":["家私"]}

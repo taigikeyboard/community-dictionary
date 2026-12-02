@@ -127,7 +127,7 @@
 {"key":"8fc77d627f6c5fe5","hanji":"迎鬧熱","tl":"giâ-nāu-jia̍t","headword":"0c2319ad4039c639","sources":[{"source":"kautian","id":"4642"}],"accents":[],"tags":[]}
 {"key":"8fc77dbeed484769","hanji":"攪絞","tl":"kiáu-ká","headword":"b87fa7e19e8d3f3b","sources":[{"source":"kautian","id":"13265"}],"accents":["宜蘭偏漳腔","臺南混合腔"],"tags":["病疼"]}
 {"key":"8fc88121362bdf23","hanji":"陽具","tl":"iông-kū","headword":"7f5b148b8eda4980","sources":[{"source":"stti","id":"101742-2"}],"accents":[],"tags":[]}
-{"key":"8fc930a6d3894f01","hanji":"佗位","tl":"tueh","headword":"e076af550a949266","sources":[{"source":"kautian","id":"2894"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":[]}
+{"key":"8fc930a6d3894f01","hanji":"佗位","tl":"tueh","headword":"e076af550a949266","sources":[{"source":"kautian","id":"2894"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":[],"variant":"合音唸作"}
 {"key":"8fc9a0caf04015a3","hanji":"漚鬱熱","tl":"àu-ut-jua̍h","headword":"750492f14dffb49d","sources":[{"source":"kautian","id":"10644"}],"accents":[],"tags":["自然"]}
 {"key":"8fcb5584482c634b","hanji":"高胡","tl":"ko-ôo","headword":"3120451c96f2d9c0","sources":[{"source":"stti","id":"104053-1"}],"accents":[],"tags":[]}
 {"key":"8fce003cfe9857d4","hanji":"正著時","tl":"tsiànn-tio̍h-sî","headword":"5dc3bce494a5eb4c","sources":[{"source":"kautian","id":"1781"}],"accents":[],"tags":["時間"]}

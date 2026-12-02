@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { credit, fromItaigi } from '../lib/entry.js';
 import { foldSearch } from '../site/logic.js';
-import { officialHeadword, packOfficialRow } from '../lib/official.js';
+import { examplesFile, officialHeadword, packOfficialRow } from '../lib/official.js';
 import { checkOfficial, checkTree } from './check-tree.js';
 
 // Compiles entries/ and official/ into the site's rows, one per (Hanji, Tâi-lô) key listing every
@@ -53,16 +53,16 @@ function orderRows(rows) {
 }
 
 // Community rows plus the official readings (official/*.jsonl): a reading lends a row of its key
-// its spelling, its headword (it outranks every attestation's) and `official` { sources, accents, tags };
-// a reading no one attests becomes a row of its own with no attestations. `otherAccents` entries
-// carry their headword (withOtherHeadwords), so the site can put them on that word's card.
+// its spelling, its headword (it outranks every attestation's) and `official` { sources, accents,
+// tags, variant? }; a reading no one attests becomes a row of its own with no attestations.
+// `otherAccents` entries carry their headword (withOtherHeadwords), so the site can put them on that word's card.
 // A row whose contributed spelling differs (case, spaces) keeps it in `spelled`, so 修改 starts from
 // the entry as written (site/mine-page.js).
 export function withOfficial(rows, readings) {
   const merged = rows.map((row) => ({ ...row }));
   const index = new Map(merged.map((row) => [row.key, row]));
-  for (const { key, hanji, tl, headword, sources, accents, tags, otherAccents } of readings) {
-    const official = { sources, accents, tags, ...(otherAccents && { otherAccents }) };
+  for (const { key, hanji, tl, headword, sources, accents, tags, otherAccents, variant } of readings) {
+    const official = { sources, accents, tags, ...(otherAccents && { otherAccents }), ...(variant && { variant }) };
     const row = index.get(key);
     if (!row) {
       merged.push({ key, hanji, tl, headword, official, attestations: [] });
@@ -123,7 +123,19 @@ export function searchRow({ headword, ...row }, romanize) {
   return { ...row, ...(headword !== row.key && { headword }), ...romanize?.(row.tl) };
 }
 
-// Writes dist/dictionary.csv, dist/search.json and dist/official.json; returns false (after logging)
+// The official examples (official/examples.jsonl) as the word page fetches them: dist/<examplesFile>,
+// one per headword prefix, { headword: [[hanji, tl], …] } (roadmap § 俗唸作, 合音唸作 and 例句).
+async function writeExamples(outDir, lines) {
+  await mkdir(join(outDir, 'examples'), { recursive: true });
+  const files = Map.groupBy(lines, (line) => examplesFile(line.headword));
+  await Promise.all(
+    [...files].map(([file, group]) =>
+      writeFile(join(outDir, file), JSON.stringify(Object.fromEntries(group.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])])))),
+    ),
+  );
+}
+
+// Writes dist/dictionary.csv, dist/search.json, dist/official.json and dist/examples/; returns false (after logging)
 // on invalid entries or official readings.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
 // command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule.
@@ -145,6 +157,7 @@ export async function compile(root, { romanize } = {}) {
   const unattested = rows.filter((row) => row.attestations.length === 0).map((row) => packOfficialRow({ ...row, ...romanize?.(row.tl) }));
   await writeFile(join(outDir, 'search.json'), `${JSON.stringify(attested)}\n`);
   await writeFile(join(outDir, 'official.json'), `${JSON.stringify(unattested)}\n`);
+  await writeExamples(outDir, official.examples);
   console.log(`compile: ${count} entry files + ${official.readings.length} official readings → ${attested.length} + ${unattested.length} rows in dist/`);
   return true;
 }

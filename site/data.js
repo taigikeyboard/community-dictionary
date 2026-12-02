@@ -1,4 +1,4 @@
-import { unpackOfficialRow } from '../lib/official.js';
+import { examplesFile, unpackOfficialRow } from '../lib/official.js';
 import { indexRows } from './logic.js';
 
 // The site's data files (built into dist/ by scripts/build-site.js), each fetched once and cached.
@@ -34,3 +34,16 @@ export const loadRows = (() => {
   return () =>
     Promise.all([loadSearch(), loadOfficial()]).then(([rows, official]) => (index ??= indexRows([...rows, ...official.map(unpackOfficialRow)])));
 })();
+
+// A headword's official examples [[hanji, tl]] (roadmap § 俗唸作, 合音唸作 and 例句), from the
+// file of its prefix (lib/official.js examplesFile), each file fetched once; [] when it has none or
+// the file fails to load: the card then shows without them.
+const examplesFiles = new Map();
+export function loadExamples(headword) {
+  const file = examplesFile(headword);
+  if (!examplesFiles.has(file)) examplesFiles.set(file, cachedJson(file));
+  return examplesFiles.get(file)().then(
+    (byHeadword) => byHeadword[headword] ?? [],
+    () => [],
+  );
+}

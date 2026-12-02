@@ -81,6 +81,7 @@
 {"key":"c89bc7b3751ba532","hanji":"看有","tl":"khuànn-ū","headword":"d96bf9a5df73ef83","sources":[{"source":"kautian","id":"5326"}],"accents":[],"tags":["動作"]}
 {"key":"c89e76be1df98801","hanji":"加法心算","tl":"ka-huat sim-sǹg","headword":"c1e064e68dbeee86","sources":[{"source":"stti","id":"100423-1"}],"accents":[],"tags":[]}
 {"key":"c89f04a10822646f","hanji":"坐","tl":"tsē","headword":"51f6ac5cd18486a3","sources":[{"source":"kautian","id":"3022"}],"accents":["臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","馬公偏泉腔","臺中偏漳腔"],"tags":["厝宅","交通","動作"]}
+{"key":"c8a334b50a1b7927","hanji":"避免","tl":"phiah-bián","headword":"d61be29a3f2f4c43","sources":[{"source":"kautian","id":"12423"}],"accents":[],"tags":["心情"],"variant":"俗唸作"}
 {"key":"c8a47c0f4095543e","hanji":"鍋","tl":"ko","headword":"7a85fec391f73434","sources":[{"source":"kautian","id":"12416"}],"accents":[],"tags":["家私"]}
 {"key":"c8aa6ecc40a6ffc4","hanji":"挑","tl":"thiáu","headword":"dab1015535a7f778","sources":[{"source":"kautian","id":"15261"}],"accents":[],"tags":[]}
 {"key":"c8aa8570d6243e46","hanji":"高階","tl":"ko-kai","headword":"8bcedf484f868b86","sources":[{"source":"kautian","id":"23766"}],"accents":[],"tags":[]}

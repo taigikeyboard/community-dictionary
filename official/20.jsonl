@@ -94,7 +94,7 @@
 {"key":"20aceb4102dbc4b9","hanji":"枇","tl":"pî","headword":"49dfcbfa7c8e1225","sources":[{"source":"kautian","id":"4190"}],"accents":[],"tags":["形容"]}
 {"key":"20ae26655b7a1c35","hanji":"天氣圖","tl":"thinn-khì-tôo","headword":"130a26828d55fc35","sources":[{"source":"stti","id":"100280-1"}],"accents":[],"tags":[]}
 {"key":"20af29a76522ddc9","hanji":"變啥空","tl":"pìnn-siánn-khang","headword":"002445d3d12d7f90","sources":[{"source":"kautian","id":"20293"}],"accents":[],"tags":[]}
-{"key":"20b0076bd00b8f43","hanji":"遇","tl":"bū","headword":"09ccde4fdd44dcfb","sources":[{"source":"kautian","id":"10144"}],"accents":["新竹偏泉腔"],"tags":["動作"]}
+{"key":"20b0076bd00b8f43","hanji":"遇","tl":"bū","headword":"09ccde4fdd44dcfb","sources":[{"source":"kautian","id":"10144"}],"accents":["新竹偏泉腔"],"tags":["動作"],"variant":"俗唸作"}
 {"key":"20b024ff3d1d9388","hanji":"頂目睫毛","tl":"tíng ba̍k-tsiah-mn̂g","headword":"28b2473159b893e0","sources":[{"source":"taigitv","id":"1423"}],"accents":[],"tags":["家私"]}
 {"key":"20b077d3afc33958","hanji":"頂面","tl":"tíng-bīn","headword":"6e2f49e5f5ef7f21","sources":[{"source":"kautian","id":"8046"}],"accents":[],"tags":["人物"]}
 {"key":"20b1d18ebf4bc982","hanji":"聞","tl":"bûn","headword":"58798894bcb2cffc","sources":[{"source":"kautian","id":"16594"}],"accents":[],"tags":[]}

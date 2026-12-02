@@ -2,7 +2,7 @@ import { credit, fromItaigi } from '../lib/entry.js';
 import { REPO_URL } from './config.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { addReadingRoute, attestRoute, editRoute, officialSources, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
+import { addReadingRoute, attestRoute, editRoute, headwordOf, officialSources, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
 import { listJoin, t } from './strings.js';
 import { contributorLinks, readings, tagLink, tlSpan } from './word-parts.js';
@@ -105,7 +105,10 @@ function creditLinks(attestations, names) {
 // Tâi-lô in sight with the 台羅 switch off, since the reading is what sets it apart.
 // `user` is the signed-in contributor, or null: 修改 edits their own attestation, else the earliest
 // (compile.js orders attestations by date); 我遮嘛按呢講 shows unless they already attest it.
-function readingSection(row, { title = null, user = null, titleHanji = null }) {
+// `examples`, the headword's official examples [[hanji, tl]] (word page only, on the first reading
+// 教典 credits, so they sit beside its source), follow the community's in 例句. A 俗唸作 / 合音唸作
+// reading is labelled after its Tâi-lô.
+function readingSection(row, { title = null, user = null, titleHanji = null, examples = [] }) {
   const { attestations } = row;
   const own = user ? attestations.find((a) => a.contributor_id === user.id) : null;
   const target = own ?? attestations[0] ?? null;
@@ -115,8 +118,8 @@ function readingSection(row, { title = null, user = null, titleHanji = null }) {
   const details = [
     [t('field.accents'), listJoin(accents)],
     [t('field.meaning'), pick('meaning').join('\n')],
-    // each example as its Hanji line over its Tâi-lô line
-    [t('field.examples'), unique(attestations.flatMap((a) => a.examples.map((e) => [e.hanji, e.tl].filter(Boolean).join('\n')))).join('\n')],
+    // each example as its Hanji line over its Tâi-lô line: the community's, then the official ones
+    [t('field.examples'), unique([...attestations.flatMap((a) => a.examples.map((e) => [e.hanji, e.tl])), ...examples].map((pair) => pair.filter(Boolean).join('\n'))).join('\n')],
     [t('field.note'), pick('note').join('\n')],
   ].filter(([, value]) => value !== '');
   const contributors = unique(attestations.flatMap(credit));
@@ -150,6 +153,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null }) {
     { class: 'card-readings' },
     later && row.hanji !== titleHanji ? h('span', { class: 'reading-hanji' }, row.hanji) : null,
     tlSpan(row, later ? { switchable: false } : {}),
+    row.official?.variant ? h('span', { class: 'reading-variant' }, t(`variant.${row.official.variant}`)) : null,
     readings(row),
   );
   // the head line (the headword, or the reading) shares a row with the buttons, so a long word
@@ -172,13 +176,17 @@ function readingSection(row, { title = null, user = null, titleHanji = null }) {
 // then 加一个讀音. With `headword` the card leads with the word, linked to its own page (tag pages,
 // where the word page also holds its 討論, discussion.js); a word page already names it in the
 // heading.
-function wordCard(group, { headword, user = null }) {
+function wordCard(group, { headword, user = null, examples = null }) {
   const [first] = group;
+  // the reading the official examples go under: the first 教典 credits (community readings come first)
+  const credited = Math.max(0, group.findIndex((row) => row.official?.sources.some((s) => s.source === 'kautian')));
   const title = headword ? h('a', { class: 'card-hanji', href: wordRoute(first.hanji, first.tl) }, wordTitle(first)) : null;
   return h(
     'article',
     { class: 'word-card' },
-    group.map((row, i) => readingSection(row, { title: i === 0 ? title : null, user, titleHanji: i > 0 ? first.hanji : null })),
+    group.map((row, i) =>
+      readingSection(row, { title: i === 0 ? title : null, user, titleHanji: i > 0 ? first.hanji : null, examples: i === credited ? (examples?.get(headwordOf(first)) ?? []) : [] }),
+    ),
     h('a', { class: 'card-add', href: addReadingRoute(first.key) }, icon('plus'), t('card.addReading')),
   );
 }

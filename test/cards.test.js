@@ -138,3 +138,17 @@ test('an official reading lists its accents with the rest and its sources in the
   assert.deepEqual(linksTo('#/edit/'), [`#/edit/someone/${'b'.repeat(16)}`]);
   assert.deepEqual(linksTo('#/attest/'), [`#/attest/${KEY}`, `#/attest/${'b'.repeat(16)}`]);
 });
+
+test('a word page card labels a 俗唸作 reading and lists the official examples after the community’s', () => {
+  const headword = 'f'.repeat(16);
+  const main = { key: KEY, hanji: '危險', tl: 'guî-hiám', headword, official: { sources: [{ source: 'kautian', id: '2253' }], accents: [], tags: [] }, attestations: [attestation({ examples: [{ hanji: '真危險', tl: 'tsin guî-hiám' }] })] };
+  const colloquial = { key: 'b'.repeat(16), hanji: '危險', tl: 'uî-hiám', headword, official: { sources: [{ source: 'kautian', id: '2253' }], accents: [], tags: [], variant: '俗唸作' }, attestations: [] };
+  const list = new FakeElement('div');
+  cardList(list, [[main, colloquial]], { headword: false, examples: new Map([[headword, [['足危險', 'tsiok guî-hiám'], ['真危險', 'tsin guî-hiám']]]]) });
+  const card = list.children[0];
+  const all = (name) => [...card.walk()].filter((el) => el.attributes.class === name);
+  assert.deepEqual(all('reading-variant').map((el) => el.textContent), ['俗唸作']);
+  // the first reading's 例句: the community's, then the official ones, each example once
+  assert.match(all('card-details')[0].textContent, /例句真危險\ntsin guî-hiám\n足危險\ntsiok guî-hiám說明/);
+  assert.equal(all('card-details').length, 1);
+});

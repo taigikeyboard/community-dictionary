@@ -24,7 +24,7 @@
 {"key":"891f016a66add7af","hanji":"履行","tl":"lí-hîng","headword":"01d2a3ee1971bf63","sources":[{"source":"kautian","id":"24629"}],"accents":[],"tags":["動作"]}
 {"key":"891fd8d9f42eb3bc","hanji":"新增","tl":"sin-tsing","headword":"9ef5672dc8e28d4c","sources":[{"source":"kautian","id":"26546"}],"accents":[],"tags":[]}
 {"key":"8921629028846daa","hanji":"袂曉","tl":"buě-hiáu","headword":"a9d85c8d8928f6d0","sources":[{"source":"kautian","id":"6660"}],"accents":["鹿港偏泉腔"],"tags":["性地"]}
-{"key":"8924fae5370cb358","hanji":"下昏","tl":"i̋ng","headword":"553ee5478944e7c4","sources":[{"source":"kautian","id":"364"}],"accents":["臺南混合腔"],"tags":["時間"]}
+{"key":"8924fae5370cb358","hanji":"下昏","tl":"i̋ng","headword":"553ee5478944e7c4","sources":[{"source":"kautian","id":"364"}],"accents":["臺南混合腔"],"tags":["時間"],"variant":"合音唸作"}
 {"key":"8925be23925f9c82","hanji":"育","tl":"io̍k","headword":"a79432b1bbcaf177","sources":[{"source":"kautian","id":"14912"}],"accents":[],"tags":[]}
 {"key":"8927a5b2ed8bec63","hanji":"相","tl":"sio","headword":"ae39e47a23dffe9a","sources":[{"source":"kautian","id":"5224"}],"accents":[],"tags":[]}
 {"key":"8928b599e8298447","hanji":"附","tl":"hū","headword":"11e8bc7790456447","sources":[{"source":"kautian","id":"15160"}],"accents":[],"tags":[]}

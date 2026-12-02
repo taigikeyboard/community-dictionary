@@ -8,7 +8,7 @@
 {"key":"d10d012d5ca8d993","hanji":"食奶動物","tl":"tsia̍h-ling tōng-bu̍t","headword":"2d483e298d17985c","sources":[{"source":"stti","id":"101341-1"}],"accents":[],"tags":[]}
 {"key":"d10eb640474892cb","hanji":"著","tl":"tio̍k","headword":"5c3c0924843f6f11","sources":[{"source":"kautian","id":"16158"}],"accents":[],"tags":[]}
 {"key":"d11177f6b33da6e2","hanji":"反腹","tl":"píng-pak","headword":"63765f33fa57a10f","sources":[{"source":"kautian","id":"1105"}],"accents":[],"tags":["心情"]}
-{"key":"d1117b238847cf6f","hanji":"嫁查某囝","tl":"kè tsa̋u-kiánn","headword":"7339d713b514bb49","sources":[{"source":"kautian","id":"9411"}],"accents":["三峽偏泉腔","臺北偏泉腔","臺中偏漳腔"],"tags":["親情","宗教"]}
+{"key":"d1117b238847cf6f","hanji":"嫁查某囝","tl":"kè tsa̋u-kiánn","headword":"7339d713b514bb49","sources":[{"source":"kautian","id":"9411"}],"accents":["三峽偏泉腔","臺北偏泉腔","臺中偏漳腔"],"tags":["親情","宗教"],"variant":"合音唸作"}
 {"key":"d11449f33df326fd","hanji":"暝尾","tl":"mê-bué","headword":"3bb19884e498b1ce","sources":[{"source":"kautian","id":"10542"}],"accents":[],"tags":["時間"]}
 {"key":"d1145f256e919f20","hanji":"割圓的器具","tl":"kuah-înn ê khì-kū","headword":"72a3925807860565","sources":[{"source":"kungge","id":"P2021"}],"accents":[],"tags":["家私"]}
 {"key":"d114d065eddceddc","hanji":"無傳","tl":"bô-thuînn","headword":"4a7f956a52967f3b","sources":[{"source":"kautian","id":"8649"}],"accents":["宜蘭偏漳腔"],"tags":["親情"]}

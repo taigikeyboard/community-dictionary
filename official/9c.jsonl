@@ -92,6 +92,7 @@
 {"key":"9c83165229f342e2","hanji":"英商","tl":"Ing-siong","headword":"1301a86bd527b6b7","sources":[{"source":"kautian","id":"24262"}],"accents":[],"tags":[]}
 {"key":"9c8320d46b9e6efe","hanji":"半暝","tl":"puànn-mê","headword":"b9d2353401e0a869","sources":[{"source":"kautian","id":"1586"}],"accents":[],"tags":["時間"]}
 {"key":"9c83f328baa6559e","hanji":"銅鍋","tl":"tâng-e","headword":"32d72baed7eed223","sources":[{"source":"kautian","id":"29511"}],"accents":[],"tags":[]}
+{"key":"9c8417d26831fb31","hanji":"孤查某囝","tl":"koo-tsa̋u-kiánn","headword":"2a69ab0ff8ec1e25","sources":[{"source":"kautian","id":"13668"}],"accents":[],"tags":[],"variant":"合音唸作"}
 {"key":"9c87afbb473a0d5d","hanji":"冶","tl":"iá","headword":"ab9bcc01d06bdc65","sources":[{"source":"kautian","id":"14821"}],"accents":[],"tags":[]}
 {"key":"9c8aeaf4066ababa","hanji":"鼻影筅","tl":"phīnn-iánn-tshíng","headword":"017d52d410cca998","sources":[{"source":"taigitv","id":"1514"}],"accents":[],"tags":["家私"]}
 {"key":"9c8b09092f67912b","hanji":"薰喙仔","tl":"hun-tshuì-á","headword":"1d60e65270c7ec2a","sources":[{"source":"kautian","id":"12574"}],"accents":["宜蘭偏漳腔"],"tags":["食食"]}
@@ -146,6 +147,7 @@
 {"key":"9ce03970c6a10f0e","hanji":"存","tl":"tshûn","headword":"56ab0ebad162766c","sources":[{"source":"kautian","id":"14768"}],"accents":[],"tags":[]}
 {"key":"9ce09c5f1a4daa25","hanji":"家譜","tl":"ka-phóo","headword":"d586532dcbbde3ee","sources":[{"source":"kautian","id":"5945"}],"accents":[],"tags":["親情"]}
 {"key":"9ce1caa7ed4af3b1","hanji":"漆線油","tl":"tshat-suànn-iû","headword":"a34a061b99379320","sources":[{"source":"kungge","id":"O3005"}],"accents":[],"tags":[]}
+{"key":"9ce40efa52ded141","hanji":"無要緊","tl":"bua̋-kín","headword":"bcf99f1e49961fba","sources":[{"source":"kautian","id":"8623"}],"accents":[],"tags":["形容"],"variant":"合音唸作"}
 {"key":"9ce48a44d09bfdd8","hanji":"生囝簡單，飼囝困難。","tl":"Senn-kiánn kán-tan, tshī kiánn khùn-lân.","headword":"bd1bd82532b85894","sources":[{"source":"kautian","id":"27722"}],"accents":[],"tags":[]}
 {"key":"9ce7b71060f1336d","hanji":"變更","tl":"piàn-king","headword":"9c8c5599bda88b4f","sources":[{"source":"kautian","id":"13295"}],"accents":[],"tags":[]}
 {"key":"9ce9ba38dddafcbb","hanji":"官兵","tl":"kuann-ping","headword":"d6f5843a46a35a0f","sources":[{"source":"kautian","id":"25108"}],"accents":[],"tags":["親情"]}

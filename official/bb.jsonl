@@ -77,7 +77,7 @@
 {"key":"bb77ce8983b8eb5f","hanji":"薑母","tl":"kiunn-bór","headword":"5912c4ca31b66a7c","sources":[{"source":"kautian","id":"12355"}],"accents":["高雄混合腔"],"tags":["食食","植物"]}
 {"key":"bb7a5543839b2fc0","hanji":"撒鹽","tl":"suah iâm","headword":"b55e0d93117f833c","sources":[{"source":"kautian","id":"11094"}],"accents":[],"tags":["食食"]}
 {"key":"bb7a8a8a654d40b2","hanji":"出眾","tl":"tshut-tsìng","headword":"31004dfe464765aa","sources":[{"source":"kautian","id":"28399"}],"accents":[],"tags":["性地"]}
-{"key":"bb7c7cd077c00233","hanji":"查某囡仔","tl":"tsa̋ gín-á","headword":"bff5d7cb332c1520","sources":[{"source":"kautian","id":"5099"}],"accents":["三峽偏泉腔"],"tags":[]}
+{"key":"bb7c7cd077c00233","hanji":"查某囡仔","tl":"tsa̋ gín-á","headword":"bff5d7cb332c1520","sources":[{"source":"kautian","id":"5099"}],"accents":["三峽偏泉腔"],"tags":[],"variant":"合音唸作"}
 {"key":"bb7ffe8e3ad5a6d3","hanji":"提煉","tl":"thê-liān","headword":"3de02ec18b9206ba","sources":[{"source":"kautian","id":"25787"}],"accents":[],"tags":["動作"]}
 {"key":"bb8094f1d2eadfd2","hanji":"呱","tl":"kuā","headword":"7b880bc4c72b6d3e","sources":[{"source":"kautian","id":"14965"}],"accents":[],"tags":[]}
 {"key":"bb80e3f30d6987d5","hanji":"詐欺","tl":"tsà-khi","headword":"176cb24d118ef876","sources":[{"source":"kautian","id":"9084"}],"accents":[],"tags":["動作"]}
@@ -105,6 +105,7 @@
 {"key":"bba011eebcca2b3e","hanji":"住宅","tl":"tsū-the̍h","headword":"3f2154399966bdca","sources":[{"source":"kautian","id":"22831"}],"accents":[],"tags":["厝宅"]}
 {"key":"bba06272d5839719","hanji":"裘","tl":"hiû","headword":"a286339061219ee4","sources":[{"source":"kautian","id":"9992"}],"accents":[],"tags":["家私"]}
 {"key":"bba1d890e91b6fd5","hanji":"顢","tl":"bān","headword":"b9faeda15a0bd992","sources":[{"source":"kautian","id":"17427"}],"accents":[],"tags":[]}
+{"key":"bba289143d59b994","hanji":"予伊","tl":"hōo","headword":"764f07ccfb632289","sources":[{"source":"kautian","id":"643"}],"accents":[],"tags":[],"variant":"合音唸作"}
 {"key":"bba33d7fd52a8750","hanji":"徛鏡","tl":"khiā-kiànn","headword":"21a591be32a1f066","sources":[{"source":"kungge","id":"O1084"}],"accents":[],"tags":[]}
 {"key":"bba472b3771b941e","hanji":"觸角","tl":"tshiok-kak","headword":"63b19352ded72b2a","sources":[{"source":"stti","id":"102621-1"}],"accents":[],"tags":[]}
 {"key":"bba5a8effab5f518","hanji":"祖傳祕方","tl":"tsóo-thuân pì-hng","headword":"042984ac4bd94655","sources":[{"source":"kautian","id":"6411"}],"accents":[],"tags":[]}

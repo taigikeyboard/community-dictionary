@@ -10,7 +10,7 @@
 {"key":"5e0fcffd376547e7","hanji":"鐵槽","tl":"thih-tsô","headword":"cf12737daa68958c","sources":[{"source":"kungge","id":"M2023"}],"accents":[],"tags":["家私"]}
 {"key":"5e137d9807ab1f35","hanji":"大目","tl":"tuā-ba̍k","headword":"7970ffccb8237ee1","sources":[{"source":"kautian","id":"293"}],"accents":[],"tags":["身軀"]}
 {"key":"5e1781091bb03219","hanji":"放鬆","tl":"pàng-sang","headword":"2d97f99bb90f9a6a","sources":[{"source":"kautian","id":"4163"}],"accents":[],"tags":["動作"]}
-{"key":"5e189930eb584af1","hanji":"塗墼","tl":"thôo-kak","headword":"3e700a79a1a8a349","sources":[{"source":"kautian","id":"9384"}],"accents":["鹿港偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","新竹偏泉腔"],"tags":["厝宅"]}
+{"key":"5e189930eb584af1","hanji":"塗墼","tl":"thôo-kak","headword":"3e700a79a1a8a349","sources":[{"source":"kautian","id":"9384"}],"accents":["鹿港偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","新竹偏泉腔"],"tags":["厝宅"],"variant":"俗唸作"}
 {"key":"5e19e9306284165d","hanji":"幔被仔","tl":"muà-phē-á","headword":"3edc62a53716767e","sources":[{"source":"kautian","id":"19393"}],"accents":[],"tags":["家私"]}
 {"key":"5e1cb56b9ff51b0e","hanji":"恩愛","tl":"un-ài","headword":"4e0198ae7be84b7d","sources":[{"source":"kautian","id":"5975"}],"accents":[],"tags":["親情"]}
 {"key":"5e222c49573818ef","hanji":"日程","tl":"ji̍t-thîng","headword":"b15cf7795aebbcd1","sources":[{"source":"kautian","id":"24200"}],"accents":[],"tags":["時間"]}
@@ -74,6 +74,7 @@
 {"key":"5e6819fae0c37927","hanji":"種珠","tl":"tsìng-tsu","headword":"e06330f5e201fb96","sources":[{"source":"kautian","id":"10722"}],"accents":[],"tags":["病疼"]}
 {"key":"5e6d8fd035c40b3d","hanji":"啥物","tl":"siánn-mi̍h","headword":"08a96e28fdc1e7d9","sources":[{"source":"kautian","id":"7101"}],"accents":[],"tags":[]}
 {"key":"5e6f129568f8e767","hanji":"錢","tl":"tshiân","headword":"0e8729d5b775e0d3","sources":[{"source":"kautian","id":"17016"}],"accents":[],"tags":[]}
+{"key":"5e71029423d5cdfb","hanji":"來去","tl":"la̋i","headword":"afff90fbb3c12da2","sources":[{"source":"kautian","id":"3538"}],"accents":[],"tags":["動作"],"variant":"合音唸作"}
 {"key":"5e734a0ae35469ea","hanji":"棗","tl":"tsór","headword":"cbc078e39b51eb00","sources":[{"source":"kautian","id":"8481"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["食食","植物"]}
 {"key":"5e73d07e4fb8a011","hanji":"主婚","tl":"tsú-hun","headword":"53eedd2ffba9bc22","sources":[{"source":"kautian","id":"1354"}],"accents":[],"tags":["親情","宗教"]}
 {"key":"5e74168f5d411f90","hanji":"寫字桌","tl":"siá-lī-toh","headword":"e171f40a889b3981","sources":[{"source":"kautian","id":"29219"}],"accents":[],"tags":[]}

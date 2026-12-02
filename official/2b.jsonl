@@ -161,6 +161,7 @@
 {"key":"2bed4f5c73886de4","hanji":"血水","tl":"hueh-tsuí","headword":"3937c877b26f18a1","sources":[{"source":"kautian","id":"28689"}],"accents":[],"tags":["身軀","病疼"]}
 {"key":"2bed928aee705490","hanji":"黍","tl":"sué","headword":"5cb0f6e5c1bef577","sources":[{"source":"kautian","id":"9225"}],"accents":["鹿港偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["食食","植物"]}
 {"key":"2bef7b5af40957fe","hanji":"圖書","tl":"tôo-su","headword":"81e813a65e233430","sources":[{"source":"kautian","id":"10429"}],"accents":[],"tags":["讀冊"]}
+{"key":"2bf04a3af48cd32d","hanji":"查某囝","tl":"tsa̋-kiánn","headword":"234f49de904a49cc","sources":[{"source":"kautian","id":"5098"}],"accents":[],"tags":["親情"],"variant":"合音唸作"}
 {"key":"2bf296953423f9f6","hanji":"電量","tl":"tiān-liōng","headword":"a42ce2e9cf06570d","sources":[{"source":"stti","id":"102113-1"}],"accents":[],"tags":[]}
 {"key":"2bf5373d22ada799","hanji":"戶外活動","tl":"hōo-guā ua̍h-tang","headword":"f76efb2ebd838eb2","sources":[{"source":"stti","id":"103018-1"}],"accents":[],"tags":[]}
 {"key":"2bf5d5bcc0034f07","hanji":"積塗岸","tl":"tsik-thôo-gān","headword":"3bce41d7f20b2858","sources":[{"source":"stti","id":"100418-2"}],"accents":[],"tags":[]}

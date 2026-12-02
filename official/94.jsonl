@@ -31,6 +31,7 @@
 {"key":"942f4610dbcec3cb","hanji":"矮仔猴","tl":"é-á-kâu","headword":"e897ee098ff4a730","sources":[{"source":"kautian","id":"27349"}],"accents":[],"tags":[]}
 {"key":"94367eb15192ba28","hanji":"紗窗","tl":"se-thang","headword":"741e139f629acfdd","sources":[{"source":"kautian","id":"6520"}],"accents":[],"tags":["厝宅"]}
 {"key":"94369f52df7b0470","hanji":"資源","tl":"tsu-guân","headword":"7fcd95ae57dce1cd","sources":[{"source":"kautian","id":"22256"},{"source":"stti","id":"102075-1"}],"accents":[],"tags":["家私","自然"]}
+{"key":"9438b457bbaca3e4","hanji":"查某間","tl":"tsa̋-king","headword":"0cef85269736fb78","sources":[{"source":"kautian","id":"5103"}],"accents":[],"tags":["頭路"],"variant":"合音唸作"}
 {"key":"9438d2879bf43367","hanji":"泰國菝仔","tl":"Thài-kok-pua̍t-á","headword":"dc4f90d7026b76ea","sources":[{"source":"kautian","id":"6193"}],"accents":[],"tags":["食食","植物"]}
 {"key":"943d3139ede2328d","hanji":"明講","tl":"bîng-kóng","headword":"2e7e88c2d7157309","sources":[{"source":"kautian","id":"4247"}],"accents":[],"tags":["性地"]}
 {"key":"943ea75c7a8cc746","hanji":"人面竹","tl":"lâng-bīn-tik","headword":"22ebae638ec9d5b3","sources":[{"source":"kungge","id":"B3002"}],"accents":[],"tags":[]}
@@ -49,6 +50,7 @@
 {"key":"9456b20e8e859e78","hanji":"大肚仔","tl":"tuā-tōo-á","headword":"bdbe37d778766ac8","sources":[{"source":"stti","id":"102811-2"}],"accents":[],"tags":[]}
 {"key":"9457b474ca6ae789","hanji":"瓷仔","tl":"huî-á","headword":"09f538a89a0b20e3","sources":[{"source":"kautian","id":"7645"},{"source":"stti","id":"104217-1"}],"accents":[],"tags":["家私","𨑨迌"]}
 {"key":"94583e0e290907af","hanji":"手環","tl":"tshiú-khuân","headword":"cdb098bbfa2ba41f","sources":[{"source":"kautian","id":"1179"}],"accents":[],"tags":["家私"]}
+{"key":"945a2ca9eb13b6b5","hanji":"曷有一个","tl":"a̍h-tsê","headword":"dfa00f2966cb4daa","sources":[{"source":"kautian","id":"28299"}],"accents":[],"tags":[],"variant":"合音唸作"}
 {"key":"945c30683b16eaae","hanji":"故障","tl":"kòo-tsiòng","headword":"6891e048e8bdfe87","sources":[{"source":"kautian","id":"5050"}],"accents":[],"tags":["形容"]}
 {"key":"945cdb3e3a5bdbac","hanji":"店","tl":"tiàm","headword":"8fb2c38d8749febe","sources":[{"source":"kautian","id":"3821"}],"accents":[],"tags":["厝宅","生理"]}
 {"key":"945f6d826a693cfb","hanji":"全程馬拉松","tl":"tsuân-tîng ma-lá-sóng","headword":"5c2274fc2c7e2325","sources":[{"source":"stti","id":"103277-1"}],"accents":[],"tags":[]}

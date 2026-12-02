@@ -21,6 +21,7 @@
 {"key":"8d17c0429d9b50db","hanji":"籠","tl":"lang","headword":"0c0d72fb58f35bf2","sources":[{"source":"kautian","id":"13219"}],"accents":[],"tags":[]}
 {"key":"8d19dee182da7a56","hanji":"麵桃","tl":"mī-thô","headword":"7e1490e6e34d718e","sources":[{"source":"kautian","id":"13061"}],"accents":[],"tags":["食食","宗教"]}
 {"key":"8d1b545e07d3126f","hanji":"躼","tl":"liò","headword":"a20ebe601f98e55e","sources":[{"source":"kautian","id":"13449"}],"accents":["鹿港偏泉腔"],"tags":["身軀"]}
+{"key":"8d1c3108aa8798b0","hanji":"危機","tl":"uî-ki","headword":"03cd6e887633c12b","sources":[{"source":"kautian","id":"2249"}],"accents":[],"tags":["形容"],"variant":"俗唸作"}
 {"key":"8d1e141f3addf342","hanji":"介面","tl":"kài-bīn","headword":"1759beb732ed0a5b","sources":[{"source":"kautian","id":"22906"},{"source":"taigitv","id":"1788"}],"accents":[],"tags":["科技"]}
 {"key":"8d1e5c83cb839fd9","hanji":"LED照明","tl":"LED tsiò-bîng","headword":"3a35978ff589f81b","sources":[{"source":"stti","id":"100012-1"}],"accents":[],"tags":[]}
 {"key":"8d20660b3ae342e0","hanji":"貼","tl":"tah","headword":"6ede39a22587371a","sources":[{"source":"kautian","id":"9041"},{"source":"kungge","id":"C4008"}],"accents":[],"tags":["動作"]}
