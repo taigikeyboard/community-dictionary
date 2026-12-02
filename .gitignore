@@ -16,3 +16,6 @@ dist/
 *.ods
 # 教典 raw source the official import reads (BY-ND allows verbatim copies)
 !sources/kautian/kautian.ods
+
+# Word audio working files (roadmap § Word audio): 教典 zip, extracted files, upload staging
+.audio-cache/

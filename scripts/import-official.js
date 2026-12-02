@@ -78,6 +78,8 @@ const MARKER_RE = /【[^】]*】/g;
 // a 又唸作 reading that names another word, as 草山's `Iûnn-bîng-suann(陽明山)`: dropped, listed
 const OTHER_WORD_RE = /[(（][^)）]*\p{Script=Han}[^)）]*[)）]$/u;
 const clean = (text) => cleanText(text.replace(MARKER_RE, ''));
+// a 教典 cell without its markers, for other 教典 readers
+export { clean as cleanKautianCell };
 // a Hanji cell listing forms split by 、 → its first
 const firstForm = (hanji) => clean(hanji.split('、')[0]);
 

@@ -1231,28 +1231,32 @@ Maintainer choices (2026-12-02):
   (305 MB, modified 2026-12-01): 22,298 files named `<詞目id / 1000>/<詞目id>(1).mp3`, main reading
   and 通行腔 only (教典 音檔說明: 「各種異讀、方言差異暫不提供音檔」). Licence CC BY-ND 3.0 TW, as the
   text (`official/README.md`).
-- Official lines whose 教典 詞目id has a file and whose Tâi-lô is that 詞目's first reading:
-  21,217 of 42,290. The rest — 又唸作 / 俗唸作 / 合音唸作 / 語音差異 / 詞彙比較 readings, the other
+- The 詞目 sheet's 羅馬字音檔檔名 column names each file (`<詞目id>(1)`, 22,298 cells = the zip's
+  members). Distinct sounds recorded (first reading per 詞目): 20,895; official lines they cover:
+  about 22,200 of 42,290. The rest — 又唸作 / 俗唸作 / 合音唸作 / 語音差異 / 詞彙比較 readings, the other
   sources, and nearly every community entry — need synthesis (about 40,000 distinct readings
   before dedupe).
 - Card buttons: `cardActions` (`site/cards.js:72`) — 修改, 複製詞目, 分享連結, 回報. The footer links
   `official/README.md` as the official readings' licence statement (`site/index.html:158`).
-- Keys: `normalizeTl` + `hash16` (`lib/entry.js:187,192`).
+- Keys: `normalizeTl` + `hash16` (`lib/entry.js:187,192`); `normalizeTl` folds spaces into hyphens.
 - The Worker's Cloudflare account serves `dict-api.taigikeyboard.tw` (`worker/wrangler.jsonc`), so
   the zone can also serve an R2 bucket on a custom domain.
 
 ### Design
 
-- **One file per reading, keyed by sound**: `audioKey = hash16(normalizeTl(tl))`. Two readings with
-  the same Tâi-lô share one file, whatever their Hanji. Object path `<audioKey>.mp3` in one public R2
+- **One file per reading, keyed by sound**: `audioKey = hash16(audioText(tl))` (`lib/audio.js`, with the manifest reader):
+  NFC, lowercase, single spaces, no sentence-final punctuation; unlike `normalizeTl` a space stays
+  apart from a hyphen (予伊 `hōo i` ≠ 雨衣 `hōo-i`). Two readings with the same spoken form share
+  one file, whatever their Hanji or source. Object path `<audioKey>.mp3` in one public R2
   bucket on `audio.taigikeyboard.tw`.
 - **Manifest** `audio/manifest.tsv` (git-tracked, CC0 except the facts it records): `audioKey  tl
   source  id` — source `kautian` (id = 詞目id) or `tts` (id = model name + version). The build reads
   it; no request to R2 at build time.
-- **教典 files are uploaded unchanged** (BY-ND): same bytes, renamed only. A reading takes the 教典 file
-  only when the 教典 詞目id is in its `sources` and its Tâi-lô is the 詞目's first reading (the
-  rule the 21,217 count used); every other reading is synthesized.
-- **Synthesis** (`scripts/audio-tts.js`, runs locally): every distinct `normalizeTl` in
+- **教典 files are uploaded unchanged** (BY-ND): same bytes, renamed only. Every 詞目 with a file gives
+  the sound of its first reading, lowest 詞目id first, from the sheet alone (W1 review: an official
+  line keeps one 詞目id per source, so matching through `sources` lost 14 recordings, 女 `lú`,
+  關山 `Kuan-san`). Every reading whose sound 教典 does not record is synthesized.
+- **Synthesis** (`scripts/audio-tts.js`, runs locally): every distinct `audioText` in
   `dist/search.json` + `dist/official.json` not yet in the manifest; input converted to what the
   chosen model takes (POJ through `vendor/taigi-converter` for gpt-sovits-tw). Re-run after new
   words arrive; it only adds rows.

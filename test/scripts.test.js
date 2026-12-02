@@ -13,6 +13,8 @@ import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
 import { candidateLine, findCandidates, parseDecisions, planJoin, writeJoin } from '../scripts/accent-review.js';
 import { parseFixes, pendingTypos, planFixes, typoLine, writeFixes } from '../scripts/typo-fix.js';
+import { kautianRows } from '../scripts/audio-kautian.js';
+import { audioKey, mergeManifest, parseManifest, serializeManifest } from '../lib/audio.js';
 import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST } from '../scripts/home.js';
 import { HOME_RECENT } from '../site/logic.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
@@ -650,4 +652,41 @@ test('typo-fix: pending groups, the fold plan, its refusals and a rerun', async 
   const again = await planFixes(rows, fixes, decisions, base);
   assert.deepEqual([again.writes, again.deletes], [[], []]);
   assert.ok(again.steps.length === 4 && again.steps.every((step) => step.endsWith(': already applied')));
+});
+
+test('audio-kautian gives each recorded 詞目\'s first reading one file per sound, lowest 詞目id first', async () => {
+  const header = ['詞目id', '詞目類型', '漢字', '羅馬字', '分類', '羅馬字音檔檔名'];
+  const sheet = [
+    header,
+    ['10', '主詞目', '食', 'Tsia̍h【白】', '', '10(1)'],
+    ['9', '主詞目', '食', 'tsia̍h', '', '9(1)'], // same sound: 9 < 10 as numbers, not as strings
+    ['2', '主詞目', '舅', 'kū/kīr', '', '2(1)'], // only the first reading is recorded
+    ['3', '主詞目', '雨衣', 'hōo-i', '', '3(1)'],
+    ['4', '主詞目', '予伊', 'hōo i', '', '4(1)'], // a space is not a hyphen: its own sound
+    ['5', '主詞目', '□', '', '', '5(1)'], // no Tâi-lô
+    ['6', '主詞目', '頭', 'thâu', '', ''], // no recording
+    ['1234', '主詞目', '看', 'khuànn.', '', '1234(1)'], // trailing period dropped
+  ];
+  // trace: markers dropped, lowercased → 10's sound "tsia̍h" equals 9's, so 9 gives it
+  const sounds = [['tsia̍h', '9'], ['kū', '2'], ['hōo-i', '3'], ['hōo i', '4'], ['khuànn', '1234']];
+  const expected = await Promise.all(sounds.map(async ([tl, id]) => ({ audioKey: await audioKey(tl), tl, source: 'kautian', id })));
+  assert.deepEqual(await kautianRows(sheet), expected);
+
+  await assert.rejects(kautianRows([header.slice(0, 5), ...sheet.slice(1)]), /export layout changed/);
+  await assert.rejects(kautianRows([header, ['7', '主詞目', '狗', 'káu', '', '8(1)']]), /names another 詞目/);
+});
+
+test('the audio manifest keeps synthesized rows only where 教典 records no sound', async () => {
+  assert.equal(await audioKey('Khuànn  .'), await audioKey('khuànn'));
+  const row = (tl, key, source, id) => ({ audioKey: key, tl, source, id });
+  const kautian = [row('kū', 'bbbbbbbbbbbbbbbb', 'kautian', '2'), row('tsia̍h', 'aaaaaaaaaaaaaaaa', 'kautian', '9')];
+  const existing = [
+    row('kū', 'bbbbbbbbbbbbbbbb', 'tts', 'model-1'), // 教典 now records it: dropped
+    row('thâu', 'ffffffffffffffff', 'tts', 'model-1'), // kept
+    row('x', '0000000000000000', 'kautian', '7'), // an old 教典 row: replaced by the fresh set
+  ];
+  const merged = mergeManifest(existing, kautian);
+  assert.deepEqual(merged, [kautian[1], kautian[0], existing[1]]);
+  assert.deepEqual(parseManifest(serializeManifest(merged)), merged);
+  assert.throws(() => parseManifest('key\ttl\n'), /header/);
 });
