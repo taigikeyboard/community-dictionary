@@ -7,9 +7,11 @@
 // extracts it. Every 詞目 whose 羅馬字音檔檔名 cell names a file gives the sound of its first
 // reading (教典 records the main reading only); of several 詞目 for one sound the lowest 詞目id
 // gives it. A reading plays the file of its sound, whatever its source. Files are cloned byte for
-// byte (CC BY-ND 3.0 TW) into .audio-cache/upload/<audioKey>.mp3, then uploaded with
+// byte (CC BY-ND 3.0 TW) into .audio-cache/upload/<audioKey>.mp3, listed in .audio-cache/upload.json
+// for wrangler's bulk upload (no R2 API token needed; the maintainer's wrangler login is enough):
 //
-//   rclone copy .audio-cache/upload r2:community-dictionary-audio --checksum --transfers 32
+//   npx --prefix worker wrangler r2 bulk put community-dictionary-audio --remote -y \
+//     -f .audio-cache/upload.json --ct audio/mpeg --cc "public, max-age=2592000" --concurrency 32
 import { execFileSync } from 'node:child_process';
 import { constants, copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -88,6 +90,8 @@ if (import.meta.main) {
   rmSync(upload, { recursive: true, force: true });
   mkdirSync(upload, { recursive: true });
   // a copy-on-write clone where the file system has one (APFS), else a copy
-  for (const row of rows) copyFileSync(join(extracted, memberPath(row.id)), join(upload, `${row.audioKey}.mp3`), constants.COPYFILE_FICLONE);
-  console.log(`audio-kautian: ${rows.length} sound(s) recorded, manifest ${merged.length} row(s); upload set in .audio-cache/upload/`);
+  const pairs = rows.map((row) => ({ key: `${row.audioKey}.mp3`, file: join(upload, `${row.audioKey}.mp3`) }));
+  rows.forEach((row, i) => copyFileSync(join(extracted, memberPath(row.id)), pairs[i].file, constants.COPYFILE_FICLONE));
+  writeFileSync(join(CACHE, 'upload.json'), JSON.stringify(pairs));
+  console.log(`audio-kautian: ${rows.length} sound(s) recorded, manifest ${merged.length} row(s); upload list in .audio-cache/upload.json`);
 }

@@ -1277,7 +1277,7 @@ Maintainer choices (2026-12-02):
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | W0 | admin | this section, project memory | Done 2026-12-02 |
-| W1 | `feat(scripts)` | `scripts/audio-kautian.js`: zip (gitignored cache) → manifest rows + upload set; maintainer creates the R2 bucket, custom domain and an R2 API token; upload | Pending |
+| W1 | `feat(scripts)` | `scripts/audio-kautian.js`: zip (gitignored cache) → manifest rows + upload list; bucket `community-dictionary-audio` on `audio.taigikeyboard.tw` (wrangler, 2026-12-02); upload with `wrangler r2 bulk put` (the wrangler login, no API token) | Code cc30b052; uploading |
 | W2 | `feat(site)` | `audio: true` in compile, play button, licence statement (教典 part) | Pending |
 | W3 | `feat(scripts)` | `scripts/audio-tts.js` pilot: both models on 100 readings; maintainer listens and picks | Pending |
 | W4 | `feat(data)` | full synthesis with the picked model, upload, manifest rows, licence statement (合成音 part) | Pending |
