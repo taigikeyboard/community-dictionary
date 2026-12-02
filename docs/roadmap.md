@@ -1093,3 +1093,116 @@ T1 rulings (maintainer 2026-12-02, recommended options taken):
   broader) and 教典's own two-level 分類索引; no reference index in this repository to cite by line.
 - Deliberately not adopted: a third level; renaming today's 27 (stored keys, routes); Claude
   re-tagging the 15,392 iTaigi files without a 教典 line (not taken up; their group tags stay valid).
+
+## Audit — check every word against 教典 and real text (planned 2026-12-02)
+
+Maintainer ask 2026-12-02: 「一個 audit skill，根據教典 kautian.ods 各個表格、taigi-corpus、taigi-typing
+等真實的資料，比對例句、標籤、腔口差、羅馬字、漢字，自動處理合併拆分、拼寫錯誤，補充缺少的例句、腔口差」.
+
+Maintainer choices (2026-12-02):
+
+- **Mixed automation**: a fix a rule fully proves is written straight away and logged; a judgement
+  call (join, split, wrong spelling, Hanji swap) goes to the maintainer in batches of 20, as
+  `/accent-review` does.
+- **Examples**: only 教典 例句, quoted verbatim with attribution; taigi-corpus and taigi-typing are
+  evidence only.
+- **Scope: every entry** — iTaigi files and contributors' own files; contributors' files only through
+  the review batches, never an automatic fix.
+- **One new `/audit` skill** (`scripts/audit.js`, one subcommand per check); `/accent-review` and
+  `scripts/typo-fix.js` stay.
+
+### Today (grounded in code)
+
+- Entries: 18,682 files; 18,670 under `entries/taigikeyboard/` (iTaigi), 12 contributors' own. No
+  iTaigi file has `examples`; 3 contributor files do.
+- `official/` is rebuilt from `sources/` alone by `scripts/import-official.js` (every `.jsonl`
+  rewritten, `:393-396`); `lib/official.js:217,228-229` requires an examples line's headword to be
+  its 教典 詞目's own and unique. Read today: 詞目, 又唸作, 俗唸作, 合音唸作, 語音差異, 詞彙比較
+  (`KAUTIAN_SHEETS`, `:84`), 例句 (`:153`). Not read: 漢字羅馬字對應 (20,107 rows), 異用字 (3,126),
+  羅馬字清單 (3,155), 義項, 名, 姓, 近義/反義.
+- 羅馬字清單 is a token list, not a syllable inventory (pre-impl review): 76 non-syllables (`1940`,
+  `la55`, kana), 教典's own slips (`aì`, `tūa`), and 79 of 747 語音差異 syllables missing (`gír`).
+  漢字羅馬字對應 likewise misses 330 of 4,179 aligned 語音差異 pairs and is lowercase only.
+- Keys: `entryKey` hashes NFC Hanji + lowercased, hyphenated Tâi-lô (`lib/entry.js:188,198`): any
+  Hanji, tone or space→hyphen change is a new file. CI already enforces NFC and trim (`:291`).
+- The 漳泉 variant rules are prose only (`.claude/skills/accent-review/SKILL.md:57-61`); their code
+  went with `migrate-accent-variants.js` (a5b71cea). `findCandidates` (`accent-review.js:51`)
+  relists a Hanji on two headwords unless `decisions.tsv` covers it.
+- `typo-fix.js` folds a wrong iTaigi file into the right one: tags unioned (`:123`), refuses a file
+  with `accents` or other content (`MUST_BE_EMPTY`, `:23,115`) and contributors' files (`:121`).
+  Both review queues (accent-review, typo-fix) are empty.
+- Community readings equal to a 語音差異 / 詞彙比較 cell: 718; 521 already show the accents through
+  their official line (`site/logic.js:157`); the other 197 are 詞彙比較 rows the import dropped on
+  purpose (§ 詞彙比較 accents, middle scope). So no automatic accent rule.
+- Evidence: `~/Workspace/taigi-corpus/data/normalized/*.jsonl`, ChhoeTaigiDatabase CSVs (as
+  `/accent-review`), `~/Workspace/taigikeyboard/corpus/taigi-typing/exampleSentences.js` (= the 例句
+  sheet; cross-check only).
+- § Two-level tags T4 runs in another session; the tag check starts after it.
+
+### Design
+
+`scripts/audit.js <check> [--limit N] [--offset N]` reads `dist/search.json` and the ODS (parsed per
+run, 0.45 s; no cache), plus the corpus when `--corpus DIR` is given (absent → evidence column `—`).
+`audit.js report` prints counts per check. Syllable sets: 羅馬字清單 ∪ 漢字羅馬字對應 ∪ 語音差異
+syllables, lowercased, non-syllables dropped — **soft evidence** (review), never proof alone.
+`hanjiUnits` / `syllables` exported from `import-official.js` and reused.
+
+| Check | Auto (iTaigi only, logged `docs/audit/auto.tsv`) | Review (batches of 20) |
+|---|---|---|
+| 羅馬字 | tone mark on the wrong vowel **only when** the fixed syllable is in the set and the written one is not (69 of 86 today) | the other tone-placement cases (POJ `bóe`, 教典 `ere` forms); space beside a hyphen (60; segmentation); a syllable not in the set (308 files); a Hanji↔syllable pair 漢字羅馬字對應 never gives (913); syllable count ≠ Hanji count (122); `--` (輕聲) is never touched |
+| 漢字 | — | a 異用字 of a 教典 詞目 with the same Tâi-lô (24 whole-word hits); a Tâi-lô 教典 holds under another Hanji |
+| 腔口差 | — | join candidates (`accent-review.js candidates`, unchanged); split candidates: a card whose readings fit no variant rule (rules rebuilt in code from the skill's prose, `lib/variants.js`, shared with accent-review), excluding `join` lines and iTaigi slash groups |
+| 標籤 | — | tags no 教典 / 台語新詞 category of the Hanji supports while one gives others |
+| 例句 | derived at compile, nothing stored (below) | — |
+
+- **One fold, one ledger**: the fold moves from `typo-fix.js` to `scripts/fold.js` (behaviour-freeze
+  refactor, `test/scripts.test.js:572-650` unchanged; typo-fix keeps its refusals in its wrapper).
+  Audit fixes and auto fixes go through it; ledger `docs/audit/fixes.tsv` (`date check login hanji tl
+  hanji' tl' note`); typo-fix's `fixes.tsv` stays as history. The fold gains: Hanji may change;
+  `accents` unioned; tags through `withoutCoveredGroups` (`site/tags.js:281`); the moved file takes
+  the target row's headword; a contributor's file is deleted and re-added under its own login (path =
+  key) keeping contributor, id, date, display name and provenance, editors via `nextEditors`
+  (`lib/entry.js:344`) with the maintainer taken from `gh api user` at run time (`{login,
+  id}`; this round's maintainer `siansiansu`, 33391637); this supersedes § Typo fixes' "fixing
+  contributors' files" exclusion for audit fixes; refused when that contributor already holds the target key (`check-tree.js:27`).
+- **Split**: writes an `apart` line in `decisions.tsv` (so `findCandidates` stops relisting it) and
+  gives the split-off readings a new headword on every attestation file; refuses an official-keyed
+  row; the dry run lists the old headword's discussions (`worker/src/discussion.js:83`).
+- **例句 at compile** (`scripts/compile.js`): a card with no example of its own gets 教典 例句 in
+  which the word is a whole run of space-separated tokens in the Tâi-lô and its Hanji is in the
+  sentence; at most N per card; each sentence keeps its 詞目id so the card links the 教典 page.
+  Whole-token matching today: 13,094 copies on 4,389 cards (3,502 教典 詞目 without own 例句, 726
+  community, 161 other official); 74 cards > 20 (這个 258).
+- `official/` never edited for a 教典 mistake (BY-ND); findings go to `docs/audit/official.tsv`.
+- Every write: dry run by default, `--write`, every planned file through `checkEntryFile` and the
+  tree duplicate check before the first write, rerunnable.
+
+### Phases
+
+One branch per phase in a scratchpad worktree (shared working directory); pushed to main after test
++ build pass.
+
+| Phase | Type | Scope | Status |
+|---|---|---|---|
+| A0 | admin | this section, project memory | Done 2026-12-02 |
+| A1 | `refactor(scripts)` | `scripts/fold.js` extracted from typo-fix, behaviour frozen | Pending |
+| A2 | `feat(scripts)` | `scripts/audit.js` skeleton, syllable sets, evidence lookup, `report`, `.claude/skills/audit/SKILL.md`; 羅馬字 check (auto + review) | Pending |
+| A3 | `feat(scripts)` | fold: Hanji change, accents, tag dedupe, contributors' files; 漢字 check | Pending |
+| A4 | `feat(scripts)` | `lib/variants.js` (漳泉 rules in code), split candidates + apply | Pending |
+| A5 | `feat(site)` | 例句 derived at compile, word page label + 教典 link | Pending |
+| A6 | `feat(scripts)` | 標籤 review check, after T4 | Pending |
+| A7 | `fix(data)` | first full run: auto fixes, then review batches | Pending |
+
+### Best practices alignment
+
+- `planning.md` § No redundant fallback: one fold, one ledger for audit fixes; a missing corpus is
+  reported, not replaced.
+- `code-review-rules.md` §2: variant rules in one module used by accent-review and the audit;
+  `hanjiUnits` / `syllables` reused. §4: no ODS cache.
+- `round-workflow.md` § Refactor: A1 freezes typo-fix's behaviour under its existing tests.
+- No mainstream reference index here; 教典's own sheets are the authority, as soft evidence where
+  they have gaps.
+- Deliberately not adopted: corpus / taigi-typing sentences as examples (NC, unknown or page-only
+  licences); stored quoted examples in `official/` (CI invariants; `official/` must not depend on
+  `entries/`); automatic accents from 詞彙比較 (redundant or reverses the middle-scope decision);
+  NFC / double-space rules (CI already enforces); automatic fixes to contributors' files or Hanji.
