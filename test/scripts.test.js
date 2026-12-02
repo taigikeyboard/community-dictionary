@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { entryKey, NOREPLY_RE, serializeEntry } from '../lib/entry.js';
 import { checkTree } from '../scripts/check-tree.js';
-import { groupEntries, searchRow, toCsv, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
+import { groupEntries, searchRow, toCsv, withAudio, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
 import { officialHeadword, packOfficialRow, unpackOfficialRow } from '../lib/official.js';
 import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
@@ -797,4 +797,20 @@ test('audit: spelling findings, ledgers and the auto plan', async (context) => {
   assert.deepEqual(batch.refused.map((r) => [r.fold.hanji, r.why.replace(/^.*: /, '')]), [['媠', "a contributor's own file holds the wrong reading; leave it to them"], ['一百', 'the wrong reading of two lines']]);
   assert.equal(batch.refused[0].fold, lines[1]);
   await assert.rejects(planFolds(rows, lines, { ledger: 'x.tsv' }, base), /x.tsv: 一百 tsi̍t-pà is the wrong reading of two lines/);
+});
+
+test('withAudio marks the rows whose spoken form the manifest holds, through official.json too', async () => {
+  const manifest = serializeManifest([{ audioKey: await audioKey('tsia̍h'), tl: 'tsia̍h', source: 'kautian', id: '9' }]);
+  const official = { sources: [{ source: 'kautian', id: '9' }], accents: [], tags: [] };
+  const rows = [
+    { key: 'a'.repeat(16), hanji: '食', tl: 'Tsia̍h', headword: 'f'.repeat(16), official, attestations: [] }, // case folds
+    { key: 'b'.repeat(16), hanji: '食', tl: 'tsia̍h-á', headword: 'f'.repeat(16), attestations: [] },
+  ];
+  const [recorded, silent] = withAudio(rows, manifest);
+  assert.equal(recorded.audio, true);
+  assert.ok(!('audio' in silent));
+  // trace: tail = [others [], tags '', variant '', '1'] → all four kept, audio last
+  const packed = packOfficialRow(recorded);
+  assert.deepEqual(packed.slice(8), [[], '', '', '1']);
+  assert.deepEqual(unpackOfficialRow(packed), { ...recorded, poj: '', tps: '' });
 });

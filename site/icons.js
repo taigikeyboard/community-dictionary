@@ -3,6 +3,12 @@ import { svg } from './dom.js';
 // Line icons (24×24, 1.5 stroke, round caps) built as SVG elements — no HTML parsing.
 
 const PATHS = {
+  // a rounded speaker with two sound waves, the outer one wider
+  audio: [
+    'M10.5 5.75 6.6 9H4.75A1.25 1.25 0 0 0 3.5 10.25v3.5A1.25 1.25 0 0 0 4.75 15H6.6l3.9 3.25a.75.75 0 0 0 1.25-.58V6.33a.75.75 0 0 0-1.25-.58z',
+    'M15 9.25a4 4 0 0 1 0 5.5',
+    'M17.75 6.5a8 8 0 0 1 0 11',
+  ],
   back: ['M15 5l-7 7 7 7'],
   check: ['M5.5 12.5l4 4 9-9.5'],
   close: ['M6 6l12 12', 'M18 6L6 18'],

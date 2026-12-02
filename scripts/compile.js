@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { audioText, MANIFEST_PATH, parseManifest } from '../lib/audio.js';
 import { credit, fromItaigi } from '../lib/entry.js';
 import { foldSearch } from '../site/logic.js';
 import { examplesFile, officialHeadword, packOfficialRow } from '../lib/official.js';
@@ -123,6 +124,14 @@ export function searchRow({ headword, ...row }, romanize) {
   return { ...row, ...(headword !== row.key && { headword }), ...romanize?.(row.tl) };
 }
 
+// The rows with `audio: true` added where audio/manifest.tsv has their sound (roadmap § Word
+// audio); the site shows an audio button for those. The manifest's tl column is already the
+// spoken form (audioText), so no row is hashed here.
+export function withAudio(rows, manifestText) {
+  const recorded = new Set(parseManifest(manifestText).map((row) => row.tl));
+  return rows.map((row) => (recorded.has(audioText(row.tl)) ? { ...row, audio: true } : row));
+}
+
 // The official examples (official/examples.jsonl) as the word page fetches them: dist/<examplesFile>,
 // one per headword prefix, { headword: [[hanji, tl], …] } (roadmap § 俗唸作, 合音唸作 and 例句).
 async function writeExamples(outDir, lines) {
@@ -148,7 +157,10 @@ export async function compile(root, { romanize } = {}) {
     return false;
   }
   const community = groupEntries(checked);
-  const rows = withOfficial(community, await withOtherHeadwords(official.readings));
+  const manifest = await readFile(join(root, MANIFEST_PATH), 'utf8').catch((error) => {
+    throw new Error(`compile: cannot read ${MANIFEST_PATH} (${error.code}); it is written by scripts/audio-kautian.js`);
+  });
+  const rows = withAudio(withOfficial(community, await withOtherHeadwords(official.readings)), manifest);
   const outDir = join(root, 'dist');
   await mkdir(outDir, { recursive: true });
   await writeFile(join(outDir, 'dictionary.csv'), toCsv(community));

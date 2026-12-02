@@ -22,7 +22,9 @@ class FakeElement {
     this.children = nodes;
   }
   after() {}
-  addEventListener() {}
+  addEventListener(type, listener) {
+    (this.listeners ??= {})[type] = listener;
+  }
   get textContent() {
     return this.children.map((child) => (typeof child === 'string' ? child : child.textContent)).join('');
   }
@@ -49,7 +51,17 @@ globalThis.IntersectionObserver = class {
   disconnect() {}
 };
 
+// the page's one player: records what it was asked to play
+const played = [];
+globalThis.Audio = class {
+  play() {
+    played.push(this.src);
+    return Promise.resolve();
+  }
+};
+
 const { cardList } = await import('../site/cards.js');
+const { audioKey } = await import('../lib/audio.js');
 
 const attestation = (fields) => {
   const { hanji, tl, ...rest } = { ...accentEntry(), ...fields };
@@ -152,4 +164,19 @@ test('a word page card labels a 俗唸作 reading and lists the official example
   assert.deepEqual(all('example-hanji').map((el) => el.textContent), ['真危險', '足危險']);
   assert.deepEqual(all('example-tl').map((el) => el.textContent), ['tsin guî-hiám', 'tsiok guî-hiám']);
   assert.equal(all('card-details').length, 1);
+});
+
+test('only a reading with audio offers the audio button, labelled with its Tâi-lô; a tap plays its file', async () => {
+  const recorded = { key: KEY, hanji: '食', tl: 'Tsia̍h', audio: true, attestations: [attestation({})] };
+  const silent = { key: 'b'.repeat(16), hanji: '食', tl: 'tsia̍h-á', headword: KEY, attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
+  const { all } = renderCard([recorded, silent]);
+  const playButtons = all('card-actions').map((actions) => actions.children.filter((el) => el?.attributes?.['aria-label'] === 'Tsia̍h'));
+  assert.deepEqual(playButtons.map((buttons) => buttons.length), [1, 0]);
+  // the digest settles some time after the card is drawn (a tap before it does nothing); then a
+  // tap plays the sound's file, case folded
+  for (let tries = 0; played.length === 0 && tries < 100; tries++) {
+    await new Promise((resolve) => setTimeout(resolve, 1));
+    playButtons[0][0].listeners.click();
+  }
+  assert.deepEqual(played, [`https://audio.taigikeyboard.tw/${await audioKey('tsia̍h')}.mp3`]);
 });

@@ -1239,7 +1239,7 @@ Maintainer choices (2026-12-02):
   about 22,200 of 42,290. The rest — 又唸作 / 俗唸作 / 合音唸作 / 語音差異 / 詞彙比較 readings, the other
   sources, and nearly every community entry — need synthesis (about 40,000 distinct readings
   before dedupe).
-- Card buttons: `cardActions` (`site/cards.js:72`) — 修改, 複製詞目, 分享連結, 回報. The footer links
+- Card buttons (before W2): `cardActions` (`site/cards.js:72`) — 修改, 複製詞目, 分享連結, 回報. The footer links
   `official/README.md` as the official readings' licence statement (`site/index.html:158`).
 - Keys: `normalizeTl` + `hash16` (`lib/entry.js:187,192`); `normalizeTl` folds spaces into hyphens.
 - The Worker's Cloudflare account serves `dict-api.taigikeyboard.tw` (`worker/wrangler.jsonc`), so
@@ -1263,9 +1263,12 @@ Maintainer choices (2026-12-02):
   `dist/search.json` + `dist/official.json` not yet in the manifest; input converted to what the
   chosen model takes (POJ through `vendor/taigi-converter` for gpt-sovits-tw). Re-run after new
   words arrive; it only adds rows.
-- **Site**: `compile.js` marks a row `audio: true` when its key is in the manifest; `cardActions`
-  gains a play button (icon, no text) that fetches `https://audio.taigikeyboard.tw/<audioKey>.mp3`
-  on tap. Cards without audio show no button, and the button's slot never moves the others
+- **Site**: `compile.js` marks a row `audio: true` when its key is in the manifest (`withAudio`;
+  official.json's packed row gains a trailing `"1"`); `cardActions` gains a speaker-icon button
+  first, with no UI text in any language (maintainer 2026-12-02; its `aria-label` is the Tâi-lô it
+  plays). The key is hashed when the card is drawn, so a tap calls `play()` on
+  `https://audio.taigikeyboard.tw/<audioKey>.mp3` inside its gesture (iOS); one shared `Audio`.
+  Cards without audio show no button, and a tap never moves the others
   (`feedback_no_layout_shift`).
 - **Licence statement**: `official/README.md` gains an audio section — 教典 recordings (CC BY-ND
   3.0 TW, unchanged), 「合成音」 for the rest with the model and its licence.
@@ -1281,7 +1284,7 @@ Maintainer choices (2026-12-02):
 |---|---|---|---|
 | W0 | admin | this section, project memory | Done 2026-12-02 |
 | W1 | `feat(scripts)` | `scripts/audio-kautian.js`: zip (gitignored cache) → manifest rows + upload list; bucket `community-dictionary-audio` on `audio.taigikeyboard.tw` (wrangler, 2026-12-02); upload with `wrangler r2 bulk put` (the wrangler login, no API token) | Code cc30b052; uploading |
-| W2 | `feat(site)` | `audio: true` in compile, play button, licence statement (教典 part) | Pending |
+| W2 | `feat(site)` | `audio: true` in compile, play button, licence statement (教典 part) | Ready; pushed once the upload completes |
 | W3 | `feat(scripts)` | `scripts/audio-tts.js` pilot: both models on 100 readings; maintainer listens and picks | Pending |
 | W4 | `feat(data)` | full synthesis with the picked model, upload, manifest rows, licence statement (合成音 part) | Pending |
 

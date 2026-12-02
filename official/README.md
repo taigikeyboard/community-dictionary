@@ -63,3 +63,12 @@ blob SHAs in `sources.json`).
   the order kautian, taigitv, stti, kungge (within 教典: 詞目, then 又唸作,
   then 俗唸作 / 合音唸作, then 語音差異, then the lowest 詞目id).
 - Rows breaking the site's text rules (control or private-use characters) are left out.
+
+## Word audio
+
+A word card's audio button (a speaker icon) plays `https://audio.taigikeyboard.tw/<audioKey>.mp3` (roadmap § Word
+audio); `audio/manifest.tsv` says where each file comes from.
+
+| Source | Files | Licence |
+|---|---|---|
+| `kautian` 教育部臺灣台語常用詞辭典 詞條音檔 | Each 詞目's recording of its main reading, copied byte for byte from `sutiau-mp3.zip` and renamed only | CC BY-ND 3.0 TW, © 中華民國教育部, <https://sutian.moe.edu.tw/> |
