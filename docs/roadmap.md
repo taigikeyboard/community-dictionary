@@ -972,3 +972,108 @@ the maintainer confirms, a script writes.
   last data round accepted the same breakage); fixing contributors' files (they own their readings;
   the skill leaves joins and fixes on them to the contributor); folding meanings or other text
   (no typo file carries any; a hand fix is cheaper than a conflict rule).
+
+## Two-level tags (planned 2026-12-02)
+
+Maintainer ask 2026-12-02: compare the tags of 教典, 公視台語台新詞辭庫 and iTaigi, weigh merging and
+splitting → 「標籤基本上是盡量擴增,分類越細越好」. Recommended options taken: two levels (today's
+groups + finer children), children named with 教典 headwords, iTaigi files matched to 教典 get the
+children automatically and the rest keep their group, 台語新詞 tags of 20+ words become children.
+
+Survey (official lines and `entries/taigikeyboard/` at f1dd6897): no merge candidate — the highest
+co-occurrence between two tags is 0.13 of the smaller (植物 + 食食, 0.44, is vegetables tagged both on
+purpose). Split candidates: 家私 holds clothing, jewellery, sewing and make-up (教典 衣帽鞋襪 172,
+理容、化妝 96, 縫紉洗熨 90, 珠寶飾品 32; 台語新詞 美妝 ~400 words); 宗教 is 55 % 婚喪喜慶 (宗教 + 親情
+co-occur 131 times, wedding words). 教典 categories with no tag today (詞目 whose only categories
+they are): 副詞 353, 生活狀況 273, 生養老死 211, 空間方位 182, 交際應酬 146, 連詞、介詞 90,
+代名詞 71, 助詞、嘆詞 40, 廢棄物 32, 詈語 15, 疑問詞 13. iTaigi's Claude-assigned tags lean: 俗語 5.3×
+and 人物 2.7× the official share, 親情 0.35×, 頭路 0.54×.
+
+### Today (grounded in code)
+
+- `site/tags.js`: 27 flat tags `{ name, tl, ja, en }`; `TAG_NAMES` order is the order official lines
+  store (`lib/official.js:125-126` rejects other tags or another order).
+- Contributors: up to 5 tags (`lib/entry.js:38`), the site's or their own (≤ 10 Han characters).
+- Official lines: `scripts/official-tags.js` maps ~100 教典 分類, station / county categories (regex),
+  首字N畫 and 台語新詞 titles onto the 27.
+- Readers: `site/logic.js:102` `searchTags`, `:125` `rowTags`, `:132` `wordsWithTag`; card foot
+  `site/cards.js:129,161`; home index `site/home.js:54`; form pills `site/form.js:202`; search box
+  `site/search-box.js:25`; tag page `site/app.js:69`; labels `site/strings.js:579`; word of the day
+  `scripts/home.js:70` (contributors' tags only); CSV `scripts/compile.js:106`.
+
+### Design
+
+- `site/tags.js`: `TAGS` lists groups `{ name, tl, ja, en, children: [{ name, tl, ja, en }] }`;
+  `TAG_NAMES` is every name, each group followed by its children. Names are unique across both levels,
+  教典 headwords, ≤ 10 characters. A group may have no children. Today's 27 names stay (they are stored
+  keys and routes).
+- New groups: 穿插 (家私's clothing, jewellery, sewing, make-up; 台語新詞 美妝), 風俗 (宗教's 婚喪喜慶,
+  plus 相關器具、活動), 方位 (空間方位), and a function-word group (副詞, 連詞、介詞, 代名詞, 助詞、嘆詞,
+  疑問詞; 教典 has no 虛詞 / 助詞 headword, so its name is picked in phase 1). 交際應酬 and 生養老死
+  become children; their group is picked in phase 1.
+- Children: one per 教典 meaning category (two merged where a reader would not tell them apart) and
+  per 台語新詞 title with 20+ words, synonyms folded (野球 = 棒球, 目睭 = 眼睛, 動物伴 = 寵物).
+  地號名's children: 舊地名, 河川, 山脈, 海港, 廟宇, one child for station lines, one for counties.
+- Storage: entries and official lines store the narrowest tag that fits; a group is stored when no
+  child fits (iTaigi files outside 教典 keep today's tags). No group is stored beside its own child.
+- Reading: `wordsWithTag(rows, group)` matches the group or any child; a group's tag page lists its
+  children as links above the cards; `searchTags` matches both levels; the card foot shows stored
+  tags as today.
+- Home index: each group, its children inline after it (教典 分類索引's two levels), static.
+- Form: group pills as today; a group with children gets a ▸ that opens its children's pills in a
+  floating panel (as the ＋ input floats), so nothing below moves (no layout shift).
+- Labels: `ja` / `en` for every child, drafted with the names in phase 1.
+
+Pre-implementation review 2026-12-02: go with revisions, folded in here.
+
+- Form (`site/form.js:202-214`): every child checkbox exists from the start, ticked from the draft, so
+  修改 on a retagged file keeps its children (`readShared`, `form.js:364`) and typing a child's name
+  under ＋ ticks it (`form.js:206`). The group pill shows a size-neutral "children picked" state;
+  ticking a child unticks its group (as `provenanceGroup`, `form.js:193`). The panel spans the
+  `.pills` block at the group's row, `max-height` + `overflow-y` like `.matches`
+  (`styles.css:179`); ▸ sits beside the label, not inside it.
+- Search box: tags get their own small cap above the words, and children match by name / label
+  exact or prefix only (`site/logic.js:109-114` matches `en` substrings and Tâi-lô syllables; at ~170
+  names "s" would list ~100 tags before the first word, and Enter opens row 0).
+- Group beside its child: one helper in `site/tags.js` drops a group whose child is present; used by
+  `inTagOrder` (official lines, since 教典 may give a child where 台語新詞 or 工藝詞庫 gives the group:
+  453 lines) and `rowTags` (a contributor's group tag beside the line's child); `tagsErrors`
+  (`lib/official.js:124`) rejects a group beside its child. Contributors' files are not policed.
+- One by-name map exported from `site/tags.js` for `strings.js:579`, `app.js:70`,
+  `search-box.js:26` (top-level lookups would miss children).
+- Names: T1 checks every name with `check-hanji.js`'s `readHeadwords`. Only 41 of 199 教典
+  categories and 35 of 61 台語新詞 titles (20+ words) are headwords themselves; 副詞, 連詞, 介詞,
+  助詞, 嘆詞, 疑問詞, 舊地名, 廟宇 are not. Grammar terms need a maintainer ruling (an accepted list
+  like `check-hanji.js:17`, or no such children). T2 tests names: unique, ≤ 10 characters, accepted by
+  `prepareEntry`, no space (`lib/official.js:247,257` join on spaces), non-empty `tl` / `ja` / `en`.
+- Order: today's 27 keep their relative order in `TAG_NAMES` (else multi-tag official lines fail
+  `lib/official.js:126`). T2 and T3 push together (every push deploys, `.github/workflows/pages.yml`;
+  T2 alone shows ~140 empty child pages); T4 right after. T3 updates `test/official.test.js:89-100,
+  131-153` and `test/site.test.js:307`.
+- Sources of truth: `docs/tags/children.tsv` is T1's worksheet only; from T2 `site/tags.js` holds the
+  list and `scripts/official-tags.js` the source maps. The CSV (`scripts/compile.js:106`) keeps stored
+  tags. No Worker deploy (`worker/src/submit.js` bundles `tags.js` but uses `findReading` only).
+- T4 after the typo-fix batches (`scripts/typo-fix.js:123` unions tags, so a later fold could rejoin a
+  group and its child), or rerun after them. Simulated: 3,401 files match (3,281 by key, 120 by
+  headword), 2,666 tags swap, at most 4 tags on a file.
+
+### Phases
+
+| Phase | Type | Scope | Status |
+|---|---|---|---|
+| T0 | admin | this section, project memory | Done 2026-12-02 |
+| T1 | admin | `docs/tags/children.tsv` (`group child tl ja en sources`): Claude proposes ~25 children a batch from the 教典 categories and 台語新詞 titles, the maintainer confirms; new groups' names | Pending |
+| T2 | `feat(site)` | two-level `TAGS` from the confirmed sheet; by-name map; group-beside-child helper (`rowTags`, `inTagOrder`, `tagsErrors`); `wordsWithTag`, `searchTags` with its own cap, home index (children without Tâi-lô), form panel, tag page children, labels; name tests. Pushed together with T3 | Pending |
+| T3 | `feat(data)` | `scripts/official-tags.js` maps to children; `import-official.js` rerun (tags only change, checked line by line as for 首字N畫) | Pending |
+| T4 | `feat(data)` | `scripts/retag-itaigi.js` (rerunnable, dry run by default, `checkEntryFile` before the first write): an iTaigi file whose reading or headword has a 教典 line swaps each tag G for the children of that line's 教典 categories whose group is G, or was G before T3 (a five-row moved-from table: 衣帽鞋襪, 珠寶飾品, 理容、化妝, 縫紉洗熨 from 家私; 婚喪喜慶 from 宗教), so a 衣帽鞋襪 word's 家私 becomes its 穿插 child; a G no category gives stays; result deduplicated, in `TAG_NAMES` order; contributors' files untouched. Files without a 教典 line keep today's groups (1,085 stay 家私, 386 宗教; a listed review of those two is the bounded follow-up) | Pending |
+
+### Best practices alignment
+
+- `planning.md` § No redundant fallback: one tag list; a group is derived from its child, never stored
+  beside it.
+- `code-review-rules.md` §4: a `children` array, no tree library or tag table.
+- `feedback` no layout shift: the children panel floats.
+- Mainstream: SKOS `broader` / `narrower` concept schemes (store the narrowest concept, infer the
+  broader) and 教典's own two-level 分類索引; no reference index in this repository to cite by line.
+- Deliberately not adopted: a third level; renaming today's 27 (stored keys, routes); Claude
+  re-tagging the 15,392 iTaigi files without a 教典 line (not taken up; their group tags stay valid).
