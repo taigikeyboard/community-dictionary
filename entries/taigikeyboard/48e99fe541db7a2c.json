@@ -1,11 +1,10 @@
 {
-  "hanji": "冬瓜好看無好食",
-  "tl": "tang-kue hó-khuànn bô hó-tsiah",
-  "headword": "e1eed0fc602f0868",
+  "hanji": "傷濟",
+  "tl": "siunn-tsē",
+  "headword": "61c264ddb27a5cc8",
   "accents": [],
   "tags": [
-    "俗語",
-    "食食"
+    "形容"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "Shen GT"
   ]
 }
