@@ -50,13 +50,15 @@ blob SHAs in `sources.json`).
   with the word before. A one-word cell that does not match is kept as written (`110` →
   `it it khòng`); a several-word cell that does not match is left out.
 - `tags`: the site's tags (`site/tags.js`) that the source's own categories map to
-  (`scripts/official-tags.js`): 教典's 詞目 分類 (every reading of a 詞目 takes them), 台語新詞's word
-  tags; 學科術語 gives none. Categories that say nothing about meaning (泛稱, 相關用語, 副詞, 生活, the 百家姓's
-  stroke counts, …) map to none; the 附錄 俗諺, indexed 首字一畫 …, are 俗語. A reading two sources share takes both sources' tags.
+  (`scripts/official-tags.js`), the narrowest that fits (a child, else its group): 教典's 詞目 分類
+  (every reading of a 詞目 takes them), 台語新詞's word tags; 學科術語 gives none. Categories that say
+  nothing about meaning (泛稱, 相關用語, 生活狀況, 詈語, the 百家姓's stroke counts, …) map to none; the
+  附錄 俗諺, indexed 首字一畫 …, are 俗諺; station-line categories are 車站 and 地號名, county ones 縣市. A
+  reading two sources share takes both sources' tags, less a group beside its own child.
 - 工藝詞庫 (`scrape-*.json`): each word's 台語漢字 (`taiwaneseCharacters`) and Tâi-lô; a syllable
   offering alternatives (`siū-jī/lī`) becomes one reading each; a cell listing synonyms split by ；
   (`熏吹；熏斗`) gives each its own headword (id `B1015-2`). Its Mandarin name, notes, audio and
-  pictures stay out. Tools and equipment (工具, 設備) are tagged 家私.
+  pictures stay out. Tools and equipment (工具, 設備) are tagged 工具.
 - A reading two sources share is one line; its spelling and headword come from the first source in
   the order kautian, taigitv, stti, kungge (within 教典: 詞目, then 又唸作,
   then 俗唸作 / 合音唸作, then 語音差異, then the lowest 詞目id).

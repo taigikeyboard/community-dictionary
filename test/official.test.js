@@ -86,7 +86,7 @@ test('slashReadings: syllable alternatives pair by position', () => {
   assert.deepEqual(slashReadings('tshat-uánn'), ['tshat-uánn']);
 });
 
-test('kunggeReadings: Hanji and Tâi-lô of each word, tools tagged 家私', () => {
+test('kunggeReadings: Hanji and Tâi-lô of each word, tools tagged 工具', () => {
   const word = (id, hanji, tl, childTypeName) => ({ entriesBaseId: id, chineseCharacters: '', taiwaneseCharacters: hanji, romanizationSystem: tl, memo: 'x', childTypeName });
   const { readings, dropped } = kunggeReadings([
     word('A1001', '漆碗', 'tshat-uánn', '品名'),
@@ -97,10 +97,10 @@ test('kunggeReadings: Hanji and Tâi-lô of each word, tools tagged 家私', () 
   ]);
   assert.deepEqual(readings.map(({ id, hanji, tl, tags }) => [id, hanji, tl, tags]), [
     ['A1001', '漆碗', 'tshat-uánn', []],
-    ['M1002', '壽字', 'siū-jī', ['家私']],
-    ['M1002', '壽字', 'siū-lī', ['家私']],
-    ['B1015-1', '熏吹', 'hun-tshue', ['家私']],
-    ['B1015-2', '熏斗', 'hun-táu', ['家私']],
+    ['M1002', '壽字', 'siū-jī', ['工具']],
+    ['M1002', '壽字', 'siū-lī', ['工具']],
+    ['B1015-1', '熏吹', 'hun-tshue', ['工具']],
+    ['B1015-2', '熏斗', 'hun-táu', ['工具']],
   ]);
   assert.deepEqual(dropped.map((d) => [d.id, d.reason]), [
     ['W1003', 'kungge: "/" alternatives do not pair'],
@@ -134,9 +134,9 @@ test('mergeReadings: one line per key, sources united, accents per 詞目, prior
   const pueh = readings.find((r) => r.tl === 'pueh');
   assert.deepEqual(pueh.sources, [{ source: 'kautian', id: '49' }, { source: 'taigitv', id: '7' }]);
   assert.deepEqual(pueh.accents, ['鹿港偏泉腔', '新竹偏泉腔']);
-  // trace: 教典 49 分類 數詞、量詞 → 形容 (全部 maps to none); 台語新詞 7 食物 → 食食 (生活 to none);
-  // united in the site's tag order (食食 before 形容)
-  assert.deepEqual(pueh.tags, ['食食', '形容']);
+  // trace: 教典 49 分類 數詞、量詞 → 數詞 (全部 maps to none); 台語新詞 7 食物 → 食物 (生活 to none);
+  // united in the site's tag order (食物 under 食食 before 數詞 under 形容)
+  assert.deepEqual(pueh.tags, ['食物', '數詞']);
   assert.deepEqual(readings.find((r) => r.hanji === '八' && r.tl === 'pat').tags, []);
   assert.equal(pueh.headword, await officialHeadword('kautian', '49'));
   // 八 pat is 又唸作 of 詞目 3 only; 捌 pat is its own key
@@ -146,11 +146,11 @@ test('mergeReadings: one line per key, sources united, accents per 詞目, prior
   assert.deepEqual(readings.map((r) => r.key), [...readings.map((r) => r.key)].sort());
 });
 
-test('kautianReadings: 附錄 俗諺 (首字N畫) are 俗語, 百家姓 (bare stroke counts) get no tag', () => {
+test('kautianReadings: 附錄 俗諺 (首字N畫) are 俗諺, 百家姓 (bare stroke counts) get no tag', () => {
   const { readings } = kautianReadings(sheets({
     詞目: [['26851', '附錄', '一丈差九尺。', 'Tsi̍t tn̄g tsha káu tshioh.', '全部,首字一畫'], ['21926', '附錄', '倪', 'Gê', '全部,十畫']],
   }));
-  assert.deepEqual(readings.map((r) => [r.hanji, r.tags]), [['一丈差九尺。', ['俗語']], ['倪', []]]);
+  assert.deepEqual(readings.map((r) => [r.hanji, r.tags]), [['一丈差九尺。', ['俗諺']], ['倪', []]]);
 });
 
 test('mergeReadings: another 詞目’s 語音差異 reading keeps its accents apart', async () => {
