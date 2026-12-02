@@ -1,9 +1,11 @@
 {
-  "hanji": "家己",
-  "tl": "ka-ti",
-  "headword": "85f1f146249d9709",
+  "hanji": "弄家散宅",
+  "tl": "lōng-ke-suànn-the̍h",
+  "headword": "a93668812f8104ce",
   "accents": [],
-  "tags": [],
+  "tags": [
+    "親情"
+  ],
   "place": "",
   "meaning": "",
   "examples": [],
@@ -15,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "林南賢"
   ]
 }
