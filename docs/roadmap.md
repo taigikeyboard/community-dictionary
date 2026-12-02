@@ -1170,7 +1170,11 @@ syllables, lowercased, non-syllables dropped — **soft evidence** (review), nev
   row; the dry run lists the old headword's discussions (`worker/src/discussion.js:83`).
 - **例句 at compile** (`scripts/compile.js`): a card with no example of its own gets 教典 例句 in
   which the word is a whole run of space-separated tokens in the Tâi-lô and its Hanji is in the
-  sentence; at most N per card; each sentence keeps its 詞目id so the card links the 教典 page.
+  sentence; at most 3 per card (maintainer 2026-12-02: the recommended number, 「要符合語意」);
+  each sentence keeps its 詞目id so the card links the 教典 page. Meaning rules: a match covered by a
+  longer 教典 詞目 also in the sentence (a 熟語 spanning several tokens) is not used; a reading two or
+  more 教典 詞目 share (同形詞, 閣 10906 / 10907) quotes no other 詞目's sentence, since the sense
+  cannot be told; shortest sentences first, then 詞目id order.
   Whole-token matching today: 13,094 copies on 4,389 cards (3,502 教典 詞目 without own 例句, 726
   community, 161 other official); 74 cards > 20 (這个 258).
 - `official/` never edited for a 教典 mistake (BY-ND); findings go to `docs/audit/official.tsv`.
