@@ -1,10 +1,10 @@
 {
-  "hanji": "大大典典",
-  "tl": "tāi tāi tiántián",
-  "headword": "c2002d5a9cc5bbda",
+  "hanji": "臺灣閩南語常用詞辭典",
+  "tl": "Tâi-uân Bân-lâm-gí Siông-iōng-sû Sû-tián",
+  "headword": "06d0c6151e52a2b8",
   "accents": [],
   "tags": [
-    "性地"
+    "讀冊"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "Justin Richard Leung"
   ]
 }

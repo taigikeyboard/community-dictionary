@@ -1,11 +1,10 @@
 {
-  "hanji": "天蠍",
-  "tl": "Thian-gait",
-  "headword": "b8ac2376bb504a9d",
+  "hanji": "定海",
+  "tl": "Tīng-hái",
+  "headword": "30d429faed99547a",
   "accents": [],
   "tags": [
-    "時間",
-    "宗教"
+    "地號名"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "戴宸洋"
   ]
 }

@@ -1,10 +1,11 @@
 {
-  "hanji": "臺灣閩南語常用詞辭典",
-  "tl": "Tâi-oân Bân-lâm-gí Siông-iōng-sû Sû-tián",
-  "headword": "06d0c6151e52a2b8",
+  "hanji": "天蠍",
+  "tl": "Thian-giat",
+  "headword": "b8ac2376bb504a9d",
   "accents": [],
   "tags": [
-    "讀冊"
+    "時間",
+    "宗教"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Justin Richard Leung"
+    "匿名"
   ]
 }
