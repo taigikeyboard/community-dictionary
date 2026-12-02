@@ -1262,7 +1262,9 @@ Maintainer choices (2026-12-02):
 - **Synthesis** (`scripts/audio-tts.js`, runs locally): every distinct `audioText` in
   `dist/search.json` + `dist/official.json` not yet in the manifest; input converted to what the
   chosen model takes (POJ through `vendor/taigi-converter` for gpt-sovits-tw). Re-run after new
-  words arrive; it only adds rows.
+  words arrive; it only adds rows. New words get audio by this manual batch run on the
+  maintainer's Mac, no schedule (maintainer 2026-12-02: 「1就夠了，不需要很即時上傳」); until then they
+  show no button.
 - **Site**: `compile.js` marks a row `audio: true` when its key is in the manifest (`withAudio`;
   official.json's packed row gains a trailing `"1"`); a speaker-icon button sits right
   after the reading's Tâi-lô (maintainer 2026-12-02), with no UI text in any language (its
