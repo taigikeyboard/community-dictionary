@@ -330,7 +330,7 @@ function loadEvidence(rows) {
 function printPlan(plan) {
   for (const step of plan.steps) console.log(step);
   for (const label of plan.vanishing) console.log(`card goes: ${label}`);
-  for (const { fold, why } of plan.refused) console.log(`refused: ${fold.hanji} ${fold.wrong} → ${fold.right}: ${why}`);
+  for (const { why } of plan.refused) console.log(`refused: ${why}`);
 }
 
 if (import.meta.main) {
