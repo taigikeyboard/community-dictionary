@@ -190,7 +190,7 @@ export const STRINGS = Object.freeze({
     'worker.unchanged': '內容無改。',
   },
   ja: {
-    'site.title': 'TaigiKeyboard みんなの台湾語辞典',
+    'site.title': 'みんなの台湾語辞典',
     'nav.back': 'ホームへ',
     'nav.sidebar': 'サイドバー',
     'nav.close': '閉じる',
@@ -369,7 +369,7 @@ export const STRINGS = Object.freeze({
     'worker.unchanged': '変更がありません。',
   },
   en: {
-    'site.title': 'TaigiKeyboard Community Dictionary',
+    'site.title': 'Taiwanese Community Dictionary',
     'nav.back': 'Home',
     'nav.sidebar': 'Sidebar',
     'nav.close': 'Close',
