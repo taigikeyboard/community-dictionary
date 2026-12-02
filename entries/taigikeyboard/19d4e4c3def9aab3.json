@@ -1,10 +1,11 @@
 {
-  "hanji": "日冠",
-  "tl": "jit-kuan",
-  "headword": "55bef1d5191502d5",
+  "hanji": "抾無三門墓,著想欲做土公",
+  "tl": "khioh bô sann-bûn bōng,tio̍h siūnn-beh tsò thóo-kong",
+  "headword": "968fc43d2bcd84ea",
   "accents": [],
   "tags": [
-    "自然"
+    "俗語",
+    "宗教"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "Chenwujack Chen"
   ]
 }
