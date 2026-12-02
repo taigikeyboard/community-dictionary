@@ -6,9 +6,13 @@
 // Downloads 教典's sutiau-mp3.zip into .audio-cache/ (gitignored) unless --zip names a copy and
 // extracts it. Every 詞目 whose 羅馬字音檔檔名 cell names a file gives the sound of its first
 // reading (教典 records the main reading only); of several 詞目 for one sound the lowest 詞目id
-// gives it. A reading plays the file of its sound, whatever its source. Files are cloned byte for
-// byte (CC BY-ND 3.0 TW) into .audio-cache/upload/<audioKey>.mp3, listed in .audio-cache/upload.json
-// for wrangler's bulk upload (no R2 API token needed; the maintainer's wrangler login is enough):
+// gives it. A reading plays the file of its sound, whatever its source.
+//
+// The manifest holds only sounds the bucket already serves (a HEAD per file), so the site never
+// shows an audio button without a file (maintainer 2026-12-02). The rest are cloned byte for byte
+// (CC BY-ND 3.0 TW) into .audio-cache/upload/<audioKey>.mp3 and listed in .audio-cache/upload.json
+// for wrangler's bulk upload (the maintainer's wrangler login, no R2 API token); run this script
+// again after the upload to add them to the manifest:
 //
 //   npx --prefix worker wrangler r2 bulk put community-dictionary-audio --remote -y \
 //     -f .audio-cache/upload.json --ct audio/mpeg --cc "public, max-age=2592000" --concurrency 32
@@ -20,6 +24,7 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { audioKey, audioText, MANIFEST_PATH, mergeManifest, parseManifest, serializeManifest } from '../lib/audio.js';
+import { AUDIO_URL } from '../site/config.js';
 import { cleanKautianCell, readOdsSheets } from './import-official.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,6 +52,25 @@ export async function kautianRows([header, ...rows]) {
     if (!held || Number(id) < Number(held)) idBySound.set(sound, String(id));
   }
   return Promise.all([...idBySound].map(async ([tl, id]) => ({ audioKey: await audioKey(tl), tl, source: 'kautian', id })));
+}
+
+// The audioKeys of `rows` whose file the bucket serves, PROBES requests at a time. The query string
+// keeps Cloudflare's edge from answering with a 404 it cached before the upload.
+const PROBES = 32;
+async function inBucket(rows) {
+  const served = new Set();
+  const probe = `?probe=${Date.now()}`;
+  let next = 0;
+  const worker = async () => {
+    while (next < rows.length) {
+      const { audioKey: key } = rows[next++];
+      const response = await fetch(`${AUDIO_URL}/${key}.mp3${probe}`, { method: 'HEAD' });
+      if (response.ok) served.add(key);
+      else if (response.status !== 404) throw new Error(`audio-kautian: HEAD ${AUDIO_URL}/${key}.mp3 → HTTP ${response.status}; rerun when the bucket answers`);
+    }
+  };
+  await Promise.all(Array.from({ length: PROBES }, worker));
+  return served;
 }
 
 async function download(url, path) {
@@ -80,18 +104,20 @@ if (import.meta.main) {
   const missing = rows.filter((row) => !existsSync(join(extracted, memberPath(row.id))));
   if (rows.length === 0 || missing.length > 0) throw new Error(`audio-kautian: ${rows.length} sound(s), ${missing.length} named file(s) missing from ${zip} (first: ${missing[0] && memberPath(missing[0].id)}); the zip layout changed or the zip is not the ODS's release`);
 
+  const served = await inBucket(rows);
   const manifestPath = join(ROOT, MANIFEST_PATH);
   const existing = existsSync(manifestPath) ? parseManifest(readFileSync(manifestPath, 'utf8')) : [];
-  const merged = mergeManifest(existing, rows);
+  const merged = mergeManifest(existing, rows.filter((row) => served.has(row.audioKey)));
   mkdirSync(dirname(manifestPath), { recursive: true });
   writeFileSync(manifestPath, serializeManifest(merged));
 
+  // staged files are overwritten, never wiped: an upload may still be reading them
   const upload = join(CACHE, 'upload');
-  rmSync(upload, { recursive: true, force: true });
   mkdirSync(upload, { recursive: true });
+  const pending = rows.filter((row) => !served.has(row.audioKey));
+  const pairs = pending.map((row) => ({ key: `${row.audioKey}.mp3`, file: join(upload, `${row.audioKey}.mp3`) }));
   // a copy-on-write clone where the file system has one (APFS), else a copy
-  const pairs = rows.map((row) => ({ key: `${row.audioKey}.mp3`, file: join(upload, `${row.audioKey}.mp3`) }));
-  rows.forEach((row, i) => copyFileSync(join(extracted, memberPath(row.id)), pairs[i].file, constants.COPYFILE_FICLONE));
+  pending.forEach((row, i) => copyFileSync(join(extracted, memberPath(row.id)), pairs[i].file, constants.COPYFILE_FICLONE));
   writeFileSync(join(CACHE, 'upload.json'), JSON.stringify(pairs));
-  console.log(`audio-kautian: ${rows.length} sound(s) recorded, manifest ${merged.length} row(s); upload list in .audio-cache/upload.json`);
+  console.log(`audio-kautian: ${rows.length} sound(s) recorded, ${served.size} in the bucket → manifest ${merged.length} row(s); ${pending.length} to upload (.audio-cache/upload.json)`);
 }
