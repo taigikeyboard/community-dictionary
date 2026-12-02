@@ -50,25 +50,14 @@ const recentRow = (word) =>
 // `count` empty rows, holding the space of words not (yet) there
 const emptyRows = (count) => Array.from({ length: Math.max(0, count) }, () => h('li', { class: 'recent-row is-empty', 'aria-hidden': 'true' }));
 
-// every site group with its Tâi-lô, its children's names after it (教典 分類索引's two levels), in
-// the site's order
+// every site group, in the site's order; its children are on the group's own page (app.js), so the
+// homepage keeps to one level (maintainer 2026-12-02: 首頁標籤太多有點凌亂)
 const tagIndex = () =>
   h(
     'section',
     { class: 'home-index' },
     sectionHead(t('field.tags')),
-    h(
-      'ul',
-      { class: 'index-list' },
-      TAGS.map((group) =>
-        h(
-          'li',
-          {},
-          tagLink(group.name),
-          group.children.length > 0 ? h('span', { class: 'index-children' }, group.children.map((child) => tagLink(child.name))) : null,
-        ),
-      ),
-    ),
+    h('ul', { class: 'index-list' }, TAGS.map((group) => h('li', {}, tagLink(group.name)))),
   );
 
 // loadHome() → home.json; the entry and the rows fill in once it has loaded. Until then, and if it

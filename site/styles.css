@@ -279,14 +279,11 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .face-default > * { opacity: 0.55; }
 .recent-date::before { content: "·"; margin-right: 0.5rem; }
 .recent-invite { margin: 1rem 0 0; font-weight: 600; }
-/* 標籤: every tag in newspaper columns, as 教典's 分類索引; each a .tag capsule like the cards'
+/* 標籤: the site's groups only, each a .tag capsule like the cards', wrapping in reading order
    (maintainer 2026-12-02) */
 .home-index { margin-top: 3.5rem; }
-.index-list { columns: 11rem auto; column-gap: 2rem; margin: 0; padding: 0; list-style: none; }
-.index-list li { padding: 0.375rem 0; break-inside: avoid; }
-/* a group's children, after it on their own line, a size down as on a card's foot */
-.index-children { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.375rem; }
-.index-children .tag { font-size: 0.8125rem; white-space: nowrap; }
+.index-list { display: flex; flex-wrap: wrap; gap: 0.5rem 0.625rem; margin: 0; padding: 0; list-style: none; }
+.index-list .tag { white-space: nowrap; }
 /* wide: the entry on the left, the list in two columns on the right */
 @container (min-width: 60rem) {
   .home-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 3.5rem; }
