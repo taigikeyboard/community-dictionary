@@ -65,8 +65,6 @@ const tagIndex = () =>
           'li',
           {},
           h('a', { href: tagRoute(group.name) }, tagLabel(group.name)),
-          ' ',
-          h('span', { class: 'index-tl tl' }, group.tl),
           group.children.length > 0
             ? h('span', { class: 'index-children' }, group.children.flatMap((child, i) => [i > 0 ? ' · ' : null, h('a', { href: tagRoute(child.name) }, tagLabel(child.name))]))
             : null,

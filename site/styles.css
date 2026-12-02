@@ -275,11 +275,10 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .face-default > * { opacity: 0.55; }
 .recent-date::before { content: "·"; margin-right: 0.5rem; }
 .recent-invite { margin: 1rem 0 0; font-weight: 600; }
-/* 標籤: every tag and its Tâi-lô in newspaper columns, as 教典's 分類索引 */
+/* 標籤: every tag in newspaper columns, as 教典's 分類索引 */
 .home-index { margin-top: 3.5rem; }
 .index-list { columns: 11rem auto; column-gap: 2rem; margin: 0; padding: 0; list-style: none; }
 .index-list li { padding: 0.25rem 0; break-inside: avoid; }
-.index-tl { color: var(--secondary); font-size: 0.875rem; }
 /* a group's children, after it on their own line */
 .index-children { display: block; margin-top: 0.125rem; color: var(--secondary); font-size: 0.875rem; }
 .index-children a { white-space: nowrap; }
