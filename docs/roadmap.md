@@ -1297,6 +1297,8 @@ only (台日大辭典 and the Hanji-less dictionaries stay out), **a separate fi
 data**, **site only — not sent to TaigiKeyboard's keyboard dictionary** until the share-alike licence
 is settled.
 
+Pre-implementation review 2026-12-02: go with revisions; findings folded in below.
+
 ### Today (grounded in code)
 
 - taigi-corpus `data/normalized/*.jsonl` keeps one headword line per row (`corpus/aggregators/chhoetaigi.py`
@@ -1304,51 +1306,70 @@ is settled.
   it reads the same ChhoeTaigiDatabase CSVs (`~/Workspace/ChhoeTaigiDatabase`, commit b33c6a1,
   2021-08-09), which carry `KipUnicode`, `KipUnicodeOthers`, `HanLoTaibunKip` (台華) /
   `HanLoTaibunPoj` (植物名彙).
-- 台華 (CC BY-SA 4.0, 鄭良偉 / 楊允言): 91,339 rows, one per Mandarin sense; 13,304 rows give one
-  other reading in `KipUnicodeOthers` (阿母 a-bó | a-bú); 99 rows hold private-use characters
-  (`readingIssues` control_character); 211 Tâi-lô with spaces, 1,243 capitalised (proper nouns).
-  植物名彙 (CC BY-SA 4.0, 1928): 1,722 rows, all capitalised.
-- Against the site's 57,233 keys (`dist/search.json` + `dist/official.json`, 2026-12-02): **44,045
-  new readings** (台華 43,134, 植物名彙 911); 31,077 + 204 already on the site.
+- 台華 (CC BY-SA 4.0, 鄭良偉 / 楊允言, distributed by ChhoeTaigi): 91,339 rows, one per Mandarin
+  sense; 13,304 rows give one other reading in `KipUnicodeOthers` (阿母 a-bó | a-bú; no separators,
+  one syllable-count mismatch); 3,669 rows (DictWordID 90004 on) have empty `KipUnicode`; 111 hold
+  private-use characters (`readingIssues` control_character); 211 Tâi-lô with spaces, 1,243
+  capitalised (proper nouns); 1,012 rows have no Han character in the Hanji column, 852 of them
+  equal to the Tâi-lô (`ā-khú-lih`). 植物名彙 (CC BY-SA 4.0, 1928, 佐佐木舜一; digitised by 林文政、
+  鄭智程、陳金花、蔣日盈): 1,722 rows, all capitalised.
+- Against the site's 57,233 keys (`dist/search.json` + `dist/official.json`, 2026-12-02): **50,560
+  new readings** (台華 49,714 with `KipUnicodeOthers`, 植物名彙 846). Known near-duplicates: 131
+  differ from a main row only by `--` or a hyphen, 5,758 share a main row's Tâi-lô under other Hanji
+  (鴨土珠 / 鴨塗珠).
 - Load today: `site/data.js:32` `loadRows` waits for `search.json` (987 KB gzip) and `official.json`
-  (1.8 MB gzip) before anything is searched or drawn; `site/search-box.js:66-75` loads on the first
-  keystroke; word pages `site/app.js` `renderCards` → `loadRows`. Node, desktop: index 57k rows
-  71 ms, 155k 174 ms; search 5.2 → 8.5 ms per keystroke.
-- Packed as `[hanji, tl, source, poj, tps]` (no key, no headword): 44,045 rows = **756 KB gzip**
-  (398 KB without POJ / 方音符號).
+  (1.8 MB gzip); seven callers (`app.js:57`, `mine-page.js:73,102`, `accent-page.js:113`,
+  `submit-page.js:234,300`, `search-box.js:68`). The search box loads on the first keystroke
+  (`search-box.js:66-75`). Node, desktop: reference parse 8 ms, index 51 ms, +1.9 ms per keystroke.
+- `findExisting` (`site/logic.js:318-319`) dedupes by `row.key`, so it cannot serve key-less rows;
+  `searchRows` can. In the search box `exact` is never true (`logic.js:312` needs a non-empty `tl`),
+  so the exact-before-tags order (`search-box.js:54-60`) is dead today — outside this slice.
+- Packed as `[hanji, tl, source, poj, tps]`: 50,560 rows ≈ **826 KB gzip**.
 
 ### Design
 
 **Raw sources in the repo.** `sources/chhoetaigi/ChhoeTaigi_TaihoaSoanntengTuichiautian.csv`
-(9.6 MB) and `ChhoeTaigi_TaioanSitbutMialui.csv` (152 KB), verbatim, beside the official raw
-sources; `sources/README.md` names upstream, commit, licence.
+(9.6 MB) and `ChhoeTaigi_TaioanSitbutMialui.csv` (152 KB), verbatim; `sources/README.md` (today
+"Raw official sources") covers both kinds and names upstream, commit, licence, credits.
 
 **Built, not snapshotted.** Read-only and never joined by the Worker, so no `official/`-style
-snapshot, no CI line checks: `scripts/reference.js` (called by `compile`) reads the two CSVs and
-writes `dist/reference.json`, packed rows `[hanji, tl, source, poj, tps]` in Tâi-lô order.
-Per row: `KipUnicode` and, for 台華, `KipUnicodeOthers` as a second reading of the same word;
-NFC + trim; spelling kept as written (capitals, spaces, 漢羅); a reading failing `readingIssues` is
-dropped and counted in the build log. A reading whose `entryKey` is already a community or official
-key is left out, so a word is never in two files; when a contributor later adds it, the next build
-drops it from `reference.json`. Same key in both sources → one row, 台華 first. The Mandarin column is
-not read (no Mandarin on the site).
+snapshot, no CI line checks: `scripts/reference.js` (called by `compile`; throws when a CSV is
+missing) reads the two CSVs and writes `dist/reference.json`, packed rows `[hanji, tl, source, poj,
+tps]` in Tâi-lô order. Per row: `KipUnicode` and, for 台華, `KipUnicodeOthers` as its own row (no
+link between the two: the card shows one reading). NFC + trim; spelling kept as written (capitals,
+spaces, 漢羅); Hanji equal to the Tâi-lô becomes `''` before the key is computed; a reading failing
+`readingIssues` (empty Tâi-lô, private use) is dropped and counted in the build log. A reading whose
+`entryKey` is already a community or official key is left out, so a key is in exactly one file;
+when a contributor later adds it, the next build drops it from `reference.json`. Same key in both
+sources → one row, 台華 first. The Mandarin column is not read (no Mandarin on the site).
 
-**Loading.** `site/data.js` `loadReference` (own `cachedJson`, its own index via `indexRows`) is
-started only after `loadRows` resolves — the main data's time to first result is unchanged.
-`matchesPopover` (search box only, `isSearch`) shows reference matches (`findExisting`) after the
-main ones under a 其他辭典 label row (not a menu option); the popover floats, so the late group never
-moves the page, and rows already drawn keep their place ([[no-layout-shift]]). The form's word rows
-(duplicate check) ignore reference rows: a word only a reference dictionary lists is still a new
-community word.
+**Loading.** `site/data.js` exports `loadReference` (own `cachedJson` + `indexRows`); it is never
+chained inside `loadRows`. Only `matchesPopover`'s `load()` under `isSearch` starts it, after
+`loadRows` resolves — so main results appear as fast as today, and cards, forms, 我貢獻 and the
+accent page never download it. The reference group: `searchRows(referenceIndex, query, 50)` (own
+cap, so the popover adds at most 50 rows), under a 其他辭典 label row (`role="presentation"`,
+skipped by `options()` at `search-box.js:116`); `panel.hidden` counts it. On arrival the group is
+appended without redrawing the main rows, so an arrow-key pick survives; later keystrokes redraw
+both. The popover floats, so the late group never moves the page ([[no-layout-shift]]). The form's
+word rows (duplicate check) ignore reference rows: a word only a reference dictionary lists is still
+a new community word.
 
-**Reference page.** A reference row links to `#/ref/<hanji>/<tl>`, which loads `reference.json`
-alone (not the 2.8 MB main data) and draws a reference card: Hanji, Tâi-lô, POJ / 方音符號, the
-word's other reading, and the source name linked to its site. No 我遮嘛按呢講, 加一个讀音, 修改,
-discussion or 回報 (nothing on the Worker side can point at it); copy and share stay. The main word
-page never loads `reference.json`.
+**Reference page.** A reference row links to `#/ref/<hanji>/<tl>` (`parseRoute`'s `word` branch,
+`logic.js:298`, extended to take `ref`), which loads `reference.json` alone and draws its `h1` at
+once (`app.js:173-174`). It shows a `referenceCard` (`cards.js`, own small renderer): Hanji, Tâi-lô,
+POJ / 方音符號, copy + share (split out of `cardActions`, `cards.js:72`), and a source line —
+dictionary name linked to its site + "CC BY-SA 4.0" linked to the licence. No 我遮嘛按呢講, 加一个讀音,
+修改, 回報 or discussion. A link whose word is no longer in `reference.json` (a contributor added it;
+its key now lives in the main files by construction) replaces itself with `#/word/<same parts>` — a
+hand-over to the file that holds the key, not a fallback chain. The main word page never loads
+`reference.json`.
 
-**Licence.** CC BY-SA 4.0 requires attribution + licence link: the footer's licence line and
-`README.md` § Licence name both dictionaries; `dictionary.csv` (TaigiKeyboard's import) never
+**Licence (CC BY-SA 4.0 §3).** On every reference card (the footer is hidden off the homepage,
+`styles.css:512`); `README.md` § Licence gains a bullet: `sources/chhoetaigi/` and the built
+`reference.json` are CC BY-SA 4.0, credited as upstream words it (台華: 鄭良偉、楊允言; 植物名彙:
+佐佐木舜一 + the four digitisers; ChhoeTaigi as distributor), changes made: Mandarin column dropped,
+rows merged by spelling, romanisation-only Hanji blanked. Comments that say "official" only
+(`site/index.html:145-149`, `lib/official.js:19`, `cards.js:114`) updated. `dictionary.csv` never
 includes reference rows.
 
 ### Phases
@@ -1356,27 +1377,33 @@ includes reference rows.
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | R0 | admin | this section, project memory | Done 2026-12-02 |
-| R1 | `feat(build)` | `sources/chhoetaigi/` + README, `scripts/reference.js`, `compile` writes `dist/reference.json`, tests (dedupe against keys, Others reading, issue drop, packing) | Pending |
-| R2 | `feat(site)` | `loadReference`, search box 其他辭典 group + menu keys skip the label, `#/ref/` route + reference card, footer + README licence, strings nan/ja/en (Taiwanese labels checked against 教典) | Pending |
+| R1 | `feat(build)` | `sources/chhoetaigi/` + `sources/README.md` + README licence bullet, `scripts/reference.js`, `compile` writes `dist/reference.json` (header comments `compile.js:9-12,138`), tests (dedupe against keys, Others row, Hanji = Tâi-lô blanked, issue drop, packing, missing CSV throws) | Pending |
+| R2 | `feat(site)` | `loadReference`, search box 其他辭典 group (own cap, append on arrival, label skipped by `options()`), `#/ref/` route + `referenceCard` + hand-over, licence on card, comments, strings nan/ja/en (labels checked against 教典); tests: `parseRoute` `#/ref/` round trip, key-less `searchRows`, label skipped, reference card has no attest / add / edit / report | Pending |
 
-R1 is inert alone (nothing reads `reference.json`); R1 + R2 may land in one push. No Worker deploy.
+R1 and R2 land in **one push** (Pages deploys `dist/` on every push; R1 alone would publish BY-SA
+rows with nothing reading them yet, but keep attribution and use together). No Worker deploy.
+Acceptance: Chrome DevTools 4× CPU throttle + Fast 4G — first search results no later than today;
+typing stays smooth while `reference.json` arrives and is indexed.
 
 ### Best practices alignment
 
 - `planning.md` § No redundant fallback: reference rows are a separate, labelled result set, not a
-  "main found nothing → try reference" path; one row builder per file.
-- [[no-layout-shift]]: the late group appends inside a floating popover.
-- CC BY-SA 4.0 §3(a): attribution, licence link, indication of changes (README: Mandarin dropped,
-  rows merged by spelling).
-- `code-review-rules.md` §2: reuses `indexRows`, `findExisting`, `entryKey`, `readingIssues`,
-  `romanize`, `parseCsv`; §4: no shards or server search until the measured cost asks for it.
+  "main found nothing → try reference" path; the `#/ref/` → `#/word/` hand-over follows the one file
+  that holds the key.
+- [[no-layout-shift]]: the late group appends inside a floating popover, picks kept.
+- CC BY-SA 4.0 §3(a): attribution, licence link, indication of changes, on the card and in README.
+- `code-review-rules.md` §2: reuses `indexRows`, `searchRows`, `entryKey`, `readingIssues`,
+  `romanize`, `parseCsv`; §3: `referenceCard` instead of flags through `readingSection`; §4: no
+  shards or server search until the measured cost asks for it.
 
 Deliberately not adopted:
 
-- **Merging into `official.json`** — +756 KB on the critical path of every search and word page.
-- **Prefix shards / Worker search** — zero-cost first load, but Hanji substring search would need
-  every character indexed (shards) or new infrastructure (Worker); the one 756 KB file after first
-  results is enough.
+- **Merging into `official.json`** — +826 KB on the critical path of every search and word page.
+- **Chaining `loadReference` inside `loadRows`** — seven callers would download it.
+- **Linking a word's `KipUnicodeOthers` reading on its card** — needs a sixth packed field; 1,646 of
+  the pairs are split across files anyway.
+- **Prefix shards / Worker search** — Hanji substring search would need every character indexed
+  (shards) or new infrastructure (Worker).
 - **台日大辭典** (NC-SA, 1932 vocabulary), **Maryknoll / Embree / 白話基礎語句 / 甘字典** (no Hanji
   column, many sentences), **taigi-corpus prose** (texts, not words; later word-frequency evidence
   only).
