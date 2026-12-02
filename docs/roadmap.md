@@ -1260,11 +1260,12 @@ Maintainer choices (2026-12-02):
   line keeps one 詞目id per source, so matching through `sources` lost 14 recordings, 女 `lú`,
   關山 `Kuan-san`). Every reading whose sound 教典 does not record is synthesized.
 - **Synthesis** (`scripts/audio-tts.js`, runs locally): every distinct `audioText` in
-  `dist/search.json` + `dist/official.json` not yet in the manifest; input converted to what the
-  chosen model takes (Tâi-lô for gpt-sovits-tw, POJ through `vendor/taigi-converter` for
-  mms-tts-nan); a reading a model cannot say (an unknown final, tone 6/9 marks, letters outside
-  its alphabet, Hanji or symbols in the Tâi-lô) is skipped and shows no button. Re-run after new
-  words arrive; it only adds rows. New words get audio by this manual batch run on the
+  `dist/search.json` + `dist/official.json` not yet in the manifest, as Tâi-lô in citation tones
+  (`scripts/tts/omnivoice_taigi.py`); readings with Hanji or symbols in the Tâi-lô are left out,
+  and readings with letters outside the Tâi-lô the model learned (tone 6/9 marks, the r of
+  ir/er/or finals, POJ o͘, other Latin letters; about 1,000) are held back until the maintainer has
+  listened to samples. Both show no button. Run in daily shares by `scripts/tts/batch.sh`
+  (maintainer 2026-12-02: not in one go); re-run after new words arrive; it only adds rows. New words get audio by this manual batch run on the
   maintainer's Mac, no schedule (maintainer 2026-12-02: 「1就夠了，不需要很即時上傳」); until then they
   show no button.
 - **Site**: `compile.js` marks a row `audio: true` when its key is in the manifest (`withAudio`;
@@ -1274,13 +1275,12 @@ Maintainer choices (2026-12-02):
   `https://audio.taigikeyboard.tw/<audioKey>.mp3` inside its gesture (iOS); one shared `Audio`.
   Cards without audio show no button, and a tap never moves the others
   (`feedback_no_layout_shift`).
-- **Licence statement**: `official/README.md` gains an audio section — 教典 recordings (CC BY-ND
-  3.0 TW, unchanged), 「合成音」 for the rest with the model and its licence.
-- **Model choice** by pilot (W3): candidates `KaedeTai/gpt-sovits-tw` (MIT, Tâi-lô input, trained
-  mostly on 教典 例句), `facebook/mms-tts-nan` (CC BY-NC 4.0, VITS, input form to be tested), then
-  training on SuiSiann 0.2.1 (CC BY-SA 4.0, 4.7 h, one speaker; text use limited to speech
-  synthesis) if both fail. Pilot = 100 readings that have 教典 recordings, synthesized and compared
-  by ear with the recording; the maintainer picks.
+- **Licence statement**: `sources/README.md` § Word audio, the page the site footer links — 教典
+  recordings (CC BY-ND 3.0 TW, unchanged), 「合成音」 for the rest with the model, its upstream terms
+  and the voice's credit.
+- **Model choice** by pilot (W3): `KaedeTai/gpt-sovits-tw` and `facebook/mms-tts-nan` were tried on
+  100 readings that have 教典 recordings; the maintainer then picked
+  `ga642381/OmniVoice-Taigi-SuiSiann` (below).
 
 ### Phases
 
@@ -1289,15 +1289,21 @@ Maintainer choices (2026-12-02):
 | W0 | admin | this section, project memory | Done 2026-12-02 |
 | W1 | `feat(scripts)` | `scripts/audio-kautian.js`: zip (gitignored cache) → manifest rows + upload list; bucket `community-dictionary-audio` on `audio.taigikeyboard.tw` (wrangler, 2026-12-02); upload with `wrangler r2 bulk put` (the wrangler login, no API token) | Code cc30b052; uploading |
 | W2 | `feat(site)` | `audio: true` in compile, play button, licence statement (教典 part) | Live (a4465c49, e92a96ea); manifest lists only files the bucket serves |
-| W3 | `feat(scripts)` | `scripts/audio-tts.js` pilot: both models on 100 readings; maintainer listens and picks | Done (2fd7370a); maintainer picked gs-kautian 2026-12-02 |
+| W3 | `feat(scripts)` | `scripts/audio-tts.js` pilot: both models on 100 readings; maintainer listens and picks | Done (2fd7370a); maintainer picked OmniVoice-Taigi-SuiSiann 2026-12-02 |
 | W4 | `feat(data)` | full synthesis with the picked model, upload, manifest rows, licence statement (合成音 part) | In progress: licence in `sources/README.md`; synthesis running |
 
-**Picked voice (W3, maintainer 2026-12-02): gpt-sovits-tw voiced after 教典 recordings**, so
-synthesized words sound like the recorded ones beside them. Manifest id `gpt-sovits-tw-r4e15-kautian`.
-The reference must be rebuilt identically for later batches: 教典 詞目 4340 káu-bó-hî, 7754
-thīnn-sann, 10516 khóng-khài, each trimmed (`silenceremove=start_periods=1:start_threshold=-45dB`
-at both ends, `apad=pad_dur=0.35`, 32 kHz mono), joined in that order with ffmpeg `concat`
-(4.84 s); `--ref-text "káu-bó-hî, thīnn-sann, khóng-khài."`.
+**Picked model (maintainer 2026-12-02): `ga642381/OmniVoice-Taigi-SuiSiann`**, replacing an
+earlier pick of gpt-sovits-tw voiced after 教典 recordings. Why: it holds no 教典 audio (gpt-sovits-tw
+was trained mostly on 教典 例句 and was voiced after 教典 recordings, CC BY-ND), and it takes Tâi-lô in
+citation tones and says the sandhi it learned from SuiSiann's recordings, where gpt-sovits-tw r4
+needs a rule-based sandhi pass whose output (T7 → T3 in particular) strayed from 教典's recordings.
+Terms: fine-tune CC BY-SA 4.0 on OmniVoice weights CC BY-NC 4.0 → synthesized audio is shared as
+CC BY-NC-SA 4.0 with credit (`sources/README.md`). Voice: 王秀容, the clip the model ships. Runs on
+the Mac (MPS) at about 12 s a word with its 8.7 s reference and 32 steps; a 3.45 s cut of the same
+clip at a pause ("Kin-kì bîn-ì tiâu-tsa, gōo siânn it ê bîn-tsiòng") and 16 steps take about 3.3 s.
+The maintainer chose the full reference and 32 steps (the model card's settings), run in daily
+shares. Revision pinned (`034d5c0f`), so the voice stays the same across batches. Manifest id
+`omnivoice-taigi-suisiann`.
 
 ### Best practices alignment
 

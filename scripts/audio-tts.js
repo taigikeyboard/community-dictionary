@@ -11,7 +11,8 @@
 //       .audio-cache/upload-tts.json for `wrangler r2 bulk put` (as audio-kautian.js's list); run it
 //       again after the upload. Run it before the next `pending`, which rewrites the list it reads.
 //
-// A manual batch on the maintainer's Mac, no schedule (maintainer 2026-12-02).
+// A manual batch on the maintainer's Mac, no schedule (maintainer 2026-12-02); scripts/tts/batch.sh
+// runs all three steps for one day's share.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
