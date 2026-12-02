@@ -1,10 +1,11 @@
 {
-  "hanji": "憂慮",
-  "tl": "iu-lu",
-  "headword": "a5fcec2d73f30800",
+  "hanji": "非思不可",
+  "tl": "hui su put khó",
+  "headword": "c21726f96b542f25",
   "accents": [],
   "tags": [
-    "心情"
+    "科技",
+    "俗語"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "Chheng Siang Lim"
   ]
 }

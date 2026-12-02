@@ -1,11 +1,10 @@
 {
-  "hanji": "伏羲",
-  "tl": "Hū-hi",
-  "headword": "1ee02152a2476577",
+  "hanji": "茹絞絞",
+  "tl": "jî-ká-ká",
+  "headword": "5ebcf18fa46ef6bd",
   "accents": [],
   "tags": [
-    "人物",
-    "宗教"
+    "形容"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "Chenwujack Chen"
   ]
 }
