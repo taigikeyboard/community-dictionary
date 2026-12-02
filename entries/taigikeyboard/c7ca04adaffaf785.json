@@ -1,10 +1,10 @@
 {
-  "hanji": "劉永福",
-  "tl": "Lâu Éng-hok",
-  "headword": "845e82c9965f72f3",
+  "hanji": "人驚鬼，鬼驚人",
+  "tl": "lâng kiann kuí,kuí kiann-lâng",
+  "headword": "6a270dc73d4ebbfa",
   "accents": [],
   "tags": [
-    "人物"
+    "俗語"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "戴宸洋"
+    "Chenwujack Chen"
   ]
 }

@@ -1,11 +1,10 @@
 {
-  "hanji": "了丁失財",
-  "tl": "liáu ting sittsâi",
-  "headword": "20976bff0b8d7205",
+  "hanji": "劉永福",
+  "tl": "Lâu Íng-hok",
+  "headword": "845e82c9965f72f3",
   "accents": [],
   "tags": [
-    "俗語",
-    "生理"
+    "人物"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "戴宸洋"
   ]
 }

@@ -1,11 +1,11 @@
 {
-  "hanji": "毋知死豬哥抑死豬母",
-  "tl": "mt-sai sí ti-ko ia̍h sí ti-bó",
-  "headword": "376ad1ac8a03d6cb",
+  "hanji": "栗戰書",
+  "tl": "Li̍k Tsiàn-su",
+  "headword": "d0bf49baa80f7339",
   "accents": [],
   "tags": [
-    "俗語",
-    "動物"
+    "人物",
+    "社會"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "戴宸洋"
   ]
 }
