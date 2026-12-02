@@ -213,8 +213,8 @@ export const officialSources = (row) =>
     // a page cached from before a source was added skips it instead of failing
     .filter(({ source }) => OFFICIAL_SOURCES[source])
     .map(({ source, id }) => {
-      const { name, page } = OFFICIAL_SOURCES[source];
-      return { name, href: page(id) };
+      const { name, short, page } = OFFICIAL_SOURCES[source];
+      return { name, short, href: page(id) };
     }) ?? [];
 
 // The reading a join or a discussion names for a row (roadmap § Headwords, § Official base words):

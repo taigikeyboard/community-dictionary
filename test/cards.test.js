@@ -143,8 +143,8 @@ test('an official reading lists its accents with the rest and its sources in the
   // the dictionary's accents come first, each accent once
   assert.match(all('card-details')[1].textContent, /腔口鹿港偏泉腔、臺北偏泉腔(?!、)/);
   // the official-only reading's byline is its sources alone; the attested one names them after its contributor
-  assert.equal(all('card-credit')[0].textContent, '教典 · 學科術語辭典');
-  assert.match(all('card-credit')[1].textContent, /someone.* · 教典 · 學科術語辭典$/);
+  assert.equal(all('card-credit')[0].textContent, '教典 · 術語');
+  assert.match(all('card-credit')[1].textContent, /someone.* · 教典 · 術語$/);
   assert.deepEqual(linksTo('https://sutian'), ['https://sutian.moe.edu.tw/zh-hant/su/49/', 'https://sutian.moe.edu.tw/zh-hant/su/49/']);
   // the attested reading keeps its 修改; the official one has none
   assert.deepEqual(linksTo('#/edit/'), [`#/edit/someone/${'b'.repeat(16)}`]);
@@ -182,12 +182,10 @@ test('only a reading with audio has the audio button after its Tâi-lô; a tap p
   assert.deepEqual(played, [`https://audio.taigikeyboard.tw/${await audioKey('tsia̍h')}.mp3`]);
 });
 
-test('a reference card names its dictionary and licence, and offers no edit, report, attest or new reading', () => {
+test('a reference card names its dictionary by its short name (no licence), and offers no edit, report, attest or new reading', () => {
   const card = referenceCard({ hanji: '阿母', tl: 'a-bó', source: 'taihoa', poj: '', tps: 'ㄚ ㆠㄜˋ' });
-  const hrefs = [...card.walk()].map((el) => el.attributes.href).filter(Boolean);
-  assert.deepEqual(hrefs, ['http://ip194097.ntcu.edu.tw/ungian/soannteng/chil/Taihoa.asp', 'https://creativecommons.org/licenses/by-sa/4.0/']);
-  const credit = [...card.walk()].find((el) => el.attributes.class === 'card-credit');
-  assert.equal(credit.textContent, '台華線頂對照典 · CC BY-SA 4.0');
+  const links = [...card.walk()].filter((el) => el.attributes.href);
+  assert.deepEqual(links.map((el) => [el.attributes.href, el.textContent, el.attributes.title]), [['http://ip194097.ntcu.edu.tw/ungian/soannteng/chil/Taihoa.asp', '台華', '台華線頂對照典']]);
   // copy and share only
   assert.deepEqual([...card.walk()].filter((el) => el.tag === 'button').map((el) => el.attributes['aria-label']), ['複製詞目', '分享連結']);
 });

@@ -1376,8 +1376,7 @@ its key now lives in the main files by construction) replaces itself with `#/wor
 hand-over to the file that holds the key, not a fallback chain. The main word page never loads
 `reference.json`.
 
-**Licence (CC BY-SA 4.0 §3).** On every reference card (the footer is hidden off the homepage,
-`styles.css:512`); `README.md` § Licence gains a bullet: `sources/chhoetaigi/` and the built
+**Licence (CC BY-SA 4.0 §3).** Maintainer 2026-12-02 (after launch): no licence on cards — every card names its source by a two-character short name (教典 新詞 術語 工藝 台華 植物, full name on hover), and the homepage footer's one link 「Sources and licences」 (`sources/README.md`) names every source's licence; `README.md` § Licence gains a bullet: `sources/chhoetaigi/` and the built
 `reference.json` are CC BY-SA 4.0, credited as upstream words it (台華: 鄭良偉、楊允言; 植物名彙:
 佐佐木舜一 + the four digitisers; ChhoeTaigi as distributor), changes made: Mandarin column dropped,
 rows merged by spelling, romanisation-only Hanji blanked. Comments that say "official" only

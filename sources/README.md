@@ -1,4 +1,7 @@
-# Raw sources
+# Sources and licences
+
+Every dictionary the site shows words from, with its licence (the site's footer links here; word
+cards name only the source). How `official/` is built from these files: [`official/README.md`](../official/README.md).
 
 ## Official
 

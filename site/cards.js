@@ -91,8 +91,9 @@ function playButton(row) {
   return button;
 }
 
-// A link to a word's source dictionary (or its licence), opened in a new tab.
-const sourceLink = (href, text, extra = {}) => h('a', { class: 'card-source', href, target: '_blank', rel: 'noopener', ...extra }, text);
+// A link to a word's source dictionary, opened in a new tab: its short name, the full one on hover.
+// No licence on the card: the homepage footer names every source's (maintainer 2026-12-02).
+const sourceLink = (href, short, name = short) => h('a', { class: 'card-source', href, target: '_blank', rel: 'noopener', title: name }, short);
 
 // A card's 複製詞目 / 分享連結 buttons (after kautian-mirror): copy "Hanji Tâi-lô"; share the
 // word page's link (`route`) through the system share sheet, or copy the link where there is none.
@@ -147,7 +148,7 @@ function creditLinks(attestations, names) {
 // who is credited; a word brought over from iTaigi credits its iTaigi contributors and links
 // iTaigi). An official reading (roadmap § Official base words) puts its dictionary's accents ahead
 // of the community's and names its sources (教典 linked to the word's page) with iTaigi in the
-// byline; each official source's licence the homepage footer links once (index.html). `title`, on the first
+// byline by their short names; every source's licence the homepage footer links once (index.html). `title`, on the first
 // reading of a card that leads with its headword, shares the head line with the buttons and puts the
 // reading under it; otherwise the reading is the head line, and on a later reading of a card
 // (`titleHanji`, the card title's Hanji) it names its own Hanji when they differ and keeps its
@@ -175,7 +176,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
   // everyone else who changed a community entry, after the contributors as 修改：…
   const editors = unique(attestations.flatMap((a) => a.editors.map((e) => e.login))).filter((login) => !contributors.includes(login));
   // the word's sources (iTaigi, the official dictionaries), named after its contributors
-  const sources = [...(itaigiWord ? [{ name: 'iTaigi', href: 'https://itaigi.tw/' }] : []), ...officialSources(row)].map(({ name, href }) => sourceLink(href, name));
+  const sources = [...(itaigiWord ? [{ name: 'iTaigi', href: 'https://itaigi.tw/' }] : []), ...officialSources(row)].map(({ name, short = name, href }) => sourceLink(href, short, name));
   // the card's foot: tags on the left, the contributors on the right as a byline (linking to their
   // pages), then the sources; its 貢獻者 label is read aloud and shown on hover, the corner placement
   // says it to the eye. A reading only the official dictionaries list has its sources alone.
@@ -239,11 +240,10 @@ function wordCard(group, { headword, user = null, examples = null }) {
 }
 
 // A reference dictionary's word (roadmap § Reference dictionaries), on its own page under the word:
-// its reading (Tâi-lô, POJ / 方音符號), copy and share, and the dictionary linked to its site with its
-// licence (CC BY-SA 4.0 asks for both beside the words; the homepage footer is out of sight here).
+// its reading (Tâi-lô, POJ / 方音符號), copy and share, and the dictionary linked to its site.
 // Read-only: no 修改, 回報, 我遮嘛按呢講 or 加一个讀音, since no Worker path reaches it.
 export function referenceCard(row) {
-  const { name, url, licence, licenceUrl } = REFERENCE_SOURCES[row.source];
+  const { name, short, url } = REFERENCE_SOURCES[row.source];
   return h(
     'article',
     { class: 'word-card' },
@@ -251,7 +251,7 @@ export function referenceCard(row) {
       'section',
       { class: 'card-reading' },
       h('div', { class: 'card-head' }, h('p', { class: 'card-readings' }, tlSpan(row), readings(row)), h('div', { class: 'card-actions' }, copyShareButtons(row, refRoute(row.hanji, row.tl)))),
-      h('footer', { class: 'card-foot' }, h('p', { class: 'card-credit' }, sourceLink(url, name), ' · ', sourceLink(licenceUrl, licence, { lang: 'en', rel: 'license noopener' }))),
+      h('footer', { class: 'card-foot' }, h('p', { class: 'card-credit' }, sourceLink(url, short, name))),
     ),
   );
 }

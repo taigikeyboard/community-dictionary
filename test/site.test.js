@@ -100,7 +100,7 @@ test('duplicateStatus: new, attested by others, mine', async () => {
   const official = { key, hanji: '九', tl: 'káu', official: { sources: [{ source: 'kautian', id: '41' }], accents: [] }, attestations: [] };
   const listed = await duplicateStatus([...rows, official], '九', 'káu');
   assert.equal(listed.status, 'official');
-  assert.deepEqual(officialSources(listed.row), [{ name: OFFICIAL_SOURCES.kautian.name, href: 'https://sutian.moe.edu.tw/zh-hant/su/41/' }]);
+  assert.deepEqual(officialSources(listed.row), [{ name: OFFICIAL_SOURCES.kautian.name, short: '教典', href: 'https://sutian.moe.edu.tw/zh-hant/su/41/' }]);
 });
 
 test('findExisting: exact pair first, both fields searched', () => {
