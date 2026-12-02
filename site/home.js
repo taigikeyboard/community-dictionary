@@ -5,8 +5,8 @@ import { TAGS } from './tags.js';
 import { face, tagLink, tlSpan } from './word-parts.js';
 
 // The homepage under its search box (dist/home.json, scripts/home.js), set like a printed
-// dictionary rather than a page of cards (after 教典 and Wiktionary: ruled section heads, left-aligned
-// entries, numbered senses, plain lists): 今仔日 ê 詞 as one entry; 新貢獻 ê 詞, the community's
+// dictionary (after 教典 and Wiktionary: ruled section heads, left-aligned entries, numbered senses,
+// plain lists): 今仔日 ê 詞 as one entry on a card; 新貢獻 ê 詞, the community's
 // newest words as a ruled list with who gave them and when; then every tag, as 教典's 分類索引.
 
 // a section's head: a small label over a hairline rule
@@ -66,14 +66,16 @@ const tagIndex = () =>
 // loadHome() → home.json; the entry and the rows fill in once it has loaded. Until then, and if it
 // fails, empty space of their size holds the page still.
 export function homeWords(loadHome) {
-  const today = h('section', { class: 'today' }, sectionHead(t('home.today')));
+  // the entry sits on a card (Urban Dictionary's word of the day; maintainer 2026-12-02)
+  const card = h('div', { class: 'today-card' });
+  const today = h('section', { class: 'today' }, sectionHead(t('home.today')), card);
   const list = h('ol', { class: 'recent-list' }, emptyRows(HOME_RECENT));
   const invite = h('p', { class: 'recent-invite' }, h('a', { href: '#/submit' }, t('home.invite'), ' →'));
   const recent = h('section', { class: 'recent' }, sectionHead(t('home.recent')), list, invite);
   loadHome().then(
     ({ daily, recent: words }) => {
       const word = dailyWord(daily);
-      if (word) today.append(...todayEntry(word).filter(Boolean));
+      if (word) card.append(...todayEntry(word).filter(Boolean));
       list.replaceChildren(...words.map(recentRow), ...emptyRows(HOME_RECENT - words.length));
     },
     () => {},

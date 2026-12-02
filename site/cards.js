@@ -11,6 +11,19 @@ import { contributorLinks, readings, tagLink, tlSpan } from './word-parts.js';
 
 const unique = (values) => [...new Set(values.filter((v) => v !== ''))];
 
+// A reading's examples [[hanji, tl]] (the community's, then the official ones), each once, as a
+// list: one block per example, its Hanji over its Tâi-lô (after 教典's 用例 boxes); null for none.
+function exampleList(pairs) {
+  const items = new Map();
+  for (const [hanji, tl] of pairs) if (hanji || tl) items.set(`${hanji}\n${tl}`, [hanji, tl]);
+  if (items.size === 0) return null;
+  return h(
+    'ul',
+    { class: 'examples' },
+    [...items.values()].map(([hanji, tl]) => h('li', {}, hanji ? h('span', { class: 'example-hanji' }, hanji) : null, tl ? h('span', { class: 'example-tl' }, tl) : null)),
+  );
+}
+
 // How long a card button shows its check mark after copying.
 const COPIED_MS = 1500;
 // Screen readers do not reliably read a focused button's changed label; the page's status line
@@ -118,10 +131,9 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
   const details = [
     [t('field.accents'), listJoin(accents)],
     [t('field.meaning'), pick('meaning').join('\n')],
-    // each example as its Hanji line over its Tâi-lô line: the community's, then the official ones
-    [t('field.examples'), unique([...attestations.flatMap((a) => a.examples.map((e) => [e.hanji, e.tl])), ...examples].map((pair) => pair.filter(Boolean).join('\n'))).join('\n')],
+    [t('field.examples'), exampleList([...attestations.flatMap((a) => a.examples.map((e) => [e.hanji, e.tl])), ...examples])],
     [t('field.note'), pick('note').join('\n')],
-  ].filter(([, value]) => value !== '');
+  ].filter(([, value]) => value !== '' && value !== null);
   const contributors = unique(attestations.flatMap(credit));
   const itaigiWord = attestations.some(fromItaigi);
   // everyone else who changed a community entry, after the contributors as 修改：…

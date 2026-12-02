@@ -64,6 +64,8 @@
   --menu-shadow: 0 2px 4px light-dark(rgba(0, 28, 70, 0.08), rgba(0, 0, 0, 0.4)), 0 12px 34px light-dark(rgba(0, 28, 70, 0.14), rgba(0, 0, 0, 0.5));
   --accent: light-dark(#2576eb, #649fff);
   --ring: light-dark(rgba(92, 156, 245, 0.2), rgba(100, 159, 255, 0.3));
+  --tag-tint: light-dark(rgba(37, 118, 235, 0.08), rgba(100, 159, 255, 0.16));
+  --tag-tint-hover: light-dark(rgba(37, 118, 235, 0.14), rgba(100, 159, 255, 0.24));
   --highlight: light-dark(rgba(255, 214, 3, 0.38), rgba(255, 214, 3, 0.22));
   --danger: light-dark(#c4262e, #ff7b7b);
   --system-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica,
@@ -187,8 +189,9 @@ main > .hero:first-child { margin-top: 2.75rem; }
 .result-link { display: block; margin: -0.5rem -0.75rem; padding: 0.5rem 0.75rem; color: inherit; }
 .result-link:hover { text-decoration: none; }
 .result-hanji { overflow-wrap: anywhere; }
-/* a tag row of the search box: #label in the words' size and colour */
-.result-hanji.tag { color: inherit; font-size: inherit; }
+/* a tag row of the search box: #label in the words' size and colour, without the capsule */
+.result-head .result-hanji.tag, .result-head .result-hanji.tag:hover { display: inline; padding: 0; background: none; color: inherit; font-size: inherit; line-height: inherit; }
+.result-head .result-hanji.tag::before { color: var(--accent); }
 .result-tl, .result-head .poj, .result-head .tps { color: var(--secondary); font-size: 0.9375rem; overflow-wrap: anywhere; }
 /* the exact match is marked as with a highlighter pen */
 .exact .result-hanji { padding: 0 0.125em; border-radius: 3px; background: linear-gradient(transparent 45%, var(--highlight) 45%); color: var(--heading); font-weight: 600; }
@@ -207,10 +210,12 @@ main > .hero:first-child { margin-top: 2.75rem; }
   .search-hint { display: none; }
 }
 
-/* tags read as plain #name text, no box; a card's byline joins names by 、 */
-.tag { color: var(--secondary); font-size: 0.9375rem; transition: color var(--duration-feedback); }
-.tag::before { content: "#"; color: var(--accent); opacity: 0.75; }
-.tag:hover, .person:hover { color: var(--accent); text-decoration: none; }
+/* tags as Things 3 / Bear draw them: a tinted capsule in the accent, no border (maintainer
+   2026-12-02); line-height 1.5rem keeps each a 24px target. A card's byline joins names by 、 */
+.tag { display: inline-block; padding: 0 0.5rem; border-radius: var(--radius-inner); background: var(--tag-tint); color: var(--accent); font-size: 0.875rem; line-height: 1.5rem; transition: background var(--duration-feedback); }
+.tag::before { content: "#"; opacity: 0.6; }
+.tag:hover { background: var(--tag-tint-hover); text-decoration: none; }
+.person:hover { color: var(--accent); text-decoration: none; }
 .tag:focus-visible, .person:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: 0 0 0 3px var(--ring); }
 .person { color: var(--text); transition: color var(--duration-feedback); }
 /* read aloud, never drawn */
@@ -238,9 +243,9 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .home-words { --row-height: 6rem; container-type: inline-size; margin: 3.5rem 0 0; animation: rise-in 0.7s var(--ease-emphasized) 0.16s backwards; }
 /* a section's head: a small label over a hairline rule */
 .home-label { margin: 0 0 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--heading); font-size: 0.9375rem; font-weight: 600; }
-/* 今仔日 ê 詞: tall enough for the longest entry (a two-line sense and tags), so the list below it on
-   a narrow screen never moves */
-.today { container-type: inline-size; min-height: 21rem; }
+/* 今仔日 ê 詞 on a card (Urban Dictionary's word of the day): tall enough for the longest entry (a
+   two-line sense and a row of tags) at each headword size, so nothing below it moves when it loads */
+.today-card { container-type: inline-size; min-height: 20.5rem; padding: 1.5rem 1.75rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); }
 .today-head { padding-bottom: 1rem; border-bottom: 1px solid var(--hairline); }
 .today-hanji { display: block; color: var(--heading); font-size: min(var(--hanji-largest, 5.5rem), 100cqi / (var(--chars, 6) * 1.07)); font-weight: 700; letter-spacing: 0.02em; line-height: 1.15; white-space: nowrap; }
 .today-hanji:hover, .recent-hanji:hover { color: var(--accent); text-decoration: none; }
@@ -249,8 +254,8 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .today-senses { margin: 1rem 0 0; padding-left: 1.5rem; color: var(--text); font-size: 1.125rem; line-height: 1.6; }
 .today-senses li { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .today-senses li::marker { color: var(--secondary); }
-.today-tags { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.875rem; margin: 1rem 0 0; }
-.today-tags-label { color: var(--secondary); font-size: 0.875rem; }
+.today-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin: 1rem 0 0; }
+.today-tags-label { margin-right: 0.375rem; color: var(--secondary); font-size: 0.875rem; }
 /* 新貢獻 ê 詞: a ruled list, one word a row */
 .recent { margin-top: 3rem; }
 .recent-list { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -277,12 +282,14 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 @container (min-width: 60rem) {
   .home-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 3.5rem; }
   .today { --hanji-largest: 7rem; }
+  .today-card { min-height: 22rem; }
   .recent { margin-top: 0; }
   .recent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
 }
 @media (max-width: 40rem) {
   .home-words { --row-height: 5.5rem; }
-  .today { --hanji-largest: 4rem; min-height: 19rem; }
+  .today { --hanji-largest: 4rem; }
+  .today-card { min-height: 20rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   main[data-page="home"] > .search, .home-words { animation: none; }
@@ -570,11 +577,14 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-details { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; margin: 0.25rem 0 0; font-size: 0.9375rem; }
 .card-details dt { color: var(--secondary); }
 .card-details dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.examples { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; white-space: normal; }
+.examples li { display: flex; flex-direction: column; padding-left: 0.75rem; border-left: 2px solid var(--hairline); }
+.example-tl { color: var(--secondary); }
 /* the card's foot, held at the bottom: tags left, contributor byline right (wraps to its own line,
    still right-aligned, when the tags fill the row); line-height 1.5rem keeps each link a 24px target */
 .card-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-top: auto; padding-top: 0.5rem; font-size: 0.875rem; line-height: 1.5rem; }
-.card-tags { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
-.card-tags .tag { font-size: inherit; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.card-tags .tag { font-size: 0.8125rem; }
 .card-credit { margin: 0 0 0 auto; color: var(--secondary); text-align: right; }
 .card-credit .person, .card-credit .card-source { color: var(--secondary); }
 .card-credit .card-source:hover { color: var(--accent); text-decoration: none; }

@@ -148,7 +148,8 @@ test('a word page card labels a 俗唸作 reading and lists the official example
   const card = list.children[0];
   const all = (name) => [...card.walk()].filter((el) => el.attributes.class === name);
   assert.deepEqual(all('reading-variant').map((el) => el.textContent), ['俗唸作']);
-  // the first reading's 例句: the community's, then the official ones, each example once
-  assert.match(all('card-details')[0].textContent, /例句真危險\ntsin guî-hiám\n足危險\ntsiok guî-hiám說明/);
+  // the first reading's 例句: the community's, then the official ones, each example once, one block each
+  assert.deepEqual(all('example-hanji').map((el) => el.textContent), ['真危險', '足危險']);
+  assert.deepEqual(all('example-tl').map((el) => el.textContent), ['tsin guî-hiám', 'tsiok guî-hiám']);
   assert.equal(all('card-details').length, 1);
 });
