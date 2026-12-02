@@ -1264,9 +1264,9 @@ Maintainer choices (2026-12-02):
   chosen model takes (POJ through `vendor/taigi-converter` for gpt-sovits-tw). Re-run after new
   words arrive; it only adds rows.
 - **Site**: `compile.js` marks a row `audio: true` when its key is in the manifest (`withAudio`;
-  official.json's packed row gains a trailing `"1"`); `cardActions` gains a speaker-icon button
-  first, with no UI text in any language (maintainer 2026-12-02; its `aria-label` is the Tâi-lô it
-  plays). The key is hashed when the card is drawn, so a tap calls `play()` on
+  official.json's packed row gains a trailing `"1"`); a speaker-icon button sits right
+  after the reading's Tâi-lô (maintainer 2026-12-02), with no UI text in any language (its
+  `aria-label` is the Tâi-lô it plays). The key is hashed when the card is drawn, so a tap calls `play()` on
   `https://audio.taigikeyboard.tw/<audioKey>.mp3` inside its gesture (iOS); one shared `Audio`.
   Cards without audio show no button, and a tap never moves the others
   (`feedback_no_layout_shift`).

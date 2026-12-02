@@ -166,12 +166,13 @@ test('a word page card labels a 俗唸作 reading and lists the official example
   assert.equal(all('card-details').length, 1);
 });
 
-test('only a reading with audio offers the audio button, labelled with its Tâi-lô; a tap plays its file', async () => {
+test('only a reading with audio has the audio button after its Tâi-lô; a tap plays its file', async () => {
   const recorded = { key: KEY, hanji: '食', tl: 'Tsia̍h', audio: true, attestations: [attestation({})] };
   const silent = { key: 'b'.repeat(16), hanji: '食', tl: 'tsia̍h-á', headword: KEY, attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
   const { all } = renderCard([recorded, silent]);
-  const playButtons = all('card-actions').map((actions) => actions.children.filter((el) => el?.attributes?.['aria-label'] === 'Tsia̍h'));
+  const playButtons = all('card-readings').map((line) => line.children.flat().filter((el) => el?.attributes?.class === 'icon-button audio-button'));
   assert.deepEqual(playButtons.map((buttons) => buttons.length), [1, 0]);
+  assert.equal(playButtons[0][0].attributes['aria-label'], 'Tsia̍h');
   // the digest settles some time after the card is drawn (a tap before it does nothing); then a
   // tap plays the sound's file, case folded
   for (let tries = 0; played.length === 0 && tries < 100; tries++) {

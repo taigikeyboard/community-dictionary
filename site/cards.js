@@ -68,12 +68,12 @@ const copyText = (text, doneLabel) =>
 // One player for the page, so a new tap stops the word before it; made on the first tap.
 let player = null;
 
-// A reading's audio button (row.audio, compile.js): an icon only, no UI text (maintainer
-// 2026-12-02); its aria-label is the Tâi-lô it plays. The key's SHA-256 digest is async, so it is
+// A reading's audio button (row.audio, compile.js), right after its Tâi-lô: an icon only, no UI
+// text (maintainer 2026-12-02); its aria-label is the Tâi-lô it plays. The key's SHA-256 digest is async, so it is
 // computed when the card is drawn and the tap calls play() synchronously, as iOS requires. A tap
 // on another word aborts this load (AbortError), which is no failure.
 function playButton(row) {
-  const button = h('button', { class: 'icon-button', type: 'button', 'aria-label': row.tl }, icon('audio'));
+  const button = h('button', { class: 'icon-button audio-button', type: 'button', 'aria-label': row.tl }, icon('audio'));
   let url = null;
   audioKey(row.tl).then(
     (key) => (url = `${AUDIO_URL}/${key}.mp3`),
@@ -90,8 +90,8 @@ function playButton(row) {
   return button;
 }
 
-// A card's buttons: audio (when the reading has it), then 複製詞目 / 分享連結 (after kautian-mirror):
-// copy "Hanji Tâi-lô"; share the word page's link (`route`) through the system share sheet, or copy the link where there is none.
+// A card's 複製詞目 / 分享連結 buttons (after kautian-mirror): copy "Hanji Tâi-lô"; share the
+// word page's link (`route`) through the system share sheet, or copy the link where there is none.
 // `target`, the attestation a word's 修改 edits (anyone may edit any entry, D11), adds
 // 修改 before them; 回報 opens the repository's issue form with the word filled in (GitHub asks for a
 // sign-in, as the edit page does).
@@ -108,7 +108,6 @@ function cardActions(row, route, target) {
   return h(
     'div',
     { class: 'card-actions' },
-    row.audio ? playButton(row) : null,
     target ? h('a', { class: 'icon-button', href: editRoute(target.contributor, row.key), title: label, 'aria-label': label }, icon('edit')) : null,
     cardAction('copy', t('card.copy'), () => copyText(wordLabel(row), t('card.copied'))),
     cardAction('share', t('card.share'), () => {
@@ -192,6 +191,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
     { class: 'card-readings' },
     later && row.hanji !== titleHanji ? h('span', { class: 'reading-hanji' }, row.hanji) : null,
     tlSpan(row, later ? { switchable: false } : {}),
+    row.audio ? playButton(row) : null,
     row.official?.variant ? h('span', { class: 'reading-variant' }, t(`variant.${row.official.variant}`)) : null,
     readings(row),
   );
