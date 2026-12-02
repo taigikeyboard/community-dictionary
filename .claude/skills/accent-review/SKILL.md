@@ -71,8 +71,7 @@ joined what these rules prove alone; what is left needs judgement):
 - 分開 for a different word written with the same Hanji, or an iTaigi line whose Tâi-lô field holds
   Hanji (一言既出，駟馬難追 ‖ 話講會得出,收袂得入).
 - 錯字 when one side is a slip: a missing hyphen (âm-khangku), a stray space, a wrong tone on one
-  syllable with no accent behind it (so̍k / sok). Typos are only recorded; fixing a reading renames its
-  file and its links, so it is a separate job.
+  syllable with no accent behind it (so̍k / sok). A `typo` line only records the verdict; the fix is § Typo fixes' job.
 - 無確定 when you would be guessing. Say what would settle it (教典 entry, a speaker's word).
 
 ## Older dictionaries as evidence (舊辭典佐證)
@@ -123,4 +122,34 @@ Licences differ per dictionary (台日, 甘字典, Maryknoll, Embree: CC BY-NC-S
 植物名彙: CC BY-SA 4.0). They are evidence for a verdict only: never copy their readings, Hanji or
 glosses into `entries/` (CC0) or `official/`.
 
-Never write `decisions.tsv` or run `apply --write` before the maintainer's OK for that batch.
+## Typo fixes (錯字修正)
+
+Once the groups are judged, the `typo` ones get fixed in batches of 20 (roadmap § Typo fixes from
+the accent review): the wrong iTaigi file folds into the right reading's file and is deleted.
+
+1. `npm run build`, then `node scripts/typo-fix.js list --limit 20`: one group a line,
+   `一百 ‖ tsi̍t-pà (iTaigi) / tsi̍t-pah (iTaigi)`; `[官]` official, `{無}` no reading in `dist/`.
+2. For each group name every wrong reading and its right one, using § Older dictionaries as evidence (an
+   official reading is the right one when it fits; an official reading is never the wrong one).
+   Show one table, most certain first:
+
+   | # | 漢字 | 錯 → 正 | 理由 |
+   |---|---|---|---|
+   | 1 | 一百 | tsi̍t-pà → tsi̍t-pah | 台日 12632 tsi̍t-pah；pà 無腔口根據 |
+
+   A group that looks right after all: propose 無確定 or 分開 instead (a new `decisions.tsv` line).
+   Ask the maintainer to reply with the numbers to change, or OK.
+3. After the OK, append one line per wrong reading to `docs/accent-variants/fixes.tsv`
+   (tab-separated `date hanji wrong right note`, readings exactly as listed, today's date) and any
+   new verdict lines to `decisions.tsv`.
+4. `node scripts/typo-fix.js apply` (dry run): one line per fix says what happens (folds into the
+   existing file, new reading, bare duplicate not written); check each belongs to this batch.
+   For each `card goes: <hanji> <headword>` line, check the repository's discussions for a title
+   ending ` · <headword>` (`gh api graphql`); tell the maintainer about any found before writing.
+   Then `node scripts/typo-fix.js apply --write`. It refuses a wrong file carrying anything but tags
+   and iTaigi names, and a right reading held only by a contributor's file: fix those by hand or
+   leave them to the contributor.
+5. `npm test`, `npm run build`, `make preview`, a word page to check (the right reading's), then
+   commit and push after the maintainer's OK: `fix(data): fix accent-review typos, batch N`.
+
+Never write `decisions.tsv` or `fixes.tsv`, or run either `apply --write`, before the maintainer's OK for that batch.

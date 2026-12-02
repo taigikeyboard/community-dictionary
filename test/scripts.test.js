@@ -12,6 +12,7 @@ import { officialHeadword, packOfficialRow, unpackOfficialRow } from '../lib/off
 import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
 import { candidateLine, findCandidates, parseDecisions, planJoin, writeJoin } from '../scripts/accent-review.js';
+import { parseFixes, pendingTypos, planFixes, typoLine, writeFixes } from '../scripts/typo-fix.js';
 import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST } from '../scripts/home.js';
 import { HOME_RECENT } from '../site/logic.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
@@ -566,4 +567,87 @@ test('withOtherHeadwords: another word’s accents carry its headword through of
   const packed = packOfficialRow({ ...row, poj: '', tps: '' });
   assert.deepEqual(packed.at(-1), [[other.headword, 'kautian:811', '宜蘭偏漳腔 臺南混合腔']]);
   assert.deepEqual(unpackOfficialRow(packed), { ...row, poj: '', tps: '' });
+});
+
+test('typo-fix: pending groups, the fold plan, its refusals and a rerun', async (context) => {
+  const base = mkdtempSync(join(tmpdir(), 'typo-fix-'));
+  context.after(() => rmSync(base, { recursive: true, force: true }));
+  mkdirSync(join(base, 'entries', 'taigikeyboard'), { recursive: true });
+  const itaigiFile = (hanji, tl, headword, tags, names, submitted, extra = {}) => ({
+    hanji, tl, headword, accents: [], tags, place: '', meaning: '', examples: [], note: '', provenance: '',
+    contributor: 'taigikeyboard', contributor_id: 241070258, display_name: '', submitted, editors: [], itaigi_contributors: names, ...extra,
+  });
+  const files = new Map();
+  const rows = [];
+  const add = async (entry) => {
+    const key = await entryKey(entry.hanji, entry.tl);
+    const path = `entries/taigikeyboard/${key}.json`;
+    files.set(`${entry.hanji} ${entry.tl}`, path);
+    writeFileSync(join(base, path), serializeEntry(entry));
+    rows.push({ key, hanji: entry.hanji, tl: entry.tl, headword: entry.headword, attestations: [entry] });
+  };
+  const official = async (hanji, tl, headword) => rows.push({ key: await entryKey(hanji, tl), hanji, tl, headword, official: { sources: [], accents: [], tags: [] }, attestations: [] });
+  // 一百: tsi̍t-pà (its own card) folds into tsi̍t-pah's file
+  await add(itaigiFile('一百', 'tsi̍t-pà', 'aaaaaaaaaaaaaaaa', ['數量'], ['阿明'], '2026-11-28'));
+  await add(itaigiFile('一百', 'tsi̍t-pah', 'bbbbbbbbbbbbbbbb', ['數量', '時間'], ['阿珠'], '2026-11-27'));
+  // 卉: Hùi and Húi both become hūi, a reading no file holds yet
+  await add(itaigiFile('卉', 'Hùi', 'cccccccccccccccc', ['植物'], ['阿明'], '2026-11-28'));
+  await add(itaigiFile('卉', 'Húi', 'dddddddddddddddd', ['自然'], ['阿珠'], '2026-11-26'));
+  // 兜: tāu, untagged, under an official reading → a bare duplicate, deleted only
+  await add(itaigiFile('兜', 'tāu', 'eeeeeeeeeeeeeeee', [], ['阿明'], '2026-11-28'));
+  await official('兜', 'tau', 'ffffffffffffffff');
+  // 甘: a meaning on the wrong file; 來: the wrong reading is official; 粿: only a contributor has the right one
+  await add(itaigiFile('甘', 'kâm', '1111111111111111', [], ['阿明'], '2026-11-28', { meaning: '甜' }));
+  await official('來', 'lâi', '2222222222222222');
+  await add(itaigiFile('粿', 'kè', '3333333333333333', [], ['阿明'], '2026-11-28'));
+  rows.push({ key: await entryKey('粿', 'ké'), hanji: '粿', tl: 'ké', headword: '4444444444444444', attestations: [{ ...accentEntry(), itaigi_contributors: [] }] });
+
+  const fixes = parseFixes('date\thanji\twrong\tright\tnote\n2026-12-02\t一百\ttsi̍t-pà\ttsi̍t-pah\t台日\n2026-12-02\t卉\tHùi\thūi\t\n2026-12-02\t卉\tHúi\thūi\t\n2026-12-02\t兜\ttāu\ttau\t\n');
+  assert.throws(() => parseFixes('header\n2026-12-02\t一百\ttsi̍t-pà\n'), /:2: needs date, hanji, wrong and right/);
+  const decisions = parseDecisions(
+    'h\n2026-12-02\t一百\ttypo\ttsi̍t-pà / tsi̍t-pah\t\n2026-12-02\t卉\ttypo\tHùi / Húi\t\n2026-12-02\t兜\ttypo\ttau / tāu\t\n' +
+      '2026-12-02\t粿\ttypo\tkè / ké\t\n2026-12-02\t甘\ttypo\tkâm / kam\t\n2026-12-02\t來\ttypo\tlâi / lāi\t\n' +
+      '2026-12-02\t甘\tunsure\tkâm / kam\tsecond look\n2026-12-02\t來\tapart\tlâ / lā\tother readings\n',
+  );
+  // trace: 一百 卉 兜 have fix lines; 甘's typo line is overridden by a later line sharing kâm;
+  // 來's later apart line shares no reading → 粿 and 來 wait
+  assert.deepEqual(pendingTypos(decisions, fixes).map((d) => d.hanji), ['粿', '來']);
+  const rowsByKey = new Map(rows.map((row) => [row.key, row]));
+  assert.equal(await typoLine(rowsByKey, { hanji: '兜', readings: ['tau', 'tāu', 'tàu'] }), '兜 ‖ tau[官] / tāu (iTaigi) / tàu{無}');
+
+  const plan = await planFixes(rows, fixes, decisions, base);
+  const hui = `entries/taigikeyboard/${await entryKey('卉', 'hūi')}.json`;
+  // trace: 一百 → tsi̍t-pah's file, tags and names unioned, earliest date 11-27, its own headword;
+  // 卉 → a new hūi file from Hùi (first line), Húi folded in (earliest 11-26); 兜 tāu bare → no file
+  assert.deepEqual(plan.writes.map((w) => w.path), [files.get('一百 tsi̍t-pah'), hui]);
+  assert.deepEqual(JSON.parse(plan.writes[0].text), itaigiFile('一百', 'tsi̍t-pah', 'bbbbbbbbbbbbbbbb', ['數量', '時間'], ['阿珠', '阿明'], '2026-11-27'));
+  assert.deepEqual(JSON.parse(plan.writes[1].text), itaigiFile('卉', 'hūi', 'cccccccccccccccc', ['植物', '自然'], ['阿明', '阿珠'], '2026-11-26'));
+  assert.deepEqual(plan.deletes, [files.get('一百 tsi̍t-pà'), files.get('卉 Hùi'), files.get('卉 Húi'), files.get('兜 tāu')]);
+  // trace: tsi̍t-pà's card aaaa… and tāu's eeee… lose their only reading; Húi's dddd… too; cccc… lives on in hūi
+  assert.deepEqual(plan.vanishing, ['一百 aaaaaaaaaaaaaaaa', '卉 dddddddddddddddd', '兜 eeeeeeeeeeeeeeee']);
+  assert.deepEqual(plan.steps, [
+    '一百 tsi̍t-pà → tsi̍t-pah: folds into the existing file',
+    '卉 Hùi → hūi: new reading',
+    '卉 Húi → hūi: folds into the existing file',
+    '兜 tāu → tau: new file under the official reading',
+    '兜 tāu → tau: no tags, a bare duplicate of the official reading; not written',
+  ]);
+
+  const refuse = (line) => planFixes(rows, parseFixes(`h\n2026-12-02\t${line}\t\n`), decisions, base);
+  await assert.rejects(refuse('甘\tkâm\tkam'), /carries meaning; fix it by hand/);
+  await assert.rejects(refuse('來\tlâi\tlāi'), /wrong reading is official/);
+  await assert.rejects(refuse('粿\tkè\tké'), /only a contributor's file holds the right reading/);
+  await assert.rejects(refuse('卉\tHùi\thùi'), /share one key/);
+  await assert.rejects(planFixes(rows, parseFixes('h\n2026-12-02\t卉\tHùi\tHúi\t\n2026-12-02\t卉\tHúi\thūi\t\n'), decisions, base), /another line's wrong one/);
+  await assert.rejects(planFixes(rows, parseFixes('h\n2026-12-02\t卉\tHùi\thūi\t\n2026-12-02\t卉\tHùi\thui\t\n'), decisions, base), /wrong reading of two lines/);
+  // a misspelt wrong reading (not in 一百's typo line) is refused, not taken as already applied
+  await assert.rejects(refuse('一百\ttsi̍t-pá\ttsi̍t-pah'), /in no typo line of 一百/);
+  await assert.rejects(refuse('粿\tké\tkè'), /contributor's own file holds the wrong reading/);
+
+  // writeFixes, then the same lines against the stale rows: every line is already applied
+  assert.deepEqual(writeFixes(plan, base), { written: 2, deleted: 4 });
+  assert.equal(readFileSync(join(base, hui), 'utf8'), plan.writes[1].text);
+  const again = await planFixes(rows, fixes, decisions, base);
+  assert.deepEqual([again.writes, again.deletes], [[], []]);
+  assert.ok(again.steps.length === 4 && again.steps.every((step) => step.endsWith(': already applied')));
 });

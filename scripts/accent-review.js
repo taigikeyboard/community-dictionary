@@ -20,9 +20,9 @@ import { unpackOfficialRow } from '../lib/official.js';
 const root = fileURLToPath(new URL('..', import.meta.url));
 export const DECISIONS = 'docs/accent-variants/decisions.tsv';
 export const VERDICTS = Object.freeze(['join', 'apart', 'typo', 'unsure']);
-const READING_SEPARATOR = ' / ';
+export const READING_SEPARATOR = ' / ';
 
-const headwordOf = (row) => row.headword ?? row.key;
+export const headwordOf = (row) => row.headword ?? row.key;
 const isOfficial = (row) => Boolean(row.official);
 // headwords an official reading holds, over every row (a row of another Hanji counts too)
 const officialHeadwords = (rows) => new Set(rows.filter(isOfficial).map(headwordOf));
@@ -84,17 +84,23 @@ export function findCandidates(rows, decisions = []) {
       headwords: headwords.map(({ headword, official: isOfficialHeadword, readings }) => ({
         headword,
         official: isOfficialHeadword,
-        readings: readings.map((row) => ({
-          tl: row.tl,
-          official: isOfficial(row),
-          by: [...new Set(row.attestations.map((a) => (fromItaigi(a) ? 'iTaigi' : a.contributor)))],
-          meaning: row.attestations.find((a) => a.meaning)?.meaning ?? '',
-        })),
+        readings: readings.map(readingOf),
       })),
     });
   }
   return candidates.sort((a, b) => compare(a.hanji, b.hanji));
 }
+
+// A reading as review lines show it: its spelling, whether it is official, who gave it, a meaning.
+export const readingOf = (row) => ({
+  tl: row.tl,
+  official: isOfficial(row),
+  by: [...new Set(row.attestations.map((a) => (fromItaigi(a) ? 'iTaigi' : a.contributor)))],
+  meaning: row.attestations.find((a) => a.meaning)?.meaning ?? '',
+});
+
+// e.g. âng-khak[官], âng-kiok (iTaigi) 「紅色的麴」
+export const readingLabel = (r) => `${r.tl}${r.official ? '[官]' : ''}${r.by.length > 0 ? ` (${r.by.join(', ')})` : ''}${r.meaning ? ` 「${r.meaning}」` : ''}`;
 
 // One group on one line for review: [社群] first when a contributor's own file could move, headwords
 // split by ‖ (官 marks an official headword or reading), each reading with who gave it and its
@@ -103,7 +109,7 @@ export const candidateLine = ({ hanji, community, headwords }) =>
   [
     `${community ? '[社群] ' : ''}${hanji}`,
     ...headwords.map(({ official, readings }) =>
-      [official ? '官' : '', readings.map((r) => `${r.tl}${r.official ? '[官]' : ''}${r.by.length > 0 ? ` (${r.by.join(', ')})` : ''}${r.meaning ? ` 「${r.meaning}」` : ''}`).join(READING_SEPARATOR)].filter(Boolean).join(' '),
+      [official ? '官' : '', readings.map(readingLabel).join(READING_SEPARATOR)].filter(Boolean).join(' '),
     ),
   ].join(' ‖ ');
 
@@ -147,32 +153,35 @@ export function writeJoin({ target, files }, base = root) {
   return changed;
 }
 
-function loadRows() {
+export function loadRows() {
   const search = JSON.parse(readFileSync(join(root, 'dist', 'search.json'), 'utf8'));
   const official = JSON.parse(readFileSync(join(root, 'dist', 'official.json'), 'utf8')).map(unpackOfficialRow);
   return [...search, ...official];
 }
 
-const loadDecisions = () => {
+// A decision file of this repository parsed, or none yet: [].
+export function loadTsv(path, parse) {
   try {
-    return parseDecisions(readFileSync(join(root, DECISIONS), 'utf8'));
+    return parse(readFileSync(join(root, path), 'utf8'));
   } catch (err) {
     if (err.code === 'ENOENT') return [];
     throw err;
   }
-};
+}
+
+export const loadDecisions = () => loadTsv(DECISIONS, parseDecisions);
 
 // today on the maintainer's clock (the date decisions.tsv lines carry), not UTC's
-const localDate = (now = new Date()) => [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+export const localDate = (now = new Date()) => [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 
-const option = (args, name) => {
+export const option = (args, name) => {
   const at = args.indexOf(name);
   return at < 0 ? undefined : args[at + 1];
 };
-const count = (args, name, fallback) => {
+export const count = (args, name, fallback) => {
   const value = option(args, name);
   if (value === undefined) return fallback;
-  if (!/^\d+$/.test(value)) throw new Error(`accent-review: ${name} needs a whole number, got "${value}"`);
+  if (!/^\d+$/.test(value)) throw new Error(`${name} needs a whole number, got "${value}"`);
   return Number(value);
 };
 

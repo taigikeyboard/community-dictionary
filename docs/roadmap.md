@@ -916,3 +916,59 @@ under 1847: their spelling's line belongs to the lower 詞目id). CI requires `e
 
 No Worker change: it reads official lines with `findReading` only. Homepage / search payloads
 grow by the `variant` field alone.
+
+## Typo fixes from the accent review (planned 2026-12-02)
+
+Maintainer ask 2026-12-02 (「繼續」 after the last accent-review group, recommended options taken):
+the 181 `typo` lines of `docs/accent-variants/decisions.tsv` name a group, not which reading is the
+slip. Fix them in batches of 20 like the accent review: Claude proposes `wrong → right` per group,
+the maintainer confirms, a script writes.
+
+### Today (grounded in code)
+
+- An entry file is `entries/<login>/<entryKey(hanji, tl)>.json` (`lib/entry.js:198`), so a new
+  Tâi-lô means a new file name.
+- `headword` is an opaque label shared by a card's readings, never derived from a spelling
+  (`lib/entry.js:52`); no file needs to carry the label as its key, and a discussion is keyed by it
+  (`worker/src/discussion.js:83`). Deleting or renaming a file leaves every other file's
+  `headword` valid.
+- All 180 typo groups (181 lines; 查某囡仔 judged twice) hold iTaigi files only: one attestation per reading, contributor
+  `taigikeyboard`, no contributor's own file (counted over `dist/search.json` at 17822821).
+
+### Design
+
+- `docs/accent-variants/fixes.tsv`: `date hanji wrong right note`, one line per wrong reading. A
+  group that should stay as written gets a new `unsure` / `apart` line in `decisions.tsv` instead.
+- `scripts/typo-fix.js` (pre-impl review 2026-12-02 folded in):
+  - `list [--limit N] [--offset N]`: `typo` lines no later line of the Hanji sharing a reading overrides, of Hanji no fix line names.
+  - `apply [--date D] [--write]`: one date's lines, folded in file order into one in-memory state
+    keyed by target path, every planned file checked with `checkEntryFile` before the first write.
+    Readings are found by `entryKey` (case and spaces folded). Refused: both spellings share a key;
+    a `wrong` named twice, or in no `typo` line of its Hanji (a misspelt line is never "already applied");
+    `right` is another line's `wrong`; `wrong` is official or a contributor's own; the wrong file
+    carries anything but tags and iTaigi names (none of the 181 groups does); `right` is held only by
+    a contributor's file; the target file on disk has no iTaigi names. The dry run says per line what
+    happens (fold, new reading, bare duplicate not written).
+  - One fold for every case: the target is `entries/<wrong's login>/<key(right)>.json` when it
+    exists (tags and iTaigi names unioned, earliest `submitted`), else the wrong file with
+    `tl = right` and the right reading's headword (its own when `right` is no reading yet). The
+    wrong file is deleted. A new file under an official reading that ends with no tags is a bare
+    duplicate (§ Accent variants) and is not written.
+  - A line whose wrong file is gone and whose right reading is in `dist/` or on disk is "already
+    applied": skipped, so a second batch of the same date and a rerun work.
+  - The dry run lists `card goes: <hanji> <headword>` for every headword left with no reading:
+    254 of the 268 non-official readings are alone on their card. Discussions are keyed by the
+    headword title suffix (`worker/src/discussion.js:85`); check the listed ones on GitHub before
+    `--write`.
+- `#/word/<hanji>/<wrong>` links open an empty page, as after § Accent variants.
+- The accent-review skill gains the steps; verdicts stay in `decisions.tsv`.
+
+### Best practices alignment
+
+- `planning.md` § No redundant fallback: one fold path for every case, no "try rename, else delete".
+- `round-workflow.md` § Test scope: the script is the rerunnable proof; dry run by default like
+  `accent-review.js apply`; `test/scripts.test.js` covers the plan, refusals and a rerun.
+- Deliberately not adopted: rewriting old links to the new reading (no redirect table exists; the
+  last data round accepted the same breakage); fixing contributors' files (they own their readings;
+  the skill leaves joins and fixes on them to the contributor); folding meanings or other text
+  (no typo file carries any; a hand fix is cheaper than a conflict rule).
