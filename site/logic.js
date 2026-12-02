@@ -229,9 +229,19 @@ export function wordsSpelled(rows, hanji, tl) {
   return rows.filter((row) => row.pair === wanted);
 }
 
-// how many of the newest community words the homepage lists (scripts/home.js): five rows of its two
-// columns
-export const HOME_RECENT = 10;
+// how many of the newest community words dist/home.json carries (scripts/home.js), paged on the
+// homepage HOME_PAGE_SIZE at a time: older ones are on their contributors' pages (maintainer 2026-12-02)
+export const HOME_RECENT = 100;
+// one page of 新貢獻 ê 詞: five rows of its two columns
+export const HOME_PAGE_SIZE = 10;
+
+// page `page` (from 0, held within the pages there are) of `words`, HOME_PAGE_SIZE to a page, and how
+// many pages there are (at least 1, so an empty list still reads 1 / 1)
+export function recentPage(words, page) {
+  const pages = Math.max(1, Math.ceil(words.length / HOME_PAGE_SIZE));
+  const at = Math.min(Math.max(0, page), pages - 1);
+  return { page: at, pages, words: words.slice(at * HOME_PAGE_SIZE, (at + 1) * HOME_PAGE_SIZE) };
+}
 
 // 今仔日 ê 詞: the word of `pool` (dist/home.json daily) for the reader's local calendar day, the
 // next one the next day, round the pool again after its last; null for an empty pool.

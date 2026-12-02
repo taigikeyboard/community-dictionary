@@ -1,13 +1,13 @@
 import { h } from './dom.js';
-import { contributorRoute, dailyWord, HOME_RECENT, wordRoute } from './logic.js';
+import { contributorRoute, dailyWord, HOME_PAGE_SIZE, recentPage, wordRoute } from './logic.js';
 import { t } from './strings.js';
 import { TAGS } from './tags.js';
 import { face, tagLink, tlSpan } from './word-parts.js';
 
 // The homepage under its search box (dist/home.json, scripts/home.js), set like a printed
-// dictionary (after 教典 and Wiktionary: ruled section heads, left-aligned entries, numbered senses,
-// plain lists): 今仔日 ê 詞 as one entry on a card; 新貢獻 ê 詞, the community's
-// newest words as a ruled list with who gave them and when; then every tag, as 教典's 分類索引.
+// dictionary (after 教典 and Wiktionary: ruled section heads, left-aligned entries, numbered senses):
+// 今仔日 ê 詞 as one entry on a card; 新貢獻 ê 詞, the community's newest words a card each with
+// who gave them and when, a page at a time; then every tag, as 教典's 分類索引.
 
 // a section's head: a small label over a hairline rule
 const sectionHead = (text) => h('h2', { class: 'home-label' }, text);
@@ -50,6 +50,44 @@ const recentRow = (word) =>
 // `count` empty rows, holding the space of words not (yet) there
 const emptyRows = (count) => Array.from({ length: Math.max(0, count) }, () => h('li', { class: 'recent-row is-empty', 'aria-hidden': 'true' }));
 
+// 新貢獻 ê 詞 a page at a time: ‹ 頂一頁 · 1 / 2 · 後一頁 ›. It always holds its line (hidden with one page
+// or before the words load), so the invite under it never moves (maintainer 2026-12-02).
+function recentPages(list) {
+  // aria-disabled, not disabled: the pressed button keeps focus when it reaches the last page
+  const previous = h('button', { class: 'text-button', type: 'button' }, '‹ ', t('home.previous'));
+  const next = h('button', { class: 'text-button', type: 'button' }, t('home.next'), ' ›');
+  const status = h('span', { class: 'recent-page' });
+  const pager = h('nav', { class: 'recent-pager is-single', 'aria-label': t('home.pages') }, previous, status, next);
+  let words = [];
+  let page = 0;
+  const show = (wanted) => {
+    const shown = recentPage(words, wanted);
+    page = shown.page;
+    list.replaceChildren(...shown.words.map(recentRow), ...emptyRows(HOME_PAGE_SIZE - shown.words.length));
+    pager.classList.toggle('is-single', shown.pages < 2);
+    status.textContent = `${page + 1} / ${shown.pages}`;
+    previous.setAttribute('aria-disabled', String(page === 0));
+    next.setAttribute('aria-disabled', String(page === shown.pages - 1));
+  };
+  // the list keeps ten rows' height, so a short last page puts its few cards at the top, far above
+  // the pager on a phone: when the list's top is off screen, bring it back (one in view stays put)
+  const turn = (wanted) => {
+    const before = page;
+    const offScreen = list.getBoundingClientRect().top < 0;
+    show(wanted);
+    if (page !== before && offScreen) list.scrollIntoView({ block: 'start' });
+  };
+  previous.addEventListener('click', () => turn(page - 1));
+  next.addEventListener('click', () => turn(page + 1));
+  const fill = (all) => {
+    words = all;
+    show(0);
+    // announced from here on, not the first 1 / N as the page loads
+    status.setAttribute('aria-live', 'polite');
+  };
+  return { pager, fill };
+}
+
 // every site group, in the site's order; its children are on the group's own page (app.js), so the
 // homepage keeps to one level (maintainer 2026-12-02: 首頁標籤太多有點凌亂)
 const tagIndex = () =>
@@ -66,14 +104,15 @@ export function homeWords(loadHome) {
   // the entry sits on a card (Urban Dictionary's word of the day; maintainer 2026-12-02)
   const card = h('div', { class: 'today-card' });
   const today = h('section', { class: 'today' }, sectionHead(t('home.today')), card);
-  const list = h('ol', { class: 'recent-list' }, emptyRows(HOME_RECENT));
+  const list = h('ol', { class: 'recent-list' }, emptyRows(HOME_PAGE_SIZE));
+  const pages = recentPages(list);
   const invite = h('p', { class: 'recent-invite' }, h('a', { href: '#/submit' }, t('home.invite'), ' →'));
-  const recent = h('section', { class: 'recent' }, sectionHead(t('home.recent')), list, invite);
+  const recent = h('section', { class: 'recent' }, sectionHead(t('home.recent')), list, pages.pager, invite);
   loadHome().then(
     ({ daily, recent: words }) => {
       const word = dailyWord(daily);
       if (word) card.append(...todayEntry(word).filter(Boolean));
-      list.replaceChildren(...words.map(recentRow), ...emptyRows(HOME_RECENT - words.length));
+      pages.fill(words);
     },
     () => {},
   );

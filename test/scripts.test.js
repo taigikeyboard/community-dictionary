@@ -404,12 +404,12 @@ test('home buildHome: newest community words first, one row per headword', () =>
   const noHanji = [{ key: 'n1', ...communityRow('粿', 'kué', [attest('2026-11-20')]) }, { key: 'n2', headword: 'n1', ...communityRow('', 'ké', [attest('2026-11-25')]) }];
   assert.deepEqual(buildHome(noHanji).recent.map((word) => [word.hanji, word.tls]), [['粿', ['ké', 'kué']]]);
   // more than HOME_RECENT, all on one day: capped, and the same whatever order the rows come in
-  const many = Array.from({ length: HOME_RECENT + 3 }, (_, i) => ({ key: `c${i}`, ...communityRow('粿', `kué${String(i).padStart(2, '0')}`, [attest('2026-11-10')]) }));
+  const many = Array.from({ length: HOME_RECENT + 3 }, (_, i) => ({ key: `c${i}`, ...communityRow('粿', `kué${String(i).padStart(3, '0')}`, [attest('2026-11-10')]) }));
   const recent = buildHome(many).recent;
   assert.equal(recent.length, HOME_RECENT);
   assert.deepEqual(buildHome([...many].reverse()).recent, recent);
-  // trace: same day → by Tâi-lô, kué00 … kué10
-  assert.deepEqual(recent.map((word) => word.tls[0]), Array.from({ length: HOME_RECENT }, (_, i) => `kué${String(i).padStart(2, '0')}`));
+  // trace: same day → by Tâi-lô, kué000 … kué099 (three digits, so string order is number order)
+  assert.deepEqual(recent.map((word) => word.tls[0]), Array.from({ length: HOME_RECENT }, (_, i) => `kué${String(i).padStart(3, '0')}`));
 });
 
 test('accent-review: candidates, decisions and the join plan', () => {

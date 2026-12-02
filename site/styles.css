@@ -100,6 +100,8 @@
   --ghost-active: light-dark(rgba(4, 15, 26, 0.1), rgba(255, 255, 255, 0.14));
   --button-lift: 0 2px 4px rgba(0, 0, 0, 0.05);
   --button-press: scale(0.98);
+  /* a clickable card rises this far under the pointer (none when motion is reduced) */
+  --card-lift: translateY(-3px);
   /* motion: every animation time comes from these (slowed 2026-11-26 to read more naturally,
      within Apple / Material ranges): feedback for hover and press, ui for fades and small moves,
      panel for the sidebar */
@@ -240,18 +242,18 @@ main[data-page="home"] .hero h1:lang(nan) { word-break: keep-all; }
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(10px); }
 }
-/* --- the homepage's search box and words (site/home.js), set like a printed dictionary rather than
-   a page of cards (after 教典 and Wiktionary): no boxes or shadows, ruled section heads, left-aligned
-   entries, plain ruled lists. Rows have fixed heights, so nothing moves as they load. The rises fill
+/* --- the homepage's search box and words (site/home.js): ruled section heads over cards (今仔日 ê
+   詞, each new word) and the tag index. Cards have fixed heights, so nothing moves as they load or
+   page. The rises fill
    backwards only, so no block stays a stacking context over the search box's menu --- */
 main[data-page="home"] > .search { max-width: 40rem; margin: 0.5rem auto 0; animation: rise-in 0.7s var(--ease-emphasized) 0.08s backwards; }
 main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
-.home-words { --row-height: 6rem; container-type: inline-size; margin: 3.5rem 0 0; animation: rise-in 0.7s var(--ease-emphasized) 0.16s backwards; }
+.home-words { --row-height: 7.25rem; container-type: inline-size; margin: 3.5rem 0 0; animation: rise-in 0.7s var(--ease-emphasized) 0.16s backwards; }
 /* a section's head: a small label over a hairline rule */
 .home-label { margin: 0 0 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--heading); font-size: 0.9375rem; font-weight: 600; }
 /* 今仔日 ê 詞 on a card (Urban Dictionary's word of the day): tall enough for the longest entry (a
    two-line sense and a row of tags) at each headword size, so nothing below it moves when it loads */
-.today-card { container-type: inline-size; min-height: 20.5rem; padding: 1.5rem 1.75rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); }
+.today-card { position: relative; container-type: inline-size; min-height: 20.5rem; padding: 1.5rem 1.75rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); transition: var(--button-transition); }
 .today-head { padding-bottom: 1rem; border-bottom: 1px solid var(--hairline); }
 .today-hanji { display: block; color: var(--heading); font-size: min(var(--hanji-largest, 5.5rem), 100cqi / (var(--chars, 6) * 1.07)); font-weight: 700; letter-spacing: 0.02em; line-height: 1.15; white-space: nowrap; }
 .today-hanji:hover, .recent-hanji:hover { color: var(--accent); text-decoration: none; }
@@ -262,15 +264,25 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .today-senses li::marker { color: var(--secondary); }
 .today-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin: 1rem 0 0; }
 .today-tags-label { margin-right: 0.375rem; color: var(--secondary); font-size: 0.875rem; }
-/* 新貢獻 ê 詞: a ruled list, one word a row */
+/* 新貢獻 ê 詞: one word a card, a page at a time */
 .recent { margin-top: 3rem; }
 /* each new word on a card like 今仔日 ê 詞's (maintainer 2026-12-02) */
 .recent-list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
-.recent-row { display: flex; flex-direction: column; justify-content: center; gap: 0.125rem; height: var(--row-height); padding: 0 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); }
+.recent-row { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; height: var(--row-height); padding: 0 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); transition: var(--button-transition); }
 .recent-row.is-empty { background: none; box-shadow: none; }
+/* the whole card opens the word (今仔日 ê 詞 and each new word); the tag and contributor links sit
+   above it (maintainer 2026-12-02) */
+.today-hanji::after, .recent-hanji::after { content: ""; position: absolute; inset: 0; }
+/* a lifted card keeps its hover through the 3px it rose, so its bottom edge does not flicker */
+.today-card::before, .recent-row::before { content: ""; position: absolute; inset: 0 0 -3px; }
+/* the card's other links sit above its title's overlay */
+.today-card a:not(.today-hanji), .recent-row a:not(.recent-hanji) { position: relative; z-index: 1; }
+/* a card floats up under the pointer or keyboard focus, so it reads as clickable */
+.today-card:has(.today-hanji):hover, .today-card:has(:focus-visible),
+.recent-row:not(.is-empty):hover, .recent-row:has(:focus-visible) { box-shadow: var(--surface-shadow-hover); transform: var(--card-lift); }
 .recent-head { display: flex; align-items: baseline; gap: 0.625rem; min-width: 0; margin: 0; white-space: nowrap; }
-.recent-hanji { overflow: hidden; color: var(--heading); font-size: 1.25rem; font-weight: 700; text-overflow: ellipsis; }
-.recent-head .result-tl { overflow: hidden; color: var(--text); font-size: 0.9375rem; text-overflow: ellipsis; }
+.recent-hanji { overflow: hidden; color: var(--heading); font-size: 1.75rem; line-height: 1.4; font-weight: 700; text-overflow: ellipsis; }
+.recent-head .result-tl { overflow: hidden; color: var(--text); font-size: 1.1875rem; text-overflow: ellipsis; }
 .recent-meaning { margin: 0; overflow: hidden; color: var(--secondary); font-size: 0.9375rem; text-overflow: ellipsis; white-space: nowrap; }
 .recent-by { display: flex; align-items: center; gap: 0.5rem; margin: 0.125rem 0 0; color: var(--secondary); font-size: 0.8125rem; }
 .recent-person { display: inline-flex; align-items: center; gap: 0.375rem; color: inherit; }
@@ -279,6 +291,12 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .recent-person .face-default { fill: var(--secondary); }
 .face-default > * { opacity: 0.55; }
 .recent-date::before { content: "·"; margin-right: 0.5rem; }
+/* the pager holds its line even when hidden (one page, or not loaded yet), so nothing under it moves */
+.recent-pager { display: flex; align-items: center; justify-content: space-between; margin: 1rem -0.5rem 0; }
+.recent-pager.is-single { visibility: hidden; }
+.recent-pager .text-button { min-height: 2.75rem; padding: 0 0.5rem; }
+.recent-pager .text-button[aria-disabled="true"] { color: var(--secondary); opacity: 0.5; text-decoration: none; cursor: default; }
+.recent-page { flex: 1; text-align: center; color: var(--secondary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .recent-invite { margin: 1rem 0 0; font-weight: 600; }
 /* 標籤: the site's groups only, each a .tag capsule like the cards', wrapping in reading order
    (maintainer 2026-12-02) */
@@ -294,7 +312,7 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
   .recent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
-  .home-words { --row-height: 5.5rem; }
+  .home-words { --row-height: 6.75rem; }
   .today { --hanji-largest: 4rem; }
   .today-card { min-height: 20rem; }
 }
@@ -472,6 +490,7 @@ input.pill-input.align-end { left: auto; right: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+  :root { --card-lift: none; }
 }
 
 /* --- sidebar (after kautian-mirror): docked on wide screens, a popover drawer on

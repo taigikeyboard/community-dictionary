@@ -19,6 +19,7 @@ import {
   parseRoute,
   questionRoute,
   questionsRoute,
+  recentPage,
   refRoute,
   searchRows,
   rowTags,
@@ -48,6 +49,19 @@ test('dailyWord: one word per local calendar day, round the pool', () => {
   assert.equal(dailyWord(pool, morning), dailyWord(pool, night));
   assert.equal(pool.indexOf(dailyWord(pool, tomorrow)), (pool.indexOf(dailyWord(pool, morning)) + 1) % pool.length);
   assert.equal(dailyWord([], morning), null);
+});
+
+test('recentPage: HOME_PAGE_SIZE words a page, the page held within the pages there are', () => {
+  const words = Array.from({ length: 23 }, (_, i) => i);
+  // trace: 23 words, 10 a page → pages 0..2, the last holds 20, 21, 22
+  assert.deepEqual(recentPage(words, 0), { page: 0, pages: 3, words: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] });
+  assert.deepEqual(recentPage(words, 2), { page: 2, pages: 3, words: [20, 21, 22] });
+  assert.equal(recentPage(words, 9).page, 2);
+  assert.equal(recentPage(words, -1).page, 0);
+  assert.deepEqual(recentPage([], 0), { page: 0, pages: 1, words: [] });
+  // the pager shows from 11 words: 10 fill one page, the 11th starts a second
+  assert.equal(recentPage(words.slice(0, 10), 0).pages, 1);
+  assert.deepEqual(recentPage(words.slice(0, 11), 1), { page: 1, pages: 2, words: [10] });
 });
 
 test('foldSearch drops tone marks, digits, case and spacing', () => {
