@@ -130,17 +130,18 @@ for (const tag of [...Object.values(KAUTIAN_CATEGORY_TAGS), ...Object.keys(TAIGI
 export const inTagOrder = (tags) => withoutCoveredGroups(TAG_NAMES.filter((name) => tags.includes(name)));
 
 // One 教典 分類 → its site tags (none, one, or a station's two).
-function categoryTags(category) {
+export function categoryTags(category) {
   if (KAUTIAN_CATEGORY_TAGS[category]) return [KAUTIAN_CATEGORY_TAGS[category]];
   if (isStationCategory(category)) return ['車站', '地號名'];
   if (isCountyCategory(category)) return ['縣市'];
   return isSayingCategory(category) ? ['俗諺'] : [];
 }
 
-// 教典 詞目's 分類 cell ("a,b") → site tags.
-export function kautianTags(cell) {
-  return inTagOrder(cell.split(/[,，]/).map((c) => c.trim()).filter(Boolean).flatMap(categoryTags));
-}
+// 教典 詞目's 分類 cell ("a,b") → its categories.
+export const splitCategories = (cell) => cell.split(/[,，]/).map((c) => c.trim()).filter(Boolean);
+
+// 教典 詞目's 分類 cell → site tags.
+export const kautianTags = (cell) => inTagOrder(splitCategories(cell).flatMap(categoryTags));
 
 // 台語新詞辭庫 word's tags [{ id, title }] → site tags.
 export const taigitvTags = (tags) => inTagOrder(tags.flatMap(({ title }) => TAIGITV_TAGS[title] ?? []));

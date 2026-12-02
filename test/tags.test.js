@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { TAG_LIMIT } from '../lib/entry.js';
 import { inTagOrder, kautianTags, kunggeTags, taigitvTags } from '../scripts/official-tags.js';
+import { planRetag, retagTags } from '../scripts/retag-itaigi.js';
 import { checkForm } from '../site/logic.js';
 import { TAG_BY_NAME, TAG_NAMES, TAGS, tagWithChildren, withoutCoveredGroups } from '../site/tags.js';
 
@@ -53,4 +54,42 @@ test('official categories map to the narrowest tag: a child, else its group', ()
   assert.deepEqual(kautianTags('泛稱,生活狀況'), []);
   assert.deepEqual(taigitvTags([{ title: '化妝形容' }, { title: '體育' }, { title: '棒球' }]), ['化妝', '野球']);
   assert.deepEqual(kunggeTags({ childTypeName: '設備' }), ['工具']);
+});
+
+test('retag-itaigi: groups swap for what the 教典 分類 give under them, or what T3 moved out', () => {
+  // 衣帽鞋襪 was 家私 before T3: its 衫仔褲 (穿插) takes 家私's place
+  assert.deepEqual(retagTags(['家私'], ['衣帽鞋襪']), ['衫仔褲']);
+  // each group swaps on its own; 植物 has no 分類 under it and stays
+  assert.deepEqual(retagTags(['植物', '食食'], ['食物、飲料、煙酒']), ['食物', '植物']);
+  // a 分類 giving the group itself beside a child: the child stays alone
+  assert.deepEqual(retagTags(['時間'], ['時間節令', '節氣']), ['節氣']);
+  assert.deepEqual(retagTags(['時間'], ['時間節令']), ['時間']);
+  // children and contributors' own tags pass through; a retagged file changes no more
+  assert.deepEqual(retagTags(['衫仔褲', '夜市仔'], ['衣帽鞋襪']), ['衫仔褲', '夜市仔']);
+  // 婚喪喜慶 was 宗教: 風俗 takes its place beside 宗教's own child
+  assert.deepEqual(retagTags(['宗教'], ['婚喪喜慶']), ['風俗']);
+  assert.deepEqual(retagTags(['宗教'], ['神明、鬼怪、教派', '婚喪喜慶']), ['神明', '風俗']);
+});
+
+test('retag-itaigi: only iTaigi files with a 教典 line, by key or by headword', () => {
+  const entry = (tags, headword, itaigi = ['匿名']) => ({ hanji: '衫', tl: 'sann', headword, tags, itaigi_contributors: itaigi });
+  const line = (key, headword, sources) => ({ key, headword, sources });
+  const files = [
+    { path: 'entries/taigikeyboard/a.json', key: 'a', entry: entry(['家私'], 'h1') },
+    { path: 'entries/taigikeyboard/b.json', key: 'b', entry: entry(['家私'], 'h2') },
+    { path: 'entries/taigikeyboard/c.json', key: 'c', entry: entry(['家私'], 'h3') },
+    { path: 'entries/someone/d.json', key: 'd', entry: entry(['家私'], 'h1', []) },
+  ];
+  const lines = [
+    line('a', 'h9', [{ source: 'kautian', id: '1' }]),
+    line('x', 'h2', [{ source: 'kautian', id: '1' }]),
+    line('c', 'h3', [{ source: 'taigitv', id: '7' }]),
+  ];
+  const plan = planRetag(files, lines, new Map([['1', '衣帽鞋襪']]));
+  // a by key, b by headword; c's line is not 教典's, d is a contributor's
+  assert.deepEqual(plan.map((p) => [p.path, p.after]), [['entries/taigikeyboard/a.json', ['衫仔褲']], ['entries/taigikeyboard/b.json', ['衫仔褲']]]);
+  assert.match(plan[0].text, /"tags": \[\n {4}"衫仔褲"\n {2}\]/);
+  // tags that would only reorder: the file stays as written
+  const reordered = [{ path: 'entries/taigikeyboard/e.json', key: 'e', entry: entry(['動作', '交通'], 'h4') }];
+  assert.deepEqual(planRetag(reordered, [line('e', 'h4', [{ source: 'kautian', id: '2' }])], new Map([['2', '一般動詞-行為動詞']])), []);
 });
