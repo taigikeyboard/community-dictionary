@@ -1,10 +1,11 @@
 {
-  "hanji": "九份仔",
-  "tl": "káu-hun-á",
-  "headword": "2c817be682ad7050",
+  "hanji": "上元",
+  "tl": "Siōng-guân",
+  "headword": "48520f7f7274dc60",
   "accents": [],
   "tags": [
-    "地號名"
+    "時間",
+    "宗教"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "Chenwujack Chen"
   ]
 }
