@@ -1,10 +1,11 @@
 {
-  "hanji": "緘默權",
-  "tl": "khiâm-bi̍t-kuân",
-  "headword": "ce22e0f48ca02691",
+  "hanji": "稽查",
+  "tl": "khé-tsa",
+  "headword": "e4ee0f6d4434803f",
   "accents": [],
   "tags": [
-    "社會"
+    "社會",
+    "動作"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "Min-de Ang"
   ]
 }

@@ -1,11 +1,10 @@
 {
-  "hanji": "稽查",
-  "tl": "khé-tsha",
-  "headword": "e4ee0f6d4434803f",
+  "hanji": "佮你啥底代",
+  "tl": "kah-lí siánn tī-tāi",
+  "headword": "ba79d31f6bbed2dd",
   "accents": [],
   "tags": [
-    "社會",
-    "動作"
+    "俗語"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Min-de Ang"
+    "Chenwujack Chen"
   ]
 }

@@ -1,10 +1,11 @@
 {
-  "hanji": "佮你啥底代",
-  "tl": "kah-lí siànn tī-tāi",
-  "headword": "ba79d31f6bbed2dd",
+  "hanji": "勸世宗親會",
+  "tl": "khuàn-sè tsong-tshin-huē",
+  "headword": "078f74e35f7cc276",
   "accents": [],
   "tags": [
-    "俗語"
+    "社會",
+    "宗教"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "匿名"
   ]
 }
