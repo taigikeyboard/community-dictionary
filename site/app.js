@@ -1,11 +1,11 @@
 import { renderAccentForm, renderAddReading } from './accent-page.js';
 import { currentUser, signOut } from './account.js';
-import { cardList } from './cards.js';
+import { cardList, referenceCard } from './cards.js';
 import { discussionSection } from './discussion.js';
-import { loadExamples, loadHome, loadRows } from './data.js';
+import { loadExamples, loadHome, loadReference, loadRows } from './data.js';
 import { h } from './dom.js';
 import { homeWords } from './home.js';
-import { headwordGroups, headwordOf, parseRoute, questionsRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
+import { headwordGroups, headwordOf, parseRoute, questionsRoute, wordRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { renderEdit, renderMine } from './mine-page.js';
 import { renderQuestion, renderQuestions } from './questions-page.js';
@@ -81,9 +81,29 @@ const renderContributor = (name) => renderCards(name, null, (rows) => wordsByCon
 const renderWord = (hanji, tl) =>
   renderCards(wordTitle({ hanji, tl }), null, (rows) => wordsSpelled(rows, hanji, tl), { headword: false });
 
+// A reference dictionary's word (roadmap § Reference dictionaries): its card, from reference.json
+// alone (the main data is not loaded). A word no longer there was added by a contributor since the
+// link was shared, so its key now lives in the main data (a key is in one file only): the page hands
+// over to that word's own page.
+function renderRef(hanji, tl) {
+  const title = wordTitle({ hanji, tl });
+  document.title = pageTitle(title);
+  const list = h('div', { class: 'cards cards-word' });
+  view.replaceChildren(backButton(), hero(title, null, { isReading: true }), list);
+  loadReference()
+    .then((rows) => {
+      // the reader has moved on
+      if (!list.isConnected) return;
+      const found = wordsSpelled(rows, hanji, tl);
+      if (found.length === 0) location.replace(wordRoute(hanji, tl));
+      else list.replaceChildren(...found.map(referenceCard));
+    })
+    .catch(() => list.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
+}
+
 // Hash routes (logic.js parseRoute): the homepage at #/ and any unknown hash, the 揣詞 page at
 // #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, cards at #/tag/<name>, #/contributor/<name> and
-// #/word/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
+// #/word/<hanji>/<tl>, a reference word at #/ref/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
 function route() {
   const target = parseRoute(location.hash);
   // the homepage and the tag / contributor pages take the wide column (styles.css main[data-page])
@@ -101,6 +121,7 @@ function route() {
   else if (target.page === 'tag') renderTag(target.tag);
   else if (target.page === 'contributor') renderContributor(target.name);
   else if (target.page === 'word') renderWord(target.hanji, target.tl);
+  else if (target.page === 'ref') renderRef(target.hanji, target.tl);
   else renderHome();
 }
 

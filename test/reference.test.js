@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { MANIFEST_PATH } from '../lib/audio.js';
 import { pairText, serializeEntry } from '../lib/entry.js';
 import { packReferenceRow, unpackReferenceRow } from '../lib/reference.js';
 import { compile, orderReference } from '../scripts/compile.js';
@@ -101,6 +102,8 @@ test('compile: reference.json holds only keys search.json and official.json do n
     writeFileSync(join(root, path), text);
   };
   write(`entries/octocat/${KEY}.json`, serializeEntry(accentEntry()));
+  // compile reads the audio manifest too (scripts/audio-kautian.js); none recorded here
+  write(MANIFEST_PATH, 'audioKey\ttl\tsource\tid\n');
   write(`${REFERENCE_DIR}/${TAIHOA.file}`, `${TAIHOA_HEADER.join(',')}\n1,,pueh,peh,八,\n`);
   write(`${REFERENCE_DIR}/${SITBUT.file}`, 'DictWordID,KipUnicode,HanLoTaibunPoj\n1,Bí-nâ-tsháu,\n');
   t.mock.method(console, 'log', () => {});

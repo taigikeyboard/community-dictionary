@@ -1,4 +1,5 @@
 import { examplesFile, unpackOfficialRow } from '../lib/official.js';
+import { REFERENCE_FILE, unpackReferenceRow } from '../lib/reference.js';
 import { indexRows } from './logic.js';
 
 // The site's data files (built into dist/ by scripts/build-site.js), each fetched once and cached.
@@ -33,6 +34,39 @@ export const loadRows = (() => {
   let index = null;
   return () =>
     Promise.all([loadSearch(), loadOfficial()]).then(([rows, official]) => (index ??= indexRows([...rows, ...official.map(unpackOfficialRow)])));
+})();
+
+// Rows indexed per slice of INDEX_SLICE, handing the main thread back between slices: the reference
+// words arrive while the reader may be typing, and indexing 50k rows at once held a phone-speed CPU
+// (4× throttle) for ≈200 ms.
+const INDEX_SLICE = 5000;
+async function indexInSlices(packed) {
+  const index = [];
+  for (let start = 0; start < packed.length; start += INDEX_SLICE) {
+    if (start > 0) await new Promise((resolve) => setTimeout(resolve));
+    index.push(...indexRows(packed.slice(start, start + INDEX_SLICE).map(unpackReferenceRow)));
+  }
+  return index;
+}
+
+// The reference dictionaries' words (roadmap § Reference dictionaries) with their search index,
+// fetched only by the search box once the main rows are in, and by a reference word's page: no
+// other page waits for them.
+// The packed file is not kept (not cachedJson): only its index stays in memory.
+export const loadReference = (() => {
+  // the indexed rows' promise; a failed load or index is not kept, so the next call retries
+  let indexed = null;
+  return () =>
+    (indexed ??= fetch(REFERENCE_FILE)
+      .then((res) => {
+        if (!res.ok) throw new Error(`${REFERENCE_FILE}: HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(indexInSlices)
+      .catch((err) => {
+        indexed = null;
+        throw err;
+      }));
 })();
 
 // A headword's official examples [[hanji, tl]] (roadmap § 俗唸作, 合音唸作 and 例句), from the

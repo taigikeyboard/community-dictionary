@@ -19,6 +19,7 @@ import {
   parseRoute,
   questionRoute,
   questionsRoute,
+  refRoute,
   searchRows,
   rowTags,
   searchTags,
@@ -31,6 +32,7 @@ import {
 } from '../site/logic.js';
 import { entryKey } from '../lib/entry.js';
 import { OFFICIAL_SOURCES } from '../lib/official.js';
+import { unpackReferenceRow } from '../lib/reference.js';
 import { describeIssues, setLanguage, STRINGS, tagLabel, t } from '../site/strings.js';
 import { accentEntry, KEY } from './fixtures.js';
 
@@ -265,6 +267,20 @@ test('routes: tag and word pages round-trip, anything else is the homepage', () 
   // community words may have no Hanji
   assert.deepEqual(parseRoute(wordRoute('', 'pueh')), { page: 'word', hanji: '', tl: 'pueh' });
   for (const hash of ['', '#/', '#/tag/', '#/tag/%E0', '#/word/x', '#/nothing']) assert.deepEqual(parseRoute(hash), { page: 'home' });
+});
+
+test('routes: a reference word round-trips, Hanji or not', () => {
+  assert.deepEqual(parseRoute(refRoute('阿母', 'a-bó')), { page: 'ref', hanji: '阿母', tl: 'a-bó' });
+  assert.deepEqual(parseRoute(refRoute('', 'ā-khú-lih')), { page: 'ref', hanji: '', tl: 'ā-khú-lih' });
+  for (const hash of ['#/ref/x', '#/ref/阿母/', '#/ref/%E0/a']) assert.deepEqual(parseRoute(hash), { page: 'home' });
+});
+
+test('reference rows (no key) search and spell like the site\'s own', () => {
+  // packed as dist/reference.json holds them (lib/reference.js)
+  const index = indexRows([['阿母', 'a-bó', 'taihoa'], ['', 'a-bú', 'taihoa'], ['', 'Bí-nâ-tsháu', 'sitbut']].map(unpackReferenceRow));
+  assert.deepEqual(searchRows(index, 'a').map((r) => r.tl), ['a-bó', 'a-bú']);
+  assert.deepEqual(searchRows(index, '母').map((r) => r.tl), ['a-bó']);
+  assert.deepEqual(wordsSpelled(index, '', 'bí nâ tsháu').map((r) => r.source), ['sitbut']);
 });
 
 test('routes: 問問題 carries what 揣詞 searched for; a question is its discussion number', () => {

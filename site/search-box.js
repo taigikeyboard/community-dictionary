@@ -1,7 +1,7 @@
-import { loadRows } from './data.js';
+import { loadReference, loadRows } from './data.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { findExisting, searchTags, tagRoute, wordRoute } from './logic.js';
+import { findExisting, refRoute, searchRows, searchTags, tagRoute, wordRoute } from './logic.js';
 import { TAG_BY_NAME } from './tags.js';
 import { t, tagLabel, tParts } from './strings.js';
 import { readings, tlSpan } from './word-parts.js';
@@ -15,6 +15,11 @@ const SEARCH_LIMIT = 200;
 // Tags above the words take a few rows at most, so a short query still shows words (roadmap §
 // Two-level tags: some 145 site tags).
 const TAG_RESULTS = 5;
+// The reference dictionaries' group under the words (roadmap § Reference dictionaries) stays short,
+// so the popover never holds more than SEARCH_LIMIT + this many rows.
+const REFERENCE_RESULTS = 50;
+// the group's heading row, not a menu option (menuKeys skips it)
+const LABEL_CLASS = 'results-label';
 
 // One result row: Hanji, Tâi-lô and the readings, linked to `href(row)` when given (the search box:
 // the word's cards; the 腔口差 form's 詞目: its 加一个讀音 page); under a word row of the form it is
@@ -34,21 +39,34 @@ function tagItem(name) {
 // Popover of words already collected, under whatever field `locate` picks inside `root`:
 // locate(element) → { anchor, values() → { hanji, tl } } or null. It floats over the page, so
 // opening it never moves anything below, and it stays closed while nothing matches. Loads every
-// word on first use; the search box (`isSearch`) also lists matching tags above them (after a word typed in full); `href(row)`
+// word on first use; the search box (`isSearch`) also lists matching tags above them (after a word typed in full) and, once the
+// main words are in, loads the reference dictionaries and lists their matches in a labelled group below; `href(row)`
 // links each word row (resultItem). A failed load is retried on the next keystroke. `onRender` runs after every update (rows replaced, opened or closed); the
-// panel and its list are returned for the search box's keyboard control.
+// panel and its list are returned for the search box's keyboard control. `onRender({ kept })`: kept is true when the
+// reference group was only appended, so a row picked with the arrow keys stays picked.
 export function matchesPopover(root, locate, limit, { isSearch = false, href = null, onRender = () => {} } = {}) {
   const results = h('ul', { class: 'results' });
   const panel = h('section', { class: 'matches', hidden: true, 'aria-label': t(isSearch ? 'search.results' : 'search.existing') }, results);
 
   let rows = null;
+  let reference = null;
+  // the reference load under way, or null (one per popover, however many keystrokes wait for the
+  // main words)
+  let referenceLoad = null;
   let active = null;
+  const values = () => (active ? active.values() : { hanji: '', tl: '' });
+  // the reference group's rows for what is typed (the search box sends one query, in hanji)
+  const referenceGroup = () => {
+    const found = reference ? searchRows(reference, values().hanji, REFERENCE_RESULTS) : [];
+    return found.length === 0 ? [] : [h('li', { class: LABEL_CLASS, role: 'presentation' }, t('search.reference')), ...found.map((row) => resultItem(row, { href: (r) => refRoute(r.hanji, r.tl) }))];
+  };
   const update = () => {
     if (active && !root.contains(active.anchor)) active = null;
-    const { hanji, tl } = active ? active.values() : { hanji: '', tl: '' };
+    const { hanji, tl } = values();
     const found = rows ? findExisting(rows, hanji, tl, limit) : [];
     const foundTags = isSearch ? searchTags(rows ?? [], hanji, TAG_RESULTS) : [];
-    panel.hidden = found.length === 0 && foundTags.length === 0;
+    const group = referenceGroup();
+    panel.hidden = found.length === 0 && foundTags.length === 0 && group.length === 0;
     if (!panel.hidden) {
       if (panel.parentElement !== active.anchor) active.anchor.append(panel);
       // a word typed in full comes before the tags, so Enter (row 0) opens it: 魚 the word, not the
@@ -58,17 +76,36 @@ export function matchesPopover(root, locate, limit, { isSearch = false, href = n
         ...found.filter(({ exact }) => exact).map(item),
         ...foundTags.map(tagItem),
         ...found.filter(({ exact }) => !exact).map(item),
+        ...group,
       );
     }
-    onRender();
+    onRender({ kept: false });
+  };
+  // the reference group arriving: added under the rows already shown, which stay as they are
+  const showReference = (loaded) => {
+    reference = loaded;
+    if (panel.hidden) return update();
+    const group = referenceGroup();
+    if (group.length === 0) return;
+    results.append(...group);
+    onRender({ kept: true });
+  };
+  // the search box's reference words, after the main ones so their first results are never
+  // slowed by it; a failure is retried on the next keystroke
+  const loadReferenceOnce = () => {
+    if (!isSearch || reference || referenceLoad) return;
+    referenceLoad = loadReference().then(showReference, () => {
+      referenceLoad = null;
+    });
   };
   // once loaded, the popover updates; a failure is retried on the next keystroke
   const load = () => {
-    if (rows) return;
+    if (rows) return loadReferenceOnce();
     loadRows()
       .then((loaded) => {
         rows = loaded;
         update();
+        loadReferenceOnce();
       })
       .catch(() => {});
   };
@@ -103,7 +140,8 @@ export function matchesPopover(root, locate, limit, { isSearch = false, href = n
 // next / previous row and wrap around, Enter opens the picked row's word (the first row's when none
 // is picked), Escape closes it (matchesPopover); the mouse picks the row it moves over. Keys pressed
 // while an input method is composing stay with the input method. The input keeps focus; the picked
-// row is announced through aria-activedescendant. Returns `render`, to run after every update.
+// row is announced through aria-activedescendant. Returns `render({ kept })`, to run after every update (kept: rows were only
+// appended, so the picked row stays picked).
 function menuKeys(input, panel, results) {
   results.id = 'search-results';
   results.setAttribute('role', 'listbox');
@@ -113,7 +151,7 @@ function menuKeys(input, panel, results) {
   input.setAttribute('aria-controls', results.id);
   input.setAttribute('aria-expanded', 'false');
   let picked = -1;
-  const options = () => [...results.children];
+  const options = () => [...results.children].filter((li) => !li.classList.contains(LABEL_CLASS));
   const pick = (index, { scroll = false } = {}) => {
     const list = options();
     list[picked]?.classList.remove('active');
@@ -143,14 +181,16 @@ function menuKeys(input, panel, results) {
     const index = options().indexOf(event.target.closest('li'));
     if (index >= 0 && index !== picked) pick(index);
   });
-  return () => {
-    picked = -1;
-    input.removeAttribute('aria-activedescendant');
+  return ({ kept }) => {
+    if (!kept) {
+      picked = -1;
+      input.removeAttribute('aria-activedescendant');
+    }
     input.setAttribute('aria-expanded', String(!panel.hidden));
     options().forEach((option, index) => {
       option.id = `search-option-${index}`;
       option.setAttribute('role', 'option');
-      option.setAttribute('aria-selected', 'false');
+      option.setAttribute('aria-selected', String(kept && index === picked));
     });
   };
 }
@@ -166,7 +206,7 @@ export function searchBox() {
   const { panel, results } = matchesPopover(box, () => ({ anchor: box, values: () => ({ hanji: input.value, tl: '' }) }), SEARCH_LIMIT, {
     isSearch: true,
     href: (row) => wordRoute(row.hanji, row.tl),
-    onRender: () => render(),
+    onRender: (change) => render(change),
   });
   render = menuKeys(input, panel, results);
   return box;

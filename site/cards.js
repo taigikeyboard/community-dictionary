@@ -1,9 +1,10 @@
 import { audioKey } from '../lib/audio.js';
 import { credit, fromItaigi } from '../lib/entry.js';
+import { REFERENCE_SOURCES } from '../lib/reference.js';
 import { AUDIO_URL, REPO_URL } from './config.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { addReadingRoute, attestRoute, editRoute, headwordOf, officialSources, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
+import { addReadingRoute, attestRoute, editRoute, headwordOf, officialSources, refRoute, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
 import { listJoin, t } from './strings.js';
 import { contributorLinks, readings, tagLink, tagNav, tlSpan } from './word-parts.js';
@@ -90,9 +91,25 @@ function playButton(row) {
   return button;
 }
 
+// A link to a word's source dictionary (or its licence), opened in a new tab.
+const sourceLink = (href, text, extra = {}) => h('a', { class: 'card-source', href, target: '_blank', rel: 'noopener', ...extra }, text);
+
 // A card's 複製詞目 / 分享連結 buttons (after kautian-mirror): copy "Hanji Tâi-lô"; share the
 // word page's link (`route`) through the system share sheet, or copy the link where there is none.
-// `target`, the attestation a word's 修改 edits (anyone may edit any entry, D11), adds
+function copyShareButtons(row, route) {
+  return [
+    cardAction('copy', t('card.copy'), () => copyText(wordLabel(row), t('card.copied'))),
+    cardAction('share', t('card.share'), () => {
+      const url = `${location.origin}${location.pathname}${route}`;
+      if (!navigator.share) return copyText(url, t('card.linkCopied'));
+      navigator.share({ title: pageTitle(wordTitle(row)), url }).catch((error) => {
+        if (error.name !== 'AbortError') console.warn('share.failed', error.name);
+      });
+    }),
+  ];
+}
+
+// A community or official card's buttons: copy and share (copyShareButtons). `target`, the attestation a word's 修改 edits (anyone may edit any entry, D11), adds
 // 修改 before them; 回報 opens the repository's issue form with the word filled in (GitHub asks for a
 // sign-in, as the edit page does).
 function cardActions(row, route, target) {
@@ -109,14 +126,7 @@ function cardActions(row, route, target) {
     'div',
     { class: 'card-actions' },
     target ? h('a', { class: 'icon-button', href: editRoute(target.contributor, row.key), title: label, 'aria-label': label }, icon('edit')) : null,
-    cardAction('copy', t('card.copy'), () => copyText(wordLabel(row), t('card.copied'))),
-    cardAction('share', t('card.share'), () => {
-      const url = `${location.origin}${location.pathname}${route}`;
-      if (!navigator.share) return copyText(url, t('card.linkCopied'));
-      navigator.share({ title: pageTitle(wordTitle(row)), url }).catch((error) => {
-        if (error.name !== 'AbortError') console.warn('share.failed', error.name);
-      });
-    }),
+    ...copyShareButtons(row, route),
     h('a', { class: 'icon-button', href: report.href, target: '_blank', rel: 'noopener', title: t('card.report'), 'aria-label': t('card.report') }, icon('flag')),
   );
 }
@@ -137,7 +147,7 @@ function creditLinks(attestations, names) {
 // who is credited; a word brought over from iTaigi credits its iTaigi contributors and links
 // iTaigi). An official reading (roadmap § Official base words) puts its dictionary's accents ahead
 // of the community's and names its sources (教典 linked to the word's page) with iTaigi in the
-// byline; each source's licence the homepage footer links once (index.html). `title`, on the first
+// byline; each official source's licence the homepage footer links once (index.html). `title`, on the first
 // reading of a card that leads with its headword, shares the head line with the buttons and puts the
 // reading under it; otherwise the reading is the head line, and on a later reading of a card
 // (`titleHanji`, the card title's Hanji) it names its own Hanji when they differ and keeps its
@@ -165,9 +175,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
   // everyone else who changed a community entry, after the contributors as 修改：…
   const editors = unique(attestations.flatMap((a) => a.editors.map((e) => e.login))).filter((login) => !contributors.includes(login));
   // the word's sources (iTaigi, the official dictionaries), named after its contributors
-  const sources = [...(itaigiWord ? [{ name: 'iTaigi', href: 'https://itaigi.tw/' }] : []), ...officialSources(row)].map(({ name, href }) =>
-    h('a', { class: 'card-source', href, target: '_blank', rel: 'noopener' }, name),
-  );
+  const sources = [...(itaigiWord ? [{ name: 'iTaigi', href: 'https://itaigi.tw/' }] : []), ...officialSources(row)].map(({ name, href }) => sourceLink(href, name));
   // the card's foot: tags on the left, the contributors on the right as a byline (linking to their
   // pages), then the sources; its 貢獻者 label is read aloud and shown on hover, the corner placement
   // says it to the eye. A reading only the official dictionaries list has its sources alone.
@@ -227,6 +235,24 @@ function wordCard(group, { headword, user = null, examples = null }) {
       readingSection(row, { title: i === 0 ? title : null, user, titleHanji: i > 0 ? first.hanji : null, examples: i === credited ? (examples?.get(headwordOf(first)) ?? []) : [] }),
     ),
     h('a', { class: 'card-add', href: addReadingRoute(first.key) }, icon('plus'), t('card.addReading')),
+  );
+}
+
+// A reference dictionary's word (roadmap § Reference dictionaries), on its own page under the word:
+// its reading (Tâi-lô, POJ / 方音符號), copy and share, and the dictionary linked to its site with its
+// licence (CC BY-SA 4.0 asks for both beside the words; the homepage footer is out of sight here).
+// Read-only: no 修改, 回報, 我遮嘛按呢講 or 加一个讀音, since no Worker path reaches it.
+export function referenceCard(row) {
+  const { name, url, licence, licenceUrl } = REFERENCE_SOURCES[row.source];
+  return h(
+    'article',
+    { class: 'word-card' },
+    h(
+      'section',
+      { class: 'card-reading' },
+      h('div', { class: 'card-head' }, h('p', { class: 'card-readings' }, tlSpan(row), readings(row)), h('div', { class: 'card-actions' }, copyShareButtons(row, refRoute(row.hanji, row.tl)))),
+      h('footer', { class: 'card-foot' }, h('p', { class: 'card-credit' }, sourceLink(url, name), ' · ', sourceLink(licenceUrl, licence, { lang: 'en', rel: 'license noopener' }))),
+    ),
   );
 }
 

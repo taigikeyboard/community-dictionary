@@ -60,7 +60,7 @@ globalThis.Audio = class {
   }
 };
 
-const { cardList } = await import('../site/cards.js');
+const { cardList, referenceCard } = await import('../site/cards.js');
 const { audioKey } = await import('../lib/audio.js');
 
 const attestation = (fields) => {
@@ -180,4 +180,14 @@ test('only a reading with audio has the audio button after its Tâi-lô; a tap p
     playButtons[0][0].listeners.click();
   }
   assert.deepEqual(played, [`https://audio.taigikeyboard.tw/${await audioKey('tsia̍h')}.mp3`]);
+});
+
+test('a reference card names its dictionary and licence, and offers no edit, report, attest or new reading', () => {
+  const card = referenceCard({ hanji: '阿母', tl: 'a-bó', source: 'taihoa', poj: '', tps: 'ㄚ ㆠㄜˋ' });
+  const hrefs = [...card.walk()].map((el) => el.attributes.href).filter(Boolean);
+  assert.deepEqual(hrefs, ['http://ip194097.ntcu.edu.tw/ungian/soannteng/chil/Taihoa.asp', 'https://creativecommons.org/licenses/by-sa/4.0/']);
+  const credit = [...card.walk()].find((el) => el.attributes.class === 'card-credit');
+  assert.equal(credit.textContent, '台華線頂對照典 · CC BY-SA 4.0');
+  // copy and share only
+  assert.deepEqual([...card.walk()].filter((el) => el.tag === 'button').map((el) => el.attributes['aria-label']), ['複製詞目', '分享連結']);
 });

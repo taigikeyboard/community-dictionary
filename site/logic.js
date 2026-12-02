@@ -247,6 +247,8 @@ export function dailyWord(pool, date = new Date()) {
 export const tagRoute = (tag) => `#/tag/${encodeURIComponent(tag)}`;
 export const contributorRoute = (name) => `#/contributor/${encodeURIComponent(name)}`;
 export const wordRoute = (hanji, tl) => `#/word/${encodeURIComponent(hanji)}/${encodeURIComponent(tl)}`;
+// a reference dictionary's word (roadmap § Reference dictionaries), on a page of its own
+export const refRoute = (hanji, tl) => `#/ref/${encodeURIComponent(hanji)}/${encodeURIComponent(tl)}`;
 // the 修改 page of any community entry, by its file (entries/<login>/<key>.json); 我遮嘛按呢講 (an
 // attestation of a reading) and 加一个讀音 (a new reading of its headword) by the reading's key,
 // which official readings have too
@@ -294,8 +296,8 @@ export function parseRoute(hash) {
     if (parts[0] === '#' && parts[1] === 'contributor' && parts.length === 3 && parts[2] !== '') {
       return { page: 'contributor', name: decodeURIComponent(parts[2]) };
     }
-    if (parts[0] === '#' && parts[1] === 'word' && parts.length === 4 && parts[3] !== '') {
-      return { page: 'word', hanji: decodeURIComponent(parts[2]), tl: decodeURIComponent(parts[3]) };
+    if (parts[0] === '#' && (parts[1] === 'word' || parts[1] === 'ref') && parts.length === 4 && parts[3] !== '') {
+      return { page: parts[1], hanji: decodeURIComponent(parts[2]), tl: decodeURIComponent(parts[3]) };
     }
   } catch {
     // a malformed %-escape: fall through to the homepage
