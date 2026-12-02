@@ -1261,7 +1261,9 @@ Maintainer choices (2026-12-02):
   關山 `Kuan-san`). Every reading whose sound 教典 does not record is synthesized.
 - **Synthesis** (`scripts/audio-tts.js`, runs locally): every distinct `audioText` in
   `dist/search.json` + `dist/official.json` not yet in the manifest; input converted to what the
-  chosen model takes (POJ through `vendor/taigi-converter` for gpt-sovits-tw). Re-run after new
+  chosen model takes (Tâi-lô for gpt-sovits-tw, POJ through `vendor/taigi-converter` for
+  mms-tts-nan); a reading a model cannot say (an unknown final, tone 6/9 marks, letters outside
+  its alphabet, Hanji or symbols in the Tâi-lô) is skipped and shows no button. Re-run after new
   words arrive; it only adds rows. New words get audio by this manual batch run on the
   maintainer's Mac, no schedule (maintainer 2026-12-02: 「1就夠了，不需要很即時上傳」); until then they
   show no button.

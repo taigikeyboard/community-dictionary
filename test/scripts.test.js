@@ -14,7 +14,8 @@ import { romanize } from '../scripts/romanize.js';
 import { candidateLine, findCandidates, parseDecisions, planJoin, writeJoin } from '../scripts/accent-review.js';
 import { parseFixes, pendingTypos, planFixes, typoLine, writeFixes } from '../scripts/typo-fix.js';
 import { kautianRows } from '../scripts/audio-kautian.js';
-import { audioKey, mergeManifest, parseManifest, serializeManifest } from '../lib/audio.js';
+import { audioKey, mergeManifest, parseManifest, serializeManifest, withSynthesized } from '../lib/audio.js';
+import { pendingSounds } from '../scripts/audio-tts.js';
 import { align, findingLine, judgedKeys, kautianEvidence, parseAuditFixes, parseKept, placeTone, planAuto, spellingFindings, syllablesOf, withRefused } from '../scripts/audit.js';
 import { planFolds } from '../scripts/fold.js';
 import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST } from '../scripts/home.js';
@@ -814,4 +815,22 @@ test('withAudio marks the rows whose spoken form the manifest holds, through off
   const packed = packOfficialRow(recorded);
   assert.deepEqual(packed.slice(8), [[], '', '', '1']);
   assert.deepEqual(unpackOfficialRow(packed), { ...recorded, poj: '', tps: '' });
+});
+
+test('audio-tts lists each sayable spoken form no manifest row or 教典 recording holds, once', async () => {
+  const manifest = [{ audioKey: 'a'.repeat(16), tl: 'tsia̍h', source: 'kautian', id: '9' }];
+  const tls = ['Tsia̍h', 'tsia̍h-á', 'Tsia̍h-á.', 'kū', 'kué/ké-á', 'kué／ké', '雞', 'gû-仔', 'tsi̍t 1 ê', 'thâu (頭)', 'khí-', 'hōo i'];
+  // trace: Tsia̍h → manifest; tsia̍h-á twice (case, period) → once; kū → 教典 sound; slashes, Hanji
+  // (alone or mixed), digits, a note, a cut-off word → unsayable; hōo i stays
+  const pending = await pendingSounds(tls, manifest, ['kū']);
+  assert.deepEqual(pending, [
+    { audioKey: await audioKey('tsia̍h-á'), tl: 'tsia̍h-á' },
+    { audioKey: await audioKey('hōo i'), tl: 'hōo i' },
+  ]);
+});
+
+test('withSynthesized adds a synthesized row only for a sound the manifest does not hold', () => {
+  const manifest = [{ audioKey: 'a'.repeat(16), tl: 'tsia̍h', source: 'kautian', id: '9' }];
+  const tts = (tl, key) => ({ audioKey: key, tl, source: 'tts', id: 'model-1' });
+  assert.deepEqual(withSynthesized(manifest, [tts('tsia̍h', 'a'.repeat(16)), tts('thâu', 'f'.repeat(16))]), [manifest[0], tts('thâu', 'f'.repeat(16))]);
 });
