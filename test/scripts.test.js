@@ -15,6 +15,8 @@ import { candidateLine, findCandidates, parseDecisions, planJoin, writeJoin } fr
 import { parseFixes, pendingTypos, planFixes, typoLine, writeFixes } from '../scripts/typo-fix.js';
 import { kautianRows } from '../scripts/audio-kautian.js';
 import { audioKey, mergeManifest, parseManifest, serializeManifest } from '../lib/audio.js';
+import { align, findingLine, judgedKeys, kautianEvidence, parseAuditFixes, parseKept, placeTone, planAuto, spellingFindings, syllablesOf, withRefused } from '../scripts/audit.js';
+import { planFolds } from '../scripts/fold.js';
 import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST } from '../scripts/home.js';
 import { HOME_RECENT } from '../site/logic.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
@@ -689,4 +691,110 @@ test('the audio manifest keeps synthesized rows only where 教典 records no sou
   assert.deepEqual(merged, [kautian[1], kautian[0], existing[1]]);
   assert.deepEqual(parseManifest(serializeManifest(merged)), merged);
   assert.throws(() => parseManifest('key\ttl\n'), /header/);
+});
+
+test('audit: tone placement, alignment and 教典 evidence', () => {
+  // trace: the mark goes on a, else the first o of oo, else the last e of ere, else e/o, else the
+  // second vowel of iu/ui, else i/u, else the n of ng, else m
+  assert.equal(placeTone('tsúi'), 'tsuí');
+  assert.equal(placeTone('lîu'), 'liû');
+  assert.equal(placeTone('tshaì'), 'tshài');
+  assert.equal(placeTone('sòo'), 'sòo');
+  assert.equal(placeTone('sère'), 'serè');
+  assert.equal(placeTone('ìri'), 'irì');
+  assert.equal(placeTone('n̄ng'), 'nn̄g');
+  assert.equal(placeTone('hm̀'), 'hm̀');
+  assert.equal(placeTone('tsui'), null);
+  assert.deepEqual(syllablesOf('Kóng --ah, hó-sè!'), ['kóng', 'ah', 'hó', 'sè']);
+  assert.deepEqual(align('N極', 'N-ki̍k'), [['N', 'n'], ['極', 'ki̍k']]);
+  assert.equal(align('出來', 'tshuaih'), null);
+
+  const sheets = {
+    羅馬字清單: [['羅馬字', '來源'], ['tsuí', '詞目'], ['1940', '例句'], ['ぁ', '名']],
+    漢字羅馬字對應: [['漢字', '羅馬字', '來源'], ['夷', 'î', '詞目'], ['--一', '--tsi̍t', '例句'], ['a̍t', 'a̍t', '詞目'], ['1940', '1940', '例句']],
+  };
+  const { syllables, pairs } = kautianEvidence(sheets, [{ hanji: '來', tl: 'lâi' }, { hanji: '雷', tl: 'luî' }, { hanji: '雷', tl: 'lûi' }]);
+  // trace: 羅馬字清單 keeps syllables only; 漢字羅馬字對應 gives 夷 î, 一 tsi̍t (-- dropped) and the
+  // Hanji-less a̍t; the official lines 來 lâi, 雷 luî and lûi
+  assert.deepEqual([...syllables].sort(), ['a̍t', 'lâi', 'luî', 'lûi', 'tsi̍t', 'tsuí', 'î'].sort());
+  assert.deepEqual(Object.fromEntries([...pairs].map(([unit, set]) => [unit, [...set]])), { 夷: ['î'], 一: ['tsi̍t'], 來: ['lâi'], 雷: ['luî', 'lûi'] });
+  assert.throws(() => kautianEvidence({ ...sheets, 羅馬字清單: [['拼音', '來源']] }, []), /羅馬字清單 columns are 拼音/);
+});
+
+test('audit: spelling findings, ledgers and the auto plan', async (context) => {
+  const base = mkdtempSync(join(tmpdir(), 'audit-'));
+  context.after(() => rmSync(base, { recursive: true, force: true }));
+  mkdirSync(join(base, 'entries', 'taigikeyboard'), { recursive: true });
+  const itaigi = (hanji, tl, extra = {}) => ({
+    hanji, tl, headword: 'aaaaaaaaaaaaaaaa', accents: [], tags: [], place: '', meaning: '', examples: [], note: '', provenance: '',
+    contributor: 'taigikeyboard', contributor_id: 241070258, display_name: '', submitted: '2026-11-28', editors: [], itaigi_contributors: ['阿明'], ...extra,
+  });
+  const rows = [];
+  const add = async (entry, onDisk = true) => {
+    const key = await entryKey(entry.hanji, entry.tl);
+    if (onDisk) writeFileSync(join(base, `entries/${entry.contributor}/${key}.json`), serializeEntry(entry));
+    rows.push({ key, hanji: entry.hanji, tl: entry.tl, headword: entry.headword, attestations: [entry] });
+  };
+  await add(itaigi('水素', 'tsúi-sòo'));
+  await add(itaigi('卉', 'Hùi'));
+  await add({ ...accentEntry(), hanji: '媠', tl: 'súi' }, false);
+  await add(itaigi('響雷', 'hiáng- luî'));
+  await add(itaigi('一百', 'tsi̍t-pà'));
+  await add(itaigi('夷', 'ì'));
+  await add(itaigi('出來', 'tshuaih'));
+  await add(itaigi('林濁水', 'Lîm Tso̍k-súi', { meaning: '人名' }));
+  rows.push({ key: await entryKey('來', 'lâi'), hanji: '來', tl: 'lâi', headword: 'ffffffffffffffff', official: { sources: [], accents: [], tags: [] }, attestations: [] });
+  const evidence = {
+    syllables: new Set(['tsuí', 'sòo', 'huì', 'suí', 'hiáng', 'luî', 'tsi̍t', 'ì', 'î', 'lîm', 'tso̍k', 'lâi']),
+    pairs: new Map([['夷', new Set(['î'])], ['一', new Set(['tsi̍t'])], ['雷', new Set(['luî'])]]),
+  };
+  const findings = spellingFindings(rows, evidence);
+  // trace: syllable issues first (一百 pà, 出來 tshuaih + 2 units / 1 syllable), then tone (媠: a
+  // contributor's own), pair (夷 ì, 官方 î), space; 水素, 卉 and 林濁水 are auto candidates (each
+  // written syllable misplaced, its fix in the set); 來 is official
+  assert.deepEqual(
+    findings.map(({ row, auto, issues }) => [row.hanji, auto, issues.map((i) => `${i.kind}: ${i.detail}`)]),
+    [
+      ['一百', null, ['syllable: pà']],
+      ['出來', null, ['syllable: tshuaih', 'count: 2 字 / 1 音節']],
+      ['媠', null, ['tone: súi→suí']],
+      ['夷', null, ['pair: 夷 ì（官方 î）']],
+      ['響雷', null, ['space: → hiáng-luî']],
+      ['水素', 'tsuí-sòo', []],
+      ['卉', 'Huì', []],
+      ['林濁水', 'Lîm Tso̍k-suí', []],
+    ],
+  );
+  const of = (list, hanji) => list.find((f) => f.row.hanji === hanji);
+  assert.equal(findingLine(of(findings, '媠'), 4), '#4 媠 súi (octocat) ‖ tone: súi→suí');
+  assert.equal(findingLine(of(findings, '一百'), 1, '語料 0'), '#1 一百 tsi̍t-pà (iTaigi) ‖ syllable: pà ‖ 語料 0');
+
+  // a reading judged before (kept, or a fix line's wrong reading) is not listed again
+  const fixes = parseAuditFixes('h\n2026-12-02\tspelling\t一百\ttsi̍t-pà\ttsi̍t-pah\t台日\n');
+  const kept = parseKept('h\n2026-12-02\tspelling\t夷\tì\t人名\n');
+  assert.throws(() => parseAuditFixes('h\n2026-12-02\tspelling\t一百\ttsi̍t-pà\n'), /fixes.tsv:2: needs date, check, hanji, wrong, right/);
+  assert.deepEqual(kept, [{ date: '2026-12-02', check: 'spelling', hanji: '夷', tl: 'ì', note: '人名' }]);
+  const again = spellingFindings(rows, evidence, await judgedKeys(fixes, kept));
+  assert.deepEqual(again.map((f) => f.row.hanji), ['出來', '媠', '響雷', '水素', '卉', '林濁水']);
+
+  // trace: 卉 Hùi is named by an accent-review decision and 林濁水 carries a meaning, so the fold
+  // refuses both and they turn into review lines; 水素 becomes a new reading
+  const reviewed = new Set([await entryKey('卉', 'Hùi')]);
+  const auto = await planAuto(rows, findings, '2026-12-02', reviewed, base);
+  assert.deepEqual(auto.lines, [{ date: '2026-12-02', check: 'spelling-auto', hanji: '水素', wrong: 'tsúi-sòo', right: 'tsuí-sòo', note: '' }]);
+  assert.deepEqual(auto.refused.map((r) => [r.fold.hanji, r.why.replace(/^.*: /, '')]), [['卉', 'an accent-review decision names this spelling'], ['林濁水', 'entries/taigikeyboard/' + (await entryKey('林濁水', 'Lîm Tso̍k-súi')) + '.json carries meaning; fix it by hand']]);
+  assert.deepEqual(auto.steps, ['水素 tsúi-sòo → tsuí-sòo: new reading']);
+  assert.deepEqual(auto.writes.map((w) => JSON.parse(w.text).tl), ['tsuí-sòo']);
+  const reviewNow = withRefused(findings, auto.refused).filter((f) => f.issues.length > 0);
+  assert.deepEqual(reviewNow.slice(-2).map((f) => [f.row.hanji, f.issues[0].kind]), [['卉', 'tone'], ['林濁水', 'tone']]);
+  assert.match(of(reviewNow, '林濁水').issues[0].detail, /^→ Lîm Tso̍k-suí（自動修正被拒：.*carries meaning/);
+
+  // skipRefused: a contributor's file and a second line on one wrong reading are refused and listed,
+  // the other lines still planned; without it the first refusal stops the plan
+  const lines = [...fixes, { hanji: '媠', wrong: 'súi', right: 'suí' }, { hanji: '一百', wrong: 'tsi̍t-pà', right: 'tsi̍t-pah' }];
+  const batch = await planFolds(rows, lines, { ledger: 'x.tsv', skipRefused: true }, base);
+  assert.deepEqual(batch.steps, ['一百 tsi̍t-pà → tsi̍t-pah: new reading']);
+  assert.deepEqual(batch.refused.map((r) => [r.fold.hanji, r.why.replace(/^.*: /, '')]), [['媠', "a contributor's own file holds the wrong reading; leave it to them"], ['一百', 'the wrong reading of two lines']]);
+  assert.equal(batch.refused[0].fold, lines[1]);
+  await assert.rejects(planFolds(rows, lines, { ledger: 'x.tsv' }, base), /x.tsv: 一百 tsi̍t-pà is the wrong reading of two lines/);
 });

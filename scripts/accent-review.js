@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { entryPath, fromItaigi, serializeEntry } from '../lib/entry.js';
 import { unpackOfficialRow } from '../lib/official.js';
+import { headwordOf } from '../site/logic.js';
 
 // The maintainer's review of accent variants (the /accent-review skill, roadmap § Accent variants on
 // one card): readings that share a Hanji but sit under different headwords, listed for a verdict,
@@ -22,7 +23,6 @@ export const DECISIONS = 'docs/accent-variants/decisions.tsv';
 export const VERDICTS = Object.freeze(['join', 'apart', 'typo', 'unsure']);
 export const READING_SEPARATOR = ' / ';
 
-export const headwordOf = (row) => row.headword ?? row.key;
 const isOfficial = (row) => Boolean(row.official);
 // headwords an official reading holds, over every row (a row of another Hanji counts too)
 const officialHeadwords = (rows) => new Set(rows.filter(isOfficial).map(headwordOf));

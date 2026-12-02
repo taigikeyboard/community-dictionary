@@ -188,8 +188,8 @@ export function taigitvReadings(words) {
 
 // What one Tâi-lô syllable stands for in Hanji: a Han character or digit, or a run of letters (N極,
 // 大gí仔); punctuation stands for none.
-const HANJI_UNIT_RE = /[\p{Script=Han}\d]|\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu;
-const hanjiUnits = (word) => word.match(HANJI_UNIT_RE)?.length ?? 0;
+export const HANJI_UNIT_RE = /[\p{Script=Han}\d]|\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu;
+export const hanjiUnits = (word) => word.match(HANJI_UNIT_RE)?.length ?? 0;
 const syllables = (token) => token.split(/-+/).filter(Boolean).length;
 
 // One stti row's Hanji words (space-separated synonyms, 上游 水頭 溪頭) paired with its Tâi-lô
@@ -356,7 +356,7 @@ export function countErrors(previous, counts) {
   return errors;
 }
 
-const tsvCell = (value) => String(value).replace(/[\t\n]/g, ' ');
+export const tsvCell = (value) => String(value).replace(/[\t\n]/g, ' ');
 
 async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: { force: { type: 'boolean' } } });

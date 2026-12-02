@@ -1142,14 +1142,15 @@ Maintainer choices (2026-12-02):
 ### Design
 
 `scripts/audit.js <check> [--limit N] [--offset N]` reads `dist/search.json` and the ODS (parsed per
-run, 0.45 s; no cache), plus the corpus when `--corpus DIR` is given (absent → evidence column `—`).
-`audit.js report` prints counts per check. Syllable sets: 羅馬字清單 ∪ 漢字羅馬字對應 ∪ 語音差異
-syllables, lowercased, non-syllables dropped — **soft evidence** (review), never proof alone.
-`hanjiUnits` / `syllables` exported from `import-official.js` and reused.
+run, 0.45 s; no cache); `--evidence` adds taigi-corpus counts (Tâi-lô and Pe̍h-ōe-jī) and
+ChhoeTaigi entries by Hanji and by reading (a missing clone → `—`). `audit.js report` prints counts
+per check. Syllable and Hanji↔syllable sets: 羅馬字清單 ∪ 漢字羅馬字對應 ∪ every official line's
+readings (語音差異 adds nothing beyond those lines), lowercased, non-syllables dropped — **soft
+evidence** (review), never proof alone. `HANJI_UNIT_RE` exported from `import-official.js` and reused.
 
-| Check | Auto (iTaigi only, logged `docs/audit/auto.tsv`) | Review (batches of 20) |
+| Check | Auto (iTaigi only, logged in `docs/audit/fixes.tsv` as check `spelling-auto`) | Review (batches of 20) |
 |---|---|---|
-| 羅馬字 | tone mark on the wrong vowel **only when** the fixed syllable is in the set and the written one is not (69 of 86 today) | the other tone-placement cases (POJ `bóe`, 教典 `ere` forms); space beside a hyphen (60; segmentation); a syllable not in the set (308 files); a Hanji↔syllable pair 漢字羅馬字對應 never gives (913); syllable count ≠ Hanji count (122); `--` (輕聲) is never touched |
+| 羅馬字 | tone mark on the wrong vowel **only when** the fixed syllable is in the set and the written one is not, no accent-review decision names the reading and the fold accepts it alone (57 today) | the other tone-placement cases (POJ `bóe`, 教典 `ere` forms); space beside a hyphen (60; segmentation); a syllable not in the set (308 files); a Hanji↔syllable pair 漢字羅馬字對應 never gives (913); syllable count ≠ Hanji count (122); `--` (輕聲) is never touched |
 | 漢字 | — | a 異用字 of a 教典 詞目 with the same Tâi-lô (24 whole-word hits); a Tâi-lô 教典 holds under another Hanji |
 | 腔口差 | — | join candidates (`accent-review.js candidates`, unchanged); split candidates: a card whose readings fit no variant rule (rules rebuilt in code from the skill's prose, `lib/variants.js`, shared with accent-review), excluding `join` lines and iTaigi slash groups |
 | 標籤 | — | tags no 教典 / 台語新詞 category of the Hanji supports while one gives others |
@@ -1157,8 +1158,10 @@ syllables, lowercased, non-syllables dropped — **soft evidence** (review), nev
 
 - **One fold, one ledger**: the fold moves from `typo-fix.js` to `scripts/fold.js` (behaviour-freeze
   refactor, `test/scripts.test.js:572-650` unchanged; typo-fix keeps its own decisions.tsv refusal as `refuse`).
-  Audit fixes and auto fixes go through it; ledger `docs/audit/fixes.tsv` (`date check login hanji tl
-  hanji' tl' note`); typo-fix's `fixes.tsv` stays as history. The fold gains: Hanji may change;
+  Audit fixes and auto fixes go through it; ledger `docs/audit/fixes.tsv` (`date check hanji wrong right
+  note` since A2; A3 adds the right Hanji), readings judged to stay in `docs/audit/kept.tsv` (`date
+  check hanji tl note`); a reading an accent-review decision names gets no auto fix (it would leave
+  that `decisions.tsv` line naming a gone spelling); typo-fix's `fixes.tsv` stays as history. The fold gains: Hanji may change;
   `accents` unioned; tags through `withoutCoveredGroups` (`site/tags.js:281`); the moved file takes
   the target row's headword; a contributor's file is deleted and re-added under its own login (path =
   key) keeping contributor, id, date, display name and provenance, editors via `nextEditors`
@@ -1190,7 +1193,7 @@ One branch per phase in a scratchpad worktree (shared working directory); pushed
 |---|---|---|---|
 | A0 | admin | this section, project memory | Done 2026-12-02 |
 | A1 | `refactor(scripts)` | `scripts/fold.js` extracted from typo-fix, behaviour frozen | Done 2026-12-02 |
-| A2 | `feat(scripts)` | `headwordOf` moved to `lib/` (fold.js and audit.js stop importing a CLI module); `scripts/audit.js` skeleton, syllable sets, evidence lookup, `report`, `.claude/skills/audit/SKILL.md`; 羅馬字 check (auto + review) | Pending |
+| A2 | `feat(scripts)` | one `headwordOf` (`site/logic.js:153`; accent-review's copy and fold.js's import of it go); `scripts/audit.js` skeleton, syllable sets, evidence lookup, `report`, `.claude/skills/audit/SKILL.md`; 羅馬字 check (auto + review) | Done 2026-12-02 |
 | A3 | `feat(scripts)` | fold: named policy options (contributor files, `MUST_BE_EMPTY`) defaulting to today's, a separate right Hanji, accents, tag dedupe, contributors' files; 漢字 check | Pending |
 | A4 | `feat(scripts)` | `lib/variants.js` (漳泉 rules in code), split candidates + apply | Pending |
 | A5 | `feat(site)` | 例句 derived at compile, word page label + 教典 link | Pending |
@@ -1202,7 +1205,7 @@ One branch per phase in a scratchpad worktree (shared working directory); pushed
 - `planning.md` § No redundant fallback: one fold, one ledger for audit fixes; a missing corpus is
   reported, not replaced.
 - `code-review-rules.md` §2: variant rules in one module used by accent-review and the audit;
-  `hanjiUnits` / `syllables` reused. §4: no ODS cache.
+  `HANJI_UNIT_RE` and `headwordOf` reused. §4: no ODS cache.
 - `round-workflow.md` § Refactor: A1 freezes typo-fix's behaviour under its existing tests.
 - No mainstream reference index here; 教典's own sheets are the authority, as soft evidence where
   they have gaps.
