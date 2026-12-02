@@ -1053,7 +1053,7 @@ Pre-implementation review 2026-12-02: go with revisions, folded in here.
 - Sources of truth: `docs/tags/children.tsv` is T1's worksheet only; from T2 `site/tags.js` holds the
   list and `scripts/official-tags.js` the source maps. The CSV (`scripts/compile.js:106`) keeps stored
   tags. No Worker deploy (`worker/src/submit.js` bundles `tags.js` but uses `findReading` only).
-- T4 after the typo-fix batches (`scripts/typo-fix.js:123` unions tags, so a later fold could rejoin a
+- T4 after the typo-fix batches (`scripts/fold.js:73` unions tags, so a later fold could rejoin a
   group and its child), or rerun after them. Simulated: 3,401 files match (3,281 by key, 120 by
   headword), 2,666 tags swap, at most 4 tags on a file.
 
@@ -1128,8 +1128,8 @@ Maintainer choices (2026-12-02):
 - The 漳泉 variant rules are prose only (`.claude/skills/accent-review/SKILL.md:57-61`); their code
   went with `migrate-accent-variants.js` (a5b71cea). `findCandidates` (`accent-review.js:51`)
   relists a Hanji on two headwords unless `decisions.tsv` covers it.
-- `typo-fix.js` folds a wrong iTaigi file into the right one: tags unioned (`:123`), refuses a file
-  with `accents` or other content (`MUST_BE_EMPTY`, `:23,115`) and contributors' files (`:121`).
+- `typo-fix.js` folds a wrong iTaigi file into the right one (`scripts/fold.js` since A1): tags unioned (`fold.js:73`), refuses a file
+  with `accents` or other content (`MUST_BE_EMPTY`, `:15,65`) and contributors' files (`:54`, `:70`).
   Both review queues (accent-review, typo-fix) are empty.
 - Community readings equal to a 語音差異 / 詞彙比較 cell: 718; 521 already show the accents through
   their official line (`site/logic.js:157`); the other 197 are 詞彙比較 rows the import dropped on
@@ -1156,7 +1156,7 @@ syllables, lowercased, non-syllables dropped — **soft evidence** (review), nev
 | 例句 | derived at compile, nothing stored (below) | — |
 
 - **One fold, one ledger**: the fold moves from `typo-fix.js` to `scripts/fold.js` (behaviour-freeze
-  refactor, `test/scripts.test.js:572-650` unchanged; typo-fix keeps its refusals in its wrapper).
+  refactor, `test/scripts.test.js:572-650` unchanged; typo-fix keeps its own decisions.tsv refusal as `refuse`).
   Audit fixes and auto fixes go through it; ledger `docs/audit/fixes.tsv` (`date check login hanji tl
   hanji' tl' note`); typo-fix's `fixes.tsv` stays as history. The fold gains: Hanji may change;
   `accents` unioned; tags through `withoutCoveredGroups` (`site/tags.js:281`); the moved file takes
@@ -1189,9 +1189,9 @@ One branch per phase in a scratchpad worktree (shared working directory); pushed
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | A0 | admin | this section, project memory | Done 2026-12-02 |
-| A1 | `refactor(scripts)` | `scripts/fold.js` extracted from typo-fix, behaviour frozen | Pending |
-| A2 | `feat(scripts)` | `scripts/audit.js` skeleton, syllable sets, evidence lookup, `report`, `.claude/skills/audit/SKILL.md`; 羅馬字 check (auto + review) | Pending |
-| A3 | `feat(scripts)` | fold: Hanji change, accents, tag dedupe, contributors' files; 漢字 check | Pending |
+| A1 | `refactor(scripts)` | `scripts/fold.js` extracted from typo-fix, behaviour frozen | Done 2026-12-02 |
+| A2 | `feat(scripts)` | `headwordOf` moved to `lib/` (fold.js and audit.js stop importing a CLI module); `scripts/audit.js` skeleton, syllable sets, evidence lookup, `report`, `.claude/skills/audit/SKILL.md`; 羅馬字 check (auto + review) | Pending |
+| A3 | `feat(scripts)` | fold: named policy options (contributor files, `MUST_BE_EMPTY`) defaulting to today's, a separate right Hanji, accents, tag dedupe, contributors' files; 漢字 check | Pending |
 | A4 | `feat(scripts)` | `lib/variants.js` (漳泉 rules in code), split candidates + apply | Pending |
 | A5 | `feat(site)` | 例句 derived at compile, word page label + 教典 link | Pending |
 | A6 | `feat(scripts)` | 標籤 review check, after T4 | Pending |
