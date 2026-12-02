@@ -1,11 +1,10 @@
 {
-  "hanji": "做月內",
-  "tl": "tsò gue̍h-lâi",
-  "headword": "f35b0ddee16e02f2",
+  "hanji": "做猴著會𬦰樹",
+  "tl": "tsò kâu tio̍h ē peh-tshiū",
+  "headword": "fdb2528c6dceb1d5",
   "accents": [],
   "tags": [
-    "親情",
-    "身軀"
+    "俗語"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "高嘉徽"
+    "Chenwujack Chen"
   ]
 }
