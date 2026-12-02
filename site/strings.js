@@ -128,7 +128,7 @@ export const STRINGS = Object.freeze({
     'home.slogan': '新詞咱來講，腔口代代傳',
     'home.today': '今仔日 ê 詞',
     'home.recent': '新貢獻 ê 詞',
-    'home.invite': '你嘛來貢獻',
+    'home.invite': '阮嘛來貢獻',
     'home.date': '{month}月{day}日',
     'list.separator': '、',
     'list.sentences': '。',
