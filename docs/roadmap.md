@@ -1288,3 +1288,96 @@ Maintainer choices (2026-12-02):
 - Deliberately not adopted: hotlinking sutian.moe.edu.tw (unknown URL stability, load on a
   government site); audio in git or GitHub Pages (≈ 0.6 GB); re-encoding 教典 files (BY-ND); a
   per-card 合成音 badge (maintainer 2026-12-02); 教典 例句 audio (outside the current slice).
+
+## Reference dictionaries — 台華線頂對照典 and 台灣植物名彙 (planned 2026-12-02)
+
+Maintainer ask 2026-12-02: 「評估納入 taigi-corpus 台語詞，網頁載入時間不能有明顯延遲」; after the
+evaluation the maintainer took every recommendation (「照建議」): **台華線頂對照典 + 台灣植物名彙**
+only (台日大辭典 and the Hanji-less dictionaries stay out), **a separate file loaded after the main
+data**, **site only — not sent to TaigiKeyboard's keyboard dictionary** until the share-alike licence
+is settled.
+
+### Today (grounded in code)
+
+- taigi-corpus `data/normalized/*.jsonl` keeps one headword line per row (`corpus/aggregators/chhoetaigi.py`
+  `_compose_entry`: first non-empty of the headword fields), so Hanji and Tâi-lô cannot be told apart;
+  it reads the same ChhoeTaigiDatabase CSVs (`~/Workspace/ChhoeTaigiDatabase`, commit b33c6a1,
+  2021-08-09), which carry `KipUnicode`, `KipUnicodeOthers`, `HanLoTaibunKip` (台華) /
+  `HanLoTaibunPoj` (植物名彙).
+- 台華 (CC BY-SA 4.0, 鄭良偉 / 楊允言): 91,339 rows, one per Mandarin sense; 13,304 rows give one
+  other reading in `KipUnicodeOthers` (阿母 a-bó | a-bú); 99 rows hold private-use characters
+  (`readingIssues` control_character); 211 Tâi-lô with spaces, 1,243 capitalised (proper nouns).
+  植物名彙 (CC BY-SA 4.0, 1928): 1,722 rows, all capitalised.
+- Against the site's 57,233 keys (`dist/search.json` + `dist/official.json`, 2026-12-02): **44,045
+  new readings** (台華 43,134, 植物名彙 911); 31,077 + 204 already on the site.
+- Load today: `site/data.js:32` `loadRows` waits for `search.json` (987 KB gzip) and `official.json`
+  (1.8 MB gzip) before anything is searched or drawn; `site/search-box.js:66-75` loads on the first
+  keystroke; word pages `site/app.js` `renderCards` → `loadRows`. Node, desktop: index 57k rows
+  71 ms, 155k 174 ms; search 5.2 → 8.5 ms per keystroke.
+- Packed as `[hanji, tl, source, poj, tps]` (no key, no headword): 44,045 rows = **756 KB gzip**
+  (398 KB without POJ / 方音符號).
+
+### Design
+
+**Raw sources in the repo.** `sources/chhoetaigi/ChhoeTaigi_TaihoaSoanntengTuichiautian.csv`
+(9.6 MB) and `ChhoeTaigi_TaioanSitbutMialui.csv` (152 KB), verbatim, beside the official raw
+sources; `sources/README.md` names upstream, commit, licence.
+
+**Built, not snapshotted.** Read-only and never joined by the Worker, so no `official/`-style
+snapshot, no CI line checks: `scripts/reference.js` (called by `compile`) reads the two CSVs and
+writes `dist/reference.json`, packed rows `[hanji, tl, source, poj, tps]` in Tâi-lô order.
+Per row: `KipUnicode` and, for 台華, `KipUnicodeOthers` as a second reading of the same word;
+NFC + trim; spelling kept as written (capitals, spaces, 漢羅); a reading failing `readingIssues` is
+dropped and counted in the build log. A reading whose `entryKey` is already a community or official
+key is left out, so a word is never in two files; when a contributor later adds it, the next build
+drops it from `reference.json`. Same key in both sources → one row, 台華 first. The Mandarin column is
+not read (no Mandarin on the site).
+
+**Loading.** `site/data.js` `loadReference` (own `cachedJson`, its own index via `indexRows`) is
+started only after `loadRows` resolves — the main data's time to first result is unchanged.
+`matchesPopover` (search box only, `isSearch`) shows reference matches (`findExisting`) after the
+main ones under a 其他辭典 label row (not a menu option); the popover floats, so the late group never
+moves the page, and rows already drawn keep their place ([[no-layout-shift]]). The form's word rows
+(duplicate check) ignore reference rows: a word only a reference dictionary lists is still a new
+community word.
+
+**Reference page.** A reference row links to `#/ref/<hanji>/<tl>`, which loads `reference.json`
+alone (not the 2.8 MB main data) and draws a reference card: Hanji, Tâi-lô, POJ / 方音符號, the
+word's other reading, and the source name linked to its site. No 我遮嘛按呢講, 加一个讀音, 修改,
+discussion or 回報 (nothing on the Worker side can point at it); copy and share stay. The main word
+page never loads `reference.json`.
+
+**Licence.** CC BY-SA 4.0 requires attribution + licence link: the footer's licence line and
+`README.md` § Licence name both dictionaries; `dictionary.csv` (TaigiKeyboard's import) never
+includes reference rows.
+
+### Phases
+
+| Phase | Type | Scope | Status |
+|---|---|---|---|
+| R0 | admin | this section, project memory | Done 2026-12-02 |
+| R1 | `feat(build)` | `sources/chhoetaigi/` + README, `scripts/reference.js`, `compile` writes `dist/reference.json`, tests (dedupe against keys, Others reading, issue drop, packing) | Pending |
+| R2 | `feat(site)` | `loadReference`, search box 其他辭典 group + menu keys skip the label, `#/ref/` route + reference card, footer + README licence, strings nan/ja/en (Taiwanese labels checked against 教典) | Pending |
+
+R1 is inert alone (nothing reads `reference.json`); R1 + R2 may land in one push. No Worker deploy.
+
+### Best practices alignment
+
+- `planning.md` § No redundant fallback: reference rows are a separate, labelled result set, not a
+  "main found nothing → try reference" path; one row builder per file.
+- [[no-layout-shift]]: the late group appends inside a floating popover.
+- CC BY-SA 4.0 §3(a): attribution, licence link, indication of changes (README: Mandarin dropped,
+  rows merged by spelling).
+- `code-review-rules.md` §2: reuses `indexRows`, `findExisting`, `entryKey`, `readingIssues`,
+  `romanize`, `parseCsv`; §4: no shards or server search until the measured cost asks for it.
+
+Deliberately not adopted:
+
+- **Merging into `official.json`** — +756 KB on the critical path of every search and word page.
+- **Prefix shards / Worker search** — zero-cost first load, but Hanji substring search would need
+  every character indexed (shards) or new infrastructure (Worker); the one 756 KB file after first
+  results is enough.
+- **台日大辭典** (NC-SA, 1932 vocabulary), **Maryknoll / Embree / 白話基礎語句 / 甘字典** (no Hanji
+  column, many sentences), **taigi-corpus prose** (texts, not words; later word-frequency evidence
+  only).
+- **Attesting or discussing reference words** — needs a Worker path and a keyed snapshot; not asked.
