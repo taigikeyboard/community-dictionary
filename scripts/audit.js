@@ -197,23 +197,22 @@ export function findingLine({ row, issues }, n, evidence = '') {
 
 // ── Ledgers ──
 
-// A ledger: a header, then tab-separated lines → objects with `columns` (the last, a note, may be
-// missing); every other column must be filled.
-function parseLedger(path, columns, text) {
-  const required = columns.slice(0, -1);
+// A ledger: a header, then tab-separated lines → objects with `columns`; each `required` column
+// must be filled (hanji may be empty: a word with no Hanji; the note may be missing).
+function parseLedger(path, columns, required, text) {
   return text
     .split(/\r?\n/)
     .slice(1)
     .filter((line) => line.trim() !== '')
     .map((line, i) => {
       const cells = line.split('\t').map((cell) => cell.trim());
-      if (required.some((_, at) => !cells[at])) throw new Error(`${path}:${i + 2}: needs ${required.join(', ')}, tab-separated`);
+      if (required.some((name) => !cells[columns.indexOf(name)])) throw new Error(`${path}:${i + 2}: needs ${required.join(', ')}, tab-separated`);
       return Object.fromEntries(columns.map((name, at) => [name, cells[at] ?? '']));
     });
 }
 const FIX_COLUMNS = ['date', 'check', 'hanji', 'wrong', 'right', 'note'];
-export const parseAuditFixes = (text) => parseLedger(FIXES, FIX_COLUMNS, text);
-export const parseKept = (text) => parseLedger(KEPT, ['date', 'check', 'hanji', 'tl', 'note'], text);
+export const parseAuditFixes = (text) => parseLedger(FIXES, FIX_COLUMNS, ['date', 'check', 'wrong', 'right'], text);
+export const parseKept = (text) => parseLedger(KEPT, ['date', 'check', 'hanji', 'tl', 'note'], ['date', 'check', 'tl'], text);
 
 // The keys of readings already judged: kept, or the wrong reading of a fix line.
 export const judgedKeys = async (fixes, kept) =>

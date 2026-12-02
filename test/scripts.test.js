@@ -772,7 +772,8 @@ test('audit: spelling findings, ledgers and the auto plan', async (context) => {
   // a reading judged before (kept, or a fix line's wrong reading) is not listed again
   const fixes = parseAuditFixes('h\n2026-12-02\tspelling\t一百\ttsi̍t-pà\ttsi̍t-pah\t台日\n');
   const kept = parseKept('h\n2026-12-02\tspelling\t夷\tì\t人名\n');
-  assert.throws(() => parseAuditFixes('h\n2026-12-02\tspelling\t一百\ttsi̍t-pà\n'), /fixes.tsv:2: needs date, check, hanji, wrong, right/);
+  assert.throws(() => parseAuditFixes('h\n2026-12-02\tspelling\t一百\ttsi̍t-pà\n'), /fixes.tsv:2: needs date, check, wrong, right/);
+  assert.deepEqual(parseKept('h\n2026-12-02\tspelling\t\tkhām-phû-lián\t外來語\n')[0].hanji, '');
   assert.deepEqual(kept, [{ date: '2026-12-02', check: 'spelling', hanji: '夷', tl: 'ì', note: '人名' }]);
   const again = spellingFindings(rows, evidence, await judgedKeys(fixes, kept));
   assert.deepEqual(again.map((f) => f.row.hanji), ['出來', '媠', '響雷', '水素', '卉', '林濁水']);
