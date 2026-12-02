@@ -106,6 +106,11 @@ TaioanPehoeKichhooGiku, TaioanSitbutMialui, iTaigiHoataiTuichiautian (the same i
 
 How to weigh a hit:
 
+- **The official sources in `official/` are the authority** (教典, 公視台語新詞辭庫, 工藝詞庫, 學科術語;
+  maintainer, 2026-12-02). The older dictionaries can be wrong (digitisation slips, old spellings,
+  the accents of a century ago); they only fill in where the official sources say nothing, and an
+  official reading or 詞目 split always wins over them. Say in 理由 when a verdict rests on an older
+  dictionary alone.
 - Both readings in **one** entry (`KipUnicode` plus `KipUnicodeOthers`) = one word with two readings:
   a checkable reason to 合併.
 - Each reading in its own entry of an older dictionary = both readings exist; it argues against 錯字,
