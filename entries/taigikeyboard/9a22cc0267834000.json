@@ -1,10 +1,11 @@
 {
-  "hanji": "穿予媠媠  等領薪水",
-  "tl": "tshīng hōo sui-sui tán niá sin-suí",
-  "headword": "bb9d474260752e8c",
+  "hanji": "浸燒水",
+  "tl": "tsìm sio-tsuí",
+  "headword": "32dbb93dcb964113",
   "accents": [],
   "tags": [
-    "俗語"
+    "動作",
+    "身軀"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "Ngôo Huī-tshing"
   ]
 }

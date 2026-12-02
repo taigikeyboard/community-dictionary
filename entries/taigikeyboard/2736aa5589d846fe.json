@@ -1,10 +1,11 @@
 {
-  "hanji": "一關過了又一關",
-  "tl": "tsit-kuan kuè-liáu iū tsit-kuan",
-  "headword": "f607d282385f0523",
+  "hanji": "石門水庫",
+  "tl": "tsio̍h-mn̂g tsuí-khòo",
+  "headword": "aee8c93677677491",
   "accents": [],
   "tags": [
-    "俗語"
+    "地號名",
+    "自然"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "匿名"
   ]
 }

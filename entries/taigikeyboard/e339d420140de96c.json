@@ -1,11 +1,10 @@
 {
-  "hanji": "石門水庫",
-  "tl": "tsio̍h-mng tsuí-khòo",
-  "headword": "aee8c93677677491",
+  "hanji": "一句講就袂曉話",
+  "tl": "tsi̍t-kù kóng tō bē-hiáu uē",
+  "headword": "3dec429e648e4110",
   "accents": [],
   "tags": [
-    "地號名",
-    "自然"
+    "俗語"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "Chenwujack Chen"
   ]
 }

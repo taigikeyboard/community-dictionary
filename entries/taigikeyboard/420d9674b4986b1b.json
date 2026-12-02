@@ -1,10 +1,11 @@
 {
-  "hanji": "趨水道",
-  "tl": "tshu-tsuí-to",
-  "headword": "98f85caf51792805",
+  "hanji": "清水煮白米",
+  "tl": "tshing-tsuí tsí pe̍h-bí",
+  "headword": "a97b1296b707e2d8",
   "accents": [],
   "tags": [
-    "𨑨迌"
+    "俗語",
+    "食食"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "Chenwujack Chen"
   ]
 }
