@@ -74,6 +74,22 @@ joined what these rules prove alone; what is left needs judgement):
   syllable with no accent behind it (so̍k / sok). A `typo` line only records the verdict; the fix is § Typo fixes' job.
 - 無確定 when you would be guessing. Say what would settle it (教典 entry, a speaker's word).
 
+## 教典's own tables first (教典原始分類表)
+
+Every comparison with 教典 goes to the raw sheets of `sources/kautian/kautian.ods`, not only to a
+Hanji grep of `official/` (maintainer, 2026-12-02): 詞目 (with its 【文】/【白】/【替】 tags and
+詞目類型), 又唸作, 俗唸作, 合音唸作, 語音差異 (ten accents per 詞目) and 詞彙比較 (each accent's word
+for a 華語 詞目). Check each syllable where the readings differ, aligned by character:
+
+- the wrong syllable is a 語音差異 or 詞彙比較 reading of that character (𩸙仔 tâi-á 新竹偏泉腔,
+  查埔 ta-poo 鹿港/三峽/新竹/臺中) → an accent variant: 合併, never 錯字;
+- it is the 【文】 reading of the character (頭 【文】thiô) → a literary reading: 分開 (文白), never 錯字;
+- the whole reading is in a sheet for that Hanji (儳腰 sām-io, 詞彙比較 臺北偏泉腔) → that reading is
+  attested; cite the sheet and row.
+
+Dump the sheets with `readOdsSheets` (`scripts/import-official.js`) to the scratchpad and search
+them; cite as `教典 語音差異 <詞目id>` or `教典 詞彙比較 <華語詞目id> <腔>`.
+
 ## Older dictionaries as evidence (舊辭典佐證)
 
 Before calling a group 合併, 錯字 or 無確定, check what other dictionaries record instead of guessing
