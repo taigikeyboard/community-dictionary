@@ -584,9 +584,10 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-head > :first-child { min-width: 0; margin-right: auto; }
 .card-actions { display: flex; flex: none; gap: 0.125rem; margin: -0.25rem -0.75rem 0 0; }
 .card-readings { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem 0.75rem; margin: 0; }
-/* a card's Tâi-lô is what sets its readings apart (pēnn-ìnn / pēnn-īnn): text colour, larger, so
-   the tone marks read at a glance; POJ / 方音符號 stay quiet beside it */
-.card-readings .result-tl { color: var(--text); font-size: 1.125rem; font-weight: 600; }
+/* a card's Tâi-lô is what sets its readings apart (pēnn-ìnn / pēnn-īnn): the heading colour, a step
+   under the Hanji (maintainer 2026-12-02), so the tone marks read at a glance; POJ / 方音符號 stay
+   quiet beside it */
+.card-readings .result-tl { color: var(--heading); font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
 .card-readings .poj, .card-readings .tps { color: var(--secondary); font-size: 0.9375rem; }
 /* the audio button right after the Tâi-lô: centred on the line, its negative margins keep the
    line's height and the reading's spacing as they are without it */
