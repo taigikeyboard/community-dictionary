@@ -1,4 +1,4 @@
-import { TAG_BY_NAME } from './tags.js';
+import { TAGS } from './tags.js';
 
 // The interface text in Taiwanese (nan, the default), Japanese and English, and the helpers that
 // word it in the reader's language. DOM-free: scripts/check-hanji.js and the tests import it.
@@ -579,6 +579,7 @@ export const listJoin = (items) => items.join(t('list.separator'));
 export const sentenceJoin = (items) => items.join(t('list.sentences'));
 
 // A site tag's label in the reader's language; contributors' own tags keep their name.
+const TAG_BY_NAME = new Map(TAGS.map((tag) => [tag.name, tag]));
 export const tagLabel = (name) => (current === 'nan' ? name : (TAG_BY_NAME.get(name)?.[current] ?? name));
 
 // A validation issue (lib/entry.js issue codes) as one line for the field it sits under:
