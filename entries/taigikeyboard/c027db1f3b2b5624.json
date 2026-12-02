@@ -1,10 +1,11 @@
 {
-  "hanji": "腹肚",
-  "tl": "put-tóo",
-  "headword": "e86b4d7019044068",
+  "hanji": "膨風",
+  "tl": "phòng-hong",
+  "headword": "42604430d7c1dbf0",
   "accents": [],
   "tags": [
-    "身軀"
+    "性地",
+    "俗語"
   ],
   "place": "",
   "meaning": "",
@@ -17,6 +18,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "Chenwujack Chen"
+    "匿名"
   ]
 }

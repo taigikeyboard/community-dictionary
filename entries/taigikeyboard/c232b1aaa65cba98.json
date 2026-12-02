@@ -1,11 +1,10 @@
 {
-  "hanji": "自由時報",
-  "tl": "Chū-iû Sî-pò",
-  "headword": "b3c6de483f2964de",
+  "hanji": "脂肪",
+  "tl": "tsi-hong",
+  "headword": "881f69ebc4ef4c58",
   "accents": [],
   "tags": [
-    "社會",
-    "讀冊"
+    "身軀"
   ],
   "place": "",
   "meaning": "",
@@ -18,6 +17,6 @@
   "submitted": "2026-11-28",
   "editors": [],
   "itaigi_contributors": [
-    "匿名"
+    "Justin Richard Leung"
   ]
 }
