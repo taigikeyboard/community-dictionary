@@ -158,7 +158,7 @@
 {"key":"25d133cff1b485b2","hanji":"頂幫","tl":"tíng-pang","headword":"4d519c4350c251b2","sources":[{"source":"kautian","id":"8078"}],"accents":[],"tags":["時間"]}
 {"key":"25d4d03623a8d4ad","hanji":"地勢","tl":"tuē-sè","headword":"fd61783a07c9f2b2","sources":[{"source":"kautian","id":"18222"}],"accents":[],"tags":["自然"]}
 {"key":"25dc4988448b0381","hanji":"半陰陽","tl":"puànn-iam-iûnn","headword":"908df5ac22bf6877","sources":[{"source":"kautian","id":"18037"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":[]}
-{"key":"25dd92a82c86b347","hanji":"食甜，著愛憶著鹹。","tl":"Tsia̍h tinn, tio̍h-ài it-tio̍h kiâm.","headword":"57df27acf03d1a05","sources":[{"source":"kautian","id":"29046"}],"accents":[],"tags":[]}
+{"key":"25dd92a82c86b347","hanji":"食甜，著愛憶著鹹。","tl":"Tsia̍h tinn, tio̍h-ài it-tio̍h kiâm.","headword":"57df27acf03d1a05","sources":[{"source":"kautian","id":"29046"}],"accents":[],"tags":["俗語"]}
 {"key":"25de1ae090b2265f","hanji":"貨","tl":"hònn","headword":"dcec1d2bfd9f9a57","sources":[{"source":"kautian","id":"15886"}],"accents":[],"tags":[]}
 {"key":"25dfc12978d81982","hanji":"翕熱","tl":"hip-jua̍h","headword":"ad95a7d037dfab9d","sources":[{"source":"kautian","id":"8924"}],"accents":[],"tags":["自然"]}
 {"key":"25e0ed6499387f6b","hanji":"金線蓮","tl":"kim-suànn-liân","headword":"668651507402a58f","sources":[{"source":"kautian","id":"4640"}],"accents":[],"tags":["病疼","植物"]}
@@ -173,7 +173,7 @@
 {"key":"25eca746e1263656","hanji":"傳統聚落","tl":"thuân-thóng tsū-lo̍h","headword":"d36fc9d81d0d1b71","sources":[{"source":"stti","id":"101944-1"}],"accents":[],"tags":[]}
 {"key":"25eea36653544616","hanji":"芋粿曲","tl":"ōo-kér-khiau","headword":"3bd8939f685954dc","sources":[{"source":"kautian","id":"3489"}],"accents":["三峽偏泉腔"],"tags":["食食"]}
 {"key":"25eec1c16680ac04","hanji":"做肉砧","tl":"tsuè-bah-tiam","headword":"8c059ff4b12e82dc","sources":[{"source":"kautian","id":"20317"}],"accents":[],"tags":[]}
-{"key":"25ef18e7f8a1cb67","hanji":"一時風，駛一時船。","tl":"Tsi̍t-sî hong, sái tsi̍t-sî tsûn.","headword":"53fc7a54d84315cc","sources":[{"source":"kautian","id":"29061"}],"accents":[],"tags":[]}
+{"key":"25ef18e7f8a1cb67","hanji":"一時風，駛一時船。","tl":"Tsi̍t-sî hong, sái tsi̍t-sî tsûn.","headword":"53fc7a54d84315cc","sources":[{"source":"kautian","id":"29061"}],"accents":[],"tags":["俗語"]}
 {"key":"25ef20317a738121","hanji":"冬節圓","tl":"tang-tseh-înn","headword":"42c79d46cf7a48a8","sources":[{"source":"kautian","id":"1572"}],"accents":[],"tags":["食食"]}
 {"key":"25f0c2c3057599e8","hanji":"鼢","tl":"bùn","headword":"3e1be7758897a43e","sources":[{"source":"kautian","id":"17218"}],"accents":[],"tags":[]}
 {"key":"25f2a76318b14d2a","hanji":"做臭人","tl":"tsò-tshàu-lâng","headword":"9f2e6115e73c37ba","sources":[{"source":"kautian","id":"6969"}],"accents":[],"tags":["形容"]}

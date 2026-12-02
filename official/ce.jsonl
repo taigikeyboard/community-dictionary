@@ -15,7 +15,7 @@
 {"key":"ce208f25f6ae9c1e","hanji":"使暗毒","tl":"sái-àm-to̍k","headword":"222476f0a29b6954","sources":[{"source":"kautian","id":"29283"}],"accents":[],"tags":[]}
 {"key":"ce20fb4854ed1ec2","hanji":"購併","tl":"kòo-pìng","headword":"cc76c79943c77cfc","sources":[{"source":"kautian","id":"23347"}],"accents":[],"tags":[]}
 {"key":"ce211057ceec59e8","hanji":"籠鋪仔","tl":"láng-phoo-á","headword":"ba2ad4cd3f7a67d9","sources":[{"source":"kungge","id":"B1018"}],"accents":[],"tags":[]}
-{"key":"ce2126af282ad8cc","hanji":"歹船拄著好港路。","tl":"Pháinn tsûn tú-tio̍h hó káng-lōo.","headword":"4d0ef66f93e9e666","sources":[{"source":"kautian","id":"26958"}],"accents":[],"tags":[]}
+{"key":"ce2126af282ad8cc","hanji":"歹船拄著好港路。","tl":"Pháinn tsûn tú-tio̍h hó káng-lōo.","headword":"4d0ef66f93e9e666","sources":[{"source":"kautian","id":"26958"}],"accents":[],"tags":["俗語"]}
 {"key":"ce21b4a64d28f8a9","hanji":"行動數據","tl":"hîng-tōng sòo-kù","headword":"014021acf8dec0dd","sources":[{"source":"taigitv","id":"1914"}],"accents":[],"tags":["科技"]}
 {"key":"ce224c85bf84ae01","hanji":"滑溜溜","tl":"ku̍t-liu-liu","headword":"1098b9bbd82784d6","sources":[{"source":"kautian","id":"9710"}],"accents":[],"tags":[]}
 {"key":"ce22528cb157ad05","hanji":"潛","tl":"tsiâm","headword":"650c8271815f8f24","sources":[{"source":"kautian","id":"16750"}],"accents":[],"tags":[]}
@@ -91,7 +91,7 @@
 {"key":"cea006af8e4bef24","hanji":"心頭","tl":"sim-thâu","headword":"e1b8b2200b122136","sources":[{"source":"kautian","id":"1165"}],"accents":[],"tags":["心情"]}
 {"key":"cea5c56b470153a1","hanji":"日晷","tl":"ji̍t-kuí","headword":"758dc9a748f9dabe","sources":[{"source":"stti","id":"100340-1"}],"accents":[],"tags":[]}
 {"key":"cea79afeb818e640","hanji":"山線","tl":"suann-suànn","headword":"ca3d991da2994fb1","sources":[{"source":"kautian","id":"516"}],"accents":[],"tags":["交通","地號名"]}
-{"key":"cea7c22e913f721d","hanji":"勇勇馬縛佇將軍柱。","tl":"Ióng-ióng bé pa̍k tī tsiong-kun-thiāu.","headword":"87f094c5c5373448","sources":[{"source":"kautian","id":"27046"}],"accents":[],"tags":[]}
+{"key":"cea7c22e913f721d","hanji":"勇勇馬縛佇將軍柱。","tl":"Ióng-ióng bé pa̍k tī tsiong-kun-thiāu.","headword":"87f094c5c5373448","sources":[{"source":"kautian","id":"27046"}],"accents":[],"tags":["俗語"]}
 {"key":"cea825b9a3c988b0","hanji":"媒人禮","tl":"hm̂-lâng-lé","headword":"7f564ba89f779df8","sources":[{"source":"kautian","id":"8298"}],"accents":[],"tags":["親情","宗教"]}
 {"key":"cea91e38a6229bbf","hanji":"戲院","tl":"hì-īnn","headword":"940d482385d3bfd5","sources":[{"source":"kautian","id":"12165"}],"accents":[],"tags":["厝宅","𨑨迌"]}
 {"key":"ceb03f1163241b65","hanji":"卻","tl":"khiok","headword":"9e06d75f10f93391","sources":[{"source":"kautian","id":"4702"}],"accents":[],"tags":[]}
@@ -113,7 +113,7 @@
 {"key":"cecfb7b4bae70284","hanji":"到期","tl":"kàu-kî","headword":"80a5190de9e6a52d","sources":[{"source":"kautian","id":"3667"}],"accents":[],"tags":["時間"]}
 {"key":"cecfb8128bb98de2","hanji":"贈與","tl":"tsīng-í","headword":"e65447a474cab89e","sources":[{"source":"kautian","id":"22697"}],"accents":[],"tags":[]}
 {"key":"ced16877211a519b","hanji":"房屋","tl":"pâng-ok","headword":"e3221a91e8ed2d58","sources":[{"source":"kautian","id":"4047"}],"accents":[],"tags":["厝宅"]}
-{"key":"ced1e7432037f6c2","hanji":"一丈差九尺。","tl":"Tsi̍t tn̄g tsha káu tshioh.","headword":"704cd8b4268ca1bc","sources":[{"source":"kautian","id":"26851"}],"accents":[],"tags":[]}
+{"key":"ced1e7432037f6c2","hanji":"一丈差九尺。","tl":"Tsi̍t tn̄g tsha káu tshioh.","headword":"704cd8b4268ca1bc","sources":[{"source":"kautian","id":"26851"}],"accents":[],"tags":["俗語"]}
 {"key":"ced3455d93c16375","hanji":"揣空縫","tl":"tshuē-khang-phāng","headword":"a71cc09151f069a9","sources":[{"source":"kautian","id":"29921"}],"accents":[],"tags":["動作"]}
 {"key":"ced5a7747ddfa9f5","hanji":"賊仔剾","tl":"tsha̍t-á-khau","headword":"4c18e7253ce82354","sources":[{"source":"kungge","id":"W2013"}],"accents":[],"tags":["家私"]}
 {"key":"ced7bc9c54e1f745","hanji":"風流","tl":"hong-liû","headword":"8ce3a54193b8c2e4","sources":[{"source":"kautian","id":"5609"}],"accents":[],"tags":["親情","性地"]}

@@ -36,7 +36,7 @@
 {"key":"d03608f876c7b030","hanji":"六家","tl":"La̍k-ka","headword":"e004fb5f97df961d","sources":[{"source":"kautian","id":"28089"}],"accents":[],"tags":["地號名"]}
 {"key":"d036c0b85a4b191b","hanji":"目","tl":"bo̍k","headword":"7330f7727ea99bd7","sources":[{"source":"kautian","id":"1855"}],"accents":[],"tags":["身軀","動物"]}
 {"key":"d037add516ac3916","hanji":"監視器","tl":"kàm-sī-khì","headword":"79666a6f0b6a7ee8","sources":[{"source":"taigitv","id":"111"}],"accents":[],"tags":["社會","科技"]}
-{"key":"d039d94b3e977391","hanji":"一暝全頭路，天光無半步。","tl":"Tsi̍t mê tsuân thâu-lōo, thinn-kng bô-puànn-pōo.","headword":"b0422679011b43f8","sources":[{"source":"kautian","id":"26876"}],"accents":[],"tags":[]}
+{"key":"d039d94b3e977391","hanji":"一暝全頭路，天光無半步。","tl":"Tsi̍t mê tsuân thâu-lōo, thinn-kng bô-puànn-pōo.","headword":"b0422679011b43f8","sources":[{"source":"kautian","id":"26876"}],"accents":[],"tags":["俗語"]}
 {"key":"d03a1aa822fdd79b","hanji":"記錄","tl":"kì-lo̍k","headword":"462cea18d8e0687f","sources":[{"source":"kautian","id":"22468"}],"accents":[],"tags":[]}
 {"key":"d03e0064e8dfebab","hanji":"淮","tl":"huâi","headword":"ce8820a97d4fa5a7","sources":[{"source":"kautian","id":"15795"}],"accents":[],"tags":[]}
 {"key":"d03fe5dd689656f8","hanji":"牆圍","tl":"tshiûnn-uî","headword":"b1a3d249382250d6","sources":[{"source":"kautian","id":"12217"}],"accents":[],"tags":["厝宅"]}
@@ -61,7 +61,7 @@
 {"key":"d0622ed7af85dc09","hanji":"收集","tl":"siu-tsi̍p","headword":"172595fbeb42946f","sources":[{"source":"kautian","id":"2535"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"d0640c5a28b0c613","hanji":"覆","tl":"phak","headword":"af024ae5ca9eb706","sources":[{"source":"kautian","id":"12597"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔"],"tags":["動作"]}
 {"key":"d064c017af1a1d19","hanji":"媽媽","tl":"má-mah","headword":"a9c5f4ab3d6125f2","sources":[{"source":"kautian","id":"9416"}],"accents":["新竹偏泉腔","臺中偏漳腔"],"tags":["親情"]}
-{"key":"d06bfe0e891e4d8f","hanji":"靠山山會崩，靠水水會焦。","tl":"Khò suann suann ē pang, khò tsuí tsuí ē ta.","headword":"432faf6df1dcf1df","sources":[{"source":"kautian","id":"27197"}],"accents":[],"tags":[]}
+{"key":"d06bfe0e891e4d8f","hanji":"靠山山會崩，靠水水會焦。","tl":"Khò suann suann ē pang, khò tsuí tsuí ē ta.","headword":"432faf6df1dcf1df","sources":[{"source":"kautian","id":"27197"}],"accents":[],"tags":["俗語"]}
 {"key":"d06cb83f614b9d29","hanji":"尾溜","tl":"bé-liu","headword":"8a8f5e96a4ab0ec6","sources":[{"source":"kautian","id":"3115"}],"accents":[],"tags":["身軀","動物","形容"]}
 {"key":"d06ebcf5a1ce846f","hanji":"紛擾","tl":"hun-jiáu","headword":"fb35a426d5f4c14b","sources":[{"source":"kautian","id":"24823"}],"accents":[],"tags":[]}
 {"key":"d070006f99c7ac1a","hanji":"大鯊","tl":"tuā-sua","headword":"344c80246e6c9653","sources":[{"source":"kautian","id":"17852"}],"accents":[],"tags":[]}
@@ -92,7 +92,7 @@
 {"key":"d097aacc3ce687ca","hanji":"聘請","tl":"phìng-tshiánn","headword":"e11d70d9951794c7","sources":[{"source":"kautian","id":"9962"}],"accents":[],"tags":[]}
 {"key":"d0995534edc9b6dc","hanji":"組別","tl":"tsoo-pia̍t","headword":"56ad9f49854422fe","sources":[{"source":"kautian","id":"26449"}],"accents":[],"tags":[]}
 {"key":"d09abc1972111a3b","hanji":"慧","tl":"huī","headword":"f52f2de94c0dee32","sources":[{"source":"kautian","id":"16698"}],"accents":[],"tags":[]}
-{"key":"d09b273eff1a1b57","hanji":"鋪面蟶，浸水蚵。","tl":"Phoo-bīn than, tsìm-tsuí ô.","headword":"aabd06e436d26186","sources":[{"source":"kautian","id":"27196"}],"accents":[],"tags":[]}
+{"key":"d09b273eff1a1b57","hanji":"鋪面蟶，浸水蚵。","tl":"Phoo-bīn than, tsìm-tsuí ô.","headword":"aabd06e436d26186","sources":[{"source":"kautian","id":"27196"}],"accents":[],"tags":["俗語"]}
 {"key":"d09bc0fa2ec33351","hanji":"山脈","tl":"suann-me̍h","headword":"dec6b3cb5e9721c0","sources":[{"source":"kautian","id":"25998"},{"source":"stti","id":"100164-1"}],"accents":[],"tags":["自然"]}
 {"key":"d09c6dd626da907c","hanji":"𩸙魚","tl":"tāi-hû","headword":"c9920f60d9ea3c4a","sources":[{"source":"kautian","id":"17717"}],"accents":["臺北偏泉腔","馬公偏泉腔"],"tags":[]}
 {"key":"d09d27a2f36e8877","hanji":"鳥松區","tl":"Tsiáu-tshîng-khu","headword":"1a2ba9227bf8822b","sources":[{"source":"kautian","id":"21133"}],"accents":[],"tags":["地號名"]}

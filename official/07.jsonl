@@ -14,7 +14,7 @@
 {"key":"071547de9c915970","hanji":"永樂","tl":"Íng-lo̍k","headword":"108e84269e19ed6d","sources":[{"source":"kautian","id":"20779"}],"accents":[],"tags":["地號名"]}
 {"key":"0715f1bec567324d","hanji":"同行","tl":"tông-hâng","headword":"51eb060909968b41","sources":[{"source":"kautian","id":"23870"}],"accents":[],"tags":["親情"]}
 {"key":"071617c103952c1f","hanji":"候脈","tl":"hāu-me̍h","headword":"22a308bb45a65b44","sources":[{"source":"kautian","id":"5750"}],"accents":["高雄混合腔","馬公偏泉腔"],"tags":["病疼"]}
-{"key":"0717e2fe38581e1c","hanji":"一人煩惱一樣，無人煩惱親像。","tl":"Tsi̍t lâng huân-ló tsi̍t iūnn, bô lâng huân-ló tshin-tshiūnn.","headword":"a486e2b05b9c2fd8","sources":[{"source":"kautian","id":"26850"}],"accents":[],"tags":[]}
+{"key":"0717e2fe38581e1c","hanji":"一人煩惱一樣，無人煩惱親像。","tl":"Tsi̍t lâng huân-ló tsi̍t iūnn, bô lâng huân-ló tshin-tshiūnn.","headword":"a486e2b05b9c2fd8","sources":[{"source":"kautian","id":"26850"}],"accents":[],"tags":["俗語"]}
 {"key":"0718d407fa550a88","hanji":"黜仔","tl":"thuh-á","headword":"66edc499ba1ced02","sources":[{"source":"kautian","id":"12457"}],"accents":["新竹偏泉腔"],"tags":["家私"]}
 {"key":"071919f5e8fb188e","hanji":"全","tl":"tsn̂g","headword":"b74fe47d4e920280","sources":[{"source":"kautian","id":"14747"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":[]}
 {"key":"071c1bbfe1e3eeca","hanji":"公權","tl":"kong-khuân","headword":"e54d8602b100cbd1","sources":[{"source":"kautian","id":"28733"}],"accents":[],"tags":["社會"]}
@@ -59,7 +59,7 @@
 {"key":"074c075c02dc1c2d","hanji":"厝邊兜","tl":"tshù-pinn-tau","headword":"6545e39a42ed3890","sources":[{"source":"kautian","id":"13697"}],"accents":[],"tags":[]}
 {"key":"074e06c43650ed9e","hanji":"放生","tl":"pàng-sinn","headword":"8e7387b5425526bd","sources":[{"source":"kautian","id":"28672"}],"accents":[],"tags":["動作"]}
 {"key":"0753ec819229ae74","hanji":"微波爐","tl":"bî-pho-lôo","headword":"e429332c61a921db","sources":[{"source":"kautian","id":"26828"},{"source":"taigitv","id":"817"}],"accents":[],"tags":["食食","家私"]}
-{"key":"075440e522fb420b","hanji":"食甜食鹹，臭跤鼻臁。","tl":"Tsia̍h tinn tsia̍h kiâm, tshàu kha-phīnn-liâm.","headword":"247a6fe7f39f3a40","sources":[{"source":"kautian","id":"27069"}],"accents":[],"tags":[]}
+{"key":"075440e522fb420b","hanji":"食甜食鹹，臭跤鼻臁。","tl":"Tsia̍h tinn tsia̍h kiâm, tshàu kha-phīnn-liâm.","headword":"247a6fe7f39f3a40","sources":[{"source":"kautian","id":"27069"}],"accents":[],"tags":["俗語"]}
 {"key":"0755993595b65c10","hanji":"變天","tl":"piàn-thian","headword":"6c51b2959c4d04e8","sources":[{"source":"kautian","id":"29884"}],"accents":[],"tags":["社會"]}
 {"key":"0757ca963e5b89a0","hanji":"猶未","tl":"iá-buē","headword":"ea848afdd4174974","sources":[{"source":"kautian","id":"8596"}],"accents":[],"tags":[]}
 {"key":"0758361962f795d2","hanji":"報頭","tl":"pò-thâu","headword":"5750dcf58a29871d","sources":[{"source":"kautian","id":"8280"}],"accents":[],"tags":["自然"]}

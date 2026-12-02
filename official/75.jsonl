@@ -41,7 +41,7 @@
 {"key":"753f6f320c2f24aa","hanji":"崇德","tl":"Tsông-tik","headword":"13e55eb5e00322c1","sources":[{"source":"kautian","id":"20786"}],"accents":[],"tags":["地號名"]}
 {"key":"753f7943262a2847","hanji":"OK球","tl":"OK-kiû","headword":"80bf39fd9b44e95e","sources":[{"source":"taigitv","id":"2144"}],"accents":[],"tags":["運動"]}
 {"key":"7540de3f3751797d","hanji":"戽水","tl":"hòo-tsuí","headword":"dab7bf66e6715121","sources":[{"source":"kautian","id":"3894"}],"accents":[],"tags":["頭路"]}
-{"key":"754171b63b47268e","hanji":"盡人事，順天意。","tl":"Tsīn jîn-sū, sūn thinn-ì.","headword":"7f54d9c42329d358","sources":[{"source":"kautian","id":"27185"}],"accents":[],"tags":[]}
+{"key":"754171b63b47268e","hanji":"盡人事，順天意。","tl":"Tsīn jîn-sū, sūn thinn-ì.","headword":"7f54d9c42329d358","sources":[{"source":"kautian","id":"27185"}],"accents":[],"tags":["俗語"]}
 {"key":"754182dd6fd9ed4f","hanji":"裁示","tl":"tshâi-sī","headword":"21c7a43d19465a07","sources":[{"source":"kautian","id":"26507"}],"accents":[],"tags":["社會"]}
 {"key":"754477a63e843ad4","hanji":"開放","tl":"khai-hòng","headword":"af7bd30336fd1f78","sources":[{"source":"kautian","id":"9173"}],"accents":[],"tags":["動作"]}
 {"key":"75483e250b8ebb05","hanji":"獵物","tl":"la̍h-bu̍t","headword":"aee800969bb89634","sources":[{"source":"kautian","id":"30040"}],"accents":[],"tags":["動物"]}
@@ -59,7 +59,7 @@
 {"key":"755a252ce13d6e9f","hanji":"壓縮檔","tl":"ap-sok-tóng","headword":"4e3b83d7f904ff66","sources":[{"source":"taigitv","id":"1782"}],"accents":[],"tags":["科技"]}
 {"key":"755a94d7e11d8460","hanji":"魚鰾","tl":"hû-piō","headword":"6dc297f69e2fc4a4","sources":[{"source":"kautian","id":"8146"}],"accents":[],"tags":["動物"]}
 {"key":"755bd7fd1b392d4c","hanji":"金廣福公館","tl":"Kim-Kóng-Hok Kong-kuán","headword":"7135753bf232299e","sources":[{"source":"stti","id":"101096-1"}],"accents":[],"tags":[]}
-{"key":"75646560eeb31f17","hanji":"某大姊，坐金交椅。","tl":"Bóo-tuā-tsí, tsē kim kau-í.","headword":"9256ead8aa047443","sources":[{"source":"kautian","id":"27053"}],"accents":[],"tags":[]}
+{"key":"75646560eeb31f17","hanji":"某大姊，坐金交椅。","tl":"Bóo-tuā-tsí, tsē kim kau-í.","headword":"9256ead8aa047443","sources":[{"source":"kautian","id":"27053"}],"accents":[],"tags":["俗語"]}
 {"key":"7566ae0c57b76e68","hanji":"運行","tl":"ūn-hîng","headword":"c952e9d7fe3457dd","sources":[{"source":"kautian","id":"23257"}],"accents":[],"tags":["交通"]}
 {"key":"7566ddf6b038a4aa","hanji":"靠傷","tl":"khò-siong","headword":"207f4ff2bb6753e6","sources":[{"source":"kautian","id":"14472"}],"accents":[],"tags":["動作"]}
 {"key":"7567d0608f7fd123","hanji":"挈批的","tl":"khe̍h-phue--ê","headword":"deb066adae0c73df","sources":[{"source":"kautian","id":"18757"}],"accents":[],"tags":[]}
@@ -166,6 +166,6 @@
 {"key":"75f721f46c2d5134","hanji":"圈仔","tl":"khian-á","headword":"ca60d6a18f9dea9c","sources":[{"source":"kautian","id":"7583"}],"accents":[],"tags":["食食"]}
 {"key":"75f9ce9b472d75ee","hanji":"瀾","tl":"nuā","headword":"b2c08ddab2fecc42","sources":[{"source":"kautian","id":"12968"}],"accents":["臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["食食"]}
 {"key":"75fbbb7ea408a48a","hanji":"多位小數","tl":"to uī sió-sòo","headword":"33390fc53c71b46b","sources":[{"source":"stti","id":"100697-1"}],"accents":[],"tags":[]}
-{"key":"75fbf41dd95846db","hanji":"氣死驗無傷。","tl":"Khì-sí giām bô siong.","headword":"c19c16ef6118966b","sources":[{"source":"kautian","id":"27088"}],"accents":[],"tags":[]}
+{"key":"75fbf41dd95846db","hanji":"氣死驗無傷。","tl":"Khì-sí giām bô siong.","headword":"c19c16ef6118966b","sources":[{"source":"kautian","id":"27088"}],"accents":[],"tags":["俗語"]}
 {"key":"75fd4fcfe5c82539","hanji":"心電圖","tl":"sim-tiān-tôo","headword":"1c2ee30ea09d63c1","sources":[{"source":"kautian","id":"28845"}],"accents":[],"tags":["病疼"]}
 {"key":"75fd531fbd09fff6","hanji":"熟皮","tl":"si̍k-phuê","headword":"dc655d930fb02c48","sources":[{"source":"kungge","id":"L3002"}],"accents":[],"tags":[]}

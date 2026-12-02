@@ -59,7 +59,7 @@
 {"key":"dc5ff5c5201b3bc4","hanji":"一个錢，一點血。","tl":"Tsi̍t ê tsînn, tsi̍t tiám hueh.","headword":"aa21f949210becb2","sources":[{"source":"kautian","id":"27835"}],"accents":[],"tags":[]}
 {"key":"dc617c5d76f5b78a","hanji":"掠外","tl":"lia̍h-guā","headword":"ff84f8920fa2e64b","sources":[{"source":"kautian","id":"29792"}],"accents":[],"tags":["動作"]}
 {"key":"dc61de8e496fcd9e","hanji":"趨","tl":"tshu","headword":"799c8bafa237fd3f","sources":[{"source":"kautian","id":"12371"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔"],"tags":[]}
-{"key":"dc636c9e6705b425","hanji":"徛懸山，看馬相踢。","tl":"Khiā kuân suann, khuànn bé sio-that.","headword":"56235dcc5478e00d","sources":[{"source":"kautian","id":"27126"}],"accents":[],"tags":[]}
+{"key":"dc636c9e6705b425","hanji":"徛懸山，看馬相踢。","tl":"Khiā kuân suann, khuànn bé sio-that.","headword":"56235dcc5478e00d","sources":[{"source":"kautian","id":"27126"}],"accents":[],"tags":["俗語"]}
 {"key":"dc649ab102301698","hanji":"快速道路","tl":"khuài-sok tō-lōo","headword":"f28de7ba2997a9af","sources":[{"source":"stti","id":"100847-1"}],"accents":[],"tags":[]}
 {"key":"dc67a9d7cd29d6de","hanji":"苑裡","tl":"Uán-lí","headword":"9c18f912ab6408f1","sources":[{"source":"kautian","id":"20715"}],"accents":[],"tags":["地號名"]}
 {"key":"dc67f31b62bb8ce8","hanji":"烏影","tl":"oo-iánn","headword":"b78c6026dcfdf51e","sources":[{"source":"kautian","id":"6310"}],"accents":[],"tags":[]}
@@ -129,7 +129,7 @@
 {"key":"dcc3e85eef93cd4a","hanji":"奔走","tl":"phun-tsáu","headword":"25983cbd759f085b","sources":[{"source":"kautian","id":"25616"}],"accents":[],"tags":["性地"]}
 {"key":"dcc56de86e9690df","hanji":"細位","tl":"suè-uī","headword":"dd4b81228611b5fe","sources":[{"source":"kautian","id":"7742"}],"accents":[],"tags":["人物"]}
 {"key":"dccdadd487fa2eb9","hanji":"表兄弟","tl":"piáu-hiann-tī","headword":"c2ba0959b4b1df49","sources":[{"source":"kautian","id":"4521"}],"accents":["臺北偏泉腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["親情"]}
-{"key":"dccf5b6e89c6a631","hanji":"人牽毋行，鬼牽溜溜行。","tl":"Lâng khan m̄ kiânn, kuí khan liù-liù-kiânn.","headword":"156c7ab20c439ee2","sources":[{"source":"kautian","id":"26895"}],"accents":[],"tags":[]}
+{"key":"dccf5b6e89c6a631","hanji":"人牽毋行，鬼牽溜溜行。","tl":"Lâng khan m̄ kiânn, kuí khan liù-liù-kiânn.","headword":"156c7ab20c439ee2","sources":[{"source":"kautian","id":"26895"}],"accents":[],"tags":["俗語"]}
 {"key":"dcd0c0127bb120fd","hanji":"埃","tl":"ia","headword":"a5ba3cdce3f276c2","sources":[{"source":"kautian","id":"15438"}],"accents":[],"tags":[]}
 {"key":"dcd181057826aaa9","hanji":"軟","tl":"luán","headword":"e3a5357043877ce5","sources":[{"source":"kautian","id":"15891"}],"accents":[],"tags":[]}
 {"key":"dcd1a2bb791c6340","hanji":"溶","tl":"iông","headword":"f4577bf0e5c70860","sources":[{"source":"kautian","id":"16293"}],"accents":[],"tags":[]}

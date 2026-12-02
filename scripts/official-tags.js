@@ -4,7 +4,7 @@ import { TAG_NAMES } from '../site/tags.js';
 // (scripts/import-official.js, maintainer 2026-12-01). 教典's 分類 map is the one iTaigi's words were
 // tagged with (the since-deleted scripts/classify-itaigi.js, 86735cf7; this copy adds 林業鐵路
 // stations); 台語新詞辭庫's tags are mapped here by hand.
-// Categories left out say nothing about meaning (泛稱, 相關用語, 副詞, stroke counts, 生活, …), or
+// Categories left out say nothing about meaning (泛稱, 相關用語, 副詞, 百家姓 stroke counts, 生活, …), or
 // group words by topic, not meaning (台語新詞's countries hold 拜登 and 漢堡, 流行語 社畜, 生物 木棉花).
 
 const KAUTIAN_CATEGORY_TAGS = {
@@ -37,6 +37,9 @@ const KAUTIAN_CATEGORY_TAGS = {
 };
 // station-name categories (捷運 / 臺鐵 lines) and county names are place names too
 const isPlaceCategory = (category) => /捷運|輕軌|幹線|支線|南迴線|林業鐵路|[縣市]$/.test(category);
+// the 附錄 俗諺 are indexed by the first character's strokes (首字一畫 … 首字其他筆畫, maintainer
+// 2026-12-02); the 百家姓 use bare stroke counts (二畫 …) and get no tag
+const isSayingCategory = (category) => category.startsWith('首字');
 
 const TAIGITV_GROUPS = {
   運動: [
@@ -90,7 +93,7 @@ export const inTagOrder = (tags) => TAG_NAMES.filter((name) => tags.includes(nam
 // 教典 詞目's 分類 cell ("a,b") → site tags.
 export function kautianTags(cell) {
   const categories = cell.split(/[,，]/).map((c) => c.trim()).filter(Boolean);
-  return inTagOrder(categories.map((c) => KAUTIAN_CATEGORY_TAGS[c] ?? (isPlaceCategory(c) ? '地號名' : null)));
+  return inTagOrder(categories.map((c) => KAUTIAN_CATEGORY_TAGS[c] ?? (isPlaceCategory(c) ? '地號名' : isSayingCategory(c) ? '俗語' : null)));
 }
 
 // 台語新詞辭庫 word's tags [{ id, title }] → site tags.

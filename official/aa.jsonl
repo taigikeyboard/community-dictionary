@@ -17,7 +17,7 @@
 {"key":"aa110b3c9512d63b","hanji":"刻字","tl":"khik-lī","headword":"2b896e629d6eca96","sources":[{"source":"kautian","id":"30197"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"aa1912acb89deb71","hanji":"訊息","tl":"sìn-sit","headword":"d10091532c8114ef","sources":[{"source":"kautian","id":"22207"},{"source":"stti","id":"104017-1"}],"accents":[],"tags":["科技"]}
 {"key":"aa1fb29a1097526e","hanji":"鼠麴粿","tl":"tshír-khak-kér","headword":"dbe76fbf4b86c34f","sources":[{"source":"kautian","id":"10371"}],"accents":["鹿港偏泉腔","三峽偏泉腔","新竹偏泉腔"],"tags":["食食"]}
-{"key":"aa207e3f87a5125d","hanji":"無日毋知晝，無鬚毋知老。","tl":"Bô ji̍t m̄ tsai tàu, bô tshiu m̄ tsai lāu.","headword":"e7c2b0aacc5cfdb0","sources":[{"source":"kautian","id":"27137"}],"accents":[],"tags":[]}
+{"key":"aa207e3f87a5125d","hanji":"無日毋知晝，無鬚毋知老。","tl":"Bô ji̍t m̄ tsai tàu, bô tshiu m̄ tsai lāu.","headword":"e7c2b0aacc5cfdb0","sources":[{"source":"kautian","id":"27137"}],"accents":[],"tags":["俗語"]}
 {"key":"aa28f92ecc161232","hanji":"未到","tl":"bē kàu","headword":"894dc904208479f1","sources":[{"source":"kautian","id":"20337"}],"accents":[],"tags":[]}
 {"key":"aa29c94dee905cd8","hanji":"留話","tl":"lâu-uē","headword":"ed8ff307beed61dc","sources":[{"source":"taigitv","id":"483"}],"accents":[],"tags":["科技"]}
 {"key":"aa2bc51e04a36b43","hanji":"膀胱","tl":"phông-kong","headword":"d6f9f91c409aa65a","sources":[{"source":"kautian","id":"10768"},{"source":"stti","id":"104730-1"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","馬公偏泉腔","臺中偏漳腔"],"tags":["身軀"]}
@@ -82,7 +82,7 @@
 {"key":"aa846a6a20c343d0","hanji":"啞口","tl":"énn-káu","headword":"247463b1c4b29b1b","sources":[{"source":"kautian","id":"7027"}],"accents":["臺南混合腔"],"tags":["病疼","動物"]}
 {"key":"aa854bfb8a99795d","hanji":"舞蹈家","tl":"bú-tō-ka","headword":"3d07b013460f6539","sources":[{"source":"kautian","id":"29965"}],"accents":[],"tags":["親情","𨑨迌"]}
 {"key":"aa859a339407627b","hanji":"山頂","tl":"suann-tíng","headword":"0434fbd7a740be6e","sources":[{"source":"kautian","id":"438"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["自然"]}
-{"key":"aa8740b061b12576","hanji":"大細目，懸低耳。","tl":"Tuā-sè-ba̍k, kuân-kē-hīnn.","headword":"3d7901c0ca015e2b","sources":[{"source":"kautian","id":"26935"}],"accents":[],"tags":[]}
+{"key":"aa8740b061b12576","hanji":"大細目，懸低耳。","tl":"Tuā-sè-ba̍k, kuân-kē-hīnn.","headword":"3d7901c0ca015e2b","sources":[{"source":"kautian","id":"26935"}],"accents":[],"tags":["俗語"]}
 {"key":"aa8a50041775408e","hanji":"罐仔","tl":"kuàn-á","headword":"63b167b8fb91d767","sources":[{"source":"kautian","id":"13335"}],"accents":[],"tags":["家私"]}
 {"key":"aa8d7c78ff28d070","hanji":"運轉手","tl":"ūn-tsuán-tshiú","headword":"f44a6eeb286dc15b","sources":[{"source":"kautian","id":"10243"}],"accents":[],"tags":["頭路"]}
 {"key":"aa8d81f0fac3a7cc","hanji":"狄","tl":"Ti̍k","headword":"a543aec3d24ca885","sources":[{"source":"kautian","id":"21873"}],"accents":[],"tags":[]}

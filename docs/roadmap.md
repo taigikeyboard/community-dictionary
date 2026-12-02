@@ -770,6 +770,15 @@ syllable-level "/" cells split; 18 cells listing two synonyms split by ；become
 hallmark stamp in 工藝詞庫). Priority kautian > taigitv > stti > kungge. Card bylines skip a source a
 cached older page does not know.
 
+Tag review against 教典 (maintainer 2026-12-02, 「根據教典的標籤分類,review現有詞彙的標籤」,
+recommended options taken): the 附錄 俗諺 (分類 首字一畫 … 首字其他筆畫) now map to 俗語, 470 official
+lines; the 百家姓 (bare stroke counts) stay untagged. 俗語 means 俗諺 and fixed 熟語 (four-character
+idioms, figurative phrases), not ordinary words. Community files compared with the 教典 line of their
+reading or headword: 2,211 of 2,341 agree; 80 iTaigi files corrected by a confirmed list (63 ordinary
+words lose 俗語, 17 take 教典's category, as 被 → 家私, 欱 → 食食); 40 are left with no tag. A tag the
+教典 line has and the file lacks needs no fix (`rowTags` shows both). The 15,392 iTaigi files with no
+教典 reading keep their Claude-assigned tags; a full review was not taken up.
+
 ## Two submission forms — 腔口差 and 新詞 (planned 2026-12-02)
 
 Maintainer ask 2026-12-02: two forms, one for 腔口差 (the same word, its readings in different

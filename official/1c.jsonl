@@ -8,7 +8,7 @@
 {"key":"1c0ccf1a5adcf6bd","hanji":"僭權","tl":"tsiàm-kuân","headword":"8d90a2b3888b53e3","sources":[{"source":"kautian","id":"27570"}],"accents":[],"tags":["動作"]}
 {"key":"1c138b6f35b9e60d","hanji":"齒粉","tl":"khí-hún","headword":"032b589e854e285f","sources":[{"source":"kautian","id":"11582"}],"accents":[],"tags":["病疼","家私"]}
 {"key":"1c146b44a9f99eea","hanji":"奶齒","tl":"lin-khí","headword":"faef4a7d687c954f","sources":[{"source":"kautian","id":"27300"},{"source":"stti","id":"100915-2"}],"accents":[],"tags":["身軀"]}
-{"key":"1c15c18ff51d0d76","hanji":"甘願做牛，毋驚無犁通拖。","tl":"Kam-guān tsuè gû, m̄ kiann bô luê thang thua.","headword":"f55e72ebf6bdebf6","sources":[{"source":"kautian","id":"26973"}],"accents":[],"tags":[]}
+{"key":"1c15c18ff51d0d76","hanji":"甘願做牛，毋驚無犁通拖。","tl":"Kam-guān tsuè gû, m̄ kiann bô luê thang thua.","headword":"f55e72ebf6bdebf6","sources":[{"source":"kautian","id":"26973"}],"accents":[],"tags":["俗語"]}
 {"key":"1c15ecad16492f4d","hanji":"歡迎","tl":"huan-gîng","headword":"d9762c3922380239","sources":[{"source":"kautian","id":"13201"},{"source":"stti","id":"102648-1"}],"accents":[],"tags":[]}
 {"key":"1c17d6cc0124b1d5","hanji":"齷","tl":"ak","headword":"3f71fe3f12d5457e","sources":[{"source":"kautian","id":"17547"}],"accents":[],"tags":[]}
 {"key":"1c187ebb0f9a856b","hanji":"沃雨","tl":"ak-hōo","headword":"92dedab76d1521ee","sources":[{"source":"kautian","id":"3306"}],"accents":[],"tags":["動作"]}
@@ -130,7 +130,7 @@
 {"key":"1cb64c35cf728941","hanji":"書","tl":"tsu","headword":"9651976ce609ad50","sources":[{"source":"kautian","id":"6077"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"1cb7b7cae061760c","hanji":"長","tl":"tióng","headword":"d8b9d13f8dd26ac0","sources":[{"source":"kautian","id":"4491"}],"accents":[],"tags":["形容"]}
 {"key":"1cb8ee01ba7f09d4","hanji":"烏龍茶","tl":"oo-liông-tê","headword":"75ad113953d46f2e","sources":[{"source":"kautian","id":"6326"}],"accents":[],"tags":["食食"]}
-{"key":"1cb9d6902eabaa6e","hanji":"目睭看佇粿，跤踏著火。","tl":"Ba̍k-tsiu khuànn tī kué, kha ta̍h-tio̍h hué.","headword":"bb41fd1d08c1f349","sources":[{"source":"kautian","id":"26985"}],"accents":[],"tags":[]}
+{"key":"1cb9d6902eabaa6e","hanji":"目睭看佇粿，跤踏著火。","tl":"Ba̍k-tsiu khuànn tī kué, kha ta̍h-tio̍h hué.","headword":"bb41fd1d08c1f349","sources":[{"source":"kautian","id":"26985"}],"accents":[],"tags":["俗語"]}
 {"key":"1cbab62acba3d9bb","hanji":"不織布","tl":"put-tsit-pòo","headword":"d98e7f99d7709683","sources":[{"source":"taigitv","id":"1641"}],"accents":[],"tags":["病疼"]}
 {"key":"1cbbe339640a1189","hanji":"洋","tl":"iônn","headword":"d5141182658309f2","sources":[{"source":"kautian","id":"5125"}],"accents":["臺南混合腔"],"tags":["自然","社會"]}
 {"key":"1cbcedb8c2b8df57","hanji":"異國文化","tl":"ī-kok bûn-huà","headword":"572212784969b511","sources":[{"source":"stti","id":"104227-1"}],"accents":[],"tags":[]}

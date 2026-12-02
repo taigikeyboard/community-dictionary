@@ -54,7 +54,7 @@
 {"key":"044b953836d019c1","hanji":"銀角仔","tl":"gûn-kak-á","headword":"8c6c8c9632de9720","sources":[{"source":"kautian","id":"10880"}],"accents":["臺北偏泉腔"],"tags":["生理"]}
 {"key":"044d1ed90d82c076","hanji":"鐵骨仔生","tl":"thih-kut-á-sinn","headword":"bdbc2baa94a2d10f","sources":[{"source":"kautian","id":"13150"}],"accents":[],"tags":["身軀"]}
 {"key":"044d7897a623544f","hanji":"蜢","tl":"meh","headword":"44af06ba7da98add","sources":[{"source":"kautian","id":"16616"}],"accents":[],"tags":[]}
-{"key":"044e3c8f257b6f69","hanji":"大人愛趁錢，囡仔愛過年。","tl":"Tuā-lâng ài thàn-tsînn, gín-á ài kuè-nî.","headword":"cec114f84fe08b36","sources":[{"source":"kautian","id":"26927"}],"accents":[],"tags":[]}
+{"key":"044e3c8f257b6f69","hanji":"大人愛趁錢，囡仔愛過年。","tl":"Tuā-lâng ài thàn-tsînn, gín-á ài kuè-nî.","headword":"cec114f84fe08b36","sources":[{"source":"kautian","id":"26927"}],"accents":[],"tags":["俗語"]}
 {"key":"0450993c595e049c","hanji":"回教","tl":"Huê-kàu","headword":"6f39adefaf6d41aa","sources":[{"source":"kautian","id":"26112"}],"accents":[],"tags":["宗教"]}
 {"key":"0451c2865c1f6c55","hanji":"直排輪","tl":"ti̍t-pâi-lûn","headword":"4a37bd0d87517b8e","sources":[{"source":"stti","id":"103636-1"}],"accents":[],"tags":[]}
 {"key":"0451c8860660fdc7","hanji":"秋田狗","tl":"Tshiu-tiân-káu","headword":"784b01637e59244e","sources":[{"source":"taigitv","id":"1970"}],"accents":[],"tags":["動物"]}
@@ -86,7 +86,7 @@
 {"key":"04714f760c3416b1","hanji":"仿仔","tl":"hóng-á","headword":"6b287c47bd7ff34e","sources":[{"source":"kautian","id":"18138"}],"accents":[],"tags":["家私","動物"]}
 {"key":"0475216900e1b5bb","hanji":"國校","tl":"sió-o̍h","headword":"1a47bed9e1a1a6bd","sources":[{"source":"stti","id":"100159-2"}],"accents":[],"tags":[]}
 {"key":"04756f1a9a6cbbcd","hanji":"耽誤","tl":"tam-gōo","headword":"d76b1603cd596c27","sources":[{"source":"kautian","id":"18830"}],"accents":[],"tags":["動作"]}
-{"key":"0475d9cd9a5560f2","hanji":"食著藥，青草一葉；食毋著藥，人參一石。","tl":"Tsia̍h tio̍h io̍h, tshenn-tsháu tsi̍t hio̍h; tsia̍h m̄-tio̍h io̍h, jîn-sim tsi̍t tsio̍h.","headword":"c7766b4beff78b6c","sources":[{"source":"kautian","id":"27072"}],"accents":[],"tags":[]}
+{"key":"0475d9cd9a5560f2","hanji":"食著藥，青草一葉；食毋著藥，人參一石。","tl":"Tsia̍h tio̍h io̍h, tshenn-tsháu tsi̍t hio̍h; tsia̍h m̄-tio̍h io̍h, jîn-sim tsi̍t tsio̍h.","headword":"c7766b4beff78b6c","sources":[{"source":"kautian","id":"27072"}],"accents":[],"tags":["俗語"]}
 {"key":"0477c3d87e398c15","hanji":"觀望","tl":"kuan-bōng","headword":"fb3ca09060dffcfe","sources":[{"source":"kautian","id":"24663"}],"accents":[],"tags":["心情"]}
 {"key":"0478082475d05009","hanji":"地域","tl":"tē-i̍k","headword":"7b594374030ba4c8","sources":[{"source":"kautian","id":"28878"}],"accents":[],"tags":[]}
 {"key":"04790cf76ba614cd","hanji":"長途","tl":"tn̂g-tôo","headword":"fd8d749a166a0051","sources":[{"source":"kautian","id":"4610"}],"accents":[],"tags":["交通"]}

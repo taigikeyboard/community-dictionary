@@ -51,8 +51,8 @@ blob SHAs in `sources.json`).
   `it it khòng`); a several-word cell that does not match is left out.
 - `tags`: the site's tags (`site/tags.js`) that the source's own categories map to
   (`scripts/official-tags.js`): 教典's 詞目 分類 (every reading of a 詞目 takes them), 台語新詞's word
-  tags; 學科術語 gives none. Categories that say nothing about meaning (泛稱, 相關用語, 副詞, 生活, …) map
-  to none. A reading two sources share takes both sources' tags.
+  tags; 學科術語 gives none. Categories that say nothing about meaning (泛稱, 相關用語, 副詞, 生活, the 百家姓's
+  stroke counts, …) map to none; the 附錄 俗諺, indexed 首字一畫 …, are 俗語. A reading two sources share takes both sources' tags.
 - 工藝詞庫 (`scrape-*.json`): each word's 台語漢字 (`taiwaneseCharacters`) and Tâi-lô; a syllable
   offering alternatives (`siū-jī/lī`) becomes one reading each; a cell listing synonyms split by ；
   (`熏吹；熏斗`) gives each its own headword (id `B1015-2`). Its Mandarin name, notes, audio and

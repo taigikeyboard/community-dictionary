@@ -83,7 +83,7 @@
 {"key":"35787eeea25e1957","hanji":"古詩","tl":"kóo-si","headword":"937ae5fc7c566e19","sources":[{"source":"stti","id":"100448-1"}],"accents":[],"tags":[]}
 {"key":"3579481a63e97f2d","hanji":"神木","tl":"Sîn-bo̍k","headword":"f171bb3dd54b29bb","sources":[{"source":"kautian","id":"20876"}],"accents":[],"tags":["地號名"]}
 {"key":"357962ff115b5bee","hanji":"沓","tl":"ta̍p","headword":"97003aa6f173f5f8","sources":[{"source":"kautian","id":"15083"}],"accents":[],"tags":[]}
-{"key":"357c07cf9356ed60","hanji":"斬人的稻仔尾。","tl":"Tsánn lâng ê tiū-á-bué.","headword":"7b7dfe87597a4452","sources":[{"source":"kautian","id":"29031"}],"accents":[],"tags":[]}
+{"key":"357c07cf9356ed60","hanji":"斬人的稻仔尾。","tl":"Tsánn lâng ê tiū-á-bué.","headword":"7b7dfe87597a4452","sources":[{"source":"kautian","id":"29031"}],"accents":[],"tags":["俗語"]}
 {"key":"357c6fc2ab1d4360","hanji":"爭","tl":"tsing","headword":"6763eaaf1c0766cb","sources":[{"source":"kautian","id":"15099"}],"accents":[],"tags":[]}
 {"key":"357d1370a6f2e539","hanji":"委任","tl":"uí-jīm","headword":"f772f6bee1a24a7c","sources":[{"source":"kautian","id":"3776"}],"accents":[],"tags":["動作"]}
 {"key":"35819a31301ff1f0","hanji":"吸鐵N極","tl":"khi̍p-tsio̍h N-ki̍k","headword":"115b555a199eea99","sources":[{"source":"stti","id":"102199-2"}],"accents":[],"tags":[]}
@@ -154,7 +154,7 @@
 {"key":"35dd98ca46952255","hanji":"南部","tl":"lâm-pōo","headword":"aad12a6dfa38d601","sources":[{"source":"kautian","id":"22790"}],"accents":[],"tags":["自然"]}
 {"key":"35ddb3646c0e0751","hanji":"跤","tl":"kha","headword":"bdd5d1f7653e1d6d","sources":[{"source":"kautian","id":"10059"},{"source":"stti","id":"102036-1"}],"accents":[],"tags":["身軀"]}
 {"key":"35de87ad5f5f2290","hanji":"麵粉粿仔","tl":"mī-hún-kué-á","headword":"2284b296f5c11146","sources":[{"source":"kautian","id":"28454"}],"accents":[],"tags":["食食"]}
-{"key":"35de9ed9834a54f2","hanji":"三跤步一坎店。","tl":"Sann kha-pōo tsi̍t khám tiàm.","headword":"b614c732cdba8b30","sources":[{"source":"kautian","id":"26912"}],"accents":[],"tags":[]}
+{"key":"35de9ed9834a54f2","hanji":"三跤步一坎店。","tl":"Sann kha-pōo tsi̍t khám tiàm.","headword":"b614c732cdba8b30","sources":[{"source":"kautian","id":"26912"}],"accents":[],"tags":["俗語"]}
 {"key":"35df1d3b0f3ff1df","hanji":"重來","tl":"tîng-lâi","headword":"96ba180b131ce982","sources":[{"source":"kautian","id":"26284"}],"accents":[],"tags":["形容"]}
 {"key":"35e03542dca94bbc","hanji":"下昏暗","tl":"e-hng-àm","headword":"936d9d3438eb4f70","sources":[{"source":"kautian","id":"366"}],"accents":["三峽偏泉腔"],"tags":["時間"]}
 {"key":"35e54d3f7e805b98","hanji":"腦","tl":"náu","headword":"801e5faa85f7ff3e","sources":[{"source":"kautian","id":"9855"}],"accents":[],"tags":["身軀"]}

@@ -41,7 +41,7 @@
 {"key":"1948243a5bac3544","hanji":"梅仔","tl":"m̂-á","headword":"073db8178232dd4e","sources":[{"source":"kautian","id":"7447"},{"source":"taigitv","id":"776"}],"accents":[],"tags":["食食","植物"]}
 {"key":"194f8d8ea4f928dd","hanji":"交響樂","tl":"kau-hióng-ga̍k","headword":"cfae09dfe975ffcd","sources":[{"source":"kautian","id":"25545"},{"source":"stti","id":"103256-1"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"194fff58febe69f3","hanji":"阿里山鄉","tl":"A-lí-san-hiong","headword":"bdd42e5463390dc6","sources":[{"source":"kautian","id":"21095"}],"accents":[],"tags":["地號名"]}
-{"key":"195197a12c324261","hanji":"無禁無忌，食百二。","tl":"Bô-kìm-bô-khī, tsia̍h pah-jī.","headword":"17bf4bfb72d6837b","sources":[{"source":"kautian","id":"27145"}],"accents":[],"tags":[]}
+{"key":"195197a12c324261","hanji":"無禁無忌，食百二。","tl":"Bô-kìm-bô-khī, tsia̍h pah-jī.","headword":"17bf4bfb72d6837b","sources":[{"source":"kautian","id":"27145"}],"accents":[],"tags":["俗語"]}
 {"key":"1954375f234078f1","hanji":"拍拍","tl":"phah-phik","headword":"9ad403b66d55c33e","sources":[{"source":"kautian","id":"4034"},{"source":"stti","id":"100522-1"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"195680b880062de8","hanji":"食擔","tl":"tsia̍h-tànn","headword":"f445f09993d39dea","sources":[{"source":"kautian","id":"29459"}],"accents":[],"tags":[]}
 {"key":"195830b1ddc51fa2","hanji":"廢","tl":"huì","headword":"ebd5778997675994","sources":[{"source":"kautian","id":"11013"}],"accents":[],"tags":[]}
@@ -129,7 +129,7 @@
 {"key":"19dfa66eb8484739","hanji":"鐵仔棒","tl":"thih-á-pāng","headword":"8d4a92a332a2438f","sources":[{"source":"kungge","id":"P2007"}],"accents":[],"tags":["家私"]}
 {"key":"19e0e04cadb0acfe","hanji":"瑕","tl":"hâ","headword":"a6cbae9407ed8d9e","sources":[{"source":"kautian","id":"16310"}],"accents":[],"tags":[]}
 {"key":"19e3bba168b3f5fd","hanji":"吐奶","tl":"thòo-ling","headword":"87c8dc9a1fb0e2ee","sources":[{"source":"kautian","id":"18160"}],"accents":[],"tags":[]}
-{"key":"19e4532514025452","hanji":"跋一倒，抾著一隻金雞母。","tl":"Pua̍h tsi̍t tó, khioh-tio̍h tsi̍t tsiah kim ke-bó.","headword":"d4abc49a6817ccdf","sources":[{"source":"kautian","id":"27155"}],"accents":[],"tags":[]}
+{"key":"19e4532514025452","hanji":"跋一倒，抾著一隻金雞母。","tl":"Pua̍h tsi̍t tó, khioh-tio̍h tsi̍t tsiah kim ke-bó.","headword":"d4abc49a6817ccdf","sources":[{"source":"kautian","id":"27155"}],"accents":[],"tags":["俗語"]}
 {"key":"19e804148104789d","hanji":"糾紛","tl":"kiù-hun","headword":"5787e7687816807e","sources":[{"source":"kautian","id":"23897"}],"accents":[],"tags":["自然","性地"]}
 {"key":"19e8187e691ee099","hanji":"突破","tl":"tu̍t-phuà","headword":"91e1bf15d166b0d5","sources":[{"source":"kautian","id":"22346"}],"accents":[],"tags":["動作"]}
 {"key":"19e88fda3278c940","hanji":"大數","tl":"tuā-sòo","headword":"31a50c2be2092c41","sources":[{"source":"stti","id":"100125-1"}],"accents":[],"tags":[]}

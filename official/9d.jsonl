@@ -24,7 +24,7 @@
 {"key":"9d2f310f64edae44","hanji":"好唯是","tl":"hó-bî-sī","headword":"8e94ad4110694fb4","sources":[{"source":"kautian","id":"14006"}],"accents":[],"tags":[]}
 {"key":"9d320b81cfddff22","hanji":"牽絲","tl":"khan-si","headword":"d6c8a7559a3746a7","sources":[{"source":"kautian","id":"7611"}],"accents":[],"tags":[]}
 {"key":"9d338c29860d3cd3","hanji":"對白","tl":"tuì-pe̍h","headword":"2b1b7c31387e16b7","sources":[{"source":"kautian","id":"24619"},{"source":"stti","id":"104672-1"}],"accents":[],"tags":["𨑨迌"]}
-{"key":"9d343e1945efc7ac","hanji":"牛牢內觸牛母。","tl":"Gû-tiâu-lāi tak gû-bó.","headword":"b57fd1b7429b6eb3","sources":[{"source":"kautian","id":"26961"}],"accents":[],"tags":[]}
+{"key":"9d343e1945efc7ac","hanji":"牛牢內觸牛母。","tl":"Gû-tiâu-lāi tak gû-bó.","headword":"b57fd1b7429b6eb3","sources":[{"source":"kautian","id":"26961"}],"accents":[],"tags":["俗語"]}
 {"key":"9d351863bf90beac","hanji":"芋粿曲","tl":"ōo-kué-khiau","headword":"3bd8939f685954dc","sources":[{"source":"kautian","id":"3489"}],"accents":["宜蘭偏漳腔","臺中偏漳腔"],"tags":["食食"]}
 {"key":"9d352f49e55a6aae","hanji":"不定根","tl":"put-tīng-kin","headword":"7406ae1e5b877bf9","sources":[{"source":"stti","id":"102886-1"}],"accents":[],"tags":[]}
 {"key":"9d37549db654e737","hanji":"文身","tl":"bûn-sin","headword":"d34b653108fbfa1f","sources":[{"source":"kautian","id":"947"}],"accents":[],"tags":["家私","性地"]}
@@ -56,7 +56,7 @@
 {"key":"9d6685656641928a","hanji":"生菇閬殕","tl":"sinn-koo-làng-phú","headword":"a2ce8725f78fa59d","sources":[{"source":"kautian","id":"29886"}],"accents":[],"tags":["食食","自然","植物"]}
 {"key":"9d67720b69bea37a","hanji":"紩","tl":"thīnn","headword":"d59236c58e70fdae","sources":[{"source":"kautian","id":"7716"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["家私"]}
 {"key":"9d6af66728eda9cb","hanji":"驗光","tl":"giām-kng","headword":"1af1ec85de0a9a30","sources":[{"source":"kautian","id":"30232"}],"accents":[],"tags":["病疼"]}
-{"key":"9d6cc91fa8f53da4","hanji":"桌頂食飯，桌跤放屎。","tl":"Toh-tíng tsia̍h-pn̄g, toh-kha pàng-sái.","headword":"0369951d286c684f","sources":[{"source":"kautian","id":"27087"}],"accents":[],"tags":[]}
+{"key":"9d6cc91fa8f53da4","hanji":"桌頂食飯，桌跤放屎。","tl":"Toh-tíng tsia̍h-pn̄g, toh-kha pàng-sái.","headword":"0369951d286c684f","sources":[{"source":"kautian","id":"27087"}],"accents":[],"tags":["俗語"]}
 {"key":"9d6cceb78454fec5","hanji":"變步","tl":"piàn-pōo","headword":"ea95fb8494cd6827","sources":[{"source":"kautian","id":"13296"}],"accents":[],"tags":[]}
 {"key":"9d6d46c13abb6592","hanji":"環球","tl":"khuân-kiû","headword":"ea3dbee4cd8bd9c8","sources":[{"source":"kautian","id":"24652"}],"accents":[],"tags":["自然"]}
 {"key":"9d71543c99c44cd3","hanji":"胭脂筆","tl":"ian-tsi-pit","headword":"203b6741cd4d847c","sources":[{"source":"taigitv","id":"1448"}],"accents":[],"tags":["家私"]}

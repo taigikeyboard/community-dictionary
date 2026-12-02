@@ -179,7 +179,7 @@
 {"key":"78f349fb5ecbd66b","hanji":"連鞭","tl":"liâm-mi","headword":"e99103189b71db90","sources":[{"source":"kautian","id":"7995"}],"accents":[],"tags":[]}
 {"key":"78f65b04575adddf","hanji":"魚翅","tl":"hî-tshì","headword":"99d12f4c2367cfbd","sources":[{"source":"kautian","id":"8117"}],"accents":[],"tags":["食食","動物"]}
 {"key":"78f6f2f5fef78da1","hanji":"身軀身","tl":"sin-khu-sin","headword":"32a45a81ce681136","sources":[{"source":"stti","id":"102574-1"}],"accents":[],"tags":[]}
-{"key":"78f7b868b43aefba","hanji":"無牛駛馬。","tl":"Bô gû sái bé.","headword":"022cf807980b9d0b","sources":[{"source":"kautian","id":"27139"}],"accents":[],"tags":[]}
+{"key":"78f7b868b43aefba","hanji":"無牛駛馬。","tl":"Bô gû sái bé.","headword":"022cf807980b9d0b","sources":[{"source":"kautian","id":"27139"}],"accents":[],"tags":["俗語"]}
 {"key":"78f8556ff126587d","hanji":"白紙革命","tl":"pe̍h-tsuá kik-bīng","headword":"71a49e372e6530a6","sources":[{"source":"taigitv","id":"21"}],"accents":[],"tags":["社會"]}
 {"key":"78fab82b5033330b","hanji":"公演","tl":"kong-ián","headword":"fac1f57fe2b37321","sources":[{"source":"kautian","id":"25454"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"78fb20cea97fa0c8","hanji":"武力","tl":"bú-li̍k","headword":"295bc20693e8e06c","sources":[{"source":"kautian","id":"23894"}],"accents":[],"tags":["社會"]}

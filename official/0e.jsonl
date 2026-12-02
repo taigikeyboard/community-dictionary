@@ -70,7 +70,7 @@
 {"key":"0e679c6088c93da2","hanji":"蕨貓","tl":"kèr-niau","headword":"489bd567c593fed9","sources":[{"source":"kautian","id":"11899"}],"accents":["鹿港偏泉腔"],"tags":["食食","植物"]}
 {"key":"0e6a27605dd9718a","hanji":"卸祖公","tl":"sià-tsóo-kong","headword":"8988047d1f3b7f74","sources":[{"source":"kautian","id":"3658"}],"accents":[],"tags":["性地"]}
 {"key":"0e6ad142812c9477","hanji":"起癮","tl":"khí-giàn","headword":"d53c2417e9c12586","sources":[{"source":"stti","id":"102790-1"}],"accents":[],"tags":[]}
-{"key":"0e6d54e66606ff37","hanji":"一兼二顧，摸蜊仔兼洗褲。","tl":"It kiam jī kòo, bong lâ-á kiam sé khòo.","headword":"2ab95aa577ba4665","sources":[{"source":"kautian","id":"26868"}],"accents":[],"tags":[]}
+{"key":"0e6d54e66606ff37","hanji":"一兼二顧，摸蜊仔兼洗褲。","tl":"It kiam jī kòo, bong lâ-á kiam sé khòo.","headword":"2ab95aa577ba4665","sources":[{"source":"kautian","id":"26868"}],"accents":[],"tags":["俗語"]}
 {"key":"0e71349aa1b70f4f","hanji":"左闊右狹","tl":"tsó khuah iū e̍h","headword":"bf08b4b3f263be0f","sources":[{"source":"stti","id":"100487-1"}],"accents":[],"tags":[]}
 {"key":"0e7224becb076d6b","hanji":"買進","tl":"bé-tsìn","headword":"4c67d71097891f81","sources":[{"source":"kautian","id":"23648"}],"accents":[],"tags":["生理"]}
 {"key":"0e72422053697e4b","hanji":"應當","tl":"ing-tong","headword":"e3f0e676ad7db561","sources":[{"source":"kautian","id":"24949"}],"accents":[],"tags":[]}
@@ -109,7 +109,7 @@
 {"key":"0e94393151f8b423","hanji":"罾魚","tl":"tsan-hî","headword":"8c9f258d508ab687","sources":[{"source":"kautian","id":"12324"}],"accents":[],"tags":["頭路","動作"]}
 {"key":"0e94580aa2031104","hanji":"歹物","tl":"pháinn-mi̍h","headword":"a559ca9e40f1af67","sources":[{"source":"kautian","id":"970"}],"accents":[],"tags":["性地"]}
 {"key":"0e961a0b33257c12","hanji":"達仁鄉","tl":"Ta̍t-jîn-hiong","headword":"96fd1d47ccfdaaf0","sources":[{"source":"kautian","id":"21203"}],"accents":[],"tags":["地號名"]}
-{"key":"0e971a88b75022fe","hanji":"掃地掃壁角，洗面洗耳空。","tl":"Sàu-tè sàu piah-kak, sé-bīn sé hīnn-khang.","headword":"eb12b95f3711408d","sources":[{"source":"kautian","id":"27113"}],"accents":[],"tags":[]}
+{"key":"0e971a88b75022fe","hanji":"掃地掃壁角，洗面洗耳空。","tl":"Sàu-tè sàu piah-kak, sé-bīn sé hīnn-khang.","headword":"eb12b95f3711408d","sources":[{"source":"kautian","id":"27113"}],"accents":[],"tags":["俗語"]}
 {"key":"0e9749f574a60c3a","hanji":"煎藥仔","tl":"tsuann io̍h-á","headword":"822eda0b714835c7","sources":[{"source":"kautian","id":"9715"}],"accents":["三峽偏泉腔","臺北偏泉腔","臺中偏漳腔"],"tags":["病疼","食食","動作"]}
 {"key":"0e9b0e2b20e5e120","hanji":"移師","tl":"î-su","headword":"231884ca4a040724","sources":[{"source":"kautian","id":"26443"}],"accents":[],"tags":["動作"]}
 {"key":"0e9b303f1cd9a8f8","hanji":"震度","tl":"tsìn-tōo","headword":"6755d66ecc9fbcfb","sources":[{"source":"stti","id":"102419-1"}],"accents":[],"tags":[]}
@@ -133,7 +133,7 @@
 {"key":"0eb7740acc74afd7","hanji":"扞頭","tl":"huānn-thâu","headword":"7b3ec78fb4f308a3","sources":[{"source":"kautian","id":"2571"}],"accents":[],"tags":["動作"]}
 {"key":"0ebb61dd811b33cd","hanji":"䆀氣","tl":"bái-khuì","headword":"e97b02a945d1f273","sources":[{"source":"kautian","id":"14506"}],"accents":[],"tags":[]}
 {"key":"0ebbbdab95a91c61","hanji":"水準","tl":"tsuí-tsún","headword":"1667397489e5b8ae","sources":[{"source":"kautian","id":"1099"}],"accents":[],"tags":["性地","形容"]}
-{"key":"0ebdb23eeb6b20d0","hanji":"入虎口，無死也烏漚。","tl":"Ji̍p hóo kháu, bô sí iā oo-áu.","headword":"1d45ca0a85a7a886","sources":[{"source":"kautian","id":"26900"}],"accents":[],"tags":[]}
+{"key":"0ebdb23eeb6b20d0","hanji":"入虎口，無死也烏漚。","tl":"Ji̍p hóo kháu, bô sí iā oo-áu.","headword":"1d45ca0a85a7a886","sources":[{"source":"kautian","id":"26900"}],"accents":[],"tags":["俗語"]}
 {"key":"0ebdb6298f154801","hanji":"契母","tl":"khè-bú","headword":"f5772005fd2cdfe3","sources":[{"source":"kautian","id":"4833"}],"accents":[],"tags":["親情"]}
 {"key":"0ebfb735b9631c6e","hanji":"無半步","tl":"bô-puànn-pōo","headword":"588fbbc7f0dfe2d0","sources":[{"source":"kautian","id":"8591"}],"accents":[],"tags":["形容"]}
 {"key":"0ec2adc9a990ea88","hanji":"栽水","tl":"tsai-tsuí","headword":"a128bfd2a4355823","sources":[{"source":"stti","id":"104613-2"}],"accents":[],"tags":[]}

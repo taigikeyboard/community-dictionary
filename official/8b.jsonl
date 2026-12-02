@@ -15,7 +15,7 @@
 {"key":"8b1839ad0644873a","hanji":"佛","tl":"Hu̍t","headword":"4f32b8500e3d4b9d","sources":[{"source":"kautian","id":"2864"}],"accents":[],"tags":["宗教"]}
 {"key":"8b19fc950dfa45b1","hanji":"文武甲","tl":"bûn-bú-kah","headword":"cfaf00db505d3518","sources":[{"source":"kungge","id":"W5008"}],"accents":[],"tags":[]}
 {"key":"8b1e0013a0cc7856","hanji":"百姓公仔","tl":"pah-sènn-kong-á","headword":"98794d0bdd272ea1","sources":[{"source":"kautian","id":"27292"}],"accents":["臺中偏漳腔"],"tags":[]}
-{"key":"8b1ec89ac3f74237","hanji":"呵咾甲會觸舌。","tl":"O-ló kah ē tak-tsi̍h.","headword":"64c9570af1573497","sources":[{"source":"kautian","id":"27028"}],"accents":[],"tags":[]}
+{"key":"8b1ec89ac3f74237","hanji":"呵咾甲會觸舌。","tl":"O-ló kah ē tak-tsi̍h.","headword":"64c9570af1573497","sources":[{"source":"kautian","id":"27028"}],"accents":[],"tags":["俗語"]}
 {"key":"8b1ec8f971a1cb48","hanji":"汽","tl":"khì","headword":"904ff3aee50cf198","sources":[{"source":"kautian","id":"14887"}],"accents":[],"tags":[]}
 {"key":"8b1ee823e4837d9e","hanji":"兔仔","tl":"thòo-á","headword":"c2493ae350aee8c3","sources":[{"source":"kautian","id":"3619"}],"accents":[],"tags":["動物"]}
 {"key":"8b209c1e3e91a502","hanji":"擋咧","tl":"tòng--leh","headword":"246c51e9bc63222a","sources":[{"source":"kautian","id":"11670"}],"accents":[],"tags":["心情"]}
@@ -89,7 +89,7 @@
 {"key":"8b8fe6502201d749","hanji":"寄付","tl":"kià-hù","headword":"e66ce37411f384fe","sources":[{"source":"kautian","id":"7148"},{"source":"taigitv","id":"1763"}],"accents":[],"tags":["生理","科技"]}
 {"key":"8b90590971a3e358","hanji":"書架仔","tl":"tsu-kè-á","headword":"286153548661fafa","sources":[{"source":"kautian","id":"6118"}],"accents":[],"tags":["家私"]}
 {"key":"8b928af5f168559c","hanji":"劑","tl":"tsè","headword":"aa8dadbbf104b05f","sources":[{"source":"kautian","id":"16889"}],"accents":[],"tags":[]}
-{"key":"8b943de99efe4e14","hanji":"送伊魚，較輸教伊掠魚。","tl":"Sàng i hî, khah-su kà i lia̍h hî.","headword":"760cdd973ffdbd23","sources":[{"source":"kautian","id":"27100"}],"accents":[],"tags":[]}
+{"key":"8b943de99efe4e14","hanji":"送伊魚，較輸教伊掠魚。","tl":"Sàng i hî, khah-su kà i lia̍h hî.","headword":"760cdd973ffdbd23","sources":[{"source":"kautian","id":"27100"}],"accents":[],"tags":["俗語"]}
 {"key":"8b967ee80954bba0","hanji":"粉紅","tl":"hún-âng","headword":"24b21bb3cde0ee75","sources":[{"source":"kautian","id":"24541"}],"accents":[],"tags":["形容"]}
 {"key":"8b98533c93841bc1","hanji":"井底鮕鮘","tl":"tsénn-té koo-tai","headword":"bb9fde32ede0c23f","sources":[{"source":"kautian","id":"20131"}],"accents":[],"tags":[]}
 {"key":"8b9bb337577a1c53","hanji":"維持","tl":"î-tshî","headword":"5bb6936ca0c62c90","sources":[{"source":"kautian","id":"10766"}],"accents":[],"tags":["心情"]}
@@ -139,7 +139,7 @@
 {"key":"8be495a1bd04d3e5","hanji":"㾀命","tl":"khiap-miā","headword":"37858ae06c979e0e","sources":[{"source":"kautian","id":"20324"}],"accents":[],"tags":[]}
 {"key":"8be4f6f1c5b61f97","hanji":"稅務","tl":"suè-bū","headword":"061181f0522af129","sources":[{"source":"kautian","id":"23794"}],"accents":[],"tags":["生理"]}
 {"key":"8be967fce22e8d1d","hanji":"祭拜","tl":"tsè-pài","headword":"598ef79f31e47adc","sources":[{"source":"kautian","id":"25238"},{"source":"stti","id":"104236-1"}],"accents":[],"tags":[]}
-{"key":"8bebe61eb272f5e9","hanji":"敢做匏桸，就毋通驚水燙。","tl":"Kánn tsò pû-hia, tō m̄-thang kiann tsuí thǹg.","headword":"fc16c640d3a0a0d2","sources":[{"source":"kautian","id":"27134"}],"accents":[],"tags":[]}
+{"key":"8bebe61eb272f5e9","hanji":"敢做匏桸，就毋通驚水燙。","tl":"Kánn tsò pû-hia, tō m̄-thang kiann tsuí thǹg.","headword":"fc16c640d3a0a0d2","sources":[{"source":"kautian","id":"27134"}],"accents":[],"tags":["俗語"]}
 {"key":"8bf18f1a64f15687","hanji":"尖箭","tl":"tsiam-tsìnn","headword":"8897b4a79d71fde9","sources":[{"source":"kungge","id":"C2014-2"}],"accents":[],"tags":["家私"]}
 {"key":"8bf2d83e235b8475","hanji":"現任","tl":"hiān-līm","headword":"c80650b05ae2f29f","sources":[{"source":"kautian","id":"22623"}],"accents":[],"tags":[]}
 {"key":"8bf31275ceeb11d6","hanji":"跤後肚仁","tl":"kha-ǎu-tóo-lîn","headword":"8adbda84cfc12e02","sources":[{"source":"kautian","id":"28546"}],"accents":["鹿港偏泉腔"],"tags":[]}

@@ -11,8 +11,8 @@
 {"key":"980fcd1859549b91","hanji":"塗水","tl":"thôo-tsuí","headword":"a16531e3766f0b1d","sources":[{"source":"kautian","id":"9362"}],"accents":["三峽偏泉腔"],"tags":["厝宅","科技"]}
 {"key":"9814912315d139d0","hanji":"公親","tl":"kong-tshin","headword":"683d0e031a2ce389","sources":[{"source":"kautian","id":"762"}],"accents":[],"tags":[]}
 {"key":"9815ff42ea0c1ab8","hanji":"宙","tl":"tiū","headword":"55084400d0ad35db","sources":[{"source":"kautian","id":"14998"}],"accents":[],"tags":[]}
-{"key":"98176b8fd819b275","hanji":"聽某喙，大富貴。","tl":"Thiann bóo tshuì, tuā hù-kuì.","headword":"56aa7e7560643f40","sources":[{"source":"kautian","id":"27231"}],"accents":[],"tags":[]}
-{"key":"9818020cf722c415","hanji":"相罵無揀喙，相拍無揀位。","tl":"Sio-mē bô kíng tshuì, sio-phah bô kíng uī.","headword":"cc3eb1cba43e8be2","sources":[{"source":"kautian","id":"27059"}],"accents":[],"tags":[]}
+{"key":"98176b8fd819b275","hanji":"聽某喙，大富貴。","tl":"Thiann bóo tshuì, tuā hù-kuì.","headword":"56aa7e7560643f40","sources":[{"source":"kautian","id":"27231"}],"accents":[],"tags":["俗語"]}
+{"key":"9818020cf722c415","hanji":"相罵無揀喙，相拍無揀位。","tl":"Sio-mē bô kíng tshuì, sio-phah bô kíng uī.","headword":"cc3eb1cba43e8be2","sources":[{"source":"kautian","id":"27059"}],"accents":[],"tags":["俗語"]}
 {"key":"98182b8dc8e36f6a","hanji":"報稅","tl":"pò-sè","headword":"74f3ad98cc94e22e","sources":[{"source":"kautian","id":"24113"}],"accents":[],"tags":["生理"]}
 {"key":"9818aeb46d3178a0","hanji":"強欲絕種","tl":"kiông-beh tsua̍t-tsíng","headword":"fd2bc724e506d516","sources":[{"source":"taigitv","id":"243"}],"accents":[],"tags":["自然"]}
 {"key":"9818f7781af638d8","hanji":"大箍","tl":"tuǎ-khoo","headword":"136bf764f65eea70","sources":[{"source":"kautian","id":"496"}],"accents":["鹿港偏泉腔"],"tags":["身軀","形容"]}

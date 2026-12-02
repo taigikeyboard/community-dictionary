@@ -46,7 +46,7 @@
 {"key":"5a4fa430caedaae4","hanji":"漸","tl":"tsiām","headword":"e8e8dcf4744be4b7","sources":[{"source":"kautian","id":"16540"}],"accents":[],"tags":[]}
 {"key":"5a5142062d3dad6f","hanji":"熗","tl":"tshìng","headword":"b120146eeba91426","sources":[{"source":"kautian","id":"10647"}],"accents":[],"tags":["食食"]}
 {"key":"5a51ad386e287ba9","hanji":"著時","tl":"tio̍h-sî","headword":"92fb8a8abc379b0a","sources":[{"source":"kautian","id":"9009"}],"accents":[],"tags":["時間","性地"]}
-{"key":"5a5370e3d55a9f3e","hanji":"王梨頭，西瓜尾。","tl":"Ông-lâi thâu, si-kue bué.","headword":"c64f85d8c66ea8a5","sources":[{"source":"kautian","id":"26962"}],"accents":[],"tags":[]}
+{"key":"5a5370e3d55a9f3e","hanji":"王梨頭，西瓜尾。","tl":"Ông-lâi thâu, si-kue bué.","headword":"c64f85d8c66ea8a5","sources":[{"source":"kautian","id":"26962"}],"accents":[],"tags":["俗語"]}
 {"key":"5a54316bd8918672","hanji":"絕種","tl":"tse̍rh-tsíng","headword":"d7f61d34ac272c11","sources":[{"source":"kautian","id":"8886"}],"accents":["鹿港偏泉腔","金門偏泉腔"],"tags":["動作"]}
 {"key":"5a54e8d41303fc80","hanji":"北湖","tl":"Pak-ôo","headword":"4e93a7f790276169","sources":[{"source":"kautian","id":"28060"}],"accents":[],"tags":["地號名"]}
 {"key":"5a57137649eb82b9","hanji":"芟","tl":"san","headword":"b7809c3804235079","sources":[{"source":"kautian","id":"15134"}],"accents":[],"tags":[],"otherAccents":[{"source":"kautian","id":"4423","accents":["金門偏泉腔","馬公偏泉腔"]}]}
@@ -60,7 +60,7 @@
 {"key":"5a5eb88f0454ba90","hanji":"傲","tl":"ngōo","headword":"82912736add93203","sources":[{"source":"kautian","id":"16218"}],"accents":[],"tags":[]}
 {"key":"5a5f14ab1f47b4de","hanji":"雙字詞","tl":"siang-jī-sû","headword":"32146bf74f873ccc","sources":[{"source":"stti","id":"102723-1"}],"accents":[],"tags":[]}
 {"key":"5a5f94ea96215e12","hanji":"平交道","tl":"pîng-kau-tō","headword":"242272a7364716a7","sources":[{"source":"kautian","id":"22593"}],"accents":[],"tags":["交通"]}
-{"key":"5a60da16a4c184c1","hanji":"捷罵袂聽，捷拍袂疼。","tl":"Tsia̍p mē bē thiann, tsia̍p phah bē thiànn.","headword":"cd4d3a6b289a8b5f","sources":[{"source":"kautian","id":"27112"}],"accents":[],"tags":[]}
+{"key":"5a60da16a4c184c1","hanji":"捷罵袂聽，捷拍袂疼。","tl":"Tsia̍p mē bē thiann, tsia̍p phah bē thiànn.","headword":"cd4d3a6b289a8b5f","sources":[{"source":"kautian","id":"27112"}],"accents":[],"tags":["俗語"]}
 {"key":"5a65469e38e4a483","hanji":"節脈","tl":"tsat-meh","headword":"b4933adae46c6c0f","sources":[{"source":"kautian","id":"9829"}],"accents":["臺中偏漳腔"],"tags":["病疼"]}
 {"key":"5a66ac2b52c8f2b2","hanji":"某乜人","tl":"bóo-mí-lâng","headword":"1f3f6af514ac1f42","sources":[{"source":"kautian","id":"5079"}],"accents":[],"tags":[]}
 {"key":"5a66c3f777ae8d70","hanji":"全等圖形","tl":"tsuân-tíng tôo-hîng","headword":"4df11f781b4d6077","sources":[{"source":"stti","id":"100633-1"}],"accents":[],"tags":[]}
@@ -154,7 +154,7 @@
 {"key":"5ae6b659b3185d1e","hanji":"底價","tl":"té-kè","headword":"497442f6f1f90c23","sources":[{"source":"kautian","id":"23382"}],"accents":[],"tags":[]}
 {"key":"5ae8f64a35b9d5fe","hanji":"化石","tl":"huà-tsio̍h","headword":"18404648cbd7de64","sources":[{"source":"kautian","id":"25467"},{"source":"stti","id":"100264-1"}],"accents":[],"tags":["自然"]}
 {"key":"5ae940d72af713d8","hanji":"楊梅","tl":"Iûnn-buê","headword":"bc8ba09b798e6e0c","sources":[{"source":"kautian","id":"20647"}],"accents":[],"tags":["地號名"]}
-{"key":"5aea92b0fae13aaa","hanji":"拚甲流汗，予人嫌甲流瀾。","tl":"Piànn kah lâu-kuānn, hōo lâng hiâm kah lâu-nuā.","headword":"93c6f22756a5774d","sources":[{"source":"kautian","id":"29008"}],"accents":[],"tags":[]}
+{"key":"5aea92b0fae13aaa","hanji":"拚甲流汗，予人嫌甲流瀾。","tl":"Piànn kah lâu-kuānn, hōo lâng hiâm kah lâu-nuā.","headword":"93c6f22756a5774d","sources":[{"source":"kautian","id":"29008"}],"accents":[],"tags":["俗語"]}
 {"key":"5aeb600e8777eecf","hanji":"廠長","tl":"tshiúnn-tiúnn","headword":"c2da4616429402dd","sources":[{"source":"kautian","id":"26640"}],"accents":[],"tags":[]}
 {"key":"5aebb81873d279fa","hanji":"差咧天佮地。","tl":"Tsha leh thinn kah tē.","headword":"1b823030222be9af","sources":[{"source":"kautian","id":"27759"}],"accents":[],"tags":[]}
 {"key":"5aedea71343d30c0","hanji":"電解質","tl":"tiān-kái-tsit","headword":"dfb78148bbd80190","sources":[{"source":"stti","id":"104655-1"}],"accents":[],"tags":[]}

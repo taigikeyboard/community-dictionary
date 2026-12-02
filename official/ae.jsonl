@@ -89,7 +89,7 @@
 {"key":"ae7d6b0f0eca6dd2","hanji":"魚","tl":"hû","headword":"23ac72c81d819717","sources":[{"source":"kautian","id":"8084"}],"accents":["臺北偏泉腔","馬公偏泉腔"],"tags":["食食","動物"]}
 {"key":"ae7e4a8ac21015e9","hanji":"逆子","tl":"gi̍k-tsú","headword":"344ef1ef87e27370","sources":[{"source":"kautian","id":"6685"}],"accents":[],"tags":["人物","性地"]}
 {"key":"ae80019474b4e72f","hanji":"有路用","tl":"ū-lōo-iōng","headword":"a5c0687ae32cb4ec","sources":[{"source":"kautian","id":"2547"}],"accents":[],"tags":["形容"]}
-{"key":"ae8007992471b68c","hanji":"乞食下大願。","tl":"Khit-tsia̍h hē tuā guān.","headword":"e9f72c7f26a21fc8","sources":[{"source":"kautian","id":"26920"}],"accents":[],"tags":[]}
+{"key":"ae8007992471b68c","hanji":"乞食下大願。","tl":"Khit-tsia̍h hē tuā guān.","headword":"e9f72c7f26a21fc8","sources":[{"source":"kautian","id":"26920"}],"accents":[],"tags":["俗語"]}
 {"key":"ae82cd91e8b85dbb","hanji":"順眼","tl":"sūn-gán","headword":"bd911fd74a749eca","sources":[{"source":"kautian","id":"9261"}],"accents":[],"tags":["心情"]}
 {"key":"ae82edce6a444b1a","hanji":"揭","tl":"kiat","headword":"7e746d21a72c25b2","sources":[{"source":"kautian","id":"16007"}],"accents":[],"tags":[]}
 {"key":"ae84946c58334dfe","hanji":"氣派","tl":"khì-phài","headword":"d72bc7925e213ef2","sources":[{"source":"kautian","id":"26333"}],"accents":[],"tags":["厝宅"]}
@@ -142,7 +142,7 @@
 {"key":"aec59ca336f09c2c","hanji":"泰武鄉","tl":"Thài-bú-hiong","headword":"6fa9d10d889863b2","sources":[{"source":"kautian","id":"21183"}],"accents":[],"tags":["地號名"]}
 {"key":"aec5d9f70d2b5932","hanji":"黛","tl":"tāi","headword":"f998e22ad0b9eb03","sources":[{"source":"kautian","id":"17217"}],"accents":[],"tags":[]}
 {"key":"aec6fa6ffd2c94d8","hanji":"海港","tl":"hái-káng","headword":"3934e51dd995d23f","sources":[{"source":"kautian","id":"30272"}],"accents":[],"tags":["交通"]}
-{"key":"aec70b21ee799ccf","hanji":"細漢偷挽匏，大漢偷牽牛。","tl":"Sè-hàn thau bán pû, tuā-hàn thau khan gû.","headword":"1f870c68047b239c","sources":[{"source":"kautian","id":"27119"}],"accents":[],"tags":[]}
+{"key":"aec70b21ee799ccf","hanji":"細漢偷挽匏，大漢偷牽牛。","tl":"Sè-hàn thau bán pû, tuā-hàn thau khan gû.","headword":"1f870c68047b239c","sources":[{"source":"kautian","id":"27119"}],"accents":[],"tags":["俗語"]}
 {"key":"aecb4f0c18e1b36b","hanji":"線逝圖","tl":"suànn-tsuā-tôo","headword":"dd446cfab7784828","sources":[{"source":"stti","id":"102363-2"}],"accents":[],"tags":[]}
 {"key":"aecb6023291238e7","hanji":"下輩","tl":"ē-puè","headword":"c66cebf1c02c82ec","sources":[{"source":"kautian","id":"524"}],"accents":[],"tags":["親情"]}
 {"key":"aecc1f6f1436e349","hanji":"玉蘭花","tl":"gio̍k-lân-hue","headword":"72a73fb86bfe1e26","sources":[{"source":"kautian","id":"2029"}],"accents":[],"tags":["植物"]}
@@ -165,7 +165,7 @@
 {"key":"aee30008979de6b0","hanji":"無某無猴","tl":"bô-bóo-bô-kâu","headword":"076622773e4a442d","sources":[{"source":"kautian","id":"8618"}],"accents":[],"tags":[]}
 {"key":"aee36128866fecb1","hanji":"查音表","tl":"tshâ-im-pió","headword":"455ab8cbd5afeb83","sources":[{"source":"stti","id":"100707-1"}],"accents":[],"tags":[]}
 {"key":"aee40e9c4f26a12f","hanji":"K9值","tl":"K-káu-ti̍t","headword":"aa4fec441eb7b110","sources":[{"source":"taigitv","id":"2184"}],"accents":[],"tags":["運動"]}
-{"key":"aee5df1e27d1491c","hanji":"僥倖錢，失德了；冤枉錢，跋輸筊。","tl":"Hiau-hīng-tsînn, sit-tik liáu; uan-óng-tsînn, pua̍h-su kiáu.","headword":"afa8e8d50caec9af","sources":[{"source":"kautian","id":"27182"}],"accents":[],"tags":[]}
+{"key":"aee5df1e27d1491c","hanji":"僥倖錢，失德了；冤枉錢，跋輸筊。","tl":"Hiau-hīng-tsînn, sit-tik liáu; uan-óng-tsînn, pua̍h-su kiáu.","headword":"afa8e8d50caec9af","sources":[{"source":"kautian","id":"27182"}],"accents":[],"tags":["俗語"]}
 {"key":"aee6fe3833245961","hanji":"楊桃","tl":"iûnn-tôr","headword":"ee65ea8905b96f74","sources":[{"source":"kautian","id":"9599"}],"accents":["高雄混合腔"],"tags":["病疼","食食","植物"]}
 {"key":"aee7773f951bf80b","hanji":"漁民","tl":"hî-bîn","headword":"3362471b2ca37284","sources":[{"source":"kautian","id":"24621"}],"accents":[],"tags":["頭路"]}
 {"key":"aee88199be4a32bb","hanji":"袂使得","tl":"buē-saih-eh","headword":"b4958a3693e6c498","sources":[{"source":"kautian","id":"6644"}],"accents":[],"tags":[]}

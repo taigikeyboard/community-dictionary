@@ -46,7 +46,7 @@
 {"key":"fa5bee4489f48521","hanji":"魚","tl":"hîr","headword":"23ac72c81d819717","sources":[{"source":"kautian","id":"8084"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":["食食","動物"]}
 {"key":"fa5e714c6f0f7d31","hanji":"天蠍座","tl":"Thian-giat-tsō","headword":"3ce7ca3c3d7ba13f","sources":[{"source":"stti","id":"100288-1"}],"accents":[],"tags":[]}
 {"key":"fa5ff7eda12b8e80","hanji":"棲","tl":"tshe","headword":"5fd0940610edaa0b","sources":[{"source":"kautian","id":"16040"}],"accents":[],"tags":[]}
-{"key":"fa6094be3edd1135","hanji":"火過矣，才咧炰芋。","tl":"Hué kuè--ah, tsiah teh pû ōo.","headword":"774f52a7e1e6881d","sources":[{"source":"kautian","id":"29738"}],"accents":[],"tags":[]}
+{"key":"fa6094be3edd1135","hanji":"火過矣，才咧炰芋。","tl":"Hué kuè--ah, tsiah teh pû ōo.","headword":"774f52a7e1e6881d","sources":[{"source":"kautian","id":"29738"}],"accents":[],"tags":["俗語"]}
 {"key":"fa614b6d3e8158c4","hanji":"菁","tl":"tshinn","headword":"63f8ba79f2b184e2","sources":[{"source":"kautian","id":"16140"}],"accents":[],"tags":[]}
 {"key":"fa638a8428f17c95","hanji":"骨力","tl":"kut-la̍t","headword":"33520ac70388aa71","sources":[{"source":"kautian","id":"6805"}],"accents":[],"tags":["性地"]}
 {"key":"fa640781b5f1100a","hanji":"耳空輕","tl":"hīnn-khang-khin","headword":"116e24ebc0800227","sources":[{"source":"kautian","id":"2684"}],"accents":[],"tags":["性地"]}
@@ -95,7 +95,7 @@
 {"key":"fab2d07f910742fc","hanji":"貫捾","tl":"kǹg-kuānn","headword":"32317035ece0b795","sources":[{"source":"kautian","id":"27520"}],"accents":["金門偏泉腔","新竹偏泉腔"],"tags":[]}
 {"key":"fab4b61254d779b9","hanji":"清潔","tl":"tshing-kiat","headword":"45c97a2f9addb444","sources":[{"source":"kautian","id":"7564"}],"accents":[],"tags":["形容"]}
 {"key":"fab4bc9796adc82a","hanji":"判決書","tl":"phuànn-kuat-su","headword":"88c2da886854478d","sources":[{"source":"kautian","id":"29945"}],"accents":[],"tags":["社會"]}
-{"key":"fab4d36f1f0566fb","hanji":"得失土地公，飼無雞。","tl":"Tik-sit Thóo-tī-kong, tshī bô ke.","headword":"ed43acaccb50a5fe","sources":[{"source":"kautian","id":"27110"}],"accents":[],"tags":[]}
+{"key":"fab4d36f1f0566fb","hanji":"得失土地公，飼無雞。","tl":"Tik-sit Thóo-tī-kong, tshī bô ke.","headword":"ed43acaccb50a5fe","sources":[{"source":"kautian","id":"27110"}],"accents":[],"tags":["俗語"]}
 {"key":"fab5b548812b6cd9","hanji":"石仔秤錘","tl":"tsio̍h ê tshìn-thuî","headword":"2b674cebbd40f5ef","sources":[{"source":"kungge","id":"O1110"}],"accents":[],"tags":[]}
 {"key":"fab60e9e200f8c1f","hanji":"領班","tl":"niá-pan","headword":"2dd3da6080e516ed","sources":[{"source":"kautian","id":"28796"}],"accents":[],"tags":[]}
 {"key":"fab6ead721a09d16","hanji":"講法","tl":"kóng-huat","headword":"45d03a2ec0b81720","sources":[{"source":"kautian","id":"28736"}],"accents":[],"tags":[]}

@@ -81,7 +81,7 @@
 {"key":"0370cd61987346ea","hanji":"教科文","tl":"kàu-kho-bûn","headword":"769e6b6e1bb8d5ed","sources":[{"source":"kautian","id":"22622"}],"accents":[],"tags":["讀冊"]}
 {"key":"037300024085bb26","hanji":"魚鱗","tl":"hû-lân","headword":"6453ba20ae6623f3","sources":[{"source":"kautian","id":"8147"}],"accents":[],"tags":["動物"]}
 {"key":"0373bd95e5ef36bf","hanji":"屏","tl":"pîng","headword":"6e013ddf079c08e8","sources":[{"source":"kautian","id":"15225"}],"accents":[],"tags":[]}
-{"key":"03754795f0e70cb7","hanji":"食米毋知米價。","tl":"Tsia̍h bí m̄ tsai bí kè.","headword":"d4b33c35ef7df18b","sources":[{"source":"kautian","id":"27067"}],"accents":[],"tags":[]}
+{"key":"03754795f0e70cb7","hanji":"食米毋知米價。","tl":"Tsia̍h bí m̄ tsai bí kè.","headword":"d4b33c35ef7df18b","sources":[{"source":"kautian","id":"27067"}],"accents":[],"tags":["俗語"]}
 {"key":"0377ae265e022393","hanji":"槌球","tl":"thuî-kiû","headword":"b59bf9ef13e0ccc9","sources":[{"source":"taigitv","id":"1243"}],"accents":[],"tags":["運動"]}
 {"key":"037870c05ba7d336","hanji":"頭先","tl":"thâu-sing","headword":"8ec55999b72ddd0f","sources":[{"source":"kautian","id":"12051"}],"accents":[],"tags":["時間"]}
 {"key":"0379e9fcf5d6fba6","hanji":"甌","tl":"au","headword":"4d63d6629ca80aa4","sources":[{"source":"kautian","id":"11777"}],"accents":[],"tags":["家私","形容"]}
@@ -118,7 +118,7 @@
 {"key":"03a23f59c86a2ba1","hanji":"圓栱門","tl":"uân-kong-mn̂g","headword":"7f144d999b2798d3","sources":[{"source":"kautian","id":"9387"},{"source":"stti","id":"103741-1"}],"accents":[],"tags":["厝宅"]}
 {"key":"03a31eb72e52a4b6","hanji":"部編本","tl":"Pōo-pian-pún","headword":"affe43c79df53048","sources":[{"source":"kautian","id":"24307"}],"accents":[],"tags":["讀冊"]}
 {"key":"03a37cc643bc6af0","hanji":"車主","tl":"tshia-tsú","headword":"ce324c65545847a7","sources":[{"source":"kautian","id":"22679"}],"accents":[],"tags":[]}
-{"key":"03a494aca52d0f00","hanji":"別人的錢開袂疼。","tl":"Pa̍t-lâng ê tsînn khai bē thiànn.","headword":"a7001fe16a95284b","sources":[{"source":"kautian","id":"28992"}],"accents":[],"tags":[]}
+{"key":"03a494aca52d0f00","hanji":"別人的錢開袂疼。","tl":"Pa̍t-lâng ê tsînn khai bē thiànn.","headword":"a7001fe16a95284b","sources":[{"source":"kautian","id":"28992"}],"accents":[],"tags":["俗語"]}
 {"key":"03a97b59b09bd7d6","hanji":"標","tl":"phiau","headword":"4045a6659203cc69","sources":[{"source":"kautian","id":"16735"}],"accents":[],"tags":[]}
 {"key":"03aa8a29f89cb258","hanji":"覓食","tl":"bā-tsia̍h","headword":"2930eae17442f14d","sources":[{"source":"kautian","id":"29411"},{"source":"stti","id":"101700-4"}],"accents":[],"tags":[]}
 {"key":"03ac40ee8812b0ee","hanji":"失神","tl":"sit-sîn","headword":"121e0f40d2e9c7ea","sources":[{"source":"kautian","id":"1748"}],"accents":[],"tags":["心情"]}

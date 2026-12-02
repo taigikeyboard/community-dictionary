@@ -24,7 +24,7 @@
 {"key":"0817edf4b13150ae","hanji":"符令","tl":"hû-līng","headword":"a1b0dc6091521264","sources":[{"source":"kautian","id":"28198"}],"accents":[],"tags":[]}
 {"key":"081a1cb4b006d26d","hanji":"懶","tl":"nuā","headword":"5d893df0fc635dd2","sources":[{"source":"kautian","id":"17301"}],"accents":[],"tags":[]}
 {"key":"081a92f6d1be300b","hanji":"專機","tl":"tsuan-ki","headword":"f9188a8cc064870e","sources":[{"source":"kautian","id":"23163"}],"accents":[],"tags":["交通"]}
-{"key":"081d0f3d18d95b86","hanji":"肉欲予人食，骨毋予人齧。","tl":"Bah beh hōo lâng tsia̍h, kut m̄ hōo lâng khè.","headword":"a3b27c7d7864b7aa","sources":[{"source":"kautian","id":"29014"}],"accents":[],"tags":[]}
+{"key":"081d0f3d18d95b86","hanji":"肉欲予人食，骨毋予人齧。","tl":"Bah beh hōo lâng tsia̍h, kut m̄ hōo lâng khè.","headword":"a3b27c7d7864b7aa","sources":[{"source":"kautian","id":"29014"}],"accents":[],"tags":["俗語"]}
 {"key":"081fe086e524228c","hanji":"渡海來臺","tl":"tōo-hái lâi Tâi","headword":"e1d8f30a2f8a7b3f","sources":[{"source":"stti","id":"101808-1"}],"accents":[],"tags":[]}
 {"key":"082013719ae685b0","hanji":"洘旱","tl":"khóo-uānn","headword":"3ebe774f2fb7e008","sources":[{"source":"kautian","id":"5137"}],"accents":["三峽偏泉腔"],"tags":["自然"]}
 {"key":"08211fe03b07ac24","hanji":"尿道","tl":"liō-tō","headword":"4454348af6ea159c","sources":[{"source":"kautian","id":"3118"}],"accents":[],"tags":["身軀"]}
@@ -148,7 +148,7 @@
 {"key":"08d8042475a654ba","hanji":"百合花","tl":"pik-ha̍p-hue","headword":"ccab97d5d2416851","sources":[{"source":"stti","id":"103364-1"}],"accents":[],"tags":[]}
 {"key":"08d8c5ba62565376","hanji":"事蹟","tl":"sū-tsik","headword":"0c8499732be48d28","sources":[{"source":"kautian","id":"23885"}],"accents":[],"tags":[]}
 {"key":"08db4442f587fbf1","hanji":"躇","tl":"tû","headword":"aab64b011293ac2e","sources":[{"source":"kautian","id":"17353"}],"accents":[],"tags":[]}
-{"key":"08dc2fffccabf101","hanji":"死道友，無死貧道。","tl":"Sí tō-iú, bô sí pîn-tō.","headword":"7f98361974155dde","sources":[{"source":"kautian","id":"27014"}],"accents":[],"tags":[]}
+{"key":"08dc2fffccabf101","hanji":"死道友，無死貧道。","tl":"Sí tō-iú, bô sí pîn-tō.","headword":"7f98361974155dde","sources":[{"source":"kautian","id":"27014"}],"accents":[],"tags":["俗語"]}
 {"key":"08df112fd4082bb4","hanji":"狽","tl":"puē","headword":"2731d1c88dc88fe3","sources":[{"source":"kautian","id":"15539"}],"accents":[],"tags":[]}
 {"key":"08df446bb78c92d7","hanji":"看樣","tl":"khuànn-iūnn","headword":"99fd591cf448ab25","sources":[{"source":"kautian","id":"5354"}],"accents":[],"tags":["動作"]}
 {"key":"08df44c3bb75d522","hanji":"勞改","tl":"lô-kái","headword":"7951893c0d08520c","sources":[{"source":"kautian","id":"25248"}],"accents":[],"tags":["動作"]}
@@ -161,7 +161,7 @@
 {"key":"08ef2482842a044d","hanji":"挺水性植物","tl":"thíng-tsuí-sìng si̍t-bu̍t","headword":"74311330d9f73843","sources":[{"source":"stti","id":"103936-1"}],"accents":[],"tags":[]}
 {"key":"08f28c9efc2517e1","hanji":"大埕","tl":"tuā-tiânn","headword":"2ee95fd697a68dba","sources":[{"source":"kautian","id":"20159"}],"accents":[],"tags":[]}
 {"key":"08f4f040d7f977cb","hanji":"卸妝","tl":"sià-tsong","headword":"ff8858aee477de30","sources":[{"source":"taigitv","id":"1485"}],"accents":[],"tags":["家私"]}
-{"key":"08f6984da6a407f5","hanji":"春雺曝死鬼，夏雺做大水。","tl":"Tshun bông pha̍k-sí kuí, hā bông tsò-tuā-tsuí.","headword":"5562b71835e1f390","sources":[{"source":"kautian","id":"27051"}],"accents":[],"tags":[]}
+{"key":"08f6984da6a407f5","hanji":"春雺曝死鬼，夏雺做大水。","tl":"Tshun bông pha̍k-sí kuí, hā bông tsò-tuā-tsuí.","headword":"5562b71835e1f390","sources":[{"source":"kautian","id":"27051"}],"accents":[],"tags":["俗語"]}
 {"key":"08f7fd88b059ff8a","hanji":"包含","tl":"pau-hâm","headword":"ec5fb20b6b62b614","sources":[{"source":"kautian","id":"22419"}],"accents":[],"tags":["動作","形容"]}
 {"key":"08f8b092430c299a","hanji":"出破","tl":"tshut-phuà","headword":"a06354134e706850","sources":[{"source":"kautian","id":"18032"}],"accents":[],"tags":["動作"]}
 {"key":"08fc5914abcfaa81","hanji":"運轉","tl":"ūn-tsuán","headword":"79842730abf7894a","sources":[{"source":"kautian","id":"10242"}],"accents":[],"tags":["動作"]}

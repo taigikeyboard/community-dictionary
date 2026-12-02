@@ -1,7 +1,7 @@
 {"key":"b00108b97ae86f64","hanji":"偷提","tl":"thau-e̍h","headword":"19ec4c3cfb46096e","sources":[{"source":"kautian","id":"6979"}],"accents":[],"tags":["動作"]}
 {"key":"b0014d9a0b362ed7","hanji":"宣佈","tl":"suan-pòo","headword":"6e5f1cf46dc07ba6","sources":[{"source":"kautian","id":"4864"}],"accents":[],"tags":["動作"]}
 {"key":"b001f49d3d9a278a","hanji":"集","tl":"tsi̍p","headword":"cf9eb11491b6db67","sources":[{"source":"kautian","id":"9216"}],"accents":[],"tags":[]}
-{"key":"b002f4c31f5332cc","hanji":"一面抹壁雙面光。","tl":"Tsi̍t bīn buah-piah siang bīn kng.","headword":"b77fd06da1b9ab8e","sources":[{"source":"kautian","id":"26867"}],"accents":[],"tags":[]}
+{"key":"b002f4c31f5332cc","hanji":"一面抹壁雙面光。","tl":"Tsi̍t bīn buah-piah siang bīn kng.","headword":"b77fd06da1b9ab8e","sources":[{"source":"kautian","id":"26867"}],"accents":[],"tags":["俗語"]}
 {"key":"b003ebb83ca04251","hanji":"薄","tl":"po̍k","headword":"29bd166cde9a03bd","sources":[{"source":"kautian","id":"17153"}],"accents":[],"tags":[]}
 {"key":"b009b2c6578ed4d5","hanji":"五筋膎","tl":"gǒo-kun-kuê","headword":"d33a48337a443586","sources":[{"source":"kautian","id":"730"}],"accents":["鹿港偏泉腔"],"tags":["動作"]}
 {"key":"b00a1da50acbb59d","hanji":"固然","tl":"kòo-jiân","headword":"a67a19d99ab613f8","sources":[{"source":"kautian","id":"23012"}],"accents":[],"tags":[]}
@@ -165,7 +165,7 @@
 {"key":"b0d6e21694462789","hanji":"佑","tl":"iū","headword":"6e9a743af32a2c9e","sources":[{"source":"kautian","id":"14819"}],"accents":[],"tags":[]}
 {"key":"b0d97a3a3df82cfb","hanji":"好死","tl":"hó-sí","headword":"04c66092e9423ee1","sources":[{"source":"kautian","id":"2317"}],"accents":[],"tags":["宗教"]}
 {"key":"b0dd05a309e6c2b7","hanji":"漳泉拚","tl":"Tsiang-Tsuân-piànn","headword":"ad8591adeb7734e1","sources":[{"source":"stti","id":"102185-2"}],"accents":[],"tags":[]}
-{"key":"b0de0fb44a62b94a","hanji":"嚴官府出厚賊；嚴爸母出阿里不達。","tl":"Giâm kuann-hú tshut kāu tsha̍t; giâm pē-bú tshut a-lí-put-ta̍t.","headword":"8971a468059083b2","sources":[{"source":"kautian","id":"27228"}],"accents":[],"tags":[]}
+{"key":"b0de0fb44a62b94a","hanji":"嚴官府出厚賊；嚴爸母出阿里不達。","tl":"Giâm kuann-hú tshut kāu tsha̍t; giâm pē-bú tshut a-lí-put-ta̍t.","headword":"8971a468059083b2","sources":[{"source":"kautian","id":"27228"}],"accents":[],"tags":["俗語"]}
 {"key":"b0e156e536044f07","hanji":"搭粉","tl":"tah-hún","headword":"2de9df4050cbe8d0","sources":[{"source":"taigitv","id":"1388"}],"accents":[],"tags":["家私"]}
 {"key":"b0e244d7f7f38f31","hanji":"生張","tl":"sinn-tiunn","headword":"f0ea763f4bc25cd0","sources":[{"source":"kautian","id":"13977"}],"accents":[],"tags":["身軀","性地"]}
 {"key":"b0e245cfce963c48","hanji":"單巡","tl":"tuann-sûn","headword":"29a0c828fe10c813","sources":[{"source":"taigitv","id":"1431"}],"accents":[],"tags":["身軀","家私"]}

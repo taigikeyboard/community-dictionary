@@ -25,7 +25,7 @@
 {"key":"3431e31a179dd083","hanji":"刺耙耙","tl":"tshiah-pê-pê","headword":"9088da7555e2c0c1","sources":[{"source":"kautian","id":"3661"}],"accents":[],"tags":["性地"]}
 {"key":"343280d25c6db43a","hanji":"𠞩","tl":"tsuî","headword":"b25bfc83a0853860","sources":[{"source":"kautian","id":"13469"}],"accents":["宜蘭偏漳腔","臺南混合腔"],"tags":["動作"]}
 {"key":"3432ac749e1fefe1","hanji":"東海","tl":"Tang-hái","headword":"bb70b1826223c912","sources":[{"source":"kautian","id":"4227"},{"source":"stti","id":"101011-1"}],"accents":[],"tags":["自然","地號名"]}
-{"key":"343310e4ba2971b9","hanji":"無三不成禮。","tl":"Bû sam put sîng lé.","headword":"57ea8e329d0378af","sources":[{"source":"kautian","id":"27136"}],"accents":[],"tags":[]}
+{"key":"343310e4ba2971b9","hanji":"無三不成禮。","tl":"Bû sam put sîng lé.","headword":"57ea8e329d0378af","sources":[{"source":"kautian","id":"27136"}],"accents":[],"tags":["俗語"]}
 {"key":"34358e2f7fe41eec","hanji":"家家戶戶","tl":"ke-ke-hōo-hōo","headword":"a3413cb583d8ca95","sources":[{"source":"kautian","id":"23754"}],"accents":[],"tags":["社會"]}
 {"key":"3436057925a2344d","hanji":"白癜","tl":"pe̍h-tiò","headword":"6cea851fa25a9990","sources":[{"source":"kautian","id":"2022"}],"accents":[],"tags":["病疼"]}
 {"key":"34362c88fbca0df7","hanji":"世俗人","tl":"sè-sio̍k-lâng","headword":"cdda428c0d5a985d","sources":[{"source":"kautian","id":"1340"}],"accents":[],"tags":[]}
@@ -113,7 +113,7 @@
 {"key":"34bbb1931d363ce6","hanji":"選定","tl":"suán-tīng","headword":"b10b0bfc5b326657","sources":[{"source":"kautian","id":"25924"}],"accents":[],"tags":["動作"]}
 {"key":"34bbe95617758f5a","hanji":"手指頭仔","tl":"tshiú-tsíng-thâu-á","headword":"63cc27008b55b4dc","sources":[{"source":"kautian","id":"993"}],"accents":[],"tags":["身軀"]}
 {"key":"34bc4bbabee8b344","hanji":"顯著","tl":"hián-tù","headword":"cb3dd87443e09fde","sources":[{"source":"kautian","id":"22823"}],"accents":[],"tags":["形容"]}
-{"key":"34bf20804f22e09a","hanji":"做戲的欲煞，看戲的毋煞。","tl":"Tsò-hì--ê beh suah, khuànn-hì--ê m̄ suah.","headword":"270aa52d036aea6b","sources":[{"source":"kautian","id":"27108"}],"accents":[],"tags":[]}
+{"key":"34bf20804f22e09a","hanji":"做戲的欲煞，看戲的毋煞。","tl":"Tsò-hì--ê beh suah, khuànn-hì--ê m̄ suah.","headword":"270aa52d036aea6b","sources":[{"source":"kautian","id":"27108"}],"accents":[],"tags":["俗語"]}
 {"key":"34bf25a2579f2024","hanji":"內建","tl":"luē-kiàn","headword":"51c9b341aabc8406","sources":[{"source":"taigitv","id":"1930"}],"accents":[],"tags":["科技"]}
 {"key":"34bfce5bd9cc6bed","hanji":"菜頭摠","tl":"tshài-thâu-tsáng","headword":"71e3e48c5c150597","sources":[{"source":"kautian","id":"29546"}],"accents":[],"tags":[]}
 {"key":"34c1e467e8004d04","hanji":"藥粕","tl":"io̍h-phoh","headword":"8d624fc28ba21ad6","sources":[{"source":"kautian","id":"12855"}],"accents":[],"tags":["病疼"]}

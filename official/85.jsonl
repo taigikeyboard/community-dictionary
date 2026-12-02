@@ -48,7 +48,7 @@
 {"key":"855d544371086ae9","hanji":"頂頭","tl":"tíng-thâu","headword":"8b0c038385eebc15","sources":[{"source":"kautian","id":"8077"}],"accents":[],"tags":["人物"]}
 {"key":"855dac8b308e3b7f","hanji":"上教","tl":"tsiūnn-kà","headword":"b431bb052050eb9b","sources":[{"source":"kautian","id":"13880"}],"accents":[],"tags":[]}
 {"key":"855e3e17d5fc4517","hanji":"起凊瘼","tl":"khí-tshìn-mōo","headword":"13b57f887181f7d7","sources":[{"source":"kautian","id":"6734"}],"accents":["三峽偏泉腔"],"tags":["病疼"]}
-{"key":"855f8d3247dd67b5","hanji":"尪姨順話尾，假童害眾人。","tl":"Ang-î sūn uē-bué, ké tâng hāi tsìng-lâng.","headword":"6291b2098248df28","sources":[{"source":"kautian","id":"27026"}],"accents":[],"tags":[]}
+{"key":"855f8d3247dd67b5","hanji":"尪姨順話尾，假童害眾人。","tl":"Ang-î sūn uē-bué, ké tâng hāi tsìng-lâng.","headword":"6291b2098248df28","sources":[{"source":"kautian","id":"27026"}],"accents":[],"tags":["俗語"]}
 {"key":"8560641e3a3be075","hanji":"自費","tl":"tsū-huì","headword":"ddf14994161cbf1d","sources":[{"source":"kautian","id":"2753"}],"accents":[],"tags":["生理"]}
 {"key":"85636060d62ca677","hanji":"日後","tl":"li̍t-āu","headword":"dd60757a30016011","sources":[{"source":"kautian","id":"986"}],"accents":[],"tags":["時間"]}
 {"key":"85655dab44d1d0e3","hanji":"檢索","tl":"kiám-sik","headword":"9609a49e52462831","sources":[{"source":"kautian","id":"23267"}],"accents":[],"tags":["動作"]}
@@ -71,7 +71,7 @@
 {"key":"857dfb8f439c1aa0","hanji":"線頭","tl":"suànn-thâu","headword":"d6706a96220c9b6c","sources":[{"source":"kautian","id":"11302"}],"accents":[],"tags":["家私"]}
 {"key":"857fb5e95e3e1d0d","hanji":"北部","tl":"pak-pōo","headword":"2e8bdbe29ea1fb28","sources":[{"source":"kautian","id":"1542"}],"accents":[],"tags":["自然"]}
 {"key":"85811de3727abca4","hanji":"財產權","tl":"tsâi-sán-khuân","headword":"4d6b9642f986b912","sources":[{"source":"stti","id":"104023-1"}],"accents":[],"tags":[]}
-{"key":"85816ecd7936f279","hanji":"相分食有賰，相搶食無份。","tl":"Sio-pun tsia̍h ū tshun, sio-tshiúnn tsia̍h bô hūn.","headword":"824640eb35f64073","sources":[{"source":"kautian","id":"27057"}],"accents":[],"tags":[]}
+{"key":"85816ecd7936f279","hanji":"相分食有賰，相搶食無份。","tl":"Sio-pun tsia̍h ū tshun, sio-tshiúnn tsia̍h bô hūn.","headword":"824640eb35f64073","sources":[{"source":"kautian","id":"27057"}],"accents":[],"tags":["俗語"]}
 {"key":"8582441d79c2d8cc","hanji":"演奏","tl":"ián-tsàu","headword":"375077b54e7583da","sources":[{"source":"kautian","id":"10621"},{"source":"stti","id":"102175-1"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"8582ead13cf5eefe","hanji":"囡仔人","tl":"gín-á-lâng","headword":"ff0f9dff4b6fdf5b","sources":[{"source":"kautian","id":"2144"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["親情"]}
 {"key":"8583d1f3fa857a48","hanji":"選擇","tl":"suán-ti̍k","headword":"65ec67cc30ddff9d","sources":[{"source":"kautian","id":"11980"}],"accents":[],"tags":[]}
@@ -159,6 +159,6 @@
 {"key":"85f5ba35a6816359","hanji":"環保人士","tl":"khuân-pó jîn-sū","headword":"ab7d014b2a41a42c","sources":[{"source":"stti","id":"102511-1"}],"accents":[],"tags":[]}
 {"key":"85f704eba58caaf8","hanji":"箏形","tl":"tsing-hîng","headword":"e22370d0a32e4b7d","sources":[{"source":"stti","id":"104707-1"}],"accents":[],"tags":[]}
 {"key":"85f787cec3b7d8a4","hanji":"斷定","tl":"tuàn-tīng","headword":"ddc852d696243499","sources":[{"source":"kautian","id":"26713"}],"accents":[],"tags":[]}
-{"key":"85f86ec6c1610686","hanji":"食雞，會起家；食鰇魚，生囡仔好育飼。","tl":"Tsia̍h ke, ē khí-ke; tsia̍h jiû-hî, senn gín-á hó io-tshī.","headword":"e7b21d93273d1da6","sources":[{"source":"kautian","id":"27077"}],"accents":[],"tags":[]}
+{"key":"85f86ec6c1610686","hanji":"食雞，會起家；食鰇魚，生囡仔好育飼。","tl":"Tsia̍h ke, ē khí-ke; tsia̍h jiû-hî, senn gín-á hó io-tshī.","headword":"e7b21d93273d1da6","sources":[{"source":"kautian","id":"27077"}],"accents":[],"tags":["俗語"]}
 {"key":"85fa0fa69f40689e","hanji":"傷重","tl":"siong-tiōng","headword":"16f8cd7511a91064","sources":[{"source":"kautian","id":"9322"}],"accents":[],"tags":["病疼","生理","形容"]}
 {"key":"85fce512393a594f","hanji":"眼","tl":"gán","headword":"1ff147b0c6286add","sources":[{"source":"kautian","id":"7642"}],"accents":[],"tags":["身軀","動作"]}

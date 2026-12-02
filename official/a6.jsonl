@@ -69,7 +69,7 @@
 {"key":"a670026c69e1d37d","hanji":"玲","tl":"lîng","headword":"6f7a239f2e7ba91d","sources":[{"source":"kautian","id":"15305"}],"accents":[],"tags":[]}
 {"key":"a67004aef72a11d4","hanji":"杭","tl":"hâng","headword":"6083c2ca5fec9097","sources":[{"source":"kautian","id":"15069"}],"accents":[],"tags":[]}
 {"key":"a6739e064545ff69","hanji":"南投瓷的筒仔米糕","tl":"Lâm-tâu-huî--ê tâng-á-bí-ko","headword":"e47f64b8fcbca7dc","sources":[{"source":"kungge","id":"O1134"}],"accents":[],"tags":[]}
-{"key":"a675fe6fa55d21bb","hanji":"好歹在心內，喙脣皮相款待。","tl":"Hó-pháinn tsāi sim-lāi, tshuì-tûn-phuê sio khuán-thāi.","headword":"cb4d3305ff8ea06b","sources":[{"source":"kautian","id":"26994"}],"accents":[],"tags":[]}
+{"key":"a675fe6fa55d21bb","hanji":"好歹在心內，喙脣皮相款待。","tl":"Hó-pháinn tsāi sim-lāi, tshuì-tûn-phuê sio khuán-thāi.","headword":"cb4d3305ff8ea06b","sources":[{"source":"kautian","id":"26994"}],"accents":[],"tags":["俗語"]}
 {"key":"a67619ef3fa7c9b5","hanji":"òo-tah","tl":"òo-tah","headword":"8be393a2273a6324","sources":[{"source":"taigitv","id":"2035"}],"accents":[],"tags":["運動"]}
 {"key":"a6772e319296c8cb","hanji":"sàng-sòo","tl":"sàng-sòo","headword":"c9370b593b7657e5","sources":[{"source":"stti","id":"101412-1"}],"accents":[],"tags":[]}
 {"key":"a677a4e8fa8bf46d","hanji":"掠中和","tl":"lia̍h-tiong-hô","headword":"412aae127f0247a1","sources":[{"source":"kautian","id":"28129"}],"accents":[],"tags":["性地","動作"]}
@@ -113,7 +113,7 @@
 {"key":"a69fc62f37604169","hanji":"理想","tl":"lí-sióng","headword":"2bae8126421a6534","sources":[{"source":"kautian","id":"22246"}],"accents":[],"tags":["心情"]}
 {"key":"a69fe3fa3607c061","hanji":"虯虯","tl":"khiû-khiû","headword":"2430f3ddc91ca2ff","sources":[{"source":"kautian","id":"4564"}],"accents":[],"tags":["形容"]}
 {"key":"a6a2d9da80c6163d","hanji":"嚨喉蒂仔","tl":"nâ-âu-tì-á","headword":"e63ec3bccaefce9c","sources":[{"source":"kautian","id":"12768"}],"accents":["三峽偏泉腔","宜蘭偏漳腔"],"tags":["身軀"]}
-{"key":"a6a535c3aa4c0601","hanji":"喝水會堅凍。","tl":"Huah tsuí ē kian-tàng.","headword":"9cbd29edcdb99e15","sources":[{"source":"kautian","id":"29737"}],"accents":[],"tags":[]}
+{"key":"a6a535c3aa4c0601","hanji":"喝水會堅凍。","tl":"Huah tsuí ē kian-tàng.","headword":"9cbd29edcdb99e15","sources":[{"source":"kautian","id":"29737"}],"accents":[],"tags":["俗語"]}
 {"key":"a6a5755c7bf2c1b6","hanji":"子宮頭","tl":"tsú-kiong-thâu","headword":"562f959117ae9538","sources":[{"source":"stti","id":"102839-1"}],"accents":[],"tags":[]}
 {"key":"a6a59e6ddc663f7e","hanji":"蜂仔炮","tl":"phang-á-phàu","headword":"08f19cc96b8d8e51","sources":[{"source":"kautian","id":"27286"},{"source":"stti","id":"104600-1"}],"accents":[],"tags":[]}
 {"key":"a6a683d6c051f64c","hanji":"領土","tl":"líng-thóo","headword":"a071e2c472576ba0","sources":[{"source":"kautian","id":"10922"}],"accents":[],"tags":[]}

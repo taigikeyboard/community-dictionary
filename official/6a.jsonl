@@ -50,7 +50,7 @@
 {"key":"6a409aa53dc90701","hanji":"水流","tl":"tsuí-lâu","headword":"290036fd62a5b167","sources":[{"source":"kautian","id":"17937"}],"accents":[],"tags":[]}
 {"key":"6a41a0f8f68fea00","hanji":"溪口","tl":"khe-kháu","headword":"36e44cc1305cb5da","sources":[{"source":"stti","id":"101020-2"}],"accents":[],"tags":[]}
 {"key":"6a420ef5b481072b","hanji":"別日仔","tl":"pa̍t-li̍t-á","headword":"eb2c4f2e870b1b73","sources":[{"source":"kautian","id":"2975"}],"accents":[],"tags":["時間"]}
-{"key":"6a460a8dd84c3f1a","hanji":"一代親，二代表，三代毋捌了了。","tl":"It tāi tshin, jī tāi piáu, sann tāi m̄ bat liáu-liáu.","headword":"668c014ede73ae73","sources":[{"source":"kautian","id":"26860"}],"accents":[],"tags":[]}
+{"key":"6a460a8dd84c3f1a","hanji":"一代親，二代表，三代毋捌了了。","tl":"It tāi tshin, jī tāi piáu, sann tāi m̄ bat liáu-liáu.","headword":"668c014ede73ae73","sources":[{"source":"kautian","id":"26860"}],"accents":[],"tags":["俗語"]}
 {"key":"6a48623634cbfc16","hanji":"瓤","tl":"liông","headword":"d15c779b626c8236","sources":[{"source":"kautian","id":"17490"}],"accents":[],"tags":[]}
 {"key":"6a49841350061cec","hanji":"哼","tl":"hainn","headword":"72fdee77d3fbf79e","sources":[{"source":"kautian","id":"5799"}],"accents":[],"tags":["動作"]}
 {"key":"6a4c6d8fb15e0397","hanji":"良性","tl":"liông-sìng","headword":"eafd4d78da7effce","sources":[{"source":"kautian","id":"24228"}],"accents":[],"tags":["形容"]}
@@ -70,7 +70,7 @@
 {"key":"6a640b5248ec18d9","hanji":"篷","tl":"hông","headword":"8ad5727761c3e3fc","sources":[{"source":"kautian","id":"17117"}],"accents":[],"tags":[]}
 {"key":"6a659b16f7f77493","hanji":"雞𧉟","tl":"kue-tâi","headword":"492893d13f5f7e94","sources":[{"source":"kautian","id":"12659"}],"accents":["鹿港偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["動物"]}
 {"key":"6a6723b9fa03781f","hanji":"公佈欄","tl":"kong-pòo-nuâ","headword":"692579216ab31da4","sources":[{"source":"stti","id":"102939-1"}],"accents":[],"tags":[]}
-{"key":"6a68b47b835200a8","hanji":"錢四跤，人兩跤。","tl":"Tsînn sì kha, lâng nn̄g kha.","headword":"554b761051676797","sources":[{"source":"kautian","id":"27201"}],"accents":[],"tags":[]}
+{"key":"6a68b47b835200a8","hanji":"錢四跤，人兩跤。","tl":"Tsînn sì kha, lâng nn̄g kha.","headword":"554b761051676797","sources":[{"source":"kautian","id":"27201"}],"accents":[],"tags":["俗語"]}
 {"key":"6a69c3ccc6d7863e","hanji":"談話","tl":"tâm-uē","headword":"c41aeb59a19c2bde","sources":[{"source":"kautian","id":"22845"}],"accents":[],"tags":[]}
 {"key":"6a6f0840d31df853","hanji":"sài-sù","tl":"sài-sù","headword":"96f4cb0d1633c06d","sources":[{"source":"kautian","id":"20493"}],"accents":[],"tags":["外來語"]}
 {"key":"6a6f2c616ae7fcff","hanji":"耽","tl":"tânn","headword":"02c7603ca81edc45","sources":[{"source":"kautian","id":"15593"}],"accents":[],"tags":[]}
@@ -102,7 +102,7 @@
 {"key":"6a9dead75e8fc9a1","hanji":"磺水","tl":"hông-tsuí","headword":"b8ed628803be0a79","sources":[{"source":"kautian","id":"12236"}],"accents":[],"tags":["自然"]}
 {"key":"6a9f7cd14006d7fc","hanji":"運動攀登","tl":"ūn-tōng phan-ting","headword":"91cacdf778a52fb5","sources":[{"source":"taigitv","id":"1027"}],"accents":[],"tags":["運動"]}
 {"key":"6a9fd6ac9b634945","hanji":"下頭","tl":"ē-thâu","headword":"8cf554c8fd3cb02c","sources":[{"source":"kautian","id":"17848"}],"accents":[],"tags":[]}
-{"key":"6aa089382b9db7e5","hanji":"喙脣皮相款待。","tl":"Tshuì-tûn-phuê sio khuán-thāi.","headword":"9958fa11f9b69cb7","sources":[{"source":"kautian","id":"27128"}],"accents":[],"tags":[]}
+{"key":"6aa089382b9db7e5","hanji":"喙脣皮相款待。","tl":"Tshuì-tûn-phuê sio khuán-thāi.","headword":"9958fa11f9b69cb7","sources":[{"source":"kautian","id":"27128"}],"accents":[],"tags":["俗語"]}
 {"key":"6aa1f8c5e7c065af","hanji":"斜糕形","tl":"tshiâ-ko-hîng","headword":"6d02cd2b79a029d9","sources":[{"source":"stti","id":"101869-3"}],"accents":[],"tags":[]}
 {"key":"6aa37d59ed69a203","hanji":"驗尿","tl":"giām-jiō","headword":"1a11df9e580349e9","sources":[{"source":"kautian","id":"30230"}],"accents":[],"tags":["病疼"]}
 {"key":"6aa3a9b31ead338e","hanji":"中藥","tl":"tiong-io̍h","headword":"390d916171c3f2a9","sources":[{"source":"kautian","id":"25448"},{"source":"stti","id":"102910-1"}],"accents":[],"tags":["病疼"]}

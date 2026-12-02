@@ -23,7 +23,7 @@
 {"key":"7f2e367a325fe1bb","hanji":"報名費","tl":"pò-miâ-huì","headword":"3ea08b33c4e97021","sources":[{"source":"kautian","id":"29624"}],"accents":[],"tags":["生理"]}
 {"key":"7f2e970d8dc85d4b","hanji":"繪本","tl":"huē-pún","headword":"0acfa681d06b05c0","sources":[{"source":"stti","id":"102590-1"}],"accents":[],"tags":[]}
 {"key":"7f3043235e51a8d7","hanji":"聲明","tl":"sing-bîng","headword":"1d3f6f495128b979","sources":[{"source":"kautian","id":"12307"}],"accents":[],"tags":[]}
-{"key":"7f30bea7be577581","hanji":"馬四跤也會著觸。","tl":"Bé sì kha iā ē tio̍h-tak.","headword":"c0f34ba2805b9ea8","sources":[{"source":"kautian","id":"29027"}],"accents":[],"tags":[]}
+{"key":"7f30bea7be577581","hanji":"馬四跤也會著觸。","tl":"Bé sì kha iā ē tio̍h-tak.","headword":"c0f34ba2805b9ea8","sources":[{"source":"kautian","id":"29027"}],"accents":[],"tags":["俗語"]}
 {"key":"7f3183d2227ed9d7","hanji":"放大","tl":"hòng-tuā","headword":"782182bd41d2ec5d","sources":[{"source":"kautian","id":"22923"},{"source":"stti","id":"103603-1"}],"accents":[],"tags":["動作"]}
 {"key":"7f33ceea8e7f48ab","hanji":"受苦","tl":"siū-khóo","headword":"32ebb81a2adc21e0","sources":[{"source":"kautian","id":"3651"}],"accents":[],"tags":[]}
 {"key":"7f341d199851eb7d","hanji":"編輯","tl":"pian-tsi̍p","headword":"db47df064099d923","sources":[{"source":"kautian","id":"11301"}],"accents":[],"tags":[]}
@@ -134,7 +134,7 @@
 {"key":"7fe189900912347a","hanji":"別世","tl":"pia̍t-sè","headword":"13b51ef177967e82","sources":[{"source":"kautian","id":"27509"}],"accents":[],"tags":[]}
 {"key":"7fe4023aa630d9c8","hanji":"陸地","tl":"lio̍k-tē","headword":"5580b5c0c813813f","sources":[{"source":"kautian","id":"25247"}],"accents":[],"tags":["自然"]}
 {"key":"7fe4b145bcfe0860","hanji":"助燃性","tl":"tsōo-jiân-sìng","headword":"51f3c8846b6343ce","sources":[{"source":"stti","id":"103434-1"}],"accents":[],"tags":[]}
-{"key":"7fe4d84434b93e6e","hanji":"戇的也有一項會。","tl":"Gōng--ê iā ū tsi̍t hāng ē.","headword":"14accee7f615f720","sources":[{"source":"kautian","id":"27235"}],"accents":[],"tags":[]}
+{"key":"7fe4d84434b93e6e","hanji":"戇的也有一項會。","tl":"Gōng--ê iā ū tsi̍t hāng ē.","headword":"14accee7f615f720","sources":[{"source":"kautian","id":"27235"}],"accents":[],"tags":["俗語"]}
 {"key":"7fe500f2af9338e5","hanji":"遍佈","tl":"piàn-pòo","headword":"4449ac80064bab2d","sources":[{"source":"kautian","id":"26581"}],"accents":[],"tags":["形容"]}
 {"key":"7fe6140390404efb","hanji":"郭","tl":"Keh","headword":"bc882de009ec7c24","sources":[{"source":"kautian","id":"21986"}],"accents":[],"tags":[],"otherAccents":[{"source":"kautian","id":"15900","accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"]}]}
 {"key":"7fe7408cf72a5a7f","hanji":"看有起","tl":"khuànn-ū-khí","headword":"35f12782fb313349","sources":[{"source":"kautian","id":"5327"}],"accents":[],"tags":["動作"]}

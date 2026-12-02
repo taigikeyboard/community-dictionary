@@ -132,7 +132,7 @@
 {"key":"52d2f048644a05b7","hanji":"小說","tl":"siáu-suat","headword":"3240d50e9566a57e","sources":[{"source":"kautian","id":"502"},{"source":"stti","id":"100148-1"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"52d3bfb5a39a0c6f","hanji":"電池篋仔","tl":"tiān-tî kheh-á","headword":"e7c4220f04e11c97","sources":[{"source":"stti","id":"102110-2"}],"accents":[],"tags":[]}
 {"key":"52d424f409e0695b","hanji":"喊","tl":"hán","headword":"c093fca8251cfd9e","sources":[{"source":"kautian","id":"14309"}],"accents":[],"tags":[]}
-{"key":"52d49495d33ad35b","hanji":"陰鴆陰鴆，咬人三寸深。","tl":"Im-thim-im-thim, kā lâng sann tshùn tshim.","headword":"b0ceb4423b0f2fc7","sources":[{"source":"kautian","id":"27123"}],"accents":[],"tags":[]}
+{"key":"52d49495d33ad35b","hanji":"陰鴆陰鴆，咬人三寸深。","tl":"Im-thim-im-thim, kā lâng sann tshùn tshim.","headword":"b0ceb4423b0f2fc7","sources":[{"source":"kautian","id":"27123"}],"accents":[],"tags":["俗語"]}
 {"key":"52d700e1f838a6c6","hanji":"穿","tl":"tshiōng","headword":"9332df8f38ad2e27","sources":[{"source":"kautian","id":"5315"}],"accents":["宜蘭偏漳腔"],"tags":["家私"]}
 {"key":"52d7062e26ba260f","hanji":"版圖","tl":"pán-tôo","headword":"975bf39b454c81cb","sources":[{"source":"kautian","id":"24502"}],"accents":[],"tags":[]}
 {"key":"52d9a99910594679","hanji":"惱","tl":"náu","headword":"7a5edb0abf5da5bb","sources":[{"source":"kautian","id":"15994"}],"accents":[],"tags":[]}
@@ -146,7 +146,7 @@
 {"key":"52e980d5145876be","hanji":"主宰","tl":"tsú-tsái","headword":"f794bcac337cd30c","sources":[{"source":"kautian","id":"24430"}],"accents":[],"tags":["動作"]}
 {"key":"52e99eaed9acaf80","hanji":"合仔趁","tl":"ha̍p-á-thàn","headword":"da19423645b4c97e","sources":[{"source":"kautian","id":"27314"}],"accents":[],"tags":["生理"]}
 {"key":"52ea207e24c0c4f4","hanji":"三年水流東，三年水流西。","tl":"Sann nî tsuí lâu tang, sann nî tsuí lâu sai.","headword":"5643dc07651c2a99","sources":[{"source":"kautian","id":"27777"}],"accents":[],"tags":[]}
-{"key":"52ead19e2dd151c6","hanji":"一喙掛雙舌。","tl":"Tsi̍t tshuì kuà siang tsi̍h.","headword":"8adeb1a3004c0fde","sources":[{"source":"kautian","id":"26873"}],"accents":[],"tags":[]}
+{"key":"52ead19e2dd151c6","hanji":"一喙掛雙舌。","tl":"Tsi̍t tshuì kuà siang tsi̍h.","headword":"8adeb1a3004c0fde","sources":[{"source":"kautian","id":"26873"}],"accents":[],"tags":["俗語"]}
 {"key":"52eb15e7fda0833b","hanji":"放工","tl":"pàng-kang","headword":"7b0726ce9d3326a9","sources":[{"source":"kautian","id":"3976"}],"accents":[],"tags":[]}
 {"key":"52ed7000b6865bb0","hanji":"看款","tl":"khuànn-khuán","headword":"59737dc9e77935c3","sources":[{"source":"kautian","id":"5346"}],"accents":[],"tags":["心情"]}
 {"key":"52ee695d684bd658","hanji":"繚索","tl":"liāu-soh","headword":"5cbc4d04b6c97ebf","sources":[{"source":"kautian","id":"12568"}],"accents":[],"tags":["家私"]}

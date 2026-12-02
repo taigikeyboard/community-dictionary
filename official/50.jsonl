@@ -61,7 +61,7 @@
 {"key":"505da524606844d0","hanji":"登機","tl":"ting-ki","headword":"b547e83f90b9b5a7","sources":[{"source":"kautian","id":"24582"}],"accents":[],"tags":["交通","𨑨迌"]}
 {"key":"505f3a56143b0e19","hanji":"欖仁","tl":"lám-jîn","headword":"b4fe44187c9ff9ef","sources":[{"source":"kautian","id":"27673"}],"accents":[],"tags":[]}
 {"key":"506060305108f1c6","hanji":"會得通","tl":"ē-tit-thang","headword":"ca119d3ae94c686a","sources":[{"source":"kautian","id":"9606"}],"accents":[],"tags":[]}
-{"key":"506237d385625d0a","hanji":"生食都無夠，哪有通曝乾。","tl":"Tshenn tsia̍h to bô-kàu, ná ū thang pha̍k-kuann.","headword":"abb0124dcbc35e78","sources":[{"source":"kautian","id":"26977"}],"accents":[],"tags":[]}
+{"key":"506237d385625d0a","hanji":"生食都無夠，哪有通曝乾。","tl":"Tshenn tsia̍h to bô-kàu, ná ū thang pha̍k-kuann.","headword":"abb0124dcbc35e78","sources":[{"source":"kautian","id":"26977"}],"accents":[],"tags":["俗語"]}
 {"key":"5062c200f6ef5a48","hanji":"栱","tl":"kóng","headword":"f06f9d2c270729a4","sources":[{"source":"kautian","id":"15500"}],"accents":[],"tags":[]}
 {"key":"50640428437d7587","hanji":"接力走標","tl":"tsiap-li̍k tsáu-pio","headword":"987490d6d402029e","sources":[{"source":"taigitv","id":"15"}],"accents":[],"tags":["人物","運動"]}
 {"key":"50652ce0b865176f","hanji":"披衫","tl":"phi-sann","headword":"075809154160570d","sources":[{"source":"kautian","id":"4059"}],"accents":[],"tags":["動作"]}
@@ -115,7 +115,7 @@
 {"key":"50ce20996f2d8c51","hanji":"蝶仔泅","tl":"ia̍h-á-siû","headword":"381ba7a7b993ddbd","sources":[{"source":"kautian","id":"29434"},{"source":"taigitv","id":"1580"}],"accents":[],"tags":["運動"]}
 {"key":"50ce95475494d09b","hanji":"自作孽","tl":"tsū-tsok-gia̍t","headword":"3b6c7b360c240ba7","sources":[{"source":"kautian","id":"2658"}],"accents":[],"tags":["性地"]}
 {"key":"50cef97d9715bd2f","hanji":"半票","tl":"puànn-phiò","headword":"eaade14e9eb8a611","sources":[{"source":"kautian","id":"28825"}],"accents":[],"tags":["𨑨迌"]}
-{"key":"50d178a3a8c33e6b","hanji":"豬岫毋值狗岫穩。","tl":"Ti-siū m̄-ta̍t káu-siū ún.","headword":"026e30e3369fb3dd","sources":[{"source":"kautian","id":"27191"}],"accents":[],"tags":[]}
+{"key":"50d178a3a8c33e6b","hanji":"豬岫毋值狗岫穩。","tl":"Ti-siū m̄-ta̍t káu-siū ún.","headword":"026e30e3369fb3dd","sources":[{"source":"kautian","id":"27191"}],"accents":[],"tags":["俗語"]}
 {"key":"50d6df1929e770f7","hanji":"桑材仔","tl":"sng-tsâi-á","headword":"d32e77703b9675ac","sources":[{"source":"kautian","id":"18773"}],"accents":["三峽偏泉腔","臺北偏泉腔"],"tags":[]}
 {"key":"50d89fad51f2404b","hanji":"無去","tl":"bô khì","headword":"082a22af0e7522f2","sources":[{"source":"kautian","id":"8590"}],"accents":[],"tags":["動作"]}
 {"key":"50da7df8cc8408fd","hanji":"牛鞭","tl":"gû-pian","headword":"16bf4c7a281fcfb9","sources":[{"source":"kautian","id":"30242"}],"accents":[],"tags":["食食","動物"]}

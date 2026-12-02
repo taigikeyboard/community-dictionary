@@ -61,7 +61,7 @@
 {"key":"7d73214c52ace60b","hanji":"請示","tl":"tshíng-sī","headword":"e9f4674729224abf","sources":[{"source":"kautian","id":"11409"}],"accents":[],"tags":[]}
 {"key":"7d736154baea7023","hanji":"珠螺膎","tl":"tsu-lê-kê","headword":"dd8c6572fdb501b6","sources":[{"source":"kautian","id":"6369"}],"accents":[],"tags":["食食"]}
 {"key":"7d74b1a093ca8449","hanji":"糟","tl":"tsau","headword":"2d92c0612eef3ff9","sources":[{"source":"kautian","id":"17123"}],"accents":[],"tags":[]}
-{"key":"7d75e88022cf5f81","hanji":"七月半鴨仔，毋知死活。","tl":"Tshit-gue̍h-puànn ah-á, m̄ tsai sí-ua̍h.","headword":"87d20f7a576f65cc","sources":[{"source":"kautian","id":"26882"}],"accents":[],"tags":[]}
+{"key":"7d75e88022cf5f81","hanji":"七月半鴨仔，毋知死活。","tl":"Tshit-gue̍h-puànn ah-á, m̄ tsai sí-ua̍h.","headword":"87d20f7a576f65cc","sources":[{"source":"kautian","id":"26882"}],"accents":[],"tags":["俗語"]}
 {"key":"7d760a8c77e2ad6b","hanji":"照明","tl":"tsiàu-bîng","headword":"055d85a2d765dc43","sources":[{"source":"kautian","id":"23094"}],"accents":[],"tags":["家私"]}
 {"key":"7d7aa9e97f14b7cf","hanji":"幼兒園","tl":"iù-jî-hn̂g","headword":"fa7dbd533e452591","sources":[{"source":"stti","id":"100517-1"}],"accents":[],"tags":[]}
 {"key":"7d7b81e7f60b54f2","hanji":"樂暢","tl":"lo̍k-thiòng","headword":"cc039a942d3073e7","sources":[{"source":"kautian","id":"11137"}],"accents":[],"tags":[]}
@@ -91,14 +91,14 @@
 {"key":"7da63ab343612c9f","hanji":"嘿","tl":"--hennh","headword":"7c46ca8d3bf24755","sources":[{"source":"kautian","id":"10975"}],"accents":[],"tags":[]}
 {"key":"7da85b9aff2471a4","hanji":"抹壁","tl":"buah-piah","headword":"d926e74610c5b1ec","sources":[{"source":"kautian","id":"4146"}],"accents":[],"tags":["科技"]}
 {"key":"7dac776969bf4152","hanji":"順從","tl":"sūn-tsiông","headword":"e1c79a7a4e647bd8","sources":[{"source":"kautian","id":"9259"}],"accents":[],"tags":["動作"]}
-{"key":"7dad043ae5d9e4bb","hanji":"你看我殕殕，我看你霧霧。","tl":"Lí khuànn guá phú-phú, guá khuànn lí bū-bū.","headword":"937a06617e809cf2","sources":[{"source":"kautian","id":"29019"}],"accents":[],"tags":[]}
+{"key":"7dad043ae5d9e4bb","hanji":"你看我殕殕，我看你霧霧。","tl":"Lí khuànn guá phú-phú, guá khuànn lí bū-bū.","headword":"937a06617e809cf2","sources":[{"source":"kautian","id":"29019"}],"accents":[],"tags":["俗語"]}
 {"key":"7dad3555ba515ac2","hanji":"仙桃","tl":"sian-thô","headword":"f3c4bf485e1c2cb6","sources":[{"source":"kautian","id":"1350"}],"accents":[],"tags":["食食","植物"]}
 {"key":"7dae78601fc3f080","hanji":"發角","tl":"huat-kak","headword":"16560348bbdd4a88","sources":[{"source":"kautian","id":"8712"}],"accents":[],"tags":["動物","性地"]}
 {"key":"7dafe22cbfc5b0a3","hanji":"推行","tl":"thui-hîng","headword":"21200f276305d0d1","sources":[{"source":"kautian","id":"7340"}],"accents":[],"tags":["動作"]}
 {"key":"7db23720aa449537","hanji":"老年人口","tl":"lāu-liân jîn-kháu","headword":"550c71b7bf6b84ec","sources":[{"source":"stti","id":"100743-1"}],"accents":[],"tags":[]}
 {"key":"7db3e6c243bc01d8","hanji":"礤簽","tl":"tshuah-tshiam","headword":"c6508ccc426fd419","sources":[{"source":"kautian","id":"13004"}],"accents":[],"tags":["食食"]}
 {"key":"7db753930c0d3958","hanji":"店頭家","tl":"tiàm-thâu-ke","headword":"e43d4e9fd810bfb5","sources":[{"source":"kautian","id":"3869"}],"accents":[],"tags":["生理"]}
-{"key":"7db76e3892caf50a","hanji":"神明興，弟子窮。","tl":"Sîn-bîng hing, tē-tsú kîng.","headword":"1533c8b5120d3eb0","sources":[{"source":"kautian","id":"27091"}],"accents":[],"tags":[]}
+{"key":"7db76e3892caf50a","hanji":"神明興，弟子窮。","tl":"Sîn-bîng hing, tē-tsú kîng.","headword":"1533c8b5120d3eb0","sources":[{"source":"kautian","id":"27091"}],"accents":[],"tags":["俗語"]}
 {"key":"7db88b3bc6a3ef92","hanji":"草堆","tl":"tsháu-tui","headword":"f5ffccd819df0987","sources":[{"source":"kautian","id":"28951"}],"accents":[],"tags":["植物"]}
 {"key":"7db88c588faac058","hanji":"平反","tl":"pîng-huán","headword":"5d2f5a5fc1bd6aeb","sources":[{"source":"kautian","id":"26085"}],"accents":[],"tags":["動作"]}
 {"key":"7db8be163677eafd","hanji":"所得稅","tl":"sóo-tik-suè","headword":"445f8277a2eaf904","sources":[{"source":"kautian","id":"4087"}],"accents":[],"tags":["生理"]}

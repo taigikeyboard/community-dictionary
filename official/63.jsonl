@@ -68,7 +68,7 @@
 {"key":"6378165a2e893a7e","hanji":"添","tl":"thiam","headword":"8ad85c2b08001744","sources":[{"source":"kautian","id":"7511"}],"accents":[],"tags":[]}
 {"key":"637b2bf3ae038d1c","hanji":"介入","tl":"kài-li̍p","headword":"c17234872b457274","sources":[{"source":"kautian","id":"22514"}],"accents":[],"tags":["動作"]}
 {"key":"637d32e8d15c9bba","hanji":"變無路","tl":"pìnn-bô-lōo","headword":"5e086599f6cc7c8f","sources":[{"source":"kautian","id":"20296"}],"accents":[],"tags":[]}
-{"key":"637e69314e86f6c6","hanji":"細漢煩惱伊袂大，大漢煩惱伊未娶。","tl":"Sè-hàn huân-ló i bē tuā, tuā-hàn huân-ló i buē tshuā.","headword":"7e8122d893d5d286","sources":[{"source":"kautian","id":"27120"}],"accents":[],"tags":[]}
+{"key":"637e69314e86f6c6","hanji":"細漢煩惱伊袂大，大漢煩惱伊未娶。","tl":"Sè-hàn huân-ló i bē tuā, tuā-hàn huân-ló i buē tshuā.","headword":"7e8122d893d5d286","sources":[{"source":"kautian","id":"27120"}],"accents":[],"tags":["俗語"]}
 {"key":"637f9926407702c0","hanji":"嚷","tl":"gióng","headword":"34bdb0849286b957","sources":[{"source":"kautian","id":"12948"}],"accents":["臺中偏漳腔"],"tags":[]}
 {"key":"6380ea3b0fec32b1","hanji":"紛紛","tl":"hun-hun","headword":"a148d390157ecb22","sources":[{"source":"kautian","id":"22368"}],"accents":[],"tags":[]}
 {"key":"63811531a9d514a2","hanji":"䫌","tl":"phué","headword":"935c05d334cf24fd","sources":[{"source":"kautian","id":"13481"}],"accents":[],"tags":["身軀"]}
@@ -142,7 +142,7 @@
 {"key":"63f146a9873ac9a3","hanji":"立冬","tl":"li̍p-tang","headword":"1729216b60f3f7a0","sources":[{"source":"kautian","id":"20358"},{"source":"stti","id":"103246-1"}],"accents":[],"tags":["時間"]}
 {"key":"63f17d621d49e399","hanji":"唱片","tl":"tshiòr-phìnn","headword":"8eee9b32a72dbcab","sources":[{"source":"kautian","id":"22407"}],"accents":["臺南混合腔"],"tags":["𨑨迌"]}
 {"key":"63f233f08ff959ab","hanji":"掃除","tl":"sàu-tî","headword":"628ec10bc56a29d0","sources":[{"source":"kautian","id":"25224"}],"accents":[],"tags":["動作"]}
-{"key":"63f2794e3d7a489b","hanji":"臺灣錢，淹跤目。","tl":"Tâi-uân tsînn, im kha-ba̍k.","headword":"3aa12c30ee909875","sources":[{"source":"kautian","id":"26967"}],"accents":[],"tags":[]}
+{"key":"63f2794e3d7a489b","hanji":"臺灣錢，淹跤目。","tl":"Tâi-uân tsînn, im kha-ba̍k.","headword":"3aa12c30ee909875","sources":[{"source":"kautian","id":"26967"}],"accents":[],"tags":["俗語"]}
 {"key":"63f3c28638c242f3","hanji":"毛細現象","tl":"môo-sè hiān-siōng","headword":"c339f76870818431","sources":[{"source":"stti","id":"100359-1"}],"accents":[],"tags":[]}
 {"key":"63f722ad73f2b13b","hanji":"適當","tl":"sik-tòng","headword":"9cdbed9e11ff3f40","sources":[{"source":"kautian","id":"11504"}],"accents":[],"tags":["形容"]}
 {"key":"63f728fd3530fb77","hanji":"倫理道德","tl":"lûn-lí tō-tik","headword":"931a9a29c3f6d441","sources":[{"source":"stti","id":"101331-1"}],"accents":[],"tags":[]}

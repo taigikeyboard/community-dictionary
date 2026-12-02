@@ -54,7 +54,7 @@
 {"key":"67630c8b49115abb","hanji":"老兵","tl":"lāu-ping","headword":"89e4ed8959115b87","sources":[{"source":"kautian","id":"25569"}],"accents":[],"tags":["頭路"]}
 {"key":"67643d4fb1af3792","hanji":"笠仔","tl":"le̍h-á","headword":"ff1dfd63e8803fb1","sources":[{"source":"kautian","id":"7696"}],"accents":[],"tags":["家私"]}
 {"key":"6764be4c47a319d3","hanji":"搦屎搦尿","tl":"la̍k-sái-la̍k-liō","headword":"9571013bda19216d","sources":[{"source":"kautian","id":"9514"}],"accents":[],"tags":[]}
-{"key":"676537a36941ad86","hanji":"讀冊，讀佇尻脊骿。","tl":"Tha̍k-tsheh, tha̍k tī kha-tsiah-phiann.","headword":"3957f5864e2d9e44","sources":[{"source":"kautian","id":"27232"}],"accents":[],"tags":[]}
+{"key":"676537a36941ad86","hanji":"讀冊，讀佇尻脊骿。","tl":"Tha̍k-tsheh, tha̍k tī kha-tsiah-phiann.","headword":"3957f5864e2d9e44","sources":[{"source":"kautian","id":"27232"}],"accents":[],"tags":["俗語"]}
 {"key":"6765561f3a0aa183","hanji":"銅錢","tl":"tâng-tsînn","headword":"f9617ec6e6e80ff0","sources":[{"source":"kautian","id":"10913"}],"accents":[],"tags":["生理"]}
 {"key":"67670fbcaf8a716f","hanji":"開幕","tl":"khui-bōo","headword":"79a23d1b9eb9d4e9","sources":[{"source":"kautian","id":"9197"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"6767e793d7c94c8b","hanji":"瑛","tl":"ing","headword":"38dfe6332b23c8c8","sources":[{"source":"kautian","id":"16313"}],"accents":[],"tags":[]}
@@ -152,7 +152,7 @@
 {"key":"67e6d2c57e7c0621","hanji":"浮洲","tl":"Phû-tsiu-á","headword":"26853fba303a9150","sources":[{"source":"kautian","id":"28047"}],"accents":[],"tags":["地號名"]}
 {"key":"67e7b95d1c416e8b","hanji":"水帕","tl":"tsuí-phè","headword":"e1ce1f4b4a5cb07d","sources":[{"source":"kautian","id":"29161"}],"accents":[],"tags":["身軀"]}
 {"key":"67e9f871831ac226","hanji":"薟椒仔","tl":"hiam-tsior-á","headword":"b7f62403735e62e4","sources":[{"source":"kautian","id":"12358"}],"accents":["高雄混合腔"],"tags":["食食","植物"]}
-{"key":"67ea364c0e926363","hanji":"食果子拜樹頭；食米飯拜田頭。","tl":"Tsia̍h kué-tsí pài tshiū-thâu; tsia̍h bí-pn̄g pài tshân-thâu.","headword":"ac65af08536390e5","sources":[{"source":"kautian","id":"27068"}],"accents":[],"tags":[]}
+{"key":"67ea364c0e926363","hanji":"食果子拜樹頭；食米飯拜田頭。","tl":"Tsia̍h kué-tsí pài tshiū-thâu; tsia̍h bí-pn̄g pài tshân-thâu.","headword":"ac65af08536390e5","sources":[{"source":"kautian","id":"27068"}],"accents":[],"tags":["俗語"]}
 {"key":"67ec8e30a20825e8","hanji":"狗母鮻","tl":"káu-bú-so","headword":"69e34723c14f57c2","sources":[{"source":"kautian","id":"27251"}],"accents":[],"tags":["動物"]}
 {"key":"67ee7b52e62a1099","hanji":"桶","tl":"tháng","headword":"9ef0639fc639b807","sources":[{"source":"kautian","id":"7439"}],"accents":[],"tags":["形容"]}
 {"key":"67eed696d661e621","hanji":"脾氣","tl":"phî-khì","headword":"db8bb57623a21d4a","sources":[{"source":"kautian","id":"8919"},{"source":"stti","id":"104450-2"}],"accents":[],"tags":["性地"]}

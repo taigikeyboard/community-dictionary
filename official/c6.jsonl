@@ -32,7 +32,7 @@
 {"key":"c63161d264ed9c19","hanji":"胎生動物","tl":"thai-sing tōng-bu̍t","headword":"1621f5d0238e60bc","sources":[{"source":"stti","id":"101259-1"}],"accents":[],"tags":[]}
 {"key":"c631ae7b4c7c44f5","hanji":"開幕","tl":"khai-bōo","headword":"79a23d1b9eb9d4e9","sources":[{"source":"kautian","id":"9197"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"c631d97f63e088da","hanji":"堪","tl":"kham","headword":"e765a5d4ecf5a9d2","sources":[{"source":"kautian","id":"8249"}],"accents":[],"tags":["心情"]}
-{"key":"c6354b5a8a1ed7e1","hanji":"無風無搖，倒大樹。","tl":"Bô-hong-bô-iô, tó tuā-tshiū.","headword":"f7567f9e5f4f6948","sources":[{"source":"kautian","id":"28975"}],"accents":[],"tags":[]}
+{"key":"c6354b5a8a1ed7e1","hanji":"無風無搖，倒大樹。","tl":"Bô-hong-bô-iô, tó tuā-tshiū.","headword":"f7567f9e5f4f6948","sources":[{"source":"kautian","id":"28975"}],"accents":[],"tags":["俗語"]}
 {"key":"c6365a4fb5ab95c2","hanji":"歌謠","tl":"kua-iâu","headword":"f628df06beb24fe2","sources":[{"source":"kautian","id":"10599"},{"source":"stti","id":"102163-1"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"c6388df6ee4a7e95","hanji":"衛星","tl":"uē-tshenn","headword":"3899c5bfa984d4bf","sources":[{"source":"kautian","id":"11362"}],"accents":[],"tags":["自然","科技"]}
 {"key":"c638c918cd3cd108","hanji":"胚胎","tl":"phue-thai","headword":"3080e06921f05ec1","sources":[{"source":"stti","id":"101261-1"}],"accents":[],"tags":[]}
@@ -154,7 +154,7 @@
 {"key":"c6e7319116a5985c","hanji":"拔大索","tl":"pue̍h-tuā-soh","headword":"dff3bcea4932b2ea","sources":[{"source":"taigitv","id":"1209"},{"source":"stti","id":"100994-2"}],"accents":[],"tags":["運動"]}
 {"key":"c6e9cea2c5bfc0e9","hanji":"儲存容量","tl":"tû-tsûn iông-liōng","headword":"229ebed7f68452db","sources":[{"source":"taigitv","id":"1018"}],"accents":[],"tags":["科技"]}
 {"key":"c6eb0a86577ab8ad","hanji":"轉手","tl":"tsuán-tshiú","headword":"68ab9d5567dd2a39","sources":[{"source":"kautian","id":"26722"}],"accents":[],"tags":["形容"]}
-{"key":"c6ee7bfb90b3dcba","hanji":"欲食胡蠅，家己欱。","tl":"Beh tsia̍h hôo-sîn, ka-kī hap.","headword":"654ff5ccb5477075","sources":[{"source":"kautian","id":"29064"}],"accents":[],"tags":[]}
+{"key":"c6ee7bfb90b3dcba","hanji":"欲食胡蠅，家己欱。","tl":"Beh tsia̍h hôo-sîn, ka-kī hap.","headword":"654ff5ccb5477075","sources":[{"source":"kautian","id":"29064"}],"accents":[],"tags":["俗語"]}
 {"key":"c6f2d78bc0a1ae83","hanji":"想欲","tl":"siūnn-bueh","headword":"d5fa3e0123bc5c76","sources":[{"source":"kautian","id":"14370"}],"accents":[],"tags":["心情","動作"]}
 {"key":"c6f2ebbea30ffc31","hanji":"九月重陽","tl":"Káu--gue̍h Tiông-iông","headword":"7b5a49713be21cd2","sources":[{"source":"kautian","id":"17739"}],"accents":[],"tags":[]}
 {"key":"c6f3737ee7215f50","hanji":"會記得","tl":"ē-kì--eh","headword":"0ac71308abcf86ad","sources":[{"source":"kautian","id":"13773"}],"accents":[],"tags":[]}

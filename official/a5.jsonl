@@ -9,7 +9,7 @@
 {"key":"a50f811c6ee00512","hanji":"挨","tl":"ere","headword":"f8beb9cb7fa2753c","sources":[{"source":"kautian","id":"5959"}],"accents":["三峽偏泉腔"],"tags":["𨑨迌","動作"]}
 {"key":"a50ff060583b089f","hanji":"關心","tl":"kuan-sim","headword":"b1be08643e159d52","sources":[{"source":"kautian","id":"12905"}],"accents":[],"tags":["心情"]}
 {"key":"a510bfc0d3b4c6bc","hanji":"分支","tl":"hun-tsi","headword":"326ef3c6c3e4b03d","sources":[{"source":"kautian","id":"25458"}],"accents":[],"tags":["形容"]}
-{"key":"a5149678ceea088d","hanji":"輸人毋輸陣，輸陣歹看面。","tl":"Su lâng m̄ su tīn, su tīn pháinn-khuànn bīn.","headword":"563b0f33901b88d7","sources":[{"source":"kautian","id":"27200"}],"accents":[],"tags":[]}
+{"key":"a5149678ceea088d","hanji":"輸人毋輸陣，輸陣歹看面。","tl":"Su lâng m̄ su tīn, su tīn pháinn-khuànn bīn.","headword":"563b0f33901b88d7","sources":[{"source":"kautian","id":"27200"}],"accents":[],"tags":["俗語"]}
 {"key":"a5179512b20fdb24","hanji":"書迷","tl":"tsu-bê","headword":"be2e2f0d8ed9a126","sources":[{"source":"taigitv","id":"405"}],"accents":[],"tags":["人物","讀冊","𨑨迌"]}
 {"key":"a51887f60db5a60c","hanji":"聯考","tl":"liân-khó","headword":"6855359ddd9839b2","sources":[{"source":"kautian","id":"25381"}],"accents":[],"tags":["讀冊"]}
 {"key":"a519e92bb1a6910a","hanji":"鎮瀾宮","tl":"Tìn-lân-kiong","headword":"6699fcce59ee8a94","sources":[{"source":"kautian","id":"21538"}],"accents":[],"tags":["地號名"]}
@@ -45,7 +45,7 @@
 {"key":"a54fe6738e18d425","hanji":"紀","tl":"kí","headword":"d952d85041571e53","sources":[{"source":"kautian","id":"15336"}],"accents":[],"tags":[]}
 {"key":"a5521214a017020a","hanji":"社會變遷","tl":"siā-huē piàn-tshian","headword":"547a2020df840628","sources":[{"source":"stti","id":"101064-1"}],"accents":[],"tags":[]}
 {"key":"a5529b4cfea916f9","hanji":"俱","tl":"khū","headword":"3650bcb370ac9cc3","sources":[{"source":"kautian","id":"15399"}],"accents":[],"tags":[]}
-{"key":"a5530683947fc7d2","hanji":"落水平平沉，全無重頭輕。","tl":"Lo̍h tsuí pênn-pênn tîm, tsuân bô tāng-thâu-khin.","headword":"a6c66e2b3853d8c8","sources":[{"source":"kautian","id":"27173"}],"accents":[],"tags":[]}
+{"key":"a5530683947fc7d2","hanji":"落水平平沉，全無重頭輕。","tl":"Lo̍h tsuí pênn-pênn tîm, tsuân bô tāng-thâu-khin.","headword":"a6c66e2b3853d8c8","sources":[{"source":"kautian","id":"27173"}],"accents":[],"tags":["俗語"]}
 {"key":"a5551ed1f1caf0d2","hanji":"刁持","tl":"tiau-tî","headword":"750047a9211acb60","sources":[{"source":"kautian","id":"116"}],"accents":[],"tags":["心情"]}
 {"key":"a555a9c12df7fba9","hanji":"總共","tl":"tsóng-kiōng","headword":"52c28a3191944fc8","sources":[{"source":"kautian","id":"12257"}],"accents":[],"tags":["形容"]}
 {"key":"a558f460d51b4d41","hanji":"惡馬","tl":"ok-bé","headword":"ae5e0872c5d8469c","sources":[{"source":"kautian","id":"8386"}],"accents":[],"tags":["動物"]}
@@ -132,7 +132,7 @@
 {"key":"a5dde817e4da0467","hanji":"蓄","tl":"thiok","headword":"3518041c25bec292","sources":[{"source":"kautian","id":"16611"}],"accents":[],"tags":[]}
 {"key":"a5dfdc2635af9071","hanji":"金崙","tl":"Kim-lūn","headword":"971f34b10eceb3eb","sources":[{"source":"kautian","id":"20828"}],"accents":[],"tags":["地號名"]}
 {"key":"a5e0e214f409df1a","hanji":"走相逐","tl":"tsáu-sior-jiok","headword":"30f7dc90641243a5","sources":[{"source":"kautian","id":"3441"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["𨑨迌"]}
-{"key":"a5e1cd09ab5928a9","hanji":"無魚，蝦嘛好。","tl":"Bô hî, hê mā hó.","headword":"ec645b5d3753c30a","sources":[{"source":"kautian","id":"27144"}],"accents":[],"tags":[]}
+{"key":"a5e1cd09ab5928a9","hanji":"無魚，蝦嘛好。","tl":"Bô hî, hê mā hó.","headword":"ec645b5d3753c30a","sources":[{"source":"kautian","id":"27144"}],"accents":[],"tags":["俗語"]}
 {"key":"a5e72095e7ee590a","hanji":"貴氣","tl":"kuì-khì","headword":"25301432de5ba88f","sources":[{"source":"kautian","id":"9075"}],"accents":[],"tags":["性地","形容"]}
 {"key":"a5eb2b5d4ca67d98","hanji":"禿額","tl":"thuh-hia̍h","headword":"f9162a76ffa9e36c","sources":[{"source":"kautian","id":"3381"}],"accents":[],"tags":["身軀"]}
 {"key":"a5eb899bf0551fe9","hanji":"接單","tl":"tsiap-tuann","headword":"be6e445ba6e81d4d","sources":[{"source":"kautian","id":"26415"}],"accents":[],"tags":[]}

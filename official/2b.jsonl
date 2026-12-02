@@ -47,7 +47,7 @@
 {"key":"2b56dd63006bb979","hanji":"跳懸","tl":"thiàu-kuân","headword":"73c2b17c0c11c73e","sources":[{"source":"kautian","id":"27471"},{"source":"stti","id":"104619-1"}],"accents":[],"tags":["運動"]}
 {"key":"2b5aa43c00bcb0d8","hanji":"鼓吹樂","tl":"kóo-tshue-ga̍k","headword":"f00216f3a9b57727","sources":[{"source":"stti","id":"104661-1"}],"accents":[],"tags":[]}
 {"key":"2b5d948e035e98d4","hanji":"小妹","tl":"sió-muē","headword":"2a75a69fa846a3f8","sources":[{"source":"kautian","id":"353"}],"accents":[],"tags":["親情"]}
-{"key":"2b5ea18b3fcc45c8","hanji":"天地無餓死人。","tl":"Thinn-tē bô gō-sí lâng.","headword":"4781cc23ebba3646","sources":[{"source":"kautian","id":"29740"}],"accents":[],"tags":[]}
+{"key":"2b5ea18b3fcc45c8","hanji":"天地無餓死人。","tl":"Thinn-tē bô gō-sí lâng.","headword":"4781cc23ebba3646","sources":[{"source":"kautian","id":"29740"}],"accents":[],"tags":["俗語"]}
 {"key":"2b5fcb0beabc15ea","hanji":"斷腦筋","tl":"tn̄g-náu-kun","headword":"8b292f0bd04f3b71","sources":[{"source":"kautian","id":"12500"}],"accents":["馬公偏泉腔","新竹偏泉腔"],"tags":["病疼"]}
 {"key":"2b60d6a132ae7f01","hanji":"根底","tl":"kun-tué","headword":"f4be26ff952795b9","sources":[{"source":"kautian","id":"6109"}],"accents":[],"tags":["性地"]}
 {"key":"2b61b70609156d15","hanji":"南州鄉","tl":"Lâm-tsiu-hiong","headword":"0fea8e5e91bd3da6","sources":[{"source":"kautian","id":"21174"}],"accents":[],"tags":["地號名"]}
@@ -95,7 +95,7 @@
 {"key":"2b8e1947a28de42a","hanji":"明年","tl":"mê-nî","headword":"a34d7bf8d048076d","sources":[{"source":"kautian","id":"4211"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["時間"]}
 {"key":"2b8f5d5a0e2546d7","hanji":"溪溝","tl":"khe-kau","headword":"fd9b3e947c13a711","sources":[{"source":"kautian","id":"9668"}],"accents":[],"tags":["自然"]}
 {"key":"2b9078182fb3f1cd","hanji":"糕","tl":"kor","headword":"ee4a0493708882cf","sources":[{"source":"kautian","id":"11826"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["食食"]}
-{"key":"2b909a07e0ec8c8d","hanji":"弓蕉吐囝為囝死。","tl":"King-tsio thòo kiánn uī kiánn sí.","headword":"8fea973f5bf57536","sources":[{"source":"kautian","id":"26939"}],"accents":[],"tags":[]}
+{"key":"2b909a07e0ec8c8d","hanji":"弓蕉吐囝為囝死。","tl":"King-tsio thòo kiánn uī kiánn sí.","headword":"8fea973f5bf57536","sources":[{"source":"kautian","id":"26939"}],"accents":[],"tags":["俗語"]}
 {"key":"2b9221fdd19b1691","hanji":"手心","tl":"tshiú-sim","headword":"9fec267b9a77b7fb","sources":[{"source":"kautian","id":"26036"}],"accents":[],"tags":["身軀"]}
 {"key":"2b92c6c0f60eeaf7","hanji":"語文能力","tl":"gí-bûn lîng-li̍k","headword":"172fda140cb51808","sources":[{"source":"stti","id":"104739-1"}],"accents":[],"tags":[]}
 {"key":"2b92de26c07302ed","hanji":"身上","tl":"sin--siōng","headword":"dc6afc44815caedc","sources":[{"source":"kautian","id":"22477"}],"accents":[],"tags":["形容"]}

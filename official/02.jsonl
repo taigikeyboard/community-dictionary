@@ -55,7 +55,7 @@
 {"key":"025ac4e5b104a9a3","hanji":"救援投手","tl":"kiù-uān tâu-tshiú","headword":"3598048810d18089","sources":[{"source":"taigitv","id":"1553"}],"accents":[],"tags":["運動"]}
 {"key":"025b13fc9de8213e","hanji":"課","tl":"khuè","headword":"6f53bebc8fae4de0","sources":[{"source":"kautian","id":"16827"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":[]}
 {"key":"025e5aae0ecb63a5","hanji":"敬語","tl":"kìng-gí","headword":"283b63b689380514","sources":[{"source":"stti","id":"104544-1"}],"accents":[],"tags":[]}
-{"key":"025f3ca152b0ad2e","hanji":"收瀾收離離，明年招小弟。","tl":"Siu-nuā siu-lī-lī, mê-nî tsio sió-tī.","headword":"c2846e703811f798","sources":[{"source":"kautian","id":"27001"}],"accents":[],"tags":[]}
+{"key":"025f3ca152b0ad2e","hanji":"收瀾收離離，明年招小弟。","tl":"Siu-nuā siu-lī-lī, mê-nî tsio sió-tī.","headword":"c2846e703811f798","sources":[{"source":"kautian","id":"27001"}],"accents":[],"tags":["俗語"]}
 {"key":"025fb649b387696f","hanji":"往回","tl":"óng-hê","headword":"ac2cd2e67dbe6095","sources":[{"source":"kautian","id":"18427"}],"accents":[],"tags":[]}
 {"key":"0265a64eaa1ee3c0","hanji":"偷本壘","tl":"thau-pún-luí","headword":"6c95246b9711d01f","sources":[{"source":"taigitv","id":"2295"}],"accents":[],"tags":["運動"]}
 {"key":"0265bfeaa18613e8","hanji":"khòo-tòo","tl":"khòo-tòo","headword":"843193a62593d381","sources":[{"source":"kautian","id":"20439"}],"accents":[],"tags":["外來語"]}
@@ -122,7 +122,7 @@
 {"key":"02c2b5450a0a4c9d","hanji":"瑙","tl":"ló","headword":"1e71f0920b505133","sources":[{"source":"kautian","id":"16311"}],"accents":[],"tags":[]}
 {"key":"02c5af379d98abb8","hanji":"血絲","tl":"huih-si","headword":"fd0229910d94f833","sources":[{"source":"kautian","id":"28688"}],"accents":[],"tags":["身軀","病疼"]}
 {"key":"02c5c9d39289963a","hanji":"梓官區","tl":"Tsú-kuann-khu","headword":"282dfa2bffb0a6d4","sources":[{"source":"kautian","id":"21144"}],"accents":[],"tags":["地號名"]}
-{"key":"02c62e43985495c5","hanji":"千途萬途，毋值得翻田塗。","tl":"Tshian tôo bān tôo, m̄ ta̍t-tit huan tshân thôo.","headword":"328e4f6b23639bf3","sources":[{"source":"kautian","id":"26924"}],"accents":[],"tags":[]}
+{"key":"02c62e43985495c5","hanji":"千途萬途，毋值得翻田塗。","tl":"Tshian tôo bān tôo, m̄ ta̍t-tit huan tshân thôo.","headword":"328e4f6b23639bf3","sources":[{"source":"kautian","id":"26924"}],"accents":[],"tags":["俗語"]}
 {"key":"02c9262480f2eede","hanji":"維護","tl":"î-hōo","headword":"2591554a3f5c96d8","sources":[{"source":"kautian","id":"22693"}],"accents":[],"tags":["動作"]}
 {"key":"02c9d89359220557","hanji":"寵","tl":"thióng","headword":"ea3c8e93fc49e4bf","sources":[{"source":"kautian","id":"17297"}],"accents":[],"tags":[]}
 {"key":"02cb66d82891994b","hanji":"哲理","tl":"thiat-lí","headword":"a7dd39c0a666464d","sources":[{"source":"kautian","id":"24806"}],"accents":[],"tags":["讀冊"]}
@@ -131,7 +131,7 @@
 {"key":"02d0336788028bf0","hanji":"歹講","tl":"pháinn-kóng","headword":"60f55a4fef124d21","sources":[{"source":"kautian","id":"1184"}],"accents":[],"tags":["形容"]}
 {"key":"02d1c7a49d2985ba","hanji":"鷓","tl":"tsià","headword":"77884a7d5dd8e780","sources":[{"source":"kautian","id":"17508"}],"accents":[],"tags":[]}
 {"key":"02d46c34ace2f709","hanji":"嘗","tl":"siông","headword":"2f40e08260dc7488","sources":[{"source":"kautian","id":"17621"}],"accents":[],"tags":[]}
-{"key":"02d6d9a436125fca","hanji":"清明無轉厝，無祖；過年無轉厝，無某。","tl":"Tshing-bîng bô tńg tshù, bô tsóo; kuè-nî bô tńg tshù, bô bóo.","headword":"ee52eba42aff9c13","sources":[{"source":"kautian","id":"27116"}],"accents":[],"tags":[]}
+{"key":"02d6d9a436125fca","hanji":"清明無轉厝，無祖；過年無轉厝，無某。","tl":"Tshing-bîng bô tńg tshù, bô tsóo; kuè-nî bô tńg tshù, bô bóo.","headword":"ee52eba42aff9c13","sources":[{"source":"kautian","id":"27116"}],"accents":[],"tags":["俗語"]}
 {"key":"02d9618211f44eb6","hanji":"肉桂捲","tl":"lio̍k-kuì-kńg","headword":"8c782c5ef9ddbe10","sources":[{"source":"taigitv","id":"897"}],"accents":[],"tags":["食食"]}
 {"key":"02d993a95ff99c77","hanji":"交仗","tl":"kau-tiāng","headword":"e747695bc9f237e9","sources":[{"source":"kautian","id":"13649"}],"accents":[],"tags":["動作"]}
 {"key":"02daa9ca6f1978ef","hanji":"心態","tl":"sim-thài","headword":"0d83c92d3ee95e24","sources":[{"source":"kautian","id":"22381"}],"accents":[],"tags":["心情"]}

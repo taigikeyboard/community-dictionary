@@ -1,6 +1,6 @@
 {"key":"6e001fe4e1b5a77a","hanji":"掇","tl":"tuah","headword":"97096f3aa68bf0e4","sources":[{"source":"kautian","id":"15743"}],"accents":[],"tags":[]}
 {"key":"6e0151f9e29a8798","hanji":"奶水","tl":"ling-tsuí","headword":"35cf13244fe931e3","sources":[{"source":"kautian","id":"23858"}],"accents":[],"tags":[]}
-{"key":"6e0239168babdfb1","hanji":"好酒沉甕底。","tl":"Hó-tsiú tîm àng-té.","headword":"0ece1904d585e132","sources":[{"source":"kautian","id":"26998"}],"accents":[],"tags":[]}
+{"key":"6e0239168babdfb1","hanji":"好酒沉甕底。","tl":"Hó-tsiú tîm àng-té.","headword":"0ece1904d585e132","sources":[{"source":"kautian","id":"26998"}],"accents":[],"tags":["俗語"]}
 {"key":"6e038fcbf06d3672","hanji":"暴亂","tl":"po̍k-luān","headword":"f9eba248f1449baa","sources":[{"source":"kautian","id":"25892"}],"accents":[],"tags":["自然"]}
 {"key":"6e087790406004fc","hanji":"精讀","tl":"tsing-tho̍k","headword":"89191cb72b2e294d","sources":[{"source":"stti","id":"102213-1"}],"accents":[],"tags":[]}
 {"key":"6e0a65054fb18a6b","hanji":"懷胎","tl":"huâi-thai","headword":"47d0182473f77b3e","sources":[{"source":"kautian","id":"12783"}],"accents":[],"tags":[]}
@@ -123,7 +123,7 @@
 {"key":"6ed584c1958e6989","hanji":"一時風，駛一時帆。","tl":"Tsi̍t-sî hong, sái tsi̍t-sî phâng.","headword":"30ace4af7f4ff352","sources":[{"source":"kautian","id":"29058"}],"accents":[],"tags":[]}
 {"key":"6ed5c4cd950d39b8","hanji":"請問","tl":"tshiánn-mn̄g","headword":"6990b3b73e508a89","sources":[{"source":"kautian","id":"11443"}],"accents":[],"tags":[]}
 {"key":"6ed64c39f4d7f268","hanji":"經過","tl":"king-kuè","headword":"90960e7ab1f60846","sources":[{"source":"kautian","id":"9841"}],"accents":[],"tags":[]}
-{"key":"6ed6bf170c0ae427","hanji":"一句話三角六尖。","tl":"Tsi̍t kù uē sann-kak-la̍k-tsiam.","headword":"03570b1aadceabb3","sources":[{"source":"kautian","id":"26861"}],"accents":[],"tags":[]}
+{"key":"6ed6bf170c0ae427","hanji":"一句話三角六尖。","tl":"Tsi̍t kù uē sann-kak-la̍k-tsiam.","headword":"03570b1aadceabb3","sources":[{"source":"kautian","id":"26861"}],"accents":[],"tags":["俗語"]}
 {"key":"6ed70e101e10b22e","hanji":"布景","tl":"pòo-kíng","headword":"9b7c44c009ef4972","sources":[{"source":"kautian","id":"1773"},{"source":"stti","id":"100494-1"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"6ed885753bb0734b","hanji":"內媽","tl":"lāi-má","headword":"22a14ee7bb510986","sources":[{"source":"kautian","id":"740"}],"accents":[],"tags":["親情"]}
 {"key":"6ed997bf20a62560","hanji":"月台","tl":"gue̍h-tâi","headword":"7b9892436e735b6a","sources":[{"source":"kautian","id":"24426"}],"accents":[],"tags":["交通"]}

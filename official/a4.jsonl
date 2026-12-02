@@ -91,7 +91,7 @@
 {"key":"a49b70daec342f36","hanji":"魚鱗𤺅仔","tl":"hû-lân-tshuì-á","headword":"6b6bc4abee35b2fb","sources":[{"source":"kautian","id":"8148"}],"accents":[],"tags":["病疼"]}
 {"key":"a49d15e826427381","hanji":"意向","tl":"ì-hiòng","headword":"cb098c69134cf992","sources":[{"source":"kautian","id":"9437"}],"accents":[],"tags":["心情"]}
 {"key":"a49d551d483904ac","hanji":"網紗卷","tl":"bāng-se-kńg","headword":"db176638e8595e0e","sources":[{"source":"kautian","id":"19981"}],"accents":[],"tags":[]}
-{"key":"a49fbd7f3f4d41ef","hanji":"五肢指頭仔伸出來無平長。","tl":"Gōo ki tsíng-thâu-á tshun--tshut-lâi bô pênn tn̂g.","headword":"1b811cae2cae01b0","sources":[{"source":"kautian","id":"26941"}],"accents":[],"tags":[]}
+{"key":"a49fbd7f3f4d41ef","hanji":"五肢指頭仔伸出來無平長。","tl":"Gōo ki tsíng-thâu-á tshun--tshut-lâi bô pênn tn̂g.","headword":"1b811cae2cae01b0","sources":[{"source":"kautian","id":"26941"}],"accents":[],"tags":["俗語"]}
 {"key":"a4a0415f17228120","hanji":"發酵","tl":"huat-kà","headword":"7f07b4b53f89f015","sources":[{"source":"kautian","id":"8750"}],"accents":[],"tags":["動作"]}
 {"key":"a4a0e1ccee800ba7","hanji":"全妝","tl":"tsuân-tsong","headword":"de032df59cab08de","sources":[{"source":"taigitv","id":"1364"}],"accents":[],"tags":["家私"]}
 {"key":"a4a1018787efbc47","hanji":"胎位","tl":"thai-uī","headword":"8e0fc3e75b5905e4","sources":[{"source":"kautian","id":"28902"}],"accents":[],"tags":[]}
@@ -154,5 +154,5 @@
 {"key":"a4f281ce9260b32b","hanji":"退流","tl":"thè-lâu","headword":"b6c66d81e0ede4ed","sources":[{"source":"kautian","id":"14250"},{"source":"stti","id":"101487-2"}],"accents":[],"tags":[]}
 {"key":"a4f3840bed14f53b","hanji":"公家錢開袂疼。","tl":"Kong-ke-tsînn khai bē thiànn.","headword":"66457252b1f9ab56","sources":[{"source":"kautian","id":"28991"}],"accents":[],"tags":[]}
 {"key":"a4f40cb9e13cb411","hanji":"觀察","tl":"kuan-tshat","headword":"e829ccd39510ee32","sources":[{"source":"kautian","id":"13396"},{"source":"stti","id":"102685-1"}],"accents":[],"tags":["動作"]}
-{"key":"a4f44c4e672f5a6f","hanji":"荏荏馬也有一步踢。","tl":"Lám-lám bé iā ū tsi̍t pōo that.","headword":"ce7661154bf33fee","sources":[{"source":"kautian","id":"28976"}],"accents":[],"tags":[]}
+{"key":"a4f44c4e672f5a6f","hanji":"荏荏馬也有一步踢。","tl":"Lám-lám bé iā ū tsi̍t pōo that.","headword":"ce7661154bf33fee","sources":[{"source":"kautian","id":"28976"}],"accents":[],"tags":["俗語"]}
 {"key":"a4f5f20620f40211","hanji":"內場景","tl":"lāi-tiûnn-kíng","headword":"31280f75b9b3ccf9","sources":[{"source":"stti","id":"101771-1"}],"accents":[],"tags":[]}

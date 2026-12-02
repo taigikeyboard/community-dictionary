@@ -1,7 +1,7 @@
 {"key":"9500ce1cf254d62b","hanji":"風尾","tl":"hong-bé","headword":"fefc6dba2a62cc69","sources":[{"source":"kautian","id":"5594"}],"accents":[],"tags":["自然","形容"]}
 {"key":"95017bffd4d7ce8c","hanji":"心肝較大過牛肺。","tl":"Sim-kuann khah tuā kuè gû-hì.","headword":"0030f87ebf042d22","sources":[{"source":"kautian","id":"27765"}],"accents":[],"tags":[]}
 {"key":"9508688efeb6e55f","hanji":"上短下長","tl":"siōng té hā tn̂g","headword":"e24e319964f85b07","sources":[{"source":"stti","id":"100084-1"}],"accents":[],"tags":[]}
-{"key":"950dfd0b1d50f968","hanji":"一步棋，一步著。","tl":"Tsi̍t pōo kî, tsi̍t pōo tio̍h.","headword":"d97829486c9f93d3","sources":[{"source":"kautian","id":"26864"}],"accents":[],"tags":[]}
+{"key":"950dfd0b1d50f968","hanji":"一步棋，一步著。","tl":"Tsi̍t pōo kî, tsi̍t pōo tio̍h.","headword":"d97829486c9f93d3","sources":[{"source":"kautian","id":"26864"}],"accents":[],"tags":["俗語"]}
 {"key":"950fd8fb9da2a4f1","hanji":"部份量","tl":"pōo-hūn-liōng","headword":"5fe555291e71f7b1","sources":[{"source":"stti","id":"104292-1"}],"accents":[],"tags":[]}
 {"key":"95128eacfc00de08","hanji":"姊仔","tl":"tsí--á","headword":"203a7323daf2e138","sources":[{"source":"kautian","id":"3772"}],"accents":[],"tags":["親情"]}
 {"key":"95133644f320d7e5","hanji":"匪","tl":"huí","headword":"5c2f0a22fa757c46","sources":[{"source":"kautian","id":"5789"}],"accents":[],"tags":[]}
@@ -11,7 +11,7 @@
 {"key":"95193a0a95f6f569","hanji":"搖鼓","tl":"iô-kóo","headword":"2156e5e3dbf6d898","sources":[{"source":"kautian","id":"19280"}],"accents":["金門偏泉腔"],"tags":[]}
 {"key":"951a0e898d34a9b1","hanji":"寬限","tl":"khuan-ān","headword":"9e6cb17fe020e28d","sources":[{"source":"kautian","id":"11038"}],"accents":[],"tags":["時間"]}
 {"key":"951b0e06a56ce580","hanji":"垂肩","tl":"suê-king","headword":"b3a34e0250cf7bcd","sources":[{"source":"kautian","id":"4794"}],"accents":[],"tags":["身軀"]}
-{"key":"951b0e172d2392d6","hanji":"搬岫雞母生無卵。","tl":"Puann siū ke-bó senn bô nn̄g.","headword":"374baa8255e9d038","sources":[{"source":"kautian","id":"29048"}],"accents":[],"tags":[]}
+{"key":"951b0e172d2392d6","hanji":"搬岫雞母生無卵。","tl":"Puann siū ke-bó senn bô nn̄g.","headword":"374baa8255e9d038","sources":[{"source":"kautian","id":"29048"}],"accents":[],"tags":["俗語"]}
 {"key":"951b329f9977e682","hanji":"節能減碳","tl":"tsiat-lîng kiám-thuànn","headword":"3589cc24a47ecc6b","sources":[{"source":"stti","id":"102024-1"}],"accents":[],"tags":[]}
 {"key":"951cf4a0521c0f0c","hanji":"附加功能","tl":"hū-ka kong-lîng","headword":"b32851745094a3d6","sources":[{"source":"taigitv","id":"1694"}],"accents":[],"tags":["科技"]}
 {"key":"951d8a1d5c2a60e5","hanji":"優待","tl":"iu-thāi","headword":"0e848b8b320b7bb3","sources":[{"source":"kautian","id":"12129"}],"accents":[],"tags":[]}
@@ -74,11 +74,11 @@
 {"key":"95740dfb69eb2b10","hanji":"慰勞","tl":"uì-lô","headword":"0c1b3fe6a18e902e","sources":[{"source":"kautian","id":"11078"}],"accents":[],"tags":[],"variant":"俗唸作"}
 {"key":"9574a7c75f27fd2e","hanji":"su-lit-pah","tl":"su-lit-pah","headword":"81434936707f8dd9","sources":[{"source":"kautian","id":"20509"}],"accents":[],"tags":["外來語"]}
 {"key":"9574a7ed972fd387","hanji":"網頁","tl":"bāng-ia̍h","headword":"de2e6f65e9c8acf4","sources":[{"source":"kautian","id":"24625"}],"accents":[],"tags":["科技"]}
-{"key":"9574ba3982cb23a0","hanji":"一人一家代，公媽隨人祀。","tl":"Tsi̍t lâng tsi̍t ke tāi, kong-má suî-lâng tshāi.","headword":"c4b74277d8a78db8","sources":[{"source":"kautian","id":"26848"}],"accents":[],"tags":[]}
+{"key":"9574ba3982cb23a0","hanji":"一人一家代，公媽隨人祀。","tl":"Tsi̍t lâng tsi̍t ke tāi, kong-má suî-lâng tshāi.","headword":"c4b74277d8a78db8","sources":[{"source":"kautian","id":"26848"}],"accents":[],"tags":["俗語"]}
 {"key":"957791075eddae1f","hanji":"失事","tl":"sit-sū","headword":"9523160826ff93d2","sources":[{"source":"kautian","id":"1716"},{"source":"taigitv","id":"1648"}],"accents":[],"tags":["交通","自然"]}
 {"key":"957abdd89836a0ff","hanji":"雞桃仔","tl":"kue-thô-á","headword":"6651220819d0ab45","sources":[{"source":"kautian","id":"12696"}],"accents":["鹿港偏泉腔","臺北偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["動物"]}
 {"key":"957f72bf6cf56eda","hanji":"抱","tl":"pō","headword":"a1ad33d58ee37813","sources":[{"source":"kautian","id":"15036"}],"accents":[],"tags":[]}
-{"key":"95847c2a21784ebc","hanji":"歡歡喜喜一工，煩煩惱惱也一工。","tl":"Huann-huann-hí-hí tsi̍t kang, huân-huân-ló-ló iā tsi̍t kang.","headword":"692e0252d94b7faa","sources":[{"source":"kautian","id":"27230"}],"accents":[],"tags":[]}
+{"key":"95847c2a21784ebc","hanji":"歡歡喜喜一工，煩煩惱惱也一工。","tl":"Huann-huann-hí-hí tsi̍t kang, huân-huân-ló-ló iā tsi̍t kang.","headword":"692e0252d94b7faa","sources":[{"source":"kautian","id":"27230"}],"accents":[],"tags":["俗語"]}
 {"key":"958afa606e09f897","hanji":"吹風機","tl":"tshue-hong-ki","headword":"876a4379267b34be","sources":[{"source":"kautian","id":"2990"}],"accents":[],"tags":["家私"]}
 {"key":"958b16b35bd552ac","hanji":"藥頭仔","tl":"io̍h-thâu-á","headword":"6c117aa06617fe4f","sources":[{"source":"kautian","id":"12863"}],"accents":[],"tags":["病疼"]}
 {"key":"958c08ed18cae3a7","hanji":"響亮","tl":"hiáng-liāng","headword":"7f6acccbfb3c4a0d","sources":[{"source":"kautian","id":"13177"}],"accents":[],"tags":["形容"]}
@@ -119,10 +119,10 @@
 {"key":"95ca5cac71eb05d9","hanji":"貓咪","tl":"niau-mî","headword":"c78acd74689e562b","sources":[{"source":"kautian","id":"11926"}],"accents":["馬公偏泉腔"],"tags":["動物"]}
 {"key":"95ca96a1a4b9cedc","hanji":"漚屎","tl":"àu-sái","headword":"ff0c45d562f1a6d6","sources":[{"source":"kautian","id":"13803"}],"accents":[],"tags":[]}
 {"key":"95cc05617e607d36","hanji":"鵝管仔","tl":"gô-kóng-á","headword":"b2beaf922f91d7d3","sources":[{"source":"kautian","id":"28250"}],"accents":[],"tags":[]}
-{"key":"95cce28a4193002a","hanji":"大腸告小腸。","tl":"Tuā-tn̂g kò sió-tn̂g.","headword":"6f77958c8c81a47f","sources":[{"source":"kautian","id":"26937"}],"accents":[],"tags":[]}
+{"key":"95cce28a4193002a","hanji":"大腸告小腸。","tl":"Tuā-tn̂g kò sió-tn̂g.","headword":"6f77958c8c81a47f","sources":[{"source":"kautian","id":"26937"}],"accents":[],"tags":["俗語"]}
 {"key":"95cfd6944b1763b8","hanji":"狗綴屁走，人綴勢走。","tl":"Káu tuè phuì tsáu, lâng tuè sè tsáu.","headword":"465e753739ba9f12","sources":[{"source":"kautian","id":"27812"}],"accents":[],"tags":[]}
 {"key":"95cff4705ecd7a88","hanji":"過門","tl":"kuè-mn̂g","headword":"ad4c2de030c2d617","sources":[{"source":"kautian","id":"10194"}],"accents":[],"tags":["親情","宗教"]}
-{"key":"95d1f86f96c25273","hanji":"天頂天公，地下母舅公。","tl":"Thinn-tíng Thinn-kong, tē-ē bú-kū-kong.","headword":"6143f102fea3a360","sources":[{"source":"kautian","id":"26947"}],"accents":[],"tags":[]}
+{"key":"95d1f86f96c25273","hanji":"天頂天公，地下母舅公。","tl":"Thinn-tíng Thinn-kong, tē-ē bú-kū-kong.","headword":"6143f102fea3a360","sources":[{"source":"kautian","id":"26947"}],"accents":[],"tags":["俗語"]}
 {"key":"95d4cae9c4ec6212","hanji":"粉底筅","tl":"hún-té-tshíng","headword":"886fe63652420026","sources":[{"source":"taigitv","id":"1513"}],"accents":[],"tags":["家私"]}
 {"key":"95d6c3cb51a66de8","hanji":"搬話","tl":"puann-uē","headword":"56ba2c00811fbac5","sources":[{"source":"kautian","id":"9542"}],"accents":[],"tags":["性地"]}
 {"key":"95d7e160ed45d1d6","hanji":"椰漿","tl":"iâ-tsiunn","headword":"62457192668807ff","sources":[{"source":"taigitv","id":"944"}],"accents":[],"tags":["食食"]}

@@ -91,7 +91,7 @@
 {"key":"ed90f41cae0f1b31","hanji":"狗母魚","tl":"káu-bú-hû","headword":"1c39623274b5d270","sources":[{"source":"kautian","id":"4340"}],"accents":[],"tags":["食食","動物"]}
 {"key":"ed9160aa3219aad7","hanji":"暫度","tl":"tsiām-tōo","headword":"72aad95998593c3c","sources":[{"source":"kautian","id":"11125"}],"accents":[],"tags":[]}
 {"key":"ed91b2a91c713950","hanji":"拖棚","tl":"thua-pênn","headword":"216586f3d4f3b7bd","sources":[{"source":"kautian","id":"4101"}],"accents":[],"tags":["動作"]}
-{"key":"ed94644468af25ee","hanji":"一耳空入，一耳空出。","tl":"Tsi̍t hīnn-khang ji̍p, tsi̍t hīnn-khang tshut.","headword":"4e2ebe0048f5100b","sources":[{"source":"kautian","id":"26863"}],"accents":[],"tags":[]}
+{"key":"ed94644468af25ee","hanji":"一耳空入，一耳空出。","tl":"Tsi̍t hīnn-khang ji̍p, tsi̍t hīnn-khang tshut.","headword":"4e2ebe0048f5100b","sources":[{"source":"kautian","id":"26863"}],"accents":[],"tags":["俗語"]}
 {"key":"ed94b1c81a7c6b35","hanji":"豆乳","tl":"tāu-jú","headword":"7f91200187c7f62b","sources":[{"source":"kautian","id":"3428"}],"accents":["三峽偏泉腔","臺南混合腔","高雄混合腔","馬公偏泉腔"],"tags":["食食"]}
 {"key":"ed94dd309cf152d5","hanji":"馝","tl":"pih","headword":"a437d03fe6c245ac","sources":[{"source":"kautian","id":"16654"}],"accents":[],"tags":[]}
 {"key":"ed94de7ff9c942ac","hanji":"番薯稜","tl":"han-tsî-lîng","headword":"227c85aef1d50d46","sources":[{"source":"kautian","id":"13747"}],"accents":[],"tags":[]}
@@ -144,7 +144,7 @@
 {"key":"eddbd9b44076d032","hanji":"甕底油","tl":"àng-té-iû","headword":"9fb0a99be07ea3bb","sources":[{"source":"taigitv","id":"1739"}],"accents":[],"tags":["食食"]}
 {"key":"eddc8e4b7b201c26","hanji":"雞母","tl":"ke-bór","headword":"07e645b8860c38ca","sources":[{"source":"kautian","id":"12670"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["動物"]}
 {"key":"eddf46cd382ddd51","hanji":"坯","tl":"phe","headword":"7c0d6a6fce5dc211","sources":[{"source":"kautian","id":"3703"}],"accents":[],"tags":[]}
-{"key":"eddfc4f2402f08fb","hanji":"欲好額等後世，欲做官學做戲。","tl":"Beh hó-gia̍h tán āu-sì, beh tsò-kuann o̍h tsò-hì.","headword":"07612ccfa863b44b","sources":[{"source":"kautian","id":"27115"}],"accents":[],"tags":[]}
+{"key":"eddfc4f2402f08fb","hanji":"欲好額等後世，欲做官學做戲。","tl":"Beh hó-gia̍h tán āu-sì, beh tsò-kuann o̍h tsò-hì.","headword":"07612ccfa863b44b","sources":[{"source":"kautian","id":"27115"}],"accents":[],"tags":["俗語"]}
 {"key":"ede03bbc21b38aa1","hanji":"火雞母","tl":"hué-ke-bú","headword":"dc03343bc84123bd","sources":[{"source":"kautian","id":"1291"}],"accents":[],"tags":["動物","形容"]}
 {"key":"ede1f1f350ef4c35","hanji":"而","tl":"jî","headword":"ab12ba319ecc91c4","sources":[{"source":"kautian","id":"14796"}],"accents":[],"tags":[]}
 {"key":"ede25de1d6ee9742","hanji":"痚呴","tl":"he-ku","headword":"64d398f80a261b54","sources":[{"source":"kautian","id":"8713"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["病疼"]}

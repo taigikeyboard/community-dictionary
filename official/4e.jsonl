@@ -48,7 +48,7 @@
 {"key":"4e430fb1a6a2ad13","hanji":"得分位置","tl":"tit-hun uī-tì","headword":"772a17d657b16f32","sources":[{"source":"taigitv","id":"2331"}],"accents":[],"tags":["運動"]}
 {"key":"4e449067c463717c","hanji":"閒身","tl":"îng-sin","headword":"5062b503585b8f80","sources":[{"source":"kautian","id":"13761"}],"accents":[],"tags":[]}
 {"key":"4e45e3e090d27661","hanji":"豬肝","tl":"tu-kuann","headword":"ef5c313ace0147bc","sources":[{"source":"kautian","id":"11419"}],"accents":[],"tags":["食食","動物"]}
-{"key":"4e472f199c9ff604","hanji":"青盲貓咬著死鳥鼠。","tl":"Tshenn-mê niau kā-tio̍h sí niáu-tshí.","headword":"94f7a37f0c4e40fa","sources":[{"source":"kautian","id":"27043"}],"accents":[],"tags":[]}
+{"key":"4e472f199c9ff604","hanji":"青盲貓咬著死鳥鼠。","tl":"Tshenn-mê niau kā-tio̍h sí niáu-tshí.","headword":"94f7a37f0c4e40fa","sources":[{"source":"kautian","id":"27043"}],"accents":[],"tags":["俗語"]}
 {"key":"4e49348d54e35344","hanji":"無妨","tl":"bû-hông","headword":"89d9d104b0480996","sources":[{"source":"kautian","id":"26486"}],"accents":[],"tags":["形容"]}
 {"key":"4e496a8d36d25767","hanji":"國中","tl":"kok-tiong","headword":"82f3d8929c7ff53c","sources":[{"source":"kautian","id":"7084"},{"source":"stti","id":"104106-1"}],"accents":[],"tags":["讀冊"]}
 {"key":"4e4a356774c5caca","hanji":"反正","tl":"huán-tsìng","headword":"ebed4ffb3a73d7cc","sources":[{"source":"kautian","id":"870"}],"accents":[],"tags":[]}
@@ -63,7 +63,7 @@
 {"key":"4e5843be10155d58","hanji":"𥴊仔","tl":"kám-á","headword":"a7e570d360729be8","sources":[{"source":"kautian","id":"13506"}],"accents":[],"tags":["家私"]}
 {"key":"4e5c0ecf152878be","hanji":"海角","tl":"hái-kak","headword":"157659e9dd1d0b3f","sources":[{"source":"stti","id":"100969-1"}],"accents":[],"tags":[]}
 {"key":"4e6502dc23c73629","hanji":"輕便","tl":"khing-piān","headword":"6954ac4e16df6833","sources":[{"source":"kautian","id":"20227"}],"accents":[],"tags":[]}
-{"key":"4e655bc2ff5815bc","hanji":"一日討海，三日曝網。","tl":"Tsi̍t ji̍t thó-hái, sann ji̍t pha̍k bāng.","headword":"6bea8c9b3c8398cf","sources":[{"source":"kautian","id":"26858"}],"accents":[],"tags":[]}
+{"key":"4e655bc2ff5815bc","hanji":"一日討海，三日曝網。","tl":"Tsi̍t ji̍t thó-hái, sann ji̍t pha̍k bāng.","headword":"6bea8c9b3c8398cf","sources":[{"source":"kautian","id":"26858"}],"accents":[],"tags":["俗語"]}
 {"key":"4e67eaab3b36470d","hanji":"原因","tl":"guân-in","headword":"54d4c02cc78faf5a","sources":[{"source":"kautian","id":"22140"},{"source":"stti","id":"101334-1"}],"accents":[],"tags":[]}
 {"key":"4e6826df861bc10b","hanji":"鑠奅","tl":"siak-phānn","headword":"5e587b32250bc308","sources":[{"source":"kautian","id":"29354"}],"accents":[],"tags":["形容"]}
 {"key":"4e6c0d943bb70eac","hanji":"憂悶","tl":"iu-būn","headword":"41c9bf3c1e2a4b90","sources":[{"source":"kautian","id":"11079"}],"accents":[],"tags":["心情"]}
@@ -82,7 +82,7 @@
 {"key":"4e7f06617710089d","hanji":"無要緊","tl":"bôr á-kín","headword":"bcf99f1e49961fba","sources":[{"source":"kautian","id":"8623"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["形容"]}
 {"key":"4e7fe50c144d23d7","hanji":"掘仔","tl":"ku̍t-á","headword":"61a5ec9536948fbb","sources":[{"source":"kautian","id":"7328"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","臺中偏漳腔"],"tags":["家私"]}
 {"key":"4e8011be785bbed8","hanji":"題目","tl":"tuê-bo̍k","headword":"57aaf7838435b4b4","sources":[{"source":"kautian","id":"12751"}],"accents":[],"tags":["讀冊","𨑨迌"]}
-{"key":"4e8020807e296a4a","hanji":"烏矸仔貯豆油。","tl":"Oo kan-á té tāu-iû.","headword":"75cbf10e093f4da4","sources":[{"source":"kautian","id":"27090"}],"accents":[],"tags":[]}
+{"key":"4e8020807e296a4a","hanji":"烏矸仔貯豆油。","tl":"Oo kan-á té tāu-iû.","headword":"75cbf10e093f4da4","sources":[{"source":"kautian","id":"27090"}],"accents":[],"tags":["俗語"]}
 {"key":"4e80dbc2d6830db0","hanji":"作為","tl":"tsok-uî","headword":"bc86eaf3dd30f1ce","sources":[{"source":"kautian","id":"2913"}],"accents":[],"tags":[]}
 {"key":"4e81d372ea78b5a0","hanji":"街","tl":"kere","headword":"17bad7a5dd7f985d","sources":[{"source":"kautian","id":"8984"}],"accents":["三峽偏泉腔"],"tags":["交通"]}
 {"key":"4e83cdbd8741a8dd","hanji":"清氣","tl":"tshing-khì","headword":"253aa063d7c86801","sources":[{"source":"kautian","id":"7543"}],"accents":[],"tags":["厝宅","形容"]}

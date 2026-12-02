@@ -57,7 +57,7 @@
 {"key":"9a51eff375eb3fab","hanji":"九月颱，無人知；九月颱，慘歪歪。","tl":"Káu-gue̍h thai, bô lâng tsai; káu-gue̍h thai, tshám uai-uai.","headword":"67fad359d0886e6f","sources":[{"source":"kautian","id":"27830"}],"accents":[],"tags":[]}
 {"key":"9a53009f96715315","hanji":"美人計","tl":"bí-lîn-kè","headword":"4e937e95ac200c8e","sources":[{"source":"kautian","id":"29950"}],"accents":[],"tags":[]}
 {"key":"9a533417ea214a8e","hanji":"綴","tl":"tuat","headword":"46229f57c6da653d","sources":[{"source":"kautian","id":"16584"}],"accents":[],"tags":[]}
-{"key":"9a54a32550862f55","hanji":"近山剉無柴，近溪擔無水。","tl":"Kīn suann tshò bô tshâ, kīn khe tann bô tsuí.","headword":"2e417aa8e8b97c01","sources":[{"source":"kautian","id":"27039"}],"accents":[],"tags":[]}
+{"key":"9a54a32550862f55","hanji":"近山剉無柴，近溪擔無水。","tl":"Kīn suann tshò bô tshâ, kīn khe tann bô tsuí.","headword":"2e417aa8e8b97c01","sources":[{"source":"kautian","id":"27039"}],"accents":[],"tags":["俗語"]}
 {"key":"9a55d45f13b4c607","hanji":"如此如此","tl":"lû-tshú-lû-tshú","headword":"8c2135ed60adf808","sources":[{"source":"kautian","id":"2320"}],"accents":[],"tags":["形容"]}
 {"key":"9a5721455a2f24b1","hanji":"青瓜仔","tl":"tshenn-kue-á","headword":"fdfb911bbcb91bc8","sources":[{"source":"kautian","id":"28536"}],"accents":[],"tags":[]}
 {"key":"9a58c14a6ccefc65","hanji":"世界文化","tl":"sè-kài bûn-huà","headword":"dcbfab2e396a4a28","sources":[{"source":"stti","id":"100400-1"}],"accents":[],"tags":[]}
@@ -98,7 +98,7 @@
 {"key":"9a7ee579b26477b2","hanji":"溶","tl":"iônn","headword":"4d62bbb7fd1d765e","sources":[{"source":"kautian","id":"9681"}],"accents":["臺南混合腔"],"tags":["自然"]}
 {"key":"9a80da0aa04646fa","hanji":"走揣","tl":"tsáu-tshē","headword":"962d89181c0493dc","sources":[{"source":"kautian","id":"3470"}],"accents":[],"tags":["動作"]}
 {"key":"9a81fd8a5790678f","hanji":"清飯","tl":"tshing-pn̄g","headword":"9ba3e57b5d879774","sources":[{"source":"kautian","id":"14285"}],"accents":[],"tags":[]}
-{"key":"9a838983a30e0495","hanji":"鴨仔聽雷。","tl":"Ah-á thiann luî.","headword":"1e6bcf3e8be737a2","sources":[{"source":"kautian","id":"27204"}],"accents":[],"tags":[]}
+{"key":"9a838983a30e0495","hanji":"鴨仔聽雷。","tl":"Ah-á thiann luî.","headword":"1e6bcf3e8be737a2","sources":[{"source":"kautian","id":"27204"}],"accents":[],"tags":["俗語"]}
 {"key":"9a846b9be96448d2","hanji":"菜寮","tl":"Tshài-liâu","headword":"bd619ea4326bea5b","sources":[{"source":"kautian","id":"21397"}],"accents":[],"tags":["地號名"]}
 {"key":"9a846ecefeaa607e","hanji":"輪班","tl":"lûn-pan","headword":"68c1e16947d287a0","sources":[{"source":"kautian","id":"11499"}],"accents":[],"tags":["動作"]}
 {"key":"9a8475d3d6b4c73e","hanji":"象桮","tl":"siōnn-pue","headword":"cad69f27999b6d7a","sources":[{"source":"kautian","id":"9081"}],"accents":["臺南混合腔"],"tags":[]}
@@ -126,7 +126,7 @@
 {"key":"9aa1da5d0ff71160","hanji":"窟仔","tl":"khut-á","headword":"43f55ec4d842f674","sources":[{"source":"kautian","id":"9786"}],"accents":[],"tags":[]}
 {"key":"9aa1faad752756e9","hanji":"蒜頭","tl":"suàn-thâu","headword":"c7d54bf2ff9d3a2d","sources":[{"source":"kautian","id":"10798"}],"accents":[],"tags":["食食","植物"]}
 {"key":"9aa2097e32c36d3c","hanji":"頌","tl":"siōng","headword":"45b46671b42bad02","sources":[{"source":"kautian","id":"17609"}],"accents":[],"tags":[]}
-{"key":"9aa311ce6e1fb093","hanji":"死蛇活尾溜。","tl":"Sí tsuâ ua̍h bué-liu.","headword":"657dc7513d6af689","sources":[{"source":"kautian","id":"27013"}],"accents":[],"tags":[]}
+{"key":"9aa311ce6e1fb093","hanji":"死蛇活尾溜。","tl":"Sí tsuâ ua̍h bué-liu.","headword":"657dc7513d6af689","sources":[{"source":"kautian","id":"27013"}],"accents":[],"tags":["俗語"]}
 {"key":"9aa328bcd81f4e16","hanji":"難題","tl":"lân-tê","headword":"1668388f6181df88","sources":[{"source":"kautian","id":"25954"}],"accents":[],"tags":[]}
 {"key":"9aa61f4b29c32287","hanji":"佩","tl":"puē","headword":"00ca1ef1d22a3bfe","sources":[{"source":"kautian","id":"14936"}],"accents":[],"tags":[]}
 {"key":"9aa6cdf707c4f6de","hanji":"莓","tl":"muî","headword":"2e25eaae76c478b0","sources":[{"source":"kautian","id":"17626"}],"accents":[],"tags":[]}

@@ -30,7 +30,7 @@
 {"key":"492620a0043e3495","hanji":"機器桶","tl":"ki-khì-tháng","headword":"6efe2bd0f2935a57","sources":[{"source":"kautian","id":"11729"}],"accents":[],"tags":["家私"]}
 {"key":"492783d80fb8087d","hanji":"頂月","tl":"tíng-ge̍h","headword":"d548ffab0c17780e","sources":[{"source":"kautian","id":"8024"}],"accents":[],"tags":["時間"]}
 {"key":"4927d657504e2cf8","hanji":"番鴨","tl":"huan-ah","headword":"583f3177541a1469","sources":[{"source":"kautian","id":"8754"}],"accents":[],"tags":["食食","動物"]}
-{"key":"492917a5732da977","hanji":"人飼人，一支骨；天飼人，肥朒朒。","tl":"Lâng tshī lâng, tsi̍t ki kut; thinn tshī lâng, puî-tsut-tsut.","headword":"49a6b60c50ff8abe","sources":[{"source":"kautian","id":"26897"}],"accents":[],"tags":[]}
+{"key":"492917a5732da977","hanji":"人飼人，一支骨；天飼人，肥朒朒。","tl":"Lâng tshī lâng, tsi̍t ki kut; thinn tshī lâng, puî-tsut-tsut.","headword":"49a6b60c50ff8abe","sources":[{"source":"kautian","id":"26897"}],"accents":[],"tags":["俗語"]}
 {"key":"4929b563ebc6ee16","hanji":"同類詞","tl":"tông-luī-sû","headword":"29e2bfbbc8faf0d0","sources":[{"source":"stti","id":"100660-1"}],"accents":[],"tags":[]}
 {"key":"492ffaff4d269516","hanji":"光影藝術創作","tl":"kng-iánn gē-su̍t tshòng-tsok","headword":"5dda1d32a6b3651d","sources":[{"source":"stti","id":"103269-1"}],"accents":[],"tags":[]}
 {"key":"4931f901c4cb4001","hanji":"跙冰","tl":"tshū-ping","headword":"7dfef8e396c3375c","sources":[{"source":"kautian","id":"19849"}],"accents":[],"tags":[]}
@@ -61,7 +61,7 @@
 {"key":"49543ebd00c62d51","hanji":"技術","tl":"ki-su̍t","headword":"45d5d9074e8f702a","sources":[{"source":"kautian","id":"22136"}],"accents":[],"tags":[]}
 {"key":"4956d41d3aa40cf2","hanji":"偉大","tl":"uí-tāi","headword":"4e29ea041d37f87c","sources":[{"source":"kautian","id":"6924"}],"accents":[],"tags":["形容"]}
 {"key":"49574ab15fc8c27d","hanji":"手橐仔","tl":"tshiú-lok--á","headword":"684cca14db1f8c03","sources":[{"source":"kautian","id":"1160"}],"accents":["馬公偏泉腔"],"tags":["家私"]}
-{"key":"4957a2bfca0d3264","hanji":"人濟話就濟，三色人講五色話。","tl":"Lâng tsē uē tō tsē, sam sik lâng kóng ngóo sik uē.","headword":"3a4b5ee7f21c361d","sources":[{"source":"kautian","id":"26898"}],"accents":[],"tags":[]}
+{"key":"4957a2bfca0d3264","hanji":"人濟話就濟，三色人講五色話。","tl":"Lâng tsē uē tō tsē, sam sik lâng kóng ngóo sik uē.","headword":"3a4b5ee7f21c361d","sources":[{"source":"kautian","id":"26898"}],"accents":[],"tags":["俗語"]}
 {"key":"4957fb921432b133","hanji":"潛艇割包","tl":"tsiâm-thíng kuah-pau","headword":"845711f64140dc4a","sources":[{"source":"taigitv","id":"901"}],"accents":[],"tags":["食食"]}
 {"key":"4957fe0a0f23dfd4","hanji":"丙","tl":"piánn","headword":"9a3991f0810cca85","sources":[{"source":"kautian","id":"1294"}],"accents":[],"tags":["時間","形容"]}
 {"key":"4959399b1bc1b222","hanji":"魔","tl":"môo","headword":"b8e262b635632e79","sources":[{"source":"kautian","id":"17475"}],"accents":[],"tags":[]}
@@ -120,7 +120,7 @@
 {"key":"49b29ba18152a2f7","hanji":"原理","tl":"guân-lí","headword":"cff4b214d1eebe34","sources":[{"source":"kautian","id":"5836"}],"accents":[],"tags":[]}
 {"key":"49b342ead3d7dabf","hanji":"見","tl":"kìnn","headword":"129273e24991e0f2","sources":[{"source":"kautian","id":"3385"}],"accents":[],"tags":["動作"]}
 {"key":"49b8d0db15d32638","hanji":"尼姑","tl":"luî-koo","headword":"585a493d404d7e43","sources":[{"source":"kautian","id":"1723"}],"accents":["臺北偏泉腔","馬公偏泉腔"],"tags":["宗教"]}
-{"key":"49bb52bba5ac1264","hanji":"一年換二十四个頭家。","tl":"Tsi̍t nî uānn jī-tsa̍p-sì ê thâu-ke.","headword":"e4e61065191389f1","sources":[{"source":"kautian","id":"26862"}],"accents":[],"tags":[]}
+{"key":"49bb52bba5ac1264","hanji":"一年換二十四个頭家。","tl":"Tsi̍t nî uānn jī-tsa̍p-sì ê thâu-ke.","headword":"e4e61065191389f1","sources":[{"source":"kautian","id":"26862"}],"accents":[],"tags":["俗語"]}
 {"key":"49bd22bb3fd5633a","hanji":"消費者權益","tl":"siau-huì-tsiá kuân-ik","headword":"29e11e5efa47a17f","sources":[{"source":"stti","id":"103965-1"}],"accents":[],"tags":[]}
 {"key":"49bd75f691935c2f","hanji":"接管","tl":"tsiap-kuán","headword":"aba29a5a9be2275f","sources":[{"source":"kautian","id":"23772"}],"accents":[],"tags":[]}
 {"key":"49bdb72ea886e452","hanji":"大同區","tl":"Tāi-tông-khu","headword":"d5782ec24212f1f8","sources":[{"source":"kautian","id":"20885"}],"accents":[],"tags":["地號名"]}

@@ -7,7 +7,7 @@
 {"key":"740a4fa146d0abb5","hanji":"針鼻","tl":"tsiam-phīnn","headword":"c5750080aa29b23c","sources":[{"source":"kautian","id":"6875"}],"accents":[],"tags":["家私"]}
 {"key":"740d6f6b290c0fbe","hanji":"綠奶茶","tl":"li̍k-ling-tê","headword":"1b60ea870ef9e252","sources":[{"source":"taigitv","id":"936"}],"accents":[],"tags":["食食"]}
 {"key":"740fb5fb3b9b94d9","hanji":"跤麻手痺","tl":"kha-bâ-tshiú-pì","headword":"d4c54c0e5664fb10","sources":[{"source":"kautian","id":"13785"}],"accents":[],"tags":[]}
-{"key":"741084146d036e11","hanji":"西瓜倚大爿。","tl":"Si-kue uá tuā pîng.","headword":"43406100b62500b2","sources":[{"source":"kautian","id":"27020"}],"accents":[],"tags":[]}
+{"key":"741084146d036e11","hanji":"西瓜倚大爿。","tl":"Si-kue uá tuā pîng.","headword":"43406100b62500b2","sources":[{"source":"kautian","id":"27020"}],"accents":[],"tags":["俗語"]}
 {"key":"7410c65ecc6ddb89","hanji":"烏天暗地","tl":"oo-thinn-àm-tuē","headword":"f783e328a2614d0b","sources":[{"source":"kautian","id":"6242"}],"accents":[],"tags":["自然"]}
 {"key":"7411a5e90af1de3b","hanji":"法律","tl":"huat-lu̍t","headword":"01df64cf1c507806","sources":[{"source":"kautian","id":"4280"},{"source":"stti","id":"101028-1"}],"accents":[],"tags":["社會"]}
 {"key":"7412bef2392b2392","hanji":"驚","tl":"kiann","headword":"59fad3a5cfe57bcd","sources":[{"source":"kautian","id":"13278"}],"accents":[],"tags":[]}
@@ -42,7 +42,7 @@
 {"key":"745d81c454a8dad4","hanji":"商展","tl":"siong-tián","headword":"81e5ca1af6f8b0c8","sources":[{"source":"kautian","id":"7043"}],"accents":[],"tags":["生理"]}
 {"key":"7462c57b2f43af82","hanji":"失禮","tl":"sit-lé","headword":"cffd37cb9c72f22b","sources":[{"source":"kautian","id":"1826"}],"accents":[],"tags":[]}
 {"key":"74650e5a4f5c4f80","hanji":"在室女","tl":"tsāi-tsit-lí","headword":"ae6f3f57a44095db","sources":[{"source":"kautian","id":"2193"}],"accents":["宜蘭偏漳腔"],"tags":[]}
-{"key":"746639bdfa379bec","hanji":"看人食肉，毋通看人相拍。","tl":"Khuànn lâng tsia̍h bah, m̄-thang khuànn lâng sio-phah.","headword":"f9b395e600dd25bd","sources":[{"source":"kautian","id":"27060"}],"accents":[],"tags":[]}
+{"key":"746639bdfa379bec","hanji":"看人食肉，毋通看人相拍。","tl":"Khuànn lâng tsia̍h bah, m̄-thang khuànn lâng sio-phah.","headword":"f9b395e600dd25bd","sources":[{"source":"kautian","id":"27060"}],"accents":[],"tags":["俗語"]}
 {"key":"74668660138b3f7c","hanji":"無能","tl":"bû-lîng","headword":"53ea306a2f04f02f","sources":[{"source":"kautian","id":"24319"}],"accents":[],"tags":["性地"]}
 {"key":"7468ae86a2820383","hanji":"故","tl":"kòo","headword":"b35acd743be2328f","sources":[{"source":"kautian","id":"4992"}],"accents":[],"tags":["時間"]}
 {"key":"7469ae26f3b15742","hanji":"破病","tl":"phuà-pǐnn","headword":"3b61b099f05f5ef0","sources":[{"source":"kautian","id":"6401"}],"accents":["鹿港偏泉腔"],"tags":["病疼"]}
@@ -84,7 +84,7 @@
 {"key":"749ed1b51b7b863c","hanji":"調製","tl":"tiâu-tsè","headword":"03794823a03ef23d","sources":[{"source":"kautian","id":"24163"}],"accents":[],"tags":["動作"]}
 {"key":"74a15eec8de4c3de","hanji":"車掌","tl":"tshia-tsiáng","headword":"66f2e6d1c60f789f","sources":[{"source":"kautian","id":"3469"}],"accents":[],"tags":["頭路"]}
 {"key":"74a1872be68a51ac","hanji":"模型","tl":"bôo-hîng","headword":"e1358cfe1582dc1d","sources":[{"source":"kautian","id":"23100"}],"accents":[],"tags":["家私"]}
-{"key":"74a6dd9b6232abf1","hanji":"目睭看佇雙糕潤。","tl":"Ba̍k-tsiu khuànn tī siang-ko-jūn.","headword":"fb8b08024aa8cc23","sources":[{"source":"kautian","id":"29747"}],"accents":[],"tags":[]}
+{"key":"74a6dd9b6232abf1","hanji":"目睭看佇雙糕潤。","tl":"Ba̍k-tsiu khuànn tī siang-ko-jūn.","headword":"fb8b08024aa8cc23","sources":[{"source":"kautian","id":"29747"}],"accents":[],"tags":["俗語"]}
 {"key":"74a74133313437c9","hanji":"電吸石","tl":"tiān-khip-tsio̍h","headword":"b5d878d246a79fe2","sources":[{"source":"stti","id":"102117-1"}],"accents":[],"tags":[]}
 {"key":"74a93c4010f2cdf3","hanji":"落空逝","tl":"làu-khang-tsuā","headword":"ed56c639e47f7a67","sources":[{"source":"kautian","id":"9917"}],"accents":[],"tags":["交通","動作"]}
 {"key":"74aa6d7c6f69fc71","hanji":"純樂器","tl":"sûn ga̍k-khì","headword":"b10535eac2eb11d1","sources":[{"source":"stti","id":"103988-1"}],"accents":[],"tags":[]}
@@ -114,7 +114,7 @@
 {"key":"74c94c5d8eb0d213","hanji":"公論","tl":"kong-lūn","headword":"30d8f5b1091978ce","sources":[{"source":"taigitv","id":"362"}],"accents":[],"tags":["社會","科技"]}
 {"key":"74ca7ced7aeb3ee7","hanji":"起豹風","tl":"khí-pà-hong","headword":"c627c27d870fe0d9","sources":[{"source":"kautian","id":"20102"}],"accents":[],"tags":[]}
 {"key":"74cc9c9d05880d08","hanji":"烏寒","tl":"oo-kuânn","headword":"608f548787cf7d2e","sources":[{"source":"kautian","id":"27553"}],"accents":[],"tags":["形容"]}
-{"key":"74cca25c3b49d416","hanji":"愛拚才會贏。","tl":"Ài piànn tsiah ē iânn.","headword":"6fd93c20da748d22","sources":[{"source":"kautian","id":"27161"}],"accents":[],"tags":[]}
+{"key":"74cca25c3b49d416","hanji":"愛拚才會贏。","tl":"Ài piànn tsiah ē iânn.","headword":"6fd93c20da748d22","sources":[{"source":"kautian","id":"27161"}],"accents":[],"tags":["俗語"]}
 {"key":"74ce2bbd4aa54cbe","hanji":"箠","tl":"suî","headword":"c32c2447f5d5dee1","sources":[{"source":"kautian","id":"16780"}],"accents":[],"tags":[]}
 {"key":"74ce64c1069fc68f","hanji":"裂線綴","tl":"li̍h-suànn-tsuē","headword":"d68200416acfea1b","sources":[{"source":"kautian","id":"29934"}],"accents":[],"tags":["家私"]}
 {"key":"74ce89b3ce117913","hanji":"啥物","tl":"siánn-mih","headword":"08a96e28fdc1e7d9","sources":[{"source":"kautian","id":"7101"}],"accents":[],"tags":[]}
@@ -139,7 +139,7 @@
 {"key":"74e674fd6e0919fe","hanji":"條例","tl":"tiâu-lē","headword":"0df01ed0f5f5901f","sources":[{"source":"kautian","id":"25231"}],"accents":[],"tags":["社會"]}
 {"key":"74e8aaa03fb68a79","hanji":"脫","tl":"thuah","headword":"10917eda2d420947","sources":[{"source":"kautian","id":"15848"}],"accents":[],"tags":[]}
 {"key":"74ea2295e0059344","hanji":"上員","tl":"Siōng-guân","headword":"29b5b37a6507e864","sources":[{"source":"kautian","id":"20845"}],"accents":[],"tags":["地號名"]}
-{"key":"74eeeb677e21b0fc","hanji":"有食閣有掠。","tl":"Ū tsia̍h koh ū lia̍h.","headword":"577570e8e4206920","sources":[{"source":"kautian","id":"27005"}],"accents":[],"tags":[]}
+{"key":"74eeeb677e21b0fc","hanji":"有食閣有掠。","tl":"Ū tsia̍h koh ū lia̍h.","headword":"577570e8e4206920","sources":[{"source":"kautian","id":"27005"}],"accents":[],"tags":["俗語"]}
 {"key":"74f1c235ae20c97c","hanji":"TRX吊掛訓練","tl":"TRX tiàu-kuà hùn-liān","headword":"ccbf75bfc71257b7","sources":[{"source":"taigitv","id":"1213"}],"accents":[],"tags":["運動"]}
 {"key":"74f48b22c8327937","hanji":"亦","tl":"i̍k","headword":"60c9cc42aaec24b8","sources":[{"source":"kautian","id":"2042"}],"accents":[],"tags":[]}
 {"key":"74f7c203da3bb392","hanji":"經由","tl":"king-iû","headword":"39f29a2d361a1dcd","sources":[{"source":"kautian","id":"22983"}],"accents":[],"tags":["動作"]}

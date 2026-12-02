@@ -21,7 +21,7 @@
 {"key":"902689659181b0eb","hanji":"推論","tl":"thui-lūn","headword":"20f6e85cdffbf3ed","sources":[{"source":"kautian","id":"7407"}],"accents":[],"tags":["心情"]}
 {"key":"9027336696537cf7","hanji":"驕頭","tl":"kiau-thâu","headword":"433735b00d5e1f30","sources":[{"source":"kautian","id":"29927"}],"accents":[],"tags":["性地"]}
 {"key":"9027753f5be4ec0c","hanji":"西式","tl":"se-sit","headword":"77967b479e442ba3","sources":[{"source":"kautian","id":"2840"}],"accents":[],"tags":["形容"]}
-{"key":"90286d33f3e3f857","hanji":"甘蔗無雙頭甜。","tl":"Kam-tsià bô siang-thâu tinn.","headword":"6dbf1ba6d73b8882","sources":[{"source":"kautian","id":"26972"}],"accents":[],"tags":[]}
+{"key":"90286d33f3e3f857","hanji":"甘蔗無雙頭甜。","tl":"Kam-tsià bô siang-thâu tinn.","headword":"6dbf1ba6d73b8882","sources":[{"source":"kautian","id":"26972"}],"accents":[],"tags":["俗語"]}
 {"key":"90294e642eef35d5","hanji":"高音域","tl":"ko-im-i̍k","headword":"0694ec23712191cf","sources":[{"source":"stti","id":"101515-1"}],"accents":[],"tags":[]}
 {"key":"902c66bef9cc9d48","hanji":"剾削","tl":"khau-siah","headword":"ab40a6a71aff4e81","sources":[{"source":"kautian","id":"9318"}],"accents":[],"tags":["性地"]}
 {"key":"902db5f869cfbbe1","hanji":"健欉","tl":"kiānn-tsâng","headword":"5e6be8335dd8a0ef","sources":[{"source":"kautian","id":"27412"}],"accents":[],"tags":["植物"]}
@@ -114,7 +114,7 @@
 {"key":"90aec53553ef5595","hanji":"手骨","tl":"tshiú-kut","headword":"a0c2ded9fbe4da7a","sources":[{"source":"kautian","id":"1042"}],"accents":[],"tags":["身軀"]}
 {"key":"90b250a4f5d76cbe","hanji":"峇文","tl":"bâ-bûn","headword":"52e5443c150f140a","sources":[{"source":"kautian","id":"18576"}],"accents":[],"tags":[]}
 {"key":"90b4b7d4ee1ccc6d","hanji":"胸","tl":"hiong","headword":"3bcbd8323ccca1cb","sources":[{"source":"kautian","id":"15598"}],"accents":[],"tags":[]}
-{"key":"90b7ea8ab40ccf59","hanji":"查埔也著疼，查某也著晟。","tl":"Tsa-poo iā tio̍h thiànn, tsa-bóo iā tio̍h tshiânn.","headword":"b5c371d214e55873","sources":[{"source":"kautian","id":"27054"}],"accents":[],"tags":[]}
+{"key":"90b7ea8ab40ccf59","hanji":"查埔也著疼，查某也著晟。","tl":"Tsa-poo iā tio̍h thiànn, tsa-bóo iā tio̍h tshiânn.","headword":"b5c371d214e55873","sources":[{"source":"kautian","id":"27054"}],"accents":[],"tags":["俗語"]}
 {"key":"90b8d43b1ad35da0","hanji":"韭","tl":"kú","headword":"58bae6a60b933734","sources":[{"source":"kautian","id":"15391"}],"accents":[],"tags":[]}
 {"key":"90b97225f5007c2d","hanji":"實驗室","tl":"si̍t-giām-sik","headword":"c2bc625470d53220","sources":[{"source":"stti","id":"102131-1"}],"accents":[],"tags":[]}
 {"key":"90bb234c71bf9da0","hanji":"儉用","tl":"khiām-īng","headword":"958c7de696c9dfe5","sources":[{"source":"kautian","id":"19443"}],"accents":[],"tags":[]}
@@ -123,7 +123,7 @@
 {"key":"90c111c3cadee907","hanji":"煎","tl":"tsian","headword":"c6548e82e5e91055","sources":[{"source":"kautian","id":"9687"}],"accents":[],"tags":["食食"]}
 {"key":"90c3235e55487430","hanji":"鸕","tl":"lôo","headword":"85bf0096e25541a8","sources":[{"source":"kautian","id":"17569"}],"accents":[],"tags":[]}
 {"key":"90c753369d8efe94","hanji":"玉米","tl":"gio̍k-bí","headword":"1bf753fe9b882197","sources":[{"source":"kautian","id":"18108"}],"accents":[],"tags":[]}
-{"key":"90c80d5485047ef3","hanji":"龜跤趖出來。","tl":"Ku-kha sô--tshut-lâi.","headword":"c51bdada113c4b29","sources":[{"source":"kautian","id":"27207"}],"accents":[],"tags":[]}
+{"key":"90c80d5485047ef3","hanji":"龜跤趖出來。","tl":"Ku-kha sô--tshut-lâi.","headword":"c51bdada113c4b29","sources":[{"source":"kautian","id":"27207"}],"accents":[],"tags":["俗語"]}
 {"key":"90c84f8846e4de3e","hanji":"珊","tl":"suan","headword":"1b9aae79a81021e0","sources":[{"source":"kautian","id":"15308"}],"accents":[],"tags":[]}
 {"key":"90c930981a490b22","hanji":"奶頭","tl":"ling-thâu","headword":"727b4602e2703f36","sources":[{"source":"kautian","id":"1814"}],"accents":[],"tags":["身軀"]}
 {"key":"90ca4aab60ea8ca9","hanji":"拍釘","tl":"phah-ting","headword":"bb7338a9b2721de3","sources":[{"source":"kungge","id":"B4003-1"}],"accents":[],"tags":[]}
@@ -134,7 +134,7 @@
 {"key":"90cdf89e9541f2b5","hanji":"動脈","tl":"tōng-be̍h","headword":"5f6334e2fe69bcf9","sources":[{"source":"stti","id":"104081-1"}],"accents":[],"tags":[]}
 {"key":"90cf60db43f4534a","hanji":"氣候變遷","tl":"khì-hāu piàn-tshian","headword":"2b6e8b3ba37a2ca7","sources":[{"source":"stti","id":"101400-1"}],"accents":[],"tags":[]}
 {"key":"90d017ce282b6ad0","hanji":"時價","tl":"sî-kè","headword":"0474f72bcdbf98b5","sources":[{"source":"kautian","id":"6061"}],"accents":[],"tags":["生理"]}
-{"key":"90d13401dec6b8da","hanji":"講一个影，生一个囝。","tl":"Kóng tsi̍t ê iánn, senn tsi̍t ê kiánn.","headword":"d35c78de4a0d0658","sources":[{"source":"kautian","id":"27213"}],"accents":[],"tags":[]}
+{"key":"90d13401dec6b8da","hanji":"講一个影，生一个囝。","tl":"Kóng tsi̍t ê iánn, senn tsi̍t ê kiánn.","headword":"d35c78de4a0d0658","sources":[{"source":"kautian","id":"27213"}],"accents":[],"tags":["俗語"]}
 {"key":"90d2ae35fa7830c8","hanji":"阿里山林業鐵路","tl":"A-lí-san Lîm-gia̍p Thih-lōo","headword":"dd28a9e6ce6b9442","sources":[{"source":"kautian","id":"28107"}],"accents":[],"tags":["地號名"]}
 {"key":"90d37713e607f075","hanji":"方向性","tl":"hong-hiòng-sìng","headword":"399ebc42f5bba59b","sources":[{"source":"stti","id":"100333-1"}],"accents":[],"tags":[]}
 {"key":"90d5db9d39baa24c","hanji":"渡口","tl":"tōo-kháu","headword":"957c8a6505ffb0ea","sources":[{"source":"kautian","id":"8527"}],"accents":[],"tags":["交通"]}
@@ -146,7 +146,7 @@
 {"key":"90e6d9204eea7e60","hanji":"哽","tl":"kénn","headword":"4189d2921afad075","sources":[{"source":"kautian","id":"5801"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["食食"]}
 {"key":"90ec912b9aa2cbe0","hanji":"定著","tl":"tiānn-tio̍h","headword":"909a96cd508fbf6e","sources":[{"source":"kautian","id":"3853"}],"accents":[],"tags":["性地"]}
 {"key":"90ec9dd6483e0ab1","hanji":"排序","tl":"pâi-sū","headword":"f239b1806781fcc8","sources":[{"source":"stti","id":"104159-1"}],"accents":[],"tags":[]}
-{"key":"90ee3aa4c92a6618","hanji":"無米有舂臼，無囝抱新婦。","tl":"Bô bí ū tsing-khū, bô kiánn phō sin-pū.","headword":"be3fec0e48690400","sources":[{"source":"kautian","id":"27140"}],"accents":[],"tags":[]}
+{"key":"90ee3aa4c92a6618","hanji":"無米有舂臼，無囝抱新婦。","tl":"Bô bí ū tsing-khū, bô kiánn phō sin-pū.","headword":"be3fec0e48690400","sources":[{"source":"kautian","id":"27140"}],"accents":[],"tags":["俗語"]}
 {"key":"90efd42d88de6576","hanji":"搢","tl":"tsìnn","headword":"e537fe21c265f517","sources":[{"source":"kautian","id":"9481"}],"accents":[],"tags":[]}
 {"key":"90f0cf479476b67c","hanji":"頂埔","tl":"Tíng-poo","headword":"80001b63fdc09669","sources":[{"source":"kautian","id":"20768"}],"accents":[],"tags":["地號名"]}
 {"key":"90f1e2ab2760cea0","hanji":"剪接","tl":"tsián-tsiap","headword":"5cf959098eb5beb1","sources":[{"source":"taigitv","id":"1623"}],"accents":[],"tags":["社會","科技"]}

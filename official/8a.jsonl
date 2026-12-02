@@ -34,7 +34,7 @@
 {"key":"8a3466494e12a09b","hanji":"看命","tl":"khuànn-miā","headword":"81b3adc6552afcfa","sources":[{"source":"kautian","id":"14153"}],"accents":[],"tags":[]}
 {"key":"8a34dd0a32373c20","hanji":"尾羽","tl":"bué-ú","headword":"bf51d916034eb4a9","sources":[{"source":"stti","id":"103450-1"}],"accents":[],"tags":[]}
 {"key":"8a35536271d1bf2c","hanji":"證人","tl":"tsìng-jîn","headword":"de2ec6f3078fa8c8","sources":[{"source":"kautian","id":"12875"}],"accents":[],"tags":[]}
-{"key":"8a3a23b5a2b7a167","hanji":"人比人，氣死人。","tl":"Lâng pí lâng, khì-sí lâng.","headword":"182cac9c9f324f00","sources":[{"source":"kautian","id":"29763"}],"accents":[],"tags":[]}
+{"key":"8a3a23b5a2b7a167","hanji":"人比人，氣死人。","tl":"Lâng pí lâng, khì-sí lâng.","headword":"182cac9c9f324f00","sources":[{"source":"kautian","id":"29763"}],"accents":[],"tags":["俗語"]}
 {"key":"8a404f9058305aae","hanji":"托兒所","tl":"thok-lî-sóo","headword":"02a7ecef6efaefcd","sources":[{"source":"kautian","id":"2486"}],"accents":[],"tags":["厝宅","讀冊"]}
 {"key":"8a40f4aff5153653","hanji":"農產品","tl":"lông-sán-phín","headword":"5271bbee0cc6f72f","sources":[{"source":"kautian","id":"28780"}],"accents":[],"tags":["食食","頭路"]}
 {"key":"8a4174ec84391eda","hanji":"埃及花蠓","tl":"Ai-ki̍p hue-báng","headword":"22c07795da9dc679","sources":[{"source":"stti","id":"103914-1"}],"accents":[],"tags":[]}
@@ -174,7 +174,7 @@
 {"key":"8aed4c30f3d0891c","hanji":"雜音","tl":"tsa̍p-im","headword":"a61caab9fd4f655b","sources":[{"source":"kautian","id":"26730"}],"accents":[],"tags":["形容"]}
 {"key":"8aefa0d7438efcb4","hanji":"造型","tl":"tsō-hîng","headword":"f27e6317b4627155","sources":[{"source":"kautian","id":"22349"},{"source":"stti","id":"101722-1"}],"accents":[],"tags":["家私"]}
 {"key":"8af50fe4fbee2a3e","hanji":"肚臍","tl":"tōo-tsâi","headword":"4460b18dd2c5736f","sources":[{"source":"kautian","id":"3380"},{"source":"stti","id":"103495-1"}],"accents":[],"tags":["身軀"]}
-{"key":"8af6d0fe954d9ac4","hanji":"一粒米，百粒汗。","tl":"Tsi̍t lia̍p bí, pah lia̍p kuānn.","headword":"ab040c9173c5c89c","sources":[{"source":"kautian","id":"26872"}],"accents":[],"tags":[]}
+{"key":"8af6d0fe954d9ac4","hanji":"一粒米，百粒汗。","tl":"Tsi̍t lia̍p bí, pah lia̍p kuānn.","headword":"ab040c9173c5c89c","sources":[{"source":"kautian","id":"26872"}],"accents":[],"tags":["俗語"]}
 {"key":"8af8a1f1fef76d0f","hanji":"有底","tl":"ū-té","headword":"16ca3cf9149dcf29","sources":[{"source":"kautian","id":"2487"}],"accents":[],"tags":["生理","心情","形容"]}
 {"key":"8af8efd1cf2a2cd7","hanji":"小兒科","tl":"sió-jî-kho","headword":"71590697dbcf6784","sources":[{"source":"kautian","id":"346"}],"accents":[],"tags":["病疼"]}
 {"key":"8af974402144d9ff","hanji":"徵求","tl":"ting-kiû","headword":"a91506f6ff14c932","sources":[{"source":"kautian","id":"26642"}],"accents":[],"tags":["動作"]}

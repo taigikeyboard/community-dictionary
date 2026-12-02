@@ -24,7 +24,7 @@
 {"key":"fc2be0bca87a687a","hanji":"一年仔","tl":"it-nî-á","headword":"0d43b56b8a0d84e5","sources":[{"source":"stti","id":"100016-2"}],"accents":[],"tags":[]}
 {"key":"fc2c5b8773e95189","hanji":"禿頭","tl":"thut-thâu","headword":"5cf6d049bfc25077","sources":[{"source":"kautian","id":"3379"}],"accents":[],"tags":["身軀"]}
 {"key":"fc2c9af8e0910e7f","hanji":"業務員","tl":"gia̍p-bū-uân","headword":"1f71510dbb7b4c33","sources":[{"source":"kautian","id":"9604"}],"accents":[],"tags":["生理"]}
-{"key":"fc2cbcf236c45362","hanji":"緊行無好步。","tl":"Kín kiânn bô hó pōo.","headword":"468113ee79fd4a9a","sources":[{"source":"kautian","id":"27186"}],"accents":[],"tags":[]}
+{"key":"fc2cbcf236c45362","hanji":"緊行無好步。","tl":"Kín kiânn bô hó pōo.","headword":"468113ee79fd4a9a","sources":[{"source":"kautian","id":"27186"}],"accents":[],"tags":["俗語"]}
 {"key":"fc2cf2b5480d97c6","hanji":"無敵","tl":"bû-ti̍k","headword":"14f32725437db8e1","sources":[{"source":"kautian","id":"29971"}],"accents":[],"tags":["形容"]}
 {"key":"fc2cfbeeebdc6303","hanji":"孝","tl":"hàu","headword":"da8c2ad00392eaf9","sources":[{"source":"kautian","id":"3052"}],"accents":[],"tags":["食食","性地"]}
 {"key":"fc2fdf41c2671edd","hanji":"環島","tl":"khuân-tó","headword":"774025874deb62f6","sources":[{"source":"kautian","id":"24651"}],"accents":[],"tags":["𨑨迌"]}
@@ -88,7 +88,7 @@
 {"key":"fc8cb07b3f0f942a","hanji":"討厭","tl":"thó-ià","headword":"a14696074502438c","sources":[{"source":"kautian","id":"6764"}],"accents":[],"tags":["心情"]}
 {"key":"fc8cd7111a1ab2cc","hanji":"項","tl":"hāng","headword":"aff675a4ba40a721","sources":[{"source":"kautian","id":"9219"}],"accents":[],"tags":["形容"]}
 {"key":"fc8e6bf7527a076a","hanji":"自信","tl":"tsū-sìn","headword":"03bc1601ed73dfa7","sources":[{"source":"kautian","id":"2688"}],"accents":[],"tags":["心情"]}
-{"key":"fc9079eabadf4a6e","hanji":"三分人，七分妝。","tl":"Sann hun lâng, tshit hun tsng.","headword":"4ad1cbfb712e3be1","sources":[{"source":"kautian","id":"26907"}],"accents":[],"tags":[]}
+{"key":"fc9079eabadf4a6e","hanji":"三分人，七分妝。","tl":"Sann hun lâng, tshit hun tsng.","headword":"4ad1cbfb712e3be1","sources":[{"source":"kautian","id":"26907"}],"accents":[],"tags":["俗語"]}
 {"key":"fc92cba7e9af0e5c","hanji":"樹葉","tl":"tshiū-hio̍h","headword":"57f9f40f5e2fa8b7","sources":[{"source":"kautian","id":"25915"}],"accents":[],"tags":["植物"]}
 {"key":"fc92d82e41262e70","hanji":"個外月","tl":"kò-guā-ge̍h","headword":"7cb22b376e57eac5","sources":[{"source":"kautian","id":"13695"}],"accents":[],"tags":["時間"]}
 {"key":"fc960386af9a8d8b","hanji":"相符","tl":"siong-hû","headword":"664da68c79ca0c4d","sources":[{"source":"kautian","id":"25158"}],"accents":[],"tags":["形容"]}

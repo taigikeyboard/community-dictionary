@@ -14,7 +14,7 @@
 {"key":"970f23ee6d6d0f2e","hanji":"彎曲","tl":"uan-khiau","headword":"972ea72d6fd6db52","sources":[{"source":"kautian","id":"13198"}],"accents":[],"tags":[]}
 {"key":"970f873f94359962","hanji":"頹","tl":"thē","headword":"e9c9c668dc489304","sources":[{"source":"kautian","id":"29662"}],"accents":[],"tags":[]}
 {"key":"97100ec78bb1df5b","hanji":"勝算","tl":"sìng-suàn","headword":"6036e17156668c3b","sources":[{"source":"kautian","id":"25775"}],"accents":[],"tags":["動作"]}
-{"key":"9713b8e03fa52b3a","hanji":"西北雨，落袂過車路。","tl":"Sai-pak-hōo, lo̍h bē kuè tshia-lōo.","headword":"7edb17202057168d","sources":[{"source":"kautian","id":"27019"}],"accents":[],"tags":[]}
+{"key":"9713b8e03fa52b3a","hanji":"西北雨，落袂過車路。","tl":"Sai-pak-hōo, lo̍h bē kuè tshia-lōo.","headword":"7edb17202057168d","sources":[{"source":"kautian","id":"27019"}],"accents":[],"tags":["俗語"]}
 {"key":"97193b1685720dfb","hanji":"二水鄉","tl":"Jī-tsuí-hiong","headword":"5ccfd244aa67c0e0","sources":[{"source":"kautian","id":"21033"}],"accents":[],"tags":["地號名"]}
 {"key":"971b3c1908983fba","hanji":"證據","tl":"tsìng-kù","headword":"96d143035bc316e5","sources":[{"source":"kautian","id":"12891"}],"accents":[],"tags":["社會","形容"]}
 {"key":"971bed4e5065cd03","hanji":"險險仔","tl":"hiám-hiám-á","headword":"34bee2d36b42992b","sources":[{"source":"kautian","id":"27380"}],"accents":[],"tags":[]}
@@ -45,7 +45,7 @@
 {"key":"973be62bfad4c960","hanji":"地皮","tl":"tē-phuê","headword":"84b4d4d732576cde","sources":[{"source":"kautian","id":"2310"}],"accents":[],"tags":["厝宅","自然","生理"]}
 {"key":"974210c3bac405f4","hanji":"釣話","tl":"tiò-uē","headword":"fadff80cf42fe5a4","sources":[{"source":"kautian","id":"19068"}],"accents":[],"tags":[]}
 {"key":"9743036a8a64abe9","hanji":"儒家思想","tl":"Jû-ka su-sióng","headword":"d23b30c6130472b8","sources":[{"source":"stti","id":"102426-1"}],"accents":[],"tags":[]}
-{"key":"9743cad9f66247ad","hanji":"攑頭三尺有神明。","tl":"Gia̍h-thâu sann tshioh ū sîn-bîng.","headword":"2405a052f04c5328","sources":[{"source":"kautian","id":"27133"}],"accents":[],"tags":[]}
+{"key":"9743cad9f66247ad","hanji":"攑頭三尺有神明。","tl":"Gia̍h-thâu sann tshioh ū sîn-bîng.","headword":"2405a052f04c5328","sources":[{"source":"kautian","id":"27133"}],"accents":[],"tags":["俗語"]}
 {"key":"97446210716f81a8","hanji":"地球引力","tl":"tē-kiû ín-li̍k","headword":"37cab58de685a8be","sources":[{"source":"stti","id":"100681-1"}],"accents":[],"tags":[]}
 {"key":"9745b09c1b843d99","hanji":"濫使","tl":"lām-sú","headword":"d190292a492b6f13","sources":[{"source":"kautian","id":"12216"}],"accents":[],"tags":[]}
 {"key":"9746a407750c44f1","hanji":"明仔暗","tl":"miâ-á-àm","headword":"68bd3083cf7352e2","sources":[{"source":"kautian","id":"4207"}],"accents":[],"tags":["時間"]}
@@ -133,7 +133,7 @@
 {"key":"97ca3cab5190b916","hanji":"民主國家","tl":"bîn-tsú kok-ka","headword":"bd37c907eba005ec","sources":[{"source":"stti","id":"103204-1"}],"accents":[],"tags":[]}
 {"key":"97cd2f67ae27495b","hanji":"逞性","tl":"thíng-sìng","headword":"779d56dd3668e139","sources":[{"source":"kautian","id":"29428"}],"accents":[],"tags":["心情","性地"]}
 {"key":"97ce7b1c2f1baf23","hanji":"擒","tl":"khîm","headword":"180529b2fffa0a9f","sources":[{"source":"kautian","id":"11648"}],"accents":[],"tags":[]}
-{"key":"97d4baa579911de1","hanji":"公親變事主。","tl":"Kong-tshin piàn sū-tsú.","headword":"252f50b269e3123e","sources":[{"source":"kautian","id":"26944"}],"accents":[],"tags":[]}
+{"key":"97d4baa579911de1","hanji":"公親變事主。","tl":"Kong-tshin piàn sū-tsú.","headword":"252f50b269e3123e","sources":[{"source":"kautian","id":"26944"}],"accents":[],"tags":["俗語"]}
 {"key":"97d580513570bdc2","hanji":"看袂上目","tl":"khuànn-bē-tsiūnn-ba̍k","headword":"fb953c4b40a2d263","sources":[{"source":"kautian","id":"14155"}],"accents":[],"tags":["性地"]}
 {"key":"97d5c8848a83e6eb","hanji":"兒童劇場","tl":"jî-tiông kio̍k-tiûnn","headword":"e5969f95604a5fd2","sources":[{"source":"stti","id":"103539-1"}],"accents":[],"tags":[]}
 {"key":"97d5df5a53e76d6a","hanji":"逐","tl":"tio̍k","headword":"27be74241a22425c","sources":[{"source":"kautian","id":"15894"}],"accents":[],"tags":[]}

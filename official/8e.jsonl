@@ -12,7 +12,7 @@
 {"key":"8e1f58bc966babe0","hanji":"箸籠","tl":"tū-lāng","headword":"0a907a13de79dc65","sources":[{"source":"kautian","id":"10744"}],"accents":[],"tags":["家私"]}
 {"key":"8e1ff7c6f7ec6cb6","hanji":"蚓","tl":"kún","headword":"8649c659d924d6e2","sources":[{"source":"kautian","id":"15628"}],"accents":[],"tags":[]}
 {"key":"8e207320847f3d35","hanji":"不如","tl":"put-jû","headword":"b6f66aa0ab331c58","sources":[{"source":"kautian","id":"22311"}],"accents":[],"tags":["形容"]}
-{"key":"8e21f44c5136bee9","hanji":"人情世事陪到到，無鼎閣無灶。","tl":"Jîn-tsîng-sè-sū puê kàu-kàu, bô tiánn koh bô tsàu.","headword":"bab380b2f7203fae","sources":[{"source":"kautian","id":"26893"}],"accents":[],"tags":[]}
+{"key":"8e21f44c5136bee9","hanji":"人情世事陪到到，無鼎閣無灶。","tl":"Jîn-tsîng-sè-sū puê kàu-kàu, bô tiánn koh bô tsàu.","headword":"bab380b2f7203fae","sources":[{"source":"kautian","id":"26893"}],"accents":[],"tags":["俗語"]}
 {"key":"8e229cdd9e90b4fa","hanji":"臟","tl":"tsōng","headword":"8e12eb08139bff11","sources":[{"source":"kautian","id":"17498"}],"accents":[],"tags":[]}
 {"key":"8e23bc8bb6f5af14","hanji":"猶","tl":"iá","headword":"5072907dfadf4e41","sources":[{"source":"kautian","id":"8572"}],"accents":[],"tags":[]}
 {"key":"8e24d26fdbe3b737","hanji":"諭","tl":"jū","headword":"9f8f2e0293d71a55","sources":[{"source":"kautian","id":"16990"}],"accents":[],"tags":[]}
@@ -28,10 +28,10 @@
 {"key":"8e328ac788079651","hanji":"噗","tl":"pho̍k","headword":"7607e3068ed7fef5","sources":[{"source":"kautian","id":"10979"}],"accents":[],"tags":["形容"]}
 {"key":"8e39b74046fa9103","hanji":"餐廳","tl":"tshan-thiann","headword":"744cc40764f6fcce","sources":[{"source":"kautian","id":"22290"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["厝宅"]}
 {"key":"8e3a9ffe9b7c98e1","hanji":"模","tl":"bôo","headword":"a6b3b20d59d087c1","sources":[{"source":"kautian","id":"11154"}],"accents":[],"tags":["親情"]}
-{"key":"8e3aa65052961a21","hanji":"離鄉，無離腔。","tl":"Lī hiunn, bô lī khiunn.","headword":"f6eaa399a0c01127","sources":[{"source":"kautian","id":"27224"}],"accents":[],"tags":[]}
-{"key":"8e3d9002ee54aa6a","hanji":"滿面專豆花。","tl":"Muá-bīn tsuan tāu-hue.","headword":"38916b4c23db6333","sources":[{"source":"kautian","id":"28985"}],"accents":[],"tags":[]}
+{"key":"8e3aa65052961a21","hanji":"離鄉，無離腔。","tl":"Lī hiunn, bô lī khiunn.","headword":"f6eaa399a0c01127","sources":[{"source":"kautian","id":"27224"}],"accents":[],"tags":["俗語"]}
+{"key":"8e3d9002ee54aa6a","hanji":"滿面專豆花。","tl":"Muá-bīn tsuan tāu-hue.","headword":"38916b4c23db6333","sources":[{"source":"kautian","id":"28985"}],"accents":[],"tags":["俗語"]}
 {"key":"8e3d9dd5685667cb","hanji":"不中用","tl":"put-tiòng-iōng","headword":"5aa18da5857558d9","sources":[{"source":"kautian","id":"609"}],"accents":[],"tags":["形容"]}
-{"key":"8e4094bce73431f0","hanji":"惹熊惹虎，毋通惹著刺查某。","tl":"Jiá hîm jiá hóo, m̄-thang jiá-tio̍h tshiah-tsa-bóo.","headword":"295bd82d3112b4c3","sources":[{"source":"kautian","id":"27163"}],"accents":[],"tags":[]}
+{"key":"8e4094bce73431f0","hanji":"惹熊惹虎，毋通惹著刺查某。","tl":"Jiá hîm jiá hóo, m̄-thang jiá-tio̍h tshiah-tsa-bóo.","headword":"295bd82d3112b4c3","sources":[{"source":"kautian","id":"27163"}],"accents":[],"tags":["俗語"]}
 {"key":"8e41bea0657847e3","hanji":"提防","tl":"thê-hông","headword":"c0889e4f92fc57fa","sources":[{"source":"kautian","id":"8370"}],"accents":[],"tags":["心情"]}
 {"key":"8e47d28209c4d916","hanji":"看無起","tl":"khuànn-bô-khí","headword":"f37d71a483019176","sources":[{"source":"kautian","id":"5349"}],"accents":[],"tags":["動作"]}
 {"key":"8e4859bd272ee021","hanji":"海岸","tl":"hái-gān","headword":"4309097f9af2c4e7","sources":[{"source":"kautian","id":"6175"}],"accents":[],"tags":["厝宅","自然"]}

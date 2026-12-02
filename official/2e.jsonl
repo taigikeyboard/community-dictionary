@@ -18,10 +18,10 @@
 {"key":"2e1bed0f951a557b","hanji":"鬆軟","tl":"sang-nńg","headword":"d79cb2b0b4bc55bd","sources":[{"source":"kautian","id":"26737"}],"accents":[],"tags":["形容"]}
 {"key":"2e1c24ae436c46fd","hanji":"寄批","tl":"kià-phue","headword":"d8b2206877265753","sources":[{"source":"kautian","id":"7153"}],"accents":[],"tags":["科技"]}
 {"key":"2e1d13dba20cc5c6","hanji":"裌","tl":"kiap","headword":"a81da48b80ea3618","sources":[{"source":"kautian","id":"16400"}],"accents":[],"tags":[]}
-{"key":"2e1d37a2092314ee","hanji":"大狗盤牆，細狗看樣。","tl":"Tuā káu puânn tshiûnn, sè káu khuànn-iūnn.","headword":"7e989bd0a642d0c4","sources":[{"source":"kautian","id":"26932"}],"accents":[],"tags":[]}
+{"key":"2e1d37a2092314ee","hanji":"大狗盤牆，細狗看樣。","tl":"Tuā káu puânn tshiûnn, sè káu khuànn-iūnn.","headword":"7e989bd0a642d0c4","sources":[{"source":"kautian","id":"26932"}],"accents":[],"tags":["俗語"]}
 {"key":"2e1d989822e23804","hanji":"過程","tl":"kè-tîng","headword":"279d682c2733682b","sources":[{"source":"kautian","id":"22153"}],"accents":[],"tags":["動作"]}
 {"key":"2e1e4d1bf6189441","hanji":"練習生","tl":"liān-si̍p-sing","headword":"8b81c555d5ef5bda","sources":[{"source":"taigitv","id":"2054"}],"accents":[],"tags":["運動"]}
-{"key":"2e1f7cc565ebb777","hanji":"人未到，聲先到。","tl":"Lâng buē kàu, siann sing kàu.","headword":"97e56f7ec92c881e","sources":[{"source":"kautian","id":"26888"}],"accents":[],"tags":[]}
+{"key":"2e1f7cc565ebb777","hanji":"人未到，聲先到。","tl":"Lâng buē kàu, siann sing kàu.","headword":"97e56f7ec92c881e","sources":[{"source":"kautian","id":"26888"}],"accents":[],"tags":["俗語"]}
 {"key":"2e212fc02b7f74cc","hanji":"加祿","tl":"Ka-lo̍k","headword":"0e33c23d7dbcbc62","sources":[{"source":"kautian","id":"20821"}],"accents":[],"tags":["地號名"]}
 {"key":"2e21544252b73d9a","hanji":"領","tl":"líng","headword":"c6b6cd51f25d1c5b","sources":[{"source":"kautian","id":"10915"}],"accents":[],"tags":["家私"]}
 {"key":"2e22066db844fa98","hanji":"頂半身","tl":"tíng-puànn-sin","headword":"2aeea82ef52f2585","sources":[{"source":"kautian","id":"8032"}],"accents":[],"tags":["身軀"]}
@@ -46,7 +46,7 @@
 {"key":"2e3b79118b7ad462","hanji":"忍受","tl":"jím-siū","headword":"64115048a866c620","sources":[{"source":"kautian","id":"23213"}],"accents":[],"tags":["心情"]}
 {"key":"2e3df3b00232cc0e","hanji":"翎","tl":"līng","headword":"9bf439d7febc8014","sources":[{"source":"kautian","id":"15842"}],"accents":[],"tags":[]}
 {"key":"2e3e40dcd933d302","hanji":"導覽列","tl":"tō-lám-lia̍t","headword":"fcac3242c0450493","sources":[{"source":"taigitv","id":"1795"}],"accents":[],"tags":["科技"]}
-{"key":"2e4465e0cfdd76ab","hanji":"歹竹出好筍。","tl":"Pháinn tik tshut hó sún.","headword":"583542c773438050","sources":[{"source":"kautian","id":"26957"}],"accents":[],"tags":[]}
+{"key":"2e4465e0cfdd76ab","hanji":"歹竹出好筍。","tl":"Pháinn tik tshut hó sún.","headword":"583542c773438050","sources":[{"source":"kautian","id":"26957"}],"accents":[],"tags":["俗語"]}
 {"key":"2e451974f4385194","hanji":"評分","tl":"phîng-hun","headword":"f7af6b069ef5da8b","sources":[{"source":"kautian","id":"23031"}],"accents":[],"tags":["讀冊"]}
 {"key":"2e48dc66046a64b5","hanji":"契兄","tl":"kherè-hiann","headword":"157d405efd761103","sources":[{"source":"kautian","id":"4827"}],"accents":["三峽偏泉腔"],"tags":["親情"]}
 {"key":"2e49fbe6241b6693","hanji":"拖身命","tl":"thua-sin-miā","headword":"dc3f43aa274de118","sources":[{"source":"kautian","id":"18451"}],"accents":[],"tags":[]}
@@ -132,7 +132,7 @@
 {"key":"2ec92206467e82b3","hanji":"封頭壁","tl":"hong-thâu-piah","headword":"44079c7516089489","sources":[{"source":"kautian","id":"14132"}],"accents":[],"tags":[]}
 {"key":"2ecbb3fa4b196853","hanji":"人兩輪，錢四輪。","tl":"Lâng nn̄g lián, tsînn sì lián.","headword":"218e2b6ef59e515e","sources":[{"source":"kautian","id":"27714"}],"accents":[],"tags":[]}
 {"key":"2ecc7b3fd3cf1079","hanji":"國產","tl":"kok-sán","headword":"48e21e12d5a60ff8","sources":[{"source":"kautian","id":"22835"}],"accents":[],"tags":["生理"]}
-{"key":"2ecd150f101ec3ff","hanji":"是毋是，罵家己。","tl":"Sī m̄ sī, mē ka-kī.","headword":"d7ad0c310d4d6f66","sources":[{"source":"kautian","id":"27052"}],"accents":[],"tags":[]}
+{"key":"2ecd150f101ec3ff","hanji":"是毋是，罵家己。","tl":"Sī m̄ sī, mē ka-kī.","headword":"d7ad0c310d4d6f66","sources":[{"source":"kautian","id":"27052"}],"accents":[],"tags":["俗語"]}
 {"key":"2ecde2e5ac53ea0a","hanji":"起碇","tl":"khí-tiānn","headword":"8c07e8edcd8f15a9","sources":[{"source":"kautian","id":"6758"}],"accents":[],"tags":["交通"]}
 {"key":"2ecff78e5d5d97e3","hanji":"踮","tl":"tiàm","headword":"01aaaeab4a1dbd62","sources":[{"source":"kautian","id":"11474"}],"accents":[],"tags":[]}
 {"key":"2ed251a5af51aff7","hanji":"酸","tl":"suan","headword":"b9a35257e9edbc0a","sources":[{"source":"kautian","id":"16641"}],"accents":[],"tags":[]}

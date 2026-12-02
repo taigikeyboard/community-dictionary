@@ -45,14 +45,14 @@
 {"key":"0544b35f1d9a11e4","hanji":"燒金","tl":"sio-kim","headword":"64dd71cf6620a3bd","sources":[{"source":"kautian","id":"11788"}],"accents":[],"tags":[]}
 {"key":"0546cfcdbe1f628a","hanji":"坪數","tl":"phînn-sòo","headword":"763234c50609c8d4","sources":[{"source":"kautian","id":"23598"}],"accents":[],"tags":["形容"]}
 {"key":"054898a0a522e82e","hanji":"講故事","tl":"kóng kòo-sū","headword":"3be12c6bcf7b4b34","sources":[{"source":"stti","id":"102282-1"}],"accents":[],"tags":[]}
-{"key":"0548f45be9a786fa","hanji":"無米兼閏月。","tl":"Bô bí kiam jūn-gue̍h.","headword":"2a89a029c06ffaa1","sources":[{"source":"kautian","id":"29750"}],"accents":[],"tags":[]}
+{"key":"0548f45be9a786fa","hanji":"無米兼閏月。","tl":"Bô bí kiam jūn-gue̍h.","headword":"2a89a029c06ffaa1","sources":[{"source":"kautian","id":"29750"}],"accents":[],"tags":["俗語"]}
 {"key":"054943a57866f710","hanji":"受袂起","tl":"siū-buē-khí","headword":"7d1fc9bce8b614d0","sources":[{"source":"kautian","id":"3662"}],"accents":[],"tags":[]}
 {"key":"0549e222820cae5d","hanji":"原本","tl":"guân-pún","headword":"4ce238baee67cef7","sources":[{"source":"kautian","id":"5812"}],"accents":[],"tags":[]}
 {"key":"054aa8f0aa32388e","hanji":"老倒頹","tl":"lāu-tò-thuē","headword":"65076b928053621b","sources":[{"source":"kautian","id":"28500"}],"accents":[],"tags":[]}
 {"key":"054af76843ac2bc0","hanji":"捥","tl":"ńg","headword":"6a3eb9e7a71c57e0","sources":[{"source":"kautian","id":"7235"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["動作"]}
 {"key":"054bb7dab51dffc7","hanji":"撈","tl":"hôo","headword":"b9a94158dc6a3f41","sources":[{"source":"kautian","id":"11054"}],"accents":[],"tags":[]}
 {"key":"054bfef7174c7c8a","hanji":"演戲","tl":"ián-hì","headword":"8c4610e0838f2bb3","sources":[{"source":"kautian","id":"10636"},{"source":"stti","id":"102177-1"}],"accents":[],"tags":["𨑨迌"]}
-{"key":"054f8d0abb3063fc","hanji":"雜唸大家出蠻皮新婦。","tl":"Tsa̍p-liām ta-ke tshut bân-phuê sin-pū.","headword":"9ed6ed74981e825a","sources":[{"source":"kautian","id":"27219"}],"accents":[],"tags":[]}
+{"key":"054f8d0abb3063fc","hanji":"雜唸大家出蠻皮新婦。","tl":"Tsa̍p-liām ta-ke tshut bân-phuê sin-pū.","headword":"9ed6ed74981e825a","sources":[{"source":"kautian","id":"27219"}],"accents":[],"tags":["俗語"]}
 {"key":"0550b7c7c192b3f4","hanji":"肉豉仔","tl":"bah-sīnn-á","headword":"525487144c4374b3","sources":[{"source":"kautian","id":"2729"}],"accents":[],"tags":["食食"]}
 {"key":"0551e09441d24782","hanji":"孤𣮈","tl":"koo-khu̍t","headword":"01561ae1c7842768","sources":[{"source":"kautian","id":"3822"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","金門偏泉腔","馬公偏泉腔"],"tags":["親情","性地"]}
 {"key":"05531f375e735cb9","hanji":"油水平衡","tl":"iû-tsuí pîng-hîng","headword":"ecb3eb7e861a8619","sources":[{"source":"taigitv","id":"1330"}],"accents":[],"tags":["病疼","家私"]}
@@ -121,7 +121,7 @@
 {"key":"05a362a04e0ecba5","hanji":"爪仔","tl":"jiáu-á","headword":"a67e3edcf0700e06","sources":[{"source":"kautian","id":"1223"}],"accents":[],"tags":["動物","頭路"]}
 {"key":"05a3c81d7392f23c","hanji":"奶茶","tl":"ling-tê","headword":"230e2a7d5a724961","sources":[{"source":"kautian","id":"25527"}],"accents":[],"tags":["食食"]}
 {"key":"05a51d433e342767","hanji":"手囊","tl":"tshiú-lôm","headword":"754c6ba44975ac1d","sources":[{"source":"kautian","id":"1203"}],"accents":["臺中偏漳腔"],"tags":["家私"]}
-{"key":"05a642a149e5fd59","hanji":"做官騙厝內，做生理騙熟似。","tl":"Tsò-kuann phiàn tshù-lāi, tsò-sing-lí phiàn si̍k-sāi.","headword":"f7c1f0fa49fd4ae0","sources":[{"source":"kautian","id":"27106"}],"accents":[],"tags":[]}
+{"key":"05a642a149e5fd59","hanji":"做官騙厝內，做生理騙熟似。","tl":"Tsò-kuann phiàn tshù-lāi, tsò-sing-lí phiàn si̍k-sāi.","headword":"f7c1f0fa49fd4ae0","sources":[{"source":"kautian","id":"27106"}],"accents":[],"tags":["俗語"]}
 {"key":"05acda9c69cee070","hanji":"仿的","tl":"hóng--ê","headword":"4bcd5e23f2b39cbe","sources":[{"source":"kautian","id":"28164"}],"accents":[],"tags":[]}
 {"key":"05b09247036b9730","hanji":"墜","tl":"tuī","headword":"1a1abc5bc477fab4","sources":[{"source":"kautian","id":"10981"}],"accents":[],"tags":[]}
 {"key":"05b0a0b4faea19e7","hanji":"專工","tl":"tsuan-kang","headword":"06feadfe329440f7","sources":[{"source":"kautian","id":"7145"}],"accents":[],"tags":[]}

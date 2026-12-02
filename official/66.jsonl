@@ -40,7 +40,7 @@
 {"key":"663f5fa2314843ae","hanji":"公司","tl":"kong-si","headword":"ebcc3d81574434cb","sources":[{"source":"kautian","id":"22101"}],"accents":[],"tags":["生理"]}
 {"key":"664034ce4a2ce051","hanji":"海軍","tl":"hái-kun","headword":"00d011555f65b057","sources":[{"source":"kautian","id":"22405"}],"accents":[],"tags":["社會"]}
 {"key":"6640b4e25438f913","hanji":"藩","tl":"phuan","headword":"8eb7eea65a8bdd06","sources":[{"source":"kautian","id":"17334"}],"accents":[],"tags":[]}
-{"key":"66433aeb8f073fe9","hanji":"惜花連盆，疼囝連孫。","tl":"Sioh hue liân phûn, thiànn kiánn liân sun.","headword":"7b8c9735c81900f7","sources":[{"source":"kautian","id":"27111"}],"accents":[],"tags":[]}
+{"key":"66433aeb8f073fe9","hanji":"惜花連盆，疼囝連孫。","tl":"Sioh hue liân phûn, thiànn kiánn liân sun.","headword":"7b8c9735c81900f7","sources":[{"source":"kautian","id":"27111"}],"accents":[],"tags":["俗語"]}
 {"key":"6643d140879f1339","hanji":"沒收","tl":"bu̍t-siu","headword":"111f6dd2e4cf0d90","sources":[{"source":"kautian","id":"3298"}],"accents":[],"tags":["生理","社會"]}
 {"key":"6644ae80d7978641","hanji":"十花五色","tl":"tsa̍p-hue-gōo-sik","headword":"f27a994c2c9be1a3","sources":[{"source":"kautian","id":"110"}],"accents":[],"tags":["形容"]}
 {"key":"6644ebaca97de166","hanji":"繏嚨喉","tl":"sǹg nâ-âu","headword":"5877070755a60c45","sources":[{"source":"kautian","id":"12585"}],"accents":[],"tags":["動作"]}
@@ -118,7 +118,7 @@
 {"key":"66d173b34b21d55e","hanji":"暗擊手","tl":"àm-kik-tshiú","headword":"9662c915d6544c20","sources":[{"source":"taigitv","id":"436"}],"accents":[],"tags":["人物","社會"]}
 {"key":"66d21d4449466aed","hanji":"搵","tl":"ùn","headword":"b37130026d4d83b8","sources":[{"source":"kautian","id":"9492"}],"accents":[],"tags":["動作"]}
 {"key":"66d4925ea3c495d9","hanji":"袂堪得","tl":"bē-kham-eh","headword":"4c9359d5afe04e24","sources":[{"source":"kautian","id":"6655"}],"accents":[],"tags":["心情"]}
-{"key":"66d99afa835e28a1","hanji":"三日無餾，𬦰上樹。","tl":"Sann ji̍t bô liū, peh-tsiūnn tshiū.","headword":"1e6208e87114e89d","sources":[{"source":"kautian","id":"26908"}],"accents":[],"tags":[]}
+{"key":"66d99afa835e28a1","hanji":"三日無餾，𬦰上樹。","tl":"Sann ji̍t bô liū, peh-tsiūnn tshiū.","headword":"1e6208e87114e89d","sources":[{"source":"kautian","id":"26908"}],"accents":[],"tags":["俗語"]}
 {"key":"66d9ede32508f0ff","hanji":"五峰鄉","tl":"Ngóo-hong-hiong","headword":"57fb548dd49ab53b","sources":[{"source":"kautian","id":"20974"}],"accents":[],"tags":["地號名"]}
 {"key":"66d9f73bd4867756","hanji":"盲","tl":"môo","headword":"c48bb0e5cc9aaf9a","sources":[{"source":"kautian","id":"15114"}],"accents":[],"tags":[]}
 {"key":"66db80c2d5f2bd32","hanji":"附錄","tl":"hù-lo̍k","headword":"30a099be6d68d259","sources":[{"source":"kautian","id":"26217"},{"source":"stti","id":"103678-1"}],"accents":[],"tags":["家私"]}

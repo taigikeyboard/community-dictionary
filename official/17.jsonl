@@ -17,9 +17,9 @@
 {"key":"171a2a07fa12d377","hanji":"平常年","tl":"pîng-siông-nî","headword":"6ff675cb7d0897ab","sources":[{"source":"stti","id":"103174-1"}],"accents":[],"tags":[]}
 {"key":"171cf34f5673bea3","hanji":"蜈蜞釘","tl":"ngôo-khî-ting","headword":"f21223c81456b07e","sources":[{"source":"kautian","id":"10044"}],"accents":[],"tags":["家私"]}
 {"key":"171d36219c790700","hanji":"舉動","tl":"kú-tōng","headword":"54cfb14dd71a409d","sources":[{"source":"kautian","id":"12319"}],"accents":[],"tags":[]}
-{"key":"171e03266e8000c4","hanji":"食無三把蕹菜，就欲上西天。","tl":"Tsia̍h bô sann pé ìng-tshài, tō beh tsiūnn se-thian.","headword":"7a1e4f65fe517dc4","sources":[{"source":"kautian","id":"27071"}],"accents":[],"tags":[]}
+{"key":"171e03266e8000c4","hanji":"食無三把蕹菜，就欲上西天。","tl":"Tsia̍h bô sann pé ìng-tshài, tō beh tsiūnn se-thian.","headword":"7a1e4f65fe517dc4","sources":[{"source":"kautian","id":"27071"}],"accents":[],"tags":["俗語"]}
 {"key":"171fb261af13eaf4","hanji":"周長公式","tl":"tsiu-tn̂g kong-sik","headword":"2b0aff77b07d8117","sources":[{"source":"stti","id":"103557-1"}],"accents":[],"tags":[]}
-{"key":"1720d3253f0dd2bb","hanji":"涼傘雖破，骨格原在。","tl":"Niû-suànn sui phuà, kut-keh guân-tsāi.","headword":"b7d7d48a8a47f1f4","sources":[{"source":"kautian","id":"27042"}],"accents":[],"tags":[]}
+{"key":"1720d3253f0dd2bb","hanji":"涼傘雖破，骨格原在。","tl":"Niû-suànn sui phuà, kut-keh guân-tsāi.","headword":"b7d7d48a8a47f1f4","sources":[{"source":"kautian","id":"27042"}],"accents":[],"tags":["俗語"]}
 {"key":"1723b25d34f61648","hanji":"砂","tl":"sua","headword":"8b52c51309e49a3b","sources":[{"source":"kautian","id":"5309"}],"accents":[],"tags":["自然"]}
 {"key":"172564d37ef22dc9","hanji":"塗壤汙染","tl":"thôo-jióng ù-jiám","headword":"1d682a5dab48c1f3","sources":[{"source":"stti","id":"102802-1"}],"accents":[],"tags":[]}
 {"key":"17258cf360736bee","hanji":"如","tl":"jî","headword":"b6754ca366f63f6e","sources":[{"source":"kautian","id":"2274"}],"accents":[],"tags":["動作"]}
@@ -55,13 +55,13 @@
 {"key":"175e6e133472bd35","hanji":"借款","tl":"tsioh-khuán","headword":"43a0e329decc92dc","sources":[{"source":"kautian","id":"25171"}],"accents":[],"tags":["生理"]}
 {"key":"175eb6484cbc6cc3","hanji":"斷根","tl":"tn̄g-kin","headword":"4d8feea03f26e4d2","sources":[{"source":"kautian","id":"12493"}],"accents":[],"tags":["病疼"]}
 {"key":"175fc451557eb0f5","hanji":"艦隊","tl":"kàm-tuī","headword":"000cde9535f13ebf","sources":[{"source":"kautian","id":"24392"}],"accents":[],"tags":["社會"],"variant":"俗唸作"}
-{"key":"17600f4a3e698470","hanji":"三講，四毋著。","tl":"Sann kóng, sì m̄-tio̍h.","headword":"5e95fe420adcc1a7","sources":[{"source":"kautian","id":"26913"}],"accents":[],"tags":[]}
-{"key":"17613b74ca802af0","hanji":"翁某若仝心，烏塗變成金。","tl":"Ang-bóo nā kāng-sim, oo-thôo piàn-sîng kim.","headword":"982f011ed7b8cc06","sources":[{"source":"kautian","id":"27094"}],"accents":[],"tags":[]}
+{"key":"17600f4a3e698470","hanji":"三講，四毋著。","tl":"Sann kóng, sì m̄-tio̍h.","headword":"5e95fe420adcc1a7","sources":[{"source":"kautian","id":"26913"}],"accents":[],"tags":["俗語"]}
+{"key":"17613b74ca802af0","hanji":"翁某若仝心，烏塗變成金。","tl":"Ang-bóo nā kāng-sim, oo-thôo piàn-sîng kim.","headword":"982f011ed7b8cc06","sources":[{"source":"kautian","id":"27094"}],"accents":[],"tags":["俗語"]}
 {"key":"1761589b1b51a670","hanji":"柴桮仔","tl":"tshâ-pue-á","headword":"845b259361dd6af9","sources":[{"source":"kungge","id":"C2028"}],"accents":[],"tags":["家私"]}
 {"key":"1762cfa45c7f26cd","hanji":"大型","tl":"tuā-hîng","headword":"3ddecfc7cdb6bf30","sources":[{"source":"kautian","id":"22503"}],"accents":[],"tags":["形容"]}
 {"key":"176371b86b3c2b61","hanji":"舀肥","tl":"iúnn-puî","headword":"1534851a51e28ed0","sources":[{"source":"kautian","id":"6572"}],"accents":[],"tags":["頭路"]}
 {"key":"176433f5722cc3a9","hanji":"勼去","tl":"kiu--khì","headword":"52794e3bbd7dd750","sources":[{"source":"kautian","id":"28564"}],"accents":[],"tags":[]}
-{"key":"17676eaa05898fbd","hanji":"乞食趕廟公。","tl":"Khit-tsia̍h kuánn biō-kong.","headword":"f735c332f82a77fe","sources":[{"source":"kautian","id":"26922"}],"accents":[],"tags":[]}
+{"key":"17676eaa05898fbd","hanji":"乞食趕廟公。","tl":"Khit-tsia̍h kuánn biō-kong.","headword":"f735c332f82a77fe","sources":[{"source":"kautian","id":"26922"}],"accents":[],"tags":["俗語"]}
 {"key":"1768705f28fdcae7","hanji":"刀鋩","tl":"to-mê","headword":"417fd914b5bcd3ea","sources":[{"source":"kautian","id":"13876"},{"source":"stti","id":"102762-1"}],"accents":[],"tags":[]}
 {"key":"1768f76f4712e466","hanji":"土生仔","tl":"thóo-senn-á","headword":"406434140f341d64","sources":[{"source":"kautian","id":"28161"}],"accents":[],"tags":[]}
 {"key":"176d9f1b48141403","hanji":"監獄","tl":"kann-ga̍k","headword":"08602a10bf3b51d1","sources":[{"source":"kautian","id":"10676"}],"accents":[],"tags":["厝宅","社會"]}
@@ -111,7 +111,7 @@
 {"key":"17a57f59e25ababf","hanji":"猶","tl":"ah","headword":"5072907dfadf4e41","sources":[{"source":"kautian","id":"8572"}],"accents":[],"tags":[]}
 {"key":"17a6c4ff91f26cad","hanji":"白紙運動","tl":"pe̍h-tsuá-ūn-tōng","headword":"a686bbfde3f7ef80","sources":[{"source":"taigitv","id":"20"}],"accents":[],"tags":["社會"]}
 {"key":"17a73889933de948","hanji":"鋸弓","tl":"kì-king","headword":"f31ce32f5cc06427","sources":[{"source":"kungge","id":"M2002"}],"accents":[],"tags":["家私"]}
-{"key":"17a958f6ad1b3754","hanji":"筊精，生理虎。","tl":"Kiáu-tsinn, sing-lí-hóo.","headword":"8c19adaec29007ce","sources":[{"source":"kautian","id":"29760"}],"accents":[],"tags":[]}
+{"key":"17a958f6ad1b3754","hanji":"筊精，生理虎。","tl":"Kiáu-tsinn, sing-lí-hóo.","headword":"8c19adaec29007ce","sources":[{"source":"kautian","id":"29760"}],"accents":[],"tags":["俗語"]}
 {"key":"17a9a04ccd2311f2","hanji":"佗位","tl":"toh-uī","headword":"e076af550a949266","sources":[{"source":"kautian","id":"2894"}],"accents":["馬公偏泉腔","臺中偏漳腔"],"tags":[]}
 {"key":"17aa567c062dd8ce","hanji":"陽曆","tl":"iông-li̍k","headword":"5ba5adb5391a4571","sources":[{"source":"kautian","id":"9204"},{"source":"stti","id":"101577-2"}],"accents":[],"tags":["時間"]}
 {"key":"17aba67fd056e7a9","hanji":"正當時","tl":"tsiànn-tong-sî","headword":"e4672c8742b7aac1","sources":[{"source":"kautian","id":"1790"}],"accents":[],"tags":["時間"]}

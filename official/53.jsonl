@@ -56,7 +56,7 @@
 {"key":"53508d3d01ce10e1","hanji":"備查","tl":"pī-tsa","headword":"b86d45c99d1be786","sources":[{"source":"kautian","id":"8153"}],"accents":[],"tags":["動作"]}
 {"key":"5351ad4cf7465800","hanji":"迎接","tl":"gîng-tsiap","headword":"77dcee91e3543c9c","sources":[{"source":"kautian","id":"4605"}],"accents":[],"tags":["動作"]}
 {"key":"5353481972f274a1","hanji":"在生","tl":"tsāi-sinn","headword":"ca3c72f9073cb444","sources":[{"source":"kautian","id":"2156"}],"accents":[],"tags":[]}
-{"key":"5354537e989580fc","hanji":"火燒跤，隨人掰。","tl":"Hué sio kha, suî-lâng pué.","headword":"560919b670b4e34e","sources":[{"source":"kautian","id":"29756"}],"accents":[],"tags":[]}
+{"key":"5354537e989580fc","hanji":"火燒跤，隨人掰。","tl":"Hué sio kha, suî-lâng pué.","headword":"560919b670b4e34e","sources":[{"source":"kautian","id":"29756"}],"accents":[],"tags":["俗語"]}
 {"key":"535543af1fe12200","hanji":"三角店","tl":"Sann-kak-tiàm","headword":"8d32f49dd5897644","sources":[{"source":"kautian","id":"21559"}],"accents":[],"tags":["地號名"]}
 {"key":"5356293fb7ee9832","hanji":"櫃仔面","tl":"kuī-á-bīn","headword":"2e25a13c1fe24fec","sources":[{"source":"kungge","id":"W1010"}],"accents":[],"tags":[]}
 {"key":"5356b71d8e1fbdc6","hanji":"家欲齊，置雙犁；家欲破，置雙妻。","tl":"Ka beh tsê, tì siang lê; ka beh phuà, tì siang tshe.","headword":"39424a1ad6606ca2","sources":[{"source":"kautian","id":"27852"}],"accents":[],"tags":[]}
@@ -87,7 +87,7 @@
 {"key":"537b2734f75e472b","hanji":"異議","tl":"ī-gī","headword":"ae06ed9e8df67ea8","sources":[{"source":"kautian","id":"23778"}],"accents":[],"tags":["形容"]}
 {"key":"537e31000fef690c","hanji":"美學","tl":"bí-ha̍k","headword":"43006b8ba6449c0d","sources":[{"source":"kautian","id":"24796"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"53800e99ecbfb2c4","hanji":"明呼明唱","tl":"bîng-hoo bîng-tshiàng","headword":"413f015397742a75","sources":[{"source":"kautian","id":"19775"}],"accents":[],"tags":[]}
-{"key":"53825cd7cc02d964","hanji":"關門著閂，講話著看。","tl":"Kuainn-mn̂g tio̍h tshuànn, kóng-uē tio̍h khuànn.","headword":"2f5cb6fa7241cb65","sources":[{"source":"kautian","id":"27225"}],"accents":[],"tags":[]}
+{"key":"53825cd7cc02d964","hanji":"關門著閂，講話著看。","tl":"Kuainn-mn̂g tio̍h tshuànn, kóng-uē tio̍h khuànn.","headword":"2f5cb6fa7241cb65","sources":[{"source":"kautian","id":"27225"}],"accents":[],"tags":["俗語"]}
 {"key":"5382628942ca1f31","hanji":"水田","tl":"tsuí-tiân","headword":"22592edf5fb80301","sources":[{"source":"kautian","id":"880"}],"accents":[],"tags":["自然","頭路"]}
 {"key":"53865a60d7600b82","hanji":"丹大山","tl":"Tan-tuā-suann","headword":"d13691b36fe9d786","sources":[{"source":"kautian","id":"20546"}],"accents":[],"tags":["地號名"]}
 {"key":"53896541a3118d57","hanji":"月租費","tl":"gue̍h-tsoo-huì","headword":"a5b825695b971a09","sources":[{"source":"kautian","id":"25491"}],"accents":[],"tags":["家私","生理"]}
@@ -127,7 +127,7 @@
 {"key":"53b5fab8ff0b57c1","hanji":"有錢","tl":"ū-tsînn","headword":"5f63eecfec01be34","sources":[{"source":"kautian","id":"18251"}],"accents":[],"tags":[]}
 {"key":"53b734dedf41ebb2","hanji":"娘仔繭","tl":"niû-á-kián","headword":"4cf8d051fcc93057","sources":[{"source":"kautian","id":"5870"}],"accents":["金門偏泉腔"],"tags":["動物"]}
 {"key":"53b7b1ae40fd0f22","hanji":"啄龜","tl":"tok-ku","headword":"275327471e145e09","sources":[{"source":"kautian","id":"7064"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["心情"]}
-{"key":"53b7bd274dd5fb65","hanji":"用別人的拳頭拇舂石獅。","tl":"Iōng pa̍t-lâng ê kûn-thâu-bú tsing tsio̍h-sai.","headword":"ca55b20f160b4b62","sources":[{"source":"kautian","id":"26979"}],"accents":[],"tags":[]}
+{"key":"53b7bd274dd5fb65","hanji":"用別人的拳頭拇舂石獅。","tl":"Iōng pa̍t-lâng ê kûn-thâu-bú tsing tsio̍h-sai.","headword":"ca55b20f160b4b62","sources":[{"source":"kautian","id":"26979"}],"accents":[],"tags":["俗語"]}
 {"key":"53b8e6262e16438f","hanji":"強力吸石","tl":"kiông-li̍k khip-tsio̍h","headword":"aeef1d7359adfe42","sources":[{"source":"stti","id":"101589-1"}],"accents":[],"tags":[]}
 {"key":"53ba30b546070b27","hanji":"魚拊","tl":"hû-hú","headword":"43a8daa95b405382","sources":[{"source":"kautian","id":"8108"}],"accents":[],"tags":["食食"]}
 {"key":"53bbd6a37195636e","hanji":"重量單位","tl":"tāng-liōng tan-uī","headword":"1702678b0e2476d6","sources":[{"source":"stti","id":"103845-1"}],"accents":[],"tags":[]}
@@ -148,7 +148,7 @@
 {"key":"53c993e8b872187f","hanji":"斗","tl":"táu","headword":"3c596e6e2cc3bc03","sources":[{"source":"kautian","id":"797"}],"accents":[],"tags":["身軀","形容"]}
 {"key":"53cb718f725f59bb","hanji":"隔離霜","tl":"keh-lī-song","headword":"c90fc6fe4f59e394","sources":[{"source":"taigitv","id":"1372"}],"accents":[],"tags":["家私"]}
 {"key":"53ce1d284ba5a075","hanji":"名產","tl":"bîng-sán","headword":"ca09209c7aece8f4","sources":[{"source":"kautian","id":"2214"},{"source":"stti","id":"103970-3"}],"accents":[],"tags":["食食","家私"]}
-{"key":"53d204c00d5110a9","hanji":"勸恁有孝千萬句，袂曉有孝豬狗牛。","tl":"Khǹg lín iú-hàu tshian-bān kù, bē-hiáu iú-hàu ti káu gû.","headword":"5ea46397c2568cea","sources":[{"source":"kautian","id":"27227"}],"accents":[],"tags":[]}
+{"key":"53d204c00d5110a9","hanji":"勸恁有孝千萬句，袂曉有孝豬狗牛。","tl":"Khǹg lín iú-hàu tshian-bān kù, bē-hiáu iú-hàu ti káu gû.","headword":"5ea46397c2568cea","sources":[{"source":"kautian","id":"27227"}],"accents":[],"tags":["俗語"]}
 {"key":"53d3c95a4a1717ee","hanji":"行運","tl":"kiânn-ūn","headword":"60b3c067c1921b55","sources":[{"source":"kautian","id":"2768"}],"accents":[],"tags":[]}
 {"key":"53d6639beb86bd07","hanji":"腦","tl":"ló","headword":"00a42d3900d0bb1b","sources":[{"source":"kautian","id":"16364"}],"accents":[],"tags":[]}
 {"key":"53d962c051058c34","hanji":"D","tl":"D","headword":"b3ed1f5d7cb03197","sources":[{"source":"stti","id":"104719-3"}],"accents":[],"tags":[]}

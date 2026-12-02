@@ -22,7 +22,7 @@
 {"key":"2d2cb39079c12b5f","hanji":"泏","tl":"tsuah","headword":"1df235f7bf8a21dd","sources":[{"source":"kautian","id":"4260"}],"accents":[],"tags":["動作"]}
 {"key":"2d2cf88b92f9e46f","hanji":"蟒","tl":"báng","headword":"d2e052dff89e752c","sources":[{"source":"kautian","id":"17169"}],"accents":[],"tags":[]}
 {"key":"2d2e3b97a9b834dc","hanji":"打扎","tl":"tánn-tsah","headword":"3c24e0561b306ab0","sources":[{"source":"kautian","id":"1678"}],"accents":[],"tags":["動作"]}
-{"key":"2d2eefd991906715","hanji":"十囝十新婦，賰一个老寡婦。","tl":"Tsa̍p kiánn tsa̍p sin-pū, tshun tsi̍t ê lāu kuá-hū.","headword":"eaee61835d95c1fb","sources":[{"source":"kautian","id":"26903"}],"accents":[],"tags":[]}
+{"key":"2d2eefd991906715","hanji":"十囝十新婦，賰一个老寡婦。","tl":"Tsa̍p kiánn tsa̍p sin-pū, tshun tsi̍t ê lāu kuá-hū.","headword":"eaee61835d95c1fb","sources":[{"source":"kautian","id":"26903"}],"accents":[],"tags":["俗語"]}
 {"key":"2d30d536ff4a6f8d","hanji":"魚食流水，人食喙水。","tl":"Hî tsia̍h lâu-tsuí, lâng tsia̍h tshuì-suí.","headword":"d7cb8ef2812a2dcd","sources":[{"source":"kautian","id":"29022"}],"accents":[],"tags":[]}
 {"key":"2d332d6bcc3cf389","hanji":"虎骨酒","tl":"hóo-kut-tsiú","headword":"9ef107e40025bf48","sources":[{"source":"kautian","id":"4599"}],"accents":[],"tags":["病疼","食食"]}
 {"key":"2d33a273012d03c0","hanji":"團圓","tl":"thuân-înn","headword":"cacade961ef59304","sources":[{"source":"kautian","id":"10433"}],"accents":[],"tags":["親情"]}
@@ -116,7 +116,7 @@
 {"key":"2dac7adb2cca11cc","hanji":"錢鼓","tl":"tsînn-kóo","headword":"d350968be899da3f","sources":[{"source":"stti","id":"102103-1"}],"accents":[],"tags":[]}
 {"key":"2dacd103ba28bc65","hanji":"赴","tl":"hù","headword":"96a34c233da4f286","sources":[{"source":"kautian","id":"5494"}],"accents":[],"tags":["動作"]}
 {"key":"2dad49d366fb5e0b","hanji":"褙","tl":"puè","headword":"1af2d4b9eb7f129a","sources":[{"source":"kautian","id":"11350"}],"accents":[],"tags":[]}
-{"key":"2dad9a78af67d09b","hanji":"刣雞教猴。","tl":"Thâi-ke-kà-kâu.","headword":"052dfa0b68d52c0b","sources":[{"source":"kautian","id":"27027"}],"accents":[],"tags":[]}
+{"key":"2dad9a78af67d09b","hanji":"刣雞教猴。","tl":"Thâi-ke-kà-kâu.","headword":"052dfa0b68d52c0b","sources":[{"source":"kautian","id":"27027"}],"accents":[],"tags":["俗語"]}
 {"key":"2dae193dec6badc6","hanji":"雞酒","tl":"ke-tsiú","headword":"8700aeb2df550150","sources":[{"source":"kautian","id":"12700"}],"accents":[],"tags":["食食"]}
 {"key":"2dae1f8263b997e2","hanji":"紅銅線","tl":"âng-tâng-suànn","headword":"83b1f08e5b2003e8","sources":[{"source":"stti","id":"102172-1"}],"accents":[],"tags":[]}
 {"key":"2db0ca77cb816fdd","hanji":"散戶","tl":"suánn-hōo","headword":"44db7bfbb357561e","sources":[{"source":"kautian","id":"24313"}],"accents":[],"tags":[]}

@@ -10,7 +10,7 @@
 {"key":"280c3935bf0c7263","hanji":"老相","tl":"lāu-siùnn","headword":"c84c611509972f63","sources":[{"source":"kautian","id":"29559"}],"accents":[],"tags":["身軀"]}
 {"key":"280cc8cc89fafd30","hanji":"題庫","tl":"tê-khòo","headword":"e30987e92475bbfa","sources":[{"source":"kautian","id":"26736"}],"accents":[],"tags":["讀冊"]}
 {"key":"280dc7d928f0c010","hanji":"金鉤蝦","tl":"kim-kau-hê","headword":"8c3174b3adfe58f9","sources":[{"source":"kautian","id":"29317"}],"accents":[],"tags":[]}
-{"key":"28119f3847a0f741","hanji":"目睭看懸，無看低。","tl":"Ba̍k-tsiu khuànn-kuân, bô khuànn-kē.","headword":"bcf6d311e3b0606b","sources":[{"source":"kautian","id":"26986"}],"accents":[],"tags":[]}
+{"key":"28119f3847a0f741","hanji":"目睭看懸，無看低。","tl":"Ba̍k-tsiu khuànn-kuân, bô khuànn-kē.","headword":"bcf6d311e3b0606b","sources":[{"source":"kautian","id":"26986"}],"accents":[],"tags":["俗語"]}
 {"key":"28151925a32845f4","hanji":"光星","tl":"kng-tshenn","headword":"a78a5b0a21cf3b8c","sources":[{"source":"stti","id":"101125-1"}],"accents":[],"tags":[]}
 {"key":"281632c831e37e5c","hanji":"濾","tl":"lī","headword":"80d9cd12fea4dbec","sources":[{"source":"kautian","id":"12509"}],"accents":[],"tags":["動作"]}
 {"key":"2817649e36b4bf03","hanji":"袋仔","tl":"tē-á","headword":"dfc6af4db4e1796c","sources":[{"source":"kautian","id":"7854"}],"accents":["新竹偏泉腔"],"tags":["家私"]}
@@ -42,7 +42,7 @@
 {"key":"283c8898d6d28074","hanji":"荏身命","tl":"lám-sin-miā","headword":"cb68bfa397003639","sources":[{"source":"kautian","id":"14238"}],"accents":[],"tags":[]}
 {"key":"283ea1620e39a0ea","hanji":"牛聲馬喉","tl":"gû-siann-bé-âu","headword":"50ec13888eadf35e","sources":[{"source":"kautian","id":"13952"}],"accents":[],"tags":[]}
 {"key":"283f16a707395525","hanji":"捲心白菜","tl":"kńg-sim-pe̍h-tshài","headword":"9ab1083b3a485874","sources":[{"source":"kautian","id":"18950"}],"accents":[],"tags":[]}
-{"key":"283f20059c4ceddc","hanji":"七仔較興八仔。","tl":"Tshit--á khah hìng peh--á.","headword":"2ad4699a2b4a369b","sources":[{"source":"kautian","id":"26884"}],"accents":[],"tags":[]}
+{"key":"283f20059c4ceddc","hanji":"七仔較興八仔。","tl":"Tshit--á khah hìng peh--á.","headword":"2ad4699a2b4a369b","sources":[{"source":"kautian","id":"26884"}],"accents":[],"tags":["俗語"]}
 {"key":"2840bcdeb7019500","hanji":"汪洋","tl":"ong-iông","headword":"38cc14d1e9b23014","sources":[{"source":"kautian","id":"25087"}],"accents":[],"tags":["自然"]}
 {"key":"2841457686ff772e","hanji":"涼勢","tl":"liâng-sè","headword":"4de5bf4bbf8fce51","sources":[{"source":"kautian","id":"7498"}],"accents":[],"tags":["性地"]}
 {"key":"2847f2741d3e49c2","hanji":"開查某的","tl":"khai-tsa-bóo--ê","headword":"e47978aced2f1efe","sources":[{"source":"kautian","id":"19227"}],"accents":[],"tags":[]}
@@ -101,7 +101,7 @@
 {"key":"289a6f287d00f16c","hanji":"行跤花","tl":"kiânn-kha-hue","headword":"06849c508d11ab3a","sources":[{"source":"kautian","id":"14033"}],"accents":[],"tags":["𨑨迌","動作"]}
 {"key":"289d4937a5f15837","hanji":"梅仔坑","tl":"Muê-á-khenn","headword":"0569436093711d5a","sources":[{"source":"kautian","id":"21708"}],"accents":[],"tags":["地號名"]}
 {"key":"289de5abd2e74e05","hanji":"平常時仔","tl":"pîng-siông-sî-á","headword":"fc380fc89f997232","sources":[{"source":"kautian","id":"28421"}],"accents":[],"tags":[]}
-{"key":"289e42a6ad8c9870","hanji":"一日徙栽，三日徛黃。","tl":"Tsi̍t ji̍t suá-tsai, sann ji̍t khiā-n̂g.","headword":"90b443fc12e4c276","sources":[{"source":"kautian","id":"26859"}],"accents":[],"tags":[]}
+{"key":"289e42a6ad8c9870","hanji":"一日徙栽，三日徛黃。","tl":"Tsi̍t ji̍t suá-tsai, sann ji̍t khiā-n̂g.","headword":"90b443fc12e4c276","sources":[{"source":"kautian","id":"26859"}],"accents":[],"tags":["俗語"]}
 {"key":"289e9221bd460816","hanji":"細粒子","tl":"sè-lia̍p-tsí","headword":"87daa0d97db71f54","sources":[{"source":"kautian","id":"7760"}],"accents":[],"tags":["身軀"]}
 {"key":"289efb5a230327a3","hanji":"釣","tl":"tiàu","headword":"53208fc74d05dc26","sources":[{"source":"kautian","id":"15902"}],"accents":[],"tags":[]}
 {"key":"289f79d7a30103b8","hanji":"科技","tl":"kho-ki","headword":"a5b33a6e33817044","sources":[{"source":"kautian","id":"22229"},{"source":"stti","id":"101236-1"}],"accents":[],"tags":["科技"]}

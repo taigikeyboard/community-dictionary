@@ -13,7 +13,7 @@
 {"key":"d3168fd42e1e53da","hanji":"禪","tl":"siâm","headword":"87b6d52554d285b9","sources":[{"source":"kautian","id":"12234"}],"accents":[],"tags":[]}
 {"key":"d317536219cdf7f1","hanji":"洗衫枋","tl":"sé-sann-pang","headword":"45cde4e87c04ad2a","sources":[{"source":"kautian","id":"5148"}],"accents":["宜蘭偏漳腔","臺中偏漳腔"],"tags":["家私"]}
 {"key":"d3179893b129651a","hanji":"bai-óo-lín","tl":"bai-óo-lín","headword":"b7423147c6dd6754","sources":[{"source":"kautian","id":"20377"},{"source":"stti","id":"100144-1"}],"accents":[],"tags":["外來語"]}
-{"key":"d318dbb2d9c19729","hanji":"一枝草，一點露。","tl":"Tsi̍t ki tsháu, tsi̍t tiám lōo.","headword":"2c9d93b57651aaea","sources":[{"source":"kautian","id":"26865"}],"accents":[],"tags":[]}
+{"key":"d318dbb2d9c19729","hanji":"一枝草，一點露。","tl":"Tsi̍t ki tsháu, tsi̍t tiám lōo.","headword":"2c9d93b57651aaea","sources":[{"source":"kautian","id":"26865"}],"accents":[],"tags":["俗語"]}
 {"key":"d319a3fa1a5bf96c","hanji":"勝投","tl":"sìng-tâu","headword":"5a8d0aa706e3c70c","sources":[{"source":"taigitv","id":"2382"}],"accents":[],"tags":["運動"]}
 {"key":"d31da21ed07269ce","hanji":"sir-tián-lè-sù","tl":"sir-tián-lè-sù","headword":"2f53f0e88273e1a1","sources":[{"source":"kautian","id":"20506"}],"accents":[],"tags":["外來語"]}
 {"key":"d31e4d2da9bc2919","hanji":"炮仔","tl":"phàu-á","headword":"f05d68d893cc42dd","sources":[{"source":"kautian","id":"5181"}],"accents":[],"tags":["𨑨迌"]}
@@ -134,7 +134,7 @@
 {"key":"d3cd10a41ff795b0","hanji":"其中","tl":"kî-tiong","headword":"f8a1113ec32ba16f","sources":[{"source":"kautian","id":"3613"}],"accents":[],"tags":[]}
 {"key":"d3cdf6d8e8f24414","hanji":"腸仔𣻸","tl":"tn̂g-á-siûnn","headword":"f723b26049de57f5","sources":[{"source":"kautian","id":"9888"}],"accents":[],"tags":["身軀"]}
 {"key":"d3cfcbe02c461d4c","hanji":"小姐","tl":"sió-tsiá","headword":"9c52d29db04056b2","sources":[{"source":"kautian","id":"354"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","金門偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["親情"]}
-{"key":"d3d053bcf614f461","hanji":"暗頭仔食西瓜，半暝仔反症。","tl":"Àm-thâu-á tsia̍h si-kue, puànn-mê-á huán-tsìng.","headword":"dd596b3b9f6e3f5f","sources":[{"source":"kautian","id":"29615"}],"accents":[],"tags":[]}
+{"key":"d3d053bcf614f461","hanji":"暗頭仔食西瓜，半暝仔反症。","tl":"Àm-thâu-á tsia̍h si-kue, puànn-mê-á huán-tsìng.","headword":"dd596b3b9f6e3f5f","sources":[{"source":"kautian","id":"29615"}],"accents":[],"tags":["俗語"]}
 {"key":"d3d1897a784523eb","hanji":"倒匼","tl":"tò-khap","headword":"ccc02edd7288779b","sources":[{"source":"kautian","id":"27609"}],"accents":[],"tags":["動作"]}
 {"key":"d3d3771e96e91b8d","hanji":"火車站","tl":"hué-tshia-tsām","headword":"481a4a9772e398c5","sources":[{"source":"kautian","id":"1245"}],"accents":[],"tags":["交通"]}
 {"key":"d3d3cfece757fa6f","hanji":"食酒","tl":"tsia̍h-tsiú","headword":"b61bd867a51b67ce","sources":[{"source":"kautian","id":"18698"}],"accents":[],"tags":[]}

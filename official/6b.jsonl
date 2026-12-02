@@ -45,7 +45,7 @@
 {"key":"6b35b7cbb997f847","hanji":"軍艦","tl":"kun-lām","headword":"6abc28f474bfa88d","sources":[{"source":"kautian","id":"5560"}],"accents":[],"tags":["交通","社會"]}
 {"key":"6b36cfbc952943d5","hanji":"勻仔","tl":"ûn-á","headword":"c8104a52e609f3dd","sources":[{"source":"kautian","id":"17857"}],"accents":[],"tags":[]}
 {"key":"6b371252bbf16f2b","hanji":"糞","tl":"pùn","headword":"a9ef2b73ab878056","sources":[{"source":"kautian","id":"12246"}],"accents":[],"tags":[]}
-{"key":"6b378a8576522c23","hanji":"食碗內，說碗外。","tl":"Tsia̍h uánn-lāi, sueh uánn-guā.","headword":"e3a3fc05f3b5976b","sources":[{"source":"kautian","id":"27074"}],"accents":[],"tags":[]}
+{"key":"6b378a8576522c23","hanji":"食碗內，說碗外。","tl":"Tsia̍h uánn-lāi, sueh uánn-guā.","headword":"e3a3fc05f3b5976b","sources":[{"source":"kautian","id":"27074"}],"accents":[],"tags":["俗語"]}
 {"key":"6b382f39bacce4bd","hanji":"無時定","tl":"bô-sî-tiānn","headword":"0e02b2f4052465ac","sources":[{"source":"kautian","id":"28456"}],"accents":[],"tags":["性地","形容"]}
 {"key":"6b3c5e06ffbb31f3","hanji":"做大水","tl":"tsòr-tuā-tsuí","headword":"9da402ac5e468250","sources":[{"source":"kautian","id":"6927"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["自然"]}
 {"key":"6b3e76773bbd5486","hanji":"額外","tl":"gia̍h-guā","headword":"ccaf53fa499e9150","sources":[{"source":"kautian","id":"28639"}],"accents":[],"tags":["形容"]}
@@ -91,7 +91,7 @@
 {"key":"6b7d086c9643d00b","hanji":"對頭風","tl":"tuì-thâu-hong","headword":"7997e8dcb690168d","sources":[{"source":"kautian","id":"14433"}],"accents":[],"tags":[]}
 {"key":"6b7d116bc5d09754","hanji":"豬油甕仔","tl":"ti-iû-àng-á","headword":"b322c5abc39423ae","sources":[{"source":"kungge","id":"C1019"}],"accents":[],"tags":[]}
 {"key":"6b7f6309202293b1","hanji":"愛滋病","tl":"ài-tsu-pēnn","headword":"632f9e421df9fda5","sources":[{"source":"stti","id":"104538-1"}],"accents":[],"tags":[]}
-{"key":"6b7f6351c285b31e","hanji":"一日剃頭，三日緣投。","tl":"Tsi̍t ji̍t thì-thâu, sann ji̍t iân-tâu.","headword":"1dca0efe901bd1a0","sources":[{"source":"kautian","id":"26857"}],"accents":[],"tags":[]}
+{"key":"6b7f6351c285b31e","hanji":"一日剃頭，三日緣投。","tl":"Tsi̍t ji̍t thì-thâu, sann ji̍t iân-tâu.","headword":"1dca0efe901bd1a0","sources":[{"source":"kautian","id":"26857"}],"accents":[],"tags":["俗語"]}
 {"key":"6b7ff53941931571","hanji":"整百倍","tl":"tsíng-pah-puē","headword":"6dfbecbab631d12a","sources":[{"source":"stti","id":"102451-1"}],"accents":[],"tags":[]}
 {"key":"6b817b45b79b6d09","hanji":"塌空","tl":"thap-khang","headword":"bdc0f8401b7ed0b9","sources":[{"source":"kautian","id":"9381"}],"accents":[],"tags":[]}
 {"key":"6b839448cb0d1981","hanji":"親事","tl":"tshin-sū","headword":"6387f8755f182a9c","sources":[{"source":"kautian","id":"11920"}],"accents":[],"tags":["親情","宗教"]}
@@ -151,7 +151,7 @@
 {"key":"6be506d068e5e512","hanji":"重耽","tl":"tîng-tânn","headword":"223075ee881a2043","sources":[{"source":"kautian","id":"5532"}],"accents":[],"tags":["動作"]}
 {"key":"6be8cc2585ddc45f","hanji":"玉里鎮","tl":"Gio̍k-lí-tìn","headword":"f07dff3e37bb4ce8","sources":[{"source":"kautian","id":"21208"}],"accents":[],"tags":["地號名"]}
 {"key":"6be989dfb9a15f46","hanji":"相欠數","tl":"sio-khiàm-siàu","headword":"071f6354aaef6ec8","sources":[{"source":"kautian","id":"18621"}],"accents":[],"tags":[]}
-{"key":"6be9ae1fd1019942","hanji":"有唐山公，無唐山媽。","tl":"Ū Tn̂g-suann kong, bô Tn̂g-suann má.","headword":"6354e5402c752cd5","sources":[{"source":"kautian","id":"27006"}],"accents":[],"tags":[]}
+{"key":"6be9ae1fd1019942","hanji":"有唐山公，無唐山媽。","tl":"Ū Tn̂g-suann kong, bô Tn̂g-suann má.","headword":"6354e5402c752cd5","sources":[{"source":"kautian","id":"27006"}],"accents":[],"tags":["俗語"]}
 {"key":"6bec8354de271571","hanji":"時間","tl":"sî-kan","headword":"bbe709468749f0f5","sources":[{"source":"kautian","id":"6050"},{"source":"stti","id":"101374-1"}],"accents":[],"tags":["時間"]}
 {"key":"6bef52098fc18029","hanji":"亞鉛線","tl":"iân-suànn","headword":"7507aa1032367570","sources":[{"source":"kautian","id":"3570"}],"accents":[],"tags":["家私"],"variant":"合音唸作"}
 {"key":"6bf1fb47dfc9644d","hanji":"共和","tl":"kiōng-hô","headword":"85dd563ba1de5583","sources":[{"source":"kautian","id":"26102"}],"accents":[],"tags":["社會"]}

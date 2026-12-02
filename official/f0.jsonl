@@ -4,7 +4,7 @@
 {"key":"f002b10d81d3ce44","hanji":"地面攔閘網","tl":"tē-bīn nuâ-tsa̍h-bāng","headword":"287da97501e54fa6","sources":[{"source":"taigitv","id":"29"}],"accents":[],"tags":["社會","科技"]}
 {"key":"f007ea3a33101fa3","hanji":"小兒科","tl":"sió-lî-kho","headword":"71590697dbcf6784","sources":[{"source":"kautian","id":"346"}],"accents":[],"tags":["病疼"]}
 {"key":"f00a76c6ebf7ccb3","hanji":"簽","tl":"tshiam","headword":"9f0143018dc05a75","sources":[{"source":"kautian","id":"12807"}],"accents":[],"tags":["社會"]}
-{"key":"f00f7b29a5ae6f0e","hanji":"家己捧屎抹面。","tl":"Ka-kī phóng-sái buah-bīn.","headword":"6fbd88024d1a5cb2","sources":[{"source":"kautian","id":"27083"}],"accents":[],"tags":[]}
+{"key":"f00f7b29a5ae6f0e","hanji":"家己捧屎抹面。","tl":"Ka-kī phóng-sái buah-bīn.","headword":"6fbd88024d1a5cb2","sources":[{"source":"kautian","id":"27083"}],"accents":[],"tags":["俗語"]}
 {"key":"f010cda9e3ffdfb5","hanji":"麟光","tl":"Lîn-kong","headword":"27eb0ea190d54e5f","sources":[{"source":"kautian","id":"21279"}],"accents":[],"tags":["地號名"]}
 {"key":"f0135ffe1af2e7df","hanji":"邊長","tl":"pinn-tn̂g","headword":"8678d45690560f93","sources":[{"source":"stti","id":"102600-1"}],"accents":[],"tags":[]}
 {"key":"f0160c2ef0614e36","hanji":"黨部","tl":"tóng-pōo","headword":"4d21cdba141b19fa","sources":[{"source":"kautian","id":"24002"}],"accents":[],"tags":["社會"]}
@@ -36,14 +36,14 @@
 {"key":"f03656488005b9c5","hanji":"淋","tl":"lîm","headword":"4fe12ec8ae1e2128","sources":[{"source":"kautian","id":"15787"}],"accents":[],"tags":[]}
 {"key":"f036d95648d4e9e6","hanji":"耞","tl":"kénn","headword":"409352f9f3cb1536","sources":[{"source":"kautian","id":"17663"}],"accents":[],"tags":[]}
 {"key":"f037c40c5327540e","hanji":"薇","tl":"bî","headword":"6876b8d9b22ce2c4","sources":[{"source":"kautian","id":"17154"}],"accents":[],"tags":[]}
-{"key":"f037f1f8e17ad97c","hanji":"毛呼龜粿粽，紅包在你送。","tl":"Môo-honn ku kué tsàng, âng-pau tsāi lí sàng.","headword":"67ac0b67c115badd","sources":[{"source":"kautian","id":"26959"}],"accents":[],"tags":[]}
+{"key":"f037f1f8e17ad97c","hanji":"毛呼龜粿粽，紅包在你送。","tl":"Môo-honn ku kué tsàng, âng-pau tsāi lí sàng.","headword":"67ac0b67c115badd","sources":[{"source":"kautian","id":"26959"}],"accents":[],"tags":["俗語"]}
 {"key":"f03943508d5ffa1f","hanji":"序細","tl":"sī-sè","headword":"54a301f63b0abc5c","sources":[{"source":"kautian","id":"3181"}],"accents":[],"tags":["親情"]}
 {"key":"f0397576a9848b79","hanji":"討趁","tl":"thó-thàn","headword":"dcbc50d39b1f4407","sources":[{"source":"kautian","id":"6751"}],"accents":[],"tags":["動作"]}
 {"key":"f03c2329949fbbd9","hanji":"揉","tl":"liû","headword":"c5ca2b0efb980fa0","sources":[{"source":"kautian","id":"8353"}],"accents":["鹿港偏泉腔","臺北偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":["動作"]}
 {"key":"f03d894ba1e6c71b","hanji":"牛角𨂿","tl":"gû-kak-uainnh","headword":"cfb90e32cb91fac1","sources":[{"source":"kautian","id":"19917"}],"accents":[],"tags":[]}
 {"key":"f03fb30572c924ca","hanji":"白胚紙","tl":"pe̍h-phue-tsuá","headword":"ba42f4e387b2dae1","sources":[{"source":"kungge","id":"P3012"}],"accents":[],"tags":[]}
 {"key":"f041141774165267","hanji":"怎樣","tl":"tsáinn-iūnn","headword":"746c2c33da043071","sources":[{"source":"kautian","id":"4966"}],"accents":[],"tags":[]}
-{"key":"f0412f2284fa3284","hanji":"半路認老爸。","tl":"Puànn-lōo jīn lāu-pē.","headword":"ee7fb20b4aa0f81f","sources":[{"source":"kautian","id":"29063"}],"accents":[],"tags":[]}
+{"key":"f0412f2284fa3284","hanji":"半路認老爸。","tl":"Puànn-lōo jīn lāu-pē.","headword":"ee7fb20b4aa0f81f","sources":[{"source":"kautian","id":"29063"}],"accents":[],"tags":["俗語"]}
 {"key":"f04276b46f0d7bdd","hanji":"聽說","tl":"thiann-sueh","headword":"d24d92128b90ea1b","sources":[{"source":"kautian","id":"22996"}],"accents":[],"tags":["動作"]}
 {"key":"f0434b95f4079926","hanji":"著銃","tl":"tio̍h-tshìng","headword":"65d81fa17dfab848","sources":[{"source":"kautian","id":"9019"}],"accents":["馬公偏泉腔"],"tags":["病疼"]}
 {"key":"f0435453133559ff","hanji":"國際管樂節","tl":"kok-tsè kuán-ga̍k-tseh","headword":"23a0118c995f6938","sources":[{"source":"stti","id":"101575-1"}],"accents":[],"tags":[]}
@@ -51,7 +51,7 @@
 {"key":"f04447f90967812a","hanji":"說","tl":"suat","headword":"b0cf3e1b3fe58fba","sources":[{"source":"kautian","id":"10820"}],"accents":[],"tags":[]}
 {"key":"f044bdd45cdf12f6","hanji":"和尚","tl":"huê-siōnn","headword":"b91e07109fa76a8f","sources":[{"source":"kautian","id":"3715"}],"accents":["臺南混合腔"],"tags":["宗教"]}
 {"key":"f04e2a8de923ad5d","hanji":"貓兒竹","tl":"bâ-lî-tik","headword":"14378cb12ce2dd27","sources":[{"source":"kautian","id":"11921"}],"accents":[],"tags":["厝宅","植物"]}
-{"key":"f04fe774208bb66d","hanji":"未曾學行先學飛，未曾掖種想挽瓜。","tl":"Buē-tsîng o̍h kiânn sing o̍h pue, buē-tsîng iā-tsíng siūnn bán kue.","headword":"465b37fb7af247e1","sources":[{"source":"kautian","id":"26970"}],"accents":[],"tags":[]}
+{"key":"f04fe774208bb66d","hanji":"未曾學行先學飛，未曾掖種想挽瓜。","tl":"Buē-tsîng o̍h kiânn sing o̍h pue, buē-tsîng iā-tsíng siūnn bán kue.","headword":"465b37fb7af247e1","sources":[{"source":"kautian","id":"26970"}],"accents":[],"tags":["俗語"]}
 {"key":"f050a6440ec19b42","hanji":"土雞仔","tl":"thóo-ke-á","headword":"26b092609a690474","sources":[{"source":"kautian","id":"549"}],"accents":[],"tags":["動物"]}
 {"key":"f050ca7237eea5c6","hanji":"轉向","tl":"tsuán-hiòng","headword":"bf1dc90c171106e8","sources":[{"source":"kautian","id":"24655"}],"accents":[],"tags":["動作"]}
 {"key":"f053ca5b60df2a75","hanji":"花式趨冰","tl":"hua-sik tshu-ping","headword":"ce08f38d4d4d2f04","sources":[{"source":"taigitv","id":"1114"}],"accents":[],"tags":["運動"]}
@@ -65,7 +65,7 @@
 {"key":"f05bd0ea0e72485d","hanji":"航站","tl":"hâng-tsām","headword":"3082c3dacbf9d03d","sources":[{"source":"kautian","id":"25711"}],"accents":[],"tags":["交通"]}
 {"key":"f05f9b413489419a","hanji":"粿仔卵餅","tl":"ké-á-nn̄g-piánn","headword":"62083bd4d3d20c17","sources":[{"source":"taigitv","id":"798"}],"accents":[],"tags":["食食"]}
 {"key":"f0608e0b81f4a4dc","hanji":"測量","tl":"tshik-liông","headword":"36eef70b73af2367","sources":[{"source":"kautian","id":"8554"},{"source":"stti","id":"101810-1"}],"accents":[],"tags":["動作"]}
-{"key":"f06097b098b19cdc","hanji":"大牛無惜力。","tl":"Tuā gû bô sioh la̍t.","headword":"a77a8689c6c66bd2","sources":[{"source":"kautian","id":"29065"}],"accents":[],"tags":[]}
+{"key":"f06097b098b19cdc","hanji":"大牛無惜力。","tl":"Tuā gû bô sioh la̍t.","headword":"a77a8689c6c66bd2","sources":[{"source":"kautian","id":"29065"}],"accents":[],"tags":["俗語"]}
 {"key":"f061a35f1d6eca22","hanji":"市內倯","tl":"tshī-lāi-sông","headword":"843aaa94df92525f","sources":[{"source":"kautian","id":"20092"}],"accents":[],"tags":[]}
 {"key":"f06250d0c571bf28","hanji":"淹田","tl":"im-tshân","headword":"08cdb15c40f0fda2","sources":[{"source":"kautian","id":"29677"}],"accents":[],"tags":[]}
 {"key":"f062e97fde831dcc","hanji":"北二高","tl":"Pak-lī-ko","headword":"ee68e94bf81b53aa","sources":[{"source":"kautian","id":"25516"}],"accents":[],"tags":["交通"]}

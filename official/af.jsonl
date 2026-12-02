@@ -19,7 +19,7 @@
 {"key":"af244fc8b61d6a77","hanji":"屎尿","tl":"sái-liō","headword":"5d3f6317a39de6e8","sources":[{"source":"kautian","id":"4868"}],"accents":[],"tags":[]}
 {"key":"af24bb993ce5f779","hanji":"詩人","tl":"si-jîn","headword":"f0cc5c3777992f86","sources":[{"source":"kautian","id":"24140"},{"source":"stti","id":"102063-1"}],"accents":[],"tags":[]}
 {"key":"af26624a2abbd0f5","hanji":"掩咯雞","tl":"am-ko̍k-kue","headword":"90552f3cbbe1cf79","sources":[{"source":"kautian","id":"7356"}],"accents":[],"tags":["𨑨迌"]}
-{"key":"af2973897fc7bbb0","hanji":"外甥食母舅，親像食豆腐。","tl":"Guē-sing tsia̍h bú-kū, tshin-tshiūnn tsia̍h tāu-hū.","headword":"8148b83145657d25","sources":[{"source":"kautian","id":"26968"}],"accents":[],"tags":[]}
+{"key":"af2973897fc7bbb0","hanji":"外甥食母舅，親像食豆腐。","tl":"Guē-sing tsia̍h bú-kū, tshin-tshiūnn tsia̍h tāu-hū.","headword":"8148b83145657d25","sources":[{"source":"kautian","id":"26968"}],"accents":[],"tags":["俗語"]}
 {"key":"af2c1b4990330864","hanji":"高壓","tl":"ko-ap","headword":"a095ec2a5a12834c","sources":[{"source":"kautian","id":"25726"}],"accents":[],"tags":["形容"]}
 {"key":"af2c928f7302eeb9","hanji":"低碳飲食","tl":"kē-thuànn ím-si̍t","headword":"920fac2786321afa","sources":[{"source":"stti","id":"103421-1"}],"accents":[],"tags":[]}
 {"key":"af2cfc05ecc6c242","hanji":"大段","tl":"tāi-tuān","headword":"2cb5269d2c1148e7","sources":[{"source":"kautian","id":"19751"}],"accents":[],"tags":[]}
@@ -72,7 +72,7 @@
 {"key":"af8242b47914ee72","hanji":"擺","tl":"páinn","headword":"af89bd5273dc1307","sources":[{"source":"kautian","id":"12482"}],"accents":[],"tags":[]}
 {"key":"af836302875d7bb3","hanji":"參","tl":"serm","headword":"3683cc38a9d575e7","sources":[{"source":"kautian","id":"15667"}],"accents":["鹿港偏泉腔"],"tags":[],"otherAccents":[{"source":"kautian","id":"15668","accents":["鹿港偏泉腔"]}]}
 {"key":"af8418c9eb9addb3","hanji":"南京剾仔","tl":"Lâm-kiann-khau-á","headword":"bd636173498bc988","sources":[{"source":"kungge","id":"W2010"}],"accents":[],"tags":["家私"]}
-{"key":"af8480d7d6074c07","hanji":"六月賣火熥。","tl":"La̍k--gue̍h bē hué-thang.","headword":"483f18e194c02efa","sources":[{"source":"kautian","id":"29762"}],"accents":[],"tags":[]}
+{"key":"af8480d7d6074c07","hanji":"六月賣火熥。","tl":"La̍k--gue̍h bē hué-thang.","headword":"483f18e194c02efa","sources":[{"source":"kautian","id":"29762"}],"accents":[],"tags":["俗語"]}
 {"key":"af852103a2ffed05","hanji":"法定","tl":"huat-tīng","headword":"57b06d553a4a56a5","sources":[{"source":"kautian","id":"26194"}],"accents":[],"tags":["社會"]}
 {"key":"af892b433666a8ce","hanji":"矮仔財","tl":"é-á-tsâi","headword":"4495f78c86205b4c","sources":[{"source":"kautian","id":"27348"}],"accents":[],"tags":[]}
 {"key":"af8aef46f82e7518","hanji":"化色","tl":"huà-sik","headword":"1de15932fb89ac4c","sources":[{"source":"kungge","id":"F5009"}],"accents":[],"tags":[]}
@@ -120,7 +120,7 @@
 {"key":"afcd444f7c582e1d","hanji":"深緣","tl":"tshim-iân","headword":"5794f51b70dcabbd","sources":[{"source":"kautian","id":"14283"}],"accents":[],"tags":[]}
 {"key":"afce31b2c28271d7","hanji":"迸","tl":"piàng","headword":"f2f5cb7415ebac4d","sources":[{"source":"kautian","id":"6674"}],"accents":[],"tags":[]}
 {"key":"afd3df444a097a8e","hanji":"皮包","tl":"phuê-pau","headword":"e87935498db03dcc","sources":[{"source":"kungge","id":"L1002"}],"accents":[],"tags":[]}
-{"key":"afd667ed1f42b173","hanji":"死目毋願瞌。","tl":"Sí ba̍k m̄ guān kheh.","headword":"05879c2b34cc5e90","sources":[{"source":"kautian","id":"27011"}],"accents":[],"tags":[]}
+{"key":"afd667ed1f42b173","hanji":"死目毋願瞌。","tl":"Sí ba̍k m̄ guān kheh.","headword":"05879c2b34cc5e90","sources":[{"source":"kautian","id":"27011"}],"accents":[],"tags":["俗語"]}
 {"key":"afd7cb009425bac9","hanji":"對稱角","tl":"tuì-tshìng-kak","headword":"e13a5c88f3002a65","sources":[{"source":"stti","id":"102143-1"}],"accents":[],"tags":[]}
 {"key":"afd88baf965412ca","hanji":"周刊","tl":"tsiu-khan","headword":"573f4d40491425ba","sources":[{"source":"kautian","id":"25615"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"afd8c1ff741061b8","hanji":"法場","tl":"huat-tiûnn","headword":"f0fb5b8685e4d6f7","sources":[{"source":"kautian","id":"4290"}],"accents":[],"tags":["頭路"]}

@@ -28,7 +28,7 @@
 {"key":"ca2bcd79613a7df1","hanji":"暗靜","tl":"àm-tsīnn","headword":"cd3a4f156edd9847","sources":[{"source":"kautian","id":"20331"}],"accents":[],"tags":[]}
 {"key":"ca2e85ea5abe7df4","hanji":"廣電","tl":"kóng-tiān","headword":"6d7a51044bf2a68b","sources":[{"source":"kautian","id":"23981"}],"accents":[],"tags":["社會"]}
 {"key":"ca2f6c654f0d49ad","hanji":"連任","tl":"liân-jīm","headword":"aa05f586324b2e15","sources":[{"source":"kautian","id":"23028"}],"accents":[],"tags":[]}
-{"key":"ca348b86dc11f22b","hanji":"查埔囝得田園，查某囝得嫁粧。","tl":"Tsa-poo-kiánn tit tshân-hn̂g, tsa-bóo-kiánn tit kè-tsng.","headword":"7c2fe71fc66d09d7","sources":[{"source":"kautian","id":"27055"}],"accents":[],"tags":[]}
+{"key":"ca348b86dc11f22b","hanji":"查埔囝得田園，查某囝得嫁粧。","tl":"Tsa-poo-kiánn tit tshân-hn̂g, tsa-bóo-kiánn tit kè-tsng.","headword":"7c2fe71fc66d09d7","sources":[{"source":"kautian","id":"27055"}],"accents":[],"tags":["俗語"]}
 {"key":"ca351c9761b59bcd","hanji":"彼頭","tl":"hit-thâu","headword":"b527bc61b9333832","sources":[{"source":"kautian","id":"3928"}],"accents":[],"tags":[]}
 {"key":"ca358f136a84510a","hanji":"紀錄保持人","tl":"kì-lio̍k pó-tshî-lîn","headword":"0a908ee01e803eb7","sources":[{"source":"taigitv","id":"1275"}],"accents":[],"tags":["運動"]}
 {"key":"ca36316b1fb03286","hanji":"飽滿","tl":"pá-muá","headword":"9f73b51b18df926a","sources":[{"source":"kautian","id":"26589"}],"accents":[],"tags":["形容"]}
@@ -135,7 +135,7 @@
 {"key":"cac08eef52f7a291","hanji":"葫洲","tl":"Ôo-tsiu","headword":"a46e5ae212aa19a4","sources":[{"source":"kautian","id":"21385"}],"accents":[],"tags":["地號名"]}
 {"key":"cac3327db328770c","hanji":"急","tl":"kip","headword":"3b71678fcd33831b","sources":[{"source":"kautian","id":"4900"}],"accents":[],"tags":["心情","動作","形容"]}
 {"key":"cac43359e9ce0dba","hanji":"宿","tl":"sok","headword":"d4b4b44cbc66533a","sources":[{"source":"kautian","id":"15697"}],"accents":[],"tags":[]}
-{"key":"cac6a50216039b8b","hanji":"菜蟲食菜，菜跤死。","tl":"Tshài thâng tsia̍h tshài, tshài-kha sí.","headword":"439d899aaed339ff","sources":[{"source":"kautian","id":"27149"}],"accents":[],"tags":[]}
+{"key":"cac6a50216039b8b","hanji":"菜蟲食菜，菜跤死。","tl":"Tshài thâng tsia̍h tshài, tshài-kha sí.","headword":"439d899aaed339ff","sources":[{"source":"kautian","id":"27149"}],"accents":[],"tags":["俗語"]}
 {"key":"cac8b2f299140d7d","hanji":"外形","tl":"guā-hîng","headword":"ca962945a800f7d5","sources":[{"source":"kautian","id":"23701"},{"source":"stti","id":"100479-1"}],"accents":[],"tags":["形容"]}
 {"key":"cac8f77a4ac92898","hanji":"嫣","tl":"ian","headword":"dd6b7421745cac44","sources":[{"source":"kautian","id":"13606"}],"accents":[],"tags":[]}
 {"key":"cacbbdfa6c9df598","hanji":"死囡仔䖙","tl":"sí-gín-á-thenn","headword":"1fbf31211bc4d8b2","sources":[{"source":"kautian","id":"2474"},{"source":"stti","id":"103259-1"}],"accents":["臺中偏漳腔"],"tags":["運動"]}
@@ -182,4 +182,4 @@
 {"key":"cafbcd018f21ef92","hanji":"礤","tl":"tshuah","headword":"9dec11091ee92366","sources":[{"source":"kautian","id":"12985"}],"accents":[],"tags":["家私"]}
 {"key":"cafc2a6d3e248d3e","hanji":"基地","tl":"ki-tē","headword":"6ba11811ef774dac","sources":[{"source":"kautian","id":"7093"}],"accents":[],"tags":["厝宅","社會"]}
 {"key":"caff3aaf3ebf20a6","hanji":"gōo-bōo","tl":"gōo-bōo","headword":"63966148cc59a311","sources":[{"source":"kautian","id":"20397"}],"accents":[],"tags":["外來語"]}
-{"key":"caff6c64209ad5c0","hanji":"無彼號尻川，想欲食彼號瀉藥。","tl":"Bô hit-lō kha-tshng, siūnn-beh tsia̍h hit-lō sià-io̍h.","headword":"f8e8403cc0c94764","sources":[{"source":"kautian","id":"27141"}],"accents":[],"tags":[]}
+{"key":"caff6c64209ad5c0","hanji":"無彼號尻川，想欲食彼號瀉藥。","tl":"Bô hit-lō kha-tshng, siūnn-beh tsia̍h hit-lō sià-io̍h.","headword":"f8e8403cc0c94764","sources":[{"source":"kautian","id":"27141"}],"accents":[],"tags":["俗語"]}

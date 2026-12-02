@@ -46,12 +46,12 @@
 {"key":"5d4af42ae4953fed","hanji":"原動力","tl":"guân-tōng-li̍k","headword":"13f4184cf3f73265","sources":[{"source":"kautian","id":"25686"}],"accents":[],"tags":[]}
 {"key":"5d4f698335556e83","hanji":"平排","tl":"pênn-pâi","headword":"d606ce696f6cd6fb","sources":[{"source":"stti","id":"100909-3"}],"accents":[],"tags":[]}
 {"key":"5d4fff0d86f36472","hanji":"人倫","tl":"lîn-lûn","headword":"50a69c7c85b0df0a","sources":[{"source":"kautian","id":"121"}],"accents":[],"tags":["社會"]}
-{"key":"5d502794fdf02e8d","hanji":"物會使濫糝食，話袂使濫糝講。","tl":"Mi̍h ē-sái lām-sám tsia̍h, uē bē-sái lām-sám kóng.","headword":"ebe5a5176381667f","sources":[{"source":"kautian","id":"28974"}],"accents":[],"tags":[]}
+{"key":"5d502794fdf02e8d","hanji":"物會使濫糝食，話袂使濫糝講。","tl":"Mi̍h ē-sái lām-sám tsia̍h, uē bē-sái lām-sám kóng.","headword":"ebe5a5176381667f","sources":[{"source":"kautian","id":"28974"}],"accents":[],"tags":["俗語"]}
 {"key":"5d51a25aa60ec48d","hanji":"征","tl":"tsing","headword":"6234815c41c6814d","sources":[{"source":"kautian","id":"15021"}],"accents":[],"tags":[]}
 {"key":"5d51a281983e2179","hanji":"服務","tl":"ho̍k-bū","headword":"50221c3ef920a1e8","sources":[{"source":"kautian","id":"4230"}],"accents":[],"tags":["動作"]}
 {"key":"5d53355e3395bbc4","hanji":"蘆薈","tl":"lôo-huē","headword":"bcaf63c002398daf","sources":[{"source":"kautian","id":"13003"}],"accents":[],"tags":["病疼","植物"]}
 {"key":"5d5680def6947776","hanji":"下台","tl":"hā-tâi","headword":"63847bd811a55545","sources":[{"source":"kautian","id":"25423"}],"accents":[],"tags":["動作"]}
-{"key":"5d56be57362cb31f","hanji":"緊紡無好紗，緊嫁無好大家。","tl":"Kín pháng bô hó se, kín kè bô hó ta-ke.","headword":"a67d4bff239a5fc4","sources":[{"source":"kautian","id":"27187"}],"accents":[],"tags":[]}
+{"key":"5d56be57362cb31f","hanji":"緊紡無好紗，緊嫁無好大家。","tl":"Kín pháng bô hó se, kín kè bô hó ta-ke.","headword":"a67d4bff239a5fc4","sources":[{"source":"kautian","id":"27187"}],"accents":[],"tags":["俗語"]}
 {"key":"5d56fa64e25ce397","hanji":"縭","tl":"lî","headword":"7fee92d84c578cef","sources":[{"source":"kautian","id":"17126"}],"accents":[],"tags":[]}
 {"key":"5d5836d19a48bb24","hanji":"消防栓","tl":"siau-hông-sng","headword":"80310fecfee7db98","sources":[{"source":"stti","id":"103963-1"}],"accents":[],"tags":[]}
 {"key":"5d59cfe08d094d89","hanji":"子","tl":"lí","headword":"73fd548745ebab9c","sources":[{"source":"kautian","id":"193"}],"accents":[],"tags":[]}
@@ -151,7 +151,7 @@
 {"key":"5dd056cbca278521","hanji":"譬論講","tl":"phì-lūn-kóng","headword":"66286cdc759999f7","sources":[{"source":"kautian","id":"13038"}],"accents":[],"tags":[]}
 {"key":"5dd0620cb81de953","hanji":"跔厝經濟","tl":"ku-tshù king-tsè","headword":"a459ca7fba5065c4","sources":[{"source":"taigitv","id":"288"}],"accents":[],"tags":["生理","社會","科技"]}
 {"key":"5dd1939214e5d8a8","hanji":"大房","tl":"tuā-pâng","headword":"dfb9274d9d75273d","sources":[{"source":"kautian","id":"362"}],"accents":[],"tags":["親情"]}
-{"key":"5dd2cc3e5331e87d","hanji":"頂司管下司，鋤頭管畚箕。","tl":"Tíng-si kuán ē-si, tî-thâu kuán pùn-ki.","headword":"b210b8d1f2dd196d","sources":[{"source":"kautian","id":"27124"}],"accents":[],"tags":[]}
+{"key":"5dd2cc3e5331e87d","hanji":"頂司管下司，鋤頭管畚箕。","tl":"Tíng-si kuán ē-si, tî-thâu kuán pùn-ki.","headword":"b210b8d1f2dd196d","sources":[{"source":"kautian","id":"27124"}],"accents":[],"tags":["俗語"]}
 {"key":"5dd470a5de2d5f79","hanji":"𧌄蜅蠐","tl":"am-poo-tsê","headword":"a8ef46888ec3671e","sources":[{"source":"kautian","id":"13559"}],"accents":["臺南混合腔"],"tags":["動物"]}
 {"key":"5dd5bb579d8bb775","hanji":"到地","tl":"kàu-tè","headword":"1344bcb0f0b14c8f","sources":[{"source":"kautian","id":"3629"}],"accents":[],"tags":[]}
 {"key":"5dd5d5f1344dc084","hanji":"撒體","tl":"sāi-thái","headword":"84c29715d1ec4c8b","sources":[{"source":"kautian","id":"29099"}],"accents":[],"tags":["心情"]}

@@ -54,7 +54,7 @@
 {"key":"cb621fd87cd8d622","hanji":"草絪","tl":"tsháu-in","headword":"016eb5c99057b8ab","sources":[{"source":"kautian","id":"6590"}],"accents":[],"tags":["植物"]}
 {"key":"cb6397a407cc8ef2","hanji":"夾仔","tl":"ngeh-á","headword":"3319a8f7ae6637c0","sources":[{"source":"kautian","id":"3027"},{"source":"kungge","id":"F2007"}],"accents":[],"tags":["家私"]}
 {"key":"cb66486f51a55f88","hanji":"司馬","tl":"Su-má","headword":"8518403802d20f6b","sources":[{"source":"kautian","id":"21835"}],"accents":[],"tags":[]}
-{"key":"cb667044d672b0e6","hanji":"龍交龍，鳳交鳳，隱痀的交侗戇。","tl":"Lîng kau lîng, hōng kau hōng, ún-ku--ê kau tòng-gōng.","headword":"0a5e0f36008986cd","sources":[{"source":"kautian","id":"27205"}],"accents":[],"tags":[]}
+{"key":"cb667044d672b0e6","hanji":"龍交龍，鳳交鳳，隱痀的交侗戇。","tl":"Lîng kau lîng, hōng kau hōng, ún-ku--ê kau tòng-gōng.","headword":"0a5e0f36008986cd","sources":[{"source":"kautian","id":"27205"}],"accents":[],"tags":["俗語"]}
 {"key":"cb68f57c4f3feb72","hanji":"鐵鉎","tl":"thih-sian","headword":"8ac6652682a36dc2","sources":[{"source":"kautian","id":"13156"}],"accents":[],"tags":["自然"]}
 {"key":"cb69036362b5122d","hanji":"西南","tl":"se-lâm","headword":"2ef73fa2ad37977c","sources":[{"source":"kautian","id":"25574"}],"accents":[],"tags":[]}
 {"key":"cb69cb66cedc10fc","hanji":"死錢","tl":"sí-tsînn","headword":"2b0b587c6ab0a5f1","sources":[{"source":"kautian","id":"2569"}],"accents":[],"tags":["生理"]}
@@ -81,11 +81,11 @@
 {"key":"cb83a19fed113c29","hanji":"阮琴","tl":"guán-khîm","headword":"691650f65705d254","sources":[{"source":"stti","id":"103520-2"}],"accents":[],"tags":[]}
 {"key":"cb881f7eaff3f5bf","hanji":"糜","tl":"muê","headword":"2326b5fb9a0f80a5","sources":[{"source":"kautian","id":"12244"}],"accents":["宜蘭偏漳腔","臺中偏漳腔"],"tags":["食食"]}
 {"key":"cb88b5947ea440a4","hanji":"弱點","tl":"lio̍k-tiám","headword":"ed119fc588a437e5","sources":[{"source":"kautian","id":"24539"}],"accents":[],"tags":["形容"]}
-{"key":"cb89928bf26d36fc","hanji":"誠意食水甜。","tl":"Sîng-ì tsia̍h tsuí tinn.","headword":"9864a5e03e220ef0","sources":[{"source":"kautian","id":"27174"}],"accents":[],"tags":[]}
+{"key":"cb89928bf26d36fc","hanji":"誠意食水甜。","tl":"Sîng-ì tsia̍h tsuí tinn.","headword":"9864a5e03e220ef0","sources":[{"source":"kautian","id":"27174"}],"accents":[],"tags":["俗語"]}
 {"key":"cb8eea591bfd22ed","hanji":"鏨","tl":"tsǎm","headword":"80710630707ea1ef","sources":[{"source":"kautian","id":"12899"}],"accents":["鹿港偏泉腔"],"tags":["家私"]}
 {"key":"cb8f86246448123a","hanji":"鑿花","tl":"tsha̍k-hue","headword":"00c9bf092f4d3de7","sources":[{"source":"taigitv","id":"154"}],"accents":[],"tags":["頭路","𨑨迌"]}
 {"key":"cb90f2351ec7bea8","hanji":"擊樂器","tl":"kik-ga̍k-khì","headword":"31be420f2dd42600","sources":[{"source":"stti","id":"102504-1"}],"accents":[],"tags":[]}
-{"key":"cb9216d49d141907","hanji":"看田面，毋通看人面。","tl":"Khuànn tshân-bīn, m̄-thang khuànn lâng-bīn.","headword":"1fd6b5e87315370c","sources":[{"source":"kautian","id":"29759"}],"accents":[],"tags":[]}
+{"key":"cb9216d49d141907","hanji":"看田面，毋通看人面。","tl":"Khuànn tshân-bīn, m̄-thang khuànn lâng-bīn.","headword":"1fd6b5e87315370c","sources":[{"source":"kautian","id":"29759"}],"accents":[],"tags":["俗語"]}
 {"key":"cb956af9cd91722b","hanji":"警察","tl":"kìng-tshat","headword":"f5d900178c89b0ed","sources":[{"source":"kautian","id":"13035"}],"accents":[],"tags":["頭路"]}
 {"key":"cb95a605ff77c0a0","hanji":"無愛","tl":"buaih","headword":"1d2372fbca8bbadf","sources":[{"source":"kautian","id":"8650"}],"accents":[],"tags":["心情"],"variant":"合音唸作"}
 {"key":"cb95b88503e39bfe","hanji":"塔舌","tl":"thah-tsi̍h","headword":"06d03a2e75f74149","sources":[{"source":"kungge","id":"F5032"}],"accents":[],"tags":[]}

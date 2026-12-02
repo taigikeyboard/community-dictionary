@@ -13,7 +13,7 @@
 {"key":"1310ebe1307fcd0f","hanji":"阿舅","tl":"a-kǔ","headword":"160c057f74755c32","sources":[{"source":"kautian","id":"4626"}],"accents":["鹿港偏泉腔"],"tags":["親情"]}
 {"key":"1311997bb733172f","hanji":"課長","tl":"khò-tiúnn","headword":"bf49931db3b6be6b","sources":[{"source":"kautian","id":"24934"}],"accents":[],"tags":[]}
 {"key":"131263c1e7be5aae","hanji":"講嘐潲","tl":"kóng-hau-siâu","headword":"48484386fb3c9501","sources":[{"source":"kautian","id":"19601"}],"accents":[],"tags":[]}
-{"key":"13136ee20e44fe18","hanji":"大鼎未滾，細鼎沖沖滾。","tl":"Tuā tiánn buē kún, sè tiánn tshiâng-tshiâng-kún.","headword":"b691cfdee6e346fd","sources":[{"source":"kautian","id":"26938"}],"accents":[],"tags":[]}
+{"key":"13136ee20e44fe18","hanji":"大鼎未滾，細鼎沖沖滾。","tl":"Tuā tiánn buē kún, sè tiánn tshiâng-tshiâng-kún.","headword":"b691cfdee6e346fd","sources":[{"source":"kautian","id":"26938"}],"accents":[],"tags":["俗語"]}
 {"key":"13140883c281b910","hanji":"承接","tl":"sîng-tsiap","headword":"ba1809cbf477f797","sources":[{"source":"kautian","id":"24491"}],"accents":[],"tags":[]}
 {"key":"1314b8ff85f6769f","hanji":"失效","tl":"sit-hāu","headword":"d910af131d17475a","sources":[{"source":"kautian","id":"24704"}],"accents":[],"tags":["形容"]}
 {"key":"131799be99f36dac","hanji":"塗糊糜","tl":"thôo-kôo-bê","headword":"cfbb17750d5332d0","sources":[{"source":"kautian","id":"19827"}],"accents":[],"tags":[]}
@@ -129,7 +129,7 @@
 {"key":"13c525de66f707da","hanji":"展出","tl":"tián-tshut","headword":"99aa26fb80db3e69","sources":[{"source":"kautian","id":"22495"}],"accents":[],"tags":["動作"]}
 {"key":"13c55fcdf06c65cd","hanji":"較快","tl":"khah khuài","headword":"c76b749bb61376d2","sources":[{"source":"kautian","id":"10182"}],"accents":[],"tags":[]}
 {"key":"13c7499805e38ffc","hanji":"免數想","tl":"bián siàu-siūnn","headword":"454a4b98ee9685b1","sources":[{"source":"kautian","id":"2934"}],"accents":[],"tags":["心情"]}
-{"key":"13ca8c5ec88f1254","hanji":"雞屎落塗，也有三寸煙。","tl":"Ke sái lo̍h thôo, iā ū sann tshùn ian.","headword":"bcb417092633a9bb","sources":[{"source":"kautian","id":"27223"}],"accents":[],"tags":[]}
+{"key":"13ca8c5ec88f1254","hanji":"雞屎落塗，也有三寸煙。","tl":"Ke sái lo̍h thôo, iā ū sann tshùn ian.","headword":"bcb417092633a9bb","sources":[{"source":"kautian","id":"27223"}],"accents":[],"tags":["俗語"]}
 {"key":"13cb89b686d50fc0","hanji":"過身","tl":"kèr-sin","headword":"cd90ab4b6db2b889","sources":[{"source":"kautian","id":"10186"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":[]}
 {"key":"13cdbc48fce23b83","hanji":"新港文","tl":"Sin-káng-bûn","headword":"9f0e52ae49bfa54d","sources":[{"source":"stti","id":"101988-1"}],"accents":[],"tags":[]}
 {"key":"13cf6783e372871c","hanji":"肉魚仔","tl":"bah-hî-á","headword":"b6b2b1dc3fd03326","sources":[{"source":"kautian","id":"2733"}],"accents":[],"tags":["食食","動物"]}

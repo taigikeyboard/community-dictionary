@@ -66,7 +66,7 @@
 {"key":"946d0c234e7373fd","hanji":"大雪山","tl":"Tuā-suat-suann","headword":"6c9d90d58f0cba4a","sources":[{"source":"kautian","id":"20543"}],"accents":[],"tags":["地號名"]}
 {"key":"946dac37c7a0b07b","hanji":"漁會","tl":"hû-huē","headword":"c4119395c4e7bc27","sources":[{"source":"kautian","id":"25869"}],"accents":[],"tags":["頭路"]}
 {"key":"946de1ab7f436e19","hanji":"紀念品","tl":"kì-liām-phín","headword":"0e20247c6abb6048","sources":[{"source":"kautian","id":"30124"}],"accents":[],"tags":["家私"]}
-{"key":"946f38c45ec6dfe1","hanji":"食緊挵破碗。","tl":"Tsia̍h-kín lòng-phuà uánn.","headword":"66ada20c5b546c4c","sources":[{"source":"kautian","id":"27076"}],"accents":[],"tags":[]}
+{"key":"946f38c45ec6dfe1","hanji":"食緊挵破碗。","tl":"Tsia̍h-kín lòng-phuà uánn.","headword":"66ada20c5b546c4c","sources":[{"source":"kautian","id":"27076"}],"accents":[],"tags":["俗語"]}
 {"key":"94714c64600b4b56","hanji":"宋詞","tl":"Sòng-sû","headword":"22c70a03acb0a72c","sources":[{"source":"stti","id":"103447-1"}],"accents":[],"tags":[]}
 {"key":"9475e7dc95f93ff1","hanji":"如果","tl":"lû-kó","headword":"6826effec971c7a7","sources":[{"source":"kautian","id":"22099"}],"accents":[],"tags":[]}
 {"key":"9476def0f09f778f","hanji":"衛生所","tl":"uī-sing-sóo","headword":"f83ef07854aca0e9","sources":[{"source":"stti","id":"102377-1"}],"accents":[],"tags":[]}
@@ -105,7 +105,7 @@
 {"key":"94a0df5f31bb0e7e","hanji":"單槓","tl":"tan-kǹg","headword":"7e334085f6ea9854","sources":[{"source":"taigitv","id":"1141"},{"source":"stti","id":"101766-1"}],"accents":[],"tags":["運動"]}
 {"key":"94a32b0eabb1b1f4","hanji":"未想贏，就先想輸。","tl":"Buē siūnn iânn, tō sing siūnn su.","headword":"c3243d0cc41a3f3d","sources":[{"source":"kautian","id":"29717"}],"accents":[],"tags":[]}
 {"key":"94a3540f4d2738aa","hanji":"芟","tl":"sing","headword":"801841284527f2e7","sources":[{"source":"kautian","id":"4423"},{"source":"stti","id":"101912-1"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["頭路"]}
-{"key":"94a51e1418bea011","hanji":"驚某大丈夫，拍某豬狗牛。","tl":"Kiann bóo tāi-tiōng-hu, phah bóo ti káu gû.","headword":"0a8cb0da067b4528","sources":[{"source":"kautian","id":"27233"}],"accents":[],"tags":[]}
+{"key":"94a51e1418bea011","hanji":"驚某大丈夫，拍某豬狗牛。","tl":"Kiann bóo tāi-tiōng-hu, phah bóo ti káu gû.","headword":"0a8cb0da067b4528","sources":[{"source":"kautian","id":"27233"}],"accents":[],"tags":["俗語"]}
 {"key":"94a755278d06d966","hanji":"橫山","tl":"Huâinn-suann","headword":"090a66fee1fd9e98","sources":[{"source":"kautian","id":"20847"}],"accents":[],"tags":["地號名"]}
 {"key":"94a9f3b086c29808","hanji":"鼻趖","tl":"phīnn-sô","headword":"cfa60f165161efda","sources":[{"source":"kautian","id":"28306"}],"accents":[],"tags":["動作"]}
 {"key":"94afd8c2a6a909af","hanji":"防呆機制","tl":"hông-tai ki-tsè","headword":"ecc572508d43c532","sources":[{"source":"taigitv","id":"334"}],"accents":[],"tags":["科技"]}

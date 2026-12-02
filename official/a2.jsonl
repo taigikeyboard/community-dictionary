@@ -112,7 +112,7 @@
 {"key":"a2ab08c041c9095c","hanji":"答喙鼓","tl":"tap-tshuì-kóo","headword":"a5e390875c2dc21a","sources":[{"source":"kautian","id":"8873"},{"source":"stti","id":"101230-1"}],"accents":["金門偏泉腔"],"tags":["𨑨迌","動作"]}
 {"key":"a2abdba5c2e02282","hanji":"警局","tl":"kìng-kio̍k","headword":"ad30a102885c1720","sources":[{"source":"kautian","id":"26755"}],"accents":[],"tags":["厝宅"]}
 {"key":"a2accf264d134d7a","hanji":"肚綰","tl":"tóo-kuānn","headword":"2d068b538b7be080","sources":[{"source":"kautian","id":"3378"}],"accents":[],"tags":["家私"]}
-{"key":"a2add38ef7a823e3","hanji":"七坐八爬九發牙。","tl":"Tshit tsē peh pê káu huat-gê.","headword":"667607d279389f11","sources":[{"source":"kautian","id":"26883"}],"accents":[],"tags":[]}
+{"key":"a2add38ef7a823e3","hanji":"七坐八爬九發牙。","tl":"Tshit tsē peh pê káu huat-gê.","headword":"667607d279389f11","sources":[{"source":"kautian","id":"26883"}],"accents":[],"tags":["俗語"]}
 {"key":"a2af833e53a8af4c","hanji":"落水","tl":"lo̍h-tsuí","headword":"cb519f5a9227edf9","sources":[{"source":"kautian","id":"9883"}],"accents":[],"tags":[]}
 {"key":"a2b00057b2ac4511","hanji":"太極拳","tl":"thài-ki̍k-kûn","headword":"8395c3fcfdbe444e","sources":[{"source":"kautian","id":"1101"},{"source":"taigitv","id":"1063"},{"source":"stti","id":"103001-1"}],"accents":[],"tags":["運動"]}
 {"key":"a2b5c6ab616a7547","hanji":"袂堪得","tl":"buē-kham-lit","headword":"4c9359d5afe04e24","sources":[{"source":"kautian","id":"6655"}],"accents":[],"tags":["心情"]}
@@ -121,7 +121,7 @@
 {"key":"a2b8bcf0fb718e6b","hanji":"教","tl":"kà","headword":"f9ed5c82a690323c","sources":[{"source":"kautian","id":"7318"}],"accents":[],"tags":["讀冊","宗教"]}
 {"key":"a2bb0addbbbf08cd","hanji":"凱","tl":"khái","headword":"a8ab1b36702f5998","sources":[{"source":"kautian","id":"15929"}],"accents":[],"tags":[]}
 {"key":"a2bb0e294bae9807","hanji":"心中","tl":"sim-tiong","headword":"5a4c61468e917282","sources":[{"source":"kautian","id":"23276"}],"accents":[],"tags":["心情"]}
-{"key":"a2bd2f76882d3e45","hanji":"頂港有名聲，下港上出名。","tl":"Tíng-káng ū miâ-siann, ē-káng siōng tshut-miâ.","headword":"381fd9506424065d","sources":[{"source":"kautian","id":"27125"}],"accents":[],"tags":[]}
+{"key":"a2bd2f76882d3e45","hanji":"頂港有名聲，下港上出名。","tl":"Tíng-káng ū miâ-siann, ē-káng siōng tshut-miâ.","headword":"381fd9506424065d","sources":[{"source":"kautian","id":"27125"}],"accents":[],"tags":["俗語"]}
 {"key":"a2bfc6f62e0ad14b","hanji":"漢草好","tl":"hàn-tsháu hó","headword":"160eb716077019e4","sources":[{"source":"kautian","id":"19408"}],"accents":[],"tags":[]}
 {"key":"a2c551442ab6deee","hanji":"委員會","tl":"uí-guân-huē","headword":"78c468a9f16d2a7e","sources":[{"source":"kautian","id":"29072"}],"accents":[],"tags":["社會"]}
 {"key":"a2c9c8a4e6f77240","hanji":"夭壽仔","tl":"iáu-siū-á","headword":"4705b2e4c008cff6","sources":[{"source":"kautian","id":"1127"}],"accents":["鹿港偏泉腔","臺北偏泉腔","臺南混合腔"],"tags":[]}
@@ -140,7 +140,7 @@
 {"key":"a2d970668d160b14","hanji":"拋物線","tl":"phau-bu̍t-suànn","headword":"0595ca2a3a13d963","sources":[{"source":"stti","id":"103596-1"}],"accents":[],"tags":[]}
 {"key":"a2dad388963c9b18","hanji":"粉底","tl":"hún-té","headword":"fd2fa56c658087ee","sources":[{"source":"taigitv","id":"1391"}],"accents":[],"tags":["家私"]}
 {"key":"a2dea31a0eb53edf","hanji":"久仰","tl":"kiú-ióng","headword":"c5285739144cddf5","sources":[{"source":"kautian","id":"299"}],"accents":[],"tags":["讀冊"],"variant":"俗唸作"}
-{"key":"a2dfa6c0242eee5d","hanji":"一个某較好三个天公祖。","tl":"Tsi̍t ê bóo khah hó sann ê Thinn-kong-tsóo.","headword":"39c19c6bcdb695b3","sources":[{"source":"kautian","id":"26881"}],"accents":[],"tags":[]}
+{"key":"a2dfa6c0242eee5d","hanji":"一个某較好三个天公祖。","tl":"Tsi̍t ê bóo khah hó sann ê Thinn-kong-tsóo.","headword":"39c19c6bcdb695b3","sources":[{"source":"kautian","id":"26881"}],"accents":[],"tags":["俗語"]}
 {"key":"a2e00bbcb08aed3f","hanji":"捀水","tl":"phâng-tsuí","headword":"9399c0ed9d3d4e6c","sources":[{"source":"kautian","id":"6010"}],"accents":[],"tags":["動作"]}
 {"key":"a2e23041f7f04618","hanji":"四位小數","tl":"sì uī sió-sòo","headword":"e55e5d176f8decc5","sources":[{"source":"stti","id":"103152-1"}],"accents":[],"tags":[]}
 {"key":"a2e5b1b8533226ee","hanji":"抑是","tl":"ia̍h-sī","headword":"f460dc40c057d9e4","sources":[{"source":"kautian","id":"3236"}],"accents":[],"tags":[]}
@@ -162,7 +162,7 @@
 {"key":"a2f4878d91c55d0e","hanji":"頭疼","tl":"thâu-thiànn","headword":"7808e4cc00674434","sources":[{"source":"kautian","id":"12064"}],"accents":[],"tags":["病疼","心情"]}
 {"key":"a2f7dee964187aa0","hanji":"痟狗症","tl":"siáu-káu-tsìng","headword":"a02d9f2e39919ca0","sources":[{"source":"kautian","id":"8720"}],"accents":[],"tags":["病疼"]}
 {"key":"a2f8867498ecc397","hanji":"草埔 há-khih","tl":"tsháu-poo há-khih","headword":"f903fb7a68905a55","sources":[{"source":"taigitv","id":"1041"}],"accents":[],"tags":["運動"]}
-{"key":"a2f972eac579bfa9","hanji":"教歹囡仔大細。","tl":"Kà pháinn gín-á tuā-sè.","headword":"040bd8fbaea5d057","sources":[{"source":"kautian","id":"29619"}],"accents":[],"tags":[]}
+{"key":"a2f972eac579bfa9","hanji":"教歹囡仔大細。","tl":"Kà pháinn gín-á tuā-sè.","headword":"040bd8fbaea5d057","sources":[{"source":"kautian","id":"29619"}],"accents":[],"tags":["俗語"]}
 {"key":"a2f9bd28bdee5fc5","hanji":"行船人","tl":"kiânn-tsûn-lâng","headword":"2872bfddb024fd99","sources":[{"source":"kautian","id":"14032"}],"accents":[],"tags":["人物"]}
 {"key":"a2fc85a4fac5dc44","hanji":"人選","tl":"lîn-suán","headword":"75525a60cb9b22fe","sources":[{"source":"kautian","id":"22572"}],"accents":[],"tags":[]}
 {"key":"a2fc9df59cc32f87","hanji":"大哥","tl":"tuā-ko","headword":"ce20934853073ed2","sources":[{"source":"kautian","id":"405"}],"accents":[],"tags":["親情"]}

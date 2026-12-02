@@ -79,7 +79,7 @@
 {"key":"927b62ef8e29b5c1","hanji":"埔鹽鄉","tl":"Poo-iâm-hiong","headword":"ba6767a3abcdb370","sources":[{"source":"kautian","id":"21029"}],"accents":[],"tags":["地號名"]}
 {"key":"927e507583f8af1f","hanji":"輕可","tl":"khin-khó","headword":"713373197905f46e","sources":[{"source":"kautian","id":"10870"}],"accents":[],"tags":["形容"]}
 {"key":"927fc89ab66b725c","hanji":"溪州","tl":"Khe-tsiu","headword":"8ab181d2c4e6cf05","sources":[{"source":"kautian","id":"21751"}],"accents":[],"tags":["地號名"]}
-{"key":"928139a382769f62","hanji":"枵鬼假細膩。","tl":"Iau-kuí ké sè-jī.","headword":"4fe0a45a9a876c06","sources":[{"source":"kautian","id":"27078"}],"accents":[],"tags":[]}
+{"key":"928139a382769f62","hanji":"枵鬼假細膩。","tl":"Iau-kuí ké sè-jī.","headword":"4fe0a45a9a876c06","sources":[{"source":"kautian","id":"27078"}],"accents":[],"tags":["俗語"]}
 {"key":"9281ce142995fb46","hanji":"赦免","tl":"sià-bián","headword":"d26d88722846cda2","sources":[{"source":"kautian","id":"7931"}],"accents":[],"tags":["社會"]}
 {"key":"9282357c0e2849ee","hanji":"隱形缺氧","tl":"ún-hîng khuat-ióng","headword":"a1dc269642ce38ab","sources":[{"source":"taigitv","id":"168"}],"accents":[],"tags":["病疼"]}
 {"key":"92830f955d9d026f","hanji":"脰","tl":"tāu","headword":"b9133e61afd84916","sources":[{"source":"kautian","id":"15850"}],"accents":[],"tags":[]}
@@ -158,7 +158,7 @@
 {"key":"92f2c4bb9a9a2011","hanji":"武塔","tl":"Bú-thah","headword":"7be7adde9604d6e3","sources":[{"source":"kautian","id":"20782"}],"accents":[],"tags":["地號名"]}
 {"key":"92f2e0d3d4fbd1f3","hanji":"公用","tl":"kong-iōng","headword":"056728582b68fd04","sources":[{"source":"kautian","id":"641"}],"accents":[],"tags":["形容"]}
 {"key":"92f650eee1f2c593","hanji":"字運","tl":"jī-ūn","headword":"f95ddffc12a01da0","sources":[{"source":"kautian","id":"2394"}],"accents":[],"tags":[]}
-{"key":"92f66eafba5f8f22","hanji":"揀啊揀，揀著一个賣龍眼。","tl":"Kíng--ah kíng, kíng-tio̍h tsi̍t ê bē lîng-gíng.","headword":"0248ce02c99bd95a","sources":[{"source":"kautian","id":"27132"}],"accents":[],"tags":[]}
+{"key":"92f66eafba5f8f22","hanji":"揀啊揀，揀著一个賣龍眼。","tl":"Kíng--ah kíng, kíng-tio̍h tsi̍t ê bē lîng-gíng.","headword":"0248ce02c99bd95a","sources":[{"source":"kautian","id":"27132"}],"accents":[],"tags":["俗語"]}
 {"key":"92f8d0077fbc2b3b","hanji":"ió-gà","tl":"ió-gà","headword":"1934ba4dad2e6d98","sources":[{"source":"taigitv","id":"1204"},{"source":"stti","id":"104573-1"}],"accents":[],"tags":["病疼","運動"]}
 {"key":"92f9834d345d20f0","hanji":"國語","tl":"kok-gú","headword":"ccafa32b864d3faf","sources":[{"source":"kautian","id":"7123"}],"accents":[],"tags":["讀冊"]}
 {"key":"92f9ccd4bc1ba35e","hanji":"爽","tl":"sóng","headword":"63ef7c530ab6d3aa","sources":[{"source":"kautian","id":"7568"}],"accents":[],"tags":[]}

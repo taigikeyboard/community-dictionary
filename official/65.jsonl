@@ -15,7 +15,7 @@
 {"key":"652326795750fd10","hanji":"姚","tl":"iâu","headword":"3534fd13c18456dc","sources":[{"source":"kautian","id":"15204"}],"accents":[],"tags":[]}
 {"key":"6524d82ac840c050","hanji":"年輪","tl":"nî-lûn","headword":"b64d61a88a630a7a","sources":[{"source":"kautian","id":"30035"}],"accents":[],"tags":["植物"]}
 {"key":"652561180dfdd1b3","hanji":"鱖魚","tl":"kè-hû","headword":"f7dd76dddb7ac7c0","sources":[{"source":"kautian","id":"13327"}],"accents":[],"tags":["食食","動物"]}
-{"key":"65260351e306b423","hanji":"食偌濟，做偌濟，註好好。","tl":"Tsia̍h guā-tsē, tsò guā-tsē, tsù-hó-hó.","headword":"966cb85c2d79b093","sources":[{"source":"kautian","id":"29749"}],"accents":[],"tags":[]}
+{"key":"65260351e306b423","hanji":"食偌濟，做偌濟，註好好。","tl":"Tsia̍h guā-tsē, tsò guā-tsē, tsù-hó-hó.","headword":"966cb85c2d79b093","sources":[{"source":"kautian","id":"29749"}],"accents":[],"tags":["俗語"]}
 {"key":"6528efaab05dcf2f","hanji":"掖種祭","tl":"Iā-tsíng-tsè","headword":"e1d5066a4d1cadab","sources":[{"source":"stti","id":"102327-1"}],"accents":[],"tags":[]}
 {"key":"65298dd1e8b9502a","hanji":"冤家","tl":"uan-ke","headword":"ff296cb498935f98","sources":[{"source":"kautian","id":"5747"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔"],"tags":["動作"]}
 {"key":"652b68c5418820aa","hanji":"食暗飯","tl":"tsia̍h-àm-pn̄g","headword":"d100c111a3da1e25","sources":[{"source":"kautian","id":"18702"}],"accents":[],"tags":[]}
@@ -36,8 +36,8 @@
 {"key":"654ac16ccd627837","hanji":"開放港口","tl":"khai-hòng káng-kháu","headword":"2a33a7f211a3208e","sources":[{"source":"stti","id":"101903-1"}],"accents":[],"tags":[]}
 {"key":"654c8eed0c0da93b","hanji":"議會","tl":"gī-huē","headword":"ce84549bfa19e1f7","sources":[{"source":"kautian","id":"13033"},{"source":"stti","id":"102628-1"}],"accents":[],"tags":["社會"]}
 {"key":"654d8cc12ede5c16","hanji":"體能","tl":"thé-lîng","headword":"856ab223da490bbf","sources":[{"source":"kautian","id":"23548"},{"source":"stti","id":"102670-1"}],"accents":[],"tags":["性地"]}
-{"key":"654e21839255b39f","hanji":"歹瓜厚子，歹人厚言語。","tl":"Pháinn kue kāu tsí, pháinn-lâng kāu giân-gí.","headword":"4d1096083169aa17","sources":[{"source":"kautian","id":"26955"}],"accents":[],"tags":[]}
-{"key":"65523f481bb2b867","hanji":"田螺含水過冬。","tl":"Tshân-lê kâm tsuí kuè tang.","headword":"a466bfbe7f64fcef","sources":[{"source":"kautian","id":"26980"}],"accents":[],"tags":[]}
+{"key":"654e21839255b39f","hanji":"歹瓜厚子，歹人厚言語。","tl":"Pháinn kue kāu tsí, pháinn-lâng kāu giân-gí.","headword":"4d1096083169aa17","sources":[{"source":"kautian","id":"26955"}],"accents":[],"tags":["俗語"]}
+{"key":"65523f481bb2b867","hanji":"田螺含水過冬。","tl":"Tshân-lê kâm tsuí kuè tang.","headword":"a466bfbe7f64fcef","sources":[{"source":"kautian","id":"26980"}],"accents":[],"tags":["俗語"]}
 {"key":"6552c770dde671bb","hanji":"規矩","tl":"kui-kú","headword":"b4ea4bb0655a262a","sources":[{"source":"kautian","id":"7869"}],"accents":[],"tags":[]}
 {"key":"655459f7034764b0","hanji":"土","tl":"thóo","headword":"182e1b06052a2204","sources":[{"source":"kautian","id":"184"}],"accents":[],"tags":["自然","性地"]}
 {"key":"6554a85565d32db2","hanji":"傳單","tl":"thuân-tuann","headword":"7bb0fd7525fdf4da","sources":[{"source":"kautian","id":"26531"}],"accents":[],"tags":["家私"]}
@@ -162,6 +162,6 @@
 {"key":"65f2f0b5214bedb2","hanji":"照樣","tl":"tsiàu-iūnn","headword":"cd279ac7dcabef66","sources":[{"source":"kautian","id":"25837"}],"accents":[],"tags":["形容"]}
 {"key":"65f4990a1f1bfb51","hanji":"水彩盒仔","tl":"tsuí-tshái a̍h-á","headword":"782687360c1f35ab","sources":[{"source":"stti","id":"103079-1"}],"accents":[],"tags":[]}
 {"key":"65f5db202164a6df","hanji":"桌屜","tl":"toh-thuah","headword":"2cdb9ac1b8e10161","sources":[{"source":"kautian","id":"6129"}],"accents":[],"tags":["家私"]}
-{"key":"65f7bc195c286603","hanji":"捾籃仔假燒金。","tl":"Kuānn nâ-á ké sio-kim.","headword":"f7bcd39d5868b6d0","sources":[{"source":"kautian","id":"29044"}],"accents":[],"tags":[]}
+{"key":"65f7bc195c286603","hanji":"捾籃仔假燒金。","tl":"Kuānn nâ-á ké sio-kim.","headword":"f7bcd39d5868b6d0","sources":[{"source":"kautian","id":"29044"}],"accents":[],"tags":["俗語"]}
 {"key":"65f807e865c025b7","hanji":"連鞭","tl":"liâm-pinn","headword":"e99103189b71db90","sources":[{"source":"kautian","id":"7995"}],"accents":[],"tags":[]}
 {"key":"65ff565c8ba731c2","hanji":"失電","tl":"sit-tiān","headword":"801a8ef21128930f","sources":[{"source":"kautian","id":"1799"}],"accents":[],"tags":[]}

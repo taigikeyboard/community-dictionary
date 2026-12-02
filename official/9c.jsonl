@@ -86,7 +86,7 @@
 {"key":"9c7adcc3907cd3b0","hanji":"英仙座","tl":"Ing-sian-tsō","headword":"6d1a162b5a0ced51","sources":[{"source":"stti","id":"103832-1"}],"accents":[],"tags":[]}
 {"key":"9c7b06a3d5b9a8a4","hanji":"火焰","tl":"hué-iām","headword":"35206b0dfe31e820","sources":[{"source":"kungge","id":"O5009"}],"accents":[],"tags":[]}
 {"key":"9c7bb52e0496b5be","hanji":"重重疊疊","tl":"tîng-tîng-tha̍h-tha̍h","headword":"2e4d5131cd0171fb","sources":[{"source":"kautian","id":"5525"}],"accents":[],"tags":["形容"]}
-{"key":"9c7c2025c6dba3c7","hanji":"膨風水雞刣無肉。","tl":"Phòng-hong tsuí-ke thâi bô bah.","headword":"4de00ffb472fe5bf","sources":[{"source":"kautian","id":"27199"}],"accents":[],"tags":[]}
+{"key":"9c7c2025c6dba3c7","hanji":"膨風水雞刣無肉。","tl":"Phòng-hong tsuí-ke thâi bô bah.","headword":"4de00ffb472fe5bf","sources":[{"source":"kautian","id":"27199"}],"accents":[],"tags":["俗語"]}
 {"key":"9c7ea85360ba78a4","hanji":"齒戳仔","tl":"khí-thok-á","headword":"60592330ee97c261","sources":[{"source":"kautian","id":"11589"}],"accents":["鹿港偏泉腔","臺北偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["家私"]}
 {"key":"9c811d646e85f8f9","hanji":"山坪","tl":"suann-phiânn","headword":"64dabe63140688b2","sources":[{"source":"kautian","id":"348"}],"accents":[],"tags":["自然"]}
 {"key":"9c83165229f342e2","hanji":"英商","tl":"Ing-siong","headword":"1301a86bd527b6b7","sources":[{"source":"kautian","id":"24262"}],"accents":[],"tags":[]}
@@ -139,7 +139,7 @@
 {"key":"9cd738583a7cace4","hanji":"好球區","tl":"hó-kiû-khu","headword":"8874befd742f31f9","sources":[{"source":"taigitv","id":"2160"}],"accents":[],"tags":["運動"]}
 {"key":"9cd7c5ed48707669","hanji":"戛火","tl":"khiat-hué","headword":"4da512d64597a357","sources":[{"source":"kautian","id":"7238"}],"accents":[],"tags":["動作"]}
 {"key":"9cd9785099bae3ea","hanji":"立業","tl":"li̍p-gia̍p","headword":"f5c14d2833579750","sources":[{"source":"kautian","id":"30061"}],"accents":[],"tags":[]}
-{"key":"9cd9a7977df792ea","hanji":"人兩跤，錢四跤。","tl":"Lâng nn̄g kha, tsînn sì kha.","headword":"ef52140cab6c7adc","sources":[{"source":"kautian","id":"26889"}],"accents":[],"tags":[]}
+{"key":"9cd9a7977df792ea","hanji":"人兩跤，錢四跤。","tl":"Lâng nn̄g kha, tsînn sì kha.","headword":"ef52140cab6c7adc","sources":[{"source":"kautian","id":"26889"}],"accents":[],"tags":["俗語"]}
 {"key":"9cdaec59eed380e9","hanji":"電火布","tl":"tiān-hué-pòo","headword":"a5b7a2601ff52456","sources":[{"source":"kautian","id":"10298"},{"source":"stti","id":"104448-1"}],"accents":[],"tags":["家私"]}
 {"key":"9cdb9319ee19a950","hanji":"粿仔","tl":"kér-á","headword":"215bb47553548d28","sources":[{"source":"kautian","id":"10699"}],"accents":["鹿港偏泉腔"],"tags":["食食"]}
 {"key":"9cdd16933efb134c","hanji":"歁頭歁面","tl":"khám-thâu-khám-bīn","headword":"23128cddf8153c1d","sources":[{"source":"kautian","id":"9678"}],"accents":[],"tags":["性地"]}

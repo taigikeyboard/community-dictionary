@@ -4,7 +4,7 @@
 {"key":"f3012be9593083c5","hanji":"物食","tl":"mi̍h-tsia̍h","headword":"3922279d98d5cc17","sources":[{"source":"kautian","id":"4351"}],"accents":[],"tags":["食食"]}
 {"key":"f3030b3cd32ed293","hanji":"鏨頭","tl":"tsām-thâu","headword":"c4baf57ae1bf0ee4","sources":[{"source":"kautian","id":"12922"}],"accents":[],"tags":[]}
 {"key":"f305968823bbf04c","hanji":"拜公媽","tl":"pài kong-má","headword":"2ce6cf08adb65e0b","sources":[{"source":"kautian","id":"4910"}],"accents":[],"tags":[]}
-{"key":"f3068ec2a554007e","hanji":"船過水無痕。","tl":"Tsûn kuè tsuí bô hûn.","headword":"84503ca9b322ef24","sources":[{"source":"kautian","id":"27121"}],"accents":[],"tags":[]}
+{"key":"f3068ec2a554007e","hanji":"船過水無痕。","tl":"Tsûn kuè tsuí bô hûn.","headword":"84503ca9b322ef24","sources":[{"source":"kautian","id":"27121"}],"accents":[],"tags":["俗語"]}
 {"key":"f307d1a17827cb1a","hanji":"票源","tl":"phiò-guân","headword":"41676992dbc37011","sources":[{"source":"kautian","id":"29641"}],"accents":[],"tags":["社會"]}
 {"key":"f308a8aa7b182f1e","hanji":"鹹鰱魚","tl":"kiâm-liân-hî","headword":"3a4a190bf29d540b","sources":[{"source":"kautian","id":"13083"}],"accents":[],"tags":["食食","動物"]}
 {"key":"f30dfdc589f87ff4","hanji":"上","tl":"tshiōnn","headword":"d3a59ca65945cc17","sources":[{"source":"kautian","id":"165"}],"accents":["臺南混合腔"],"tags":["動作"]}
@@ -29,7 +29,7 @@
 {"key":"f32ea0473a86a85e","hanji":"全壘打","tl":"tsuân-luí-tánn","headword":"4e098bb2f97c537c","sources":[{"source":"kautian","id":"26844"},{"source":"taigitv","id":"1576"},{"source":"stti","id":"103281-1"}],"accents":[],"tags":["運動"]}
 {"key":"f32ec31bf16b6490","hanji":"過日","tl":"kuè-ji̍t","headword":"62d23fe1c89b76ad","sources":[{"source":"kautian","id":"10161"}],"accents":[],"tags":[]}
 {"key":"f32fc7d2ae358445","hanji":"黨員","tl":"tóng-guân","headword":"ed57259c6d368387","sources":[{"source":"kautian","id":"24967"}],"accents":[],"tags":[]}
-{"key":"f3331265991eab68","hanji":"猴也會跋落樹跤。","tl":"Kâu iā ē pua̍h-lo̍h tshiū-kha.","headword":"eb642bf101044b96","sources":[{"source":"kautian","id":"27146"}],"accents":[],"tags":[]}
+{"key":"f3331265991eab68","hanji":"猴也會跋落樹跤。","tl":"Kâu iā ē pua̍h-lo̍h tshiū-kha.","headword":"eb642bf101044b96","sources":[{"source":"kautian","id":"27146"}],"accents":[],"tags":["俗語"]}
 {"key":"f333623392dda911","hanji":"酸甘甜","tl":"sng-kam-tinn","headword":"d0b6b90f5f4d53fe","sources":[{"source":"kautian","id":"10873"}],"accents":[],"tags":["形容"]}
 {"key":"f335473b1359088a","hanji":"肇事逃逸","tl":"tiāu-sū tô-i̍k","headword":"b0ef39bcf64aeb8d","sources":[{"source":"taigitv","id":"152"}],"accents":[],"tags":["交通","社會"]}
 {"key":"f33598317628ea0c","hanji":"開始","tl":"khai-sí","headword":"f35511b9a1f8224c","sources":[{"source":"kautian","id":"22105"}],"accents":[],"tags":[]}

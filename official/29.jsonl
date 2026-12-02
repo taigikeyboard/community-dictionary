@@ -66,7 +66,7 @@
 {"key":"295a0b11bdfc88b5","hanji":"綜合","tl":"tsong-ha̍p","headword":"fc6ae13c9fb9c5ba","sources":[{"source":"kautian","id":"10705"}],"accents":[],"tags":["動作"]}
 {"key":"295a69e54496a2e9","hanji":"關卡","tl":"kuan-khah","headword":"2fc6d20583fb6654","sources":[{"source":"kautian","id":"23678"}],"accents":[],"tags":[]}
 {"key":"295a83770b0c8f1b","hanji":"網際網路","tl":"bāng-tsè-bāng-lōo","headword":"1f0d550cdda4a11c","sources":[{"source":"kautian","id":"22289"},{"source":"stti","id":"102227-1"}],"accents":[],"tags":["科技"]}
-{"key":"295b842febfba2d6","hanji":"狗無嫌主人散。","tl":"Káu bô hiâm tsú-lâng sàn.","headword":"850bb6584e31a28e","sources":[{"source":"kautian","id":"27036"}],"accents":[],"tags":[]}
+{"key":"295b842febfba2d6","hanji":"狗無嫌主人散。","tl":"Káu bô hiâm tsú-lâng sàn.","headword":"850bb6584e31a28e","sources":[{"source":"kautian","id":"27036"}],"accents":[],"tags":["俗語"]}
 {"key":"295bab03c38da779","hanji":"抐話頭","tl":"lā-uē-thâu","headword":"1499c5360fd9e745","sources":[{"source":"kautian","id":"19455"}],"accents":[],"tags":[]}
 {"key":"295bd2dbc9293e60","hanji":"喇","tl":"lá","headword":"721d27133f8145e4","sources":[{"source":"kautian","id":"15941"}],"accents":[],"tags":[]}
 {"key":"295c665e4fdb83d9","hanji":"市區","tl":"tshī-khu","headword":"cae462b85c7fb0ea","sources":[{"source":"kautian","id":"23056"}],"accents":[],"tags":["厝宅","自然"]}
@@ -75,7 +75,7 @@
 {"key":"2961a5c89a2aac08","hanji":"生疏","tl":"tshenn-soo","headword":"3549eedaee066475","sources":[{"source":"kautian","id":"1945"}],"accents":[],"tags":[]}
 {"key":"29620577f593f442","hanji":"飯匙骨","tl":"pn̄g-sî-kut","headword":"4be7a60e15f0f011","sources":[{"source":"kautian","id":"9257"}],"accents":[],"tags":["身軀"]}
 {"key":"2962e641be31d611","hanji":"香茅","tl":"hiunn-mâu","headword":"2583edc2183726c1","sources":[{"source":"taigitv","id":"917"}],"accents":[],"tags":["食食","植物"]}
-{"key":"29630d7e096b69b1","hanji":"少年若無一擺戇，路邊哪有有應公。","tl":"Siàu-liân nā bô tsi̍t pái gōng, lōo-pinn ná ū Iú-ìng-kong.","headword":"ed0417680894b77a","sources":[{"source":"kautian","id":"26948"}],"accents":[],"tags":[]}
+{"key":"29630d7e096b69b1","hanji":"少年若無一擺戇，路邊哪有有應公。","tl":"Siàu-liân nā bô tsi̍t pái gōng, lōo-pinn ná ū Iú-ìng-kong.","headword":"ed0417680894b77a","sources":[{"source":"kautian","id":"26948"}],"accents":[],"tags":["俗語"]}
 {"key":"2963290d1bd73c41","hanji":"鯰","tl":"liâm","headword":"0e72959edb3ea831","sources":[{"source":"kautian","id":"17369"}],"accents":[],"tags":[]}
 {"key":"296431e8533fbc3c","hanji":"權","tl":"kuân","headword":"22d47ac5831c32dc","sources":[{"source":"kautian","id":"13196"}],"accents":[],"tags":[]}
 {"key":"29654dc9f0b55056","hanji":"總字劃數","tl":"tsóng jī-ue̍h-sòo","headword":"96c57dfaa6868a32","sources":[{"source":"stti","id":"102523-1"}],"accents":[],"tags":[]}
@@ -126,7 +126,7 @@
 {"key":"29b90b88022a1b14","hanji":"筆架","tl":"pit-kè","headword":"d8da2f65de7961f3","sources":[{"source":"kungge","id":"O1159"}],"accents":[],"tags":[]}
 {"key":"29babdbef3dc90f0","hanji":"陣營","tl":"tīn-iânn","headword":"2889c447b5781359","sources":[{"source":"kautian","id":"23622"}],"accents":[],"tags":["社會"]}
 {"key":"29baf30b5c2d49ad","hanji":"馬桶","tl":"bé-tháng","headword":"326e9c1c22cf21e5","sources":[{"source":"kautian","id":"25725"}],"accents":[],"tags":["家私"]}
-{"key":"29bb10d0da431c2e","hanji":"三代粒積，一代窮空。","tl":"Sann tāi lia̍p-tsik, tsi̍t tāi khîng-khong.","headword":"7bfba8089c69eb3d","sources":[{"source":"kautian","id":"26909"}],"accents":[],"tags":[]}
+{"key":"29bb10d0da431c2e","hanji":"三代粒積，一代窮空。","tl":"Sann tāi lia̍p-tsik, tsi̍t tāi khîng-khong.","headword":"7bfba8089c69eb3d","sources":[{"source":"kautian","id":"26909"}],"accents":[],"tags":["俗語"]}
 {"key":"29bba1dd8a8411e8","hanji":"戮空","tl":"lak-khang","headword":"9cc0b3407e7e3468","sources":[{"source":"kautian","id":"11069"}],"accents":[],"tags":["動作"]}
 {"key":"29bc38adc049a7ed","hanji":"初一","tl":"tshue-it","headword":"2fc94fb8558f2306","sources":[{"source":"kautian","id":"3610"}],"accents":[],"tags":["時間"]}
 {"key":"29be132ea83055da","hanji":"篤","tl":"tauh","headword":"e58ccee31b450d3a","sources":[{"source":"kautian","id":"16957"}],"accents":[],"tags":[]}
@@ -174,4 +174,4 @@
 {"key":"29f8ae3a7a9288c2","hanji":"有時有陣","tl":"ū-sî-ū-tsūn","headword":"8e05dfd84e6753e1","sources":[{"source":"kautian","id":"2508"}],"accents":[],"tags":["時間"]}
 {"key":"29f9f6ba2f310c9f","hanji":"斧足","tl":"hú-tsiok","headword":"ecd5533ecb5eac82","sources":[{"source":"stti","id":"103604-1"}],"accents":[],"tags":[]}
 {"key":"29fda9a818df1012","hanji":"大厝護龍","tl":"tuā-tshù hōo-lîng","headword":"390ca2fb020c3c65","sources":[{"source":"kautian","id":"29250"}],"accents":[],"tags":[]}
-{"key":"29ff735a3b185a8a","hanji":"會曉偷食，袂曉拭喙。","tl":"Ē-hiáu thau tsia̍h, bē-hiáu tshit tshuì.","headword":"7165ad5d484bc1fb","sources":[{"source":"kautian","id":"27167"}],"accents":[],"tags":[]}
+{"key":"29ff735a3b185a8a","hanji":"會曉偷食，袂曉拭喙。","tl":"Ē-hiáu thau tsia̍h, bē-hiáu tshit tshuì.","headword":"7165ad5d484bc1fb","sources":[{"source":"kautian","id":"27167"}],"accents":[],"tags":["俗語"]}

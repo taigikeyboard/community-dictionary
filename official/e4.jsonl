@@ -100,7 +100,7 @@
 {"key":"e4983eea8cfd4878","hanji":"總統","tl":"tsóng-thóng","headword":"7ab978e52b96d24f","sources":[{"source":"kautian","id":"12272"}],"accents":[],"tags":["頭路"]}
 {"key":"e498ba35757d5760","hanji":"上崎","tl":"tsiūnn-kiā","headword":"635baa8fee9013eb","sources":[{"source":"kautian","id":"427"}],"accents":[],"tags":["自然"]}
 {"key":"e4995b9f36ff64a0","hanji":"對抗","tl":"tuì-khòng","headword":"d339033a22de89f8","sources":[{"source":"kautian","id":"10460"}],"accents":[],"tags":["動作"]}
-{"key":"e49b6adca7cc64f9","hanji":"俗物食破家。","tl":"Sio̍k-mi̍h tsia̍h phuà ke.","headword":"e9fc6c9b8a8a6588","sources":[{"source":"kautian","id":"27044"}],"accents":[],"tags":[]}
+{"key":"e49b6adca7cc64f9","hanji":"俗物食破家。","tl":"Sio̍k-mi̍h tsia̍h phuà ke.","headword":"e9fc6c9b8a8a6588","sources":[{"source":"kautian","id":"27044"}],"accents":[],"tags":["俗語"]}
 {"key":"e49b7512aebd73b1","hanji":"老實話","tl":"láu-si̍t-uē","headword":"6d7013789442d5df","sources":[{"source":"kautian","id":"18276"}],"accents":[],"tags":["讀冊"]}
 {"key":"e49dfd29a28dcba3","hanji":"花燈","tl":"hue-ting","headword":"974c05bec307c88b","sources":[{"source":"kautian","id":"26807"}],"accents":[],"tags":["𨑨迌"]}
 {"key":"e49ea0226771ecf3","hanji":"清朝時期","tl":"Tshing-tiâu Sî-kî","headword":"b6662f4e34c29613","sources":[{"source":"stti","id":"101639-1"}],"accents":[],"tags":[]}
@@ -150,7 +150,7 @@
 {"key":"e4e0f12a6f952c5b","hanji":"細粒mòo-tah","tl":"sè lia̍p mòo-tah","headword":"b2649bb6cf10a721","sources":[{"source":"stti","id":"100141-1"}],"accents":[],"tags":[]}
 {"key":"e4e182eb34304b8c","hanji":"彈性疲乏","tl":"tân-sìng phî-hua̍t","headword":"14a94fa56341bf67","sources":[{"source":"stti","id":"102318-1"}],"accents":[],"tags":[]}
 {"key":"e4e1e292fb8d7f62","hanji":"半空中","tl":"puànn-khong-tiong","headword":"85260f19a2b6033c","sources":[{"source":"kautian","id":"1488"}],"accents":[],"tags":[]}
-{"key":"e4e2bf267e6f571f","hanji":"夯石頭硩心肝。","tl":"Giâ tsio̍h-thâu teh sim-kuann.","headword":"bcd189c330e2e782","sources":[{"source":"kautian","id":"29752"}],"accents":[],"tags":[]}
+{"key":"e4e2bf267e6f571f","hanji":"夯石頭硩心肝。","tl":"Giâ tsio̍h-thâu teh sim-kuann.","headword":"bcd189c330e2e782","sources":[{"source":"kautian","id":"29752"}],"accents":[],"tags":["俗語"]}
 {"key":"e4e458104e10c978","hanji":"水油","tl":"tsuí-iû","headword":"c91bb3947d9aadfd","sources":[{"source":"kungge","id":"A3011"}],"accents":[],"tags":[]}
 {"key":"e4e7afa3e0f621dc","hanji":"大頭拇","tl":"tuā-thâu-bú","headword":"fe407071494f725d","sources":[{"source":"kautian","id":"536"}],"accents":["新竹偏泉腔"],"tags":["身軀"]}
 {"key":"e4e83e589004c9a0","hanji":"文件","tl":"bûn-kiānn","headword":"c8e45ccdc9e6f8b8","sources":[{"source":"kautian","id":"888"}],"accents":[],"tags":["讀冊","科技"]}

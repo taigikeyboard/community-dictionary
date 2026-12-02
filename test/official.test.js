@@ -146,6 +146,13 @@ test('mergeReadings: one line per key, sources united, accents per 詞目, prior
   assert.deepEqual(readings.map((r) => r.key), [...readings.map((r) => r.key)].sort());
 });
 
+test('kautianReadings: 附錄 俗諺 (首字N畫) are 俗語, 百家姓 (bare stroke counts) get no tag', () => {
+  const { readings } = kautianReadings(sheets({
+    詞目: [['26851', '附錄', '一丈差九尺。', 'Tsi̍t tn̄g tsha káu tshioh.', '全部,首字一畫'], ['21926', '附錄', '倪', 'Gê', '全部,十畫']],
+  }));
+  assert.deepEqual(readings.map((r) => [r.hanji, r.tags]), [['一丈差九尺。', ['俗語']], ['倪', []]]);
+});
+
 test('mergeReadings: another 詞目’s 語音差異 reading keeps its accents apart', async () => {
   // 毛 811 (mn̂g) is read moo in 宜蘭 and 臺南; 毛 moo is also 詞目 14664's own reading
   const { readings: kautian } = kautianReadings(sheets({

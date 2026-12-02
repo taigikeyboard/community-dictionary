@@ -7,7 +7,7 @@
 {"key":"9108248c7ae4f3a3","hanji":"孫","tl":"sun","headword":"1791d4dc83aa0eaa","sources":[{"source":"kautian","id":"5875"}],"accents":["鹿港偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["親情"]}
 {"key":"910b8040fb7bb1df","hanji":"骱","tl":"kái","headword":"22809a63232c546a","sources":[{"source":"kautian","id":"16658"}],"accents":[],"tags":[]}
 {"key":"910bf60ebfeadf48","hanji":"沉底","tl":"tiâm-té","headword":"abda7f4882d61bdb","sources":[{"source":"stti","id":"100876-1"}],"accents":[],"tags":[]}
-{"key":"910c3694728167c9","hanji":"忍氣求財，激氣相刣。","tl":"Lún-khì kiû tsâi, kik-khì sio-thâi.","headword":"2f09edd1b7021a46","sources":[{"source":"kautian","id":"27024"}],"accents":[],"tags":[]}
+{"key":"910c3694728167c9","hanji":"忍氣求財，激氣相刣。","tl":"Lún-khì kiû tsâi, kik-khì sio-thâi.","headword":"2f09edd1b7021a46","sources":[{"source":"kautian","id":"27024"}],"accents":[],"tags":["俗語"]}
 {"key":"910c9f64ab7ff65f","hanji":"忠義","tl":"Tiong-gī","headword":"288d51770045fa25","sources":[{"source":"kautian","id":"21288"}],"accents":[],"tags":["地號名"]}
 {"key":"910da2a4e81baeea","hanji":"甜粿","tl":"tinn-ké","headword":"b605192aac954782","sources":[{"source":"kautian","id":"7676"}],"accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["食食"]}
 {"key":"910ec15d6a18dda9","hanji":"研槽","tl":"nguí-tsô","headword":"9b136f245c59b285","sources":[{"source":"kautian","id":"5353"}],"accents":["鹿港偏泉腔"],"tags":["病疼"]}
@@ -142,7 +142,7 @@
 {"key":"91e715dc793ff254","hanji":"有關","tl":"iú-kuan","headword":"7a46c694185b35cb","sources":[{"source":"kautian","id":"22199"}],"accents":[],"tags":["形容"]}
 {"key":"91e78dedd0259aab","hanji":"榔","tl":"nn̂g","headword":"da1e35736c918542","sources":[{"source":"kautian","id":"16286"}],"accents":[],"tags":[]}
 {"key":"91e7dafee5b8931f","hanji":"竹仔枝","tl":"tik-á-ki","headword":"a4f26584d348ee95","sources":[{"source":"kautian","id":"2635"}],"accents":[],"tags":["植物"]}
-{"key":"91ea0683b814ff06","hanji":"缺喙的食米粉──看現現。","tl":"Khih-tshuì--ê tsia̍h bí-hún──khuànn-hiān-hiān.","headword":"b965ee0bd4ce497d","sources":[{"source":"kautian","id":"27092"}],"accents":[],"tags":[]}
+{"key":"91ea0683b814ff06","hanji":"缺喙的食米粉──看現現。","tl":"Khih-tshuì--ê tsia̍h bí-hún──khuànn-hiān-hiān.","headword":"b965ee0bd4ce497d","sources":[{"source":"kautian","id":"27092"}],"accents":[],"tags":["俗語"]}
 {"key":"91edd275327bd217","hanji":"做粿無包餡。","tl":"Tsò kué bô pau-ānn.","headword":"962bc97861f29570","sources":[{"source":"kautian","id":"27929"}],"accents":[],"tags":[]}
 {"key":"91efd8753c959ff5","hanji":"木匠師","tl":"ba̍k-tshiūnn-sai","headword":"c431bcdd7ee1d439","sources":[{"source":"kautian","id":"27365"}],"accents":["三峽偏泉腔"],"tags":[]}
 {"key":"91f32c87e798de59","hanji":"家園","tl":"ka-hn̂g","headword":"e8790e7500e6d868","sources":[{"source":"kautian","id":"25689"}],"accents":[],"tags":["厝宅"]}
