@@ -594,7 +594,8 @@ on kautian.ods captured 2026-11-26).
 **Snapshot, not entries.** Official readings live in `official/<hh>.jsonl` (256 shards by the first
 two hex characters of the row key; ≈156 lines, ≤ 30 KB each, 6.4 MB total), sorted by key, one
 line per reading: `{ key, hanji, tl, headword, sources: [{ source, id }], accents }`, plus
-`otherAccents` when another 詞目's accents share the spelling (Import rules) — the upstream
+`otherAccents` when another 詞目's accents share the spelling (Import rules), `variant` for a
+俗唸作 / 合音唸作 reading and `main: true` on the first reading of a 詞目 cell (教典's 主音讀) — the upstream
 ID lets CI recompute the headword, a reviewer trace a line, and the card link to the 教典 entry. Not
 under `entries/`: no contributor, no editing (BY-ND), D10's duplicate rules untouched.
 `official/README.md`: every source, licence, URL, and the changes the importer makes (markers
@@ -904,7 +905,7 @@ Maintainer choices (2026-12-02, all the recommended options):
 - Loaded on the word page only: compile writes `dist/examples/<hh>.json` (hh = headword's first two
   hex digits, `{headword: [[hanji, tl], …]}`); the word page fetches the files of the headwords it
   shows before drawing the cards (no layout shift), and lists every official example in the 例句
-  row of the first reading 教典 credits (community readings come first on a card), after the
+  row of the first reading 教典 credits (the 詞目's `main` reading leads a card, then community readings), after the
   community's. No cap (community's 5 is a form limit); the official example limit is 1,000
   characters (the longest 教典 Tâi-lô is 451).
 
@@ -1269,7 +1270,8 @@ Maintainer choices (2026-12-02):
   maintainer's Mac, no schedule (maintainer 2026-12-02: 「1就夠了，不需要很即時上傳」); until then they
   show no button.
 - **Site**: `compile.js` marks a row `audio: true` when its key is in the manifest (`withAudio`;
-  official.json's packed row gains a trailing `"1"`); a speaker-icon button sits right
+  official.json's packed row gains a trailing `"1"`; a 詞目's `main` reading adds one more `"1"`
+  after it, 2026-12-03, ≈1% of official.json gzip); a speaker-icon button sits right
   after the reading's Tâi-lô (maintainer 2026-12-02), with no UI text in any language (its
   `aria-label` is the Tâi-lô it plays). The key is hashed when the card is drawn, so a tap calls `play()` on
   `https://audio.taigikeyboard.tw/<audioKey>.mp3` inside its gesture (iOS); one shared `Audio`.
@@ -1455,3 +1457,14 @@ Existing files are not changed. 646 Hanji still have readings on separate cards:
 official headwords besides the new one and stay as they are. 203 rows are Japanese loanwords written in kana (アルミ a-lú-mih), kept as written.
 `entries/taigikeyboard/` no longer means iTaigi only: each file credits iTaigi names or a display name.
 The homepage newest words leave out the `taigikeyboard` account (iTaigi and imported lists; maintainer 2026-12-03), so the list stays the 11 contributors' words instead of 100 of 實齋's; search ranking (`scripts/compile.js` community-first tier) still counts these readings as community ones.
+
+## 教典's main reading leads a card (2026-12-03)
+
+Maintainer 2026-12-03: 「for 字卡，如果有一字多音的狀況，則教典主條目的通用腔放第一個，只有影響排序，不影響內容」.
+The main reading is the first 羅馬字 of the 教典 詞目 sheet's cell (`ke` of `ke/kue`), chosen over the
+reading 語音差異 marks 高雄混合腔 (403 headwords differ, e.g. 手錶仔 tshiú-pió-á vs tshiú-piór-á).
+`import-official.js` writes `main: true` on that line (28,356 lines); `headwordGroups` (site/logic.js)
+puts it first on the card, every other reading keeps `search.json`'s order. A key two 詞目 share goes
+to the lower 詞目id (Import rules), so a higher 詞目 whose first reading lost its key (吳, 鐘, 郭, … 9
+headwords) has no `main` line and keeps the old order. Only cards: 加一个讀音 / 腔口差 lists still use
+`search.json`'s order.

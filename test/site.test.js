@@ -236,6 +236,18 @@ test('headwordGroups: a picked reading brings its headword’s other readings, p
   assert.equal(joinTarget({ ...rows[1], official: { sources: [], accents: [] } }), 'official/b2');
 });
 
+test('headwordGroups: the 教典 詞目\'s own reading leads its card, the rest keep their order', () => {
+  const official = (main) => ({ sources: [{ source: 'kautian', id: '12657' }], accents: [], tags: [], ...(main && { main }) });
+  const rows = [
+    { key: 'kere', hanji: '雞', tl: 'kere', headword: 'h', official: official(false), attestations: [{ contributor: 'octocat' }] },
+    { key: 'kue', hanji: '雞', tl: 'kue', headword: 'h', official: official(false), attestations: [] },
+    { key: 'ke', hanji: '雞', tl: 'ke', headword: 'h', official: official(true), attestations: [] },
+  ];
+  assert.deepEqual(headwordGroups([rows[1]], rows)[0].map((r) => r.key), ['ke', 'kere', 'kue']);
+  // the rows themselves are left in search.json's order
+  assert.deepEqual(rows.map((r) => r.key), ['kere', 'kue', 'ke']);
+});
+
 test('headwordGroups: a reading another word’s 語音差異 shares shows on that word’s card, after its own readings', () => {
   const official = (accents, otherAccents) => ({ sources: [{ source: 'kautian', id: '14664' }], accents, ...(otherAccents && { otherAccents }) });
   const others = [{ headword: 'h811', source: 'kautian', id: '811', accents: ['宜蘭偏漳腔'] }, { headword: 'nocard', source: 'kautian', id: '5953', accents: ['臺北偏泉腔'] }];

@@ -70,15 +70,15 @@ export function orderReference(rows) {
 
 // Community rows plus the official readings (official/*.jsonl): a reading lends a row of its key
 // its spelling, its headword (it outranks every attestation's) and `official` { sources, accents,
-// tags, variant? }; a reading no one attests becomes a row of its own with no attestations.
+// tags, variant?, main? }; a reading no one attests becomes a row of its own with no attestations.
 // `otherAccents` entries carry their headword (withOtherHeadwords), so the site can put them on that word's card.
 // A row whose contributed spelling differs (case, spaces) keeps it in `spelled`, so 修改 starts from
 // the entry as written (site/mine-page.js).
 export function withOfficial(rows, readings) {
   const merged = rows.map((row) => ({ ...row }));
   const index = new Map(merged.map((row) => [row.key, row]));
-  for (const { key, hanji, tl, headword, sources, accents, tags, otherAccents, variant } of readings) {
-    const official = { sources, accents, tags, ...(otherAccents && { otherAccents }), ...(variant && { variant }) };
+  for (const { key, hanji, tl, headword, sources, accents, tags, otherAccents, variant, main } of readings) {
+    const official = { sources, accents, tags, ...(otherAccents && { otherAccents }), ...(variant && { variant }), ...(main && { main }) };
     const row = index.get(key);
     if (!row) {
       merged.push({ key, hanji, tl, headword, official, attestations: [] });

@@ -24,7 +24,8 @@ blob SHAs in `sources.json`).
   characters: `{ key, hanji, tl, headword, sources: [{ source, id }], accents, tags }`, then
   `otherAccents: [{ source, id, accents }]` when another 教典 詞目's 語音差異 gives the same spelling
   (its accents belong to that 詞目, not to `headword`), then `variant` (`俗唸作` or `合音唸作`) when
-  教典 lists the reading so under its own 詞目. `key` is the
+  教典 lists the reading so under its own 詞目, then `main: true` when it is its 詞目's own reading
+  (the first 羅馬字 of the 詞目 sheet's cell, 教典's 主音讀), which word cards put first. `key` is the
   entry key of the Hanji and Tâi-lô (as for `entries/`); `id` is the source's own: 教典's 詞目id,
   台語新詞's word id, 學科術語's 序號 plus the word's place in its row (`100083-2`), 工藝詞庫's
   entriesBaseId (`A1001`); `headword` = the

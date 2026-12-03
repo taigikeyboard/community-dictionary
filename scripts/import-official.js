@@ -103,7 +103,8 @@ const KAUTIAN_HEADERS = {
 
 // 教典 sheets → candidate readings { source, id, hanji, tl, accents, tags }; every reading of a 詞目
 // takes the site tags of the 詞目's 分類 (scripts/official-tags.js). 詞目, 又唸作, 俗唸作 and 合音唸作
-// cells may list readings split by "/"; a 語音差異 accent cell lists them split by commas. A Hanji
+// cells may list readings split by "/"; the first of a 詞目 cell's readings has `main`. A 語音差異
+// accent cell lists them split by commas. A Hanji
 // cell listing forms split by 、 keeps its first. `sheet` ranks a reading's claim on a key several
 // 詞目id share: 詞目 before 又唸作 before 俗唸作 / 合音唸作 before 語音差異. A 詞彙比較 row (the
 // word one accent uses for a Mandarin word, maintainer 2026-12-02) has no 詞目id: it takes the one 詞目 whose Hanji it shares, or none (id '',
@@ -122,7 +123,8 @@ export function kautianReadings(sheets) {
     if (OTHER_WORD_RE.test(reading.tl)) dropped.push({ ...reading, reason: `${KAUTIAN_SHEETS[sheet]}: names another word` });
     else readings.push(reading);
   };
-  for (const [id, , hanji = '', tl = ''] of headwords) for (const part of tl.split('/')) add(HEADWORD_SHEET, id, hanji, part);
+  // the first of a 詞目 cell's readings is its 主音讀 (ke/kue, tsi̍t-ke-hué-á/tsi̍t-ke-hé-á)
+  for (const [id, , hanji = '', tl = ''] of headwords) tl.split('/').forEach((part, i) => add(HEADWORD_SHEET, id, hanji, part, [], i === 0 ? { main: true } : {}));
   // a 詞目's other readings: 又唸作, 俗唸作, 合音唸作
   for (const name of ['又唸作', ...OFFICIAL_VARIANTS]) {
     const [, ...rows] = sheets[name];
@@ -312,7 +314,7 @@ async function mergeGroups(candidates, keys) {
     // a 俗唸作 / 合音唸作 reading of the line's own 詞目, unless it is the 詞目's own reading too
     const variant = best.sheet === HEADWORD_SHEET ? undefined : OFFICIAL_VARIANTS.find((name) => group.some((c) => sameWord(c, best) && c.sheet === KAUTIAN_SHEETS.indexOf(name)));
     const reading = { key, hanji: best.hanji, tl: best.tl, headword: await officialHeadword(best.source, best.id), sources, accents: accentsOf(best), tags };
-    return { ...reading, ...(otherAccents.length > 0 && { otherAccents }), ...(variant && { variant }) };
+    return { ...reading, ...(otherAccents.length > 0 && { otherAccents }), ...(variant && { variant }), ...(best.main && { main: true }) };
   }));
 }
 

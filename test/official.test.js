@@ -269,7 +269,7 @@ test('checkShard: wrong shard, order, forged headword, unknown source, foreign a
   assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'kautian', id: 'javascript:x' }] })}\n`)).errors, [`${at}: sources: each must be { source, id } with an id of its source's shape`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, sources: [{ source: 'stti', id: '1-1' }, { source: 'kautian', id: '49' }] })}\n`)).errors, [`${at}: sources: distinct, in the order kautian, taigitv, stti, kungge`]);
   assert.deepEqual((await checkShard(own, `${line({ headword, accents: ['臺北偏泉腔', '鹿港偏泉腔'] })}\n`)).errors, [`${at}: accents: distinct, in the dictionary's order`]);
-  assert.deepEqual((await checkShard(own, `${JSON.stringify({ hanji: '八', key })}\n`)).errors, [`${at}: line: fields must be key, hanji, tl, headword, sources, accents, tags in that order (then otherAccents, variant when present)`]);
+  assert.deepEqual((await checkShard(own, `${JSON.stringify({ hanji: '八', key })}\n`)).errors, [`${at}: line: fields must be key, hanji, tl, headword, sources, accents, tags in that order (then otherAccents, variant, main when present)`]);
   assert.deepEqual((await checkShard(own, `${line({ headword }).replace('{', '{ ')}\n`)).errors, [`${at}: line: not in canonical form`]);
   assert.match((await checkShard(own, `${line({ headword, accents: ['其他'] })}\n`)).errors[0], /accents: only/);
   assert.deepEqual((await checkShard(own, `${line({ headword, tl: 'peh' })}\n`)).errors, [`${at}: key: must be the entry key of hanji and tl`]);
@@ -308,6 +308,44 @@ test('findReading picks a line by its whole key, first, middle or last without a
   // the Worker's lookup relies on a snapshot line starting with its key
   assert.match(serializeReading({ accents: [], key: 'aa', hanji: '', tl: 'a' }), /^\{"key":"aa",/);
   assert.deepEqual(['aa', 'ab', 'b', 'a', 'c'].map((key) => findReading(text, key)?.key ?? null), ['aa', 'ab', 'b', null, null]);
+});
+
+test('mergeReadings: only the first reading of a 詞目 cell is its main reading', async () => {
+  const { readings: kautian } = kautianReadings(sheets({
+    詞目: [['12657', '主詞目', '雞', 'ke'], ['2253', '主詞目', '危險', 'huî-hiám/guî-hiám']],
+    又唸作: [['2253', '危險', 'gî-hiám']],
+    俗唸作: [['2253', '危險', 'uî-hiám']],
+    // trace: 鹿港 kue only in 語音差異; 高雄 ke repeats the 詞目's reading → one line, main
+    語音差異: [['12657', '雞', 'kue', '', '', '', '', 'ke', '', '', '', '']],
+  }));
+  const { readings } = await mergeReadings(kautian);
+  const mains = readings.filter((r) => r.main).map((r) => r.tl).sort();
+  // only the first "/" reading of the 詞目 cell is main; 又唸作, 俗唸作 and 語音差異-only readings are not
+  assert.deepEqual(mains, ['huî-hiám', 'ke']);
+  for (const reading of readings) assert.deepEqual((await checkShard(shardPath(reading.key), `${serializeReading(reading)}\n`)).errors, []);
+});
+
+test('mergeReadings: a key two 詞目 share follows the lower 詞目id, main or not', async () => {
+  // trace: 吳 14833 ngôo/gôo (ngôo first, main), 21863 gôo/ngôo (gôo first) → key ngôo and gôo each
+  // go to 14833, so gôo is not main though it leads 21863's cell
+  const { readings: kautian } = kautianReadings(sheets({ 詞目: [['14833', '主詞目', '吳', 'ngôo/gôo'], ['21863', '主詞目', '吳', 'gôo/ngôo']] }));
+  const { readings } = await mergeReadings(kautian);
+  const of = (tl) => readings.find((r) => r.tl === tl);
+  assert.equal(of('ngôo').main, true);
+  assert.ok(!('main' in of('gôo')));
+  assert.equal(of('gôo').headword, await officialHeadword('kautian', '14833'));
+  for (const reading of readings) assert.deepEqual((await checkShard(shardPath(reading.key), `${serializeReading(reading)}\n`)).errors, []);
+});
+
+test('checkShard: main is true, on a 教典 line, never beside a variant', async () => {
+  const key = await entryKey('雞', 'ke');
+  const headword = (source, id) => officialHeadword(source, id);
+  const line = async (extra, source = 'kautian', id = '12657') => JSON.stringify({ key, hanji: '雞', tl: 'ke', headword: await headword(source, id), sources: [{ source, id }], accents: [], tags: [], ...extra });
+  const errors = async (text) => (await checkShard(shardPath(key), `${text}\n`)).errors.map((e) => e.replace(/^[^ ]+ /, ''));
+  assert.deepEqual(await errors(await line({ main: true })), []);
+  assert.deepEqual(await errors(await line({ main: false })), ['main: when present, true']);
+  assert.deepEqual(await errors(await line({ main: true }, 'taigitv', '1652')), ['main: only on a line whose headword is a 教典 詞目']);
+  assert.deepEqual(await errors(await line({ variant: '俗唸作', main: true })), ['main: not beside variant']);
 });
 
 test('mergeReadings: 俗唸作 / 合音唸作 readings join their 詞目 with a variant label', async () => {

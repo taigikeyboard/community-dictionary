@@ -226,7 +226,8 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
 // heading.
 function wordCard(group, { headword, user = null, examples = null }) {
   const [first] = group;
-  // the reading the official examples go under: the first 教典 credits (community readings come first)
+  // the reading the official examples go under: the first 教典 credits (its 詞目's own reading leads,
+  // logic.js headwordGroups; community readings come before the rest)
   const credited = Math.max(0, group.findIndex((row) => row.official?.sources.some((s) => s.source === 'kautian')));
   const title = headword ? h('a', { class: 'card-hanji', href: wordRoute(first.hanji, first.tl) }, wordTitle(first)) : null;
   return h(

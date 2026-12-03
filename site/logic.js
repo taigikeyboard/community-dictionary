@@ -194,14 +194,16 @@ function borrowedByHeadword(rows) {
 // The picked rows as headwords: each picked row brings every reading of its headword (from `rows`,
 // all of them), then the readings borrowed from other headwords (a headword whose own readings all
 // belong to other words has no card), and a headword sits where its first picked reading sits;
-// [[row, …], …].
+// [[row, …], …]. Its 教典 詞目's own reading (official.main, 教典's 主音讀) leads its card; the others
+// keep search.json's order (maintainer 2026-12-03: order only, not content).
 export function headwordGroups(picked, rows) {
   const index = readingsByHeadword(rows);
   const borrowed = borrowedByHeadword(rows);
   const groups = new Map();
+  const mainFirst = (a, b) => (b.official?.main === true) - (a.official?.main === true);
   for (const row of picked) {
     const id = headwordOf(row);
-    if (!groups.has(id)) groups.set(id, [...index.get(id), ...(borrowed.get(id) ?? [])]);
+    if (!groups.has(id)) groups.set(id, [...index.get(id).toSorted(mainFirst), ...(borrowed.get(id) ?? [])]);
   }
   return [...groups.values()];
 }

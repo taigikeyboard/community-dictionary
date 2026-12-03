@@ -565,6 +565,16 @@ test('withOfficial: a 俗唸作 reading keeps its variant through official.json,
   }
 });
 
+test('withOfficial: a 詞目\'s main reading stays marked through official.json, after audio', () => {
+  const reading = { key: 'a'.repeat(16), hanji: '雞', tl: 'ke', headword: 'f'.repeat(16), sources: [{ source: 'kautian', id: '12657' }], accents: [], tags: [], main: true };
+  const [row] = withOfficial([], [reading]);
+  assert.equal(row.official.main, true);
+  const packed = packOfficialRow({ ...row, poj: '', tps: '' });
+  // trace: tail = [others [], tags '', variant '', audio '', main '1'] → all five kept, main last
+  assert.deepEqual(packed.slice(8), [[], '', '', '', '1']);
+  assert.deepEqual(unpackOfficialRow(packed), { ...row, poj: '', tps: '' });
+});
+
 test('withOtherHeadwords: another word’s accents carry its headword through official.json', async () => {
   const reading = { key: 'a'.repeat(16), hanji: '毛', tl: 'moo', headword: 'f'.repeat(16), sources: [{ source: 'kautian', id: '14664' }], accents: [], tags: [], otherAccents: [{ source: 'kautian', id: '811', accents: ['宜蘭偏漳腔', '臺南混合腔'] }] };
   const [withHeadword] = await withOtherHeadwords([reading]);
