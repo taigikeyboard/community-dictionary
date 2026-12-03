@@ -22,7 +22,7 @@ export function equivalentFiles(lang, lines) {
 }
 
 // One shard's lines, or [] when it does not exist.
-export function readEquivalents(path, base = root) {
+function readEquivalents(path, base = root) {
   const file = join(base, path);
   if (!existsSync(file)) return [];
   return readFileSync(file, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));

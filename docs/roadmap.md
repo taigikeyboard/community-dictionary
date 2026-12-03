@@ -1659,11 +1659,11 @@ Maintainer choices (2026-12-03):
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | E0 | admin | this section, project memory | Done 2026-12-03 |
-| E1 | `feat(data)` | `equivalents/` format, `checkEquivalents` in both gates, outside-mode refusal, CSV columns + orphan log; 2 `luke871016` meanings moved; `README.md`, roadmap § Fields `meaning` | Done 2026-12-03 |
-| E2 | `feat(scripts)` | accent-review / fold move lines; skill + `docs/accent-variants/README.md` text | Done 2026-12-03 |
-| E3 | `feat(data)` | iTaigi 華語 (one-off script replaying `fixText`, `recoveredRows`, `HAND`/`KEEP`, both fixes.tsv; unmatched listed, exact count asserted; script deleted after) | Done 2026-12-03 |
-| E4 | `feat(data)` | `official/equivalents.jsonl`; `official/README.md`, `import-official.js:251-252`, roadmap § 詞彙比較 / iTaigi text | Done 2026-12-03 |
-| E5 | `feat(site)` | `dist/equivalents/`, word page card's 華語 line (ja / en: same values, labels in the UI language) | Done 2026-12-03 |
+| E1 | `feat(data)` | `equivalents/` format, `checkEquivalents` in both gates, outside-mode refusal, CSV columns + orphan log; 2 `luke871016` meanings moved; `README.md`, roadmap § Fields `meaning` | Done 2026-12-03, db80e85f6 |
+| E2 | `feat(scripts)` | accent-review / fold move lines; skill + `docs/accent-variants/README.md` text | Done 2026-12-03, db80e85f6 |
+| E3 | `feat(data)` | iTaigi 華語 (one-off script replaying `fixText`, `recoveredRows`, `HAND`/`KEEP`, both fixes.tsv; unmatched listed, exact count asserted; script deleted after) | Done 2026-12-03, db80e85f6 |
+| E4 | `feat(data)` | `official/equivalents.jsonl`; `official/README.md`, `import-official.js:251-252`, roadmap § 詞彙比較 / iTaigi text | Done 2026-12-03, db80e85f6 |
+| E5 | `feat(site)` | `dist/equivalents/`, word page card's 華語 line (ja / en: same values, labels in the UI language) | Done 2026-12-03, db80e85f6 |
 
 ### Best practices alignment
 
