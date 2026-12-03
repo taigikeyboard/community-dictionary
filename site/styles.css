@@ -188,10 +188,6 @@ main > .hero:first-child { margin-top: 2.75rem; }
 /* the row under the mouse, and the row picked with the arrow keys (.active, menuKeys) */
 .results li:hover::before, .results li:hover + li::before, .results li.active::before, .results li.active + li::before { opacity: 0; }
 .results li:hover, .results li.active { background: var(--hover); }
-/* the reference dictionaries' heading row (search-box.js LABEL_CLASS): a label, not a choice */
-.results li.results-label { padding-top: 0.75rem; color: var(--secondary); font-size: 0.8125rem; }
-.results li.results-label:hover { background: none; }
-.results li.results-label:hover::before, .results li.results-label:hover + li::before { opacity: 1; }
 .result-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
 /* a search result row is a link to the word's cards; it fills the row and keeps the row's colours */
 .result-link { display: block; margin: -0.5rem -0.75rem; padding: 0.5rem 0.75rem; color: inherit; }

@@ -1388,8 +1388,8 @@ sources → one row, 台華 first. The Mandarin column is not read (no Mandarin 
 chained inside `loadRows`. Only `matchesPopover`'s `load()` under `isSearch` starts it, after
 `loadRows` resolves — so main results appear as fast as today, and cards, forms, 我貢獻 and the
 accent page never download it. The reference group: `searchRows(referenceIndex, query, 50)` (own
-cap, so the popover adds at most 50 rows), under a 其他辭典 label row (`role="presentation"`,
-skipped by `options()` at `search-box.js:116`); `panel.hidden` counts it. On arrival the group is
+cap, so the popover adds at most 50 rows), last, with no heading row (maintainer 2026-12-03: the
+search menu has no group headings; until then a 其他辭典 label row); `panel.hidden` counts it. On arrival the group is
 appended without redrawing the main rows, so an arrow-key pick survives; later keystrokes redraw
 both. The popover floats, so the late group never moves the page ([[no-layout-shift]]). The form's
 word rows (duplicate check) ignore reference rows: a word only a reference dictionary lists is still
@@ -1665,6 +1665,7 @@ Maintainer choices (2026-12-03):
 | E4 | `feat(data)` | `official/equivalents.jsonl`; `official/README.md`, `import-official.js:251-252`, roadmap § 詞彙比較 / iTaigi text | Done 2026-12-03, db80e85f6 |
 | E5 | `feat(site)` | `dist/equivalents/`, word page card's 華語 line (ja / en: same values, labels in the UI language) | Done 2026-12-03, db80e85f6 |
 | E6 | `feat(site)` | 華語 search (§ Search by Mandarin): equivalents in the row files, `dist/equivalents/` removed, search box 華語 group | Done 2026-12-03, fb20624bf |
+| E7 | `feat(site)` | English / 日本語 searched too (case-free); search menu group headings (華語, 其他辭典) removed | Done 2026-12-03 |
 
 ### Search by Mandarin (E6, maintainer 2026-12-03: 「評估可以搜尋華語」, auto mode)
 
@@ -1676,7 +1677,8 @@ Measured 2026-12-03 (production gzip: search.json 1,358 KB + official.json 1,927
 | A separate `{headword: [value]}` index | +470 KB (the 16-hex IDs are over half) | +1 |
 
 Built (same build with and without the new fields, gzip -9): search.json +153 KB, official.json +60 KB
-(+213 KB). A Tâi-lô query also meets Latin 華語 values (Paras, a小調) in this group, under the words.
+(+213 KB). A Tâi-lô query also meets Latin 華語 values (Paras, a小調) and, since E7, English ones (any
+substring), listed under the words.
 
 Zh index build 3–7 ms, a query 0.25–0.5 ms over 26,371 cards (the Taiwanese search: 3–6 ms).
 
@@ -1688,10 +1690,13 @@ Zh index build 3–7 ms, a query 0.25–0.5 ms over 26,371 cards (the Taiwanese 
   read `kind`; the word page loses its second per-headword fetch).
 - **Word page**: the card's equivalents come from its rows (the one carrying them), as before only on
   the word page, first reading, after 解說.
-- **Search box** (`isSearch` only, any query): a 華語 group under the words and
-  tags, above 其他辭典: cards whose 華語 equals, starts with, then holds the query, in row order,
-  skipping cards the words above already list; each line the card's leading reading
-  (`headwordGroups`, 教典's main first) and the matching values (「喙 tshuì 嘴巴」); at most 50.
+- **Search box** (`isSearch` only, any query): under the words and tags, above the reference words,
+  the cards whose 華語, then English, then 日本語 (E7, maintainer 2026-12-03: 「如果英語、日語也有
+  data也可以搜尋」) equals, starts with, then holds the query, case-free, in row order, skipping
+  cards listed above; each line the card's leading reading (`headwordGroups`, 教典's main first)
+  and the matching values (「喙 tshuì 嘴巴」); at most 50 per language. No heading rows (maintainer
+  2026-12-03: 「搜尋選單不需要「華語」、「其他辭典」等標題分類」): the values after a reading say why
+  it is listed.
 
 ### Best practices alignment
 

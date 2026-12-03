@@ -83,7 +83,11 @@ globalThis.localStorage = { getItem: () => null, setItem: () => {} };
 
 // the site's files, the main ones held back until `release()`
 const FILES = {
-  'search.json': [{ key: 'a'.repeat(16), hanji: '阿爸', tl: 'a-pah', equivalents: { zh: ['爸爸', '父親'] }, attestations: [] }],
+  'search.json': [
+    { key: 'a'.repeat(16), hanji: '阿爸', tl: 'a-pah', equivalents: { zh: ['爸爸', '父親'], en: ['father'], ja: ['父親'] }, attestations: [] },
+    { key: 'c'.repeat(16), hanji: '老父', tl: 'lāu-pē', equivalents: { zh: ['老頭'], ja: ['父親'] }, attestations: [] },
+    { key: 'd'.repeat(16), hanji: '多桑', tl: 'too-sáng', equivalents: { ja: ['父親'] }, attestations: [] },
+  ],
   // [key, hanji, tl, headword, sources, accents, poj, tps, others, tags, variant, audio, main, zh]
   'official.json': [['b'.repeat(16), '喙', 'tshuì', 'b'.repeat(16), 'kautian:1', '', '', '', [], '', '', '', '1', '口\n嘴巴']],
   'reference.json': [['阿母', 'a-bó', 'taihoa'], ['', 'a-bú', 'taihoa']],
@@ -98,7 +102,7 @@ globalThis.fetch = async (path) => {
 const { searchBox } = await import('../site/search-box.js');
 const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
 
-test('search box: keystrokes before the main words arrive give one 其他辭典 group; arrow keys skip its label', async () => {
+test('search box: keystrokes before the main words arrive give the reference words once, after the words, no heading', async () => {
   const box = searchBox();
   const input = box.find((el) => el.tag === 'input');
   for (const value of ['a', 'a-b', '阿']) {
@@ -109,25 +113,48 @@ test('search box: keystrokes before the main words arrive give one 其他辭典 
   await settle();
   const results = box.find((el) => el.tag === 'ul');
   const rows = () => results.children.map((li) => li.textContent);
-  assert.deepEqual(rows(), ['阿爸a-pah', '其他辭典', '阿母a-bó']);
-  // ↓ ↓: the main word, then the first reference word (the label is no option)
+  assert.deepEqual(rows(), ['阿爸a-pah', '阿母a-bó']);
+  // ↓ ↓: the main word, then the reference word
   input.fire('keydown', { key: 'ArrowDown' });
   input.fire('keydown', { key: 'ArrowDown' });
   assert.equal(results.find((el) => el.classList.contains('active')).textContent, '阿母a-bó');
-  assert.equal(results.children[1].getAttribute('role'), 'presentation');
 });
 
-test('search box: a 華語 query lists its cards in a 華語 group, the matched values after the reading; a card the words list is not repeated', async () => {
+test('search box: a 華語 query lists its cards, the matched values after the reading; a card the words list is not repeated', async () => {
   const box = searchBox();
   const input = box.find((el) => el.tag === 'input');
   const results = () => box.find((el) => el.tag === 'ul').children.map((li) => li.textContent);
   input.value = '嘴';
   box.fire('input', { target: input });
   await settle();
-  assert.deepEqual(results(), ['華語', '喙tshuì嘴巴']);
+  assert.deepEqual(results(), ['喙tshuì嘴巴']);
   // 阿爸 is a word match for 爸 already, so its 華語 爸爸 does not bring it twice
   input.value = '爸';
   box.fire('input', { target: input });
   await settle();
   assert.deepEqual(results(), ['阿爸a-pah']);
+});
+
+test('search box: an English query lists its cards, case-free', async () => {
+  const box = searchBox();
+  const input = box.find((el) => el.tag === 'input');
+  input.value = 'Father';
+  box.fire('input', { target: input });
+  await settle();
+  assert.deepEqual(box.find((el) => el.tag === 'ul').children.map((li) => li.textContent), ['阿爸a-pahfather']);
+});
+
+test('search box: 華語, then English, then 日本語; a card matched in an earlier language is not listed again', async () => {
+  const box = searchBox();
+  const input = box.find((el) => el.tag === 'input');
+  input.value = '父親';
+  box.fire('input', { target: input });
+  await settle();
+  // 阿爸 by its 華語 (once, though its 日本語 holds 父親 too); 老父 and 多桑 by their 日本語
+  assert.deepEqual(box.find((el) => el.tag === 'ul').children.map((li) => li.textContent), ['阿爸a-pah父親', '老父lāu-pē父親', '多桑too-sáng父親']);
+  input.value = '老頭';
+  box.fire('input', { target: input });
+  await settle();
+  // 老父 by its 華語 alone
+  assert.deepEqual(box.find((el) => el.tag === 'ul').children.map((li) => li.textContent), ['老父lāu-pē老頭']);
 });

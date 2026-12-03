@@ -395,12 +395,15 @@ test('two-level tags: a group page holds its children, a row drops a group besid
   assert.deepEqual(rowTags(row('r6', [], ['車站', '地號名'])), ['車站', '地號名']);
 });
 
-test('searchEquivalents: equal, then starting, then holding the query, in row order; skipped headwords left out', () => {
-  const row = (key, zh) => ({ key, hanji: key, tl: 'a', attestations: [], ...(zh && { equivalents: { zh } }) });
-  const rows = [row('k1', ['大嘴巴']), row('k2', ['嘴巴', '口']), row('k3', ['嘴巴子']), row('k4'), row('k5', ['嘴'])];
+test('searchEquivalents: equal, then starting, then holding the query, in row order, per language, case-free; skipped headwords left out', () => {
+  const row = (key, equivalents) => ({ key, hanji: key, tl: 'a', attestations: [], ...(equivalents && { equivalents }) });
+  const rows = [row('k1', { zh: ['大嘴巴'] }), row('k2', { zh: ['嘴巴', '口'], en: ['Mouth'] }), row('k3', { zh: ['嘴巴子'] }), row('k4'), row('k5', { zh: ['嘴'], en: ['big mouth'] })];
   const keys = (found) => found.map((f) => [f.row.key, f.values.join('、')]);
-  assert.deepEqual(keys(searchEquivalents(rows, ' 嘴巴 ')), [['k2', '嘴巴'], ['k3', '嘴巴子'], ['k1', '大嘴巴']]);
-  assert.deepEqual(keys(searchEquivalents(rows, '嘴巴', 50, new Set(['k2']))), [['k3', '嘴巴子'], ['k1', '大嘴巴']]);
-  assert.deepEqual(keys(searchEquivalents(rows, '嘴巴', 1)), [['k2', '嘴巴']]);
-  assert.deepEqual(searchEquivalents(rows, ''), []);
+  assert.deepEqual(keys(searchEquivalents(rows, ' 嘴巴 ', { lang: 'zh' })), [['k2', '嘴巴'], ['k3', '嘴巴子'], ['k1', '大嘴巴']]);
+  assert.deepEqual(keys(searchEquivalents(rows, '嘴巴', { lang: 'zh', skip: new Set(['k2']) })), [['k3', '嘴巴子'], ['k1', '大嘴巴']]);
+  assert.deepEqual(keys(searchEquivalents(rows, '嘴巴', { lang: 'zh', limit: 1 })), [['k2', '嘴巴']]);
+  // English as written, matched case-free: Mouth equals mouth, so it leads
+  assert.deepEqual(keys(searchEquivalents(rows, 'mouth', { lang: 'en' })), [['k2', 'Mouth'], ['k5', 'big mouth']]);
+  assert.deepEqual(searchEquivalents(rows, 'mouth', { lang: 'ja' }), []);
+  assert.deepEqual(searchEquivalents(rows, '', { lang: 'zh' }), []);
 });
