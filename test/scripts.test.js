@@ -909,12 +909,19 @@ test('withAudio marks the rows whose spoken form the manifest holds, through off
     { key: 'b'.repeat(16), hanji: '食', tl: 'tsia̍h-á', headword: 'f'.repeat(16), attestations: [] },
   ];
   const [recorded, silent] = withAudio(rows, manifest);
-  assert.equal(recorded.audio, true);
+  assert.equal(recorded.audio, 'kautian');
   assert.ok(!('audio' in silent));
-  // trace: tail = [others [], tags '', variant '', '1'] → all four kept, audio last
+  // trace: tail = [others [], tags '', variant '', 'kautian'] → all four kept, audio last
   const packed = packOfficialRow(recorded);
-  assert.deepEqual(packed.slice(8), [[], '', '', '1']);
+  assert.deepEqual(packed.slice(8), [[], '', '', 'kautian']);
   assert.deepEqual(unpackOfficialRow(packed), { ...recorded, poj: '', tps: '' });
+});
+
+test('withAudio carries a synthesized source and refuses one AUDIO_SOURCES does not list', async () => {
+  const row = { key: 'a'.repeat(16), hanji: '食', tl: 'tsia̍h', headword: 'a'.repeat(16), attestations: [] };
+  const manifest = (source) => serializeManifest([{ audioKey: 'f'.repeat(16), tl: 'tsia̍h', source, id: 'omnivoice-taigi-suisiann' }]);
+  assert.equal(withAudio([row], manifest('tts'))[0].audio, 'tts');
+  assert.throws(() => withAudio([row], manifest('robot')), /tsia̍h has source "robot", not in AUDIO_SOURCES/);
 });
 
 test('audio-tts lists each sayable spoken form no manifest row or 教典 recording holds, once', async () => {

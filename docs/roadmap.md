@@ -1282,14 +1282,18 @@ Maintainer choices (2026-12-02):
   (maintainer 2026-12-02: not in one go); re-run after new words arrive; it only adds rows. New words get audio by this manual batch run on the
   maintainer's Mac, no schedule (maintainer 2026-12-02: 「1就夠了，不需要很即時上傳」); until then they
   show no button.
-- **Site**: `compile.js` marks a row `audio: true` when its key is in the manifest (`withAudio`;
-  official.json's packed row gains a trailing `"1"`; a 詞目's `main` reading adds one more `"1"`
+- **Site**: `compile.js` marks a row `audio: <manifest source>` when its key is in the manifest (`withAudio`;
+  official.json's packed row gains a trailing `"kautian"` / `"tts"`, 2026-12-04; a 詞目's `main` reading adds one more `"1"`
   after it, 2026-12-03, ≈1% of official.json gzip); a speaker-icon button sits right
   after the reading's Tâi-lô (maintainer 2026-12-02), with no UI text in any language (its
   `aria-label` is the Tâi-lô it plays). The key is hashed when the card is drawn, so a tap calls `play()` on
   `https://audio.taigikeyboard.tw/<audioKey>.mp3` inside its gesture (iOS); one shared `Audio`.
   Cards without audio show no button, and a tap never moves the others
   (`feedback_no_layout_shift`).
+- **Source mark** (maintainer 2026-12-04, after a user's suggestion citing NAVER's dictionaries):
+  `AUDIO_SOURCES` in `lib/audio.js` maps each manifest source to its kind, `human` or `tts`; a `tts`
+  sound shows a small grey 「TTS」 beside its speaker (not 「合成」, maintainer's wording). A new
+  source (e.g. community recordings) is one line there; compile refuses an unlisted source.
 - **Licence statement**: `sources/README.md` § Word audio, the page the site footer links — 教典
   recordings (CC BY-ND 3.0 TW, unchanged), 「合成音」 for the rest with the model, its upstream terms
   and the voice's credit.
@@ -1303,7 +1307,7 @@ Maintainer choices (2026-12-02):
 |---|---|---|---|
 | W0 | admin | this section, project memory | Done 2026-12-02 |
 | W1 | `feat(scripts)` | `scripts/audio-kautian.js`: zip (gitignored cache) → manifest rows + upload list; bucket `community-dictionary-audio` on `audio.taigikeyboard.tw` (wrangler, 2026-12-02); upload with `wrangler r2 bulk put` (the wrangler login, no API token) | Done: code cc30b052, all 20,895 recordings in manifest fc52f018 |
-| W2 | `feat(site)` | `audio: true` in compile, play button, licence statement (教典 part) | Live (a4465c49, e92a96ea); manifest lists only files the bucket serves |
+| W2 | `feat(site)` | `audio: true` in compile (`audio: <source>` + TTS mark 2026-12-04), play button, licence statement (教典 part) | Live (a4465c49, e92a96ea); manifest lists only files the bucket serves |
 | W3 | `feat(scripts)` | `scripts/audio-tts.js` pilot: both models on 100 readings; maintainer listens and picks | Done (2fd7370a); maintainer picked OmniVoice-Taigi-SuiSiann 2026-12-02 |
 | W4 | `feat(data)` | full synthesis with the picked model, upload, manifest rows, licence statement (合成音 part) | In progress: licence in `sources/README.md`; synthesis running |
 
@@ -1328,8 +1332,7 @@ shares. Revision pinned (`034d5c0f`), so the voice stays the same across batches
   converter. §4: no audio player library — one `Audio` element.
 - No mainstream reference index here; 教典's own audio notes are the authority on coverage.
 - Deliberately not adopted: hotlinking sutian.moe.edu.tw (unknown URL stability, load on a
-  government site); audio in git or GitHub Pages (≈ 0.6 GB); re-encoding 教典 files (BY-ND); a
-  per-card 合成音 badge (maintainer 2026-12-02); 教典 例句 audio (outside the current slice).
+  government site); audio in git or GitHub Pages (≈ 0.6 GB); re-encoding 教典 files (BY-ND); 教典 例句 audio (outside the current slice).
 
 ## Reference dictionaries — 台華線頂對照典 and 台灣植物名彙 (planned 2026-12-02)
 

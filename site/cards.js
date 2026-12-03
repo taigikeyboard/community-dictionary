@@ -1,4 +1,4 @@
-import { audioKey } from '../lib/audio.js';
+import { AUDIO_SOURCES, audioKey } from '../lib/audio.js';
 import { credit, fromItaigi } from '../lib/entry.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { kautianIds, OFFICIAL_SOURCES } from '../lib/official.js';
@@ -81,7 +81,7 @@ const copyText = (text, doneLabel) =>
 // One player for the page, so a new tap stops the word before it; made on the first tap.
 let player = null;
 
-// A reading's audio button (row.audio, compile.js), right after its Tâi-lô: an icon only, no UI
+// A reading's audio button (row.audio, its manifest source; compile.js), right after its Tâi-lô: an icon only, no UI
 // text (maintainer 2026-12-02); its aria-label is the Tâi-lô it plays. The key's SHA-256 digest is async, so it is
 // computed when the card is drawn and the tap calls play() synchronously, as iOS requires. A tap
 // on another word aborts this load (AbortError), which is no failure.
@@ -101,6 +101,14 @@ function playButton(row) {
     });
   });
   return button;
+}
+
+// A reading's audio button, if it has audio; a synthesized sound's TTS mark (maintainer 2026-12-04)
+// shares one item with its button, so the two wrap together.
+function audioItem(row) {
+  if (!row.audio) return null;
+  if (AUDIO_SOURCES[row.audio] !== 'tts') return playButton(row);
+  return h('span', { class: 'audio-pair' }, playButton(row), h('span', { class: 'audio-tts' }, 'TTS'));
 }
 
 // A link to a word's source dictionary, opened in a new tab: its short name, the full one on hover.
@@ -216,7 +224,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
     { class: 'card-readings' },
     later && row.hanji !== titleHanji ? h('span', { class: 'reading-hanji' }, row.hanji) : null,
     tlSpan(row, later ? { switchable: false } : {}),
-    row.audio ? playButton(row) : null,
+    audioItem(row),
     row.official?.variant ? h('span', { class: 'reading-variant' }, t(`variant.${row.official.variant}`)) : null,
     readings(row),
   );

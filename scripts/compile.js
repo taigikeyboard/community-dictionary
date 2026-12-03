@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { audioText, MANIFEST_PATH, parseManifest } from '../lib/audio.js';
+import { AUDIO_SOURCES, audioText, MANIFEST_PATH, parseManifest } from '../lib/audio.js';
 import { cardsFile, credit, fromItaigi, pairText } from '../lib/entry.js';
 import { foldSearch } from '../site/logic.js';
 import { officialHeadword, packOfficialRow } from '../lib/official.js';
@@ -144,12 +144,20 @@ export function searchRow({ headword, ...row }, romanize) {
   return { ...row, ...(headword !== row.key && { headword }), ...romanize?.(row.tl) };
 }
 
-// The rows with `audio: true` added where audio/manifest.tsv has their sound (roadmap § Word
-// audio); the site shows an audio button for those. The manifest's tl column is already the
-// spoken form (audioText), so no row is hashed here.
+// The rows with `audio: <source>` added where audio/manifest.tsv has their sound (roadmap § Word
+// audio); the site shows an audio button for those, marked by the source's kind (AUDIO_SOURCES).
+// The manifest's tl column is already the spoken form (audioText), so no row is hashed here.
 export function withAudio(rows, manifestText) {
-  const recorded = new Set(parseManifest(manifestText).map((row) => row.tl));
-  return rows.map((row) => (recorded.has(audioText(row.tl)) ? { ...row, audio: true } : row));
+  const sourceOf = new Map(
+    parseManifest(manifestText).map((row) => {
+      if (!Object.hasOwn(AUDIO_SOURCES, row.source)) throw new Error(`${MANIFEST_PATH}: ${row.tl} has source "${row.source}", not in AUDIO_SOURCES (lib/audio.js)`);
+      return [row.tl, row.source];
+    }),
+  );
+  return rows.map((row) => {
+    const source = sourceOf.get(audioText(row.tl));
+    return source ? { ...row, audio: source } : row;
+  });
 }
 
 // Examples by headword, as the word page's card files carry them: a headword's own 教典 例句

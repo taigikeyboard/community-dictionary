@@ -190,7 +190,7 @@ test('a tag page card leaves the 華語 line to the word page', () => {
 });
 
 test('only a reading with audio has the audio button after its Tâi-lô; a tap plays its file', async () => {
-  const recorded = { key: KEY, hanji: '食', tl: 'Tsia̍h', audio: true, attestations: [attestation({})] };
+  const recorded = { key: KEY, hanji: '食', tl: 'Tsia̍h', audio: 'kautian', attestations: [attestation({})] };
   const silent = { key: 'b'.repeat(16), hanji: '食', tl: 'tsia̍h-á', headword: KEY, attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
   const { all } = renderCard([recorded, silent]);
   const playButtons = all('card-readings').map((line) => line.children.flat().filter((el) => el?.attributes?.class === 'icon-button audio-button'));
@@ -203,6 +203,14 @@ test('only a reading with audio has the audio button after its Tâi-lô; a tap p
     playButtons[0][0].listeners.click();
   }
   assert.deepEqual(played, [`https://audio.taigikeyboard.tw/${await audioKey('tsia̍h')}.mp3`]);
+});
+
+test('a synthesized reading is marked TTS beside its audio button; a recorded one is not', () => {
+  const synthesized = { key: KEY, hanji: '食', tl: 'Tsia̍h', audio: 'tts', attestations: [attestation({})] };
+  const recorded = { key: 'b'.repeat(16), hanji: '食', tl: 'tsia̍h-á', headword: KEY, audio: 'kautian', attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
+  const { all } = renderCard([synthesized, recorded]);
+  const marks = all('card-readings').map((line) => [...line.walk()].filter((el) => el.attributes?.class === 'audio-tts').map((el) => el.textContent));
+  assert.deepEqual(marks, [['TTS'], []]);
 });
 
 test('a reference card names its dictionary by its short name (no licence), and offers no edit, report, attest or new reading', () => {
