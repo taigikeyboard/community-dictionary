@@ -1664,7 +1664,7 @@ Maintainer choices (2026-12-03):
 | E3 | `feat(data)` | iTaigi 華語 (one-off script replaying `fixText`, `recoveredRows`, `HAND`/`KEEP`, both fixes.tsv; unmatched listed, exact count asserted; script deleted after) | Done 2026-12-03, db80e85f6 |
 | E4 | `feat(data)` | `official/equivalents.jsonl`; `official/README.md`, `import-official.js:251-252`, roadmap § 詞彙比較 / iTaigi text | Done 2026-12-03, db80e85f6 |
 | E5 | `feat(site)` | `dist/equivalents/`, word page card's 華語 line (ja / en: same values, labels in the UI language) | Done 2026-12-03, db80e85f6 |
-| E6 | `feat(site)` | 華語 search (§ Search by Mandarin): equivalents in the row files, `dist/equivalents/` removed, search box 華語 group | Done 2026-12-03 |
+| E6 | `feat(site)` | 華語 search (§ Search by Mandarin): equivalents in the row files, `dist/equivalents/` removed, search box 華語 group | Done 2026-12-03, fb20624bf |
 
 ### Search by Mandarin (E6, maintainer 2026-12-03: 「評估可以搜尋華語」, auto mode)
 
