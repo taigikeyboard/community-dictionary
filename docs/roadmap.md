@@ -1584,68 +1584,72 @@ Maintainer choices (2026-12-03):
 - Deliberately not adopted: quoting corpus sentences (NC / unknown licences; § Audit); an API batch
   script (maintainer: in-session); several sentences per reading (maintainer: one).
 
-## Equivalents — 華語, English, 日本語 in the data (planned 2026-12-03)
+## Equivalents — 華語, English, 日本語 beside the data (planned 2026-12-03)
 
 Maintainer ask 2026-12-03: 「我希望 raw data 收對應華語、英語、日語的欄位」.
 
 Maintainer choices (2026-12-03):
 
-- **Layers**: entry files (`entries/`) and the official snapshot (`official/*.jsonl`); the reference
-  dictionaries stay as they are.
-- **Data only**: compiled into `dictionary.csv`; no form field, no card line, no search by
-  equivalent (the 2026-11-21 "no Mandarin on the site" stands).
-- **Shape**: lists of strings, `"zh": ["抱怨", "埋怨"]`, not one joined string.
+- **Layers**: the community's words (`entries/`) and the official snapshot (`official/`); the
+  reference dictionaries stay as they are.
+- **Sidecar files keyed by headword** (i18n style), not fields in each entry file: an equivalent
+  belongs to a meaning, which a headword is, not to one spelling.
+- **Shown later**: 「之後會放華語」 — the site will show a headword's 華語; this plan lays the data
+  and the compiled file the site will read (phase E4, not scheduled). Until then the 2026-11-21 "no
+  Mandarin on the site" stands.
+- **Shape**: lists of strings, `["抱怨", "埋怨"]`.
 - **`meaning` stays the Taiwanese 解說**; equivalents written into it move out.
 
 ### Today (grounded in code)
 
-- Entry schema: `FIELDS` (`lib/entry.js:59-76`), checks in `entryIssues` (`lib/entry.js:357-389`),
-  canonical form `serializeEntry` (`lib/entry.js:222-226`). `meaning` (≤ 100) is filled in 12 of
-  25,495 files: 10 Taiwanese 解說, 2 `luke871016` files 「對應英語「complain」、對應華語「抱怨」」.
+- Entry schema: `FIELDS` (`lib/entry.js:59-76`); `meaning` (≤ 100) is filled in 12 of 25,495 files:
+  10 Taiwanese 解說, 2 `luke871016` files 「對應英語「complain」、對應華語「抱怨」」.
+- Headwords: a card is one headword (`site/cards.js`); community headwords change through the
+  Worker's join / split (`worker/src/submit.js:363-366`) and `/accent-review` joins; official
+  headwords are fixed by `officialHeadword(source, id)`.
+- The pattern to follow: `official/examples.jsonl`, one line per 教典 headword
+  (`headword,source,id,examples`, `lib/official.js:78,243-251`), checked by `scripts/check-tree.js:59`
+  against the readings' headwords, compiled to `dist/examples/<hh>.json` and fetched per headword
+  by the word page (`site/data.js:72-79`).
 - iTaigi's export carries `華語` per row (`{ 資料: [{ 華語, 來源, 漢字, 羅馬字 }] }`); the snapshot
-  dropped it (`8b1bb3148`), so `entries/taigikeyboard/` holds none (`meaning` "").
-- Writers of entry files: Worker `submitNew` / `submitEdit` (`worker/src/submit.js:317-395`; an edit
-  rebuilds the entry from the form, `draftEntry` `:96-101`, keeping `identity` fields from `old`);
-  the site's check `formToRaw` (`site/logic.js:367-388`); `scripts/import-batch.js:20,128`;
-  `scripts/mock-worker.js:70-86`.
-- Readers: `scripts/compile.js` — `groupEntries` keeps every attestation field (`:37`) and
-  `searchRow` writes them into `dist/search.json` (`:186`); `toCsv` columns (`:19,115-130`).
-- Official line fields: `LINE_FIELDS` + optional `otherAccents`, `variant`, `main`
-  (`lib/official.js:69-73`). Mandarin in the raw sources: 教典 詞彙比較 `華語詞目` (read as
-  `concept`, `scripts/import-official.js:143-148`); 台語新詞 `zh`; 工藝詞庫 `chineseCharacters`;
-  學科術語 `學科術語`. No source carries English or Japanese.
+  dropped it (`8b1bb3148`), so `entries/taigikeyboard/` holds none.
+- Mandarin in the official raw sources: 教典 詞彙比較 `華語詞目` (read as `concept`,
+  `scripts/import-official.js:143-148`); 台語新詞 `zh`; 工藝詞庫 `chineseCharacters`; 學科術語
+  `學科術語`. No source carries English or Japanese.
 
 ### Design
 
-- **Entry fields** `zh`, `en`, `ja` after `meaning`: each a list of distinct one-line strings, at
-  most 10, each ≤ 50 characters, cleaned as text fields are. Every file carries all three (`[]`).
-- **Kept on edit**: the site sends none, so `submitEdit` carries `old.zh/en/ja` like `identity`;
-  `submitNew` and the site's check write `[]`. Not in `ENTRY_FIELDS`.
-- **Compile**: `dictionary.csv` gains `zh,en,ja` after `headword` (column readers keep working),
-  each the attestations' distinct values joined by `; `. `search.json` leaves them out.
-- **Import**: `import-batch.js` reads optional `zh`, `en`, `ja` columns (`;`-split).
-- **iTaigi 華語**: re-download the export, rebuild each crowdsourced row's (漢字, 羅馬字) key as the
-  migration did, and put its `華語` values on the file holding that key; files whose spelling an
-  audit or typo fix changed since are matched through the key their pre-fix pair had (from git
-  history), the rest listed.
-- **Official `zh`**: optional line field, after `tags`: the distinct Mandarin of every candidate the
-  line merges (教典 詞彙比較 `concept`, 新詞 `zh`, 工藝 `chineseCharacters`, 學科 `學科術語`), in
-  source order. Verbatim copies under each source's licence.
+- **Community file** `equivalents/<lang>.jsonl` (`zh`, `en`, `ja`; BCP 47), one line per headword,
+  sorted: `{"headword":"…","values":["抱怨","埋怨"]}`. Values distinct, one-line, cleaned as text
+  fields, ≤ 10 per line, ≤ 50 characters each. Shared under `LICENSE-DATA` (iTaigi's are CC0).
+- **Official file** `official/equivalents.jsonl`, written by `import-official.js` beside
+  `examples.jsonl`: `{"headword","lang":"zh","sources":[{source,id}],"values"}` — the distinct
+  Mandarin of the candidates that line's headword gathers (教典 詞彙比較 `concept`, 新詞 `zh`, 工藝
+  `chineseCharacters`, 學科 `學科術語`), in source order; verbatim, under each source's licence.
+- **CI** (`check-tree.js`): canonical form, limits, a headword appears once per file. A community
+  line whose headword no reading holds any more (a join emptied it) is a warning, not an error, so a
+  contributor's join never fails CI; compile skips it and `check-tree` lists it for the maintainer.
+- **Compile**: `dist/equivalents/<hh>.json` (`{ headword: { zh: […], en: […], ja: […] } }`, official
+  values first, then community, distinct) for the site to fetch per headword, as examples;
+  `dictionary.csv` gains `zh,en,ja` after `headword` (`; `-joined). `search.json` unchanged.
+- **Entry files, Worker, site form: untouched** until E4.
 
 ### Phases
 
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | E0 | admin | this section, project memory | Done 2026-12-03 |
-| E1 | `feat(schema)` | entry `zh/en/ja`, Worker keep-on-edit, compile CSV, import-batch, every file rewritten, 2 `luke871016` meanings moved | Pending |
-| E2 | `feat(data)` | iTaigi 華語 into `entries/taigikeyboard/` | Pending |
-| E3 | `feat(data)` | official `zh` from four sources, `official/*.jsonl` rebuilt | Pending |
+| E1 | `feat(data)` | `equivalents/*.jsonl` format + CI check + compile (`dist/equivalents/`, CSV), 2 `luke871016` meanings moved | Pending |
+| E2 | `feat(data)` | iTaigi 華語 into `equivalents/zh.jsonl` (export rows → key → entry file → headword) | Pending |
+| E3 | `feat(data)` | `official/equivalents.jsonl` from four sources | Pending |
+| E4 | `feat(site)` | card shows 華語 (and the UI language's equivalents); form field | Not scheduled |
 
 ### Best practices alignment
 
-- `code-review-rules.md` §5: every writer of an entry file (Worker new/edit, site check,
-  import-batch, mock-worker, fixtures) changes in E1.
-- `planning.md` § No redundant fallback: one field per language, filled from its sources at import.
-- Field names follow BCP 47 language tags (`zh`, `en`, `ja`), as `site/strings.js` locales do.
-- Deliberately not adopted: equivalents inside `meaning` (one field, two uses); a single joined
-  string (needs its own split rule); the reference dictionaries' Mandarin (maintainer: not this round).
+- i18n sidecar per locale keyed by ID: gettext `.po` / CLDR; one concept shared by languages: Open
+  Multilingual Wordnet's interlingual index (here the headword).
+- `code-review-rules.md` §2: same layout, check and compile path as `official/examples.jsonl`.
+- `planning.md` § No redundant fallback: official and community values merge once, at compile.
+- Deliberately not adopted: `zh/en/ja` fields in every entry file (rewrites 25,495 files, every
+  writer must carry them, values repeat per reading); per-sense equivalents (Wiktionary / JMdict:
+  `meaning` has no senses here); the reference dictionaries' Mandarin (maintainer: not this round).
