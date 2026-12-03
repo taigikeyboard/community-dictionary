@@ -18,7 +18,7 @@ import { audioKey, mergeManifest, parseManifest, serializeManifest, withSynthesi
 import { pendingSounds } from '../scripts/audio-tts.js';
 import { align, findingLine, judgedKeys, kautianEvidence, parseAuditFixes, parseKept, placeTone, planAuto, spellingFindings, syllablesOf, withRefused } from '../scripts/audit.js';
 import { planFolds } from '../scripts/fold.js';
-import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST } from '../scripts/home.js';
+import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST, IMPORT_ACCOUNT_ID } from '../scripts/home.js';
 import { HOME_RECENT } from '../site/logic.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
 import { accentEntry, KEY } from './fixtures.js';
@@ -367,13 +367,14 @@ test('romanize: POJ only where it differs from tl, TPS per "/" variant', () => {
   assert.deepEqual(romanize('雞公仔'), { poj: '', tps: '' });
 });
 
-test('entries/taigikeyboard: every iTaigi entry credits its iTaigi contributors', async () => {
+// The shared account holds iTaigi's words and words signed by a display name (實齋's 腔口差 list).
+test('entries/taigikeyboard: every entry credits its iTaigi contributors or a display name', async () => {
   const dir = new URL('../entries/taigikeyboard/', import.meta.url);
   const files = await readdir(dir);
   assert.ok(files.length > 17000, `${files.length} files`);
   for (const file of files) {
     const entry = JSON.parse(await readFile(new URL(file, dir), 'utf8'));
-    assert.ok(entry.contributor_id === 241070258 && entry.itaigi_contributors.length > 0, file);
+    assert.ok(entry.contributor_id === 241070258 && (entry.itaigi_contributors.length > 0) !== (entry.display_name !== ''), file);
   }
 });
 
@@ -391,6 +392,8 @@ test('home buildHome: newest community words first, one row per headword', () =>
     { key: 'k1', ...itaigiRow('米粉', 'bí-hún', ['食食'], ['阿明']) },
     { key: 'k4', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-20', { meaning: '鹹 ê 粿' })]) },
     { key: 'k5', ...communityRow('', 'kué-á', [attest('2026-11-28', { contributor: 'hubot', contributor_id: 480938, display_name: '阿雲' })]) },
+    // an imported list under the project's account stays out, display name or not
+    { key: 'k6', ...communityRow('書', 'sir', [attest('2026-12-03', { contributor: 'taigikeyboard', contributor_id: IMPORT_ACCOUNT_ID, display_name: '實齋' })]) },
     // another reading of 鹹粿's headword, newer: one row for both, its reading first
     { key: 'k6', headword: 'k4', ...communityRow('鹹粿', 'kiâm-ké', [attest('2026-11-22')]) },
   ];

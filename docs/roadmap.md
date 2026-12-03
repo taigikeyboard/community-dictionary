@@ -1434,3 +1434,24 @@ Deliberately not adopted:
   column, many sentences), **taigi-corpus prose** (texts, not words; later word-frequency evidence
   only).
 - **Attesting or discussing reference words** — needs a Worker path and a keyed snapshot; not asked.
+
+## 實齋's 腔口差 list (2026-12-03)
+
+Maintainer ask 2026-12-03: import 實齋's accent-variant readings (TaigiKeyboard's khpoo 齒盤補充辭典,
+4,202 `hanji,tl` rows, no accents, meaning or tags), copied verbatim to `sources/khpoo/khpoo.csv`.
+Maintainer choices (recommended options taken): credited as the `taigikeyboard` account with
+`display_name` 實齋 (the shared-account use of display names); `accents` left empty (the list does
+not say which accent); 實齋 agreed to `LICENSE-DATA`.
+
+`scripts/import-khpoo.js` (one-off, dry run by default, deleted once pushed): 4,129 new readings;
+69 whose key an official reading or an entry already holds are left out (nothing to add), 4 rows
+repeat. Headwords follow § Accent variants on one card — readings of one Hanji join when they align
+character by syllable and differ by 教典 語音差異 or a 漳泉 correspondence — plus tone 6 ~ 7 (泉腔
+陽上: 士 sǐr ~ sū; the list writes 720 tone-6 readings; 教典 writes tone 6 only for 鹿港). A new reading joins the one
+existing headword it fits (528 groups, e.g. 梳 sere under 教典's se / sue; 弓 kirn kept apart from 教典's 弓 king, bow, which a 弓蕉 語音差異 would have joined), new readings fitting none
+share a new headword (2,310), fitting two (20, e.g. 書 sir: 教典's su / si and tsu) get a new one.
+Existing files are not changed. 646 Hanji still have readings on separate cards: 584 reach
+`/accent-review` (listed as `[社群]`, but these are the maintainer's to judge, not 實齋's), 62 sit only on
+official headwords besides the new one and stay as they are. 203 rows are Japanese loanwords written in kana (アルミ a-lú-mih), kept as written.
+`entries/taigikeyboard/` no longer means iTaigi only: each file credits iTaigi names or a display name.
+The homepage newest words leave out the `taigikeyboard` account (iTaigi and imported lists; maintainer 2026-12-03), so the list stays the 11 contributors' words instead of 100 of 實齋's; search ranking (`scripts/compile.js` community-first tier) still counts these readings as community ones.

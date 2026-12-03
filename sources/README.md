@@ -21,6 +21,15 @@ directory by default. Each file's git blob SHA is recorded in `official/sources.
 Copies are verbatim and unchanged (BY-ND allows that with attribution). 工藝詞庫 joined later that
 day, once the maintainer gave its licence.
 
+## Contributed lists
+
+Word lists a contributor gave the project, imported as entry files (so they are editable and
+shared under the site's data licence, `LICENSE-DATA`) and kept here as given.
+
+| File | List | Contributor | Imported |
+|---|---|---|---|
+| `khpoo/khpoo.csv` | 腔口差 readings, one `hanji,tl` row each (TaigiKeyboard's khpoo 齒盤補充辭典, `dictionary/sources/supplementary/khpoo/data/raw/khpoo.csv`, blob 2a43662) | 實齋 (maintainer 2026-12-03: agreed to `LICENSE-DATA`) | 2026-12-03, `entries/taigikeyboard/` with display name 實齋 |
+
 ## Reference dictionaries
 
 Read-only words the site shows in a result group of their own (roadmap § Reference dictionaries),

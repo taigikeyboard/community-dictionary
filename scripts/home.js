@@ -17,6 +17,11 @@ export const DAILY_LONGEST = 6;
 
 const HAN_ONLY = /^\p{Script=Han}+$/u;
 
+// the project's own account (taigikeyboard): it holds imported lists — iTaigi's words and 實齋's
+// 腔口差 list — which would fill the newest words in one day (maintainer 2026-12-03: keep them out)
+export const IMPORT_ACCOUNT_ID = 241070258;
+const imported = (attestation) => fromItaigi(attestation) || attestation.contributor_id === IMPORT_ACCOUNT_ID;
+
 // FNV-1a over the UTF-16 code units: a stable, well-spread order that does not follow file order.
 function hash(text) {
   let value = 0x811c9dc5;
@@ -41,7 +46,7 @@ export function buildHome(rows) {
   const attestations = rows
     .flatMap((row) =>
       row.attestations
-        .filter((a) => !fromItaigi(a))
+        .filter((a) => !imported(a))
         .map((a) => ({
           headword: row.headword ?? row.key,
           hanji: row.hanji,
