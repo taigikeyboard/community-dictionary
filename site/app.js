@@ -43,6 +43,9 @@ function renderSearch() {
     ask.href = questionsRoute(input.value);
   });
   view.replaceChildren(backButton(), hero(t('search.title')), box, h('p', { class: 'search-ask' }, t('search.ask'), ' ', ask));
+  // the page is for searching: its words load now (index.html preloads them on a cold visit), so the
+  // first keystroke finds them in; a failure is retried by the box at that keystroke
+  loadRows().catch(() => {});
 }
 
 // A cards page: `title` over a lead line (a tag's Tâi-lô), then the words `pick(rows)` chooses,

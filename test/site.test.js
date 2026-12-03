@@ -407,3 +407,16 @@ test('searchEquivalents: equal, then starting, then holding the query, in row or
   assert.deepEqual(searchEquivalents(rows, 'mouth', { lang: 'ja' }), []);
   assert.deepEqual(searchEquivalents(rows, '', { lang: 'zh' }), []);
 });
+
+test('index.html preloads the word files exactly on the routes whose page draws from every word at once', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const page = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
+  const source = page.match(/if \((\/\^#.*?\/)\.test\(location\.hash\)\)/)[1];
+  const preloads = new Function(`return ${source}`)();
+  // the pages that call loadRows as they render (site/app.js, submit-page.js readingPage)
+  const drawing = new Set(['search', 'word', 'tag', 'contributor', 'contributors', 'attest', 'add']);
+  const key = 'a'.repeat(16);
+  const hashes = ['', '#/', '#/search', '#/search/x', '#/word/喙/tshuì', '#/word', '#/word/a', '#/tag/動物', '#/tag/', '#/contributor/octocat', '#/contributor', '#/contributors', '#/contributors/x',
+    `#/attest/${key}`, `#/add/${key}`, '#/mine', `#/edit/octocat/${key}`, '#/submit', '#/submit/accent', '#/questions', '#/ref/喙/tshuì'];
+  for (const hash of hashes) assert.equal(preloads.test(hash), drawing.has(parseRoute(hash).page), hash);
+});

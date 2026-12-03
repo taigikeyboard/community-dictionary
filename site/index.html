@@ -42,6 +42,18 @@
         if (typeof value === "string") root.dataset[name] = value;
       }
     } catch {}
+    // a page that draws from every word at once (site/data.js loadRows: 揣詞, a word, tag or
+    // contributor page, 貢獻者, the forms on a reading) starts its two word files now, before the
+    // modules load; loadRows fetches the same URLs and gets these responses (roadmap § Faster cold
+    // start). The homepage waits until its search box is entered; 我貢獻 and 修改 load them only
+    // for a signed-in reader. test/site.test.js keeps this list in step with logic.js parseRoute.
+    if (/^#\/(search|contributors|word\/[^/]+\/[^/]+|(tag|contributor)\/[^/]+|(attest|add)\/[0-9a-f]{16})$/.test(location.hash)) {
+      for (const file of ["search.json", "official.json"]) {
+        const link = document.createElement("link");
+        Object.assign(link, { rel: "preload", as: "fetch", crossOrigin: "anonymous", href: file });
+        document.head.append(link);
+      }
+    }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">

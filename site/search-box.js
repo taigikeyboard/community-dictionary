@@ -139,6 +139,9 @@ export function matchesPopover(root, locate, limit, { isSearch = false, href = n
   };
   root.addEventListener('focusin', (event) => {
     const next = locate(event.target);
+    // the search box starts loading the words (then the reference dictionaries') as soon as it is
+    // entered, not at the first keystroke
+    if (isSearch && next) load();
     if (next?.anchor === active?.anchor) return;
     active = next;
     update();

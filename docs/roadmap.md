@@ -664,7 +664,8 @@ read + pull-requests write, from a second private key kept as Actions secrets (m
 
 1. Payload: two files loaded together — community rows in `search.json`, official-only rows in
    `official.json`; both fetched in parallel and cards drawn once both are in (no layout shift,
-   [[no-layout-shift]]). Not preloaded (built): the homepage needs no rows until something is searched.
+   [[no-layout-shift]]). Not preloaded (built): the homepage needs no rows until something is searched
+   (2026-12-03: preloaded on the pages that draw from them, § Faster cold start).
    Shared-key rows stay in `search.json` with their official fields, the contributed spelling in
    `spelled` where it differs (for 修改). Within a card the attested reading comes first, as rows are
    ordered (community, iTaigi, official-only).
@@ -1361,7 +1362,7 @@ Pre-implementation review 2026-12-02: go with revisions; findings folded in belo
 - Load today: `site/data.js:32` `loadRows` waits for `search.json` (987 KB gzip) and `official.json`
   (1.8 MB gzip); seven callers (`app.js:57`, `mine-page.js:73,102`, `accent-page.js:113`,
   `submit-page.js:234,300`, `search-box.js:68`). The search box loads on the first keystroke
-  (`search-box.js:66-75`). Node, desktop: reference parse 8 ms, index 51 ms, +1.9 ms per keystroke.
+  (`search-box.js:66-75`; since 2026-12-03 on entering it, § Faster cold start). Node, desktop: reference parse 8 ms, index 51 ms, +1.9 ms per keystroke.
 - `findExisting` (`site/logic.js:318-319`) dedupes by `row.key`, so it cannot serve key-less rows;
   `searchRows` can. In the search box `exact` is never true (`logic.js:312` needs a non-empty `tl`),
   so the exact-before-tags order (`search-box.js:54-60`) is dead today — outside this slice.
@@ -1747,3 +1748,28 @@ on GitHub's free minutes (public repository: GitHub-hosted runners are free). On
 - Deliberately not adopted: Lighthouse CI (its page-load scores miss the search flow); real-user
   monitoring (a third-party beacon on the page; maintainer's call, not this round); a GitHub Pages
   site for charts (the JSON lines suffice until a trend is wanted).
+
+## Faster cold start (2026-12-03)
+
+Maintainer 2026-12-03: 「依據你的建議」 — after § Latency monitoring's first CI run (揣詞 and a word page
+cold ≈5.5 s), do (1) start the word files earlier, then (2) a word page loads only its own card.
+Measured cold (throttled as § Latency monitoring, local gzip server): HTML + 28 modules ≈0.9 s, the
+two word files 3.3 MB gzip ≈3.4 s (bandwidth-bound), parse + index + draw ≈0.5 s.
+
+- **C1 — earlier start.** `index.html`'s inline script preloads `search.json` + `official.json` on
+  the routes whose page draws from every word as it renders (揣詞, a word, tag or contributor page,
+  貢獻者, 我遮嘛按呢講 / 加一个讀音; 我貢獻 and 修改 only when signed in, so not preloaded);
+  `test/site.test.js` checks the list against `parseRoute`. 揣詞 starts `loadRows` as it renders;
+  the homepage search box starts it on focus. Measured: the files start at 0.18 s instead of 1.1 s,
+  done 0.06–0.16 s sooner (the link is the limit, not the start); for a reader who types a few
+  seconds after landing, the words are already loading.
+- **C2 — a word page loads its card only** (planned). `dist/cards/<kk>.json` by row-key prefix:
+  each key → its headword's rows plus the rows lending it readings (`otherAccents`) and its 教典
+  examples, rows in their search.json / official.json form; the page hashes (Hanji, Tâi-lô) with
+  `entryKey` and fetches one file (≈22 KB gzip, 256 files, ≈5.6 MB in all); `headwordGroups` runs
+  on that payload unchanged. Expected: a word page ≈1.3 s instead of ≈5.5 s.
+
+| Phase | Type | Scope | Status |
+|---|---|---|---|
+| C1 | `perf(site)` | route preload in `index.html`, 揣詞 `loadRows` on render, search box loads on focus, route test | Done 2026-12-03 |
+| C2 | `perf(site)` | `dist/cards/`, `loadCard`, word page from it | Pending |
