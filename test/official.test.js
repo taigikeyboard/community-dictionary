@@ -4,9 +4,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { entryKey } from '../lib/entry.js';
-import { checkExamplesFile, checkShard, EXAMPLES_PATH, findReading, officialHeadword, serializeExamples, serializeReading, shardPath } from '../lib/official.js';
+import { checkExamplesFile, checkOfficialEquivalentsFile, checkShard, EXAMPLES_PATH, findReading, officialHeadword, serializeExamples, serializeOfficialEquivalent, serializeReading, shardPath } from '../lib/official.js';
 import { checkOfficial } from '../scripts/check-tree.js';
-import { countErrors, gitBlobSha, kautianExamples, kautianReadings, kunggeReadings, mergeReadings, pairWords, readOdsSheets, slashReadings, sttiReadings, taigitvReadings } from '../scripts/import-official.js';
+import { countErrors, gitBlobSha, kautianExamples, kautianReadings, kunggeReadings, mandarinList, mergeReadings, officialEquivalents, pairWords, readOdsSheets, slashReadings, sttiReadings, taigitvReadings } from '../scripts/import-official.js';
 
 // Tests for the official snapshot: the importer's ODS reading and merge rules, and CI's shard check.
 
@@ -119,7 +119,9 @@ test('sttiReadings: one headword per word, one-word cells as written, the rest d
   const { readings, dropped } = sttiReadings(rows);
   assert.deepEqual(readings.map(({ id, hanji, tl }) => [id, hanji, tl]), [['100083-1', '上游', 'siōng-iû'], ['100083-2', '水頭', 'tsuí-thâu'], ['100001-1', '110', 'it it khòng']]);
   assert.deepEqual(dropped.map((d) => [d.id, d.reason]), [['103556', 'stti: Hanji words and Tâi-lô do not pair']]);
-  assert.throws(() => sttiReadings([['序號', '臺羅']]), /lacks 臺灣台語詞彙/);
+  assert.throws(() => sttiReadings([['序號', '臺羅']]), /lacks 學科術語, 臺灣台語詞彙/);
+  // the 學科術語 cell is the reading's Mandarin, whole
+  assert.deepEqual(readings.map((r) => r.zh), [['上游'], ['上游'], ['110']]);
 });
 
 test('mergeReadings: one line per key, sources united, accents per 詞目, priority and 詞目 first', async () => {
@@ -129,7 +131,7 @@ test('mergeReadings: one line per key, sources united, accents per 詞目, prior
     語音差異: [['49', '八', 'pueh', '', '', '', '', '', '', '', 'pueh', '']],
   }));
   const taigitv = taigitvReadings([{ id: 7, title: '八', pn: ['pueh'], tags: [{ id: 1, title: '食物' }, { id: 2, title: '生活' }] }, { id: 8, title: '', pn: ['bàng-gà'] }]);
-  const { readings: stti } = sttiReadings([['序號', '臺灣台語詞彙', '臺羅'], ['100001', '八', 'pat\u0007']]);
+  const { readings: stti } = sttiReadings([['序號', '學科術語', '臺灣台語詞彙', '臺羅'], ['100001', '八', '八', 'pat\u0007']]);
   const { readings, dropped } = await mergeReadings([...kautian, ...taigitv, ...stti]);
   const pueh = readings.find((r) => r.tl === 'pueh');
   assert.deepEqual(pueh.sources, [{ source: 'kautian', id: '49' }, { source: 'taigitv', id: '7' }]);
@@ -201,7 +203,7 @@ test('mergeReadings: 詞彙比較 accents join 教典 readings, add readings of 
       ['7', '中和', '臺南混合腔', '中和', 'tiong-hô-á'],
     ],
   }));
-  const { readings: stti } = sttiReadings([['序號', '臺灣台語詞彙', '臺羅'], ['100001', '講古', 'káng-kóo']]);
+  const { readings: stti } = sttiReadings([['序號', '學科術語', '臺灣台語詞彙', '臺羅'], ['100001', '說書', '講古', 'káng-kóo']]);
   const { readings, dropped } = await mergeReadings([...kautian, ...stti]);
   const spelled = (tl) => readings.find((r) => r.tl === tl);
   // an existing 教典 reading takes the accent, keeps its sources
@@ -227,6 +229,54 @@ test('mergeReadings: 詞彙比較 accents join 教典 readings, add readings of 
     '詞彙比較 講古 宜蘭偏漳腔: only 學科術語辭典 lists the reading',
     '詞彙比較 講古 臺北偏泉腔: only 學科術語辭典 lists the reading',
   ]);
+});
+
+test('officialEquivalents: a word’s Mandarin on its reading’s headword; a 詞彙比較 concept only on its own 詞目’s', async () => {
+  const { readings: kautian } = kautianReadings(sheets({
+    詞目: [['49', '主詞目', '病院', 'pīnn-īnn'], ['5', '主詞目', '講古', 'kóng-kóo'], ['9', '主詞目', '柴梳', 'tshâ-se'], ['7', '主詞目', '中和', 'Tiong-hô'], ['8', '主詞目', '中和', 'tiong-hô']],
+    詞彙比較: [
+      ['1', '醫院', '臺北偏泉腔', '病院', 'pīnn-īnn'],
+      ['1', '醫院', '鹿港偏泉腔', '病院', 'pǐnn-ǐnn'],
+      ['3', '中和', '宜蘭偏漳腔', '中和', 'tiong-hô'],
+      ['4', '講古', '臺北偏泉腔', '講古', 'káng-kóo'],
+      ['5', '梳（第2筆）', '鹿港偏泉腔', '柴梳', 'tshâ-se(大)'],
+    ],
+  }));
+  const { readings: stti } = sttiReadings([['序號', '學科術語', '臺灣台語詞彙', '臺羅'], ['100001', '說書、講評', '講古', 'káng-kóo']]);
+  const candidates = [...kautian, ...stti];
+  const { readings } = await mergeReadings(candidates);
+  const { equivalents, dropped } = await officialEquivalents(candidates, readings);
+  // trace: 醫院 lands twice on 詞目 49's headword (its own line and the new pǐnn-ǐnn one) → one line;
+  // 中和 has no single 詞目; káng-kóo's line is 學科's, so 詞目 5's 講古 stays off it while 學科's term
+  // (kept whole) goes on; 梳 loses its 第2筆 marker
+  assert.deepEqual(equivalents.map(({ source, id, values }) => [source, id, values]).sort(), [
+    ['kautian', '49', ['醫院']],
+    ['kautian', '9', ['梳']],
+    ['stti', '100001-1', ['說書、講評']],
+  ]);
+  assert.equal(equivalents.find((e) => e.id === '49').headword, await officialHeadword('kautian', '49'));
+  assert.deepEqual(dropped, []);
+  // the file the importer writes passes CI's check
+  const text = equivalents.map((e) => `${serializeOfficialEquivalent(e)}\n`).join('');
+  assert.deepEqual((await checkOfficialEquivalentsFile(text, new Set(readings.map((r) => r.headword)))).errors, []);
+});
+
+test('mandarinList splits 、 and ；, drops blanks and repeats', () => {
+  assert.deepEqual(mandarinList('夾腳拖、人字拖'), ['夾腳拖', '人字拖']);
+  assert.deepEqual(mandarinList('飯叉；飯扒；飯叉'), ['飯叉', '飯扒']);
+  assert.deepEqual(mandarinList(' '), []);
+});
+
+test('checkOfficialEquivalentsFile: shape, source, headword, values, order', async () => {
+  const path = 'official/equivalents.jsonl';
+  const line = (headword, source, id, values) => serializeOfficialEquivalent({ headword, source, id, values });
+  const errors = async (lines) => (await checkOfficialEquivalentsFile(`${lines.join('\n')}\n`, new Set(['aaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbb']))).errors;
+  assert.deepEqual(await errors([line('aaaaaaaaaaaaaaaa', 'kautian', '49', ['醫院']), line('aaaaaaaaaaaaaaaa', 'stti', '100001-1', ['說書'])]), []);
+  assert.deepEqual(await errors([line('cccccccccccccccc', 'kautian', '49', ['醫院'])]), [`${path}:1: headword: no official reading has it`]);
+  assert.deepEqual(await errors([line('aaaaaaaaaaaaaaaa', 'nowhere', '1', ['x'])]), [`${path}:1: source, id: must name an upstream word of a known source`]);
+  assert.deepEqual(await errors([line('aaaaaaaaaaaaaaaa', 'kautian', '49', [])]), [`${path}:1: values: must be a non-empty array`]);
+  assert.deepEqual(await errors([line('aaaaaaaaaaaaaaaa', 'kautian', '49', ['x', 'x'])]), [`${path}:1: values: duplicate value`]);
+  assert.deepEqual(await errors([line('aaaaaaaaaaaaaaaa', 'stti', '100001-1', ['說書']), line('aaaaaaaaaaaaaaaa', 'kautian', '49', ['醫院'])]), [`${path}:2: line: sorted by headword, source, id, each once`]);
 });
 
 test('checkShard: otherAccents shape, owner and order', async () => {
@@ -287,12 +337,12 @@ test('gitBlobSha matches git hash-object', () => {
 test('checkOfficial: stray files and directories', async (t) => {
   const root = mkdtempSync(join(tmpdir(), 'official-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  assert.deepEqual(await checkOfficial(root), { readings: [], examples: [], errors: [] });
+  assert.deepEqual(await checkOfficial(root), { readings: [], examples: [], equivalents: [], errors: [] });
   mkdirSync(join(root, 'official/sub'), { recursive: true });
   writeFileSync(join(root, 'official/README.md'), 'x');
   writeFileSync(join(root, 'official/notes.txt'), 'x');
   assert.deepEqual((await checkOfficial(root)).errors, [
-    'official/notes.txt: not a shard <hh>.jsonl or one of README.md, sources.json, dropped.tsv, examples.jsonl',
+    'official/notes.txt: not a shard <hh>.jsonl or one of README.md, sources.json, dropped.tsv, examples.jsonl, equivalents.jsonl',
     'official/sub: not a regular file',
   ]);
 });

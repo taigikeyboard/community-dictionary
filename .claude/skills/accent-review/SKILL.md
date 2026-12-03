@@ -12,7 +12,8 @@ before anything is written**. Decisions go to `docs/accent-variants/decisions.ts
 asked twice.
 
 A join changes only the `headword` line of the moving readings' entry files (which card they sit
-on); every other field, the file names and each contributor's own file stay as they are.
+on); every other field, the file names and each contributor's own file stay as they are. The 華語 /
+English / 日本語 of a card the join empties (`equivalents/`) move onto the joined card.
 
 Talk to the maintainer in 台灣華語. Data and Tâi-lô stay as written.
 
@@ -162,7 +163,9 @@ the accent review): the wrong iTaigi file folds into the right reading's file an
    existing file, new reading, bare duplicate not written); check each belongs to this batch.
    For each `card goes: <hanji> <headword>` line, check the repository's discussions for a title
    ending ` · <headword>` (`gh api graphql`); tell the maintainer about any found before writing.
-   Then `node scripts/typo-fix.js apply --write`. It refuses a wrong file carrying anything but tags
+   An `equivalents follow:` line moves that card's 華語 (if any) with its readings; an
+   `equivalents stay:` line (its readings fold into two cards) is the maintainer's to move by hand —
+   tell them. Then `node scripts/typo-fix.js apply --write`. It refuses a wrong file carrying anything but tags
    and iTaigi names, and a right reading held only by a contributor's file: fix those by hand or
    leave them to the contributor.
 5. `npm test`, `npm run build`, `make preview`, a word page to check (the right reading's), then

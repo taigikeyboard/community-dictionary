@@ -1,5 +1,6 @@
 import { audioKey } from '../lib/audio.js';
 import { credit, fromItaigi } from '../lib/entry.js';
+import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { kautianIds, OFFICIAL_SOURCES } from '../lib/official.js';
 import { REFERENCE_SOURCES } from '../lib/reference.js';
 import { AUDIO_URL, REPO_URL } from './config.js';
@@ -167,9 +168,11 @@ function creditLinks(attestations, names) {
 // `user` is the signed-in contributor, or null: 修改 edits their own attestation, else the earliest
 // (compile.js orders attestations by date); 我遮嘛按呢講 shows unless they already attest it.
 // `examples`, the headword's official examples on the first reading 教典 credits (so they sit beside
-// its source), or the 教典 例句 quoted on this reading (word page only), follow the community's in 例句. A 俗唸作 / 合音唸作
+// its source), or the 教典 例句 quoted on this reading (word page only), follow the community's in 例句.
+// `equivalents` { lang: [value] }, the card's 華語 / English / 日本語 (roadmap § Equivalents; word page
+// only), sit on its first reading after the meaning. A 俗唸作 / 合音唸作
 // reading is labelled after its Tâi-lô.
-function readingSection(row, { title = null, user = null, titleHanji = null, examples = [] }) {
+function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], equivalents = {} }) {
   const { attestations } = row;
   const own = user ? attestations.find((a) => a.contributor_id === user.id) : null;
   const target = own ?? attestations[0] ?? null;
@@ -179,6 +182,8 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
   const details = [
     [t('field.accents'), listJoin(accents)],
     [t('field.meaning'), pick('meaning').join('\n')],
+    // 、, not listJoin's comma: a 華語 value may itself hold one (人為刀俎，我為魚肉)
+    ...EQUIVALENT_LANGS.map((lang) => [t(`field.${lang}`), (equivalents[lang] ?? []).join('、')]),
     [t('field.examples'), exampleList([...attestations.flatMap((a) => a.examples), ...examples])],
     [t('field.note'), pick('note').join('\n')],
   ].filter(([, value]) => value !== '' && value !== null);
@@ -235,7 +240,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
 // then 加一个讀音. With `headword` the card leads with the word, linked to its own page (tag pages,
 // where the word page also holds its 討論, discussion.js); a word page already names it in the
 // heading.
-function wordCard(group, { headword, user = null, examples = null }) {
+function wordCard(group, { headword, user = null, examples = null, equivalents = null }) {
   const [first] = group;
   // the reading the official examples go under: the first 教典 credits (its 詞目's own reading leads,
   // logic.js headwordGroups; community readings come before the rest); a quoted one goes under the
@@ -248,7 +253,13 @@ function wordCard(group, { headword, user = null, examples = null }) {
     'article',
     { class: 'word-card' },
     group.map((row, i) =>
-      readingSection(row, { title: i === 0 ? title : null, user, titleHanji: i > 0 ? first.hanji : null, examples: examplesOf(row, i) }),
+      readingSection(row, {
+        title: i === 0 ? title : null,
+        user,
+        titleHanji: i > 0 ? first.hanji : null,
+        examples: examplesOf(row, i),
+        equivalents: i === 0 ? (equivalents?.get(headwordOf(first)) ?? {}) : {},
+      }),
     ),
     h('a', { class: 'card-add', href: addReadingRoute(first.key) }, icon('plus'), t('card.addReading')),
   );

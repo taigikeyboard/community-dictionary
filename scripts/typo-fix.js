@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { entryKey } from '../lib/entry.js';
+import { printEquivalentMoves } from './equivalents.js';
 import { planFolds, writeFolds } from './fold.js';
 import { count, loadDecisions, loadRows, loadTsv, localDate, option, READING_SEPARATOR, readingLabel, readingOf } from './accent-review.js';
 
@@ -89,6 +90,7 @@ if (import.meta.main) {
     const plan = await planFixes(rows, fixes, loadDecisions());
     for (const step of plan.steps) console.log(step);
     for (const label of plan.vanishing) console.log(`card goes: ${label}`);
+    printEquivalentMoves(plan);
     if (write) writeFixes(plan);
     console.log(`typo-fix: ${fixes.length} fix(es) of ${date}, ${plan.writes.length} file(s) ${write ? 'written' : 'to write'}, ${plan.deletes.length} ${write ? 'deleted' : 'to delete (dry run; --write to apply)'}`);
   } else {

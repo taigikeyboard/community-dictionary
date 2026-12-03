@@ -1,23 +1,25 @@
 #!/usr/bin/env node
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { audioText, MANIFEST_PATH, parseManifest } from '../lib/audio.js';
 import { credit, fromItaigi, pairText } from '../lib/entry.js';
 import { foldSearch } from '../site/logic.js';
 import { examplesFile, officialHeadword, packOfficialRow } from '../lib/official.js';
 import { packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
-import { checkOfficial, checkTree } from './check-tree.js';
+import { EQUIVALENT_LANGS, equivalentsFile } from '../lib/equivalents.js';
+import { checkEquivalents, checkOfficial, checkTree } from './check-tree.js';
 import { quotedExamples } from './quoted-examples.js';
 import { buildReference, readReference, referenceSummary } from './reference.js';
 
-// Compiles entries/ and official/ into the site's rows, one per (Hanji, Tâi-lô) key listing every
+// Compiles entries/, official/ and equivalents/ into the site's rows, one per (Hanji, Tâi-lô) key listing every
 // attesting contributor and the headword the row belongs to: dist/search.json (every row with an
 // attestation), dist/official.json (official readings no one has attested) and dist/dictionary.csv
 // (community data only, CC0); plus dist/reference.json, the reference dictionaries' readings none of
 // those rows hold (scripts/reference.js, CC BY-SA 4.0).
 
-// headword last, so a reader that counts columns keeps working
-const CSV_HEADER = 'key,hanji,tl,accents,tags,place,meaning,examples,note,contributors,headword';
+// new columns go last, so a reader that counts columns keeps working (headword, then the
+// community's equivalents, roadmap § Equivalents)
+const CSV_HEADER = `key,hanji,tl,accents,tags,place,meaning,examples,note,contributors,headword,${EQUIVALENT_LANGS.join(',')}`;
 const FORMULA_START_RE = /^[=+\-@\t\r]/;
 const NEEDS_QUOTES_RE = /[",\n]/;
 
@@ -110,8 +112,9 @@ function csvCell(value) {
   return NEEDS_QUOTES_RE.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
 }
 
-// List-valued columns join with "; "; free-text columns join distinct values with a newline.
-export function toCsv(rows) {
+// List-valued columns join with "; "; free-text columns join distinct values with a newline, as
+// do a row's equivalents (`equivalents`: row key → { lang: [value] }, communityEquivalents).
+export function toCsv(rows, equivalents = new Map()) {
   const lines = [CSV_HEADER];
   for (const { key, headword, hanji, tl, attestations } of rows) {
     const pick = (field) => attestations.map((a) => a[field]);
@@ -128,6 +131,7 @@ export function toCsv(rows) {
       unique(pick('note')).join('\n'),
       unique(attestations.flatMap(credit)).join('; '),
       headword,
+      ...EQUIVALENT_LANGS.map((lang) => (equivalents.get(key)?.[lang] ?? []).join('\n')),
     ];
     lines.push(cells.map(csvCell).join(','));
   }
@@ -153,26 +157,67 @@ export function withAudio(rows, manifestText) {
 // 例句) as [hanji, tl], or, for a card with none of its own, the 教典 例句 quoted on it (`quoted`,
 // scripts/quoted-examples.js) as [hanji, tl, 詞目id, row key, 詞目 Hanji].
 export async function writeExamples(outDir, lines, quoted) {
-  await mkdir(join(outDir, 'examples'), { recursive: true });
-  const byHeadword = [...lines.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])]), ...quoted];
-  const files = Map.groupBy(byHeadword, ([headword]) => examplesFile(headword));
+  await writeByHeadword(outDir, [...lines.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])]), ...quoted], examplesFile);
+}
+
+// [headword, value] pairs → dist/<fileOf(headword)>, one JSON object { headword: value } per file:
+// the per-headword files the word page fetches (examples, equivalents).
+async function writeByHeadword(outDir, pairs, fileOf) {
+  const files = Map.groupBy(pairs, ([headword]) => fileOf(headword));
+  await Promise.all([...new Set([...files.keys()].map((file) => dirname(join(outDir, file))))].map((dir) => mkdir(dir, { recursive: true })));
   await Promise.all([...files].map(([file, group]) => writeFile(join(outDir, file), JSON.stringify(Object.fromEntries(group)))));
 }
 
-// Writes the dist/ files the header names, and dist/examples/; returns false (after logging)
-// on invalid entries or official readings.
+// The community's equivalents (equivalents/) by row key, each row taking its card's (`rows` after
+// official headwords apply; a card's rows share them), the lines some card holds (`kept`), and the
+// orphans: lines whose headword no card holds any more (a join or a re-import moved it), which
+// compile skips and logs.
+export function communityEquivalents(rows, lines) {
+  const byHeadword = Map.groupBy(lines, (line) => line.headword);
+  const byKey = new Map();
+  const used = new Set();
+  for (const row of rows) {
+    const own = byHeadword.get(row.headword);
+    if (!own) continue;
+    used.add(row.headword);
+    const byLang = Map.groupBy(own, (line) => line.lang);
+    byKey.set(row.key, Object.fromEntries(EQUIVALENT_LANGS.map((lang) => [lang, (byLang.get(lang) ?? []).map((line) => line.value)])));
+  }
+  return { byKey, kept: lines.filter((line) => used.has(line.headword)), orphans: lines.filter((line) => !used.has(line.headword)) };
+}
+
+// The equivalents the word page fetches (roadmap § Equivalents): dist/<equivalentsFile>, one per
+// headword prefix, { headword: { lang: [[value, kind]] } }, kind "official" (official/equivalents.jsonl,
+// Mandarin, under its source's licence) or "community" (equivalents/, its orphans already left out);
+// the official values first, then the community's, each value once.
+export async function writeCardEquivalents(outDir, official, community) {
+  const byHeadword = new Map();
+  const add = (headword, lang, value, kind) => {
+    const card = byHeadword.get(headword) ?? {};
+    const list = (card[lang] ??= []);
+    if (!list.some(([known]) => known === value)) list.push([value, kind]);
+    byHeadword.set(headword, card);
+  };
+  for (const line of official) for (const value of line.values) add(line.headword, 'zh', value, 'official');
+  for (const line of community) add(line.headword, line.lang, line.value, 'community');
+  await writeByHeadword(outDir, [...byHeadword], equivalentsFile);
+}
+
+// Writes the dist/ files the header names, and dist/examples/ and dist/equivalents/; returns false (after logging)
+// on invalid entries, official readings or equivalents.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
 // command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule.
 export async function compile(root, { romanize } = {}) {
-  const [{ checked, errors, count }, official, readings] = await Promise.all([
+  const [{ checked, errors, count }, official, equivalents, readings] = await Promise.all([
     checkTree(root),
     checkOfficial(root),
+    checkEquivalents(root),
     readReference(root),
   ]);
-  const problems = [...errors, ...official.errors];
+  const problems = [...errors, ...official.errors, ...equivalents.errors];
   if (problems.length > 0) {
     for (const e of problems) console.error(e);
-    console.error(`compile: ${problems.length} errors in entries/ or official/; run npm run validate`);
+    console.error(`compile: ${problems.length} errors in entries/, official/ or equivalents/; run npm run validate`);
     return false;
   }
   const community = groupEntries(checked);
@@ -182,7 +227,11 @@ export async function compile(root, { romanize } = {}) {
   const rows = withAudio(withOfficial(community, await withOtherHeadwords(official.readings)), manifest);
   const outDir = join(root, 'dist');
   await mkdir(outDir, { recursive: true });
-  await writeFile(join(outDir, 'dictionary.csv'), toCsv(community));
+  const { byKey, kept, orphans } = communityEquivalents(rows, equivalents.lines);
+  // a warning in the pull request's checks, never an error: a contributor's join may leave one
+  for (const o of orphans) console.log(`::warning::equivalents/${o.lang}: ${o.headword} "${o.value}" names no card; move it to the card its words joined`);
+  await writeFile(join(outDir, 'dictionary.csv'), toCsv(community, byKey));
+  await writeCardEquivalents(outDir, official.equivalents, kept);
   const attested = rows.filter((row) => row.attestations.length > 0).map((row) => searchRow(row, romanize));
   // packed (lib/official.js); the site unpacks them (site/data.js)
   const unattested = rows.filter((row) => row.attestations.length === 0).map((row) => packOfficialRow({ ...row, ...romanize?.(row.tl) }));

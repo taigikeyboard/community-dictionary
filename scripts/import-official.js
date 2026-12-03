@@ -5,14 +5,16 @@ import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { cleanText, entryKey, issueText, readingIssues } from '../lib/entry.js';
-import { EXAMPLES_PATH, OFFICIAL_ACCENTS, OFFICIAL_DIR, OFFICIAL_SOURCES, OFFICIAL_VARIANTS, officialHeadword, serializeExamples, serializeReading, shardPath, SOURCE_ORDER } from '../lib/official.js';
+import { checkText, cleanText, entryKey, issueText, readingIssues } from '../lib/entry.js';
+import { EQUIVALENT_LIMIT } from '../lib/equivalents.js';
+import { EXAMPLES_PATH, OFFICIAL_ACCENTS, OFFICIAL_DIR, OFFICIAL_EQUIVALENTS_PATH, OFFICIAL_SOURCES, OFFICIAL_VARIANTS, officialEquivalentOrder, officialHeadword, serializeExamples, serializeOfficialEquivalent, serializeReading, shardPath, SOURCE_ORDER } from '../lib/official.js';
 import { parseCsv } from './import-batch.js';
 import { inTagOrder, kautianTags, kunggeTags, taigitvTags, withWordChild } from './official-tags.js';
 
 // Writes the official snapshot (roadmap § Official base words) from the raw sources, laid out as
 // <source>/<file> (TaigiKeyboard's dictionary/sources/official without its data/raw levels):
-// official/<hh>.jsonl, official/examples.jsonl (教典 例句 by headword), official/sources.json
+// official/<hh>.jsonl, official/examples.jsonl (教典 例句 by headword), official/equivalents.jsonl
+// (each word's Mandarin by headword), official/sources.json
 // (input blob SHAs and row counts, read by the weekly import's fingerprint check) and
 // official/dropped.tsv.
 //
@@ -90,6 +92,12 @@ const ACCENT_SHEET = KAUTIAN_SHEETS.indexOf('語音差異');
 const COMPARED = KAUTIAN_SHEETS.indexOf('詞彙比較');
 // read besides the reading sheets (kautianExamples)
 const EXAMPLE_SHEET = '例句';
+// a 詞彙比較 concept's 第N筆 marker (生瘡（第2筆）); its other notes (父親(面稱)) are kept
+const NTH_RE = /\s*[(（]第\d+筆[)）]/gu;
+// A Mandarin cell → its distinct values: 新詞, 工藝 and 詞彙比較 list several split by 、 or ；
+// (maintainer 2026-12-03: BY-ND cells may be split); 學科's 、 and / are part of one term, so it
+// is read whole.
+export const mandarinList = (cell) => [...new Set(cell.split(/[、；;]/).map(cleanText).filter(Boolean))];
 // a 詞彙比較 cell's usage note, as 柴梳 `tshâ-se(大)` or `（透）中晝`: not part of the word
 const NOTE_RE = /^\s*[(（][^)）]*[)）]|[(（][^)）]*[)）]\s*$/gu;
 // the leading columns read by position; a changed layout stops the import
@@ -145,7 +153,7 @@ export function kautianReadings(sheets) {
     const [hanji, tl] = [noted, notedTl].map((cell) => cell.replace(NOTE_RE, ''));
     const owners = idsByHanji.get(firstForm(hanji)) ?? [];
     const unowned = owners.length !== 1 && { unowned: owners.length === 0 ? 'no 教典 詞目 has this Hanji' : 'several 教典 詞目 have this Hanji' };
-    add(COMPARED, owners.length === 1 ? owners[0] : '', hanji, tl, [accent], { concept, ...unowned });
+    add(COMPARED, owners.length === 1 ? owners[0] : '', hanji, tl, [accent], { concept, zh: mandarinList(concept.replace(NTH_RE, '')), ...unowned });
   }
   return { readings, dropped };
 }
@@ -184,7 +192,8 @@ export function taigitvReadings(words) {
     }
     const hanji = cleanText(word.title);
     const tags = taigitvTags(word.tags ?? []);
-    return word.pn.map((tl) => ({ source: 'taigitv', id: String(word.id), hanji, tl: cleanText(tl), accents: [], tags }));
+    const zh = mandarinList(typeof word.zh === 'string' ? word.zh : '');
+    return word.pn.map((tl) => ({ source: 'taigitv', id: String(word.id), hanji, tl: cleanText(tl), accents: [], tags, zh }));
   });
 }
 
@@ -214,12 +223,13 @@ export function pairWords(words, tokens) {
   return solve(0, 0, false);
 }
 
-// 學科術語's raw CSV (序號, 臺灣台語詞彙, 臺羅, …) → candidate readings, one headword per Hanji word
+// 學科術語's raw CSV (序號, 學科術語, 臺灣台語詞彙, 臺羅, …) → candidate readings, the term (Mandarin) as
+// `zh`, one headword per Hanji word
 // (id 序號-n). A cell whose words cannot be paired is one reading as written when it holds one
 // word (110 → it it khòng), else dropped.
 export function sttiReadings(rows) {
   const [header, ...body] = rows;
-  const at = Object.fromEntries(['序號', '臺灣台語詞彙', '臺羅'].map((name) => [name, header.indexOf(name)]));
+  const at = Object.fromEntries(['序號', '學科術語', '臺灣台語詞彙', '臺羅'].map((name) => [name, header.indexOf(name)]));
   const missing = Object.keys(at).filter((name) => at[name] === -1);
   if (missing.length > 0) throw new Error(`stti: CSV header lacks ${missing.join(', ')}; the layout changed`);
   const readings = [];
@@ -228,7 +238,8 @@ export function sttiReadings(rows) {
     const number = row[at.序號].trim();
     const words = cleanText(row[at.臺灣台語詞彙]).split(/\s+/).filter(Boolean);
     const tokens = cleanText(row[at.臺羅]).split(/\s+/).filter(Boolean);
-    const reading = (word, tl) => ({ source: 'stti', id: `${number}-${word + 1}`, hanji: words[word] ?? '', tl, accents: [], tags: [] });
+    const term = cleanText(row[at.學科術語]);
+    const reading = (word, tl) => ({ source: 'stti', id: `${number}-${word + 1}`, hanji: words[word] ?? '', tl, accents: [], tags: [], zh: term ? [term] : [] });
     const pairs = pairWords(words, tokens) ?? (words.length <= 1 ? [[0, tokens.join(' ')]] : null);
     if (pairs) readings.push(...pairs.map(([word, tl]) => reading(word, tl)));
     else dropped.push({ source: 'stti', id: number, hanji: words.join(' '), tl: tokens.join(' '), reason: 'stti: Hanji words and Tâi-lô do not pair' });
@@ -249,7 +260,8 @@ export function slashReadings(tl) {
 }
 
 // 工藝詞庫's scrape [{ entriesBaseId, taiwaneseCharacters, romanizationSystem, childTypeName, … }] →
-// candidate readings; the Mandarin name, note, audio and pictures stay out.
+// candidate readings, the Mandarin name as `zh` (every synonym takes the cell's whole list); the
+// note, audio and pictures stay out.
 export function kunggeReadings(words) {
   const readings = [];
   const dropped = [];
@@ -262,7 +274,8 @@ export function kunggeReadings(words) {
     // id <entriesBaseId>-<n> as 學科術語's
     const hanjis = word.taiwaneseCharacters.split(/[;；]/).map(cleanText);
     const tlCells = word.romanizationSystem.split(/[;；]/).map(cleanText);
-    const base = { source: 'kungge', id: word.entriesBaseId, hanji: cleanText(word.taiwaneseCharacters), accents: [], tags: kunggeTags(word) };
+    const zh = mandarinList(typeof word.chineseCharacters === 'string' ? word.chineseCharacters : '');
+    const base = { source: 'kungge', id: word.entriesBaseId, hanji: cleanText(word.taiwaneseCharacters), accents: [], tags: kunggeTags(word), zh };
     if (hanjis.length !== tlCells.length) {
       dropped.push({ ...base, tl: word.romanizationSystem, reason: 'kungge: Hanji and Tâi-lô list different numbers of words' });
       continue;
@@ -348,6 +361,35 @@ export async function mergeReadings(candidates) {
   return { readings, dropped };
 }
 
+// Candidates' Mandarin (`zh`) → official/equivalents.jsonl lines { headword, source, id, values } in
+// officialEquivalentOrder: an upstream word's values go on the headword of the line holding its
+// reading's key; a 詞彙比較 concept only where its row's one 詞目 heads that line (else it would name
+// another word's card). Values over the limit or not one line are left out and returned as dropped.
+export async function officialEquivalents(candidates, readings) {
+  const lineOf = new Map(readings.map((reading) => [reading.key, reading]));
+  const byWord = new Map();
+  const dropped = [];
+  for (const candidate of candidates) {
+    if (!candidate.zh?.length || readingIssues(candidate).length > 0) continue;
+    const line = lineOf.get(await entryKey(candidate.hanji, candidate.tl));
+    if (!line) continue;
+    if (candidate.sheet === COMPARED && (candidate.id === '' || line.headword !== (await officialHeadword('kautian', candidate.id)))) continue;
+    const values = candidate.zh.filter((value) => {
+      const issues = [];
+      checkText(issues, 'value', value, { limit: EQUIVALENT_LIMIT });
+      if (issues.length > 0) dropped.push({ ...candidate, reason: `華語 ${value}: ${issues.map(issueText).join('; ')}` });
+      return issues.length === 0;
+    });
+    if (values.length === 0) continue;
+    const wordOnHeadword = `${line.headword}\n${candidate.source}\n${candidate.id}`;
+    const word = byWord.get(wordOnHeadword) ?? { headword: line.headword, source: candidate.source, id: candidate.id, values: [] };
+    word.values = [...new Set([...word.values, ...values])];
+    byWord.set(wordOnHeadword, word);
+  }
+  const sorted = [...byWord.values()].map((word) => [officialEquivalentOrder(word), word]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  return { equivalents: sorted.map(([, word]) => word), dropped };
+}
+
 // Row counts per input, compared with the last import's so a changed export layout stops the run.
 export function countErrors(previous, counts) {
   const errors = [];
@@ -389,15 +431,18 @@ async function main() {
   const kautian = kautianReadings(sheets);
   const stti = sttiReadings(sttiRows);
   const kungge = kunggeReadings(kunggeWords);
-  const merged = await mergeReadings([...kautian.readings, ...taigitvReadings(taigitvWords), ...stti.readings, ...kungge.readings]);
+  const candidates = [...kautian.readings, ...taigitvReadings(taigitvWords), ...stti.readings, ...kungge.readings];
+  const merged = await mergeReadings(candidates);
   const { readings } = merged;
+  const mandarin = await officialEquivalents(candidates, readings);
   const examples = await kautianExamples(sheets[EXAMPLE_SHEET], new Set(readings.map((r) => r.headword)));
-  const dropped = [...kautian.dropped, ...stti.dropped, ...kungge.dropped, ...merged.dropped, ...examples.dropped];
+  const dropped = [...kautian.dropped, ...stti.dropped, ...kungge.dropped, ...merged.dropped, ...examples.dropped, ...mandarin.dropped];
 
   for (const name of readdirSync(OUT)) if (name.endsWith('.jsonl')) rmSync(join(OUT, name));
   const shards = Map.groupBy(readings, (r) => shardPath(r.key));
   for (const [path, lines] of shards) writeFileSync(join(ROOT, path), lines.map((r) => `${serializeReading(r)}\n`).join(''));
   writeFileSync(join(ROOT, EXAMPLES_PATH), examples.examples.map((e) => `${serializeExamples(e)}\n`).join(''));
+  writeFileSync(join(ROOT, OFFICIAL_EQUIVALENTS_PATH), mandarin.equivalents.map((e) => `${serializeOfficialEquivalent(e)}\n`).join(''));
 
   const blobs = Object.fromEntries(Object.entries(inputs).map(([source, path]) => [source, { path, blob: gitBlobSha(bytes[source]) }]));
   writeFileSync(statePath, `${JSON.stringify({ inputs: blobs, counts }, null, 2)}\n`);
@@ -407,6 +452,7 @@ async function main() {
   writeFileSync(join(OUT, 'dropped.tsv'), `${['source\tid\thanji\ttl\treason', ...droppedLines].join('\n')}\n`);
 
   const perSource = Object.fromEntries(SOURCE_ORDER.map((s) => [s, readings.filter((r) => r.sources[0].source === s).length]));
+  console.log(`official: ${mandarin.equivalents.length} Mandarin lines on ${new Set(mandarin.equivalents.map((e) => e.headword)).size} headwords`);
   console.log(`official: ${readings.length} readings in ${shards.size} shards (${Object.entries(perSource).map(([s, n]) => `${s} ${n}`).join(', ')}), ${dropped.length} dropped`);
 }
 

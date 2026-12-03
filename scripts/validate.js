@@ -2,11 +2,12 @@
 import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { ENTRIES_DIR, isAccountId, nextEditors, NOREPLY_RE, parseEntryPath } from '../lib/entry.js';
+import { EQUIVALENTS_DIR } from '../lib/equivalents.js';
 import { OFFICIAL_DIR } from '../lib/official.js';
-import { checkOfficial, checkTree } from './check-tree.js';
+import { checkEquivalents, checkOfficial, checkTree } from './check-tree.js';
 
-// CI gate: validates every entry file and official shard and, for a pull request, who may change
-// entries/ and official/.
+// CI gate: validates every entry file, official shard and equivalents file and, for a pull request,
+// who may change entries/, official/ and equivalents/.
 //
 //   node scripts/validate.js                          # whole tree (push, local)
 //   node scripts/validate.js --base <sha> --head <sha> # pull request; mode from the PR_* env
@@ -17,13 +18,14 @@ import { checkOfficial, checkTree } from './check-tree.js';
 const TRUSTED_ASSOCIATIONS = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
 const ENTRIES_PREFIX = `${ENTRIES_DIR}/`;
 const OFFICIAL_PREFIX = `${OFFICIAL_DIR}/`;
+const EQUIVALENTS_PREFIX = `${EQUIVALENTS_DIR}/`;
 // the branch the weekly official import pushes (roadmap § Official base words)
 const IMPORT_BRANCH_PREFIX = 'official/';
 
 // import: opened by the GitHub App from an official/* branch → may change official/ only.
 // submission: opened by the GitHub App from any other branch of this repository → ownership checks.
 // member: opened by someone with write access → whole-tree check only, the merge is the review.
-// outside: anyone else → may not change entries/ or official/; entries come through the form.
+// outside: anyone else → may not change entries/, official/ or equivalents/; entries come through the form.
 export function pullRequestMode({ author, appLogin, association, headRepo, repo, headRef }) {
   if (appLogin && author === appLogin && headRepo === repo) {
     if (headRef?.startsWith(IMPORT_BRANCH_PREFIX)) return 'import';
@@ -122,6 +124,7 @@ export function validatePullRequest(root, base, head, mode) {
       if (mode === 'import') return path.startsWith(OFFICIAL_PREFIX) ? [] : [`${path}: an official import may only change ${OFFICIAL_PREFIX}`];
       if (path.startsWith(ENTRIES_PREFIX)) return [`${path}: entries can only be changed through the submission form`];
       if (path.startsWith(OFFICIAL_PREFIX)) return [`${path}: official readings change only through the weekly import`];
+      if (path.startsWith(EQUIVALENTS_PREFIX)) return [`${path}: equivalents change only through the maintainers`];
       return [];
     });
     return { errors, commits: 0 };
@@ -154,9 +157,9 @@ export function validatePullRequest(root, base, head, mode) {
 async function main() {
   const { values } = parseArgs({ options: { base: { type: 'string' }, head: { type: 'string' } } });
   const root = process.cwd();
-  const [tree, official] = await Promise.all([checkTree(root), checkOfficial(root)]);
-  const errors = [...tree.errors, ...official.errors];
-  let summary = `${tree.count} entry files, ${official.readings.length} official readings`;
+  const [tree, official, equivalents] = await Promise.all([checkTree(root), checkOfficial(root), checkEquivalents(root)]);
+  const errors = [...tree.errors, ...official.errors, ...equivalents.errors];
+  let summary = `${tree.count} entry files, ${official.readings.length} official readings, ${equivalents.lines.length} equivalents`;
 
   if (values.base || values.head) {
     if (!values.base || !values.head) throw new Error('validate: --base and --head go together');

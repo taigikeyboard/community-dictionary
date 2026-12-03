@@ -93,7 +93,7 @@ Ownership is `contributor_id`, never the directory name: a contributor who renam
 | `headword` | yes | 16 lowercase hex characters, an opaque label shared by the readings of one headword (§ Headwords, 2026-11-30): the Worker gives a new word a random one, or the joined reading's; files that predate it carry their own key |
 | `accents`, `place` | no; `place` when `accents` has 其他 | the ten accents used by the Ministry of Education dictionary, or 其他 with free text (form: a ＋ after the accents, like the tags', opens a floating input; the text becomes one more ticked pill, stored as 其他 + `place`; maintainer 2026-11-26, replaces the 其他：… pill, which replaced the 所在 field) |
 | `tags` | no | up to 5 semantic tags (maintainer 2026-11-21): the site's list (`site/tags.js`) or the contributor's own, each ≤ 10 characters of Han ideographs, kana, Tâi-lô letters and hyphens; whether an own tag is good Taiwanese is checked at review, as with Tâi-lô (D8) |
-| `meaning` | no | Mandarin or English equivalent (no separate source field since 2026-11-20: where the word was seen goes in `note`) |
+| `meaning` | no | The word's 解說 in Taiwanese (no separate source field since 2026-11-20: where the word was seen goes in `note`; Mandarin, English and Japanese equivalents live in `equivalents/` since 2026-12-03, § Equivalents) |
 | `examples` | no | Example sentences (maintainer 2026-11-20): up to 5, each `{ hanji, tl }` — the sentence in Hanji (or kana) and in Tâi-lô, either may be empty but not both (maintainer 2026-11-26: two columns, several rows like the words). Sentences, so no script rule: punctuation is allowed |
 | `note` | no | the contributor's explanation |
 | `provenance` | yes (may be empty) | `""` not said, `heard` 聽人講過, `coined` 家己創 ê (2026-11-30); only the contributor changes it (Worker and CI) |
@@ -391,8 +391,8 @@ the Hanji field (`la̋ng-jióng`, `ta̋ng-jióng`); re-add by hand if wanted.
 
 Known and left as is: `submitted` is the migration date for every iTaigi entry (the export has no
 dates); near-identical keys (`--` versus a space) can now coexist, as 43 groups already do; one
-open pull request per edit against the cap of 5 per contributor; the export's 華語 gloss stays out
-(no Mandarin on the site).
+open pull request per edit against the cap of 5 per contributor; the export's 華語 gloss stayed out
+(no Mandarin on the site) until § Equivalents brought it back as `equivalents/zh/` (2026-12-03).
 
 Deliberately not adopted: keeping iTaigi as a separate read-only source with a "補充" button
 (maintainer chose direct editing); one entry per iTaigi contributor (the organisation account holds
@@ -875,7 +875,7 @@ headword. A cell's usage note in brackets (柴梳 `tshâ-se(大)`, `（透）中
 詞目 without Tâi-lô (近反義詞不單列詞目者, no 教典 page) own no 詞彙比較 row. Result: 1,980 lines gained
 7,999 accents; 1,191 new readings; 2,148 rows dropped (1,964 no 詞目, 113 several 詞目, 71 on
 other-source keys); no existing line changed headword, sources, spelling or tags. Rows whose Hanji
-several 詞目 share still join a 教典 line holding their key (the line's own headword; maintainer scope). The 華語詞目 itself is not imported (no Mandarin on the site).
+several 詞目 share still join a 教典 line holding their key (the line's own headword; maintainer scope). The 華語詞目 was not imported (no Mandarin on the site) until § Equivalents put it in `official/equivalents.jsonl` (2026-12-03).
 
 ## 俗唸作, 合音唸作 and 例句 (2026-12-02)
 
@@ -1607,7 +1607,7 @@ Maintainer choices (2026-12-03):
   replaced by the official reading's (`scripts/compile.js:89`), read by `headwordOf`
   (`site/logic.js:176`). 48 entry files carry a `headword` field that differs from their card's.
 - A card's headword changes or empties through `/accent-review` joins
-  (`scripts/accent-review.js:134-139`), `fold.js` (`vanishing`, `scripts/fold.js:118-126`), the
+  (`scripts/accent-review.js:134-139`), `fold.js` (`vanishing`, `scripts/fold.js:123-132`), the
   Worker's join / split / pair edit (`worker/src/submit.js:341-342,375-376,393-410`), and re-import:
   a rank flip (`scripts/import-official.js:283-286,316`), 學科's and 工藝's positional ids (`:231`,
   `:271`). Official IDs are stable per (source, id) (`lib/official.js:97,127`).
@@ -1638,7 +1638,7 @@ Maintainer choices (2026-12-03):
   only, never permission). Value: one line, cleaned, ≤ `EQUIVALENT_LIMIT` (50). Sorted by headword
   then value in code-unit order; (headword, value) once per file. `LICENSE-DATA` (iTaigi's CC0).
 - **Official** `official/equivalents.jsonl`, written by `import-official.js`, one line per upstream
-  word: `{"headword","source","id","values"}`, sorted by headword, `SOURCE_ORDER`, numeric id;
+  word: `{"headword","source","id","values"}`, sorted by headword, `SOURCE_ORDER`, id (code-unit order);
   (headword, source, id) unique; the headword must be some line's. A value attaches to the headword
   of the line holding the candidate's key; a 詞彙比較 concept only when its row's one 詞目 is that
   line's. Cells: 新詞, 工藝, 詞彙比較 split on 、 ；; 學科 kept whole; 詞彙比較 `（第N筆）` stripped,
@@ -1659,11 +1659,11 @@ Maintainer choices (2026-12-03):
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | E0 | admin | this section, project memory | Done 2026-12-03 |
-| E1 | `feat(data)` | `equivalents/` format, `checkEquivalents` in both gates, outside-mode refusal, CSV columns + orphan log; 2 `luke871016` meanings moved; `README.md`, roadmap § Fields `meaning` | Pending |
-| E2 | `feat(scripts)` | accent-review / fold move lines; skill + `docs/accent-variants/README.md` text | Pending |
-| E3 | `feat(data)` | iTaigi 華語 (one-off script replaying `fixText`, `recoveredRows`, `HAND`/`KEEP`, both fixes.tsv; unmatched listed, exact count asserted; script deleted after) | Pending |
-| E4 | `feat(data)` | `official/equivalents.jsonl`; `official/README.md`, `import-official.js:251-252`, roadmap § 詞彙比較 / iTaigi text | Pending |
-| E5 | `feat(site)` | `dist/equivalents/`, word page card's 華語 line (ja / en: same values, labels in the UI language) | Pending |
+| E1 | `feat(data)` | `equivalents/` format, `checkEquivalents` in both gates, outside-mode refusal, CSV columns + orphan log; 2 `luke871016` meanings moved; `README.md`, roadmap § Fields `meaning` | Done 2026-12-03 |
+| E2 | `feat(scripts)` | accent-review / fold move lines; skill + `docs/accent-variants/README.md` text | Done 2026-12-03 |
+| E3 | `feat(data)` | iTaigi 華語 (one-off script replaying `fixText`, `recoveredRows`, `HAND`/`KEEP`, both fixes.tsv; unmatched listed, exact count asserted; script deleted after) | Done 2026-12-03 |
+| E4 | `feat(data)` | `official/equivalents.jsonl`; `official/README.md`, `import-official.js:251-252`, roadmap § 詞彙比較 / iTaigi text | Done 2026-12-03 |
+| E5 | `feat(site)` | `dist/equivalents/`, word page card's 華語 line (ja / en: same values, labels in the UI language) | Done 2026-12-03 |
 
 ### Best practices alignment
 

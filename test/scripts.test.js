@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { entryKey, NOREPLY_RE, serializeEntry } from '../lib/entry.js';
 import { checkTree } from '../scripts/check-tree.js';
-import { groupEntries, searchRow, toCsv, withAudio, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
+import { communityEquivalents, groupEntries, writeCardEquivalents, searchRow, toCsv, withAudio, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
 import { officialHeadword, packOfficialRow, unpackOfficialRow } from '../lib/official.js';
 import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
@@ -269,8 +269,8 @@ test('compile merges attestations of one pair into one row', async () => {
   assert.deepEqual(rows[0].attestations.map((a) => a.contributor), ['mallory', 'octocat']);
   assert.equal(
     toCsv(rows),
-    'key,hanji,tl,accents,tags,place,meaning,examples,note,contributors,headword\r\n' +
-      `${KEY},八,pueh,三峽偏泉腔; 鹿港偏泉腔,食食; 𨑨迌,,,,"a, ""b""\n鹿港講 pueh。",mallory; octocat,${KEY}\r\n`,
+    'key,hanji,tl,accents,tags,place,meaning,examples,note,contributors,headword,zh,en,ja\r\n' +
+      `${KEY},八,pueh,三峽偏泉腔; 鹿港偏泉腔,食食; 𨑨迌,,,,"a, ""b""\n鹿港講 pueh。",mallory; octocat,${KEY},,,\r\n`,
   );
 });
 
@@ -282,7 +282,7 @@ test('compile: a row takes its earliest attestation’s headword; search.json wr
   assert.equal(searchRow(row).headword, 'aaaaaaaaaaaaaaaa');
   const [own] = groupEntries([{ key: KEY, entry: accentEntry() }]);
   assert.ok(!('headword' in searchRow(own)));
-  assert.match(toCsv([row]), /,mallory; octocat,aaaaaaaaaaaaaaaa\r\n$/);
+  assert.match(toCsv([row]), /,mallory; octocat,aaaaaaaaaaaaaaaa,,,\r\n$/);
 });
 
 test('pullRequestMode', () => {
@@ -316,9 +316,11 @@ test('validatePullRequest (outside): entries/ is off limits, other files are not
   git(['checkout', '-q', '-b', 'fix-typo']);
   write('README.md', 'y\n');
   write(`entries/octocat/${KEY}.json`, serializeEntry({ ...accentEntry(), note: 'x' }));
+  write('equivalents/zh/aa.jsonl', '{"headword":"aaaaaaaaaaaaaaaa","value":"八","source":"mallory"}\n');
   const head = commit(MALLORY, 'edit');
   assert.deepEqual(validatePullRequest(root, base, head, 'outside').errors, [
     `entries/octocat/${KEY}.json: entries can only be changed through the submission form`,
+    'equivalents/zh/aa.jsonl: equivalents change only through the maintainers',
   ]);
   assert.deepEqual(validatePullRequest(root, base, head, 'member').errors, []);
 });
@@ -340,9 +342,44 @@ test('NOREPLY_RE rejects a zero-padded id', () => {
   assert.equal(NOREPLY_RE.exec('0999+m@users.noreply.github.com'), null);
 });
 
+test('communityEquivalents: a row takes its card headword’s lines; a line no card holds is an orphan', () => {
+  const [row] = groupEntries([{ key: KEY, entry: accentEntry() }]);
+  const card = { ...row, headword: 'bbbbbbbbbbbbbbbb' };
+  const lines = [
+    { lang: 'zh', headword: 'bbbbbbbbbbbbbbbb', value: '八', source: 'itaigi.tw' },
+    { lang: 'zh', headword: 'bbbbbbbbbbbbbbbb', value: '捌', source: 'octocat' },
+    { lang: 'en', headword: 'bbbbbbbbbbbbbbbb', value: 'eight', source: 'octocat' },
+    { lang: 'zh', headword: 'cccccccccccccccc', value: '九', source: 'octocat' },
+  ];
+  const { byKey, orphans } = communityEquivalents([card], lines);
+  assert.deepEqual(byKey.get(KEY), { zh: ['八', '捌'], en: ['eight'], ja: [] });
+  assert.deepEqual(orphans.map((o) => o.value), ['九']);
+  // the CSV keeps the entry's own headword column but the card's equivalents
+  assert.match(toCsv([row], byKey), new RegExp(`,octocat,${KEY},"八\n捌",eight,\r\n$`));
+});
+
+test('writeCardEquivalents: official values first, each value once, one file per headword prefix', async (t) => {
+  const out = mkdtempSync(join(tmpdir(), 'equivalents-dist-'));
+  t.after(() => rmSync(out, { recursive: true, force: true }));
+  await writeCardEquivalents(
+    out,
+    [{ headword: 'aaaaaaaaaaaaaaaa', source: 'kautian', id: '49', values: ['醫院'] }],
+    [
+      { lang: 'zh', headword: 'aaaaaaaaaaaaaaaa', value: '病院', source: 'itaigi.tw' },
+      { lang: 'zh', headword: 'aaaaaaaaaaaaaaaa', value: '醫院', source: 'octocat' },
+      { lang: 'en', headword: 'aaaaaaaaaaaaaaaa', value: 'hospital', source: 'octocat' },
+      { lang: 'zh', headword: 'bbbbbbbbbbbbbbbb', value: '八', source: 'itaigi.tw' },
+    ],
+  );
+  assert.deepEqual(JSON.parse(readFileSync(join(out, 'equivalents/aa.json'), 'utf8')), {
+    aaaaaaaaaaaaaaaa: { zh: [['醫院', 'official'], ['病院', 'community']], en: [['hospital', 'community']] },
+  });
+  assert.deepEqual(JSON.parse(readFileSync(join(out, 'equivalents/bb.json'), 'utf8')), { bbbbbbbbbbbbbbbb: { zh: [['八', 'community']] } });
+});
+
 test('CSV neutralizes formula-like cells', () => {
   const rows = groupEntries([{ key: KEY, entry: { ...accentEntry(), note: '=HYPERLINK("x")' } }]);
-  assert.match(toCsv(rows), new RegExp(`,"'=HYPERLINK\\(""x""\\)",octocat,${KEY}\r\n$`));
+  assert.match(toCsv(rows), new RegExp(`,"'=HYPERLINK\\(""x""\\)",octocat,${KEY},,,\r\n$`));
 });
 
 test('groupEntries: community words first, then case- and tone-free Tâi-lô, punctuation last', async () => {
@@ -447,9 +484,9 @@ test('accent-review: candidates, decisions and the join plan', () => {
   assert.throws(() => parseDecisions('header\n2026-12-02\t紅麴\tjoin\n'), /:2: needs date, hanji, verdict and readings/);
   assert.equal(parseDecisions('header\r\n2026-12-02\t紅麴\tjoin\tâng-khak\t漳泉\r\n')[0].note, '漳泉');
   // trace: the official reading's headword H1 wins; only the iTaigi file moves
-  assert.deepEqual(planJoin(rows, decisions[0]), { hanji: '紅麴', target: 'H1', files: ['entries/taigikeyboard/i1.json'] });
+  assert.deepEqual(planJoin(rows, decisions[0]), { hanji: '紅麴', target: 'H1', files: ['entries/taigikeyboard/i1.json'], equivalentMoves: [{ from: 'i1', to: 'H1' }] });
   // trace: no official reading, no dates → the first listed reading's headword; the other file moves
-  assert.deepEqual(planJoin(rows, { hanji: '上媠', readings: ['siōng-suí', 'siāng-suí'] }), { hanji: '上媠', target: 'i3', files: ['entries/taigikeyboard/i2.json'] });
+  assert.deepEqual(planJoin(rows, { hanji: '上媠', readings: ['siōng-suí', 'siāng-suí'] }), { hanji: '上媠', target: 'i3', files: ['entries/taigikeyboard/i2.json'], equivalentMoves: [{ from: 'i2', to: 'i3' }] });
   assert.throws(() => planJoin(rows, { hanji: '被', readings: ['phē', 'pī'] }), /two official headwords/);
   assert.throws(() => planJoin(rows, { hanji: '紅麴', readings: ['âng-kiak'] }), /not a reading/);
 });
@@ -465,7 +502,7 @@ test('accent-review: the earliest reading leads, every file of a moving reading 
     { key: 'c5', headword: 'c3', ...communityRow('粿仔', 'kué-á', [attest('2026-11-29')]) },
   ];
   // trace: kiâm-kué earliest (11-20) → target c2; kiâm-ké (c1, octocat) moves
-  assert.deepEqual(planJoin(rows, { hanji: '鹹粿', readings: ['kiâm-ké', 'kiâm-kué'] }), { hanji: '鹹粿', target: 'c2', files: ['entries/octocat/c1.json'] });
+  assert.deepEqual(planJoin(rows, { hanji: '鹹粿', readings: ['kiâm-ké', 'kiâm-kué'] }), { hanji: '鹹粿', target: 'c2', files: ['entries/octocat/c1.json'], equivalentMoves: [{ from: 'c1', to: 'c2' }] });
   // listed the other way round: the earliest reading (kiâm-kué) still leads
   assert.deepEqual(planJoin(rows, { hanji: '鹹粿', readings: ['kiâm-kué', 'kiâm-ké'] }).target, 'c2');
   // trace: ké-á earliest → target c4; kué-á moves off c3, which still holds 粿仔 kué-á → refused
@@ -594,6 +631,31 @@ test('withOtherHeadwords: another word’s accents carry its headword through of
   assert.deepEqual(unpackOfficialRow(packed), { ...row, poj: '', tps: '' });
 });
 
+test('planFolds: a card whose readings fold into two cards keeps its equivalents, listed as stranded', async (context) => {
+  const base = mkdtempSync(join(tmpdir(), 'fold-'));
+  context.after(() => rmSync(base, { recursive: true, force: true }));
+  mkdirSync(join(base, 'entries', 'taigikeyboard'), { recursive: true });
+  const rows = [];
+  const add = async (hanji, tl, headword) => {
+    const entry = {
+      hanji, tl, headword, accents: [], tags: [], place: '', meaning: '', examples: [], note: '', provenance: '',
+      contributor: 'taigikeyboard', contributor_id: 241070258, display_name: '', submitted: '2026-11-28', editors: [], itaigi_contributors: ['阿明'],
+    };
+    const key = await entryKey(hanji, tl);
+    writeFileSync(join(base, `entries/taigikeyboard/${key}.json`), serializeEntry(entry));
+    rows.push({ key, hanji, tl, headword, attestations: [entry] });
+  };
+  // 番's card gggg… holds huan-a and huān-a; each folds into another card's reading
+  await add('番', 'huan-a', 'gggggggggggggggg'.replaceAll('g', '1'));
+  await add('番', 'huān-a', 'gggggggggggggggg'.replaceAll('g', '1'));
+  await add('番', 'huan', '2222222222222222');
+  await add('番', 'huān', '3333333333333333');
+  const plan = await planFolds(rows, [{ hanji: '番', wrong: 'huan-a', right: 'huan' }, { hanji: '番', wrong: 'huān-a', right: 'huān' }], { ledger: 'x.tsv' }, base);
+  assert.deepEqual(plan.vanishing, ['番 1111111111111111']);
+  assert.deepEqual(plan.equivalentMoves, []);
+  assert.deepEqual(plan.stranded, ['番 1111111111111111']);
+});
+
 test('typo-fix: pending groups, the fold plan, its refusals and a rerun', async (context) => {
   const base = mkdtempSync(join(tmpdir(), 'typo-fix-'));
   context.after(() => rmSync(base, { recursive: true, force: true }));
@@ -650,6 +712,9 @@ test('typo-fix: pending groups, the fold plan, its refusals and a rerun', async 
   assert.deepEqual(plan.deletes, [files.get('一百 tsi̍t-pà'), files.get('卉 Hùi'), files.get('卉 Húi'), files.get('兜 tāu')]);
   // trace: tsi̍t-pà's card aaaa… and tāu's eeee… lose their only reading; Húi's dddd… too; cccc… lives on in hūi
   assert.deepEqual(plan.vanishing, ['一百 aaaaaaaaaaaaaaaa', '卉 dddddddddddddddd', '兜 eeeeeeeeeeeeeeee']);
+  // each emptied card's equivalents go where its readings went (tau's official card is ffff…)
+  assert.deepEqual(plan.equivalentMoves, [{ from: 'aaaaaaaaaaaaaaaa', to: 'bbbbbbbbbbbbbbbb' }, { from: 'dddddddddddddddd', to: 'cccccccccccccccc' }, { from: 'eeeeeeeeeeeeeeee', to: 'ffffffffffffffff' }]);
+  assert.deepEqual(plan.stranded, []);
   assert.deepEqual(plan.steps, [
     '一百 tsi̍t-pà → tsi̍t-pah: folds into the existing file',
     '卉 Hùi → hūi: new reading',
@@ -670,7 +735,12 @@ test('typo-fix: pending groups, the fold plan, its refusals and a rerun', async 
   await assert.rejects(refuse('粿\tké\tkè'), /contributor's own file holds the wrong reading/);
 
   // writeFixes, then the same lines against the stale rows: every line is already applied
-  assert.deepEqual(writeFixes(plan, base), { written: 2, deleted: 4 });
+  // tsi̍t-pà's card aaaa… has a 華語; it follows the reading onto bbbb… (its shard emptied, bb's written)
+  mkdirSync(join(base, 'equivalents', 'zh'), { recursive: true });
+  writeFileSync(join(base, 'equivalents/zh/aa.jsonl'), '{"headword":"aaaaaaaaaaaaaaaa","value":"一百","source":"itaigi.tw"}\n');
+  assert.deepEqual(writeFixes(plan, base), { written: 2, deleted: 4, equivalents: 2 });
+  assert.equal(existsSync(join(base, 'equivalents/zh/aa.jsonl')), false);
+  assert.equal(readFileSync(join(base, 'equivalents/zh/bb.jsonl'), 'utf8'), '{"headword":"bbbbbbbbbbbbbbbb","value":"一百","source":"itaigi.tw"}\n');
   assert.equal(readFileSync(join(base, hui), 'utf8'), plan.writes[1].text);
   const again = await planFixes(rows, fixes, decisions, base);
   assert.deepEqual([again.writes, again.deletes], [[], []]);

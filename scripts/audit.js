@@ -6,6 +6,7 @@ import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { entryKey, fromItaigi } from '../lib/entry.js';
 import { count, loadDecisions, loadRows, loadTsv, localDate, option } from './accent-review.js';
+import { printEquivalentMoves } from './equivalents.js';
 import { planFolds, writeFolds } from './fold.js';
 import { parseCsv } from './import-batch.js';
 import { HANJI_UNIT_RE, hanjiUnits, readOdsSheets, tsvCell } from './import-official.js';
@@ -329,6 +330,7 @@ function loadEvidence(rows) {
 function printPlan(plan) {
   for (const step of plan.steps) console.log(step);
   for (const label of plan.vanishing) console.log(`card goes: ${label}`);
+  printEquivalentMoves(plan);
   for (const { why } of plan.refused) console.log(`refused: ${why}`);
 }
 

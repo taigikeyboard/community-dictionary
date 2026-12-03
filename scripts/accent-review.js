@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { entryPath, fromItaigi, serializeEntry } from '../lib/entry.js';
 import { unpackOfficialRow } from '../lib/official.js';
 import { headwordOf } from '../site/logic.js';
+import { moveEquivalents } from './equivalents.js';
 
 // The maintainer's review of accent variants (the /accent-review skill, roadmap § Accent variants on
 // one card): readings that share a Hanji but sit under different headwords, listed for a verdict,
@@ -116,9 +117,10 @@ export const candidateLine = ({ hanji, community, headwords }) =>
 // The entry files a join rewrites: for one decision's readings, the headword they all take (an
 // official one, which outranks any file; else the headword of the reading with the earliest
 // attestation, as roadmap § Accent variants on one card), and every attestation file of a reading
-// not on it. Throws when the readings span two official headwords, a reading is missing, or a
-// headword that would be left behind still holds readings outside the decision (they would split
-// from their card).
+// not on it, and `equivalentMoves`: each headword the join empties, { from, to: target }, whose
+// equivalents follow (scripts/equivalents.js). Throws when the readings span two official
+// headwords, a reading is missing, or a headword that would be left behind still holds readings
+// outside the decision (they would split from their card).
 export function planJoin(rows, { hanji, readings }) {
   const members = readings.map((tl) => {
     const row = rows.find((r) => r.hanji === hanji && r.tl === tl);
@@ -136,7 +138,8 @@ export function planJoin(rows, { hanji, readings }) {
     if (left.length > 0) throw new Error(`${DECISIONS}: ${hanji} leaves ${left.map((row) => `${row.hanji} ${row.tl}`).join(', ')} behind on ${headword}; list them in the join too, or mark them apart`);
   }
   const files = moving.flatMap((row) => row.attestations.map((a) => entryPath(a.contributor, row.key)));
-  return { hanji, target, files };
+  const equivalentMoves = [...new Set(moving.map(headwordOf))].map((from) => ({ from, to: target }));
+  return { hanji, target, files, equivalentMoves };
 }
 
 // Sets `headword` in each planned file (canonical form, lib/entry.js serializeEntry); returns the
@@ -206,9 +209,12 @@ if (import.meta.main) {
       .map((d) => planJoin(rows, d));
     let total = 0;
     for (const plan of plans) {
+      // equivalents first, as writeFolds: a rerun after the headword lines changed plans no move
+      const shards = write ? moveEquivalents(plan.equivalentMoves) : [];
       const files = write ? writeJoin(plan) : plan.files;
-      if (files.length > 0) console.log(`${plan.hanji} → ${plan.target}: ${files.join(' ')}`);
-      total += files.length;
+      if (files.length + shards.length > 0) console.log(`${plan.hanji} → ${plan.target}: ${[...files, ...shards].join(' ')}`);
+      if (!write) for (const { from, to } of plan.equivalentMoves) console.log(`  equivalents follow: ${from} → ${to} (any it has)`);
+      total += files.length + shards.length;
     }
     console.log(`accent-review: ${plans.length} join(s) of ${date}, ${total} file(s) ${write ? 'rewritten' : 'to rewrite (dry run; --write to apply)'}`);
   } else {

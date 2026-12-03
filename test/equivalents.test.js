@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { test } from 'node:test';
+import { checkEquivalentsFile, serializeEquivalent } from '../lib/equivalents.js';
+import { checkEquivalents } from '../scripts/check-tree.js';
+import { equivalentFiles, moveEquivalents } from '../scripts/equivalents.js';
+
+// Checks of equivalents/<lang>/<hh>.jsonl and the files the maintainer's scripts write.
+
+const line = (headword, value, source = 'octocat') => serializeEquivalent({ headword, value, source });
+const errorsOf = async (path, lines) => (await checkEquivalentsFile(path, `${lines.join('\n')}\n`)).errors;
+
+test('checkEquivalentsFile accepts sorted lines and gives each its language', async () => {
+  const { lines, errors } = await checkEquivalentsFile('equivalents/zh/aa.jsonl', `${line('aaaaaaaaaaaaaaaa', '八', 'itaigi.tw')}\n${line('aaaaaaaaaaaaaaaa', '捌')}\n`);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(lines.map((l) => [l.lang, l.value, l.source]), [['zh', '八', 'itaigi.tw'], ['zh', '捌', 'octocat']]);
+});
+
+test('checkEquivalentsFile: path, shard, order, value, source, shape', async () => {
+  assert.deepEqual(await errorsOf('equivalents/fr/aa.jsonl', []), ['equivalents/fr/aa.jsonl: not of the form equivalents/<zh|en|ja>/<hh>.jsonl']);
+  const path = 'equivalents/en/aa.jsonl';
+  assert.deepEqual(await errorsOf(path, [line('bbbbbbbbbbbbbbbb', 'eight')]), [`${path}:1: headword: belongs in equivalents/en/bb.jsonl`]);
+  assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'b'), line('aaaaaaaaaaaaaaaa', 'a')]), [`${path}:2: line: sorted by headword then value, each pair once`]);
+  assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'a'), line('aaaaaaaaaaaaaaaa', 'a')]), [`${path}:2: line: sorted by headword then value, each pair once`]);
+  assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'x'.repeat(51))]), [`${path}:1: value: longer than 50 characters`]);
+  assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', ' a')]), [`${path}:1: value: not normalized (NFC, LF, trimmed, not empty)`]);
+  assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'a', 'not a login')]), [`${path}:1: source: must be a GitHub login or itaigi.tw`]);
+  assert.deepEqual(await errorsOf(path, ['{"value":"a","headword":"aaaaaaaaaaaaaaaa","source":"o"}']), [`${path}:1: line: fields must be headword,value,source`]);
+  assert.deepEqual(await errorsOf(path, ['{"headword":"aaaaaaaaaaaaaaaa", "value":"a","source":"o"}']), [`${path}:1: line: not in canonical form`]);
+});
+
+test('equivalentFiles: sorted, sharded, each pair once with its first source', () => {
+  const files = equivalentFiles('zh', [
+    { headword: 'bbbbbbbbbbbbbbbb', value: '九', source: 'octocat' },
+    { headword: 'aaaaaaaaaaaaaaaa', value: '捌', source: 'octocat' },
+    { headword: 'aaaaaaaaaaaaaaaa', value: '八', source: 'itaigi.tw' },
+    { headword: 'aaaaaaaaaaaaaaaa', value: '八', source: 'mallory' },
+  ]);
+  assert.deepEqual([...files.keys()], ['equivalents/zh/aa.jsonl', 'equivalents/zh/bb.jsonl']);
+  assert.equal(files.get('equivalents/zh/aa.jsonl'), `${line('aaaaaaaaaaaaaaaa', '八', 'itaigi.tw')}\n${line('aaaaaaaaaaaaaaaa', '捌')}\n`);
+});
+
+test('checkEquivalents: every shard under equivalents/, a stray file, no directory at all', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'equivalents-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  assert.deepEqual(await checkEquivalents(root), { lines: [], errors: [] });
+  mkdirSync(join(root, 'equivalents/zh'), { recursive: true });
+  writeFileSync(join(root, 'equivalents/zh/aa.jsonl'), `${line('aaaaaaaaaaaaaaaa', '八')}\n`);
+  writeFileSync(join(root, 'equivalents/zh/notes.txt'), 'x');
+  const { lines, errors } = await checkEquivalents(root);
+  assert.deepEqual(lines.map((l) => [l.lang, l.value]), [['zh', '八']]);
+  assert.deepEqual(errors, ['equivalents/zh/notes.txt: not of the form equivalents/<zh|en|ja>/<hh>.jsonl']);
+});
+
+test('moveEquivalents: every language follows the card; the target keeps its own source; an emptied shard goes', (t) => {
+  const base = mkdtempSync(join(tmpdir(), 'equivalents-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const put = (path, lines) => {
+    mkdirSync(join(base, dirname(path)), { recursive: true });
+    writeFileSync(join(base, path), `${lines.join('\n')}\n`);
+  };
+  put('equivalents/zh/aa.jsonl', [line('aaaaaaaaaaaaaaaa', '八', 'itaigi.tw'), line('aaaaaaaaaaaaaaaa', '捌', 'itaigi.tw')]);
+  put('equivalents/zh/bb.jsonl', [line('bbbbbbbbbbbbbbbb', '八', 'octocat')]);
+  put('equivalents/en/aa.jsonl', [line('aaaaaaaaaaaaaaaa', 'eight')]);
+  const changed = moveEquivalents([{ from: 'aaaaaaaaaaaaaaaa', to: 'bbbbbbbbbbbbbbbb' }], base);
+  assert.deepEqual(changed.sort(), ['equivalents/en/aa.jsonl', 'equivalents/en/bb.jsonl', 'equivalents/zh/aa.jsonl', 'equivalents/zh/bb.jsonl']);
+  assert.equal(existsSync(join(base, 'equivalents/zh/aa.jsonl')), false);
+  assert.equal(readFileSync(join(base, 'equivalents/zh/bb.jsonl'), 'utf8'), `${line('bbbbbbbbbbbbbbbb', '八', 'octocat')}\n${line('bbbbbbbbbbbbbbbb', '捌', 'itaigi.tw')}\n`);
+  assert.equal(readFileSync(join(base, 'equivalents/en/bb.jsonl'), 'utf8'), `${line('bbbbbbbbbbbbbbbb', 'eight')}\n`);
+  // a rerun finds nothing to move
+  assert.deepEqual(moveEquivalents([{ from: 'aaaaaaaaaaaaaaaa', to: 'bbbbbbbbbbbbbbbb' }], base), []);
+});

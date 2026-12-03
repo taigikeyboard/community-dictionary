@@ -26,6 +26,8 @@ phases); joins stay with `/accent-review`.
    will not touch (a meaning, an accent…): it is not written and shows up in `spelling` as a `tone`
    line. For each `card goes: <hanji> <headword>` line, check the repository's discussions for a
    title ending ` · <headword>` (`gh api graphql`); when one exists, stop and ask the maintainer.
+   An `equivalents follow:` line moves that card's 華語 (if any) with its readings; an `equivalents stay:`
+   line (its readings fold into two cards) is the maintainer's to move by hand — tell them.
    Then `node scripts/audit.js auto --write` (appends `spelling-auto` lines to `fixes.tsv`, folds
    the files), `npm test`, `npm run build`, commit and push: `fix(data): audit auto tone fixes`.
    Tell the maintainer how many, one line.
