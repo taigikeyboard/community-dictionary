@@ -1458,6 +1458,33 @@ official headwords besides the new one and stay as they are. 203 rows are Japane
 `entries/taigikeyboard/` no longer means iTaigi only: each file credits iTaigi names or a display name.
 The homepage newest words leave out the `taigikeyboard` account (iTaigi and imported lists; maintainer 2026-12-03), so the list stays the 11 contributors' words instead of 100 of 實齋's; search ranking (`scripts/compile.js` community-first tier) still counts these readings as community ones.
 
+## 建中's 輸入法詞庫增補 lists (2026-12-03)
+
+Maintainer ask 2026-12-03: import [luke871016/Taigi-Input-method-dictionary-supplement](https://github.com/luke871016/Taigi-Input-method-dictionary-supplement)
+(建中's additions to 教育部臺灣台語輸入法's 詞庫, commit ad55f29, CC BY 4.0) except
+`LKK用字_寫台羅e_詞_20260114.csv`, credited to `luke871016` (建中's own account), without moving the
+homepage newest words. Six lists, 3,752 `漢字,臺灣台語羅馬字` rows, no accents, meaning or tags,
+copied verbatim to `sources/luke871016/`: 數字_時間_日期 2,233, 行政區 898, 一府五院 215,
+內政部菜市仔名 201, 教典僻智識 112, 台_臺 93.
+
+`scripts/import-luke871016.js` (one-off, the 實齋 import's rules, deleted once pushed): 2,717 new
+readings; 766 whose key an official reading or an entry already holds are left out, 268 rows repeat.
+Headwords as in § 實齋's 腔口差 list: 27 groups join an existing headword (二十 lī-tsa̍p under
+jī-tsa̍p, 壯圍鄉 -hiang under 教典's -hiong), 2,107 are new, none ambiguous; 一个 it ê is kept off
+tsi̍t ê's card (counting 一 it, not the same word). One typo fixed on import: 韻頭 `ūn-thâu-` →
+`ūn-thâu`; one row left out, 原住民族委員會, whose reading column repeats the Hanji. Kept as written:
+台北101 `Tâi-pak 101` (digits) and 北門嶼 `Pàng-sū` (two syllables for three Hanji). 81 Hanji still have readings on separate cards for `/accent-review` (衛生福利部 Uī- ‖ Uē-,
+內政部 Luē- ‖ Lāi-). Existing files are not changed.
+
+Licence (maintainer 2026-12-03): the list's own CC BY 4.0 (`sources/luke871016/LICENSE.md`), not
+`LICENSE-DATA`; `README.md` § Licence names these entries as the exception, so anything built from
+them (`dictionary.csv`, TaigiKeyboard) credits 建中.
+
+Homepage newest words: `scripts/home.js` `IMPORTED_LISTS` leaves out luke871016's attestations
+submitted 2026-12-03 (the import day), so their own 9 words from 2026-11-27 stay and the list keeps its
+11 words instead of 100 of the import's. A word they add through the site on 2026-12-03 would also stay out.
+Later fixes to these files are by hand: `scripts/fold.js` only rewrites iTaigi files.
+
 ## 教典's main reading leads a card (2026-12-03)
 
 Maintainer 2026-12-03: 「for 字卡，如果有一字多音的狀況，則教典主條目的通用腔放第一個，只有影響排序，不影響內容」.

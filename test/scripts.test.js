@@ -18,7 +18,7 @@ import { audioKey, mergeManifest, parseManifest, serializeManifest, withSynthesi
 import { pendingSounds } from '../scripts/audio-tts.js';
 import { align, findingLine, judgedKeys, kautianEvidence, parseAuditFixes, parseKept, placeTone, planAuto, spellingFindings, syllablesOf, withRefused } from '../scripts/audit.js';
 import { planFolds } from '../scripts/fold.js';
-import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST, IMPORT_ACCOUNT_ID } from '../scripts/home.js';
+import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST, IMPORT_ACCOUNT_ID, IMPORTED_LISTS } from '../scripts/home.js';
 import { HOME_RECENT } from '../site/logic.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
 import { accentEntry, KEY } from './fixtures.js';
@@ -394,13 +394,20 @@ test('home buildHome: newest community words first, one row per headword', () =>
     { key: 'k5', ...communityRow('', 'kué-á', [attest('2026-11-28', { contributor: 'hubot', contributor_id: 480938, display_name: '阿雲' })]) },
     // an imported list under the project's account stays out, display name or not
     { key: 'k6', ...communityRow('書', 'sir', [attest('2026-12-03', { contributor: 'taigikeyboard', contributor_id: IMPORT_ACCOUNT_ID, display_name: '實齋' })]) },
+    // a list imported under a contributor's own account stays out on its import day only
+    { key: 'k7', ...communityRow('行政區', 'hîng-tsìng-khu', [attest(IMPORTED_LISTS[0].submitted, { contributor_id: IMPORTED_LISTS[0].contributor_id })]) },
+    { key: 'k8', ...communityRow('鵝卵石', 'gô-nn̄g-tsio̍h', [attest('2026-11-27', { contributor_id: IMPORTED_LISTS[0].contributor_id })]) },
+    { key: 'k9', ...communityRow('粿', 'kué', [attest(IMPORTED_LISTS[0].submitted)]) },
     // another reading of 鹹粿's headword, newer: one row for both, its reading first
     { key: 'k6', headword: 'k4', ...communityRow('鹹粿', 'kiâm-ké', [attest('2026-11-22')]) },
   ];
-  // trace: iTaigi left out; newest first; a display name gets the grey picture (id null); k4 + k6 share
+  // trace: iTaigi, the project's account and k7 (import day) left out; k8 (same account, other day)
+  // and k9 (other account, import day) kept; newest first; a display name gets the grey picture (id null); k4 + k6 share
   // headword k4 → one row, newest (k6, 11-22) first, meaning from k4
   assert.deepEqual(buildHome(rows).recent, [
+    { hanji: '粿', tls: ['kué'], meaning: '', name: 'octocat', id: 583231, submitted: '2026-12-03' },
     { hanji: '', tls: ['kué-á'], meaning: '', name: '阿雲', id: null, submitted: '2026-11-28' },
+    { hanji: '鵝卵石', tls: ['gô-nn̄g-tsio̍h'], meaning: '', name: 'octocat', id: 8628439, submitted: '2026-11-27' },
     { hanji: '鹹粿', tls: ['kiâm-ké', 'kiâm-kué'], meaning: '鹹 ê 粿', name: 'octocat', id: 583231, submitted: '2026-11-22' },
   ]);
   // the newest reading has no Hanji, an older one does → the row shows the Hanji
