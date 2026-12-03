@@ -38,6 +38,7 @@
 {"key":"2032b25647bdb28e","hanji":"圓山仔文化","tl":"Înn-suann-á bûn-huà","headword":"4f38359d220ca80d","sources":[{"source":"stti","id":"101950-1"}],"accents":[],"tags":[]}
 {"key":"20330e6d494a4b53","hanji":"檢疫","tl":"kiám-i̍k","headword":"2dbe8fab65a4cfaa","sources":[{"source":"kautian","id":"25374"}],"accents":[],"tags":["醫療"],"main":true}
 {"key":"2033ac47dd3475cb","hanji":"厭氣","tl":"iàn-khì","headword":"3f7590deb2406802","sources":[{"source":"kautian","id":"10395"}],"accents":[],"tags":["心境"],"main":true}
+{"key":"2036f5d8287152d8","hanji":"黃斑部病變","tl":"n̂g-pan-pōo pēnn-piàn","headword":"cf7a1de2b99f5318","sources":[{"source":"taigitv","id":"97"}],"accents":[],"tags":["病症","保健"]}
 {"key":"203b0190fee89559","hanji":"憑","tl":"pîn","headword":"51f162228b5e83b1","sources":[{"source":"kautian","id":"11637"}],"accents":[],"tags":[],"main":true}
 {"key":"203e71851f132378","hanji":"蔽","tl":"pè","headword":"d14e422cfe1ecaf5","sources":[{"source":"kautian","id":"16813"}],"accents":[],"tags":[],"main":true}
 {"key":"203f99a869be3e21","hanji":"流行","tl":"liû-hîng","headword":"40d866b3d212479e","sources":[{"source":"kautian","id":"5186"},{"source":"stti","id":"103778-1"}],"accents":[],"tags":["程度"],"main":true}

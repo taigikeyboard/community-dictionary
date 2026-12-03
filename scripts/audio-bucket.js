@@ -1,8 +1,10 @@
-// What the audio scripts (audio-kautian.js, audio-tts.js) share about the bucket: the manifest on
-// disk, which local files the bucket already serves, and the upload list for wrangler.
+// What the audio scripts (audio-kautian.js, audio-official.js, audio-tts.js) share about the bucket: the manifest on
+// disk, downloads, which local files the bucket already serves, and the upload list for wrangler.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { MANIFEST_PATH, parseManifest, serializeManifest } from '../lib/audio.js';
 import { AUDIO_URL } from '../site/config.js';
@@ -41,6 +43,20 @@ export async function inBucket(rows, fileOf) {
   };
   await Promise.all(Array.from({ length: PROBES }, worker));
   return served;
+}
+
+// Downloads `url` to `path` through a .part file, so an interrupted run leaves no file; a file
+// already there is kept. A 404 gives false when `missingOk` (a publisher link that broke), else
+// every failed answer throws; `timeoutMs` bounds the whole transfer (small files only).
+export async function download(url, path, { missingOk = false, timeoutMs } = {}) {
+  if (existsSync(path)) return true;
+  mkdirSync(dirname(path), { recursive: true });
+  const response = await fetch(url, timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {});
+  if (missingOk && response.status === 404) return false;
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  await pipeline(Readable.fromWeb(response.body), createWriteStream(`${path}.part`));
+  renameSync(`${path}.part`, path);
+  return true;
 }
 
 // Writes .audio-cache/<name> for `wrangler r2 bulk put`: each row's file under <audioKey>.mp3.

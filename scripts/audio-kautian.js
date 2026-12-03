@@ -17,13 +17,11 @@
 //   npx --prefix worker wrangler r2 bulk put community-dictionary-audio --remote -y \
 //     -f .audio-cache/upload.json --ct audio/mpeg --cc "public, max-age=2592000" --concurrency 32
 import { execFileSync } from 'node:child_process';
-import { constants, copyFileSync, createWriteStream, existsSync, mkdirSync, renameSync, rmSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { Readable } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
+import { constants, copyFileSync, existsSync, mkdirSync, renameSync, rmSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { audioKey, audioText, mergeManifest } from '../lib/audio.js';
-import { CACHE, inBucket, readManifest, ROOT, writeManifest, writeUploadList } from './audio-bucket.js';
+import { CACHE, download, inBucket, readManifest, ROOT, writeManifest, writeUploadList } from './audio-bucket.js';
 import { cleanKautianCell, readOdsSheets } from './import-official.js';
 
 const ZIP_URL = 'https://sutian.moe.edu.tw/media/senn/sutiau-mp3.zip';
@@ -57,14 +55,6 @@ export function readKautianRows() {
   return kautianRows(readOdsSheets(xml, ['詞目']).詞目);
 }
 
-async function download(url, path) {
-  mkdirSync(dirname(path), { recursive: true });
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  await pipeline(Readable.fromWeb(response.body), createWriteStream(`${path}.part`));
-  renameSync(`${path}.part`, path);
-}
-
 // Extracts `zip` into `dir` through a temporary directory, so an interrupted run leaves no `dir`;
 // a zip newer than `dir` is extracted again.
 function extract(zip, dir) {
@@ -88,7 +78,7 @@ if (import.meta.main) {
   if (rows.length === 0 || missing.length > 0) throw new Error(`audio-kautian: ${rows.length} sound(s), ${missing.length} named file(s) missing from ${zip} (first: ${missing[0] && memberPath(missing[0].id)}); the zip layout changed or the zip is not the ODS's release`);
 
   const served = await inBucket(rows, (row) => join(extracted, memberPath(row.id)));
-  const merged = mergeManifest(readManifest(), rows.filter((row) => served.has(row.audioKey)));
+  const merged = mergeManifest(readManifest(), 'kautian', rows.filter((row) => served.has(row.audioKey)));
   writeManifest(merged);
 
   // staged files are overwritten, never wiped: an upload may still be reading them

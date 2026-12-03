@@ -1267,12 +1267,20 @@ Maintainer choices (2026-12-02):
   one file, whatever their Hanji or source. Object path `<audioKey>.mp3` in one public R2
   bucket on `audio.taigikeyboard.tw`.
 - **Manifest** `audio/manifest.tsv` (git-tracked, CC0 except the facts it records): `audioKey  tl
-  source  id` — source `kautian` (id = 詞目id) or `tts` (id = model name + version). The build reads
+  source  id` — source `kautian` (id = 詞目id), `taigitv` (id = word id-reading n), `kungge` (id =
+  entriesBaseId) or `tts` (id = model name + version). The build reads
   it; no request to R2 at build time.
 - **教典 files are uploaded unchanged** (BY-ND): same bytes, renamed only. Every 詞目 with a file gives
   the sound of its first reading, lowest 詞目id first, from the sheet alone (W1 review: an official
   line keeps one 詞目id per source, so matching through `sources` lost 14 recordings, 女 `lú`,
-  關山 `Kuan-san`). Every reading whose sound 教典 does not record is synthesized.
+  關山 `Kuan-san`). Every reading whose sound no recording gives is synthesized.
+- **台語新詞 and 工藝詞庫 recordings** (W5, maintainer 2026-12-04): `scripts/audio-official.js` takes
+  台語新詞's per-reading `voices` (taigikeyboard/kemdict-data-pts-taigitv ff1c205; wav → mp3) and
+  工藝詞庫's `audioPath` (byte for byte) for sounds 教典 does not record. Priority is
+  `AUDIO_SOURCES` order: 教典 > 台語新詞 > 工藝詞庫 > tts; a recording replaces a synthesis at the same
+  key (`mergeManifest(existing, source, rows)`). Readings listing alternatives get no file (one
+  recording covers several readings; synthesis skips them too); readings whose publisher link 404s keep
+  synthesis. The raw files are also mirrored in the two data repos (公視 wav as FLAC).
 - **Synthesis** (`scripts/audio-tts.js`, runs locally): every distinct `audioText` in
   `dist/search.json` + `dist/official.json` not yet in the manifest, as Tâi-lô in citation tones
   (`scripts/tts/omnivoice_taigi.py`); readings with Hanji or symbols in the Tâi-lô are left out,
@@ -1310,6 +1318,7 @@ Maintainer choices (2026-12-02):
 | W2 | `feat(site)` | `audio: true` in compile (`audio: <source>` + TTS mark 2026-12-04), play button, licence statement (教典 part) | Live (a4465c49, e92a96ea); manifest lists only files the bucket serves |
 | W3 | `feat(scripts)` | `scripts/audio-tts.js` pilot: both models on 100 readings; maintainer listens and picks | Done (2fd7370a); maintainer picked OmniVoice-Taigi-SuiSiann 2026-12-02 |
 | W4 | `feat(data)` | full synthesis with the picked model, upload, manifest rows, licence statement (合成音 part) | In progress: licence in `sources/README.md`; synthesis running |
+| W5 | `feat(scripts)` | `scripts/audio-official.js`: 台語新詞 + 工藝詞庫 recordings replace synthesis; `mergeManifest` by source rank; licence rows | In progress 2026-12-04 |
 
 **Picked model (maintainer 2026-12-02): `ga642381/OmniVoice-Taigi-SuiSiann`**, replacing an
 earlier pick of gpt-sovits-tw voiced after 教典 recordings. Why: it holds no 教典 audio (gpt-sovits-tw

@@ -14,6 +14,7 @@ import { romanize } from '../scripts/romanize.js';
 import { candidateLine, findCandidates, parseDecisions, planJoin, writeJoin } from '../scripts/accent-review.js';
 import { parseFixes, pendingTypos, planFixes, typoLine, writeFixes } from '../scripts/typo-fix.js';
 import { kautianRows } from '../scripts/audio-kautian.js';
+import { addable, kunggeRecordings, taigitvRecordings } from '../scripts/audio-official.js';
 import { audioKey, mergeManifest, parseManifest, serializeManifest, withSynthesized } from '../lib/audio.js';
 import { pendingSounds } from '../scripts/audio-tts.js';
 import { align, findingLine, judgedKeys, kautianEvidence, parseAuditFixes, parseKept, placeTone, planAuto, spellingFindings, syllablesOf, withRefused } from '../scripts/audit.js';
@@ -779,7 +780,7 @@ test('audio-kautian gives each recorded 詞目\'s first reading one file per sou
   await assert.rejects(kautianRows([header, ['7', '主詞目', '狗', 'káu', '', '8(1)']]), /names another 詞目/);
 });
 
-test('the audio manifest keeps synthesized rows only where 教典 records no sound', async () => {
+test('the audio manifest keeps synthesized rows only where no recording gives the sound', async () => {
   assert.equal(await audioKey('Khuànn  .'), await audioKey('khuànn'));
   const row = (tl, key, source, id) => ({ audioKey: key, tl, source, id });
   const kautian = [row('kū', 'bbbbbbbbbbbbbbbb', 'kautian', '2'), row('tsia̍h', 'aaaaaaaaaaaaaaaa', 'kautian', '9')];
@@ -788,10 +789,33 @@ test('the audio manifest keeps synthesized rows only where 教典 records no sou
     row('thâu', 'ffffffffffffffff', 'tts', 'model-1'), // kept
     row('x', '0000000000000000', 'kautian', '7'), // an old 教典 row: replaced by the fresh set
   ];
-  const merged = mergeManifest(existing, kautian);
+  const merged = mergeManifest(existing, 'kautian', kautian);
   assert.deepEqual(merged, [kautian[1], kautian[0], existing[1]]);
+  // a 台語新詞 recording replaces a synthesis but not a 教典 recording
+  const pts = [row('thâu', 'ffffffffffffffff', 'taigitv', '5-1'), row('kū', 'bbbbbbbbbbbbbbbb', 'taigitv', '6-1')];
+  assert.deepEqual(mergeManifest(merged, 'taigitv', pts), [kautian[1], kautian[0], pts[0]]);
+  // a fresh 台語新詞 set drops its own earlier rows, and the synthesis is not brought back
+  assert.deepEqual(mergeManifest(mergeManifest(merged, 'taigitv', pts), 'taigitv', []), [kautian[1], kautian[0]]);
   assert.deepEqual(parseManifest(serializeManifest(merged)), merged);
   assert.throws(() => parseManifest('key\ttl\n'), /header/);
+});
+
+test('台語新詞 and 工藝詞庫 recordings: one per reading with a file, recorded sounds stay', () => {
+  const words = [{ id: 7, title: '盜本壘', pn: ['tō-pún-luí ', 'tō pún-luí', 'kué/ké-á'], voices: ['https://a/7.wav', null, 'https://a/7-3.wav'] }];
+  assert.deepEqual(taigitvRecordings(words), [{ source: 'taigitv', id: '7-1', tl: 'tō-pún-luí', url: 'https://a/7.wav' }]);
+  assert.throws(() => taigitvRecordings([{ id: 8, pn: ['a'] }]), /no voices/);
+  const entry = (id, hanji, tl) => ({ entriesBaseId: id, chineseCharacters: '', taiwaneseCharacters: hanji, romanizationSystem: tl, childTypeName: '品名', mainTypeName: '漆藝', audioPath: `/NTCRI_TaigiWebSite/files/Audio/${id}.mp3` });
+  // a cell of synonyms (；) or "/" alternatives shares one file: left out
+  assert.deepEqual(kunggeRecordings([entry('A1', '漆碗', 'tshat-uánn'), entry('A2', '熏吹；熏斗', 'hun-tshue；hun-táu'), entry('A3', '鉋', 'khau/pâu')]), [
+    { source: 'kungge', id: 'A1', tl: 'tshat-uánn', url: 'https://kanggesu.ntcri.gov.tw/NTCRI_TaigiWebSite/files/Audio/A1.mp3' },
+  ]);
+  const row = (key, source) => ({ audioKey: key, source });
+  const existing = [row('k1', 'kautian'), row('t1', 'tts'), row('p0', 'taigitv')];
+  // 教典's sound stays; a synthesis is replaced; 工藝詞庫 yields a sound 台語新詞 gives, in the manifest or not
+  assert.deepEqual(addable(existing, { taigitv: [row('k1', 'taigitv'), row('t1', 'taigitv'), row('p1', 'taigitv')], kungge: [row('p1', 'kungge'), row('p0', 'kungge'), row('t2', 'kungge')] }), {
+    taigitv: [row('t1', 'taigitv'), row('p1', 'taigitv')],
+    kungge: [row('t2', 'kungge')],
+  });
 });
 
 test('audit: tone placement, alignment and 教典 evidence', () => {

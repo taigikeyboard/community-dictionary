@@ -14,7 +14,7 @@ directory by default. Each file's git blob SHA is recorded in `official/sources.
 | File | Source | Publisher | Licence |
 |---|---|---|---|
 | `kautian/kautian.ods` | 教育部臺灣台語常用詞辭典 (教典) | 教育部 | CC BY-ND 3.0 TW |
-| `taigitv/scrape-20260319T144906Z.json` | 台語新詞辭庫, captured 2026-03-19 | 公共電視 公視台語台 | CC BY 4.0 |
+| `taigitv/scrape-20261203T161006Z.json` | 台語新詞辭庫, captured 2026-12-03 from [taigikeyboard/kemdict-data-pts-taigitv](https://github.com/taigikeyboard/kemdict-data-pts-taigitv) ff1c205 (adds each reading's audio URL, `voices`) | 公共電視 公視台語台 | CC BY 4.0 |
 | `stti/stti.csv` | 學科術語辭典 | 國家教育研究院 | CC BY-ND 3.0 TW (maintainer 2026-11-30) |
 | `kungge/scrape-20251210.json` | 臺灣台語工藝詞庫, captured 2025-12-10 | 國立臺灣工藝研究發展中心 | CC BY-ND 3.0 TW (maintainer 2026-12-01) |
 
@@ -59,4 +59,6 @@ names each file's source (roadmap § Word audio).
 | Source | Files | Licence |
 |---|---|---|
 | `kautian` 教育部臺灣台語常用詞辭典 詞條音檔 | Each 詞目's recording of its main reading, copied byte for byte from `sutiau-mp3.zip` and renamed only | CC BY-ND 3.0 TW, © 中華民國教育部, <https://sutian.moe.edu.tw/> |
-| `tts` 合成音 | Readings 教典 does not record, synthesized by [ga642381/OmniVoice-Taigi-SuiSiann](https://huggingface.co/ga642381/OmniVoice-Taigi-SuiSiann) (CC BY-SA 4.0), fine-tuned from [k2-fsa/OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) (weights CC BY-NC), decoded by [Boson AI's Higgs Audio v2 tokenizer](https://huggingface.co/bosonai/higgs-audio-v2-tokenizer) (commercial use by agreement with Boson AI); voice 王秀容 (Ông Siù-iông), [SuíSiann Dataset 0.2.1](https://suisiann-dataset.ithuan.tw/) (CC BY-SA 4.0) | 合成音 (machine-made). The site offers these files under CC BY-NC-SA 4.0, for non-commercial use, with the credits in this row |
+| `taigitv` 台語新詞辭庫 讀音 | Each word's recording of a reading, from the site's player as mirrored in [taigikeyboard/kemdict-data-pts-taigitv](https://github.com/taigikeyboard/kemdict-data-pts-taigitv) (`voices`); the published wav re-encoded as mp3, the sound otherwise unchanged. Used where 教典 records no sound | CC BY 4.0 (maintainer 2026-12-04: as the word bank's text), © 公共電視 公視台語台, <https://www.taigitv.org.tw/taigi-words> |
+| `kungge` 臺灣台語工藝詞庫 讀音 | Each entry's recording (`audioPath`, mirrored in [taigikeyboard/kanggesu-data](https://github.com/taigikeyboard/kanggesu-data)), copied byte for byte and renamed only; entries listing several words or "/" alternatives left out. Used where 教典 and 台語新詞 record no sound | CC BY-ND 3.0 TW (maintainer 2026-12-04: as the word bank's text), © 國立臺灣工藝研究發展中心, <https://kanggesu.ntcri.gov.tw/NTCRI_TaigiWebSite> |
+| `tts` 合成音 | Readings no recording above gives, synthesized by [ga642381/OmniVoice-Taigi-SuiSiann](https://huggingface.co/ga642381/OmniVoice-Taigi-SuiSiann) (CC BY-SA 4.0), fine-tuned from [k2-fsa/OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) (weights CC BY-NC), decoded by [Boson AI's Higgs Audio v2 tokenizer](https://huggingface.co/bosonai/higgs-audio-v2-tokenizer) (commercial use by agreement with Boson AI); voice 王秀容 (Ông Siù-iông), [SuíSiann Dataset 0.2.1](https://suisiann-dataset.ithuan.tw/) (CC BY-SA 4.0) | 合成音 (machine-made). The site offers these files under CC BY-NC-SA 4.0, for non-commercial use, with the credits in this row |

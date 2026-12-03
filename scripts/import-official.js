@@ -26,7 +26,7 @@ import { inTagOrder, kautianTags, kunggeTags, taigitvTags, withWordChild } from 
 // Inputs, relative to the sources directory: each source's raw file as published (maintainer
 // 2026-12-01: TaigiKeyboard's cleaned CSVs drop long words and rewrite spellings). The taigitv and
 // kungge scrapes are named by their capture time, so they are found by pattern.
-function scrapePath(dir, source) {
+export function scrapePath(dir, source) {
   const scrapes = readdirSync(join(dir, source)).filter((name) => /^scrape-.*\.json$/.test(name));
   if (scrapes.length !== 1) throw new Error(`${source}: expected one scrape-*.json, found ${scrapes.length}`);
   return `${source}/${scrapes[0]}`;
@@ -291,7 +291,7 @@ export function kunggeReadings(words) {
 }
 
 // IDs compare by their numbers: 9 before 10, 100083-2 before 100083-10
-const ids = new Intl.Collator('en', { numeric: true });
+export const ids = new Intl.Collator('en', { numeric: true });
 // only 教典 candidates carry a `sheet` (its index in KAUTIAN_SHEETS)
 const byRank = (a, b) =>
   SOURCE_ORDER.indexOf(a.source) - SOURCE_ORDER.indexOf(b.source)

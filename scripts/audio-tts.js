@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Synthesized audio for every reading 教典 does not record (roadmap § Word audio, W3–W4).
+// Synthesized audio for every reading no recording gives (教典, 台語新詞, 工藝詞庫) (roadmap § Word audio, W3–W4).
 //
 //   node scripts/audio-tts.js pending [--limit N]
 //     → .audio-cache/tts/pending.json: [{ audioKey, tl, poj }] for each spoken form in dist/search.json and
-//       dist/official.json (npm run build first) that has no manifest row and no 教典 recording
+//       dist/official.json (npm run build first) that has no manifest row, no 教典 recording and no staged 台語新詞 / 工藝詞庫 recording
 //   python scripts/tts/<model>.py .audio-cache/tts/pending.json .audio-cache/tts/<model>/
 //     → one <audioKey>.mp3 per row; a rerun skips files already there
 //   node scripts/audio-tts.js manifest --model <id> --dir .audio-cache/tts/<model>
@@ -20,6 +20,7 @@ import { audioKey, audioText, withSynthesized } from '../lib/audio.js';
 import { unpackOfficialRow } from '../lib/official.js';
 import { CACHE, inBucket, readManifest, ROOT, writeManifest, writeUploadList } from './audio-bucket.js';
 import { readKautianRows } from './audio-kautian.js';
+import { recordingStaged } from './audio-official.js';
 import { romanize } from './romanize.js';
 
 const KEY_FILE_RE = /^([0-9a-f]{16})\.mp3$/;
@@ -44,7 +45,10 @@ async function pending(limit) {
   const tls = [...search.map((row) => row.tl),...json('official.json').map((row) => unpackOfficialRow(row).tl)];
   const kautianSounds = (await readKautianRows()).map((row) => row.tl);
   // POJ for models trained on it (mms-tts-nan); romanize gives "" when it equals the Tâi-lô
-  const rows = (await pendingSounds(tls, readManifest(), kautianSounds)).slice(0, limit).map((row) => ({ ...row, poj: romanize(row.tl).poj || row.tl }));
+  const rows = (await pendingSounds(tls, readManifest(), kautianSounds))
+    // a 台語新詞 / 工藝詞庫 recording staged but not in the manifest yet: not synthesized meanwhile
+    .filter((row) => !recordingStaged(row.audioKey))
+    .slice(0, limit).map((row) => ({ ...row, poj: romanize(row.tl).poj || row.tl }));
   mkdirSync(join(CACHE, 'tts'), { recursive: true });
   writeFileSync(join(CACHE, 'tts', 'pending.json'), JSON.stringify(rows));
   console.log(`audio-tts: ${rows.length} sound(s) to synthesize → .audio-cache/tts/pending.json`);
