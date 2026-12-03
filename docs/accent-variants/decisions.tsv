@@ -635,8 +635,7 @@ date	hanji	verdict	readings	note
 2026-12-03	伯	join	peh / peeh	eeh~eh 腔口（維護者 2026-12-03）
 2026-12-03	伯	apart	phik / pik / pit	教典 14808/14809/14810 各詞目
 2026-12-03	伺	unsure	sìr / sù / sīr	調無仝
-2026-12-03	佃	join	tāinn / tirīnn	台日 62123 tiān/tāinn/tirīnn(泉) 仝條
-2026-12-03	佃	apart	tiān	文讀，教典 14814
+2026-12-03	佃	join	tiān / tāinn / tirīnn	台日 62123 tiān/tāinn/tirīnn(泉) 仝條
 2026-12-03	佃	unsure	tuīnn	無根據
 2026-12-03	佇	unsure	tī / tǐr / tīr / tū / tír / tú	調無仝；教典 語音差異 2858 只 7 調
 2026-12-03	低	join	kě / kē / kēe	ee~e 腔口（維護者 2026-12-03）
@@ -730,7 +729,7 @@ date	hanji	verdict	readings	note
 2026-12-03	土	unsure	thóo / thió	無根據
 2026-12-03	圩	apart	hir / hu / îr / û	別音
 2026-12-03	地動	unsure	tē-tāng / terē-tāng / tuē-tāng / kē-tāng / kuē-tāng	k- 無根據
-2026-12-03	坐	join	tsō / tsǒo	6~7 調
+2026-12-03	坐	unsure	tsō / tsǒo	o~oo 無規則（原誤判 6~7 合併，已還原）
 2026-12-03	坐	apart	tshē / tsē / tshe̍h / tsheh	教典各詞目
 2026-12-03	垂	unsure	sê / suê / suî / sêr	sêr 佮 sê、suê 兩个教典詞目攏合
 2026-12-03	垎	join	keh / keeh	eeh~eh 腔口（維護者 2026-12-03）
@@ -771,3 +770,69 @@ date	hanji	verdict	readings	note
 2026-12-03	學科	join	ha̍k-kho / ha̍k-khe / ha̍k-kher	科 kho/khe/kher 台日 37654 內科
 2026-12-03	客	join	kheh / kheeh	eeh~eh 腔口（維護者 2026-12-03）
 2026-12-03	客	apart	khik	教典 15218 文
+2026-12-03	培	join	puē / pē / pēr / pěr	台日 45101 pē/puē(漳)/pēr(泉) 仝條
+2026-12-03	家	join	ke / kee	ee~e 腔口（維護者 2026-12-03）
+2026-12-03	家	apart	ka	教典 5879 文
+2026-12-03	小事	apart	sió-sū / siáu-sīr / siáu-sū	小 文 siáu / 白 sió 教典分詞目（195/196）
+2026-12-03	小兒科	join	siáu-jî-kho / siáu-lî-kho / sió-jî-kho / sió-lî-kho / siáu-jî-khe / siáu-jî-kher / siáu-lî-khe / siáu-lî-kher	台日 52597 siáu-jî-khe；科 kho/khe/kher 台日 37654
+2026-12-03	尺	apart	tshik / tshe / tshioh	教典各詞目
+2026-12-03	尺	unsure	tshē / tshě	調無仝（教典 788 tshe）
+2026-12-03	岨	unsure	tshir / tshu / tsǐr / tsīr / tsū	ts~tsh、調無仝
+2026-12-03	嵗	apart	hè / hèr / suè	嵗=歲，仝 亗 決定
+2026-12-03	嵾	join	tsherm / tshim	erm~im，仝 㠁 決定
+2026-12-03	嶜	join	tserm / tsim	erm~im，仝 㠁 決定
+2026-12-03	差	join	tshe / tshee	ee~e 腔口（維護者 2026-12-03）
+2026-12-03	差	apart	tsha / tshai	教典 5890 / 15458
+2026-12-03	差	unsure	tshir / tshu	無根據
+2026-12-03	布	apart	pòo	教典 1642
+2026-12-03	布	unsure	piò	無根據
+2026-12-03	帕	join	phè / phèe	ee~e 腔口（維護者 2026-12-03）
+2026-12-03	帛琉	apart	Pe̍h-liû / Pi̍k-liû	帛 白 pe̍h / 文 pi̍k 教典分詞目（15014/15015）
+2026-12-03	幌	apart	hàinn / hōng / hǒng	別音
+2026-12-03	幓	join	serm / sim	erm~im，仝 㠁 決定
+2026-12-03	序	unsure	sī / sū / sǐ / sīr / sǐr	台日 56027 sū/sī/sīr，sīr 佮教典兩詞目攏合
+2026-12-03	店	join	tiàm / tàinn / tirìnn	台日 61945 tiàm/tirìnn(泉)/tàinn(同) 仝條
+2026-12-03	店	unsure	tuìnn	無根據
+2026-12-03	座	unsure	tsǒ / tsō / tsǒo	o~oo 無規則
+2026-12-03	廈	apart	ē / ě / hǎ	廈 白 ē / 文 hā
+2026-12-03	廢人	join	huè-jîn / huè-lîn / huì-lîn	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	廢去	join	huè--khì / huè--khìr / huì--khì	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	廢塚	join	huè-thióng / huì-thióng	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	廢墳	join	huè-hûn / huì-hûn	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	廢婚	join	huè-hun / huì-hun	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	廢官	join	huè-kuann / huì-kuann	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	廢捒	join	huè-sak / huì-sak	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	廢物	join	huè-mi̍h / huè-mn̍gh / huì-mi̍h	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	廢物	apart	huè-bu̍t / huì-bu̍t	物 文 bu̍t / 白 mi̍h 教典分詞目（4326/4327）
+2026-12-03	廢疾	join	huè-tsi̍k / huì-tsi̍k	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	廢疾	join	huè-tsi̍t / huì-tsi̍t	教典 又唸作 11013 廢 huì/huè 仝詞目；疾 tsi̍k / tsi̍t 教典分詞目（15551/15552）
+2026-12-03	廢約	join	huè-iok / huì-iok	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	廢紙	join	huè-tsuá / huì-tsuá	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	廢話	join	huì-uē / huè-uē	教典 又唸作 11013 廢 huì/huè 仝詞目
+2026-12-03	弓	apart	king / kiong / kirn	kirn 是 弓蕉 的音，毋是弓箭（匯入時已分）
+2026-12-03	強欲	apart	kiōng-beh / kiōng-bueh / kiông-berh	強 kiông / kiōng 教典分詞目（7181/15722）
+2026-12-03	得	apart	tik / tit / lè / lèr	別音
+2026-12-03	徛	apart	khiā / khiǎ / kǐ / kī	kī 文讀別音
+2026-12-03	徛	unsure	khā / khǎ	無根據
+2026-12-03	徥	unsure	sî / sǐ / sī	調無仝
+2026-12-03	微	apart	bî / bui / bê / bêr	別音
+2026-12-03	快	join	khuè / kherè	台日 31288 kherè(泉)；e~ue，ere 類推 教典 3588 初
+2026-12-03	快	join	khē / khuē / kherē	e~ue 規則；ere 類推 教典 3588 初
+2026-12-03	快	apart	khuài / khuìnn	教典 3138 / 14869
+2026-12-03	快	unsure	khirìnn	irinn 教典無
+2026-12-03	怎	apart	tsuánn	教典 15238
+2026-12-03	怎	unsure	tsérm / tsirínn / tsuínn	無根據
+2026-12-03	怙	apart	kǒo / kōo / hǒo	別音
+2026-12-03	怚	unsure	tsìr / tsù / tsīr / tsǐr / tsū	調無仝
+2026-12-03	思	join	su / sir	台日 55871 su/sir(泉) 仝條
+2026-12-03	思	apart	sìr / sù / si	教典 15241 / 15240
+2026-12-03	思量	apart	sir-liông / su-liông / sir-niû / su-niû	量 文 liông / 白 niû 教典分詞目
+2026-12-03	恀	apart	sǐ / sī / tsí	別音
+2026-12-03	恖	apart	sìr / sù / sir / su	恖=思，sù / su 教典分詞目
+2026-12-03	惝	apart	tshíng	教典 7232
+2026-12-03	惝	unsure	tsháinn / tshirínn / tshuínn	無根據
+2026-12-03	惞	join	herm / him	erm~im，仝 㠁 決定
+2026-12-03	惰	apart	tō / tuānn	教典 15991 / 15992
+2026-12-03	惰	unsure	tǒo	o~oo 無規則
+2026-12-03	愢	apart	sai / sir / su	別音
+2026-12-03	慈	unsure	tsîr / tsû / tshîr	ts~tsh 無規則
