@@ -1500,3 +1500,79 @@ puts it first on the card, every other reading keeps `search.json`'s order. A ke
 to the lower 詞目id (Import rules), so a higher 詞目 whose first reading lost its key (吳, 鐘, 郭, … 9
 headwords) has no `main` line and keeps the old order. Only cards: 加一个讀音 / 腔口差 lists still use
 `search.json`'s order.
+
+## Generated examples — one written sentence for every card without one (planned 2026-12-03)
+
+Maintainer ask 2026-12-03: 「依據 taigi-corpus、taigi-typing、真實的文章和教典、公視新詞等官方的辭典，
+生成例句，需要符合語意，但不要和真實的文章一模一樣」.
+
+Maintainer choices (2026-12-03):
+
+- **A5 first**: 教典 例句 derived at compile (§ Audit, A5) fill the cards they fit; generated
+  sentences fill only cards still without any example.
+- **A contributor's own example wins**: a reading with an example in any attestation gets none
+  generated.
+- **In-session batches**, as the word audio: a cue runs one batch; Claude writes the sentences from
+  the references, a script checks them. No API script.
+- **One sentence per reading** (its most common sense).
+- Storage and card label: not answered directly (asked 2026-12-03); default below = the
+  recommended option (own file, small 生成 label), to confirm before G1.
+
+### Today (grounded in code)
+
+- Community examples live in each attestation's `examples` (`lib/entry.js`); 3 contributor files
+  hold one; no iTaigi file does. Official examples: `official/examples.jsonl` per 教典 headword
+  (10,779), written to `dist/examples/<hh>.json` by `scripts/compile.js:150-158`, fetched per
+  headword on the word page (`site/data.js:72-79`, `site/app.js:60-61`) and listed after the
+  community's in the 例句 row of the first reading 教典 credits (`site/cards.js:16-25,171,229-237`).
+- Spelling evidence: `syllablesOf`, `align`, `kautianEvidence` (`scripts/audit.js:47-132`).
+- References on this machine: `~/Workspace/taigi-corpus/data/normalized/*.jsonl` (24 sources, incl.
+  `moe_kautian`, `pts_taigitv`, `icorpus`), `~/Workspace/taigikeyboard/corpus/taigi-typing/`
+  (`articles.js`, `exampleSentences.js`), `sources/taigitv/` (公視 新詞 + topic tags),
+  `official/examples.jsonl`.
+
+### Design
+
+- **Store**: `generated/examples.jsonl`, one line per reading `{key, hanji, tl, example: {hanji,
+  tl}, date}` sorted by key (the card row's key), never in `entries/` (contributor data) or
+  `official/` (rebuilt from sources). Licence: the site's data licence (`LICENSE-DATA`), written by
+  Claude from references, stated in `sources/README.md`.
+- **Shown**: compile adds them to the reading's examples on the word page, after the community's
+  and 教典's, with a small 生成 label; a reading that gains a contributor or 教典 example drops its
+  generated one at compile (the line stays until a cleanup run).
+- **`scripts/examples-gen.js`**:
+  - `pending [--limit N]`: readings with no example after A5, community first (contributor files,
+    then iTaigi), then 公視 新詞, 學科, 工藝, then 教典 詞目 without 例句; `EXAMPLES_FIRST=<display
+    name>` as `AUDIO_FIRST`.
+  - `context <key>`: the word, meaning, tags, 公視 topic tags, and up to 8 real sentences holding it
+    (教典 例句, corpus, taigi-typing), so the sense is the attested one.
+  - `check <file>`: rejects a sentence unless the word's Hanji is in its Hanji and its Tâi-lô is a
+    whole run of tokens in its Tâi-lô; Hanji units align with syllables (`align`); every syllable is
+    in the official set (`kautianEvidence`); ≤ 30 Hanji; and it shares no run of 6 syllables with any
+    reference sentence (the copy guard: like real text, never the same).
+  - `add <file>`: writes checked lines.
+- **Skill** `.claude/skills/examples/SKILL.md`: cue 「繼續例句」 = one batch of 200 readings:
+  `pending` → `context` per word → Claude writes one sentence each (Tâi-lô by 教典 rules, 本調,
+  sense from the references, everyday register) → `check` → fix rejects or skip → `add` → test +
+  build → commit + push.
+
+### Phases
+
+| Phase | Type | Scope | Status |
+|---|---|---|---|
+| G0 | admin | this section, project memory | Done 2026-12-03 |
+| A5 | `feat(site)` | § Audit A5 (教典 例句 derived at compile) | Pending |
+| G1 | `feat(site)` | `generated/examples.jsonl` schema + CI check, compile, 生成 label | Pending |
+| G2 | `feat(scripts)` | `examples-gen.js` pending / context / check / add, skill | Pending |
+| G3 | `feat(data)` | batches (「繼續例句」) | Pending |
+
+### Best practices alignment
+
+- `planning.md` § No redundant fallback: one example row, three ordered sources (community, 教典,
+  generated); no "else" path.
+- `code-review-rules.md` §2: `syllablesOf`, `align`, `kautianEvidence` reused from `audit.js`;
+  `pending` mirrors `audio-tts.js pending`.
+- No mainstream reference for generated dictionary examples; the copy guard follows plagiarism
+  checkers' n-gram overlap idea.
+- Deliberately not adopted: quoting corpus sentences (NC / unknown licences; § Audit); an API batch
+  script (maintainer: in-session); several sentences per reading (maintainer: one).
