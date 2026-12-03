@@ -156,7 +156,7 @@ test('a word page card labels a 俗唸作 reading and lists the official example
   const main = { key: KEY, hanji: '危險', tl: 'guî-hiám', headword, official: { sources: [{ source: 'kautian', id: '2253' }], accents: [], tags: [] }, attestations: [attestation({ examples: [{ hanji: '真危險', tl: 'tsin guî-hiám' }] })] };
   const colloquial = { key: 'b'.repeat(16), hanji: '危險', tl: 'uî-hiám', headword, official: { sources: [{ source: 'kautian', id: '2253' }], accents: [], tags: [], variant: '俗唸作' }, attestations: [] };
   const list = new FakeElement('div');
-  cardList(list, [[main, colloquial]], { headword: false, examples: new Map([[headword, [['足危險', 'tsiok guî-hiám'], ['真危險', 'tsin guî-hiám']]]]) });
+  cardList(list, [[main, colloquial]], { headword: false, examples: new Map([[headword, [{ hanji: '足危險', tl: 'tsiok guî-hiám' }, { hanji: '真危險', tl: 'tsin guî-hiám' }]]]) });
   const card = list.children[0];
   const all = (name) => [...card.walk()].filter((el) => el.attributes.class === name);
   assert.deepEqual(all('reading-variant').map((el) => el.textContent), ['俗唸作']);
@@ -188,4 +188,18 @@ test('a reference card names its dictionary by its short name (no licence), and 
   assert.deepEqual(links.map((el) => [el.attributes.href, el.textContent, el.attributes.title]), [['http://ip194097.ntcu.edu.tw/ungian/soannteng/chil/Taihoa.asp', '台華', '台華線頂對照典']]);
   // copy and share only
   assert.deepEqual([...card.walk()].filter((el) => el.tag === 'button').map((el) => el.attributes['aria-label']), ['複製詞目', '分享連結']);
+});
+
+test('a quoted 教典 例句 sits under the reading it was found for and names its 詞目, linked', () => {
+  const headword = 'f'.repeat(16);
+  const first = { key: KEY, hanji: '狗蟻', tl: 'káu-hiā', headword, attestations: [attestation({})] };
+  const second = { key: 'b'.repeat(16), hanji: '狗蟻', tl: 'káu-hiǎ', headword, attestations: [attestation({})] };
+  const list = new FakeElement('div');
+  cardList(list, [[first, second]], { headword: false, examples: new Map([[headword, [{ hanji: '飼狗蟻', tl: 'tshī káu-hiǎ', id: '10', key: 'b'.repeat(16), word: '鯪鯉' }]]]) });
+  const sections = [...list.children[0].walk()].filter((el) => el.attributes.class === 'card-reading');
+  const inSection = (section, name) => [...section.walk()].filter((el) => el.attributes.class === name);
+  assert.deepEqual(sections.map((section) => inSection(section, 'example-hanji').length), [0, 1]);
+  const [source] = inSection(sections[1], 'example-source');
+  assert.equal(source.textContent, '教典〈鯪鯉〉');
+  assert.equal(source.attributes.href, 'https://sutian.moe.edu.tw/zh-hant/su/10/');
 });

@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { MANIFEST_PATH } from '../lib/audio.js';
@@ -8,18 +7,11 @@ import { pairText, serializeEntry } from '../lib/entry.js';
 import { packReferenceRow, unpackReferenceRow } from '../lib/reference.js';
 import { compile, orderReference } from '../scripts/compile.js';
 import { buildReference, readReference, REFERENCE_DIR, REFERENCE_INPUTS, referenceReadings } from '../scripts/reference.js';
-import { accentEntry, KEY } from './fixtures.js';
+import { accentEntry, KEY, tempRoot } from './fixtures.js';
 
 // Tests for the reference dictionaries' build (roadmap § Reference dictionaries).
 
 const [TAIHOA, SITBUT] = REFERENCE_INPUTS;
-// a throwaway directory, removed after the test
-function tempRoot(t) {
-  const root = mkdtempSync(join(tmpdir(), 'community-dictionary-'));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
-  return root;
-}
-
 const TAIHOA_HEADER = ['DictWordID', 'PojUnicode', 'KipUnicode', 'KipUnicodeOthers', 'HanLoTaibunKip', 'HoaBun'];
 
 test('referenceReadings: the other reading is a reading of its own; an empty one is none', () => {

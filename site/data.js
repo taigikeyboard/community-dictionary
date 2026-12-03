@@ -69,15 +69,17 @@ export const loadReference = (() => {
       }));
 })();
 
-// A headword's official examples [[hanji, tl]] (roadmap § 俗唸作, 合音唸作 and 例句), from the
-// file of its prefix (lib/official.js examplesFile), each file fetched once; [] when it has none or
-// the file fails to load: the card then shows without them.
+// A headword's examples, from the file of its prefix (lib/official.js examplesFile, written by
+// scripts/compile.js writeExamples), each file fetched once: its own 教典 例句 as { hanji, tl } (roadmap
+// § 俗唸作, 合音唸作 and 例句), or the 教典 例句 quoted on its card as { hanji, tl, id, key, word }
+// (詞目id, the reading's row key, the 詞目's Hanji; scripts/quoted-examples.js). [] when it has none
+// or the file fails to load: the card then shows without them.
 const examplesFiles = new Map();
 export function loadExamples(headword) {
   const file = examplesFile(headword);
   if (!examplesFiles.has(file)) examplesFiles.set(file, cachedJson(file));
   return examplesFiles.get(file)().then(
-    (byHeadword) => byHeadword[headword] ?? [],
+    (byHeadword) => (byHeadword[headword] ?? []).map(([hanji, tl, id, key, word]) => (id ? { hanji, tl, id, key, word } : { hanji, tl })),
     () => [],
   );
 }

@@ -7,6 +7,7 @@ import { foldSearch } from '../site/logic.js';
 import { examplesFile, officialHeadword, packOfficialRow } from '../lib/official.js';
 import { packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
 import { checkOfficial, checkTree } from './check-tree.js';
+import { quotedExamples } from './quoted-examples.js';
 import { buildReference, readReference, referenceSummary } from './reference.js';
 
 // Compiles entries/ and official/ into the site's rows, one per (Hanji, Tâi-lô) key listing every
@@ -147,16 +148,15 @@ export function withAudio(rows, manifestText) {
   return rows.map((row) => (recorded.has(audioText(row.tl)) ? { ...row, audio: true } : row));
 }
 
-// The official examples (official/examples.jsonl) as the word page fetches them: dist/<examplesFile>,
-// one per headword prefix, { headword: [[hanji, tl], …] } (roadmap § 俗唸作, 合音唸作 and 例句).
-async function writeExamples(outDir, lines) {
+// The examples the word page fetches: dist/<examplesFile>, one per headword prefix, { headword:
+// [example, …] }: a headword's own 教典 例句 (official/examples.jsonl; roadmap § 俗唸作, 合音唸作 and
+// 例句) as [hanji, tl], or, for a card with none of its own, the 教典 例句 quoted on it (`quoted`,
+// scripts/quoted-examples.js) as [hanji, tl, 詞目id, row key, 詞目 Hanji].
+export async function writeExamples(outDir, lines, quoted) {
   await mkdir(join(outDir, 'examples'), { recursive: true });
-  const files = Map.groupBy(lines, (line) => examplesFile(line.headword));
-  await Promise.all(
-    [...files].map(([file, group]) =>
-      writeFile(join(outDir, file), JSON.stringify(Object.fromEntries(group.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])])))),
-    ),
-  );
+  const byHeadword = [...lines.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])]), ...quoted];
+  const files = Map.groupBy(byHeadword, ([headword]) => examplesFile(headword));
+  await Promise.all([...files].map(([file, group]) => writeFile(join(outDir, file), JSON.stringify(Object.fromEntries(group)))));
 }
 
 // Writes the dist/ files the header names, and dist/examples/; returns false (after logging)
@@ -188,11 +188,13 @@ export async function compile(root, { romanize } = {}) {
   const unattested = rows.filter((row) => row.attestations.length === 0).map((row) => packOfficialRow({ ...row, ...romanize?.(row.tl) }));
   await writeFile(join(outDir, 'search.json'), `${JSON.stringify(attested)}\n`);
   await writeFile(join(outDir, 'official.json'), `${JSON.stringify(unattested)}\n`);
-  await writeExamples(outDir, official.examples);
+  const quoted = quotedExamples(rows, official.examples);
+  await writeExamples(outDir, official.examples, quoted);
   const reference = buildReference(readings, new Set(rows.map((row) => pairText(row.hanji, row.tl))));
   const packed = orderReference(reference.rows).map((row) => packReferenceRow({ ...row, ...romanize?.(row.tl) }));
   await writeFile(join(outDir, REFERENCE_FILE), `${JSON.stringify(packed)}\n`);
   console.log(`compile: ${referenceSummary(reference)}`);
+  console.log(`compile: 教典 例句 quoted on ${quoted.size} cards without examples`);
   console.log(`compile: ${count} entry files + ${official.readings.length} official readings → ${attested.length} + ${unattested.length} rows in dist/`);
   return true;
 }

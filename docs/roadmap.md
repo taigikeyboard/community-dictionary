@@ -1186,6 +1186,13 @@ evidence** (review), never proof alone. `HANJI_UNIT_RE` exported from `import-of
   cannot be told; shortest sentences first, then 詞目id order.
   Whole-token matching today: 13,094 copies on 4,389 cards (3,502 教典 詞目 without own 例句, 726
   community, 161 other official); 74 cards > 20 (這个 258).
+  Built (A5, 2026-12-03; `scripts/quoted-examples.js`): the word's Hanji must stand where its
+  Tâi-lô run is (sentence Hanji units paired 1:1 with syllables; an unpaired sentence quotes
+  nothing — none today); a run never crosses punctuation unless the word's own spelling has it
+  (人比人，氣死人); a sentence that is the word alone is no example of it but still covers shorter
+  words; a spelling another 詞目's 語音差異 gives (otherAccents) counts as shared. Quoted sentences
+  ride in `dist/examples/<hh>.json` as `[hanji, tl, 詞目id, row key, 詞目 Hanji]` and show under the
+  reading they were found for with a 教典〈詞目〉 link. Result: 5,207 sentences on 3,075 cards.
 - `official/` never edited for a 教典 mistake (BY-ND); findings go to `docs/audit/official.tsv`.
 - Every write: dry run by default, `--write`, every planned file through `checkEntryFile` and the
   tree duplicate check before the first write, rerunnable.
@@ -1202,7 +1209,7 @@ One branch per phase in a scratchpad worktree (shared working directory); pushed
 | A2 | `feat(scripts)` | one `headwordOf` (`site/logic.js:153`; accent-review's copy and fold.js's import of it go); `scripts/audit.js` skeleton, syllable sets, evidence lookup, `report`, `.claude/skills/audit/SKILL.md`; 羅馬字 check (auto + review) | Done 2026-12-02 |
 | A3 | `feat(scripts)` | fold: named policy options (contributor files, `MUST_BE_EMPTY`) defaulting to today's, a separate right Hanji, accents, tag dedupe, contributors' files; 漢字 check | Pending |
 | A4 | `feat(scripts)` | `lib/variants.js` (漳泉 rules in code), split candidates + apply | Pending |
-| A5 | `feat(site)` | 例句 derived at compile, word page label + 教典 link | Pending |
+| A5 | `feat(site)` | 例句 derived at compile, word page label + 教典 link | Done 2026-12-03 |
 | A6 | `feat(scripts)` | 標籤 review check, after T4 | Pending |
 | A7 | `fix(data)` | first full run: auto fixes, then review batches | Pending |
 
@@ -1561,7 +1568,7 @@ Maintainer choices (2026-12-03):
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | G0 | admin | this section, project memory | Done 2026-12-03 |
-| A5 | `feat(site)` | § Audit A5 (教典 例句 derived at compile) | Pending |
+| A5 | `feat(site)` | § Audit A5 (教典 例句 derived at compile); status kept there | — |
 | G1 | `feat(site)` | `generated/examples.jsonl` schema + CI check, compile, 生成 label | Pending |
 | G2 | `feat(scripts)` | `examples-gen.js` pending / context / check / add, skill | Pending |
 | G3 | `feat(data)` | batches (「繼續例句」) | Pending |

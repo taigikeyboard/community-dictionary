@@ -1,5 +1,6 @@
 import { audioKey } from '../lib/audio.js';
 import { credit, fromItaigi } from '../lib/entry.js';
+import { kautianIds, OFFICIAL_SOURCES } from '../lib/official.js';
 import { REFERENCE_SOURCES } from '../lib/reference.js';
 import { AUDIO_URL, REPO_URL } from './config.js';
 import { h } from './dom.js';
@@ -13,16 +14,26 @@ import { contributorLinks, readings, tagLink, tagNav, tlSpan } from './word-part
 
 const unique = (values) => [...new Set(values.filter((v) => v !== ''))];
 
-// A reading's examples [[hanji, tl]] (the community's, then the official ones), each once, as a
-// list: one block per example, its Hanji over its Tâi-lô (after 教典's 用例 boxes); null for none.
-function exampleList(pairs) {
+// A reading's examples { hanji, tl } (the community's, then the official ones), each once, as a list:
+// one block per example, its Hanji over its Tâi-lô (after 教典's 用例 boxes); null for none. A 教典
+// 例句 quoted from another 詞目 (`id`, `word`; site/data.js loadExamples) names that 詞目 under it,
+// linked to its 教典 page.
+function exampleList(examples) {
   const items = new Map();
-  for (const [hanji, tl] of pairs) if (hanji || tl) items.set(`${hanji}\n${tl}`, [hanji, tl]);
+  for (const example of examples) if (example.hanji || example.tl) items.set(`${example.hanji}\n${example.tl}`, example);
   if (items.size === 0) return null;
   return h(
     'ul',
     { class: 'examples' },
-    [...items.values()].map(([hanji, tl]) => h('li', {}, hanji ? h('span', { class: 'example-hanji' }, hanji) : null, tl ? h('span', { class: 'example-tl' }, tl) : null)),
+    [...items.values()].map(({ hanji, tl, id, word }) =>
+      h(
+        'li',
+        {},
+        hanji ? h('span', { class: 'example-hanji' }, hanji) : null,
+        tl ? h('span', { class: 'example-tl' }, tl) : null,
+        id ? sourceLink(OFFICIAL_SOURCES.kautian.page(id), t('example.quoted', { word }), undefined, 'example-source') : null,
+      ),
+    ),
   );
 }
 
@@ -93,7 +104,7 @@ function playButton(row) {
 
 // A link to a word's source dictionary, opened in a new tab: its short name, the full one on hover.
 // No licence on the card: the homepage footer names every source's (maintainer 2026-12-02).
-const sourceLink = (href, short, name = short) => h('a', { class: 'card-source', href, target: '_blank', rel: 'noopener', title: name }, short);
+const sourceLink = (href, short, name = short, className = 'card-source') => h('a', { class: className, href, target: '_blank', rel: 'noopener', title: name }, short);
 
 // A card's 複製詞目 / 分享連結 buttons (after kautian-mirror): copy "Hanji Tâi-lô"; share the
 // word page's link (`route`) through the system share sheet, or copy the link where there is none.
@@ -155,8 +166,8 @@ function creditLinks(attestations, names) {
 // Tâi-lô in sight with the 台羅 switch off, since the reading is what sets it apart.
 // `user` is the signed-in contributor, or null: 修改 edits their own attestation, else the earliest
 // (compile.js orders attestations by date); 我遮嘛按呢講 shows unless they already attest it.
-// `examples`, the headword's official examples [[hanji, tl]] (word page only, on the first reading
-// 教典 credits, so they sit beside its source), follow the community's in 例句. A 俗唸作 / 合音唸作
+// `examples`, the headword's official examples on the first reading 教典 credits (so they sit beside
+// its source), or the 教典 例句 quoted on this reading (word page only), follow the community's in 例句. A 俗唸作 / 合音唸作
 // reading is labelled after its Tâi-lô.
 function readingSection(row, { title = null, user = null, titleHanji = null, examples = [] }) {
   const { attestations } = row;
@@ -168,7 +179,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
   const details = [
     [t('field.accents'), listJoin(accents)],
     [t('field.meaning'), pick('meaning').join('\n')],
-    [t('field.examples'), exampleList([...attestations.flatMap((a) => a.examples.map((e) => [e.hanji, e.tl])), ...examples])],
+    [t('field.examples'), exampleList([...attestations.flatMap((a) => a.examples), ...examples])],
     [t('field.note'), pick('note').join('\n')],
   ].filter(([, value]) => value !== '' && value !== null);
   const contributors = unique(attestations.flatMap(credit));
@@ -227,14 +238,17 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
 function wordCard(group, { headword, user = null, examples = null }) {
   const [first] = group;
   // the reading the official examples go under: the first 教典 credits (its 詞目's own reading leads,
-  // logic.js headwordGroups; community readings come before the rest)
-  const credited = Math.max(0, group.findIndex((row) => row.official?.sources.some((s) => s.source === 'kautian')));
+  // logic.js headwordGroups; community readings come before the rest); a quoted one goes under the
+  // reading it was found for (its `key`)
+  const credited = Math.max(0, group.findIndex((row) => kautianIds(row.official?.sources).length > 0));
+  const headwordExamples = examples?.get(headwordOf(first)) ?? [];
+  const examplesOf = (row, i) => headwordExamples.filter((example) => (example.key ? example.key === row.key : i === credited));
   const title = headword ? h('a', { class: 'card-hanji', href: wordRoute(first.hanji, first.tl) }, wordTitle(first)) : null;
   return h(
     'article',
     { class: 'word-card' },
     group.map((row, i) =>
-      readingSection(row, { title: i === 0 ? title : null, user, titleHanji: i > 0 ? first.hanji : null, examples: i === credited ? (examples?.get(headwordOf(first)) ?? []) : [] }),
+      readingSection(row, { title: i === 0 ? title : null, user, titleHanji: i > 0 ? first.hanji : null, examples: examplesOf(row, i) }),
     ),
     h('a', { class: 'card-add', href: addReadingRoute(first.key) }, icon('plus'), t('card.addReading')),
   );
