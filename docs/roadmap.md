@@ -1590,66 +1590,88 @@ Maintainer ask 2026-12-03: 「我希望 raw data 收對應華語、英語、日�
 
 Maintainer choices (2026-12-03):
 
-- **Layers**: the community's words (`entries/`) and the official snapshot (`official/`); the
-  reference dictionaries stay as they are.
+- **Layers**: the community's words and the official snapshot; the reference dictionaries stay as
+  they are.
 - **Sidecar files keyed by headword** (i18n style), not fields in each entry file: an equivalent
-  belongs to a meaning, which a headword is, not to one spelling.
-- **Shown later**: 「之後會放華語」 — the site will show a headword's 華語; this plan lays the data
-  and the compiled file the site will read (phase E4, not scheduled). Until then the 2026-11-21 "no
-  Mandarin on the site" stands.
-- **Shape**: lists of strings, `["抱怨", "埋怨"]`.
+  belongs to a meaning, which a card's headword is, not to one spelling.
+- **One equivalent per line** (Open Multilingual Wordnet style), each with its source; community
+  files sharded by headword.
+- **Shown later**: 「之後會放華語」 — the site will show a card's 華語 (phase E5, not scheduled).
+  Until then the 2026-11-21 "no Mandarin on the site" stands.
 - **`meaning` stays the Taiwanese 解說**; equivalents written into it move out.
 
 ### Today (grounded in code)
 
-- Entry schema: `FIELDS` (`lib/entry.js:59-76`); `meaning` (≤ 100) is filled in 12 of 25,495 files:
-  10 Taiwanese 解說, 2 `luke871016` files 「對應英語「complain」、對應華語「抱怨」」.
-- Headwords: a card is one headword (`site/cards.js`); community headwords change through the
-  Worker's join / split (`worker/src/submit.js:363-366`) and `/accent-review` joins; official
-  headwords are fixed by `officialHeadword(source, id)`.
-- The pattern to follow: `official/examples.jsonl`, one line per 教典 headword
-  (`headword,source,id,examples`, `lib/official.js:78,243-251`), checked by `scripts/check-tree.js:59`
-  against the readings' headwords, compiled to `dist/examples/<hh>.json` and fetched per headword
-  by the word page (`site/data.js:72-79`).
-- iTaigi's export carries `華語` per row (`{ 資料: [{ 華語, 來源, 漢字, 羅馬字 }] }`); the snapshot
-  dropped it (`8b1bb3148`), so `entries/taigikeyboard/` holds none.
-- Mandarin in the official raw sources: 教典 詞彙比較 `華語詞目` (read as `concept`,
-  `scripts/import-official.js:143-148`); 台語新詞 `zh`; 工藝詞庫 `chineseCharacters`; 學科術語
-  `學科術語`. No source carries English or Japanese.
+- A card's headword is its compiled row's: the earliest attestation's (`scripts/compile.js:39`),
+  replaced by the official reading's (`scripts/compile.js:89`), read by `headwordOf`
+  (`site/logic.js:176`). 48 entry files carry a `headword` field that differs from their card's.
+- Headwords empty by construction: `/accent-review` joins (`scripts/accent-review.js:134-137`),
+  `fold.js` (`vanishing`, `scripts/fold.js:118-126`), the Worker's join / split
+  (`worker/src/submit.js:341-342,375-376`).
+- The pattern to follow: `official/examples.jsonl` (`headword,source,id,examples`,
+  `lib/official.js:78,222-251`), checked by `scripts/check-tree.js:33,59`, written to
+  `dist/examples/<hh>.json` (`scripts/compile.js:155-160`), fetched per headword
+  (`site/data.js:72-79`).
+- `dictionary.csv` is community-only CC0 (`scripts/compile.js:15-16`, `README.md:10`); `toCsv` sees
+  rows before official headwords apply (`scripts/compile.js:185`).
+- `meaning` is filled in 12 of 25,495 files; 2 `luke871016` files hold
+  「對應英語「complain」、對應華語「抱怨」」 (form submissions, `4f45bb5ca`).
+- iTaigi's export (still downloadable: 111,592 rows, 20,309 crowdsourced) carries `華語` per row;
+  the snapshot dropped it (`8b1bb3148`). At most 8 distinct 華語 per card, longest 33 characters.
+- Official Mandarin: 教典 詞彙比較 `華語詞目` (`concept`, `scripts/import-official.js:143-148`; of
+  12,271 rows 9,243 land on their own 詞目's line, 880 by key with no single owner, 2,148 dropped);
+  台語新詞 `zh` (192 cells 、-lists); 工藝詞庫 `chineseCharacters` (27 cells ；/、); 學科術語
+  `學科術語` (17 cells with 、 or / that are not lists). `sources` keeps one ID per source
+  (`scripts/import-official.js:303`). No source carries English or Japanese.
 
 ### Design
 
-- **Community file** `equivalents/<lang>.jsonl` (`zh`, `en`, `ja`; BCP 47), one line per headword,
-  sorted: `{"headword":"…","values":["抱怨","埋怨"]}`. Values distinct, one-line, cleaned as text
-  fields, ≤ 10 per line, ≤ 50 characters each. Shared under `LICENSE-DATA` (iTaigi's are CC0).
-- **Official file** `official/equivalents.jsonl`, written by `import-official.js` beside
-  `examples.jsonl`: `{"headword","lang":"zh","sources":[{source,id}],"values"}` — the distinct
-  Mandarin of the candidates that line's headword gathers (教典 詞彙比較 `concept`, 新詞 `zh`, 工藝
-  `chineseCharacters`, 學科 `學科術語`), in source order; verbatim, under each source's licence.
-- **CI** (`check-tree.js`): canonical form, limits, a headword appears once per file. A community
-  line whose headword no reading holds any more (a join emptied it) is a warning, not an error, so a
-  contributor's join never fails CI; compile skips it and `check-tree` lists it for the maintainer.
-- **Compile**: `dist/equivalents/<hh>.json` (`{ headword: { zh: […], en: […], ja: […] } }`, official
-  values first, then community, distinct) for the site to fetch per headword, as examples;
-  `dictionary.csv` gains `zh,en,ja` after `headword` (`; `-joined). `search.json` unchanged.
-- **Entry files, Worker, site form: untouched** until E4.
+- **Headword** = the card's (compiled row's), official IDs included — never an entry file's field.
+- **Community** `equivalents/<lang>/<hh>.jsonl` (`zh`, `en`, `ja`; `hh` = the headword's first two
+  hex), one line per equivalent, sorted by headword then value:
+  `{"headword":"…","value":"抱怨","source":"itaigi"}`; `source` = `itaigi` or a GitHub login.
+  Value: one line, cleaned, ≤ 50 characters (the `checkItaigiContributors` rule, shared); a
+  (headword, value) pair once per file. `LICENSE-DATA` (iTaigi's are CC0). Sharded so a future form
+  edit (E5) touches one small file and the Worker's in-review rule (per path,
+  `worker/src/submit.js:244-247`) queues only that shard.
+- **Official** `official/equivalents.jsonl`, written by `import-official.js` beside `examples.jsonl`,
+  one line per upstream word: `{"headword","source","id","values"}` (Mandarin only, so no `lang`).
+  A value attaches to the headword of the line holding the candidate's key; a 詞彙比較 concept only
+  when its row's one 詞目 is that line's. Cell rules per source: 新詞 and 工藝 split on 、 ；; 學科
+  kept whole; 詞彙比較 notes such as `（第2筆）` stripped — recorded in `official/README.md`.
+- **CI** (`check-tree.js`): form, limits, sort, shard. One JSONL check loop shared with
+  `examples.jsonl` (extracted from `checkExamplesFile`).
+- **Compile**: `dist/equivalents/<hh>.json` per headword, `{ official: {zh}, community: {zh,en,ja} }`
+  kept apart (licences differ); `dictionary.csv` gains `zh,en,ja` after `headword`, **community
+  values only**, looked up by card headword. A community line whose headword no card holds is an
+  **orphan**: compile skips and logs it (warning, never an error, so a contributor's join or the
+  weekly import never fails CI).
+- **Tools keep lines with their card**: `accent-review.js` `writeJoin` and `fold.js` `writeFolds`
+  move an emptied headword's lines onto the target headword in the same commit, through one shared
+  function. The Worker's join / split stays untouched (its orphans are logged).
+- **Entry files, Worker, site form: untouched** until E5.
 
 ### Phases
 
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | E0 | admin | this section, project memory | Done 2026-12-03 |
-| E1 | `feat(data)` | `equivalents/*.jsonl` format + CI check + compile (`dist/equivalents/`, CSV), 2 `luke871016` meanings moved | Pending |
-| E2 | `feat(data)` | iTaigi 華語 into `equivalents/zh.jsonl` (export rows → key → entry file → headword) | Pending |
-| E3 | `feat(data)` | `official/equivalents.jsonl` from four sources | Pending |
-| E4 | `feat(site)` | card shows 華語 (and the UI language's equivalents); form field | Not scheduled |
+| E1 | `feat(data)` | `equivalents/` format + CI + compile (`dist/equivalents/`, CSV community columns, orphan log); 2 `luke871016` meanings moved; roadmap § Fields `meaning` wording | Pending |
+| E2 | `feat(scripts)` | accent-review / fold move lines with the headword | Pending |
+| E3 | `feat(data)` | iTaigi 華語: export rows → replay `fixText`, recovered rows, `/` split, `docs/accent-variants/fixes.tsv`, `docs/audit/fixes.tsv` → key → compiled row → card headword; unmatched listed; counts asserted (≈ 32 rows unmatched) | Pending |
+| E4 | `feat(data)` | `official/equivalents.jsonl` (attach rule, cell rules); `official/README.md`, `import-official.js:251-252`, roadmap § 詞彙比較 text updated | Pending |
+| E5 | `feat(site)` | card shows 華語 (and the UI language's); form field | Not scheduled |
 
 ### Best practices alignment
 
-- i18n sidecar per locale keyed by ID: gettext `.po` / CLDR; one concept shared by languages: Open
-  Multilingual Wordnet's interlingual index (here the headword).
-- `code-review-rules.md` §2: same layout, check and compile path as `official/examples.jsonl`.
-- `planning.md` § No redundant fallback: official and community values merge once, at compile.
-- Deliberately not adopted: `zh/en/ja` fields in every entry file (rewrites 25,495 files, every
-  writer must carry them, values repeat per reading); per-sense equivalents (Wiktionary / JMdict:
-  `meaning` has no senses here); the reference dictionaries' Mandarin (maintainer: not this round).
+- One row per (concept, word) in a per-language file keyed by concept ID: Open Multilingual
+  Wordnet's `wn-data-<lang>.tab`; locale sidecars: gettext `.po`, CLDR.
+- `code-review-rules.md` §2: the `examples.jsonl` layout, check loop and compile path, shared.
+- `code-review-rules.md` §5: every tool that empties a headword is named (E2) or its orphans logged.
+- `planning.md` § No redundant fallback: official and community values merge once, at compile,
+  kept apart by licence.
+- Deliberately not adopted: `zh/en/ja` fields in every entry file (25,495 rewrites, every writer
+  must carry them); one line per headword with a list (PR conflicts, no per-value source);
+  per-sense equivalents (Wiktionary / JMdict: `meaning` has no senses); the reference dictionaries'
+  Mandarin (maintainer: not this round). Whether splitting cells of BY-ND sources is fine is the
+  maintainer's call (the importer already splits Hanji / Tâi-lô cells, `scripts/import-official.js:77-84`).
