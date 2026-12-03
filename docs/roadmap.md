@@ -763,7 +763,7 @@ file verbatim (TaigiKeyboard's `<source>/data/raw/` flattened, maintainer 2026-1
 reads it by default. The weekly import (O5, on hold) should refresh this copy along with `official/`,
 saving each upstream `<source>/data/raw/<file>` as `sources/<source>/<file>`.
 
-工藝詞庫 (kungge) joins as the fourth official source (maintainer 2026-12-01: CC BY-ND, recorded as the
+工藝詞庫 (kungge) joins as the fourth official source (maintainer 2026-12-01: CC BY-ND — corrected 2026-12-04 to CC BY-NC; recorded as the
 maintainer's statement; TaigiKeyboard's SOURCES.md finds only the site's image licence, BY-NC-ND,
 which is why § Official base words left it out). Raw `scrape-20251210.json` copied verbatim; 1,209
 words → 1,189 readings, 985 its own and 204 shared (the earlier source's headword wins); 6

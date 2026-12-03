@@ -10,7 +10,7 @@ edited by hand.
 | `kautian` 教育部臺灣台語常用詞辭典 | 中華民國教育部 | CC BY-ND 3.0 TW | <https://sutian.moe.edu.tw/> |
 | `taigitv` 台語新詞辭庫 | 公共電視 公視台語台 | CC BY 4.0 | <https://www.taigitv.org.tw/taigi-words> |
 | `stti` 學科術語辭典 | 教育部、國家教育研究院 | CC BY-ND 3.0 TW (maintainer, 2026-11-30) | <https://terms.naer.edu.tw/> |
-| `kungge` 臺灣台語工藝詞庫 | 國立臺灣工藝研究發展中心 | CC BY-ND 3.0 TW (maintainer, 2026-12-01; the site itself states only an image licence, BY-NC-ND) | <https://kanggesu.ntcri.gov.tw/NTCRI_TaigiWebSite> |
+| `kungge` 臺灣台語工藝詞庫 | 國立臺灣工藝研究發展中心 | CC BY-NC 4.0 (maintainer 2026-12-04; earlier recorded as BY-ND 3.0 TW) | <https://kanggesu.ntcri.gov.tw/NTCRI_TaigiWebSite> |
 
 Only each word's Hanji and Tâi-lô are taken, plus the accents 教典's 語音差異 sheet lists for a
 reading, the site tags their categories map to, 教典's 例句 (Hanji and Tâi-lô only), and each word's
