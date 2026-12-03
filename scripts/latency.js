@@ -27,8 +27,9 @@ const WORD_PAGE = '#/word/喙/tshuì';
 export const KEYSTROKE_QUERIES = ['食', 'tsia̍h', '嘴巴', 'father', 'a'];
 export const DATA_FILES = ['home.json', 'search.json', 'official.json', 'reference.json'];
 // Medians above these get a warning (never a failure: shared CI machines vary run to run); about
-// 1.5× the first CI run's medians (set from the first workflow_dispatch, 2026-12-03).
-const BUDGET_MS = { home: 2000, search: 8500, word: 8000, keystroke: 150 };
+// 1.5× the first CI run's medians (2026-12-03, eee9061e9: home 683, search 5,511, word 5,470, slowest
+// keystroke frame 150 ms).
+const BUDGET_MS = { home: 1000, search: 8300, word: 8200, keystroke: 225 };
 const TIMEOUT_MS = 120_000;
 
 const median = (values) => {

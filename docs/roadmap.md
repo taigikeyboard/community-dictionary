@@ -1736,7 +1736,7 @@ on GitHub's free minutes (public repository: GitHub-hosted runners are free). On
 
 | Phase | Type | Scope | Status |
 |---|---|---|---|
-| L1 | `feat(ci)` | `scripts/latency.js`, `latency.yml`, `scripts/size-budget.js`, `validate.yml` step | Pending |
+| L1 | `feat(ci)` | `scripts/latency.js`, `latency.yml`, `scripts/size-budget.js`, `validate.yml` step | Done 2026-12-03, eee9061e9 (first CI run after the deploy: first byte 176 ms, homepage 683 ms, 揣詞 cold 5,511 ms, word page 5,470 ms, keystroke frames 67–150 ms; `BUDGET_MS` set from it) |
 
 ### Best practices alignment
 

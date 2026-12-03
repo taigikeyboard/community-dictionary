@@ -21,11 +21,11 @@ test('summarize: medians of the timings (an even count averages the middle two; 
 });
 
 test('overBudget: one warning per timing over its budget, the slowest keystroke frame standing for all', () => {
-  assert.deepEqual(overBudget(summarize([run(1000, 40, 1)])), []);
-  assert.deepEqual(overBudget(summarize([run(9000, 200, 1)])), [
-    'latency: home median 9000 ms over its 2000 ms budget',
-    'latency: search median 9000 ms over its 8500 ms budget',
-    'latency: word median 9000 ms over its 8000 ms budget',
-    'latency: keystroke median 200 ms over its 150 ms budget',
+  assert.deepEqual(overBudget(summarize([run(900, 40, 1)])), []);
+  assert.deepEqual(overBudget(summarize([run(9000, 300, 1)])), [
+    'latency: home median 9000 ms over its 1000 ms budget',
+    'latency: search median 9000 ms over its 8300 ms budget',
+    'latency: word median 9000 ms over its 8200 ms budget',
+    'latency: keystroke median 300 ms over its 225 ms budget',
   ]);
 });
