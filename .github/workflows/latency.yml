@@ -1,6 +1,11 @@
 # Measures the live site's latency (roadmap § Latency monitoring): page loads, search and keystrokes
 # under a fixed throttle (scripts/latency.js), daily and after each deploy. The medians go to the
-# job summary, a warning when over budget, and one JSON line a run on the latency-data branch.
+# job summary, a warning when over budget, and one JSON line a run on the latency-data branch. A
+# timing over its alert (scripts/latency.js ALERT_MS) two runs in a row (posted when it sets in, and
+# again by each daily run while it lasts), or a measure or record job that fails (the site down,
+# the measurement broken), posts to Discord #ci-alerts (secret DISCORD_CI_ALERTS_WEBHOOK, as
+# taigikeyboard/taigikeyboard's ci-alerts.yml; unset → a warning, no post). The alert job's own
+# failure is not posted: it shows in the Actions tab only.
 # Public repository: GitHub-hosted runners cost no Actions minutes.
 name: latency
 
@@ -72,3 +77,56 @@ jobs:
           git -C "$RUNNER_TEMP/data" add latency.jsonl
           git -C "$RUNNER_TEMP/data" commit -m "chore(latency): $(date -u +%FT%H:%MZ)"
           git -C "$RUNNER_TEMP/data" push origin latency-data
+
+  # read-only, the only job with the webhook: reads the history back and posts what needs a reader
+  alert:
+    needs: [measure, record]
+    if: ${{ !cancelled() && needs.measure.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/latency.js
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - id: find
+        env:
+          EVENT: ${{ github.event_name }}
+          MEASURE: ${{ needs.measure.result }}
+          RECORD: ${{ needs.record.result }}
+        run: |
+          if [ "$MEASURE" != success ] || [ "$RECORD" != success ]; then
+            title='Site latency run failed'
+            message="measure: $MEASURE, record: $RECORD (the site may be down, or the measurement broke)"
+          else
+            title='Site latency over its alert, two runs in a row'
+            git fetch --depth 1 origin latency-data
+            git show FETCH_HEAD:latency.jsonl > "$RUNNER_TEMP/latency.jsonl"
+            # the daily run reminds of a slowdown that lasts; a deploy's run posts only a new one
+            if [ "$EVENT" = schedule ]; then
+              message=$(node scripts/latency.js --sustained "$RUNNER_TEMP/latency.jsonl" --remind)
+            else
+              message=$(node scripts/latency.js --sustained "$RUNNER_TEMP/latency.jsonl")
+            fi
+          fi
+          echo "title=$title" >> "$GITHUB_OUTPUT"
+          { echo 'message<<END_OF_MESSAGE'; echo "$message"; echo 'END_OF_MESSAGE'; } >> "$GITHUB_OUTPUT"
+      - name: Post to Discord
+        if: ${{ steps.find.outputs.message != '' }}
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_CI_ALERTS_WEBHOOK }}
+          TITLE: ${{ steps.find.outputs.title }}
+          MESSAGE: ${{ steps.find.outputs.message }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "::warning::DISCORD_CI_ALERTS_WEBHOOK not set; skipping"
+            exit 0
+          fi
+          jq -n --arg title "$TITLE" --arg url "$URL" --arg desc "$MESSAGE" \
+            '{allowed_mentions: {parse: []},
+              embeds: [{title: ($title | .[0:256]), url: $url,
+                        description: ($desc | .[0:4096]), color: 15158332}]}' \
+          | curl -fsS --retry 3 -H 'Content-Type: application/json' -d @- "$WEBHOOK"

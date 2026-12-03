@@ -1739,6 +1739,7 @@ on GitHub's free minutes (public repository: GitHub-hosted runners are free). On
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | L1 | `feat(ci)` | `scripts/latency.js`, `latency.yml`, `scripts/size-budget.js`, `validate.yml` step | Done 2026-12-03, eee9061e9 (first CI run after the deploy: first byte 176 ms, homepage 683 ms, 揣詞 cold 5,511 ms, word page 5,470 ms, keystroke frames 67–150 ms; `BUDGET_MS` set from it) |
+| L2 | `feat(ci)` | Discord #ci-alerts: `ALERT_MS` (home 2 s, 揣詞 8 s, word 4 s, keystroke 300 ms) over in two runs in a row, or a failed run; `latency.yml` `alert` job, `latency.js --sustained` | Done 2026-12-03 (maintainer: 「連續兩次超標才送」; needs secret DISCORD_CI_ALERTS_WEBHOOK) |
 
 ### Best practices alignment
 
@@ -1776,8 +1777,9 @@ two word files 3.3 MB gzip ≈3.4 s (bandwidth-bound), parse + index + draw ≈0
   page is no longer preloaded. `make preview-mock` rewrites the card files with its fake rows;
   pages.yml refuses them in `dist/cards/`. Size (2026-12-03): 28 KB gzip on average, 34 KB the
   largest (`size-budget.js` `cards/*.json` 42), 7.3 MB in all. Trade-off: 修改 / 我遮嘛按呢講 /
-  加一个讀音 from a cold word page now load every word on their own page. Pending: re-base
-  `latency.js` `BUDGET_MS.word` from the first CI run after the deploy.
+  加一个讀音 from a cold word page now load every word on their own page. First CI run after the
+  deploy (f09a53643): word page 5,207 → 780 ms, 揣詞 5,226 → 5,147 ms (C1's run: 5,511 → 5,226);
+  `BUDGET_MS` re-based on it.
 
 | Phase | Type | Scope | Status |
 |---|---|---|---|

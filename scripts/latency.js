@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { appendFile } from 'node:fs/promises';
+import { appendFile, readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 
 // Measures the live site (roadmap § Latency monitoring): a cold homepage, a cold 揣詞 search until
@@ -13,6 +13,13 @@ import { parseArgs } from 'node:util';
 // `npm i --no-save playwright && npx playwright install chromium`).
 //
 //   node scripts/latency.js [--url https://taigikeyboard.tw/community-dictionary/] [--runs 5] [--out file.jsonl]
+//
+// With --sustained, no browser: prints one line per timing over its ALERT_MS in both of the last two
+// records of a history file that was not already over in the record before them (latency.yml posts
+// them to Discord #ci-alerts), nothing when none is; --remind prints every such timing, already
+// reported or not (the daily run's reminder).
+//
+//   node scripts/latency.js --sustained latency.jsonl [--remind]
 
 const DEFAULT_URL = 'https://taigikeyboard.tw/community-dictionary/';
 // A mid-range phone on 4G: fixed numbers rather than a DevTools preset, whose values have changed
@@ -27,9 +34,12 @@ const WORD_PAGE = '#/word/喙/tshuì';
 export const KEYSTROKE_QUERIES = ['食', 'tsia̍h', '嘴巴', 'father', 'a'];
 export const DATA_FILES = ['home.json', 'search.json', 'official.json', 'reference.json'];
 // Medians above these get a warning (never a failure: shared CI machines vary run to run); about
-// 1.5× the first CI run's medians (2026-12-03, eee9061e9: home 683, search 5,511, word 5,470, slowest
-// keystroke frame 150 ms).
-const BUDGET_MS = { home: 1000, search: 8300, word: 8200, keystroke: 225 };
+// 1.5× the first CI run after § Faster cold start (2026-12-03, f09a53643: home 646, search 5,147,
+// word 780, slowest keystroke frame 150 ms).
+const BUDGET_MS = { home: 1000, search: 7700, word: 1200, keystroke: 225 };
+// Medians a reader feels as broken (maintainer 2026-12-03): a timing over its value in two runs in a
+// row sends an alert; a single slow run (a busy CI machine) does not.
+export const ALERT_MS = { home: 2000, search: 8000, word: 4000, keystroke: 300 };
 const TIMEOUT_MS = 120_000;
 
 const median = (values) => {
@@ -165,15 +175,40 @@ function table(summary) {
   return `${lines.join('\n')}\n`;
 }
 
+// a summary's checked timings, the slowest keystroke frame standing for all keystrokes
+const checked = (summary) => ({
+  home: summary.home,
+  search: summary.search,
+  word: summary.word,
+  keystroke: Math.max(...Object.values(summary.keystroke).map((times) => times.frame)),
+});
+
 // one line per median over its budget, as a CI warning
 export function overBudget(summary) {
-  const slowest = Math.max(...Object.values(summary.keystroke).map((times) => times.frame));
-  const checks = [['home', summary.home], ['search', summary.search], ['word', summary.word], ['keystroke', slowest]];
-  return checks.filter(([name, ms]) => ms > BUDGET_MS[name]).map(([name, ms]) => `latency: ${name} median ${ms} ms over its ${BUDGET_MS[name]} ms budget`);
+  return Object.entries(checked(summary))
+    .filter(([name, ms]) => ms > BUDGET_MS[name])
+    .map(([name, ms]) => `latency: ${name} median ${ms} ms over its ${BUDGET_MS[name]} ms budget`);
+}
+
+// one line per timing over its ALERT_MS in both of the last two records (summaries, oldest first)
+// and, unless `remind`, not in the one before them: each deploy runs the check, so a slow timing
+// is posted once when it sets in, not on every run while it lasts
+export function sustained(records, { remind = false } = {}) {
+  if (records.length < 2) return [];
+  const [before, previous, latest] = [records.length > 2 ? checked(records.at(-3)) : null, ...records.slice(-2).map(checked)];
+  const over = (timings, name) => timings !== null && timings[name] > ALERT_MS[name];
+  return Object.keys(ALERT_MS)
+    .filter((name) => over(previous, name) && over(latest, name) && (remind || !over(before, name)))
+    .map((name) => `${name}: ${previous[name]} ms, then ${latest[name]} ms (alert over ${ALERT_MS[name]} ms)`);
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { url: { type: 'string', default: DEFAULT_URL }, runs: { type: 'string', default: '5' }, out: { type: 'string' } } });
+  const { values } = parseArgs({ options: { url: { type: 'string', default: DEFAULT_URL }, runs: { type: 'string', default: '5' }, out: { type: 'string' }, sustained: { type: 'string' }, remind: { type: 'boolean', default: false } } });
+  if (values.sustained) {
+    const records = (await readFile(values.sustained, 'utf8')).split('\n').filter(Boolean).map((line) => JSON.parse(line));
+    for (const line of sustained(records, { remind: values.remind })) console.log(line);
+    return;
+  }
   const runCount = Number(values.runs);
   if (!Number.isInteger(runCount) || runCount < 1) throw new Error(`latency: --runs must be a whole number of at least 1, not ${values.runs}`);
   const url = values.url.endsWith('/') ? values.url : `${values.url}/`;
