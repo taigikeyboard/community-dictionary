@@ -230,9 +230,9 @@ main > .hero:first-child { margin-top: 2.75rem; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
 
 /* the homepage and the card pages of a tag or a contributor take the wide column: more cards a row */
-:is(main[data-page="home"], main[data-page="tag"], main[data-page="contributor"]) { max-width: calc(var(--measure-wide) + 3rem); }
+:is(main[data-page="home"], main[data-page="tag"], main[data-page^="contributor"]) { max-width: calc(var(--measure-wide) + 3rem); }
 /* …while their back link keeps the place it has over the other pages' column, so it never jumps */
-:is(main[data-page="tag"], main[data-page="contributor"]) > .back-link { margin-left: max(0px, (100% - var(--measure)) / 2); }
+:is(main[data-page="tag"], main[data-page^="contributor"]) > .back-link { margin-left: max(0px, (100% - var(--measure)) / 2); }
 main[data-page="home"] .hero { padding-bottom: 1rem; animation: rise-in 0.7s var(--ease-emphasized) both; }
 /* the slogan shrinks to fit a narrow phone; the Taiwanese one breaks only at its punctuation, never inside a word (the longer ja / en ones break as usual) */
 main[data-page="home"] .hero h1 { font-size: min(3.5rem, 9.5vw); }
@@ -251,6 +251,11 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .home-words { --row-height: 7.25rem; container-type: inline-size; margin: 3.5rem 0 0; animation: rise-in 0.7s var(--ease-emphasized) 0.16s backwards; }
 /* a section's head: a small label over a hairline rule */
 .home-label { margin: 0 0 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: var(--heading); font-size: 0.9375rem; font-weight: 600; }
+/* a head with a link at its right (新貢獻 ê 詞 · 全部 ê 貢獻者 ›) */
+.home-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.home-label-row h2 { margin: 0; font: inherit; }
+.home-label-link { margin: -0.25rem 0; padding: 0.25rem 0; color: var(--secondary); font-size: 0.875rem; font-weight: 400; white-space: nowrap; }
+.home-label-link:hover { color: var(--accent); text-decoration: none; }
 /* 今仔日 ê 詞 on a card (Urban Dictionary's word of the day): tall enough for the longest entry (a
    two-line sense and a row of tags) at each headword size, so nothing below it moves when it loads */
 .today-card { position: relative; container-type: inline-size; min-height: 20.5rem; padding: 1.5rem 1.75rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); transition: var(--button-transition); }
@@ -303,6 +308,13 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .home-index { margin-top: 3.5rem; }
 .index-list { display: flex; flex-wrap: wrap; gap: 0.5rem 0.625rem; margin: 0; padding: 0; list-style: none; }
 .index-list .tag { white-space: nowrap; }
+/* the 貢獻者 page (site/app.js): under each ruled head, name and word count a line, in columns like a
+   printed index */
+.contributor-index section + section { margin-top: 3rem; }
+.contributor-list { columns: 15rem; column-gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
+.contributor-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.3125rem 0; break-inside: avoid; }
+.contributor-list .person { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contributor-count { position: relative; color: var(--secondary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 /* wide: the entry on the left, the list in two columns on the right */
 @container (min-width: 60rem) {
   .home-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 3.5rem; }

@@ -4,18 +4,18 @@ import { cardList, referenceCard } from './cards.js';
 import { discussionSection } from './discussion.js';
 import { loadExamples, loadHome, loadReference, loadRows } from './data.js';
 import { h } from './dom.js';
-import { homeWords } from './home.js';
-import { headwordGroups, headwordOf, parseRoute, questionsRoute, wordRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
+import { homeWords, sectionHead } from './home.js';
+import { contributorIndex, headwordGroups, headwordOf, parseRoute, questionsRoute, wordRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { renderEdit, renderMine } from './mine-page.js';
 import { renderQuestion, renderQuestions } from './questions-page.js';
 import { searchBox } from './search-box.js';
 import { initSettings } from './settings.js';
 import { initSidebar } from './sidebar.js';
-import { HTML_LANG, language, setLanguage, t, tagLabel } from './strings.js';
+import { formatNumber, HTML_LANG, language, setLanguage, t, tagLabel } from './strings.js';
 import { renderAttest, renderSubmit, renderSubmitChoice } from './submit-page.js';
 import { TAG_BY_NAME } from './tags.js';
-import { tagLink, tagNav } from './word-parts.js';
+import { contributorLinks, tagLink, tagNav } from './word-parts.js';
 
 // The router and startup: the homepage (search box and words), the 揣詞 search page and
 // the card pages for a tag, a contributor or a word; the submission form is submit-page.js.
@@ -74,6 +74,33 @@ function renderTag(tag) {
   renderCards(tagLabel(tag), tl, (rows) => wordsWithTag(rows, tag), { above: links });
 }
 
+// a line's count: the number drawn, its unit read aloud and shown on hover
+function wordCount(count) {
+  const number = formatNumber(count);
+  const label = t('contributors.count', { count: number });
+  return h('span', { class: 'contributor-count', title: label }, h('span', { 'aria-hidden': 'true' }, number), h('span', { class: 'unseen' }, label));
+}
+
+// The 貢獻者 page: this site's contributors, then iTaigi's, name and count a line, like a printed index.
+function renderContributors() {
+  document.title = pageTitle(t('contributors.title'));
+  const sections = h('div', { class: 'contributor-index' });
+  view.replaceChildren(backButton(), hero(t('contributors.title')), sections);
+  const section = (label, people) =>
+    h(
+      'section',
+      {},
+      sectionHead(label),
+      h('ul', { class: 'contributor-list' }, people.map(({ name, count }) => h('li', {}, ...contributorLinks([name]), wordCount(count)))),
+    );
+  loadRows()
+    .then((rows) => {
+      const { site, itaigi } = contributorIndex(rows);
+      sections.replaceChildren(section(t('contributors.site'), site), section(t('contributors.itaigi'), itaigi));
+    })
+    .catch(() => sections.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
+}
+
 // A contributor's page: every word they gave or edited.
 const renderContributor = (name) => renderCards(name, null, (rows) => wordsByContributor(rows, name));
 
@@ -102,11 +129,11 @@ function renderRef(hanji, tl) {
 }
 
 // Hash routes (logic.js parseRoute): the homepage at #/ and any unknown hash, the 揣詞 page at
-// #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, cards at #/tag/<name>, #/contributor/<name> and
+// #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 貢獻者 at #/contributors, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, cards at #/tag/<name>, #/contributor/<name> and
 // #/word/<hanji>/<tl>, a reference word at #/ref/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
 function route() {
   const target = parseRoute(location.hash);
-  // the homepage and the tag / contributor pages take the wide column (styles.css main[data-page])
+  // the homepage and the tag / contributor / 貢獻者 pages take the wide column (styles.css main[data-page])
   view.dataset.page = target.page;
   if (target.page === 'submit' && target.form === 'word') renderSubmit();
   else if (target.page === 'submit' && target.form === 'accent') renderAccentForm();
@@ -120,6 +147,7 @@ function route() {
   else if (target.page === 'add') renderAddReading(target.key);
   else if (target.page === 'tag') renderTag(target.tag);
   else if (target.page === 'contributor') renderContributor(target.name);
+  else if (target.page === 'contributors') renderContributors();
   else if (target.page === 'word') renderWord(target.hanji, target.tl);
   else if (target.page === 'ref') renderRef(target.hanji, target.tl);
   else renderHome();

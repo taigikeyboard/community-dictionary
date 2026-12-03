@@ -139,13 +139,37 @@ export function wordsWithTag(rows, tag, { official = true } = {}) {
   return rows.filter((row) => row.attestations.some((a) => carries(a.tags)) || (official && Boolean(row.official) && carries(row.official.tags)));
 }
 
-// Every word one person gave or edited, for their card page: credited (a display name, a GitHub
-// login, or an iTaigi contributor's name), given from that GitHub login under a display name (the
-// homepage pictures link logins), or listed as an editor.
-export function wordsByContributor(rows, name) {
-  return rows.filter((row) =>
-    row.attestations.some((a) => credit(a).includes(name) || (!fromItaigi(a) && a.contributor === name) || a.editors.some((e) => e.login === name)),
-  );
+// The names an attestation is found under on contributor pages: those credited (a display name, a
+// GitHub login, or iTaigi contributors' names), the GitHub login it was given from under a display
+// name (the homepage pictures link logins), and its editors.
+const namesOf = (a) => [...credit(a), ...(fromItaigi(a) ? [] : [a.contributor]), ...a.editors.map((e) => e.login)];
+
+// Every word one person gave or edited, for their card page.
+export const wordsByContributor = (rows, name) => rows.filter((row) => row.attestations.some((a) => namesOf(a).includes(name)));
+
+// The name iTaigi credits a word to when its author left none: not a person, so no line in the index.
+const ANONYMOUS = '匿名';
+const byName = new Intl.Collator('zh-Hant-TW');
+
+// The 貢獻者 page: the names credited on a card or as its editors, each { name, count } with count
+// = wordsByContributor's, most first (a shared account's login stays behind its display names).
+// `site`: words given here and editors; `itaigi`: iTaigi's credits; a name in both stays in `site`.
+export function contributorIndex(rows) {
+  const counts = new Map();
+  const listed = new Set();
+  const site = new Set();
+  for (const row of rows) {
+    for (const name of new Set(row.attestations.flatMap(namesOf))) counts.set(name, (counts.get(name) ?? 0) + 1);
+    for (const a of row.attestations) {
+      const credited = credit(a);
+      const editors = a.editors.map((e) => e.login);
+      for (const name of [...credited, ...editors]) listed.add(name);
+      for (const name of fromItaigi(a) ? editors : [...credited, ...editors]) site.add(name);
+    }
+  }
+  listed.delete(ANONYMOUS);
+  const list = [...listed].map((name) => ({ name, count: counts.get(name) })).sort((a, b) => b.count - a.count || byName.compare(a.name, b.name));
+  return { site: list.filter((c) => site.has(c.name)), itaigi: list.filter((c) => !site.has(c.name)) };
 }
 
 // A row's headword ID: search.json leaves it out when it is the row's own key (scripts/compile.js).
@@ -291,6 +315,7 @@ export function parseRoute(hash) {
   if (hash === '#/submit/accent') return { page: 'submit', form: 'accent' };
   if (hash === '#/search') return { page: 'search' };
   if (hash === '#/mine') return { page: 'mine' };
+  if (hash === '#/contributors') return { page: 'contributors' };
   if (/^#\/questions(\?|$)/.test(hash)) {
     return { page: 'questions', ask: new URLSearchParams(hash.slice('#/questions'.length)).get('ask') ?? '' };
   }

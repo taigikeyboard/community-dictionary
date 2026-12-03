@@ -6,6 +6,7 @@ import {
   attestRoute,
   checkBatch,
   checkForm,
+  contributorIndex,
   contributorRoute,
   dailyWord,
   editRoute,
@@ -269,6 +270,28 @@ test('a display name credits the word; the login page still lists it', () => {
   assert.deepEqual(wordsByContributor(index, 'octocat').map((r) => r.key), [KEY]);
 });
 
+test('contributorIndex: who the 貢獻者 page lists, most words first, each name linking a page that lists that many', () => {
+  const attestation = (fields) => ({ ...accentEntry(), hanji: undefined, tl: undefined, contributor: 'taigikeyboard', contributor_id: 241070258, ...fields });
+  const row = (key, ...attestations) => ({ key, hanji: key, tl: key, attestations });
+  const rows = indexRows([
+    row('k1', attestation({ itaigi_contributors: ['阿明', '匿名'] })),
+    row('k2', attestation({ itaigi_contributors: ['阿明', '阿珠'] })),
+    // a display name on the shared account; octocat edited it
+    row('k3', attestation({ display_name: '實齋', editors: [{ login: 'octocat', id: 1 }] })),
+    // one row, two attestations naming 阿明: counted once
+    row('k4', attestation({ itaigi_contributors: ['阿明'] }), attestation({ contributor: 'luke', contributor_id: 2 })),
+    // luke again behind a display name: luke's page lists it too, 阿珠's too
+    row('k5', attestation({ contributor: 'luke', contributor_id: 2, display_name: '阿珠' })),
+  ]);
+  const index = contributorIndex(rows);
+  // trace: site = luke (k4 k5), 阿珠 (k5 display name, k2 iTaigi), octocat (k3 editor), 實齋 (k3);
+  // itaigi = 阿明 (k1 k2 k4); 匿名 and taigikeyboard (only behind 實齋) never
+  // ties by name, zh-Hant-TW order: Han before Latin
+  assert.deepEqual(index.site, [{ name: '阿珠', count: 2 }, { name: 'luke', count: 2 }, { name: '實齋', count: 1 }, { name: 'octocat', count: 1 }]);
+  assert.deepEqual(index.itaigi, [{ name: '阿明', count: 3 }]);
+  for (const { name, count } of [...index.site, ...index.itaigi]) assert.equal(wordsByContributor(rows, name).length, count, name);
+});
+
 test('routes: tag and word pages round-trip, anything else is the homepage', () => {
   // #/submit offers the two forms (roadmap § Two submission forms)
   assert.deepEqual(parseRoute('#/submit'), { page: 'submit', form: null });
@@ -277,6 +300,7 @@ test('routes: tag and word pages round-trip, anything else is the homepage', () 
   assert.deepEqual(parseRoute('#/submit/other'), { page: 'home' });
   assert.deepEqual(parseRoute('#/search'), { page: 'search' });
   assert.deepEqual(parseRoute('#/mine'), { page: 'mine' });
+  assert.deepEqual(parseRoute('#/contributors'), { page: 'contributors' });
   assert.deepEqual(parseRoute(editRoute('octocat', KEY)), { page: 'edit', login: 'octocat', key: KEY });
   assert.deepEqual(parseRoute(attestRoute(KEY)), { page: 'attest', key: KEY });
   assert.deepEqual(parseRoute(addReadingRoute(KEY)), { page: 'add', key: KEY });
