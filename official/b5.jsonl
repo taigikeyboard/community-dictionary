@@ -81,7 +81,7 @@
 {"key":"b5842072efae770e","hanji":"甲狀腺","tl":"kah-tsōng-suànn","headword":"12b387b867c5769f","sources":[{"source":"stti","id":"103229-1"}],"accents":[],"tags":[]}
 {"key":"b5845b9a8b6edaca","hanji":"賊船","tl":"tsha̍t-tsûn","headword":"98a4d8e8de38550e","sources":[{"source":"kautian","id":"10109"}],"accents":[],"tags":["運輸"],"main":true}
 {"key":"b584a4957ddb8b3f","hanji":"光臨","tl":"kong-lîm","headword":"2f16092274a33c37","sources":[{"source":"kautian","id":"26098"}],"accents":[],"tags":[],"main":true}
-{"key":"b5860027ecc73f73","hanji":"辰","tl":"sîn","headword":"8533ce7f81c925b9","sources":[{"source":"kautian","id":"3396"}],"accents":[],"tags":["時間","稱呼"],"main":true}
+{"key":"b5860027ecc73f73","hanji":"辰","tl":"sîn","headword":"8533ce7f81c925b9","sources":[{"source":"kautian","id":"3396"}],"accents":[],"tags":["時間","稱呼","姓名"],"main":true}
 {"key":"b5884e8b5383df3f","hanji":"崎度","tl":"kiā-tōo","headword":"4c4907e37d1b9756","sources":[{"source":"stti","id":"100948-2"}],"accents":[],"tags":[]}
 {"key":"b589d749ff8a5fd9","hanji":"挌","tl":"keh","headword":"cf7759a4e099b4d5","sources":[{"source":"kautian","id":"4985"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"b58b80dc3b5a5956","hanji":"膏膏纏","tl":"kô-kô-tînn","headword":"fe1cbeef1e9a80f9","sources":[{"source":"kautian","id":"10797"}],"accents":[],"tags":["態度"]}
@@ -89,7 +89,7 @@
 {"key":"b58dd6a4ca4e3530","hanji":"蒂頭","tl":"tì-thâu","headword":"342f06f83bc66297","sources":[{"source":"kautian","id":"14411"}],"accents":[],"tags":[],"main":true}
 {"key":"b5904ef7da45d3fe","hanji":"應用","tl":"ìng-iōng","headword":"09839231e33e3348","sources":[{"source":"kautian","id":"12153"}],"accents":[],"tags":[],"main":true}
 {"key":"b590bfa5a85ffa14","hanji":"偷偷仔","tl":"thau-thau-á","headword":"01a4d49af3a82561","sources":[{"source":"kautian","id":"14601"}],"accents":[],"tags":["副詞"],"main":true}
-{"key":"b5937c35973ca3ae","hanji":"溫","tl":"un","headword":"f1021f270aad3244","sources":[{"source":"kautian","id":"16291"}],"accents":[],"tags":[],"main":true}
+{"key":"b5937c35973ca3ae","hanji":"溫","tl":"un","headword":"f1021f270aad3244","sources":[{"source":"kautian","id":"16291"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"b59669be3b5daf18","hanji":"òo-tah單","tl":"òo-tah-tuann","headword":"253e64ca9a850de9","sources":[{"source":"taigitv","id":"2036"}],"accents":[],"tags":["野球","球類"]}
 {"key":"b59686d5e4de26f1","hanji":"指頭仔","tl":"tsíng-thâu-á","headword":"fb1c23be0d22e57a","sources":[{"source":"kautian","id":"5054"}],"accents":["臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["人體"],"main":true}
 {"key":"b59ab759430ada65","hanji":"露水","tl":"lǒo-tsuí","headword":"c77422b9778fa29c","sources":[{"source":"kautian","id":"13137"}],"accents":["鹿港偏泉腔"],"tags":["現象"]}

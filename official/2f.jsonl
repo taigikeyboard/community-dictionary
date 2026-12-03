@@ -17,7 +17,7 @@
 {"key":"2f22e81388677883","hanji":"倫","tl":"lûn","headword":"fb1f04b24296716f","sources":[{"source":"kautian","id":"15413"}],"accents":[],"tags":[],"main":true}
 {"key":"2f2630059271078c","hanji":"主菜","tl":"tsú-tshài","headword":"39ad5d9c364b1eb6","sources":[{"source":"kautian","id":"25500"}],"accents":[],"tags":["食物"],"main":true}
 {"key":"2f264b46034bb9c0","hanji":"稅率","tl":"sè-lu̍t","headword":"f97f4a1f66057a97","sources":[{"source":"kautian","id":"24872"}],"accents":[],"tags":["財務"]}
-{"key":"2f289771b2c4eea7","hanji":"范","tl":"huān","headword":"0554b60ddf857c11","sources":[{"source":"kautian","id":"15364"}],"accents":[],"tags":[],"main":true}
+{"key":"2f289771b2c4eea7","hanji":"范","tl":"huān","headword":"0554b60ddf857c11","sources":[{"source":"kautian","id":"15364"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"2f29178711982765","hanji":"二部輪唱","tl":"jī-pōo lûn-tshiùnn","headword":"6ca92d76803cf0d8","sources":[{"source":"stti","id":"102735-1"}],"accents":[],"tags":[]}
 {"key":"2f2c002b2dd29e48","hanji":"扁鑽","tl":"pínn-tsǹg","headword":"ca08529dd0f441a5","sources":[{"source":"kautian","id":"28814"}],"accents":[],"tags":["工具"],"main":true}
 {"key":"2f2edbfb66e4cb4c","hanji":"海龍王辭水――假細膩。","tl":"Hái-lîng-ông sî tsuí―― ké sè-jī.","headword":"0f062538d577ba87","sources":[{"source":"kautian","id":"27872"}],"accents":[],"tags":[],"main":true}
@@ -142,7 +142,7 @@
 {"key":"2ff8b99b66b656c6","hanji":"燄","tl":"iām","headword":"c2f97c79f91b195b","sources":[{"source":"kautian","id":"16937"}],"accents":[],"tags":[],"main":true}
 {"key":"2ff9171dc3e9109e","hanji":"公正","tl":"kong-tsiànn","headword":"2aab017dde987ddd","sources":[{"source":"kautian","id":"24680"}],"accents":[],"tags":["法律","心境","做人","態度"]}
 {"key":"2ffa3a58b153b9ae","hanji":"抾拾","tl":"khioh-si̍p","headword":"de3c96d179a5e1d5","sources":[{"source":"kautian","id":"4054"}],"accents":["臺北偏泉腔","宜蘭偏漳腔","高雄混合腔"],"tags":["個性"],"main":true}
-{"key":"2ffb54b834545bde","hanji":"市民代表會","tl":"tshī-bîn tāi-piáu-huē","headword":"e35b6c6fe452f150","sources":[{"source":"stti","id":"100489-1"}],"accents":[],"tags":[]}
+{"key":"2ffb54b834545bde","hanji":"市民代表會","tl":"tshī-bîn tāi-piáu-huē","headword":"e35b6c6fe452f150","sources":[{"source":"stti","id":"100489-1"}],"accents":[],"tags":["機關"]}
 {"key":"2ffb5be3d321148c","hanji":"穀亭畚","tl":"kok-tīng-pùn","headword":"551100a21b94cdfe","sources":[{"source":"kungge","id":"B1045"}],"accents":[],"tags":[]}
 {"key":"2ffc29b5573b4f05","hanji":"得分點打擊率","tl":"tit-hun-tiám tánn-kik-lu̍t","headword":"c08edb36cd3e3689","sources":[{"source":"taigitv","id":"2336"}],"accents":[],"tags":["野球","球類"]}
 {"key":"2ffc6143bb1e15ad","hanji":"馬鈴薯球","tl":"má-lîng-tsî-kiû","headword":"f0fa15e4a1cbf4b9","sources":[{"source":"taigitv","id":"1234"}],"accents":[],"tags":["點心"]}

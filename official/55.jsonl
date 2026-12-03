@@ -63,7 +63,7 @@
 {"key":"557a86f66163246a","hanji":"做為","tl":"tsò-uî","headword":"e69b0787b85bf5fb","sources":[{"source":"kautian","id":"26379"}],"accents":[],"tags":["做人"],"main":true}
 {"key":"557ca685ced290a0","hanji":"參宿五","tl":"Sim-siù-gōo","headword":"48a89ccb2cd9f0b9","sources":[{"source":"stti","id":"104093-1"}],"accents":[],"tags":[]}
 {"key":"557d24044753cda2","hanji":"跤扒泅","tl":"kha-pê-siû","headword":"924071fb202304e8","sources":[{"source":"taigitv","id":"1155"}],"accents":[],"tags":["游泳"]}
-{"key":"557d247651c62b32","hanji":"嚴","tl":"giâm","headword":"39577c49597f803c","sources":[{"source":"kautian","id":"12947"}],"accents":[],"tags":["個性","程度"],"main":true}
+{"key":"557d247651c62b32","hanji":"嚴","tl":"giâm","headword":"39577c49597f803c","sources":[{"source":"kautian","id":"12947"}],"accents":[],"tags":["姓名","個性","程度"],"main":true}
 {"key":"557ea046908a73ce","hanji":"鋼牙","tl":"kǹg-gê","headword":"b7a75fc904b4821a","sources":[{"source":"kautian","id":"26691"}],"accents":[],"tags":["醫療"],"main":true}
 {"key":"5580e0518fd13406","hanji":"厝內的人","tl":"tshù-lāi ê lâng","headword":"9763f8c4cfd8309d","sources":[{"source":"stti","id":"101352-2"}],"accents":[],"tags":[]}
 {"key":"558143974a4d868e","hanji":"關連","tl":"kuan-liân","headword":"aaf70f8f3d04dbf1","sources":[{"source":"kautian","id":"24963"}],"accents":[],"tags":["程度"],"main":true}
@@ -87,7 +87,7 @@
 {"key":"559dd242c2830e84","hanji":"抱","tl":"phōr","headword":"8d384becd42eb065","sources":[{"source":"kautian","id":"3941"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["肢體"]}
 {"key":"559f6be62cbe1f7e","hanji":"契兄","tl":"khuè-hiann","headword":"157d405efd761103","sources":[{"source":"kautian","id":"4827"}],"accents":["臺北偏泉腔","金門偏泉腔","馬公偏泉腔"],"tags":["婚姻"]}
 {"key":"55a0bc5a2a489b0c","hanji":"狐狸","tl":"hôo-lî","headword":"e3f80ff09b05ffd3","sources":[{"source":"kautian","id":"4354"}],"accents":[],"tags":["獸"],"main":true}
-{"key":"55a4300a8593d0e4","hanji":"直轄市政府","tl":"ti̍t-hat-tshī tsìng-hú","headword":"f6b96e1e0f2ebdd2","sources":[{"source":"stti","id":"101050-1"}],"accents":[],"tags":[]}
+{"key":"55a4300a8593d0e4","hanji":"直轄市政府","tl":"ti̍t-hat-tshī tsìng-hú","headword":"f6b96e1e0f2ebdd2","sources":[{"source":"stti","id":"101050-1"}],"accents":[],"tags":["機關"]}
 {"key":"55a4ee4bd0ffce90","hanji":"無緣","tl":"bô-iân","headword":"12004e99b3d6baff","sources":[{"source":"kautian","id":"26488"}],"accents":[],"tags":["婚姻"],"main":true}
 {"key":"55a5049a9421af81","hanji":"烏仔魚搢水。","tl":"Oo-á-hî tsìnn tsuí.","headword":"9526400b2d8827e3","sources":[{"source":"kautian","id":"27089"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"55a5202ee12d76e2","hanji":"餾","tl":"liū","headword":"17840db14d7faf68","sources":[{"source":"kautian","id":"12746"}],"accents":[],"tags":["飲食","教育"],"main":true}

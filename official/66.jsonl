@@ -37,7 +37,7 @@
 {"key":"663a1878e647c7d2","hanji":"妖嬌","tl":"iau-kiau","headword":"4b0103ebcaa03098","sources":[{"source":"kautian","id":"3120"}],"accents":[],"tags":["外貌"],"main":true}
 {"key":"663c43e3b2255de7","hanji":"然後","tl":"jiân-āu","headword":"08bc2cf46aab3b2e","sources":[{"source":"kautian","id":"8616"}],"accents":[],"tags":["連詞"],"main":true}
 {"key":"663e6fb2264c5c56","hanji":"抱的","tl":"phō--ê","headword":"70e6716059216571","sources":[{"source":"kautian","id":"4039"}],"accents":[],"tags":["稱呼","家庭"],"main":true}
-{"key":"663f5fa2314843ae","hanji":"公司","tl":"kong-si","headword":"ebcc3d81574434cb","sources":[{"source":"kautian","id":"22101"}],"accents":[],"tags":["商業"],"main":true}
+{"key":"663f5fa2314843ae","hanji":"公司","tl":"kong-si","headword":"ebcc3d81574434cb","sources":[{"source":"kautian","id":"22101"}],"accents":[],"tags":["公司"],"main":true}
 {"key":"664034ce4a2ce051","hanji":"海軍","tl":"hái-kun","headword":"00d011555f65b057","sources":[{"source":"kautian","id":"22405"}],"accents":[],"tags":["軍事"],"main":true}
 {"key":"6640b4e25438f913","hanji":"藩","tl":"phuan","headword":"8eb7eea65a8bdd06","sources":[{"source":"kautian","id":"17334"}],"accents":[],"tags":[],"main":true}
 {"key":"66433aeb8f073fe9","hanji":"惜花連盆，疼囝連孫。","tl":"Sioh hue liân phûn, thiànn kiánn liân sun.","headword":"7b8c9735c81900f7","sources":[{"source":"kautian","id":"27111"}],"accents":[],"tags":["俗諺"],"main":true}
@@ -91,7 +91,7 @@
 {"key":"6697ce7c56750943","hanji":"走色","tl":"tsáu-sik","headword":"38bbd0087eec12f7","sources":[{"source":"kautian","id":"3423"}],"accents":[],"tags":["色水"],"main":true}
 {"key":"6697da4d8c2a874b","hanji":"解體","tl":"kái-thé","headword":"8aa79e861fd3d752","sources":[{"source":"kautian","id":"24896"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"669817bb0ffc092f","hanji":"包喙口","tl":"pau-tshuì-kháu","headword":"9e4e9a88c70aa931","sources":[{"source":"kungge","id":"F5028"}],"accents":[],"tags":[]}
-{"key":"669a44ab4324ce14","hanji":"包","tl":"pau","headword":"8557e6ffb288c680","sources":[{"source":"kautian","id":"1384"}],"accents":[],"tags":["用具","碗箸","動作"],"main":true}
+{"key":"669a44ab4324ce14","hanji":"包","tl":"pau","headword":"8557e6ffb288c680","sources":[{"source":"kautian","id":"1384"}],"accents":[],"tags":["用具","碗箸","姓名","動作"],"main":true}
 {"key":"66a1c6a40a2e9f69","hanji":"盲點","tl":"bông-tiám","headword":"38d5133e3cf38a63","sources":[{"source":"kautian","id":"25629"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"66a209091d1f77c1","hanji":"節","tl":"tsueh","headword":"972608c72a4ee3f9","sources":[{"source":"kautian","id":"9806"}],"accents":["鹿港偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["時間"]}
 {"key":"66a220e90d6ca588","hanji":"交通","tl":"kau-thong","headword":"4b4f969444ef19d2","sources":[{"source":"kautian","id":"2075"},{"source":"stti","id":"100605-1"}],"accents":[],"tags":["運輸"],"main":true}
@@ -137,7 +137,7 @@
 {"key":"66ebf3df465a4cfc","hanji":"全程","tl":"tsuân-tîng","headword":"fd8748d76afe8fe7","sources":[{"source":"kautian","id":"25549"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"66ec069ff7a92683","hanji":"歸","tl":"kui","headword":"98acd1911e033492","sources":[{"source":"kautian","id":"12507"}],"accents":[],"tags":[],"main":true}
 {"key":"66ec29c3e6e6453d","hanji":"室","tl":"sik","headword":"e7acce49c18122e3","sources":[{"source":"kautian","id":"4851"}],"accents":[],"tags":["方位"],"main":true}
-{"key":"66ed68fb0258a04f","hanji":"卜","tl":"poh","headword":"6d77dcc7fd1a7da3","sources":[{"source":"kautian","id":"56"}],"accents":[],"tags":["家庭","風俗","心理"],"main":true}
+{"key":"66ed68fb0258a04f","hanji":"卜","tl":"poh","headword":"6d77dcc7fd1a7da3","sources":[{"source":"kautian","id":"56"}],"accents":[],"tags":["家庭","姓名","風俗","心理"],"main":true}
 {"key":"66ee17017197e3e5","hanji":"柴雕的劍獅","tl":"tshâ-tiau ê kiàm-sai","headword":"0fc4dfa1893039fc","sources":[{"source":"kungge","id":"O1195"}],"accents":[],"tags":[]}
 {"key":"66ee87c08d8ba8b3","hanji":"錄音","tl":"lo̍k-im","headword":"7135e37d96938422","sources":[{"source":"kautian","id":"11968"},{"source":"stti","id":"102487-1"}],"accents":[],"tags":["戲劇"],"main":true}
 {"key":"66f3a18d2f6b7704","hanji":"比","tl":"pí","headword":"3a97cd4155275525","sources":[{"source":"kautian","id":"810"},{"source":"stti","id":"100352-1"}],"accents":[],"tags":["肢體"],"main":true}

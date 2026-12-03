@@ -32,7 +32,7 @@
 {"key":"d12c9d9b89fdc30b","hanji":"榨","tl":"tsà","headword":"6fc52de4d975400b","sources":[{"source":"kautian","id":"16516"}],"accents":[],"tags":[],"main":true}
 {"key":"d12ea459641d58b3","hanji":"注音輸入","tl":"tsù-im su-ji̍p","headword":"e032d1cfb1a2d4cf","sources":[{"source":"stti","id":"101032-1"}],"accents":[],"tags":[]}
 {"key":"d130575ae4ee8835","hanji":"瞳","tl":"tông","headword":"51fb81dcff21bd51","sources":[{"source":"kautian","id":"17108"}],"accents":[],"tags":[],"main":true}
-{"key":"d13387532a6c6a3e","hanji":"公羊","tl":"Kong-iông","headword":"48f564fbe487671f","sources":[{"source":"kautian","id":"21814"}],"accents":[],"tags":[],"main":true}
+{"key":"d13387532a6c6a3e","hanji":"公羊","tl":"Kong-iông","headword":"48f564fbe487671f","sources":[{"source":"kautian","id":"21814"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"d1353c0922b400fe","hanji":"將","tl":"tsiòng","headword":"c8318e6546e11237","sources":[{"source":"kautian","id":"7140"}],"accents":[],"tags":["軍公教","軍事"],"main":true}
 {"key":"d13598b998e4df72","hanji":"人額","tl":"lâng-gia̍h","headword":"16b3913c889205da","sources":[{"source":"kautian","id":"13873"}],"accents":[],"tags":[],"main":true}
 {"key":"d135e825cfb92107","hanji":"互相落氣，求進步。","tl":"Hōo-siong làu-khuì, kiû tsìn-pōo.","headword":"63229e89ededc23a","sources":[{"source":"kautian","id":"26940"}],"accents":[],"tags":["俗諺"],"main":true}
@@ -53,7 +53,7 @@
 {"key":"d14e9347723f989c","hanji":"石敢當","tl":"tsio̍h-kám-tong","headword":"f751d16f454e4bcd","sources":[{"source":"kautian","id":"1959"}],"accents":[],"tags":["風俗"],"main":true}
 {"key":"d14f80ddef95df92","hanji":"過癮","tl":"kuè-giàn","headword":"ba732d713185f3cf","sources":[{"source":"kautian","id":"10248"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"d150575c0f523a8e","hanji":"假範","tl":"ké-pān","headword":"061f315e7dec0efd","sources":[{"source":"kautian","id":"19949"}],"accents":[],"tags":[],"main":true}
-{"key":"d1516d25d07c5de9","hanji":"邵","tl":"Siō","headword":"5cd9e9cbbb600016","sources":[{"source":"kautian","id":"21897"}],"accents":[],"tags":[],"main":true}
+{"key":"d1516d25d07c5de9","hanji":"邵","tl":"Siō","headword":"5cd9e9cbbb600016","sources":[{"source":"kautian","id":"21897"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"d15210088c719b74","hanji":"孤毛絕種","tl":"koo-moo-tse̍rh-tsíng","headword":"c85e0de3f18adf26","sources":[{"source":"kautian","id":"3824"}],"accents":["新竹偏泉腔"],"tags":[]}
 {"key":"d1588b2722e8b293","hanji":"核能科技","tl":"hi̍k-lîng kho-ki","headword":"e3e913ea9070ab84","sources":[{"source":"stti","id":"101386-1"}],"accents":[],"tags":[]}
 {"key":"d158c4ec76b7a291","hanji":"椅條","tl":"í-liâu","headword":"1b52957d12c5a743","sources":[{"source":"kautian","id":"8503"},{"source":"kungge","id":"O1040"}],"accents":[],"tags":["用具"],"main":true}
@@ -94,7 +94,7 @@
 {"key":"d188fe84f1bc0b27","hanji":"照講","tl":"tsiàu-kóng","headword":"3d51b7c4a74c8b5c","sources":[{"source":"kautian","id":"9730"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"d18911126168cdf0","hanji":"話骨","tl":"uē-kut","headword":"0151923803b89e2a","sources":[{"source":"kautian","id":"10098"},{"source":"stti","id":"102272-2"}],"accents":[],"tags":[],"main":true}
 {"key":"d18ce9e04a065efe","hanji":"車","tl":"kir","headword":"c50f69f44e6f646a","sources":[{"source":"kautian","id":"14924"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":[]}
-{"key":"d190bc67655264f3","hanji":"陸","tl":"lio̍k","headword":"0ae0a4ffc6ad6c05","sources":[{"source":"kautian","id":"15910"}],"accents":[],"tags":[],"main":true}
+{"key":"d190bc67655264f3","hanji":"陸","tl":"lio̍k","headword":"0ae0a4ffc6ad6c05","sources":[{"source":"kautian","id":"15910"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"d191382b53d33d84","hanji":"內埔鄉","tl":"Lāi-poo-hiong","headword":"7cf729f99b0cf29d","sources":[{"source":"kautian","id":"21167"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"d191f3eb6076b79e","hanji":"黨務","tl":"tóng-bū","headword":"3d1dc6916a650d70","sources":[{"source":"kautian","id":"24968"}],"accents":[],"tags":["政治"],"main":true}
 {"key":"d19353b06f5cb211","hanji":"字條仔","tl":"lī-tiâu-á","headword":"36bfb47ba8afc181","sources":[{"source":"kautian","id":"28449"}],"accents":[],"tags":["用具"]}
@@ -131,7 +131,7 @@
 {"key":"d1c067d4c8d54345","hanji":"脹膿","tl":"tiùnn-lâng","headword":"534c8e7db2823a15","sources":[{"source":"kautian","id":"8927"}],"accents":[],"tags":["病症"],"main":true}
 {"key":"d1c2675ed1a92a8e","hanji":"篩選","tl":"thai-suán","headword":"175b6e69f01ad8b2","sources":[{"source":"kautian","id":"30015"},{"source":"taigitv","id":"1792"}],"accents":[],"tags":["網路","軟體","資訊","動作"],"main":true}
 {"key":"d1c531ec637a795e","hanji":"衰弱","tl":"sue-jio̍k","headword":"464b4f818c67f96c","sources":[{"source":"kautian","id":"25713"}],"accents":[],"tags":["人生"],"main":true}
-{"key":"d1c642c5b7a0c86c","hanji":"鍾","tl":"tsing","headword":"fb668a37e293af9c","sources":[{"source":"kautian","id":"12429"}],"accents":[],"tags":["用具","數詞"],"main":true}
+{"key":"d1c642c5b7a0c86c","hanji":"鍾","tl":"tsing","headword":"fb668a37e293af9c","sources":[{"source":"kautian","id":"12429"}],"accents":[],"tags":["用具","姓名","數詞"],"main":true}
 {"key":"d1c829428f88ed5e","hanji":"託付","tl":"thok-hù","headword":"d1ba293be33bd57b","sources":[{"source":"kautian","id":"26361"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"d1c8b51ff1d96f35","hanji":"友情","tl":"iú-tsîng","headword":"cee24a4c82d8c40f","sources":[{"source":"kautian","id":"24996"}],"accents":[],"tags":["做人"],"main":true}
 {"key":"d1cb388704987d24","hanji":"青少年期","tl":"tshing-siàu-liân-kî","headword":"3718544d1ec1ccc9","sources":[{"source":"stti","id":"101117-1"}],"accents":[],"tags":[]}

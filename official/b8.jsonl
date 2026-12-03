@@ -13,7 +13,7 @@
 {"key":"b80c7a979c984bdc","hanji":"紅頭山","tl":"Âng-thâu-suann","headword":"8ba1871b11b2cd4c","sources":[{"source":"kautian","id":"20570"}],"accents":[],"tags":["山脈"],"main":true}
 {"key":"b80cc76135f27c62","hanji":"水上警察","tl":"tsuí-siōng kíng-tshat","headword":"ac2cf1202fd9961d","sources":[{"source":"taigitv","id":"1025"}],"accents":[],"tags":["法律"]}
 {"key":"b80e0bd2a7759591","hanji":"以內","tl":"í-lāi","headword":"63ba3a203ca2759e","sources":[{"source":"kautian","id":"28691"}],"accents":[],"tags":["方位"],"main":true}
-{"key":"b80e9b7547255cc4","hanji":"令狐","tl":"Lîng-hôo","headword":"3f0a73bafdee9d82","sources":[{"source":"kautian","id":"21829"}],"accents":[],"tags":[],"main":true}
+{"key":"b80e9b7547255cc4","hanji":"令狐","tl":"Lîng-hôo","headword":"3f0a73bafdee9d82","sources":[{"source":"kautian","id":"21829"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"b8100dbe31e0fcea","hanji":"譜曲","tl":"phóo-khik","headword":"9ff22bff71a68ccd","sources":[{"source":"kautian","id":"29647"}],"accents":[],"tags":["戲劇"],"main":true}
 {"key":"b810c9753b8c2780","hanji":"晚","tl":"mńg","headword":"c53f31ce0dcabb09","sources":[{"source":"kautian","id":"15758"}],"accents":[],"tags":[],"main":true}
 {"key":"b8140cdfd157a377","hanji":"瀟","tl":"siau","headword":"cb0e8014dfd71dd3","sources":[{"source":"kautian","id":"17307"}],"accents":[],"tags":[],"main":true}
@@ -144,7 +144,7 @@
 {"key":"b8bd129c7ee7ade7","hanji":"無時閒","tl":"bô-sî-îng","headword":"268a50c28d55bc95","sources":[{"source":"kautian","id":"29116"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"b8bd8774ab21a5bf","hanji":"東爿","tl":"tang-pîng","headword":"dbf0d4c550fed559","sources":[{"source":"kautian","id":"4200"}],"accents":[],"tags":["地理","方位"],"main":true}
 {"key":"b8bf7946a47697e7","hanji":"化妝筅","tl":"huà-tsong-tshíng","headword":"0828ae326f32cd88","sources":[{"source":"taigitv","id":"1497"}],"accents":[],"tags":["化妝"]}
-{"key":"b8c009b007e8b002","hanji":"智","tl":"tì","headword":"2c4464c571f0bb9b","sources":[{"source":"kautian","id":"16025"}],"accents":[],"tags":[],"main":true}
+{"key":"b8c009b007e8b002","hanji":"智","tl":"tì","headword":"2c4464c571f0bb9b","sources":[{"source":"kautian","id":"16025"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"b8ca977ddfbc4a70","hanji":"種樹綠化","tl":"tsìng-tshiū li̍k-huà","headword":"def70af0357419a8","sources":[{"source":"stti","id":"101801-1"}],"accents":[],"tags":[]}
 {"key":"b8cded9d045160b7","hanji":"麻虱目","tl":"muâ-sat-ba̍k","headword":"2acbd91f9b891eec","sources":[{"source":"kautian","id":"8111"}],"accents":["新竹偏泉腔"],"tags":["食物","魚類"],"main":true}
 {"key":"b8cebc43b451e57d","hanji":"擢","tl":"tioh","headword":"750c79d5de33dc1c","sources":[{"source":"kautian","id":"12143"}],"accents":[],"tags":["動作"],"main":true}

@@ -1,7 +1,7 @@
 {"key":"9801f0cef01d61dc","hanji":"有求必應","tl":"iú-kiû-pit-ìng","headword":"2fa9b08a45861629","sources":[{"source":"kautian","id":"28701"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"98034a606375ee17","hanji":"有範","tl":"ū-pān","headword":"b0d8496fc35b360a","sources":[{"source":"kautian","id":"27447"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"9804fa5892a44a73","hanji":"鼻暗影","tl":"phīnn-àm-iánn","headword":"384a6e7e9094dd1a","sources":[{"source":"taigitv","id":"1465"}],"accents":[],"tags":["化妝"]}
-{"key":"980564abca83eb76","hanji":"馬","tl":"má","headword":"c68681a0c0c1426a","sources":[{"source":"kautian","id":"6799"}],"accents":[],"tags":["礦物","獸"],"main":true}
+{"key":"980564abca83eb76","hanji":"馬","tl":"má","headword":"c68681a0c0c1426a","sources":[{"source":"kautian","id":"6799"}],"accents":[],"tags":["礦物","獸","姓名"],"main":true}
 {"key":"98066e3e06b16bb9","hanji":"口語","tl":"kháu-gí","headword":"bd66787b88e58301","sources":[{"source":"kautian","id":"26790"},{"source":"stti","id":"102799-1"}],"accents":[],"tags":["語言"],"main":true}
 {"key":"9809c2823545d9d6","hanji":"記","tl":"kì","headword":"573bd9a6cf9de2b1","sources":[{"source":"kautian","id":"6668"}],"accents":[],"tags":[],"main":true}
 {"key":"980ae9a6d2d73bff","hanji":"石城","tl":"Tsio̍h-siânn","headword":"4f2339f34237c4ac","sources":[{"source":"kautian","id":"20762"}],"accents":[],"tags":["車站","地號名"],"main":true}
@@ -116,7 +116,7 @@
 {"key":"98c0620098b3ea7a","hanji":"烏璇石","tl":"oo-suān-tsio̍h","headword":"5e44209759b63488","sources":[{"source":"kautian","id":"6311"}],"accents":[],"tags":["食物","作物"],"main":true}
 {"key":"98c14254a4d26687","hanji":"臍帶","tl":"tsâi-tuà","headword":"9da6df14f78f2dd8","sources":[{"source":"taigitv","id":"379"},{"source":"stti","id":"102564-1"}],"accents":[],"tags":["醫療","保健"]}
 {"key":"98c14d5dac34c444","hanji":"舞男","tl":"bú-lâm","headword":"67c224681f3ed9b8","sources":[{"source":"kautian","id":"25326"}],"accents":[],"tags":[],"main":true}
-{"key":"98c1f82b4fd3ad1a","hanji":"行政院","tl":"Hîng-tsìng-īnn","headword":"ee25435c690989d9","sources":[{"source":"stti","id":"100774-1"}],"accents":[],"tags":[]}
+{"key":"98c1f82b4fd3ad1a","hanji":"行政院","tl":"Hîng-tsìng-īnn","headword":"ee25435c690989d9","sources":[{"source":"stti","id":"100774-1"}],"accents":[],"tags":["機關"]}
 {"key":"98c25b8a7da886fa","hanji":"指頭仔","tl":"tsín-thâu--á","headword":"fb1c23be0d22e57a","sources":[{"source":"kautian","id":"5054"}],"accents":["馬公偏泉腔"],"tags":["人體"]}
 {"key":"98c3a97aa847904e","hanji":"姑表","tl":"koo-piáu","headword":"5270d2a4f51c6afe","sources":[{"source":"kautian","id":"3784"}],"accents":["鹿港偏泉腔","宜蘭偏漳腔","臺南混合腔"],"tags":["稱呼","家庭"],"main":true}
 {"key":"98c4052938407adc","hanji":"鳳鳴","tl":"Hōng-bîng","headword":"3f35a1ee41d52e18","sources":[{"source":"kautian","id":"29664"}],"accents":[],"tags":["車站","地號名"],"main":true}

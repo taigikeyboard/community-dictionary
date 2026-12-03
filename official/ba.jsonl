@@ -24,7 +24,7 @@
 {"key":"ba1f6474a7e2de8d","hanji":"傳","tl":"thuân","headword":"977257aded9e2bbb","sources":[{"source":"kautian","id":"9287"}],"accents":[],"tags":[],"main":true}
 {"key":"ba1f84c8a30bcf1c","hanji":"要","tl":"iàu","headword":"c1bb40627506dba8","sources":[{"source":"kautian","id":"15375"}],"accents":[],"tags":[],"main":true}
 {"key":"ba215258e9e4cd3e","hanji":"啊","tl":"--ah","headword":"bdace56c21c9f3ea","sources":[{"source":"kautian","id":"7019"}],"accents":[],"tags":[],"main":true}
-{"key":"ba25e2d9f008c233","hanji":"雷根","tl":"Luî-kin","headword":"10f31b971ed301fd","sources":[{"source":"taigitv","id":"107"}],"accents":[],"tags":["身份","政治"]}
+{"key":"ba25e2d9f008c233","hanji":"雷根","tl":"Luî-kin","headword":"10f31b971ed301fd","sources":[{"source":"taigitv","id":"107"}],"accents":[],"tags":["姓名","政治"]}
 {"key":"ba26d0218ffd6123","hanji":"蟋蟀仔","tl":"sih-sut-á","headword":"97dd4ff4297dfa58","sources":[{"source":"kautian","id":"12366"}],"accents":["臺南混合腔","臺中偏漳腔"],"tags":["昆蟲"],"main":true}
 {"key":"ba2a9a87202649b8","hanji":"明年","tl":"bîn-nî","headword":"a34d7bf8d048076d","sources":[{"source":"kautian","id":"4211"}],"accents":["金門偏泉腔"],"tags":["時間"]}
 {"key":"ba2bec2e0c90da54","hanji":"樟","tl":"tsiunn","headword":"083787f0b2e9d3cd","sources":[{"source":"kautian","id":"11152"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["建築","花草"],"main":true}
@@ -102,7 +102,7 @@
 {"key":"ba9f93c745b13e93","hanji":"醬菜甕仔","tl":"tsiùnn-tshài-àng-á","headword":"96e7ee1f3893e4d7","sources":[{"source":"kungge","id":"C1005"}],"accents":[],"tags":[]}
 {"key":"baa070eb62be9193","hanji":"滑倒","tl":"ku̍t-tó","headword":"5c05dc0e1d750649","sources":[{"source":"kautian","id":"9703"}],"accents":["臺中偏漳腔"],"tags":["表情"]}
 {"key":"baa529dd5f99e526","hanji":"彼爿","tl":"hit pîng","headword":"24c7e5a947b3065a","sources":[{"source":"kautian","id":"3896"}],"accents":[],"tags":["方位","代名詞"],"main":true}
-{"key":"baa5f23303b7925c","hanji":"戴","tl":"tè","headword":"5853b7f31470bac4","sources":[{"source":"kautian","id":"17079"}],"accents":["臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":[],"main":true}
+{"key":"baa5f23303b7925c","hanji":"戴","tl":"tè","headword":"5853b7f31470bac4","sources":[{"source":"kautian","id":"17079"}],"accents":["臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["姓名"],"main":true}
 {"key":"baab05fa72d832c6","hanji":"牙槽","tl":"gê-tsô","headword":"78b763fda4994efa","sources":[{"source":"kautian","id":"1277"}],"accents":[],"tags":["人體"],"main":true}
 {"key":"bab10ca253b07d45","hanji":"相斥","tl":"sio-thik","headword":"1aa356372cfa5552","sources":[{"source":"stti","id":"101228-1"}],"accents":[],"tags":[]}
 {"key":"bab292c6b905e36c","hanji":"美洲","tl":"Bí-tsiu","headword":"59dde309341cad41","sources":[{"source":"kautian","id":"25671"},{"source":"stti","id":"101252-1"}],"accents":[],"tags":["地理","方位"],"main":true}
@@ -143,7 +143,7 @@
 {"key":"baf5b964b02381ce","hanji":"請假","tl":"tshíng-ká","headword":"014b7b2cfa089cb0","sources":[{"source":"kautian","id":"11442"}],"accents":[],"tags":[],"main":true}
 {"key":"baf7f4ae482618c5","hanji":"按","tl":"án","headword":"c48ddf937a4abe73","sources":[{"source":"kautian","id":"15259"}],"accents":[],"tags":[],"main":true}
 {"key":"baf8152f63ef2420","hanji":"弟","tl":"tē","headword":"ef3bf7dcde769502","sources":[{"source":"kautian","id":"3130"}],"accents":[],"tags":["稱呼"],"main":true}
-{"key":"baf8c3f406ebf9cf","hanji":"黃","tl":"n̂g","headword":"8e27cab1356fac3b","sources":[{"source":"kautian","id":"9224"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["色水"],"main":true}
+{"key":"baf8c3f406ebf9cf","hanji":"黃","tl":"n̂g","headword":"8e27cab1356fac3b","sources":[{"source":"kautian","id":"9224"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["姓名","色水"],"main":true}
 {"key":"baf9350a345f35b8","hanji":"茶山","tl":"tê-suann","headword":"0ad0cb14b937c8c6","sources":[{"source":"kautian","id":"6543"}],"accents":[],"tags":["農業"],"main":true}
 {"key":"bafd472017359728","hanji":"炊飯","tl":"tshue-pn̄g","headword":"eba8a4276ec64072","sources":[{"source":"taigitv","id":"757"}],"accents":[],"tags":["食物","料理"]}
 {"key":"bafdf5293282b713","hanji":"過火","tl":"kuè-hué","headword":"9696a69cc50618be","sources":[{"source":"kautian","id":"10166"}],"accents":[],"tags":["飲食","風俗"],"main":true}

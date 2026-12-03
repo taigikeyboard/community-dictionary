@@ -35,7 +35,7 @@
 {"key":"f53ea5e0c71d4d37","hanji":"景氣䆀","tl":"kíng-khì bái","headword":"92d2b97e48bad246","sources":[{"source":"stti","id":"104583-1"}],"accents":[],"tags":[]}
 {"key":"f5433c9e3b73ddc4","hanji":"義氣","tl":"gī-khì","headword":"7ddfe1d24c0a899f","sources":[{"source":"kautian","id":"9828"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"f543d115e0aaf2fd","hanji":"券商","tl":"kuàn-siong","headword":"45a4b18f6aebcaea","sources":[{"source":"kautian","id":"22724"}],"accents":[],"tags":[],"main":true}
-{"key":"f544b856bbf88282","hanji":"華","tl":"Huà","headword":"96e76d675a0695be","sources":[{"source":"kautian","id":"22004"}],"accents":[],"tags":[],"main":true}
+{"key":"f544b856bbf88282","hanji":"華","tl":"Huà","headword":"96e76d675a0695be","sources":[{"source":"kautian","id":"22004"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"f54762822b023e5d","hanji":"原子能","tl":"guân-tsú-lîng","headword":"86493ee469c6ba3d","sources":[{"source":"kautian","id":"30261"}],"accents":[],"tags":["礦物","工業"],"main":true}
 {"key":"f549511e0efa26cf","hanji":"收租","tl":"siu-tsoo","headword":"70fc40eeb1e476bf","sources":[{"source":"kautian","id":"2515"}],"accents":[],"tags":["稅厝"],"main":true}
 {"key":"f549dcb64b15538f","hanji":"棧間","tl":"tsàn-king","headword":"b2b56ac8a743fe1c","sources":[{"source":"kautian","id":"13739"},{"source":"stti","id":"103890-2"}],"accents":[],"tags":[],"main":true}
@@ -93,7 +93,7 @@
 {"key":"f5a6ba220e7c8b1b","hanji":"抽血","tl":"thiu-huih","headword":"87e5ad9bd442f310","sources":[{"source":"kautian","id":"28909"}],"accents":[],"tags":["醫療","動作"]}
 {"key":"f5aac4f3ac933ca7","hanji":"別位","tl":"pa̍t-uī","headword":"99afd1118cb23d9e","sources":[{"source":"kautian","id":"2981"}],"accents":[],"tags":["方位"],"main":true}
 {"key":"f5aac84e845dabb0","hanji":"草本莖","tl":"tsháu-pún-king","headword":"32804c147ac2082b","sources":[{"source":"stti","id":"101479-1"}],"accents":[],"tags":[]}
-{"key":"f5acb6946f36b3cf","hanji":"羅","tl":"lô","headword":"7bde3ae7bb7f9222","sources":[{"source":"kautian","id":"17326"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":[],"main":true}
+{"key":"f5acb6946f36b3cf","hanji":"羅","tl":"lô","headword":"7bde3ae7bb7f9222","sources":[{"source":"kautian","id":"17326"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["姓名"],"main":true}
 {"key":"f5ad01ad61efc4da","hanji":"藥鉸","tl":"io̍h-ka","headword":"30ce578860396217","sources":[{"source":"kungge","id":"O1025"}],"accents":[],"tags":[]}
 {"key":"f5ad909470dedd4e","hanji":"鯊魚煙","tl":"sua-hî-ian","headword":"338ac5bb46e7acfe","sources":[{"source":"kautian","id":"12765"}],"accents":[],"tags":["食物"],"main":true}
 {"key":"f5aea885f54750d1","hanji":"議員","tl":"gī-guân","headword":"61333a7daeead645","sources":[{"source":"kautian","id":"13025"}],"accents":[],"tags":["軍公教"]}

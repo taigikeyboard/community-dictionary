@@ -69,7 +69,7 @@
 {"key":"2e5e6f8c6eb061a9","hanji":"剾皮","tl":"khau phê","headword":"537b11c036a5dcb7","sources":[{"source":"kautian","id":"9313"}],"accents":[],"tags":["飲食"]}
 {"key":"2e5feab9c1652942","hanji":"挕捒","tl":"hìnn-sak","headword":"56749cf5209ac20b","sources":[{"source":"kautian","id":"13687"}],"accents":[],"tags":[],"main":true}
 {"key":"2e6028a54c5a94a2","hanji":"會仔","tl":"huē-á","headword":"199a8eacf4200678","sources":[{"source":"kautian","id":"9578"}],"accents":[],"tags":["財務","法律"],"main":true}
-{"key":"2e60b29b6a4fadfd","hanji":"歌仔","tl":"kua-á","headword":"0cb6f587f09208ed","sources":[{"source":"kautian","id":"10576"},{"source":"stti","id":"100157-1"}],"accents":[],"tags":["戲劇"],"main":true}
+{"key":"2e60b29b6a4fadfd","hanji":"歌仔","tl":"kua-á","headword":"0cb6f587f09208ed","sources":[{"source":"kautian","id":"10576"},{"source":"stti","id":"100157-1"}],"accents":[],"tags":["歌"],"main":true}
 {"key":"2e60d054bb5fdc61","hanji":"農舍","tl":"lông-sià","headword":"27b7973d06425a83","sources":[{"source":"kautian","id":"28781"}],"accents":[],"tags":["建築","農業"],"main":true}
 {"key":"2e61fe4c56758157","hanji":"翻口供","tl":"huan-kháu-king","headword":"2386480a12232433","sources":[{"source":"kautian","id":"19892"}],"accents":[],"tags":[],"main":true}
 {"key":"2e621eb1c27dd1d3","hanji":"分校","tl":"hun-hāu","headword":"4e4313581ef11c50","sources":[{"source":"kautian","id":"26025"}],"accents":[],"tags":["團體"],"main":true}
@@ -123,7 +123,7 @@
 {"key":"2ebbe76514b5e0d1","hanji":"意念","tl":"ì-liām","headword":"d0beb154cf08aae4","sources":[{"source":"kautian","id":"25823"}],"accents":[],"tags":["心境"],"main":true}
 {"key":"2ebeb1831f215ff3","hanji":"豆乳","tl":"tāu-jínn","headword":"7f91200187c7f62b","sources":[{"source":"kautian","id":"3428"}],"accents":[],"tags":["食物"]}
 {"key":"2ec46d02e293d771","hanji":"毋過","tl":"m̄-kò","headword":"f7e264a989d3a1e8","sources":[{"source":"kautian","id":"1114"}],"accents":[],"tags":["連詞"]}
-{"key":"2ec5473823916a52","hanji":"寇","tl":"Khòo","headword":"65a6806a8a522f23","sources":[{"source":"kautian","id":"21960"}],"accents":[],"tags":[],"main":true}
+{"key":"2ec5473823916a52","hanji":"寇","tl":"Khòo","headword":"65a6806a8a522f23","sources":[{"source":"kautian","id":"21960"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"2ec5e5f73c7b3358","hanji":"希臘神話","tl":"Hi-lia̍p Sîn-uē","headword":"47c0c6fe992f5334","sources":[{"source":"stti","id":"100834-1"}],"accents":[],"tags":[]}
 {"key":"2ec6ae89765a87ae","hanji":"捌代誌","tl":"bat-tāi-tsì","headword":"9e35f000823ca85b","sources":[{"source":"kautian","id":"18761"}],"accents":[],"tags":[],"main":true}
 {"key":"2ec6dd4d49963782","hanji":"著痧","tl":"tio̍rh-sua","headword":"7e9a963630005900","sources":[{"source":"kautian","id":"9014"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["病症"]}

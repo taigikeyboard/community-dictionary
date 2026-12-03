@@ -125,7 +125,7 @@
 {"key":"70ad2dbe0aac1463","hanji":"牚腿","tl":"thì-thuí","headword":"a09cb8d3631df438","sources":[{"source":"kautian","id":"8662"}],"accents":[],"tags":["病症"]}
 {"key":"70ad36de1f6697d9","hanji":"石兵仔","tl":"tsio̍h-ping-á","headword":"5e1f3760ef2995d1","sources":[{"source":"kautian","id":"18109"}],"accents":[],"tags":[],"main":true}
 {"key":"70add073fff7de5b","hanji":"歹料","tl":"pháinn-liāu","headword":"b44503ff282fc948","sources":[{"source":"kautian","id":"28257"}],"accents":[],"tags":[],"main":true}
-{"key":"70afd1166a0a03e4","hanji":"涂","tl":"thôo","headword":"7db00f21fdacf3fd","sources":[{"source":"kautian","id":"15529"}],"accents":[],"tags":[],"main":true}
+{"key":"70afd1166a0a03e4","hanji":"涂","tl":"thôo","headword":"7db00f21fdacf3fd","sources":[{"source":"kautian","id":"15529"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"70aff04382c26974","hanji":"有耳無喙","tl":"ū-hīnn-bô-tshuì","headword":"db160e1942df94a7","sources":[{"source":"kautian","id":"2480"}],"accents":[],"tags":["語言"],"main":true}
 {"key":"70affd620413f26f","hanji":"食路","tl":"tsia̍h-lōo","headword":"41912c5432d95b1c","sources":[{"source":"kautian","id":"28305"}],"accents":[],"tags":["飲食"],"main":true}
 {"key":"70b08cb9eb0ac903","hanji":"一個外月","tl":"tsi̍t kò-guā-ge̍h","headword":"b49fcf3ea2e08ef3","sources":[{"source":"kautian","id":"19783"}],"accents":[],"tags":[]}
@@ -166,7 +166,7 @@
 {"key":"70e96caddbfcf68e","hanji":"附屬","tl":"hù-sio̍k","headword":"a652ea78a53b8c28","sources":[{"source":"kautian","id":"24777"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"70e9eaa5fbe98222","hanji":"對抗性比賽","tl":"tuì-khòng-sìng pí-sài","headword":"ffa1f1d7f8ba61f8","sources":[{"source":"taigitv","id":"1172"}],"accents":[],"tags":["運動"]}
 {"key":"70eb566581941a0a","hanji":"空縫","tl":"khang-phāng","headword":"14a30855c3d22c4a","sources":[{"source":"kautian","id":"4412"}],"accents":[],"tags":[],"main":true}
-{"key":"70ebcf146f09068a","hanji":"引號","tl":"ín-hō","headword":"7c153f219e752103","sources":[{"source":"stti","id":"100309-1"}],"accents":[],"tags":[]}
+{"key":"70ebcf146f09068a","hanji":"引號","tl":"ín-hō","headword":"7c153f219e752103","sources":[{"source":"stti","id":"100309-1"}],"accents":[],"tags":["標點"]}
 {"key":"70ebeb04f8da8746","hanji":"灌腸","tl":"kuàn tn̂g","headword":"a2f5ddf2f8ca8c2d","sources":[{"source":"kautian","id":"13107"}],"accents":[],"tags":["醫療"],"main":true}
 {"key":"70eda3a74b34c792","hanji":"大壽","tl":"tuā-siū","headword":"3ca10abbc934bcd9","sources":[{"source":"kautian","id":"494"}],"accents":["臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","新竹偏泉腔"],"tags":["人生","風俗"],"main":true}
 {"key":"70ef6fe116306a01","hanji":"揤鈕","tl":"tshi̍h-liú","headword":"ea1c7aeae7b873d8","sources":[{"source":"taigitv","id":"1729"}],"accents":[],"tags":["網路","軟體","電腦"]}

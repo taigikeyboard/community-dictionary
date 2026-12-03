@@ -132,14 +132,14 @@
 {"key":"40ccfbb2ae2c8287","hanji":"冊架仔","tl":"tsheh-kè-á","headword":"6c4f161b35af2b88","sources":[{"source":"kautian","id":"1343"}],"accents":[],"tags":["用具","教育"],"main":true}
 {"key":"40cdf753b40aef54","hanji":"旅行社","tl":"lí-hîng-siā","headword":"c2ba66c9943ac3c8","sources":[{"source":"kautian","id":"30046"}],"accents":[],"tags":["團體","旅行"],"main":true}
 {"key":"40ce6075565cdccc","hanji":"來自","tl":"lâi-tsū","headword":"2d39a012e220e017","sources":[{"source":"kautian","id":"22316"}],"accents":[],"tags":["旅行"],"main":true}
-{"key":"40cebc1688c7f99a","hanji":"間隔號","tl":"kàn-keh-hō","headword":"6c9ed2947c667829","sources":[{"source":"stti","id":"101914-1"}],"accents":[],"tags":[]}
+{"key":"40cebc1688c7f99a","hanji":"間隔號","tl":"kàn-keh-hō","headword":"6c9ed2947c667829","sources":[{"source":"stti","id":"101914-1"}],"accents":[],"tags":["標點"]}
 {"key":"40d1c4698ebd25f0","hanji":"番薯簽","tl":"han-tsî-tshiam","headword":"da0498887ee80b30","sources":[{"source":"kautian","id":"8760"}],"accents":[],"tags":["食物"],"main":true}
 {"key":"40d725e8a1ee22b6","hanji":"類普篩","tl":"luī-phóo-thai","headword":"2eb9a74ebd245159","sources":[{"source":"taigitv","id":"175"}],"accents":[],"tags":["病症","醫療","保健"]}
 {"key":"40d742844cc48fae","hanji":"大","tl":"tuā","headword":"b0d0df4c8a5ac153","sources":[{"source":"kautian","id":"188"},{"source":"stti","id":"100105-1"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["形狀"],"main":true}
 {"key":"40d7cee7fb234378","hanji":"台江內海","tl":"Tâi-kang Lāi-hái","headword":"bdb368cce71522a9","sources":[{"source":"stti","id":"100458-1"}],"accents":[],"tags":[]}
 {"key":"40d93204cfc05d33","hanji":"顧客","tl":"kòo-kheh","headword":"af4ed71f00d6c9e0","sources":[{"source":"kautian","id":"13178"}],"accents":[],"tags":[],"main":true}
 {"key":"40dbf5962aaff0ac","hanji":"飯匙","tl":"pňg-sî","headword":"39ed4bf7cbbea771","sources":[{"source":"kautian","id":"9256"}],"accents":["鹿港偏泉腔"],"tags":["碗箸"]}
-{"key":"40dc33694d2d5070","hanji":"鄉公所","tl":"hiong-kong-sóo","headword":"d68d829239753bbc","sources":[{"source":"stti","id":"101897-1"}],"accents":[],"tags":[]}
+{"key":"40dc33694d2d5070","hanji":"鄉公所","tl":"hiong-kong-sóo","headword":"d68d829239753bbc","sources":[{"source":"stti","id":"101897-1"}],"accents":[],"tags":["機關"]}
 {"key":"40dc873b328d8d19","hanji":"第三者","tl":"tē-sann-tsiá","headword":"f6efd0a57507e448","sources":[{"source":"kautian","id":"24573"}],"accents":[],"tags":["婚姻"],"main":true}
 {"key":"40dd9736b2241183","hanji":"冰箱","tl":"ping-siunn","headword":"ee60e961bfa71c4f","sources":[{"source":"kautian","id":"2247"}],"accents":[],"tags":["用具","碗箸"],"main":true}
 {"key":"40e19aa58b1d84ab","hanji":"煙腸狗","tl":"ian-tshiân-káu","headword":"ca797b66a4662017","sources":[{"source":"taigitv","id":"1956"}],"accents":[],"tags":["寵物"]}
@@ -154,7 +154,7 @@
 {"key":"40ee6a4df5689fe6","hanji":"下半場","tl":"ē-puànn-tiûnn","headword":"f9d99ed66a6b25a7","sources":[{"source":"taigitv","id":"1291"}],"accents":[],"tags":["運動"]}
 {"key":"40ee6e75330a9807","hanji":"泅水箍","tl":"siû-tsuí-khoo","headword":"3df5d22151f2157b","sources":[{"source":"kautian","id":"29272"}],"accents":[],"tags":[],"main":true}
 {"key":"40eea06af3866854","hanji":"謝神","tl":"siā-sîn","headword":"321d3de877f221be","sources":[{"source":"kautian","id":"12389"},{"source":"stti","id":"104637-1"}],"accents":[],"tags":["風俗"],"main":true}
-{"key":"40ef0a0b64f48827","hanji":"米","tl":"bí","headword":"08474f2796a30ec1","sources":[{"source":"kautian","id":"2587"}],"accents":[],"tags":["食物","農業","數詞"],"main":true}
+{"key":"40ef0a0b64f48827","hanji":"米","tl":"bí","headword":"08474f2796a30ec1","sources":[{"source":"kautian","id":"2587"}],"accents":[],"tags":["食物","姓名","農業","數詞"],"main":true}
 {"key":"40f1b20fdc32fb09","hanji":"BB霜","tl":"BB-song","headword":"758a8946f603a83b","sources":[{"source":"taigitv","id":"1377"}],"accents":[],"tags":["化妝"]}
 {"key":"40f5e27a78b42744","hanji":"卵仁","tl":"nn̄g-gîn","headword":"e98eff117aeba41d","sources":[{"source":"kautian","id":"2973"}],"accents":["臺中偏漳腔"],"tags":["食物","動物"]}
 {"key":"40f6f257656414e4","hanji":"出","tl":"tshut","headword":"ea85601acbb35f3a","sources":[{"source":"kautian","id":"1378"}],"accents":[],"tags":["動作","數詞","副詞"],"main":true}

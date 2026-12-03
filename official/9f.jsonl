@@ -36,7 +36,7 @@
 {"key":"9f3d6f082dedfee0","hanji":"退步","tl":"thè-pōo","headword":"6ec0426a1711ce45","sources":[{"source":"kautian","id":"6711"}],"accents":[],"tags":["教育"],"main":true}
 {"key":"9f3feadfa34817c2","hanji":"正音","tl":"tsiànn-im","headword":"9c7b5ef7e49a2a2c","sources":[{"source":"kautian","id":"1741"}],"accents":[],"tags":["戲劇"],"main":true}
 {"key":"9f40f03839c1b4b8","hanji":"工作室","tl":"kang-tsok-sik","headword":"52389b694ea0c379","sources":[{"source":"kautian","id":"30108"}],"accents":[],"tags":["建築"],"main":true}
-{"key":"9f428bdda8fedca2","hanji":"政府機構","tl":"tsìng-hú ki-kòo","headword":"c4dc7a35e8878508","sources":[{"source":"stti","id":"101184-1"}],"accents":[],"tags":[]}
+{"key":"9f428bdda8fedca2","hanji":"政府機構","tl":"tsìng-hú ki-kòo","headword":"c4dc7a35e8878508","sources":[{"source":"stti","id":"101184-1"}],"accents":[],"tags":["機關"]}
 {"key":"9f4469208ac02503","hanji":"如","tl":"lî","headword":"b6754ca366f63f6e","sources":[{"source":"kautian","id":"2274"}],"accents":[],"tags":["動作"]}
 {"key":"9f47613235debb07","hanji":"愖","tl":"sīm","headword":"66a4c39370cd8081","sources":[{"source":"kautian","id":"8343"},{"source":"stti","id":"103484-2"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"9f48d6e08f4dabff","hanji":"跤頭碗","tl":"kha-thâu-uánn","headword":"c3924364a7e9904d","sources":[{"source":"kautian","id":"19346"}],"accents":["三峽偏泉腔","臺南混合腔"],"tags":[],"main":true}
@@ -87,7 +87,7 @@
 {"key":"9f80a3175b5126d1","hanji":"大漢溪","tl":"Tāi-hàn-khe","headword":"2e3fd51cba59889b","sources":[{"source":"kautian","id":"21425"}],"accents":[],"tags":["河川"],"main":true}
 {"key":"9f80fc0a539c5974","hanji":"清楚","tl":"tshing-tshó","headword":"ae4a12b0b5b5971b","sources":[{"source":"kautian","id":"22191"}],"accents":[],"tags":["程度","狀態","副詞"],"main":true}
 {"key":"9f820117f1030fac","hanji":"東竹","tl":"Tang-tik","headword":"9189536cc7656396","sources":[{"source":"kautian","id":"20808"}],"accents":[],"tags":["車站","地號名"],"main":true}
-{"key":"9f8233cff140f2d2","hanji":"藍","tl":"nâ","headword":"79c25708f8e9c937","sources":[{"source":"kautian","id":"12589"}],"accents":[],"tags":["家庭","色水"],"main":true}
+{"key":"9f8233cff140f2d2","hanji":"藍","tl":"nâ","headword":"79c25708f8e9c937","sources":[{"source":"kautian","id":"12589"}],"accents":[],"tags":["家庭","姓名","色水"],"main":true}
 {"key":"9f8244d44b4e37f8","hanji":"引誘","tl":"ín-iú","headword":"fee330d967d85ee0","sources":[{"source":"kautian","id":"1136"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"9f82b2ceec648ae1","hanji":"刣雞教猴","tl":"thâi-ke-kà-kâu","headword":"ee953c980aa2b6d8","sources":[{"source":"kautian","id":"3012"}],"accents":[],"tags":["做人","動作"],"main":true}
 {"key":"9f8496d81ca18327","hanji":"神像","tl":"sîn-siōng","headword":"728e7e270c9cd15d","sources":[{"source":"kautian","id":"6463"}],"accents":[],"tags":["風俗"],"main":true}

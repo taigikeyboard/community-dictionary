@@ -87,7 +87,7 @@
 {"key":"37957c4e4cc2e9a8","hanji":"鮸魚","tl":"bián-hî","headword":"95ace6a6688441a2","sources":[{"source":"kautian","id":"12762"}],"accents":[],"tags":["食物","魚類"],"main":true}
 {"key":"3795f16a3e0fb069","hanji":"物食","tl":"mn̍gh-tsia̍h","headword":"3922279d98d5cc17","sources":[{"source":"kautian","id":"4351"}],"accents":[],"tags":["食物"]}
 {"key":"37961d8d8db497a6","hanji":"偷做手","tl":"thau-tsò-tshiú","headword":"4f255d26c0637634","sources":[{"source":"kautian","id":"18904"}],"accents":[],"tags":[],"main":true}
-{"key":"37985b76e51005ce","hanji":"公賣局","tl":"Kong-buē-kio̍k","headword":"6e41b95d0b898fb6","sources":[{"source":"kautian","id":"23052"}],"accents":[],"tags":["建築"]}
+{"key":"37985b76e51005ce","hanji":"公賣局","tl":"Kong-buē-kio̍k","headword":"6e41b95d0b898fb6","sources":[{"source":"kautian","id":"23052"}],"accents":[],"tags":["建築","機關"]}
 {"key":"379bf124b71f770a","hanji":"la̋i-jiòo-bù","tl":"la̋i-jiòo-bù","headword":"d480e4aa17759149","sources":[{"source":"kautian","id":"20445"}],"accents":[],"tags":["外來語"],"main":true}
 {"key":"379d6093b04ea375","hanji":"抌","tl":"tìm","headword":"a06636ef1d167151","sources":[{"source":"kautian","id":"3201"}],"accents":[],"tags":["肢體"],"main":true}
 {"key":"379e2f067e08b9cf","hanji":"暗頓減食一口，活甲九十九。","tl":"Àm-tǹg kiám tsia̍h tsi̍t kháu, ua̍h kah káu-tsa̍p-káu.","headword":"efc56a65ed2f205e","sources":[{"source":"kautian","id":"27164"}],"accents":[],"tags":["俗諺"],"main":true}
@@ -118,7 +118,7 @@
 {"key":"37c959fc3daa4853","hanji":"拭仔","tl":"tshit-á","headword":"6ad8b87841497497","sources":[{"source":"kautian","id":"4917"}],"accents":["鹿港偏泉腔"],"tags":["用具","教育"],"main":true}
 {"key":"37c97febe77a49e1","hanji":"清心","tl":"tshing-sim","headword":"e439b4571e9cf97e","sources":[{"source":"kautian","id":"7523"}],"accents":[],"tags":["心境"],"main":true}
 {"key":"37c9caaf39bf4f64","hanji":"支流","tl":"tsi-liû","headword":"541cd0b895f87c21","sources":[{"source":"kautian","id":"25485"}],"accents":[],"tags":["程度"],"main":true}
-{"key":"37ca358d038d0296","hanji":"年","tl":"liân","headword":"609dfac4d0155e9c","sources":[{"source":"kautian","id":"2287"}],"accents":[],"tags":["時間","稱呼","數詞"],"main":true}
+{"key":"37ca358d038d0296","hanji":"年","tl":"liân","headword":"609dfac4d0155e9c","sources":[{"source":"kautian","id":"2287"}],"accents":[],"tags":["時間","稱呼","姓名","數詞"],"main":true}
 {"key":"37cb6673f946a072","hanji":"叢","tl":"tsâng","headword":"18b25a5f851135d7","sources":[{"source":"kautian","id":"17689"}],"accents":[],"tags":[],"main":true}
 {"key":"37cca6975543b2ee","hanji":"猛","tl":"bíng","headword":"9b5d98e67dee84c8","sources":[{"source":"kautian","id":"7572"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"37cee26aebaef690","hanji":"捽仔","tl":"sut-á","headword":"492e5975d30a42d0","sources":[{"source":"kautian","id":"7327"}],"accents":[],"tags":["工具"],"main":true}

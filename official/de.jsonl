@@ -120,7 +120,7 @@
 {"key":"dec03a516f1fee96","hanji":"鼻","tl":"phī","headword":"f7ac3e6b270772c4","sources":[{"source":"kautian","id":"10938"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔"],"tags":["人體","衫仔褲","肢體"]}
 {"key":"dec19e395f1fcb77","hanji":"存死","tl":"tshūn-sí","headword":"58982171b340a71c","sources":[{"source":"kautian","id":"2319"}],"accents":[],"tags":["態度"]}
 {"key":"dec2808738de8ff2","hanji":"鬼頭刀","tl":"kuí-thâu-to","headword":"c5ca009b35fb16a5","sources":[{"source":"kautian","id":"14255"}],"accents":[],"tags":[],"main":true}
-{"key":"dec32625f3dc034f","hanji":"魚","tl":"hî","headword":"23ac72c81d819717","sources":[{"source":"kautian","id":"8084"},{"source":"stti","id":"104305-1"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["食物","魚類"],"main":true}
+{"key":"dec32625f3dc034f","hanji":"魚","tl":"hî","headword":"23ac72c81d819717","sources":[{"source":"kautian","id":"8084"},{"source":"stti","id":"104305-1"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["食物","魚類","姓名"],"main":true}
 {"key":"dec3c76893e7eab6","hanji":"春分","tl":"tshun-hun","headword":"e0bcb04aad403f4f","sources":[{"source":"kautian","id":"20343"},{"source":"stti","id":"101200-1"}],"accents":[],"tags":["節氣"],"main":true}
 {"key":"dec6c5066a30e809","hanji":"頷頸珠","tl":"ām-kún-tsu","headword":"bad93a0e34302111","sources":[{"source":"kautian","id":"14502"},{"source":"stti","id":"104325-1"}],"accents":[],"tags":["人體"],"main":true}
 {"key":"dec7ffc1ec6d9fe7","hanji":"姊妹","tl":"tsí-bē","headword":"5f0564b79b1ab728","sources":[{"source":"kautian","id":"3781"}],"accents":["臺北偏泉腔","馬公偏泉腔"],"tags":["稱呼","家庭","信徒"]}

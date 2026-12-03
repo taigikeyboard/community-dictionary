@@ -28,7 +28,7 @@
 {"key":"e2205bb3b63a59d0","hanji":"軟跤蝦","tl":"nńg-kha-hê","headword":"5bb57bd37e46452c","sources":[{"source":"kautian","id":"7977"}],"accents":[],"tags":["才調"],"main":true}
 {"key":"e221d5f1c7d495db","hanji":"療","tl":"liâu","headword":"17bf44ab8c93fd7a","sources":[{"source":"kautian","id":"17102"}],"accents":[],"tags":[],"main":true}
 {"key":"e221fe4e5d05090b","hanji":"神祕","tl":"sîn-pì","headword":"377911a59d700796","sources":[{"source":"kautian","id":"23227"}],"accents":[],"tags":["程度"],"main":true}
-{"key":"e2237c8a453c0790","hanji":"公賣局","tl":"Kong-bē-kio̍k","headword":"6e41b95d0b898fb6","sources":[{"source":"kautian","id":"23052"}],"accents":[],"tags":["建築"],"main":true}
+{"key":"e2237c8a453c0790","hanji":"公賣局","tl":"Kong-bē-kio̍k","headword":"6e41b95d0b898fb6","sources":[{"source":"kautian","id":"23052"}],"accents":[],"tags":["建築","機關"],"main":true}
 {"key":"e225dbea39078759","hanji":"慈","tl":"tsû","headword":"3e29df04e4eaf44d","sources":[{"source":"kautian","id":"16253"}],"accents":[],"tags":[],"main":true}
 {"key":"e2289f4c158dee68","hanji":"過氣","tl":"kè-khuì","headword":"e8b232dcdb471a61","sources":[{"source":"kautian","id":"10202"}],"accents":[],"tags":["人生"]}
 {"key":"e229b3e28b6dd641","hanji":"緞","tl":"tuān","headword":"f316431aac7f201b","sources":[{"source":"kautian","id":"16791"}],"accents":[],"tags":[],"main":true}
@@ -53,7 +53,7 @@
 {"key":"e24089d39f30b5c5","hanji":"馬耳東風","tl":"má-ní-tong-hong","headword":"6d992064e2decd37","sources":[{"source":"kautian","id":"19872"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"e240b8e922569c16","hanji":"架","tl":"kà","headword":"c48bca6758550b8c","sources":[{"source":"kautian","id":"15273"}],"accents":[],"tags":[],"main":true}
 {"key":"e2426896f5070239","hanji":"栽喙齒","tl":"tsai-tshuì-khí","headword":"e33a1f6964501e17","sources":[{"source":"kungge","id":"F5030"}],"accents":[],"tags":[]}
-{"key":"e2434d31c2bef0e4","hanji":"右","tl":"iū","headword":"e9019cdca6be2fa1","sources":[{"source":"kautian","id":"14697"}],"accents":[],"tags":[],"main":true}
+{"key":"e2434d31c2bef0e4","hanji":"右","tl":"iū","headword":"e9019cdca6be2fa1","sources":[{"source":"kautian","id":"14697"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"e244fead4c782fd7","hanji":"定闊","tl":"tīng-khuah","headword":"e7d527d4add0eccd","sources":[{"source":"kungge","id":"B4013"}],"accents":[],"tags":[]}
 {"key":"e24b7393c633493b","hanji":"久","tl":"kú","headword":"a2a13760b803a6ca","sources":[{"source":"kautian","id":"173"}],"accents":[],"tags":["時間","程度"],"main":true}
 {"key":"e24c00ce2b526ca4","hanji":"遺蹟","tl":"uî-tsik","headword":"c526597dc959b7d1","sources":[{"source":"kautian","id":"24947"}],"accents":[],"tags":["建築"],"main":true}
@@ -98,7 +98,7 @@
 {"key":"e27a9a60854fabfb","hanji":"目版","tl":"ba̍k-pán","headword":"8f5d16899f65d6d8","sources":[{"source":"stti","id":"103002-1"}],"accents":[],"tags":[]}
 {"key":"e27acb288bb4dc4f","hanji":"薑","tl":"kionn","headword":"44cfc965a216c206","sources":[{"source":"kautian","id":"12346"}],"accents":["臺南混合腔"],"tags":["醫療","食物","作物"]}
 {"key":"e28263f8ea12d615","hanji":"佬","tl":"láu","headword":"f43a8e946e786392","sources":[{"source":"kautian","id":"3523"}],"accents":[],"tags":["做人"],"main":true}
-{"key":"e282c765c456a093","hanji":"崔","tl":"tshui","headword":"3a6451e25f696782","sources":[{"source":"kautian","id":"15704"}],"accents":[],"tags":[],"main":true}
+{"key":"e282c765c456a093","hanji":"崔","tl":"tshui","headword":"3a6451e25f696782","sources":[{"source":"kautian","id":"15704"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"e28312f29dd0ea37","hanji":"等物僫到，等人快老。","tl":"Tán mi̍h oh kàu, tán lâng khuài lāu.","headword":"32aa7df75b5dee5a","sources":[{"source":"kautian","id":"27148"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"e28355fd754ebad4","hanji":"講師","tl":"káng-su","headword":"a8058ddf318967d4","sources":[{"source":"kautian","id":"12386"}],"accents":[],"tags":[],"main":true}
 {"key":"e285076eb230092b","hanji":"租厝","tl":"tsoo-tshù","headword":"9205fc75178a6e49","sources":[{"source":"kautian","id":"6445"}],"accents":["金門偏泉腔","馬公偏泉腔","臺中偏漳腔"],"tags":["稅厝"],"main":true}

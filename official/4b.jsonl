@@ -45,7 +45,7 @@
 {"key":"4b525d89ac9047a1","hanji":"閃光燈","tl":"siám-kong-ting","headword":"41ca404847e812a2","sources":[{"source":"kautian","id":"24550"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"4b54f7218d90053d","hanji":"狗","tl":"káu","headword":"7e29df98f1824655","sources":[{"source":"kautian","id":"4329"}],"accents":[],"tags":["獸"],"main":true}
 {"key":"4b574221e535b649","hanji":"蜈蜞","tl":"ngôo-khî","headword":"8e3afec30780dfb3","sources":[{"source":"kautian","id":"10043"}],"accents":["臺南混合腔","金門偏泉腔"],"tags":["動物"],"main":true}
-{"key":"4b585d7336a2f5c8","hanji":"立院","tl":"li̍p-īnn","headword":"4d4810a89625b5c6","sources":[{"source":"kautian","id":"23122"}],"accents":[],"tags":["政治"],"main":true}
+{"key":"4b585d7336a2f5c8","hanji":"立院","tl":"li̍p-īnn","headword":"4d4810a89625b5c6","sources":[{"source":"kautian","id":"23122"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"4b5e2f7e69732bac","hanji":"烏鯧","tl":"oo-tshiunn","headword":"e542914fd5102b29","sources":[{"source":"kautian","id":"6328"}],"accents":[],"tags":["食物","魚類"],"main":true}
 {"key":"4b5e7a7f3ce0336b","hanji":"白糊固定","tl":"pe̍h-kôo kòo-tīng","headword":"873490418f7192bc","sources":[{"source":"kungge","id":"F4007"}],"accents":[],"tags":[]}
 {"key":"4b5f4c359003721c","hanji":"同仁","tl":"tông-lîn","headword":"4582a87d23be8e00","sources":[{"source":"kautian","id":"23368"}],"accents":[],"tags":[]}
@@ -111,7 +111,7 @@
 {"key":"4bb9d8322ab2c15e","hanji":"認領","tl":"līn-niá","headword":"02c2012026f2744a","sources":[{"source":"kautian","id":"26623"}],"accents":[],"tags":[]}
 {"key":"4bbbddc94fa66e09","hanji":"客話","tl":"Kheh-uē","headword":"1519c99f7fc1a7fb","sources":[{"source":"kautian","id":"4888"}],"accents":[],"tags":["語言"],"main":true}
 {"key":"4bbf59b1a68d7125","hanji":"終身","tl":"tsiong-sin","headword":"a36fead95f95b7f3","sources":[{"source":"kautian","id":"7743"}],"accents":[],"tags":["人生"],"main":true}
-{"key":"4bc06b89fb7789b9","hanji":"莊","tl":"tsng","headword":"d1c802f056f86d3d","sources":[{"source":"kautian","id":"7785"}],"accents":[],"tags":["厝邊","稱呼"],"main":true}
+{"key":"4bc06b89fb7789b9","hanji":"莊","tl":"tsng","headword":"d1c802f056f86d3d","sources":[{"source":"kautian","id":"7785"}],"accents":[],"tags":["厝邊","稱呼","姓名"],"main":true}
 {"key":"4bc2df6cbf5bd740","hanji":"舂龜仔","tl":"tsing-ku-á","headword":"0aabbbf703a58e0e","sources":[{"source":"kungge","id":"G4002"}],"accents":[],"tags":[]}
 {"key":"4bc310ad34521d9d","hanji":"oo-jí-sáng","tl":"oo-jí-sáng","headword":"b2ca05314baaa95f","sources":[{"source":"kautian","id":"20473"}],"accents":[],"tags":["外來語"],"main":true}
 {"key":"4bc38caf67b064f1","hanji":"刻板印象","tl":"khik-pán ìn-siōng","headword":"e42798dee115ddf1","sources":[{"source":"stti","id":"103550-1"}],"accents":[],"tags":[]}

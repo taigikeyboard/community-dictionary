@@ -21,7 +21,7 @@
 {"key":"751b2ff9d5148ed9","hanji":"交貨","tl":"kau-huè","headword":"9d4b42df7b9a37e4","sources":[{"source":"kautian","id":"26095"}],"accents":[],"tags":[],"main":true}
 {"key":"751be1eec8203990","hanji":"麵頭","tl":"mī-thâu","headword":"9df383283ac3bcb1","sources":[{"source":"kautian","id":"13078"}],"accents":["金門偏泉腔"],"tags":["風俗"],"main":true}
 {"key":"751d4f38bea83b80","hanji":"硬","tl":"ngī","headword":"0b28865149fca069","sources":[{"source":"kautian","id":"8769"}],"accents":["三峽偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["程度","形狀"]}
-{"key":"75202ecc444a2bc8","hanji":"沈","tl":"sím","headword":"735f291d22d5ba0d","sources":[{"source":"kautian","id":"14888"}],"accents":[],"tags":[],"main":true}
+{"key":"75202ecc444a2bc8","hanji":"沈","tl":"sím","headword":"735f291d22d5ba0d","sources":[{"source":"kautian","id":"14888"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"75261701258b9551","hanji":"測量","tl":"tshik-liōng","headword":"36eef70b73af2367","sources":[{"source":"kautian","id":"8554"},{"source":"stti","id":"101810-1"}],"accents":[],"tags":["動作"]}
 {"key":"75262876916b7c04","hanji":"各人","tl":"kok-lâng","headword":"4774e7b1ded962ad","sources":[{"source":"kautian","id":"2129"}],"accents":[],"tags":["代名詞"],"main":true}
 {"key":"752948e3d64eae8c","hanji":"舞步","tl":"bú-pōo","headword":"b2598b885a483fb9","sources":[{"source":"kautian","id":"25874"}],"accents":[],"tags":["娛樂"],"main":true}

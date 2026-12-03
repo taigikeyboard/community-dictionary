@@ -25,7 +25,7 @@
 {"key":"3a2119ee60134f7f","hanji":"秋冬","tl":"tshiu-tang","headword":"c721839461589cc2","sources":[{"source":"kautian","id":"23148"}],"accents":[],"tags":["時間"],"main":true}
 {"key":"3a21fcdbfa41984a","hanji":"望冬搐仔","tl":"bāng-tang-tiuh-á","headword":"c386faeab215b047","sources":[{"source":"kautian","id":"27488"}],"accents":[],"tags":[],"main":true}
 {"key":"3a252f37446cb477","hanji":"婿","tl":"sè","headword":"89aab9bc23410c0f","sources":[{"source":"kautian","id":"15965"}],"accents":[],"tags":[],"main":true}
-{"key":"3a27c5b6ee4ec2c5","hanji":"陽","tl":"iûnn","headword":"972315bffaa2e653","sources":[{"source":"kautian","id":"16203"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":[],"main":true}
+{"key":"3a27c5b6ee4ec2c5","hanji":"陽","tl":"iûnn","headword":"972315bffaa2e653","sources":[{"source":"kautian","id":"16203"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["姓名"],"main":true}
 {"key":"3a28ca82404d75a5","hanji":"夜行性","tl":"iā-hîng-sìng","headword":"2003998e90902edb","sources":[{"source":"stti","id":"103563-1"}],"accents":[],"tags":[]}
 {"key":"3a2a03cf7fe6b418","hanji":"𩚨","tl":"khiū","headword":"543ad822d3e21804","sources":[{"source":"kautian","id":"13551"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"3a2a9025587174e6","hanji":"日月潭","tl":"Li̍t-gua̍t-thâm","headword":"0f35432a28f60683","sources":[{"source":"kautian","id":"24425"}],"accents":[],"tags":["地理"]}
@@ -93,7 +93,7 @@
 {"key":"3a9043af783a8ca9","hanji":"蠕","tl":"lùn","headword":"50026bd543027159","sources":[{"source":"kautian","id":"17408"}],"accents":[],"tags":[],"main":true}
 {"key":"3a9246afbc7777f8","hanji":"毬","tl":"kiû","headword":"fe326207c80c7c45","sources":[{"source":"kautian","id":"15778"}],"accents":[],"tags":[],"main":true}
 {"key":"3a95958e9e6e7d6f","hanji":"拜請","tl":"pài-tshiánn","headword":"a7be2a19b6d03af3","sources":[{"source":"kautian","id":"13685"}],"accents":[],"tags":[],"main":true}
-{"key":"3a95b6fb6bf2aba7","hanji":"皮","tl":"phê","headword":"f813184a207a5cde","sources":[{"source":"kautian","id":"1853"}],"accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["人體","動物","態度"]}
+{"key":"3a95b6fb6bf2aba7","hanji":"皮","tl":"phê","headword":"f813184a207a5cde","sources":[{"source":"kautian","id":"1853"}],"accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["人體","動物","姓名","態度"]}
 {"key":"3a96fe98b4a24c48","hanji":"股份","tl":"kóo-hūn","headword":"cf3b771f638282cd","sources":[{"source":"kautian","id":"25132"}],"accents":[],"tags":["財產"],"main":true}
 {"key":"3a97b104f3559793","hanji":"開賽","tl":"khai-sài","headword":"e76baf6fb83161e9","sources":[{"source":"kautian","id":"30183"}],"accents":[],"tags":["運動"],"main":true}
 {"key":"3a9e9aba668d1b4d","hanji":"追趕","tl":"tui-kuánn","headword":"2b249a4c74d0d84a","sources":[{"source":"kautian","id":"25721"}],"accents":[],"tags":["勞動"],"main":true}
@@ -111,7 +111,7 @@
 {"key":"3ab4de9e909dcd74","hanji":"變工藝","tl":"pìnn-kang-gē","headword":"8d8987269466a81d","sources":[{"source":"kautian","id":"14551"}],"accents":[],"tags":["娛樂","動作"],"main":true}
 {"key":"3ab5c819ccc220ca","hanji":"圓鑿仔","tl":"înn-tsha̍k-á","headword":"170ed318a5779de7","sources":[{"source":"kungge","id":"O2014"}],"accents":[],"tags":["工具"]}
 {"key":"3ab64b19d544c19f","hanji":"臺商","tl":"Tâi-siong","headword":"850ca39b2219a80e","sources":[{"source":"kautian","id":"22504"}],"accents":[],"tags":["團體"],"main":true}
-{"key":"3ab6896926042bdb","hanji":"金","tl":"kim","headword":"d864f83c815c6c7b","sources":[{"source":"kautian","id":"4490"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔"],"tags":["珠寶","礦物","財產","風俗"],"main":true}
+{"key":"3ab6896926042bdb","hanji":"金","tl":"kim","headword":"d864f83c815c6c7b","sources":[{"source":"kautian","id":"4490"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔"],"tags":["珠寶","礦物","姓名","財產","風俗"],"main":true}
 {"key":"3ab8219ec1f4ce7d","hanji":"有賰","tl":"ū-tshun","headword":"4d3dd538247d2fae","sources":[{"source":"kautian","id":"14012"}],"accents":[],"tags":[],"main":true}
 {"key":"3abb6bb2aa6ce3e7","hanji":"群島","tl":"kûn-tó","headword":"76bfbe48bb154d00","sources":[{"source":"kautian","id":"24603"}],"accents":[],"tags":["地理"],"main":true}
 {"key":"3abb962dd37c49f9","hanji":"伴手","tl":"phuānn-tshiú","headword":"4b8a9c8d2c4534fe","sources":[{"source":"kautian","id":"2880"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","馬公偏泉腔","新竹偏泉腔"],"tags":["交陪","風俗","做人"],"main":true}

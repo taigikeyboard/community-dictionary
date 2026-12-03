@@ -43,7 +43,7 @@
 {"key":"5856786d9f444720","hanji":"倍式","tl":"puē-sik","headword":"6332250a263ea7d7","sources":[{"source":"stti","id":"103893-1"}],"accents":[],"tags":[]}
 {"key":"585695f99754843d","hanji":"珊瑚礁島","tl":"suan-ôo-ta tó","headword":"ffe1e77f396c7f0f","sources":[{"source":"stti","id":"101222-1"}],"accents":[],"tags":[]}
 {"key":"5856b124220a2516","hanji":"碣仔","tl":"khat-á","headword":"9ddf73c99b68e5f2","sources":[{"source":"kautian","id":"19748"}],"accents":[],"tags":[]}
-{"key":"5856d616bc11b3be","hanji":"岳","tl":"ga̍k","headword":"99afed00ecdcca79","sources":[{"source":"kautian","id":"15010"}],"accents":[],"tags":[],"main":true}
+{"key":"5856d616bc11b3be","hanji":"岳","tl":"ga̍k","headword":"99afed00ecdcca79","sources":[{"source":"kautian","id":"15010"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"585745626f5b821e","hanji":"破病","tl":"phuà-pīnn","headword":"3b61b099f05f5ef0","sources":[{"source":"kautian","id":"6401"}],"accents":["三峽偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["病症"]}
 {"key":"585be5457863a4fb","hanji":"貓毛","tl":"niau-mn̂g","headword":"62271e8dcb1a7209","sources":[{"source":"kautian","id":"28185"}],"accents":[],"tags":["個性"],"main":true}
 {"key":"585cc45080aa298c","hanji":"家和萬事興，家亂萬世窮。","tl":"Ka hô bān-sū hing, ka luān bān-sè kîng.","headword":"8d76f2f2c384659d","sources":[{"source":"kautian","id":"27084"}],"accents":[],"tags":["俗諺"],"main":true}
@@ -125,7 +125,7 @@
 {"key":"58e2bdac3bcc1d20","hanji":"人參","tl":"lîn-serm","headword":"eff7004f2e932d85","sources":[{"source":"kautian","id":"134"}],"accents":["鹿港偏泉腔"],"tags":["醫療","作物"]}
 {"key":"58e51439a42b4359","hanji":"照原","tl":"tsiàu-guân","headword":"65238dcd4736089c","sources":[{"source":"kautian","id":"28271"}],"accents":[],"tags":["副詞"],"main":true}
 {"key":"58e635ae96c4989d","hanji":"酒瓶","tl":"tsiú-pân","headword":"aa44889403367b87","sources":[{"source":"kautian","id":"6858"}],"accents":[],"tags":["碗箸"],"main":true}
-{"key":"58e6eef3b0763815","hanji":"刁","tl":"tiau","headword":"6e2f49a1b564b4f8","sources":[{"source":"kautian","id":"51"}],"accents":[],"tags":["心境","做人"],"main":true}
+{"key":"58e6eef3b0763815","hanji":"刁","tl":"tiau","headword":"6e2f49a1b564b4f8","sources":[{"source":"kautian","id":"51"}],"accents":[],"tags":["姓名","心境","做人"],"main":true}
 {"key":"58e7d032520276e4","hanji":"強勢","tl":"kiông-sè","headword":"9a05ad7919855650","sources":[{"source":"kautian","id":"23083"}],"accents":[],"tags":["個性","態度"],"main":true}
 {"key":"58ea21a557e18a74","hanji":"雞母","tl":"kere-bú","headword":"07e645b8860c38ca","sources":[{"source":"kautian","id":"12670"}],"accents":["三峽偏泉腔"],"tags":["鳥類"]}
 {"key":"58edb3999ea7340f","hanji":"六月天","tl":"la̍k-ge̍h-thinn","headword":"d1092cd7bdd39925","sources":[{"source":"kautian","id":"622"}],"accents":[],"tags":["時間"]}

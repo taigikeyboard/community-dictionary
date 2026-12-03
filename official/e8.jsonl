@@ -37,7 +37,7 @@
 {"key":"e83481bec0dbbe52","hanji":"守空房","tl":"tsiú khang-pâng","headword":"a892e38ff2048458","sources":[{"source":"kautian","id":"2340"}],"accents":[],"tags":[],"main":true}
 {"key":"e834830c69af35ab","hanji":"杙仔","tl":"khi̍t-á","headword":"26b58fed0a05c820","sources":[{"source":"kautian","id":"3229"}],"accents":[],"tags":["建築","農業","漁業"],"main":true}
 {"key":"e83548d114773cf9","hanji":"充足","tl":"tshiong-tsiok","headword":"ddad238cf72effef","sources":[{"source":"kautian","id":"1329"}],"accents":[],"tags":["狀態"],"main":true}
-{"key":"e838055dd7a81c00","hanji":"外交部","tl":"Guā-kau-pōo","headword":"8ca32bf270ee4ad5","sources":[{"source":"kautian","id":"30246"}],"accents":[],"tags":["交陪","團體","外交"],"main":true}
+{"key":"e838055dd7a81c00","hanji":"外交部","tl":"Guā-kau-pōo","headword":"8ca32bf270ee4ad5","sources":[{"source":"kautian","id":"30246"}],"accents":[],"tags":["交陪","機關","外交"],"main":true}
 {"key":"e838ed478fb34a0b","hanji":"曾","tl":"tsîng","headword":"639305ce17c460fc","sources":[{"source":"kautian","id":"16029"}],"accents":[],"tags":[],"main":true}
 {"key":"e83e469e9be09836","hanji":"試飛","tl":"tshì-pe","headword":"9cccde63598acaa1","sources":[{"source":"kautian","id":"25296"}],"accents":[],"tags":["運輸"]}
 {"key":"e840096a5012c15c","hanji":"滿滿","tl":"muá-muá","headword":"fda34640abbae9ed","sources":[{"source":"kautian","id":"10595"}],"accents":[],"tags":["程度"]}
@@ -69,7 +69,7 @@
 {"key":"e869773d81b24b65","hanji":"崩盤","tl":"pang-puânn","headword":"0ba9263e7dfa1fae","sources":[{"source":"kautian","id":"25740"}],"accents":[],"tags":["財務"],"main":true}
 {"key":"e86ae3f6b345e8b1","hanji":"如此如此","tl":"lî-tshú-lî-tshú","headword":"8c2135ed60adf808","sources":[{"source":"kautian","id":"2320"}],"accents":[],"tags":["程度"]}
 {"key":"e86be33c84ad7621","hanji":"究勘","tl":"kiù-khàm","headword":"9cb18a2a2add42ef","sources":[{"source":"kautian","id":"20232"}],"accents":[],"tags":[],"main":true}
-{"key":"e86dda30da5ffba5","hanji":"丘","tl":"khu","headword":"e70bbf2c0e07d048","sources":[{"source":"kautian","id":"14672"}],"accents":[],"tags":[],"main":true}
+{"key":"e86dda30da5ffba5","hanji":"丘","tl":"khu","headword":"e70bbf2c0e07d048","sources":[{"source":"kautian","id":"14672"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"e86e1433a18b8d50","hanji":"樂壇","tl":"ga̍k-tuânn","headword":"1daa8bb316fb894c","sources":[{"source":"kautian","id":"24926"}],"accents":[],"tags":["戲劇"],"main":true}
 {"key":"e86e1a082a503cf1","hanji":"款製","tl":"khuán-tsè","headword":"75f42fae917f5148","sources":[{"source":"kautian","id":"28225"}],"accents":[],"tags":[],"main":true}
 {"key":"e8700a9bacc1832f","hanji":"大溪","tl":"Tāi-khe","headword":"c2e4e064f51703d6","sources":[{"source":"kautian","id":"20764"}],"accents":[],"tags":["車站","地號名"],"main":true}

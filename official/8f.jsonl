@@ -1,6 +1,6 @@
 {"key":"8f038fc34a0b674b","hanji":"合掌","tl":"ha̍p tsióng","headword":"7478aa711f712969","sources":[{"source":"kautian","id":"2223"}],"accents":[],"tags":["風俗"],"main":true}
 {"key":"8f05aa1a1976ae98","hanji":"母親節","tl":"Bió-tshin-tseh","headword":"0b1eeb6508830758","sources":[{"source":"stti","id":"100537-1"}],"accents":[],"tags":[]}
-{"key":"8f06889aa3380967","hanji":"鄭","tl":"tēnn","headword":"1429dfdf2b05ffdc","sources":[{"source":"kautian","id":"16853"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":[],"main":true}
+{"key":"8f06889aa3380967","hanji":"鄭","tl":"tēnn","headword":"1429dfdf2b05ffdc","sources":[{"source":"kautian","id":"16853"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["姓名"],"main":true}
 {"key":"8f06edceaa462530","hanji":"鹹粿","tl":"kiâm-ké","headword":"46e5d0e3f8244681","sources":[{"source":"kautian","id":"13072"}],"accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["食物"]}
 {"key":"8f08123afbe7eed5","hanji":"尾帖藥","tl":"bé-thiap-io̍h","headword":"7ba1a6f519a09303","sources":[{"source":"kautian","id":"19950"}],"accents":[],"tags":[]}
 {"key":"8f0887b0ae7e9da6","hanji":"超","tl":"thiau","headword":"2ebc12ea453835ad","sources":[{"source":"kautian","id":"16182"}],"accents":[],"tags":[],"main":true}
@@ -27,7 +27,7 @@
 {"key":"8f2765e7b5be392e","hanji":"長褲","tl":"tn̂g-khòo","headword":"cad288ec611e76ac","sources":[{"source":"kautian","id":"25638"}],"accents":[],"tags":["衫仔褲"],"main":true}
 {"key":"8f295e87610981c7","hanji":"雞酒","tl":"kue-tsiú","headword":"8700aeb2df550150","sources":[{"source":"kautian","id":"12700"}],"accents":[],"tags":["食物"]}
 {"key":"8f35d9ba023b9556","hanji":"蟮蟲仔","tl":"siān-tâng-á","headword":"1ba68df8d2e38722","sources":[{"source":"kautian","id":"12611"}],"accents":[],"tags":["動物"]}
-{"key":"8f37491c8cdef370","hanji":"韓","tl":"hân","headword":"d5b0f8922b8b338c","sources":[{"source":"kautian","id":"17679"}],"accents":[],"tags":[],"main":true}
+{"key":"8f37491c8cdef370","hanji":"韓","tl":"hân","headword":"d5b0f8922b8b338c","sources":[{"source":"kautian","id":"17679"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"8f3875105f8d201d","hanji":"探墓厝","tl":"thàm-bōo-tshù","headword":"eabf6855914f3fc0","sources":[{"source":"kautian","id":"7400"}],"accents":[],"tags":["風俗"]}
 {"key":"8f3a94e7177db87d","hanji":"金錢雲","tl":"kim-tsînn-hûn","headword":"95fc621b0b06a13a","sources":[{"source":"kungge","id":"F5046"}],"accents":[],"tags":[]}
 {"key":"8f3ac40ebd941d63","hanji":"新娘桌","tl":"sin-niû-toh","headword":"5fd30ac7167f6af8","sources":[{"source":"kautian","id":"28558"}],"accents":[],"tags":["風俗"],"main":true}
@@ -56,7 +56,7 @@
 {"key":"8f614db76649ff75","hanji":"十字路","tl":"si̍p-lī-lōo","headword":"9027cc2ec5774db3","sources":[{"source":"kautian","id":"95"}],"accents":[],"tags":["道路"]}
 {"key":"8f6172144c1946c0","hanji":"胡蠅屎痣","tl":"hôo-sîn-sái-kì","headword":"47db54c08f37f457","sources":[{"source":"kautian","id":"5442"}],"accents":[],"tags":["人體"],"main":true}
 {"key":"8f618e2bdf9ab0be","hanji":"魬魚","tl":"puánn-hî","headword":"35236cff5eac0f8c","sources":[{"source":"kautian","id":"11583"}],"accents":[],"tags":["食物","魚類"],"main":true}
-{"key":"8f625667c986b4f4","hanji":"許","tl":"khóo","headword":"3b388b7d189b297c","sources":[{"source":"kautian","id":"15883"}],"accents":[],"tags":[],"main":true}
+{"key":"8f625667c986b4f4","hanji":"許","tl":"khóo","headword":"3b388b7d189b297c","sources":[{"source":"kautian","id":"15883"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"8f62cb54df3296fe","hanji":"生猴","tl":"tshenn-kâu","headword":"287af9ad26185f68","sources":[{"source":"kautian","id":"18124"}],"accents":[],"tags":["身世","個性"],"main":true}
 {"key":"8f6336b459fcdf9b","hanji":"紙牌","tl":"tsuá-pâi","headword":"a84d5e0b1438bfcd","sources":[{"source":"kautian","id":"6519"},{"source":"stti","id":"103994-1"}],"accents":[],"tags":["娛樂"],"main":true}
 {"key":"8f64cecc8d781cf8","hanji":"白帖仔","tl":"pe̍h-thiap-á","headword":"8f4046415a3c3bc4","sources":[{"source":"kautian","id":"1905"}],"accents":[],"tags":["風俗"],"main":true}

@@ -50,7 +50,7 @@
 {"key":"a848ecc64a1a7116","hanji":"流傳","tl":"liû-thuân","headword":"34c5e1defc845e71","sources":[{"source":"kautian","id":"25154"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"a848f12055a6f0cd","hanji":"開眼界","tl":"khai-gán-kài","headword":"c714fdbeab5125a1","sources":[{"source":"kautian","id":"30181"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"a8494b58fbed4786","hanji":"厚水期","tl":"kāu-tsuí-kî","headword":"567af7657525922f","sources":[{"source":"stti","id":"102571-1"}],"accents":[],"tags":[]}
-{"key":"a84970dec83a16e4","hanji":"謝","tl":"siā","headword":"879e2e78f743cf7c","sources":[{"source":"kautian","id":"12370"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":[],"otherAccents":[{"source":"kautian","id":"17179","accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"]}],"main":true}
+{"key":"a84970dec83a16e4","hanji":"謝","tl":"siā","headword":"879e2e78f743cf7c","sources":[{"source":"kautian","id":"12370"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["姓名"],"otherAccents":[{"source":"kautian","id":"17179","accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"]}],"main":true}
 {"key":"a84bb9cf5732938d","hanji":"絨","tl":"liông","headword":"00dbcd7271bcd326","sources":[{"source":"kautian","id":"8833"}],"accents":[],"tags":["衫仔褲","針黹","動物"]}
 {"key":"a84c62e961fcafbb","hanji":"叨","tl":"lor","headword":"4fb9695b026a20d3","sources":[{"source":"kautian","id":"1398"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["動物","動作"]}
 {"key":"a84c9c1540c2c447","hanji":"草霸王","tl":"tsháu-pà-ông","headword":"a0c576953766beab","sources":[{"source":"kautian","id":"6626"}],"accents":[],"tags":["花草"],"main":true}
@@ -60,10 +60,10 @@
 {"key":"a852ad4a9ca999ae","hanji":"花車","tl":"hue-tshia","headword":"9692234ef0de4d30","sources":[{"source":"kautian","id":"24774"}],"accents":[],"tags":["車站"],"main":true}
 {"key":"a85349986cb969cb","hanji":"人性","tl":"jîn-sìng","headword":"5a71fa7bb5131014","sources":[{"source":"kautian","id":"23112"}],"accents":[],"tags":["個性"],"main":true}
 {"key":"a85486c805408b05","hanji":"容器","tl":"iông-khì","headword":"7ef5beab896b0e8d","sources":[{"source":"stti","id":"101361-1"}],"accents":[],"tags":[]}
-{"key":"a854d12fe6e093b6","hanji":"饒","tl":"liâu","headword":"d283145fac53985c","sources":[{"source":"kautian","id":"13044"}],"accents":[],"tags":["心理"]}
+{"key":"a854d12fe6e093b6","hanji":"饒","tl":"liâu","headword":"d283145fac53985c","sources":[{"source":"kautian","id":"13044"}],"accents":[],"tags":["姓名","心理"]}
 {"key":"a856782b4057262b","hanji":"偌濟","tl":"guā-tsē","headword":"8dcd16326e6f81e9","sources":[{"source":"kautian","id":"6998"}],"accents":[],"tags":[],"main":true}
 {"key":"a8581b518580ed2d","hanji":"屐","tl":"kia̍h","headword":"4feea5162bdff32a","sources":[{"source":"kautian","id":"15453"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":[],"main":true}
-{"key":"a85950f9a813cf4b","hanji":"左","tl":"tsó","headword":"8c62cfea3e8b300c","sources":[{"source":"kautian","id":"14707"}],"accents":[],"tags":[],"main":true}
+{"key":"a85950f9a813cf4b","hanji":"左","tl":"tsó","headword":"8c62cfea3e8b300c","sources":[{"source":"kautian","id":"14707"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"a859f3188a44eb4d","hanji":"腳","tl":"kiok","headword":"8afadd1f0ccc8902","sources":[{"source":"kautian","id":"16371"}],"accents":[],"tags":[],"main":true}
 {"key":"a85ab1c7170191c0","hanji":"抗力臂","tl":"khòng-li̍k-pì","headword":"dd95a5da55f23006","sources":[{"source":"stti","id":"100861-1"}],"accents":[],"tags":[]}
 {"key":"a85dcf894ac76266","hanji":"脫離","tl":"thuat-lī","headword":"a1dc2df9ddb7d792","sources":[{"source":"kautian","id":"7808"},{"source":"stti","id":"104257-1"}],"accents":[],"tags":[],"main":true}

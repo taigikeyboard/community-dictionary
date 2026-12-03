@@ -78,7 +78,7 @@
 {"key":"05720dfad7458c28","hanji":"剺肚","tl":"le̍h tōo","headword":"27ebb74e7fd329b2","sources":[{"source":"kautian","id":"9314"}],"accents":[],"tags":["肢體"],"main":true}
 {"key":"0572e0f959768b8d","hanji":"血緣","tl":"hiat-iân","headword":"190117799bc24e1e","sources":[{"source":"kautian","id":"24226"}],"accents":[],"tags":["人生"],"main":true}
 {"key":"057326cffa967f00","hanji":"番麥","tl":"huan-bē","headword":"4ac795148b5d65e4","sources":[{"source":"kautian","id":"8738"}],"accents":["三峽偏泉腔","宜蘭偏漳腔"],"tags":["食物","作物"]}
-{"key":"057344fd88e21971","hanji":"仇","tl":"kiû","headword":"f467a313be575b12","sources":[{"source":"kautian","id":"14638"}],"accents":[],"tags":[],"main":true}
+{"key":"057344fd88e21971","hanji":"仇","tl":"kiû","headword":"f467a313be575b12","sources":[{"source":"kautian","id":"14638"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"057444bc7c2c4ee0","hanji":"煉","tl":"liān","headword":"a24f08111309775f","sources":[{"source":"kautian","id":"16300"}],"accents":[],"tags":[],"main":true}
 {"key":"05751ee7dc8d3bea","hanji":"反式脂肪","tl":"huán-sik tsi-hong","headword":"5f97ee208542bb18","sources":[{"source":"taigitv","id":"831"},{"source":"stti","id":"102980-1"}],"accents":[],"tags":["保健","食物"]}
 {"key":"05754c5cf4808870","hanji":"石油","tl":"tsio̍h-iû","headword":"37bb9f9e980e448b","sources":[{"source":"kautian","id":"1911"},{"source":"stti","id":"100589-1"}],"accents":[],"tags":["用具","礦物"],"main":true}

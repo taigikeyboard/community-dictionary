@@ -61,7 +61,7 @@
 {"key":"ca5a71747b1b55a2","hanji":"塗抓仔","tl":"thôo-jiàu-á","headword":"d41ed850c58c1518","sources":[{"source":"kungge","id":"C2027"}],"accents":[],"tags":["工具"]}
 {"key":"ca5aa85678dc6f88","hanji":"婊","tl":"piáu","headword":"ff8cd749d0575dfb","sources":[{"source":"kautian","id":"15692"}],"accents":[],"tags":[],"main":true}
 {"key":"ca5b6ac6d1dc59b0","hanji":"瀚","tl":"hān","headword":"973d8a6d060d7aa1","sources":[{"source":"kautian","id":"17306"}],"accents":[],"tags":[],"main":true}
-{"key":"ca5ebed264a58a41","hanji":"諸葛","tl":"Tsu-kat","headword":"44908aef40eb1c29","sources":[{"source":"kautian","id":"22050"}],"accents":[],"tags":[],"main":true}
+{"key":"ca5ebed264a58a41","hanji":"諸葛","tl":"Tsu-kat","headword":"44908aef40eb1c29","sources":[{"source":"kautian","id":"22050"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"ca6018c103f5e505","hanji":"左右對分","tl":"tsó-iū tuì-pun","headword":"d9c4680351c78fab","sources":[{"source":"stti","id":"100485-2"}],"accents":[],"tags":[]}
 {"key":"ca608d20a5455794","hanji":"病尾","tl":"pēnn-bué","headword":"589f79a4c18d6f63","sources":[{"source":"taigitv","id":"448"}],"accents":[],"tags":["病症","保健"]}
 {"key":"ca60c6bbd9d05c72","hanji":"胃病","tl":"uī-pēnn","headword":"f773d720c695499a","sources":[{"source":"kautian","id":"5406"}],"accents":[],"tags":["病症"],"main":true}
@@ -155,7 +155,7 @@
 {"key":"cad8a6a6428bfd6c","hanji":"標準化自責分率","tl":"piau-tsún-huà tsū-tsik-hun-lu̍t","headword":"86c157cf84eae90b","sources":[{"source":"taigitv","id":"2355"}],"accents":[],"tags":["野球","球類"]}
 {"key":"cad9c712f89700d6","hanji":"永安區","tl":"Íng-an-khu","headword":"a21cc532f0e936d0","sources":[{"source":"kautian","id":"21142"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"cada8bee824edadc","hanji":"頭坎","tl":"thâu-khám","headword":"305d7df6a1e11262","sources":[{"source":"kautian","id":"29930"}],"accents":[],"tags":["才調","程度"],"main":true}
-{"key":"cadaca92f3de01b6","hanji":"環保局","tl":"Huân-pó-kio̍k","headword":"5704620f099a56ad","sources":[{"source":"stti","id":"102513-1"}],"accents":[],"tags":[]}
+{"key":"cadaca92f3de01b6","hanji":"環保局","tl":"Huân-pó-kio̍k","headword":"5704620f099a56ad","sources":[{"source":"stti","id":"102513-1"}],"accents":[],"tags":["機關"]}
 {"key":"cadbc17ad9ab03fb","hanji":"農民曆","tl":"lông-bîn-li̍k","headword":"fcb6db30ed95be62","sources":[{"source":"kautian","id":"10172"},{"source":"stti","id":"102083-1"}],"accents":[],"tags":["用具","時間","農業","風俗"],"main":true}
 {"key":"cadc3e73f963bfb8","hanji":"夫妻","tl":"hu-tshe","headword":"29daaf0642b90663","sources":[{"source":"kautian","id":"960"}],"accents":[],"tags":["稱呼","婚姻"],"main":true}
 {"key":"cadd67be9500fca4","hanji":"入主","tl":"li̍p-tsú","headword":"4e010c1caa351c28","sources":[{"source":"kautian","id":"23354"}],"accents":[],"tags":["動作"]}

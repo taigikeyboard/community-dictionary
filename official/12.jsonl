@@ -148,7 +148,7 @@
 {"key":"12e525f5d45590da","hanji":"假借","tl":"ká-tsià","headword":"6459539b768e89b1","sources":[{"source":"stti","id":"101523-1"}],"accents":[],"tags":[]}
 {"key":"12e607cf984b8af0","hanji":"帶","tl":"tài","headword":"a362003ecaffbb4f","sources":[{"source":"kautian","id":"7177"}],"accents":[],"tags":[],"main":true}
 {"key":"12e9a770fd7084d3","hanji":"酒醉","tl":"tsiú-tsuì","headword":"8a0e66627107676d","sources":[{"source":"kautian","id":"6878"}],"accents":[],"tags":["飲食"],"main":true}
-{"key":"12ea09a259277354","hanji":"潘","tl":"phuann","headword":"61729749afbf1a1b","sources":[{"source":"kautian","id":"16749"}],"accents":[],"tags":[],"main":true}
+{"key":"12ea09a259277354","hanji":"潘","tl":"phuann","headword":"61729749afbf1a1b","sources":[{"source":"kautian","id":"16749"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"12eb33d081a199fc","hanji":"篋","tl":"kheh","headword":"1ed05a8c11f5d122","sources":[{"source":"kautian","id":"11273"}],"accents":[],"tags":["用具","碗箸"],"main":true}
 {"key":"12eb6f839f635e2a","hanji":"mî-im","tl":"mî-im","headword":"f477f4ae585f3d15","sources":[{"source":"taigitv","id":"1613"}],"accents":[],"tags":["網路"]}
 {"key":"12ee994ac715e380","hanji":"脫種","tl":"thuat-tsíng","headword":"7f428a8ceb73929c","sources":[{"source":"kautian","id":"7801"}],"accents":[],"tags":["動物","植物"],"main":true}

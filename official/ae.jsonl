@@ -4,7 +4,7 @@
 {"key":"ae070dc16c8ca4bc","hanji":"碼","tl":"má","headword":"a9d325765bd70f5e","sources":[{"source":"kautian","id":"16773"}],"accents":[],"tags":[],"main":true}
 {"key":"ae099c206cce01e7","hanji":"療程","tl":"liâu-thîng","headword":"caf48e73ab9c3251","sources":[{"source":"kautian","id":"23344"}],"accents":[],"tags":["醫療"]}
 {"key":"ae0a0dc1b68e8c46","hanji":"木","tl":"bo̍k","headword":"393e6aa49c3cc2a7","sources":[{"source":"kautian","id":"805"}],"accents":[],"tags":["礦物","花草","人生","風俗"],"main":true}
-{"key":"ae0a55d2838264e3","hanji":"王","tl":"ông","headword":"b6bfa1989d2091c9","sources":[{"source":"kautian","id":"1219"}],"accents":[],"tags":["稱呼","家庭","身世","國家","娛樂"],"main":true}
+{"key":"ae0a55d2838264e3","hanji":"王","tl":"ông","headword":"b6bfa1989d2091c9","sources":[{"source":"kautian","id":"1219"}],"accents":[],"tags":["稱呼","家庭","身世","姓名","國家","娛樂"],"main":true}
 {"key":"ae0acfa13f62bac2","hanji":"節稅","tl":"tsiat-sè","headword":"79cadb066eaca5a1","sources":[{"source":"kautian","id":"26553"}],"accents":[],"tags":["財務"]}
 {"key":"ae0c722b4b91a8d6","hanji":"紀念","tl":"kì-liām","headword":"87941da495777b71","sources":[{"source":"kautian","id":"22702"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"ae0d53a234cf8f1e","hanji":"猶未","tl":"á-bē","headword":"ea848afdd4174974","sources":[{"source":"kautian","id":"8596"}],"accents":[],"tags":["副詞"]}
@@ -58,7 +58,7 @@
 {"key":"ae4eab5a24903063","hanji":"糞堆","tl":"pùn-tui","headword":"284eb54d47e440ec","sources":[{"source":"kautian","id":"12266"}],"accents":[],"tags":["糞埽"],"main":true}
 {"key":"ae5077598af9c9d9","hanji":"鉸刀花","tl":"ka-to-hue","headword":"136750e1f5a576fb","sources":[{"source":"kungge","id":"P5005"}],"accents":[],"tags":[]}
 {"key":"ae51369cb106d299","hanji":"中游","tl":"tiong-iû","headword":"c89a94305bd01271","sources":[{"source":"stti","id":"100195-1"}],"accents":[],"tags":[]}
-{"key":"ae516838fcb2ec16","hanji":"魯","tl":"lóo","headword":"70105289c56399d7","sources":[{"source":"kautian","id":"11567"}],"accents":[],"tags":[],"main":true}
+{"key":"ae516838fcb2ec16","hanji":"魯","tl":"lóo","headword":"70105289c56399d7","sources":[{"source":"kautian","id":"11567"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"ae51c1b4e6bc0aa8","hanji":"南管","tl":"lâm-kuán","headword":"a273ef181ea6eabe","sources":[{"source":"kautian","id":"4747"},{"source":"stti","id":"103710-1"}],"accents":[],"tags":["戲劇"],"main":true}
 {"key":"ae53565c639a6895","hanji":"方面","tl":"hong-bīn","headword":"87d07e06f19e7a8d","sources":[{"source":"kautian","id":"1005"}],"accents":[],"tags":[],"main":true}
 {"key":"ae59835951c3e702","hanji":"伐木業","tl":"hua̍t-bo̍k-gia̍p","headword":"c0838ac66fc55cd7","sources":[{"source":"stti","id":"100614-1"}],"accents":[],"tags":[]}

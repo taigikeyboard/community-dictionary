@@ -30,7 +30,7 @@
 {"key":"172bf62af351c88c","hanji":"胎","tl":"the","headword":"1df844def68c3f52","sources":[{"source":"kautian","id":"5375"}],"accents":[],"tags":["人生","數詞"],"main":true}
 {"key":"172e7efe7d951320","hanji":"靠","tl":"khòr","headword":"91497747a71b1f84","sources":[{"source":"kautian","id":"11529"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["動作"]}
 {"key":"1731b0637502b607","hanji":"紫檀","tl":"tsí-tuânn","headword":"79837ec28a186eaa","sources":[{"source":"kautian","id":"8893"}],"accents":[],"tags":["花草"],"main":true}
-{"key":"173218ea231a2322","hanji":"長頓點","tl":"tn̂g-tùn-tiám","headword":"e6416fece0715422","sources":[{"source":"stti","id":"103672-1"}],"accents":[],"tags":[]}
+{"key":"173218ea231a2322","hanji":"長頓點","tl":"tn̂g-tùn-tiám","headword":"e6416fece0715422","sources":[{"source":"stti","id":"103672-1"}],"accents":[],"tags":["標點"]}
 {"key":"173b9644f1445b09","hanji":"編劇","tl":"pian-ki̍k","headword":"7e314f591eeb462b","sources":[{"source":"kautian","id":"25898"}],"accents":[],"tags":["戲劇"]}
 {"key":"17403da4104cfef1","hanji":"土雞仔","tl":"thóo-kue-á","headword":"26b092609a690474","sources":[{"source":"kautian","id":"549"}],"accents":[],"tags":["鳥類"]}
 {"key":"17406463a8079696","hanji":"飼奶","tl":"tshī-ni","headword":"84baa2ff22eac4aa","sources":[{"source":"kautian","id":"10302"}],"accents":[],"tags":["飲食","動物","人生"]}
@@ -66,7 +66,7 @@
 {"key":"1768f76f4712e466","hanji":"土生仔","tl":"thóo-senn-á","headword":"406434140f341d64","sources":[{"source":"kautian","id":"28161"}],"accents":[],"tags":[],"main":true}
 {"key":"176d9f1b48141403","hanji":"監獄","tl":"kann-ga̍k","headword":"08602a10bf3b51d1","sources":[{"source":"kautian","id":"10676"}],"accents":[],"tags":["建築","法律"],"main":true}
 {"key":"176df6460b9d3d58","hanji":"死者","tl":"sí-tsiá","headword":"11a76b4242a1f55f","sources":[{"source":"kautian","id":"24458"}],"accents":[],"tags":["人生"],"main":true}
-{"key":"176e063c52a56675","hanji":"逢","tl":"hông","headword":"0fbb2fd04bbf6214","sources":[{"source":"kautian","id":"15896"}],"accents":[],"tags":[],"main":true}
+{"key":"176e063c52a56675","hanji":"逢","tl":"hông","headword":"0fbb2fd04bbf6214","sources":[{"source":"kautian","id":"15896"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"1770344a479e9a3a","hanji":"蜘","tl":"ti","headword":"aeb9e3c50a2f483c","sources":[{"source":"kautian","id":"16614"}],"accents":[],"tags":[],"main":true}
 {"key":"177081dbb3229737","hanji":"拚俗","tl":"piànn-sio̍k","headword":"2baac599ded2be94","sources":[{"source":"kautian","id":"4044"}],"accents":[],"tags":["商業"],"main":true}
 {"key":"1770b85ec7851eb4","hanji":"包穩","tl":"pau-ún","headword":"5bac962538418aef","sources":[{"source":"kautian","id":"1626"}],"accents":[],"tags":["動作","副詞"],"main":true}
@@ -132,8 +132,8 @@
 {"key":"17c2c794881dd469","hanji":"邊界","tl":"pian-kài","headword":"27b9d1e4dd511d0f","sources":[{"source":"kautian","id":"25401"}],"accents":[],"tags":["方位"],"main":true}
 {"key":"17c58eb626345319","hanji":"膨尾鼠","tl":"phòng-bé-tshú","headword":"38ada838f675dbb0","sources":[{"source":"kautian","id":"19539"}],"accents":[],"tags":[]}
 {"key":"17c878369a6019e6","hanji":"力頭","tl":"la̍t-thâu","headword":"ed7f1936da3a3b3c","sources":[{"source":"kautian","id":"156"}],"accents":[],"tags":["才調"],"main":true}
-{"key":"17cad8cf5871ceb6","hanji":"法院","tl":"huat-īnn","headword":"6bccb402514900b7","sources":[{"source":"kautian","id":"22970"}],"accents":[],"tags":["建築","法律"],"main":true}
-{"key":"17cd0a1a0d6f1896","hanji":"康","tl":"khng","headword":"cadb308517c46b96","sources":[{"source":"kautian","id":"15717"}],"accents":[],"tags":[],"main":true}
+{"key":"17cad8cf5871ceb6","hanji":"法院","tl":"huat-īnn","headword":"6bccb402514900b7","sources":[{"source":"kautian","id":"22970"}],"accents":[],"tags":["建築","法律","機關"],"main":true}
+{"key":"17cd0a1a0d6f1896","hanji":"康","tl":"khng","headword":"cadb308517c46b96","sources":[{"source":"kautian","id":"15717"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"17cdba9b916a61f3","hanji":"獅頭山","tl":"Sai-thâu-suann","headword":"0ca19edf87a48ebd","sources":[{"source":"kautian","id":"20578"}],"accents":[],"tags":["山脈"],"main":true}
 {"key":"17cf78f653fca30b","hanji":"艱苦","tl":"kan-khóo","headword":"eac1905327bc7682","sources":[{"source":"kautian","id":"12312"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":[],"main":true}
 {"key":"17cf80b2db361a69","hanji":"浮粉","tl":"phû-hún","headword":"46626c9cc7a58630","sources":[{"source":"taigitv","id":"1409"}],"accents":[],"tags":["化妝"]}

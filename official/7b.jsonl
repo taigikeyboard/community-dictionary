@@ -64,7 +64,7 @@
 {"key":"7b7397baab69fb59","hanji":"長男","tl":"tióng-lâm","headword":"c010ad8dde1da56a","sources":[{"source":"kautian","id":"4544"}],"accents":[],"tags":["稱呼","家庭"],"main":true}
 {"key":"7b74d69299b9ae3f","hanji":"試驗","tl":"tshì-giām","headword":"767e82a40508a0cd","sources":[{"source":"kautian","id":"10050"}],"accents":[],"tags":["教育"],"main":true}
 {"key":"7b75e4a359d1f2f3","hanji":"塊根","tl":"khuài-kin","headword":"b26d721a3f8d1f09","sources":[{"source":"stti","id":"104531-1"}],"accents":[],"tags":[]}
-{"key":"7b78605fdc704218","hanji":"葛","tl":"kat","headword":"012b0870da268fe8","sources":[{"source":"kautian","id":"16381"}],"accents":[],"tags":[],"main":true}
+{"key":"7b78605fdc704218","hanji":"葛","tl":"kat","headword":"012b0870da268fe8","sources":[{"source":"kautian","id":"16381"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"7b7a21eb115708bc","hanji":"人數","tl":"lâng-sòo","headword":"c4ad0768064f8a10","sources":[{"source":"kautian","id":"22900"}],"accents":[],"tags":["數詞"]}
 {"key":"7b7b9afeafa53013","hanji":"做旬","tl":"tsuè-sûn","headword":"55eefcda7052b0b4","sources":[{"source":"kautian","id":"6953"}],"accents":[],"tags":["風俗"]}
 {"key":"7b7beba974cbc41d","hanji":"檢方","tl":"kiám-hong","headword":"e882c2ec9521e10b","sources":[{"source":"kautian","id":"22993"}],"accents":[],"tags":["法律"],"main":true}

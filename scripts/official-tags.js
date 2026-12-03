@@ -6,7 +6,7 @@ import { TAG_NAMES, withoutCoveredGroups } from '../site/tags.js';
 // 分類 map began as the one iTaigi's words were tagged with (the since-deleted
 // scripts/classify-itaigi.js, 86735cf7); 台語新詞辭庫's tags are mapped here by hand, titles of under
 // 20 words folded into a related child or left at the group.
-// Categories left out say nothing about meaning (泛稱, 相關用語, 生活狀況, 詈語, 百家姓 stroke counts, …),
+// Categories left out say nothing about meaning (泛稱, 相關用語, 生活狀況, 詈語, …),
 // or group words by topic, not meaning (台語新詞's countries hold 拜登 and 漢堡, 流行語 社畜, 生物 木棉花).
 
 const KAUTIAN_CATEGORY_TAGS = {
@@ -45,8 +45,9 @@ const KAUTIAN_CATEGORY_TAGS = {
 const isStationCategory = (category) => /捷運|輕軌|幹線|支線|南迴線|林業鐵路/.test(category);
 const isCountyCategory = (category) => /[縣市]$/.test(category);
 // the 附錄 俗諺 are indexed by the first character's strokes (首字一畫 … 首字其他筆畫, maintainer
-// 2026-12-02); the 百家姓 use bare stroke counts (二畫 …) and get no tag
+// 2026-12-02); the 百家姓 use bare stroke counts (二畫 … 其他筆畫) and are 姓名 (maintainer 2026-12-03)
 const isSayingCategory = (category) => category.startsWith('首字');
+const isSurnameCategory = (category) => /^([一二三四五六七八九十]+|其他筆)畫$/.test(category);
 
 const TAIGITV_GROUPS = {
   運動: [
@@ -85,7 +86,8 @@ const TAIGITV_GROUPS = {
   動物: ['動物'],
   寵物: ['寵物', '動物伴'],
   植物: ['植物'],
-  身份: ['身分', '學生', '人名'],
+  身份: ['身分', '學生'],
+  姓名: ['人名'],
   民族: ['民族'],
   家庭: ['育兒', '飼囝'],
   婚姻: ['婚姻'],
@@ -121,7 +123,39 @@ const TAIGITV_GROUPS = {
 };
 const TAIGITV_TAGS = Object.fromEntries(Object.entries(TAIGITV_GROUPS).flatMap(([tag, titles]) => titles.map((title) => [title, tag])));
 
-for (const tag of [...Object.values(KAUTIAN_CATEGORY_TAGS), ...Object.keys(TAIGITV_GROUPS)]) {
+// Children no source category reaches (maintainer 2026-12-03): the words that are one, by Hanji. The
+// child joins the line's tags and replaces those in `narrows`: its broader siblings (an agency's 政治 or
+// 團體, a song's 戲劇) and two stray 教典 tags (立法院 方位, 臺電 網路); the line's other tags stay.
+const WORD_CHILDREN = {
+  機關: {
+    narrows: ['政治', '團體', '國家', '方位'],
+    words: [
+      '政府', '政府機關', '政府單位', '政府機構', '中央政府', '地方政府', '公所', '區公所', '鄉公所', '鎮公所', '市公所', '縣政府', '縣府', '市政府', '直轄市政府', '官府', '國府', '總督府', '臺灣總督府',
+      '行政院', '立法院', '立院', '司法院', '考試院', '監察院', '中研院', '法院', '地檢署', '警政署', '公署',
+      '國會', '議會', '臺灣議會', '縣議會', '市議會', '直轄市議會', '鄉民代表會', '市民代表會',
+      '外交部', '教育部', '交通部', '國安會', '國安局', '國發會', '國科會', '陸委會', '勞委會', '農委會', '經建會', '文建會', '體委會', '中選會',
+      '民航局', '民政局', '環保局', '人事局', '工務局', '氣象局', '中央氣象局', '國稅局', '公賣局', '林務局', '警察局', '警局', '消防局', '衛生局', '電信局',
+    ],
+  },
+  公司: { narrows: ['商業', '網路'], words: ['公司', '會社', '臺電', '台積電', '中油'] },
+  標點: {
+    narrows: ['語言'],
+    words: [
+      '標點', '標點符號', '句點', '逗點', '頓號', '撇頓點', '長頓點', '分號', '冒號', '引號', '夾注號', '註解號', '括號', '問號', '感嘆號', '驚嘆號',
+      '轉折號', '刪節號', '書名號', '專名號', '間隔號', '連接號',
+    ],
+  },
+  歌: {
+    narrows: ['戲劇'],
+    words: [
+      '歌', '歌仔', '歌曲', '歌詞', '歌譜', '歌詩', '歌謠', '民歌', '民間歌謠', '傳統歌謠', '小調歌曲', '國歌', '情歌', '山歌', '囡仔歌',
+      '育囡仔歌', '育囝歌', '褒歌', '相褒歌', '唸歌', '唸歌仔', '客家歌仔', '臺灣歌仔', '歌仔簿', '歌仔冊',
+    ],
+  },
+};
+const WORD_CHILD = new Map(Object.entries(WORD_CHILDREN).flatMap(([child, { words }]) => words.map((word) => [word, child])));
+
+for (const tag of [...Object.values(KAUTIAN_CATEGORY_TAGS), ...Object.keys(TAIGITV_GROUPS), ...Object.keys(WORD_CHILDREN), ...Object.values(WORD_CHILDREN).flatMap((c) => c.narrows)]) {
   if (!TAG_NAMES.includes(tag)) throw new Error(`official-tags: ${tag} is not one of the site's tags`);
 }
 
@@ -134,6 +168,7 @@ export function categoryTags(category) {
   if (KAUTIAN_CATEGORY_TAGS[category]) return [KAUTIAN_CATEGORY_TAGS[category]];
   if (isStationCategory(category)) return ['車站', '地號名'];
   if (isCountyCategory(category)) return ['縣市'];
+  if (isSurnameCategory(category)) return ['姓名'];
   return isSayingCategory(category) ? ['俗諺'] : [];
 }
 
@@ -151,3 +186,11 @@ export const taigitvTags = (tags) => inTagOrder(tags.flatMap(({ title }) => TAIG
 // trades).
 const KUNGGE_TOOL_TYPES = new Set(['工具', '設備']);
 export const kunggeTags = ({ childTypeName }) => (KUNGGE_TOOL_TYPES.has(childTypeName) ? ['工具'] : []);
+
+// A line's tags, with the child its Hanji names in WORD_CHILDREN (歌: 戲劇 → 歌).
+export function withWordChild(hanji, tags) {
+  const child = WORD_CHILD.get(hanji);
+  if (!child) return tags;
+  const { narrows } = WORD_CHILDREN[child];
+  return inTagOrder([child, ...tags.filter((tag) => !narrows.includes(tag))]);
+}

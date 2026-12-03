@@ -151,8 +151,8 @@
 {"key":"51e068eb0047de2f","hanji":"奇萊主山北峰","tl":"Kî-lâi-tsú-suann-pak-hong","headword":"c26323a2aecf334d","sources":[{"source":"kautian","id":"20563"}],"accents":[],"tags":["山脈"],"main":true}
 {"key":"51e24bf04bb956f2","hanji":"參仔氣","tl":"sim-á-khuì","headword":"11e437dd70ddf044","sources":[{"source":"kautian","id":"14264"}],"accents":[],"tags":[],"main":true}
 {"key":"51e2e2986c960fdb","hanji":"遊輪","tl":"iû-lûn","headword":"5c3ed22ca2c94d39","sources":[{"source":"kautian","id":"24612"}],"accents":[],"tags":["車站"],"main":true}
-{"key":"51e359efd27524ef","hanji":"雷根","tl":"Luî-kun","headword":"10f31b971ed301fd","sources":[{"source":"taigitv","id":"107"}],"accents":[],"tags":["身份","政治"]}
-{"key":"51e56adfc4b7a80a","hanji":"雷","tl":"luî","headword":"4e9b1606970b2b81","sources":[{"source":"kautian","id":"10280"}],"accents":[],"tags":["現象"],"main":true}
+{"key":"51e359efd27524ef","hanji":"雷根","tl":"Luî-kun","headword":"10f31b971ed301fd","sources":[{"source":"taigitv","id":"107"}],"accents":[],"tags":["姓名","政治"]}
+{"key":"51e56adfc4b7a80a","hanji":"雷","tl":"luî","headword":"4e9b1606970b2b81","sources":[{"source":"kautian","id":"10280"}],"accents":[],"tags":["現象","姓名"],"main":true}
 {"key":"51e6c6e108ec912c","hanji":"佗落","tl":"tah-lo̍h","headword":"ddde99a40a951aa0","sources":[{"source":"kautian","id":"14037"}],"accents":[],"tags":[]}
 {"key":"51e819506ed83113","hanji":"鍤箕","tl":"tshiah-ki","headword":"20f83a8d479e8e66","sources":[{"source":"kautian","id":"6059"}],"accents":[],"tags":["工具"],"main":true}
 {"key":"51e93a85dbc91307","hanji":"哼哼叫","tl":"hainn-hainn-kiò","headword":"2258716ab4e15c74","sources":[{"source":"kautian","id":"5832"}],"accents":[],"tags":["表情","聲音"],"main":true}
@@ -166,7 +166,7 @@
 {"key":"51ef1c12af58e8b1","hanji":"搭里霧","tl":"Tā-lí-buh","headword":"2df14b30bdd2d8fb","sources":[{"source":"kautian","id":"21741"}],"accents":[],"tags":["地號名"],"main":true}
 {"key":"51f1dcf21d494d0b","hanji":"花仔布","tl":"hue-á-pòo","headword":"79d91904fc96d9aa","sources":[{"source":"kautian","id":"4430"}],"accents":[],"tags":["針黹"],"main":true}
 {"key":"51f2cf4e26319979","hanji":"咳嗽","tl":"ka-sàu","headword":"de0489413c60a13b","sources":[{"source":"kautian","id":"4812"}],"accents":[],"tags":["病症","表情"],"main":true}
-{"key":"51f5fc1dd9d1d679","hanji":"柳","tl":"liú","headword":"92581091fe0c5c8f","sources":[{"source":"kautian","id":"15288"}],"accents":[],"tags":[],"main":true}
+{"key":"51f5fc1dd9d1d679","hanji":"柳","tl":"liú","headword":"92581091fe0c5c8f","sources":[{"source":"kautian","id":"15288"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"51f6ed0e64438abf","hanji":"事","tl":"sīr","headword":"b4e8ba7b52995203","sources":[{"source":"kautian","id":"3521"}],"accents":["三峽偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":[]}
 {"key":"51f774c3a6c3f6b7","hanji":"添福壽","tl":"thiam-hok-siū","headword":"72ecd282ceba0c9b","sources":[{"source":"kautian","id":"7562"}],"accents":[],"tags":["風俗"],"main":true}
 {"key":"51fa557a76df51cd","hanji":"肛","tl":"kong","headword":"9b1a7ecc9fd3aa38","sources":[{"source":"kautian","id":"14911"}],"accents":[],"tags":[],"main":true}

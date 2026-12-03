@@ -4,7 +4,7 @@
 {"key":"9104faa465774007","hanji":"看上目","tl":"khuànn-tsiūnn-ba̍k","headword":"8b676ac16a90eec9","sources":[{"source":"kautian","id":"18643"}],"accents":[],"tags":[],"main":true}
 {"key":"91056321309e82af","hanji":"高氣壓中心","tl":"ko-khì-ap tiong-sim","headword":"1aec71221690909a","sources":[{"source":"stti","id":"101517-1"}],"accents":[],"tags":[]}
 {"key":"91080afc9f1b4e3c","hanji":"禁尿","tl":"kìm-jiō","headword":"f57e29b683b50888","sources":[{"source":"kautian","id":"14396"}],"accents":[],"tags":[],"main":true}
-{"key":"9108248c7ae4f3a3","hanji":"孫","tl":"sun","headword":"1791d4dc83aa0eaa","sources":[{"source":"kautian","id":"5875"}],"accents":["鹿港偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["稱呼"],"main":true}
+{"key":"9108248c7ae4f3a3","hanji":"孫","tl":"sun","headword":"1791d4dc83aa0eaa","sources":[{"source":"kautian","id":"5875"}],"accents":["鹿港偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["稱呼","姓名"],"main":true}
 {"key":"910b8040fb7bb1df","hanji":"骱","tl":"kái","headword":"22809a63232c546a","sources":[{"source":"kautian","id":"16658"}],"accents":[],"tags":[],"main":true}
 {"key":"910bf60ebfeadf48","hanji":"沉底","tl":"tiâm-té","headword":"abda7f4882d61bdb","sources":[{"source":"stti","id":"100876-1"}],"accents":[],"tags":[]}
 {"key":"910c3694728167c9","hanji":"忍氣求財，激氣相刣。","tl":"Lún-khì kiû tsâi, kik-khì sio-thâi.","headword":"2f09edd1b7021a46","sources":[{"source":"kautian","id":"27024"}],"accents":[],"tags":["俗諺"],"main":true}
@@ -107,7 +107,7 @@
 {"key":"91aeb22b6349b463","hanji":"箔","tl":"po̍h","headword":"969678d609ee97fb","sources":[{"source":"kautian","id":"10683"}],"accents":[],"tags":["程度","形狀"],"main":true}
 {"key":"91afef10957d07bf","hanji":"調","tl":"tiàu","headword":"6c9698fb7cdb8d4a","sources":[{"source":"kautian","id":"16832"}],"accents":[],"tags":[],"main":true}
 {"key":"91b0a434a8e34a58","hanji":"另存新檔","tl":"līng-tsûn sin-tóng","headword":"d8ffd0717e330163","sources":[{"source":"stti","id":"103147-1"}],"accents":[],"tags":[]}
-{"key":"91b0b6f09de7e7bf","hanji":"奚","tl":"Hê","headword":"020d67a9bc3fc083","sources":[{"source":"kautian","id":"21931"}],"accents":[],"tags":[],"main":true}
+{"key":"91b0b6f09de7e7bf","hanji":"奚","tl":"Hê","headword":"020d67a9bc3fc083","sources":[{"source":"kautian","id":"21931"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"91b2a55a892a7c99","hanji":"拗","tl":"áu","headword":"ea9eee710a1aec98","sources":[{"source":"kautian","id":"3965"}],"accents":[],"tags":["動作","數詞"],"main":true}
 {"key":"91b4b222d12bea9d","hanji":"拚勢衝","tl":"piànn-sì-tshiong","headword":"9b83283d8dd7066e","sources":[{"source":"taigitv","id":"1300"}],"accents":[],"tags":["運動"]}
 {"key":"91b655631fdcf99d","hanji":"聯誼","tl":"liân-gî","headword":"5c7bbf3875e4dfb4","sources":[{"source":"kautian","id":"25383"}],"accents":[],"tags":["婚姻"],"main":true}

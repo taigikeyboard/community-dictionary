@@ -45,7 +45,7 @@
 {"key":"fe3e0135ce4f1c34","hanji":"朗讀","tl":"lóng-tho̍k","headword":"690e9d707e75dd45","sources":[{"source":"kautian","id":"27282"},{"source":"stti","id":"101381-1"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"fe3f99256eac4f01","hanji":"慢","tl":"bǎn","headword":"b6197e7b16d86f26","sources":[{"source":"kautian","id":"10498"}],"accents":["鹿港偏泉腔"],"tags":["程度"]}
 {"key":"fe3fa061d199fe01","hanji":"犀牛","tl":"sai-gû","headword":"5cc7439146bfcd36","sources":[{"source":"kautian","id":"8585"}],"accents":[],"tags":["獸"],"main":true}
-{"key":"fe4062cac3bdd6f7","hanji":"毛","tl":"môo","headword":"d70b323cc13b92c5","sources":[{"source":"kautian","id":"812"}],"accents":[],"tags":["動物","植物","家庭"],"main":true}
+{"key":"fe4062cac3bdd6f7","hanji":"毛","tl":"môo","headword":"d70b323cc13b92c5","sources":[{"source":"kautian","id":"812"}],"accents":[],"tags":["動物","植物","家庭","姓名"],"main":true}
 {"key":"fe41aa68b9b52e39","hanji":"的","tl":"tik","headword":"32f23a24663b9a56","sources":[{"source":"kautian","id":"15111"}],"accents":[],"tags":[],"main":true}
 {"key":"fe41c95d4e591064","hanji":"水管","tl":"tsuí-kóng","headword":"8e79fb61ba99e048","sources":[{"source":"kautian","id":"1134"},{"source":"kungge","id":"F2002"}],"accents":[],"tags":["用具","工具"],"main":true}
 {"key":"fe437edf13bdfce4","hanji":"弟子","tl":"tē-tsú","headword":"9cc58937f584d472","sources":[{"source":"kautian","id":"3155"}],"accents":[],"tags":["稱呼","教育","信徒"],"main":true}
@@ -102,7 +102,7 @@
 {"key":"fe901d6aedbc5e90","hanji":"大細漢","tl":"tuā-suè-hàn","headword":"19efea9ace8d655a","sources":[{"source":"kautian","id":"29570"}],"accents":[],"tags":["稱呼","家庭"]}
 {"key":"fe904da2cfa3db57","hanji":"妹","tl":"muē","headword":"1a171977c58e29d7","sources":[{"source":"kautian","id":"3759"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["稱呼","家庭"],"main":true}
 {"key":"fe921686ad36d9b4","hanji":"揹仔客","tl":"phāinn-á-kheh","headword":"a042af1bfbe543e0","sources":[{"source":"taigitv","id":"400"}],"accents":[],"tags":["身份","娛樂"]}
-{"key":"fe9218f1b5beeaf0","hanji":"泉裕泰","tl":"Tsuânn Jū-thài","headword":"9346b03fa70c400a","sources":[{"source":"taigitv","id":"69"}],"accents":[],"tags":["身份"]}
+{"key":"fe9218f1b5beeaf0","hanji":"泉裕泰","tl":"Tsuânn Jū-thài","headword":"9346b03fa70c400a","sources":[{"source":"taigitv","id":"69"}],"accents":[],"tags":["姓名"]}
 {"key":"fe924f6728362098","hanji":"飲食文化","tl":"ím-si̍t bûn-huà","headword":"f71405ed45b7db98","sources":[{"source":"stti","id":"101927-1"}],"accents":[],"tags":[]}
 {"key":"fe925db26daceb7a","hanji":"市場","tl":"tshī-tiûnn","headword":"f1e3ad41efa9700f","sources":[{"source":"kautian","id":"1772"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["厝邊","商業"],"main":true}
 {"key":"fe92839a2a856b2f","hanji":"按怎","tl":"án-nuá","headword":"c08dea2deea363fd","sources":[{"source":"kautian","id":"5022"}],"accents":[],"tags":["副詞"]}
@@ -147,7 +147,7 @@
 {"key":"fec0693d19997e30","hanji":"癲","tl":"tian","headword":"ea489b664bf91a79","sources":[{"source":"kautian","id":"29668"}],"accents":[],"tags":[],"main":true}
 {"key":"fec0a82441ba6287","hanji":"看命仙","tl":"khuànn-miā-sian","headword":"7011077ae6c76f41","sources":[{"source":"kautian","id":"5332"}],"accents":[],"tags":["信徒"],"main":true}
 {"key":"fec1264648decadf","hanji":"畫布","tl":"uē-pòo","headword":"89f083f8e40482bf","sources":[{"source":"stti","id":"101818-1"}],"accents":[],"tags":[]}
-{"key":"fec1c0e956849412","hanji":"劉","tl":"lâu","headword":"42c7be4a7a0fbde4","sources":[{"source":"kautian","id":"16668"}],"accents":[],"tags":[],"main":true}
+{"key":"fec1c0e956849412","hanji":"劉","tl":"lâu","headword":"42c7be4a7a0fbde4","sources":[{"source":"kautian","id":"16668"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"fec3971cba4e2f85","hanji":"喻","tl":"jū","headword":"a3a43b99b0bce4fb","sources":[{"source":"kautian","id":"15955"}],"accents":[],"tags":[],"main":true}
 {"key":"fec752bcb8c786e4","hanji":"青盲牛","tl":"tshinn-mî-gû","headword":"d82cca4071b42b46","sources":[{"source":"kautian","id":"4561"}],"accents":[],"tags":["才調"]}
 {"key":"fec85d8def90c2ee","hanji":"桔仔汁","tl":"kiat-á-tsiap","headword":"3f49acd6d8f9d7a3","sources":[{"source":"kautian","id":"6165"}],"accents":[],"tags":["食物"],"main":true}

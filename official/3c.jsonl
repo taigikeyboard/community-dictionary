@@ -7,7 +7,7 @@
 {"key":"3c0e15d9562149ae","hanji":"刺查某","tl":"tshià-tsa-bóo","headword":"7b08c826161bf27c","sources":[{"source":"stti","id":"102815-2"}],"accents":[],"tags":[]}
 {"key":"3c10172ae8c13fa4","hanji":"尼姑","tl":"nî-koo","headword":"585a493d404d7e43","sources":[{"source":"kautian","id":"1723"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","臺中偏漳腔"],"tags":["信徒"],"main":true}
 {"key":"3c102118024fcdc3","hanji":"驗算","tl":"giām-sǹg","headword":"a11894550d16f864","sources":[{"source":"stti","id":"102667-1"}],"accents":[],"tags":[]}
-{"key":"3c1090995f8538e9","hanji":"梅","tl":"muî","headword":"0712ab5d90519d0a","sources":[{"source":"kautian","id":"15764"}],"accents":[],"tags":[],"otherAccents":[{"source":"kautian","id":"7443","accents":["新竹偏泉腔"]}],"main":true}
+{"key":"3c1090995f8538e9","hanji":"梅","tl":"muî","headword":"0712ab5d90519d0a","sources":[{"source":"kautian","id":"15764"}],"accents":[],"tags":["姓名"],"otherAccents":[{"source":"kautian","id":"7443","accents":["新竹偏泉腔"]}],"main":true}
 {"key":"3c130af7170da8d1","hanji":"捌貨","tl":"pat-huè","headword":"aa97a003eb00a82a","sources":[{"source":"kautian","id":"6045"}],"accents":[],"tags":["才調"]}
 {"key":"3c14e583eb14a585","hanji":"全休止符","tl":"tsuân-hiu-tsí-hû","headword":"d3028865d21a44d7","sources":[{"source":"stti","id":"103273-1"}],"accents":[],"tags":[]}
 {"key":"3c15862a61bdedca","hanji":"麻芳斜","tl":"muâ-phang-tshua̍h","headword":"c4dcd38c7750f045","sources":[{"source":"stti","id":"101869-1"}],"accents":[],"tags":[]}
@@ -31,7 +31,7 @@
 {"key":"3c2b2f31fb857b39","hanji":"漆畫","tl":"tshat-uē","headword":"99b66f14c3e5f82f","sources":[{"source":"kungge","id":"A1003"}],"accents":[],"tags":[]}
 {"key":"3c2bc635159bcbe2","hanji":"製品","tl":"tsè-phín","headword":"c12f8c46264bbdba","sources":[{"source":"kautian","id":"23331"}],"accents":[],"tags":[],"main":true}
 {"key":"3c2e2e7b69b31663","hanji":"壞","tl":"huāi","headword":"4274733434042fd1","sources":[{"source":"kautian","id":"17293"}],"accents":[],"tags":[],"main":true}
-{"key":"3c2e2fc80d6a1c28","hanji":"晉","tl":"tsìn","headword":"853053a49a710a4e","sources":[{"source":"kautian","id":"15489"}],"accents":[],"tags":[],"main":true}
+{"key":"3c2e2fc80d6a1c28","hanji":"晉","tl":"tsìn","headword":"853053a49a710a4e","sources":[{"source":"kautian","id":"15489"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"3c30f74226b2153c","hanji":"直排輪","tl":"ti̍t-pâi-lián","headword":"4a975c628ae6d80f","sources":[{"source":"taigitv","id":"1253"}],"accents":[],"tags":["運動"]}
 {"key":"3c346f06a34fc773","hanji":"戰事","tl":"tsiàn-sū","headword":"2845a8df686258c4","sources":[{"source":"kautian","id":"26678"}],"accents":[],"tags":["軍事"],"main":true}
 {"key":"3c376ebeb2120a19","hanji":"洞","tl":"tōng","headword":"5a38b59aae35c760","sources":[{"source":"kautian","id":"5129"}],"accents":[],"tags":["現象","地理"],"main":true}
@@ -67,8 +67,8 @@
 {"key":"3c638ad645e94ffb","hanji":"馬鈴薯","tl":"má-lîng-tsîr","headword":"35e2e8867d75bba9","sources":[{"source":"kautian","id":"6869"}],"accents":["鹿港偏泉腔","三峽偏泉腔","新竹偏泉腔"],"tags":["食物","作物"]}
 {"key":"3c649b3dd8ba069a","hanji":"墓仔埔","tl":"bōng-á-poo","headword":"306e21340cac4015","sources":[{"source":"kautian","id":"10418"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["人生","風俗"],"main":true}
 {"key":"3c66e20a44926b85","hanji":"蹬","tl":"tinn","headword":"db0acb3d6a87454d","sources":[{"source":"kautian","id":"17351"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":[]}
-{"key":"3c68546c399514f7","hanji":"鎮公所","tl":"tìn-kong-sóo","headword":"1fe2babff0c90a14","sources":[{"source":"kautian","id":"30005"},{"source":"stti","id":"102580-1"}],"accents":[],"tags":["政治","國家"],"main":true}
-{"key":"3c6a7a591cba64ef","hanji":"衛生局","tl":"Uē-sing-kio̍k","headword":"23cbdc76fa1078a0","sources":[{"source":"kautian","id":"28038"}],"accents":[],"tags":["車站","地號名"],"main":true}
+{"key":"3c68546c399514f7","hanji":"鎮公所","tl":"tìn-kong-sóo","headword":"1fe2babff0c90a14","sources":[{"source":"kautian","id":"30005"},{"source":"stti","id":"102580-1"}],"accents":[],"tags":["機關"],"main":true}
+{"key":"3c6a7a591cba64ef","hanji":"衛生局","tl":"Uē-sing-kio̍k","headword":"23cbdc76fa1078a0","sources":[{"source":"kautian","id":"28038"}],"accents":[],"tags":["車站","地號名","機關"],"main":true}
 {"key":"3c6ab4ef34c88af5","hanji":"惹禍","tl":"jiá-ē","headword":"1d1fecffb7e37f26","sources":[{"source":"kautian","id":"19271"}],"accents":[],"tags":["動作"]}
 {"key":"3c6d9706a19b1ef5","hanji":"幼嫩","tl":"iù-lūn","headword":"d917f0c05d11958b","sources":[{"source":"kautian","id":"29873"}],"accents":[],"tags":[],"main":true}
 {"key":"3c6f5fe19e1ccd9e","hanji":"一月日","tl":"tsi̍t ge̍h-li̍t","headword":"2d6194806f48a3d4","sources":[{"source":"kautian","id":"5"}],"accents":[],"tags":["時間"]}

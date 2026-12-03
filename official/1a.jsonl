@@ -119,7 +119,7 @@
 {"key":"1aaeb00933f2970b","hanji":"夥計","tl":"hér-kì","headword":"bc228084f5102e44","sources":[{"source":"kautian","id":"10426"}],"accents":["鹿港偏泉腔","三峽偏泉腔"],"tags":["服務"]}
 {"key":"1aaeef9914357433","hanji":"帥","tl":"suè","headword":"92b45ea8c0e570c2","sources":[{"source":"kautian","id":"15228"}],"accents":[],"tags":[],"main":true}
 {"key":"1ab30fab2673bd98","hanji":"後設資料","tl":"āu-siat tsu-liāu","headword":"f0b20a5704fa8b56","sources":[{"source":"taigitv","id":"1697"}],"accents":[],"tags":["軟體","資訊"]}
-{"key":"1ab323b5ab9bd0e1","hanji":"霍","tl":"Hok","headword":"015e6ed0b049bce0","sources":[{"source":"kautian","id":"22063"}],"accents":[],"tags":[],"main":true}
+{"key":"1ab323b5ab9bd0e1","hanji":"霍","tl":"Hok","headword":"015e6ed0b049bce0","sources":[{"source":"kautian","id":"22063"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"1ab4b182bbd3c861","hanji":"落","tl":"lo̍h","headword":"d852551744ce826d","sources":[{"source":"kautian","id":"9865"}],"accents":[],"tags":[],"main":true}
 {"key":"1ab4bfb5260be6cd","hanji":"落入","tl":"lo̍h-li̍p","headword":"d2d8bf95ab388983","sources":[{"source":"kautian","id":"26556"}],"accents":[],"tags":["動作"]}
 {"key":"1ab5cab51aa3c980","hanji":"暗號","tl":"àm-hō","headword":"357a520aee2d9385","sources":[{"source":"kautian","id":"9617"},{"source":"stti","id":"104129-2"},{"source":"kungge","id":"M2028"}],"accents":[],"tags":["工具","語言"],"main":true}

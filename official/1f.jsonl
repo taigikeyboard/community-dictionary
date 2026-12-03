@@ -1,6 +1,6 @@
 {"key":"1f03eb7de660e0cf","hanji":"肝硬化","tl":"kuann-ngē-huà","headword":"d12e176a5481e484","sources":[{"source":"stti","id":"103497-1"}],"accents":[],"tags":[]}
 {"key":"1f055c1df3684598","hanji":"亞鉛","tl":"a-iân","headword":"39fb9869b190ec30","sources":[{"source":"kautian","id":"3568"}],"accents":[],"tags":["用具","礦物","工業"],"main":true}
-{"key":"1f066778af84e03a","hanji":"章","tl":"tsiong","headword":"d6765ef15d51048f","sources":[{"source":"kautian","id":"7686"}],"accents":[],"tags":["教育","數詞"],"main":true}
+{"key":"1f066778af84e03a","hanji":"章","tl":"tsiong","headword":"d6765ef15d51048f","sources":[{"source":"kautian","id":"7686"}],"accents":[],"tags":["姓名","教育","數詞"],"main":true}
 {"key":"1f0817b186a6872c","hanji":"夢中","tl":"bāng-tiong","headword":"a0fbf29a70e5406b","sources":[{"source":"kautian","id":"26830"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"1f087c2ff9d67198","hanji":"一戶","tl":"tsi̍t hōo","headword":"694016a988ec9932","sources":[{"source":"kautian","id":"19750"}],"accents":[],"tags":[],"main":true}
 {"key":"1f09f383b1d06334","hanji":"鑽尾","tl":"tsńg-bué","headword":"7207ce0306c7e01e","sources":[{"source":"kungge","id":"O2020"}],"accents":[],"tags":["工具"]}
@@ -144,13 +144,13 @@
 {"key":"1fd8dcfc350681ae","hanji":"推展","tl":"tshui-tián","headword":"16080c7d66503c33","sources":[{"source":"kautian","id":"23634"}],"accents":[],"tags":["動作"]}
 {"key":"1fd95a0e321e0130","hanji":"激心","tl":"kik-sim","headword":"2c48ae9609ddb0da","sources":[{"source":"kautian","id":"11743"}],"accents":[],"tags":[],"main":true}
 {"key":"1fdaf65a2c070c56","hanji":"日期","tl":"li̍t-kî","headword":"4abdae230f5dc32a","sources":[{"source":"kautian","id":"1074"}],"accents":[],"tags":["時間"]}
-{"key":"1fdd9e5566bbe07c","hanji":"施","tl":"si","headword":"8eb3bfb17e39b30f","sources":[{"source":"kautian","id":"4993"}],"accents":[],"tags":["動作"],"main":true}
+{"key":"1fdd9e5566bbe07c","hanji":"施","tl":"si","headword":"8eb3bfb17e39b30f","sources":[{"source":"kautian","id":"4993"}],"accents":[],"tags":["姓名","動作"],"main":true}
 {"key":"1fde8056cb8906b1","hanji":"落喉","tl":"lo̍h-âu","headword":"bbcb9896e296a3f4","sources":[{"source":"kautian","id":"9947"}],"accents":[],"tags":["飲食"],"main":true}
 {"key":"1fe02f24842ca96f","hanji":"果子栽","tl":"kué-tsí-tsai","headword":"32b44b8fe0592648","sources":[{"source":"kautian","id":"14100"}],"accents":[],"tags":[],"main":true}
 {"key":"1fe1ab48117135dc","hanji":"庫房","tl":"khòo-pâng","headword":"6cb99c8aaa08db47","sources":[{"source":"kautian","id":"5917"}],"accents":[],"tags":["建築"],"main":true}
 {"key":"1fe1efe8a405ced9","hanji":"繭","tl":"kíng","headword":"26d92328a89294c9","sources":[{"source":"kautian","id":"12813"}],"accents":[],"tags":["動物"],"main":true}
 {"key":"1fe230647b33e2de","hanji":"行","tl":"hīng","headword":"b2191fbe732c4a2c","sources":[{"source":"kautian","id":"2606"}],"accents":[],"tags":["心理"],"main":true}
-{"key":"1fe2b547986e6f38","hanji":"路","tl":"lōo","headword":"6632c77d1c19c1d0","sources":[{"source":"kautian","id":"10136"}],"accents":[],"tags":["道路"],"main":true}
+{"key":"1fe2b547986e6f38","hanji":"路","tl":"lōo","headword":"6632c77d1c19c1d0","sources":[{"source":"kautian","id":"10136"}],"accents":[],"tags":["道路","姓名"],"main":true}
 {"key":"1fe33f82d0021f53","hanji":"浸油","tl":"tsìm-iû","headword":"f782b29ba15048bf","sources":[{"source":"taigitv","id":"980"}],"accents":[],"tags":["料理"]}
 {"key":"1fe5f8cac35e9d82","hanji":"晟","tl":"sīng","headword":"267859870b5c6a5f","sources":[{"source":"kautian","id":"17687"}],"accents":[],"tags":[],"main":true}
 {"key":"1fe79ea3e55ef7c9","hanji":"人生","tl":"jîn-sing","headword":"f448021b77764499","sources":[{"source":"kautian","id":"87"}],"accents":[],"tags":["人生"],"main":true}

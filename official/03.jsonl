@@ -48,7 +48,7 @@
 {"key":"034cb5934c9d6650","hanji":"胃口䆀","tl":"uī-kháu bái","headword":"f3db46c941c58744","sources":[{"source":"stti","id":"103879-1"}],"accents":[],"tags":[]}
 {"key":"034ebecd3f1608ab","hanji":"父母","tl":"hū-bió","headword":"15e3376e19a00487","sources":[{"source":"kautian","id":"1227"}],"accents":[],"tags":["稱呼","家庭"],"main":true}
 {"key":"034f76979feda24e","hanji":"反背","tl":"huán-puē","headword":"e785cd834d8c38e6","sources":[{"source":"kautian","id":"1001"}],"accents":[],"tags":["做人"],"main":true}
-{"key":"0351009bf1708841","hanji":"裴","tl":"Puê","headword":"0c0aa98b7ab57e91","sources":[{"source":"kautian","id":"22034"}],"accents":[],"tags":[],"main":true}
+{"key":"0351009bf1708841","hanji":"裴","tl":"Puê","headword":"0c0aa98b7ab57e91","sources":[{"source":"kautian","id":"22034"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"03532440458b16af","hanji":"蹲","tl":"tsun","headword":"6fa83eda1059a749","sources":[{"source":"kautian","id":"17352"}],"accents":[],"tags":[],"main":true}
 {"key":"0353d6d908af4f8d","hanji":"翸","tl":"phún","headword":"61abdb73eb367150","sources":[{"source":"kautian","id":"12547"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"035528b15eb10a19","hanji":"外口","tl":"guā-kháu","headword":"cd21921b274f0664","sources":[{"source":"kautian","id":"1424"}],"accents":["鹿港偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["方位"],"main":true}
@@ -128,7 +128,7 @@
 {"key":"03b5b65d9d58edd7","hanji":"雞籠","tl":"ke-lang","headword":"fe2b65ed6ae892f3","sources":[{"source":"kungge","id":"B1002"}],"accents":[],"tags":[]}
 {"key":"03b6fb6cb97da36e","hanji":"聾","tl":"lông","headword":"708e08e471579727","sources":[{"source":"kautian","id":"17496"}],"accents":[],"tags":[],"main":true}
 {"key":"03b97e17c47713e5","hanji":"活動","tl":"ua̍h-tāng","headword":"329ae0a818ef900c","sources":[{"source":"kautian","id":"5193"},{"source":"stti","id":"101215-1"}],"accents":[],"tags":["個性","動作","狀態"],"main":true}
-{"key":"03bdfde5237f3a73","hanji":"縣政府","tl":"kuān-tsìng-hú","headword":"ccc8265097b16e04","sources":[{"source":"stti","id":"102472-1"}],"accents":[],"tags":[]}
+{"key":"03bdfde5237f3a73","hanji":"縣政府","tl":"kuān-tsìng-hú","headword":"ccc8265097b16e04","sources":[{"source":"stti","id":"102472-1"}],"accents":[],"tags":["機關"]}
 {"key":"03c08945cc43efa2","hanji":"喇叭喙","tl":"lá-pah-tshuì","headword":"f5fa0b9196f62d3a","sources":[{"source":"stti","id":"101761-1"}],"accents":[],"tags":[]}
 {"key":"03c283f556eabeb4","hanji":"柱仔","tl":"thiāu-á","headword":"c988cb3e98760dcd","sources":[{"source":"kautian","id":"5086"}],"accents":["三峽偏泉腔","宜蘭偏漳腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["建築"],"main":true}
 {"key":"03c2ea335d131854","hanji":"國際舞台","tl":"kok-tsè bú-tâi","headword":"3544608efcec982e","sources":[{"source":"stti","id":"104116-1"}],"accents":[],"tags":[]}

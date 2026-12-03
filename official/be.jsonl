@@ -55,7 +55,7 @@
 {"key":"be4b0cfe12c8871f","hanji":"柴頭尪仔","tl":"tshâ-thâu-ang-á","headword":"207d98804bdc3aa5","sources":[{"source":"kautian","id":"6144"}],"accents":[],"tags":["娛樂"],"main":true}
 {"key":"be4d01b4b560cd06","hanji":"不足","tl":"put-tsiok","headword":"4399ae7c1fe025db","sources":[{"source":"kautian","id":"22261"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"be4e3ccab545f907","hanji":"舞蹈","tl":"bú-tō","headword":"3f4b249ebc6a2534","sources":[{"source":"kautian","id":"22818"},{"source":"stti","id":"102256-1"}],"accents":[],"tags":["藝術"],"main":true}
-{"key":"be4f2e1125235b3f","hanji":"張簡","tl":"Tiunn-Kán","headword":"014fb5f007157ce5","sources":[{"source":"kautian","id":"21971"}],"accents":[],"tags":[],"main":true}
+{"key":"be4f2e1125235b3f","hanji":"張簡","tl":"Tiunn-Kán","headword":"014fb5f007157ce5","sources":[{"source":"kautian","id":"21971"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"be5145fbafe0c540","hanji":"軟㽎㽎","tl":"nńg-sìm-sìm","headword":"31b7e89e3d256b15","sources":[{"source":"kautian","id":"7907"}],"accents":[],"tags":[],"main":true}
 {"key":"be531138d13b8b9c","hanji":"傳家寶","tl":"thuân-ka-pó","headword":"91a8230a11686d41","sources":[{"source":"kautian","id":"28912"}],"accents":[],"tags":[],"main":true}
 {"key":"be534603a3f5265d","hanji":"小旦","tl":"sió-tuànn","headword":"6163177ee23c6146","sources":[{"source":"kautian","id":"290"},{"source":"kungge","id":"C1029"}],"accents":[],"tags":["戲劇","娛樂"],"main":true}
@@ -105,7 +105,7 @@
 {"key":"be954693cade1a29","hanji":"翻新","tl":"huan-sin","headword":"5e39ec11ac06b6e5","sources":[{"source":"kautian","id":"12576"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"be997e1af718382c","hanji":"平面座標","tl":"pênn-bīn tsō-phiau","headword":"0097e977678fcde2","sources":[{"source":"stti","id":"103182-1"}],"accents":[],"tags":[]}
 {"key":"be9b28edd7b3ae89","hanji":"工作坊","tl":"kang-tsok-hong","headword":"9d416019d9f75d6a","sources":[{"source":"kautian","id":"30107"}],"accents":[],"tags":["教育"]}
-{"key":"be9b33eb1a439317","hanji":"括號","tl":"kuat-hō","headword":"b5c41b3cdbaeccdf","sources":[{"source":"stti","id":"101173-1"}],"accents":[],"tags":[]}
+{"key":"be9b33eb1a439317","hanji":"括號","tl":"kuat-hō","headword":"b5c41b3cdbaeccdf","sources":[{"source":"stti","id":"101173-1"}],"accents":[],"tags":["標點"]}
 {"key":"be9b5f85450cb08f","hanji":"硬牙","tl":"ngē-gê","headword":"6ac6499a95f7bd97","sources":[{"source":"kautian","id":"29213"}],"accents":[],"tags":[],"main":true}
 {"key":"be9ba9ea078aafb2","hanji":"𫝏水","tl":"gàn-tsuí","headword":"e030af40881ac75f","sources":[{"source":"kautian","id":"13581"}],"accents":["臺南混合腔"],"tags":["工業"],"main":true}
 {"key":"be9bd53ed1dcf365","hanji":"臭腥龜仔","tl":"tshàu-tshènn-ku-á","headword":"485764b6fc9f7ac5","sources":[{"source":"kautian","id":"27576"}],"accents":[],"tags":["昆蟲"],"main":true}

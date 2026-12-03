@@ -33,7 +33,7 @@
 {"key":"bd250792b6615f24","hanji":"線蜷","tl":"suànn-khûn","headword":"4fe756f5e029b656","sources":[{"source":"stti","id":"102364-2"}],"accents":[],"tags":[]}
 {"key":"bd25dca2d9d9bf07","hanji":"粗柏柏","tl":"tshoo-peh-peh","headword":"d01b549397857784","sources":[{"source":"kautian","id":"29399"}],"accents":[],"tags":[],"main":true}
 {"key":"bd26200b8124dc7d","hanji":"逃","tl":"tô","headword":"18b38def32b16ff4","sources":[{"source":"kautian","id":"6678"}],"accents":[],"tags":["動作"],"main":true}
-{"key":"bd26cb331244d57c","hanji":"皇甫","tl":"Hông-hú","headword":"47e1314c6092f15f","sources":[{"source":"kautian","id":"21916"}],"accents":[],"tags":[],"main":true}
+{"key":"bd26cb331244d57c","hanji":"皇甫","tl":"Hông-hú","headword":"47e1314c6092f15f","sources":[{"source":"kautian","id":"21916"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"bd28910742c7fa2f","hanji":"撩油","tl":"liô-iû","headword":"1e03dea83d5a25c1","sources":[{"source":"kautian","id":"11124"}],"accents":[],"tags":["飲食"],"main":true}
 {"key":"bd294757ac76b593","hanji":"國王","tl":"kok-ông","headword":"00e4d4e4c5008a12","sources":[{"source":"kautian","id":"22580"}],"accents":[],"tags":["稱呼","身世"],"main":true}
 {"key":"bd2af3b40fca330b","hanji":"菁仔","tl":"tshenn-á","headword":"d174c34c899df119","sources":[{"source":"kautian","id":"8907"}],"accents":[],"tags":["食物","作物"],"main":true}
@@ -69,7 +69,7 @@
 {"key":"bd53c7b8701fa36c","hanji":"梘尾","tl":"Kíng-bé","headword":"a82b578e8e0fdda9","sources":[{"source":"kautian","id":"21719"}],"accents":[],"tags":["地號名"]}
 {"key":"bd578fbb7fb72a84","hanji":"公主","tl":"kong-tsú","headword":"057c0138d9570bbe","sources":[{"source":"kautian","id":"23692"}],"accents":[],"tags":["身世"],"main":true}
 {"key":"bd5a59bc611d9b3e","hanji":"碎糊糊","tl":"tshuì-kôo-kôo","headword":"d1184cf61e382145","sources":[{"source":"kautian","id":"9798"}],"accents":[],"tags":["狀態"],"main":true}
-{"key":"bd5ac79002cdda04","hanji":"曾","tl":"tsan","headword":"c2b5f6bbfb3245e0","sources":[{"source":"kautian","id":"16027"}],"accents":[],"tags":[],"main":true}
+{"key":"bd5ac79002cdda04","hanji":"曾","tl":"tsan","headword":"c2b5f6bbfb3245e0","sources":[{"source":"kautian","id":"16027"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"bd62d202febd0858","hanji":"字劃","tl":"lī-ue̍h","headword":"a45cf93d987c9b12","sources":[{"source":"kautian","id":"2395"}],"accents":[],"tags":["語言"]}
 {"key":"bd63b2596d084762","hanji":"獎學金","tl":"tsióng-ha̍k-kim","headword":"fdb9987f8aee2c5b","sources":[{"source":"kautian","id":"24161"}],"accents":[],"tags":["教育"],"main":true}
 {"key":"bd64b6c83d226b03","hanji":"讀冊人","tl":"tha̍k-tsheh-lâng","headword":"e263834fbffa6b5b","sources":[{"source":"kautian","id":"13232"}],"accents":[],"tags":["教育"],"main":true}
@@ -102,7 +102,7 @@
 {"key":"bda565a89e9ae68b","hanji":"耳屎","tl":"hī-sái","headword":"a61105fd26a301f9","sources":[{"source":"kautian","id":"2690"}],"accents":[],"tags":["醫療"]}
 {"key":"bda68fae9e1e17e4","hanji":"南投瓷的批筒","tl":"Lâm-tâu-huî--ê phue-tâng","headword":"c432ac6ebeaaa0c5","sources":[{"source":"kungge","id":"O1141"}],"accents":[],"tags":[]}
 {"key":"bda8178b2d06731d","hanji":"用法","tl":"iōng-huat","headword":"adc63b04c4f00d3a","sources":[{"source":"kautian","id":"26094"}],"accents":[],"tags":[],"main":true}
-{"key":"bdaaa5304634e3a0","hanji":"應","tl":"ing","headword":"98ac22a6ba18a5fa","sources":[{"source":"kautian","id":"17075"}],"accents":[],"tags":[],"main":true}
+{"key":"bdaaa5304634e3a0","hanji":"應","tl":"ing","headword":"98ac22a6ba18a5fa","sources":[{"source":"kautian","id":"17075"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"bdaf3de0204fb0e4","hanji":"爾","tl":"niā","headword":"d477b2935c9b9e8b","sources":[{"source":"kautian","id":"16547"}],"accents":[],"tags":[],"main":true}
 {"key":"bdb311078c18d13d","hanji":"做鬧熱","tl":"tsuè-nāu-lia̍t","headword":"1011ca8e04e8a453","sources":[{"source":"kautian","id":"28212"}],"accents":[],"tags":["風俗"]}
 {"key":"bdb6c20d269bbed3","hanji":"泛","tl":"huān","headword":"79266fbc6bb8662d","sources":[{"source":"kautian","id":"15092"}],"accents":[],"tags":[],"main":true}

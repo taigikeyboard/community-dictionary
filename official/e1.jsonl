@@ -19,7 +19,7 @@
 {"key":"e1233aa159ca8b98","hanji":"第一天公，第二母舅公。","tl":"Tē-it Thinn-kong, tē-jī bú-kū-kong.","headword":"bf6e2c5a28e3a44a","sources":[{"source":"kautian","id":"27833"}],"accents":[],"tags":[],"main":true}
 {"key":"e12352ed4fd6a8c6","hanji":"魚鱗𤺅仔","tl":"hî-lân-tshuì-á","headword":"6b6bc4abee35b2fb","sources":[{"source":"kautian","id":"8148"}],"accents":[],"tags":["病症"]}
 {"key":"e125bcdd5b8e1850","hanji":"絪","tl":"in","headword":"b4f6b5fd009160dc","sources":[{"source":"kautian","id":"16121"}],"accents":[],"tags":[],"main":true}
-{"key":"e1283e69d6837753","hanji":"孟","tl":"bīng","headword":"5836bb97a00b66fb","sources":[{"source":"kautian","id":"14996"}],"accents":[],"tags":[],"main":true}
+{"key":"e1283e69d6837753","hanji":"孟","tl":"bīng","headword":"5836bb97a00b66fb","sources":[{"source":"kautian","id":"14996"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"e12b2da4a66ecaa2","hanji":"青蘢蘢","tl":"tshenn-lang-lang","headword":"ec06adda91a4d672","sources":[{"source":"kautian","id":"27575"}],"accents":[],"tags":["色水"]}
 {"key":"e12e7e73c5ae8669","hanji":"女方","tl":"lú-hong","headword":"b493a61018652d20","sources":[{"source":"kautian","id":"24981"}],"accents":[],"tags":["婚姻"],"main":true}
 {"key":"e12f869ae53e59d6","hanji":"機器桶","tl":"ke-khì-tháng","headword":"6efe2bd0f2935a57","sources":[{"source":"kautian","id":"11729"}],"accents":[],"tags":["工具"]}
@@ -35,7 +35,7 @@
 {"key":"e139675a6337926c","hanji":"修護","tl":"siu-hōo","headword":"8fba4a596a36fe93","sources":[{"source":"kautian","id":"24804"}],"accents":[],"tags":["勞動"],"main":true}
 {"key":"e13b3f4e4410ebcf","hanji":"狗牙","tl":"káu-gê","headword":"f26b542753719082","sources":[{"source":"kautian","id":"4336"}],"accents":[],"tags":["人體"],"main":true}
 {"key":"e13bb3503f61ace4","hanji":"菜蟲","tl":"tshài-thâng","headword":"33be04a2f270d968","sources":[{"source":"kautian","id":"14350"},{"source":"stti","id":"101867-1"}],"accents":[],"tags":[],"main":true}
-{"key":"e13c2ab8287ae01d","hanji":"成","tl":"tshiânn","headword":"acee90652a332372","sources":[{"source":"kautian","id":"17606"}],"accents":[],"tags":[],"main":true}
+{"key":"e13c2ab8287ae01d","hanji":"成","tl":"tshiânn","headword":"acee90652a332372","sources":[{"source":"kautian","id":"17606"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"e13f63e282aac1ca","hanji":"經費","tl":"king-huì","headword":"5742a909601d4536","sources":[{"source":"kautian","id":"9838"}],"accents":[],"tags":["財產"],"main":true}
 {"key":"e13f99a655dabfb3","hanji":"無力","tl":"bô-la̍t","headword":"782c4fd41e3a35af","sources":[{"source":"kautian","id":"23030"}],"accents":[],"tags":["病症"],"main":true}
 {"key":"e1436a3681f8c19d","hanji":"九芎林","tl":"Kiú-kiong-nâ","headword":"d24769d1774bf583","sources":[{"source":"kautian","id":"21545"}],"accents":[],"tags":["地號名"],"main":true}
@@ -44,7 +44,7 @@
 {"key":"e145d9596bbc9a6b","hanji":"硬碟","tl":"ngē-tia̍p","headword":"08b96d31663f57bb","sources":[{"source":"kautian","id":"22288"},{"source":"stti","id":"104421-1"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"e1473453c2b59802","hanji":"過境","tl":"kè-kíng","headword":"e0a2ed59de248742","sources":[{"source":"kautian","id":"28744"}],"accents":[],"tags":["運輸"]}
 {"key":"e147cb9de2fe7aa6","hanji":"死","tl":"sí","headword":"1699118e8e27bb70","sources":[{"source":"kautian","id":"2443"}],"accents":[],"tags":["人生","狀態","副詞"],"main":true}
-{"key":"e148159bbb07dbd8","hanji":"聶","tl":"Lia̍p","headword":"db2c6e8c29f00c25","sources":[{"source":"kautian","id":"22077"}],"accents":[],"tags":[],"main":true}
+{"key":"e148159bbb07dbd8","hanji":"聶","tl":"Lia̍p","headword":"db2c6e8c29f00c25","sources":[{"source":"kautian","id":"22077"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"e148becad19bbc09","hanji":"旋藤","tl":"suan-tîn","headword":"fb4a448a5581df96","sources":[{"source":"kautian","id":"7462"},{"source":"stti","id":"100899-2"}],"accents":[],"tags":["植物"],"main":true}
 {"key":"e148ea831a40befb","hanji":"鹿野鄉","tl":"Lo̍k-iá-hiong","headword":"d61859d1fc1e8af8","sources":[{"source":"kautian","id":"21193"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"e149eb68e0cfb775","hanji":"榛","tl":"tsin","headword":"ecf32f8a63ab9555","sources":[{"source":"kautian","id":"16513"}],"accents":[],"tags":[],"main":true}
@@ -54,7 +54,7 @@
 {"key":"e14cd20f5b2ce993","hanji":"賴","tl":"lāi","headword":"71993c797f20b6d8","sources":[{"source":"kautian","id":"16998"}],"accents":[],"tags":[]}
 {"key":"e14ecf1e45e39307","hanji":"了了","tl":"liáu-liáu","headword":"f4a7d8bfc3138052","sources":[{"source":"kautian","id":"60"}],"accents":[],"tags":["狀態","副詞"],"main":true}
 {"key":"e14f0d5355991527","hanji":"別莊","tl":"pia̍t-tsong","headword":"098fbf17ce816707","sources":[{"source":"kautian","id":"3002"}],"accents":[],"tags":["建築"],"main":true}
-{"key":"e155e2ea01fd3c01","hanji":"豐","tl":"hong","headword":"7ae273cb54d069a1","sources":[{"source":"kautian","id":"17261"}],"accents":[],"tags":[],"main":true}
+{"key":"e155e2ea01fd3c01","hanji":"豐","tl":"hong","headword":"7ae273cb54d069a1","sources":[{"source":"kautian","id":"17261"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"e155e5fc85aba68f","hanji":"出生","tl":"tshut-sinn","headword":"feff58c31bf6e769","sources":[{"source":"kautian","id":"22415"}],"accents":[],"tags":["人生"]}
 {"key":"e15779465834e65c","hanji":"汽油","tl":"khì-iû","headword":"b8c4ea3c42d13c71","sources":[{"source":"kautian","id":"23462"},{"source":"stti","id":"100872-1"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","臺中偏漳腔"],"tags":["礦物"],"main":true}
 {"key":"e1579a15dfbde864","hanji":"頂下歲","tl":"tíng-ē-hè","headword":"89b12f3a30422e7f","sources":[{"source":"kautian","id":"14302"}],"accents":[],"tags":[]}

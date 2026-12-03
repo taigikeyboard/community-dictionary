@@ -93,7 +93,7 @@
 {"key":"f19e100463e2a2c6","hanji":"話仙","tl":"uē-sian","headword":"53bb76e66d40f94c","sources":[{"source":"kautian","id":"14414"}],"accents":[],"tags":[],"main":true}
 {"key":"f1a0c54a7964a4c9","hanji":"規格","tl":"kui-keh","headword":"d10b787204e68eb0","sources":[{"source":"kautian","id":"22496"}],"accents":[],"tags":["形狀"],"main":true}
 {"key":"f1a52f743c46609a","hanji":"假做","tl":"ké-tsò","headword":"7b0fa4dadbc867e8","sources":[{"source":"kautian","id":"27388"}],"accents":[],"tags":["動作"],"main":true}
-{"key":"f1a54a8ee516c1fb","hanji":"童","tl":"tông","headword":"8cd19532e1241517","sources":[{"source":"kautian","id":"8775"}],"accents":[],"tags":["人生"],"main":true}
+{"key":"f1a54a8ee516c1fb","hanji":"童","tl":"tông","headword":"8cd19532e1241517","sources":[{"source":"kautian","id":"8775"}],"accents":[],"tags":["人生","姓名"],"main":true}
 {"key":"f1a7a194f0d72f78","hanji":"太陽能","tl":"thài-iông-lîng","headword":"7a0b2c7afd9c6be5","sources":[{"source":"stti","id":"100296-1"}],"accents":[],"tags":[]}
 {"key":"f1a94321ca659a79","hanji":"霜仔","tl":"sng-á","headword":"aecb6329775d426c","sources":[{"source":"kautian","id":"27633"}],"accents":["宜蘭偏漳腔"],"tags":["食物"],"main":true}
 {"key":"f1aac1f72549c1ef","hanji":"水族","tl":"tsuí-tso̍k","headword":"a2cb4a78d99314df","sources":[{"source":"kungge","id":"C1034"}],"accents":[],"tags":[]}
@@ -136,7 +136,7 @@
 {"key":"f1e588d15ec38bc3","hanji":"暗挲挲","tl":"àm-so-so","headword":"2207c82f62b5295a","sources":[{"source":"kautian","id":"19723"}],"accents":[],"tags":[],"main":true}
 {"key":"f1e6996cf4415fe7","hanji":"喋","tl":"sah","headword":"31c94eb5c38ab8ac","sources":[{"source":"kautian","id":"8169"}],"accents":["金門偏泉腔"],"tags":["個性"]}
 {"key":"f1e796a1113b2b4b","hanji":"工藝","tl":"kang-gē","headword":"41b8959fbcd1aa86","sources":[{"source":"kautian","id":"551"},{"source":"stti","id":"102878-1"}],"accents":[],"tags":["娛樂"],"main":true}
-{"key":"f1e873c90e0e9ce4","hanji":"董","tl":"táng","headword":"7b60cb2a9ec119a6","sources":[{"source":"kautian","id":"16384"}],"accents":[],"tags":[],"main":true}
+{"key":"f1e873c90e0e9ce4","hanji":"董","tl":"táng","headword":"7b60cb2a9ec119a6","sources":[{"source":"kautian","id":"16384"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"f1e9633420905f78","hanji":"套好","tl":"thò-hó","headword":"6038513b14bb8a9d","sources":[{"source":"kautian","id":"27515"}],"accents":[],"tags":[],"main":true}
 {"key":"f1e97aea23628356","hanji":"接尪","tl":"tsih-ang","headword":"cd72bb6c1ab30565","sources":[{"source":"kautian","id":"19794"}],"accents":[],"tags":[],"main":true}
 {"key":"f1ea19ec5a248788","hanji":"僭權","tl":"tshiàm-khuân","headword":"8d90a2b3888b53e3","sources":[{"source":"kautian","id":"27570"}],"accents":[],"tags":["動作"]}

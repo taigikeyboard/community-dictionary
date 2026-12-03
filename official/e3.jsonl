@@ -27,7 +27,7 @@
 {"key":"e328904aa4894959","hanji":"雞母蟲","tl":"ke-bór-thâng","headword":"6567f055c5e7b7bc","sources":[{"source":"kautian","id":"12672"}],"accents":["高雄混合腔"],"tags":["昆蟲"]}
 {"key":"e328f9948e2710df","hanji":"慶賀","tl":"khìng-hō","headword":"c35f45417623f8ff","sources":[{"source":"kautian","id":"11083"}],"accents":[],"tags":["交陪","風俗"],"main":true}
 {"key":"e32b97faa5110e8a","hanji":"車庫","tl":"tshia-khòo","headword":"4be0ae3510a136d4","sources":[{"source":"kautian","id":"23724"}],"accents":[],"tags":["建築"],"main":true}
-{"key":"e32c620cf0eb9bfb","hanji":"吉","tl":"kiat","headword":"e967fb1d3daf46f3","sources":[{"source":"kautian","id":"2113"}],"accents":[],"tags":["狀態"],"main":true}
+{"key":"e32c620cf0eb9bfb","hanji":"吉","tl":"kiat","headword":"e967fb1d3daf46f3","sources":[{"source":"kautian","id":"2113"}],"accents":[],"tags":["姓名","狀態"],"main":true}
 {"key":"e32ca12854fbde85","hanji":"馬術","tl":"bé-su̍t","headword":"44fbd324310c471a","sources":[{"source":"taigitv","id":"1092"}],"accents":[],"tags":["運動"]}
 {"key":"e32cbc106604f556","hanji":"環","tl":"khuân","headword":"a45d76bbe7fbc61b","sources":[{"source":"kautian","id":"12226"}],"accents":[],"tags":["形狀"],"main":true}
 {"key":"e32d59fc0f82ce60","hanji":"衫仔架","tl":"sann-á-kè","headword":"861a40fb642191ba","sources":[{"source":"kautian","id":"18670"},{"source":"stti","id":"103402-3"}],"accents":[],"tags":[],"main":true}
@@ -58,7 +58,7 @@
 {"key":"e35c482fae39f0fa","hanji":"酸甘","tl":"sng-kam","headword":"eb175575665898f2","sources":[{"source":"kautian","id":"28559"}],"accents":[],"tags":["色水"],"main":true}
 {"key":"e35d01cf97536ada","hanji":"棕蓑","tl":"tsang-sui","headword":"ba7786b7ef1d47ea","sources":[{"source":"kautian","id":"8510"},{"source":"kungge","id":"O1049"}],"accents":[],"tags":["衫仔褲"],"main":true}
 {"key":"e35d307ad8a97699","hanji":"側平夯","tl":"tshik-pînn-giâ","headword":"86b342b604dca1cd","sources":[{"source":"taigitv","id":"1847"}],"accents":[],"tags":["健身"]}
-{"key":"e35e1ec88c8eeb38","hanji":"吳","tl":"ngôo","headword":"de9e4ef3234dbbbf","sources":[{"source":"kautian","id":"14833"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","高雄混合腔","馬公偏泉腔","新竹偏泉腔"],"tags":[],"main":true}
+{"key":"e35e1ec88c8eeb38","hanji":"吳","tl":"ngôo","headword":"de9e4ef3234dbbbf","sources":[{"source":"kautian","id":"14833"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","高雄混合腔","馬公偏泉腔","新竹偏泉腔"],"tags":["姓名"],"main":true}
 {"key":"e35e2b6650734ef4","hanji":"海報","tl":"hái-pò","headword":"71882b45947a2af0","sources":[{"source":"kautian","id":"23921"}],"accents":[],"tags":[],"main":true}
 {"key":"e35e855405bb57b5","hanji":"色料","tl":"sik-liāu","headword":"07bfa9432d223c0d","sources":[{"source":"stti","id":"102587-1"}],"accents":[],"tags":[]}
 {"key":"e35ef2ef5a7efdbc","hanji":"樹杞林","tl":"Tshiū-kí-nâ","headword":"c434f32afbad2727","sources":[{"source":"kautian","id":"21771"}],"accents":[],"tags":["地號名"],"main":true}
@@ -104,7 +104,7 @@
 {"key":"e3a05abb51fccd31","hanji":"生門","tl":"sinn-mn̂g","headword":"860acef87b4f5028","sources":[{"source":"kautian","id":"28181"}],"accents":[],"tags":[]}
 {"key":"e3a1424fb79cc432","hanji":"性命","tl":"sìnn-miā","headword":"f4f027d9de79f31d","sources":[{"source":"kautian","id":"3904"}],"accents":[],"tags":["人生"]}
 {"key":"e3a1e4717fc760af","hanji":"鋒","tl":"hong","headword":"6656b9097f4e5451","sources":[{"source":"kautian","id":"16860"}],"accents":[],"tags":[],"main":true}
-{"key":"e3a37ffc02e06cfa","hanji":"陶","tl":"tô","headword":"ca41d7faff689b8d","sources":[{"source":"kautian","id":"15909"}],"accents":[],"tags":[],"main":true}
+{"key":"e3a37ffc02e06cfa","hanji":"陶","tl":"tô","headword":"ca41d7faff689b8d","sources":[{"source":"kautian","id":"15909"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"e3a771b2bb5043e1","hanji":"鹹菜絪","tl":"kiâm-tshài-in","headword":"f8f3292e65b7768b","sources":[{"source":"kautian","id":"29547"}],"accents":[],"tags":[],"main":true}
 {"key":"e3a9773bf06816f1","hanji":"湯餃","tl":"thng-kiáu","headword":"bbee441a90d6b35b","sources":[{"source":"taigitv","id":"813"}],"accents":[],"tags":["食物","料理"]}
 {"key":"e3a9f70c0a0e932c","hanji":"燒唿唿","tl":"sio-hut-hut","headword":"39775630066ecbf2","sources":[{"source":"kautian","id":"14483"}],"accents":[],"tags":["天氣"],"main":true}

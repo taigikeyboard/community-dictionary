@@ -39,7 +39,7 @@
 {"key":"95468caafcea828c","hanji":"蓬蓬坱","tl":"phōng-phōng-ing","headword":"258accac45df25e9","sources":[{"source":"kautian","id":"29307"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"9548bd0d65bcddb9","hanji":"八仙","tl":"pat-sian","headword":"92ca6a42e3410557","sources":[{"source":"kautian","id":"80"}],"accents":[],"tags":["神明"],"main":true}
 {"key":"9549042fc76a0f53","hanji":"睏癖","tl":"khùn-phiah","headword":"289506450d0c6c40","sources":[{"source":"kautian","id":"14338"}],"accents":[],"tags":["個性"],"main":true}
-{"key":"954b9cb8997f7346","hanji":"蔡","tl":"tshuà","headword":"08aa698eb625e000","sources":[{"source":"kautian","id":"16810"}],"accents":[],"tags":[],"main":true}
+{"key":"954b9cb8997f7346","hanji":"蔡","tl":"tshuà","headword":"08aa698eb625e000","sources":[{"source":"kautian","id":"16810"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"954c57875e81f505","hanji":"縛冬瓜箍","tl":"pa̍k-tang-kue-khoo","headword":"080059aa8e75849f","sources":[{"source":"kungge","id":"P4011"}],"accents":[],"tags":[]}
 {"key":"954c7cf9b23d6b9d","hanji":"仙楂","tl":"sian-tsa","headword":"7bc138d287f61768","sources":[{"source":"taigitv","id":"780"}],"accents":[],"tags":["食物","植物"]}
 {"key":"954ec30ff6639049","hanji":"先","tl":"sian","headword":"359e9416b1d815ab","sources":[{"source":"kautian","id":"2052"}],"accents":[],"tags":["時間","人生","程度"],"main":true}

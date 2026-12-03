@@ -14,7 +14,7 @@
 {"key":"3d12d746b508c913","hanji":"烏雲母","tl":"oo-hûn-bó","headword":"f19914d8b78c1032","sources":[{"source":"stti","id":"101929-1"}],"accents":[],"tags":[]}
 {"key":"3d1356d8fba52d76","hanji":"得票","tl":"tit-phiò","headword":"6f2edcf6d27da036","sources":[{"source":"kautian","id":"26412"}],"accents":[],"tags":["狀態"]}
 {"key":"3d142892825cd30c","hanji":"網際","tl":"bāng-tsè","headword":"3d6e72292aa1f83c","sources":[{"source":"kautian","id":"23523"}],"accents":[],"tags":["網路"],"main":true}
-{"key":"3d157eac3d1ea8e6","hanji":"牟","tl":"Bôo","headword":"a83166f13caf9fbd","sources":[{"source":"kautian","id":"21855"}],"accents":[],"tags":[],"main":true}
+{"key":"3d157eac3d1ea8e6","hanji":"牟","tl":"Bôo","headword":"a83166f13caf9fbd","sources":[{"source":"kautian","id":"21855"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"3d160230e67ee319","hanji":"尪仔粉條","tl":"ang-á-hún-tiâu","headword":"562a5f184c3fd43e","sources":[{"source":"taigitv","id":"1460"}],"accents":[],"tags":["化妝"]}
 {"key":"3d19589b8df63617","hanji":"觀感","tl":"kuan-kám","headword":"e399f9c9d8b8ee5d","sources":[{"source":"kautian","id":"24972"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"3d1f50e6ab545bc6","hanji":"冰淇淋","tl":"ping-kî-lîm","headword":"1753bdb6ce0c2c14","sources":[{"source":"kautian","id":"24450"}],"accents":[],"tags":["食物"],"main":true}
@@ -84,7 +84,7 @@
 {"key":"3d927ca9205aa1a8","hanji":"𣛮籃","tl":"siānn-nâ","headword":"e4cd37d1b16b971b","sources":[{"source":"kautian","id":"13535"}],"accents":["三峽偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["用具"],"main":true}
 {"key":"3d92805485eb9210","hanji":"肝包油","tl":"kuann-pau-iû","headword":"8b0227ed289b3307","sources":[{"source":"stti","id":"104007-1"}],"accents":[],"tags":[]}
 {"key":"3d965e6d345df7c7","hanji":"牽涉","tl":"khan-sia̍p","headword":"574a2e61a49e68a3","sources":[{"source":"kautian","id":"23775"}],"accents":[],"tags":["動作"],"main":true}
-{"key":"3d9a226c7613db23","hanji":"賀","tl":"hō","headword":"9f04b6215ad60704","sources":[{"source":"kautian","id":"16180"}],"accents":[],"tags":[],"main":true}
+{"key":"3d9a226c7613db23","hanji":"賀","tl":"hō","headword":"9f04b6215ad60704","sources":[{"source":"kautian","id":"16180"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"3d9c5d57a5a9ba12","hanji":"疼心","tl":"thiànn-sim","headword":"8ef24a71f964db69","sources":[{"source":"kautian","id":"13704"}],"accents":[],"tags":[],"main":true}
 {"key":"3d9ca260f870ac60","hanji":"幼貨","tl":"iù-huè","headword":"02dd7f9e5e764d52","sources":[{"source":"kautian","id":"1768"}],"accents":[],"tags":[],"main":true}
 {"key":"3da0d939ce798ec6","hanji":"鈗","tl":"uínn","headword":"ace2452de4ed4804","sources":[{"source":"kautian","id":"16198"}],"accents":["宜蘭偏漳腔"],"tags":[]}

@@ -16,7 +16,7 @@
 {"key":"530f1c229566a59b","hanji":"銀紙","tl":"gûn-tsuá","headword":"de4fbd9969b8b450","sources":[{"source":"kautian","id":"10886"}],"accents":[],"tags":["風俗"]}
 {"key":"530f75ef10e4c7e0","hanji":"惡意","tl":"ok-ì","headword":"5304725954f50829","sources":[{"source":"kautian","id":"23244"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"5310ca9f1a7faf6b","hanji":"磨台","tl":"buâ-tâi","headword":"6df2c2b985856dce","sources":[{"source":"kungge","id":"S6001"}],"accents":[],"tags":["工具"]}
-{"key":"531123e921756274","hanji":"標點符號","tl":"piau-tiám hû-hō","headword":"3b59524912dfc73e","sources":[{"source":"stti","id":"102340-1"}],"accents":[],"tags":[]}
+{"key":"531123e921756274","hanji":"標點符號","tl":"piau-tiám hû-hō","headword":"3b59524912dfc73e","sources":[{"source":"stti","id":"102340-1"}],"accents":[],"tags":["標點"]}
 {"key":"531131a2701eee5f","hanji":"查明","tl":"tshâ-bîng","headword":"be50a71b45d45546","sources":[{"source":"kautian","id":"26245"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"531207e41cbea8ef","hanji":"淨利","tl":"tsīng-lī","headword":"cbcd655e330623b4","sources":[{"source":"kautian","id":"23502"}],"accents":[],"tags":["財產"],"main":true}
 {"key":"5313717d5a620430","hanji":"臭腥公","tl":"tshàu-tshinn-kong","headword":"6e6d2546c28141d7","sources":[{"source":"kautian","id":"6598"}],"accents":[],"tags":["動物"]}
@@ -37,7 +37,7 @@
 {"key":"5331a5aa5e34e80c","hanji":"雨傘樹","tl":"hōo-suànn-tshiū","headword":"e46f3cd505a5515d","sources":[{"source":"kautian","id":"27487"}],"accents":[],"tags":["花草"],"main":true}
 {"key":"53329bb3f6c66b78","hanji":"捕逸","tl":"póo-i̍k","headword":"2a198be017dc64c5","sources":[{"source":"taigitv","id":"2244"}],"accents":[],"tags":["野球","球類"]}
 {"key":"5332cc05b511d6f2","hanji":"登山自由車","tl":"ting-san tsū-iû-tshia","headword":"b5040939526e133d","sources":[{"source":"taigitv","id":"1054"}],"accents":[],"tags":["運動"]}
-{"key":"5334c9b52be0b1f7","hanji":"季","tl":"kuì","headword":"ff74c013e920d689","sources":[{"source":"kautian","id":"3806"}],"accents":[],"tags":["時間","稱呼","數詞"],"main":true}
+{"key":"5334c9b52be0b1f7","hanji":"季","tl":"kuì","headword":"ff74c013e920d689","sources":[{"source":"kautian","id":"3806"}],"accents":[],"tags":["時間","稱呼","姓名","數詞"],"main":true}
 {"key":"5335f5b1ade873e3","hanji":"菜尾","tl":"tshài-bué","headword":"a51b686ce27bca3e","sources":[{"source":"kautian","id":"8944"}],"accents":[],"tags":["食物"],"main":true}
 {"key":"5337ce71a6d1addc","hanji":"半奸忠","tl":"puànn-kan-tiong","headword":"b4e44b2fbe6aef6d","sources":[{"source":"kautian","id":"13962"}],"accents":[],"tags":[],"main":true}
 {"key":"5337fe3db2f61f81","hanji":"一來","tl":"it--lâi","headword":"7110560a283cba14","sources":[{"source":"kautian","id":"17"}],"accents":[],"tags":["副詞"],"main":true}
@@ -67,7 +67,7 @@
 {"key":"535e8b1060df69d2","hanji":"袂見笑","tl":"buē-kiàn-siàu","headword":"0ca30a48fb41f98e","sources":[{"source":"kautian","id":"6642"}],"accents":[],"tags":[]}
 {"key":"535f5e1d8cca9b4f","hanji":"上","tl":"siāng","headword":"b9c4e36ac9b6d0f9","sources":[{"source":"kautian","id":"14620"}],"accents":[],"tags":[],"main":true}
 {"key":"5361162ac841a71a","hanji":"倒面","tl":"tòr-bīn","headword":"4ff501ab2f5260c0","sources":[{"source":"kautian","id":"5746"}],"accents":["臺南混合腔"],"tags":["方位"]}
-{"key":"53618993cbfc3680","hanji":"國稅局","tl":"Kok-sè-kio̍k","headword":"1ae7e91e33444320","sources":[{"source":"kautian","id":"23939"}],"accents":[],"tags":["團體"]}
+{"key":"53618993cbfc3680","hanji":"國稅局","tl":"Kok-sè-kio̍k","headword":"1ae7e91e33444320","sources":[{"source":"kautian","id":"23939"}],"accents":[],"tags":["機關"]}
 {"key":"5363fe25c73879f5","hanji":"豬頭皮","tl":"tu-thâu-phê","headword":"91170ec9936dcacd","sources":[{"source":"kautian","id":"11469"}],"accents":["臺北偏泉腔"],"tags":["病症","食物","動物"]}
 {"key":"536616e0a181c5a3","hanji":"畢宿五","tl":"Pit-siù-gōo","headword":"6a4a688335eae54e","sources":[{"source":"stti","id":"101651-1"}],"accents":[],"tags":[]}
 {"key":"53663c30bccf87ba","hanji":"痡心","tl":"pôo-sim","headword":"07e48c07b656421e","sources":[{"source":"kautian","id":"8698"}],"accents":[],"tags":["植物"],"main":true}

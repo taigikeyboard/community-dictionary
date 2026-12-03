@@ -152,10 +152,10 @@
 {"key":"85ed5ef917235cf8","hanji":"發財","tl":"huat-tsâi","headword":"318e5f1ec7ea079f","sources":[{"source":"kautian","id":"25797"}],"accents":[],"tags":["財務"],"main":true}
 {"key":"85ef26f31acd4f8f","hanji":"水雞","tl":"tsuí-kere","headword":"b6ed6e65ef52eeec","sources":[{"source":"kautian","id":"1192"}],"accents":["三峽偏泉腔"],"tags":["人體","動物"]}
 {"key":"85ef83f36fcc1922","hanji":"硩驚","tl":"teh-kiann","headword":"cbbd378c1060c874","sources":[{"source":"kautian","id":"8814"}],"accents":[],"tags":["風俗"],"main":true}
-{"key":"85efd5ca7401d973","hanji":"戶","tl":"hōo","headword":"f528bd3723b98be8","sources":[{"source":"kautian","id":"793"}],"accents":[],"tags":["建築","婚姻","數詞"],"main":true}
+{"key":"85efd5ca7401d973","hanji":"戶","tl":"hōo","headword":"f528bd3723b98be8","sources":[{"source":"kautian","id":"793"}],"accents":[],"tags":["建築","婚姻","姓名","數詞"],"main":true}
 {"key":"85f21211e880f723","hanji":"景美溪","tl":"Kíng-bé-khe","headword":"46e2952825707723","sources":[{"source":"kautian","id":"21429"}],"accents":[],"tags":["河川"],"main":true}
 {"key":"85f404a000318754","hanji":"走江湖","tl":"tsáu-kang-ôo","headword":"aa62e10344c5976a","sources":[{"source":"kautian","id":"3424"}],"accents":[],"tags":[],"main":true}
-{"key":"85f48ea4c3aa5490","hanji":"石","tl":"tsio̍h","headword":"292f118d1118e870","sources":[{"source":"kautian","id":"1856"}],"accents":[],"tags":["地理","稱呼","數詞"],"main":true}
+{"key":"85f48ea4c3aa5490","hanji":"石","tl":"tsio̍h","headword":"292f118d1118e870","sources":[{"source":"kautian","id":"1856"}],"accents":[],"tags":["地理","稱呼","姓名","數詞"],"main":true}
 {"key":"85f5ba35a6816359","hanji":"環保人士","tl":"khuân-pó jîn-sū","headword":"ab7d014b2a41a42c","sources":[{"source":"stti","id":"102511-1"}],"accents":[],"tags":[]}
 {"key":"85f704eba58caaf8","hanji":"箏形","tl":"tsing-hîng","headword":"e22370d0a32e4b7d","sources":[{"source":"stti","id":"104707-1"}],"accents":[],"tags":[]}
 {"key":"85f787cec3b7d8a4","hanji":"斷定","tl":"tuàn-tīng","headword":"ddc852d696243499","sources":[{"source":"kautian","id":"26713"}],"accents":[],"tags":[],"main":true}

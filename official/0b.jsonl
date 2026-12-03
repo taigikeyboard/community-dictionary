@@ -24,12 +24,12 @@
 {"key":"0b1d4186eeeefed9","hanji":"奕","tl":"ī","headword":"867de4323c4dbde8","sources":[{"source":"kautian","id":"4823"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["娛樂"],"main":true}
 {"key":"0b1d85123d37f1af","hanji":"法鬥","tl":"Huat-tàu","headword":"b07ee072810ac057","sources":[{"source":"taigitv","id":"1950"}],"accents":[],"tags":["寵物"]}
 {"key":"0b1e334549b12136","hanji":"衫摺路","tl":"sann-tsih-lōo","headword":"a7d18c147c601f17","sources":[{"source":"kungge","id":"W5007"}],"accents":[],"tags":[]}
-{"key":"0b1ed519efde7630","hanji":"風","tl":"hong","headword":"817ecace79fccce1","sources":[{"source":"kautian","id":"5567"},{"source":"stti","id":"101296-1"}],"accents":["馬公偏泉腔"],"tags":["現象","天氣","天文","數詞"],"main":true}
+{"key":"0b1ed519efde7630","hanji":"風","tl":"hong","headword":"817ecace79fccce1","sources":[{"source":"kautian","id":"5567"},{"source":"stti","id":"101296-1"}],"accents":["馬公偏泉腔"],"tags":["現象","天氣","天文","姓名","數詞"],"main":true}
 {"key":"0b23b38c2fe6aa44","hanji":"新屋區","tl":"Sin-ok-khu","headword":"601da45475bd8637","sources":[{"source":"kautian","id":"20958"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"0b255d5101586647","hanji":"儒家","tl":"Lû-ka","headword":"8b3aa9f158e8f4e6","sources":[{"source":"kautian","id":"26674"}],"accents":[],"tags":["教育"]}
 {"key":"0b2644b89f0d5904","hanji":"風調雨順","tl":"hong-tiâu-ú-sūn","headword":"aa8a552d9b32c3b7","sources":[{"source":"kautian","id":"5670"},{"source":"kungge","id":"C5019"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"0b27421f9461a212","hanji":"木瓜山","tl":"Bo̍k-kue-suann","headword":"93a9a5889bb8a257","sources":[{"source":"kautian","id":"20550"}],"accents":[],"tags":["山脈"],"main":true}
-{"key":"0b29519419134cb0","hanji":"桑","tl":"song","headword":"8ffd328fd7273445","sources":[{"source":"kautian","id":"15512"}],"accents":[],"tags":[],"main":true}
+{"key":"0b29519419134cb0","hanji":"桑","tl":"song","headword":"8ffd328fd7273445","sources":[{"source":"kautian","id":"15512"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"0b29d613bb9ce193","hanji":"si-hong雞卵糕","tl":"si-hong kue-nn̄g-ko","headword":"832d597ef17a70f6","sources":[{"source":"taigitv","id":"845"}],"accents":[],"tags":["食物","點心"]}
 {"key":"0b2e6dd368be8479","hanji":"何苦","tl":"hô-khóo","headword":"17b1926add496de9","sources":[{"source":"kautian","id":"2914"}],"accents":[],"tags":["副詞"],"main":true}
 {"key":"0b2f0de1b2c9f174","hanji":"陷阱","tl":"hām-tsínn","headword":"6961b61fcc4654bc","sources":[{"source":"kautian","id":"24309"}],"accents":[],"tags":["災害"]}

@@ -56,7 +56,7 @@
 {"key":"a367b9814605e127","hanji":"核武","tl":"hu̍t-bú","headword":"8a93ac41f7b14cd9","sources":[{"source":"kautian","id":"22873"}],"accents":[],"tags":["工業"]}
 {"key":"a3684b5392664990","hanji":"別人","tl":"pa̍t-lâng","headword":"c289dedf19d6417c","sources":[{"source":"kautian","id":"2969"}],"accents":[],"tags":[],"main":true}
 {"key":"a3688319ad4ad50e","hanji":"搦屎搦尿","tl":"la̍k-sái-la̍k-jiō","headword":"9571013bda19216d","sources":[{"source":"kautian","id":"9514"}],"accents":[],"tags":["人生"],"main":true}
-{"key":"a36979c543205118","hanji":"遲","tl":"tî","headword":"511148dfa86e3c5e","sources":[{"source":"kautian","id":"17004"}],"accents":[],"tags":[],"main":true}
+{"key":"a36979c543205118","hanji":"遲","tl":"tî","headword":"511148dfa86e3c5e","sources":[{"source":"kautian","id":"17004"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"a36d5f6d56243362","hanji":"發性地","tl":"huat-sìng-tē","headword":"c6726b7dcf87ffb9","sources":[{"source":"kautian","id":"8715"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"a36ec2e704e83b85","hanji":"十八變","tl":"tsa̍p-pueh-piàn","headword":"dec4d90f2f2eadb3","sources":[{"source":"kautian","id":"68"}],"accents":[],"tags":["才調","形狀","狀態"]}
 {"key":"a371d58c517e0c25","hanji":"禮拜堂","tl":"lé-pài-tn̂g","headword":"bb14049a6332dcca","sources":[{"source":"kautian","id":"12533"},{"source":"stti","id":"104180-2"}],"accents":[],"tags":["建築","神明"],"main":true}
@@ -68,7 +68,7 @@
 {"key":"a37ea0a079b3a4dc","hanji":"爸","tl":"pa","headword":"17356fbcadd2ecd1","sources":[{"source":"kautian","id":"4323"}],"accents":[],"tags":["稱呼","家庭"]}
 {"key":"a37fb681465ba434","hanji":"懸","tl":"kuân","headword":"dba8dd4c03f27d32","sources":[{"source":"kautian","id":"12963"},{"source":"stti","id":"101505-1"}],"accents":["鹿港偏泉腔","三峽偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["程度","形狀"],"main":true}
 {"key":"a3808b9443159619","hanji":"臺灣原住民","tl":"Tâi-uân Guân-tsū-bîn","headword":"9b12aa3893f3f4dc","sources":[{"source":"stti","id":"102248-1"}],"accents":[],"tags":[]}
-{"key":"a381e09a7d3f9c36","hanji":"直轄市議會","tl":"ti̍t-hat-tshī gī-huē","headword":"6712c62d99a53898","sources":[{"source":"stti","id":"101051-1"}],"accents":[],"tags":[]}
+{"key":"a381e09a7d3f9c36","hanji":"直轄市議會","tl":"ti̍t-hat-tshī gī-huē","headword":"6712c62d99a53898","sources":[{"source":"stti","id":"101051-1"}],"accents":[],"tags":["機關"]}
 {"key":"a38236a53e06e646","hanji":"變魍","tl":"pìnn-báng","headword":"5688c5aec5da169c","sources":[{"source":"kautian","id":"20299"}],"accents":[],"tags":[],"main":true}
 {"key":"a38556ee4e4630ee","hanji":"水槽","tl":"tsuí-tsô","headword":"13b041bcb907fef3","sources":[{"source":"kautian","id":"1146"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"a3858166a49a1708","hanji":"蓄厝","tl":"hak-tshù","headword":"652cc0fb88d43ee9","sources":[{"source":"kautian","id":"10793"}],"accents":[],"tags":["稅厝","財務"],"main":true}

@@ -41,7 +41,7 @@
 {"key":"1c36081cdbd83106","hanji":"關稅","tl":"kuan-sè","headword":"e5f2f080cee31251","sources":[{"source":"kautian","id":"12914"}],"accents":[],"tags":["財產"]}
 {"key":"1c38ba918e0a61bc","hanji":"拘束","tl":"khu-sok","headword":"140ef0e17c8b77f6","sources":[{"source":"kautian","id":"4022"}],"accents":[],"tags":["個性","動作"],"main":true}
 {"key":"1c3ab5800177d597","hanji":"荐","tl":"tsiàn","headword":"0064797b4a8f4f5c","sources":[{"source":"kautian","id":"15620"}],"accents":[],"tags":[],"main":true}
-{"key":"1c3aee44af9bc7dd","hanji":"梁","tl":"niû","headword":"91029e26aa79212e","sources":[{"source":"kautian","id":"15763"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":[],"main":true}
+{"key":"1c3aee44af9bc7dd","hanji":"梁","tl":"niû","headword":"91029e26aa79212e","sources":[{"source":"kautian","id":"15763"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["姓名"],"main":true}
 {"key":"1c3b826ed2d1dc80","hanji":"食硬癖","tl":"tsia̍h-ngī-phiah","headword":"eecf00182dc2b751","sources":[{"source":"kautian","id":"29871"}],"accents":[],"tags":[]}
 {"key":"1c3c7c75ad4ed961","hanji":"厝蓋","tl":"tshù-kuà","headword":"e4ba5efce3b78bc6","sources":[{"source":"kautian","id":"28415"}],"accents":[],"tags":["建築"],"main":true}
 {"key":"1c3d07d375119a6e","hanji":"分店","tl":"hun-tiàm","headword":"809d3fc61140978e","sources":[{"source":"kautian","id":"24015"}],"accents":[],"tags":[],"main":true}
@@ -158,7 +158,7 @@
 {"key":"1cd6b76288fc914b","hanji":"西洋萵仔菜","tl":"se-iûnn e-á-tshài","headword":"971aeaf71080a6fd","sources":[{"source":"taigitv","id":"734"}],"accents":[],"tags":["食物","植物"]}
 {"key":"1cd88582340badc1","hanji":"躼跤仔","tl":"liò-kha-á","headword":"0da7085b05618399","sources":[{"source":"kautian","id":"13451"}],"accents":[],"tags":["外貌","鳥類"]}
 {"key":"1cd8b36f282dc731","hanji":"蓮花","tl":"liân-hue","headword":"ec6bb4d619415fa3","sources":[{"source":"kautian","id":"11315"}],"accents":[],"tags":["食物","碗箸","花草"],"main":true}
-{"key":"1cd9567440a8194f","hanji":"文","tl":"bûn","headword":"5e30df7bfe81d7b7","sources":[{"source":"kautian","id":"796"}],"accents":[],"tags":["家庭","語言","態度"],"main":true}
+{"key":"1cd9567440a8194f","hanji":"文","tl":"bûn","headword":"5e30df7bfe81d7b7","sources":[{"source":"kautian","id":"796"}],"accents":[],"tags":["家庭","姓名","語言","態度"],"main":true}
 {"key":"1cda74c19da66824","hanji":"管顧","tl":"kuán-kòo","headword":"2eaade3638293e35","sources":[{"source":"kautian","id":"10743"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"1cdb874b11a3d9ad","hanji":"口氣","tl":"kháu-khì","headword":"2ab0a14d479ffa26","sources":[{"source":"kautian","id":"418"}],"accents":[],"tags":["態度"],"main":true}
 {"key":"1cdc44793c40504f","hanji":"枯焦","tl":"koo-tâ","headword":"9dd13d8aca69e2fd","sources":[{"source":"kautian","id":"28551"}],"accents":[],"tags":["植物","表情"]}

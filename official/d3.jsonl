@@ -8,7 +8,7 @@
 {"key":"d30fb91423d0e6be","hanji":"印象主義","tl":"Ìn-siōng Tsú-gī","headword":"b5d0293618b0fbb7","sources":[{"source":"stti","id":"103293-1"}],"accents":[],"tags":[]}
 {"key":"d30ff8ad37c84262","hanji":"勇者","tl":"ióng-tsiá","headword":"820bf5436fb8c2a5","sources":[{"source":"kautian","id":"24252"}],"accents":[],"tags":[],"main":true}
 {"key":"d310a1195efd45bb","hanji":"接送","tl":"tsiap-sàng","headword":"5d7819e03bd4a27d","sources":[{"source":"kautian","id":"25223"}],"accents":[],"tags":["勞動"],"main":true}
-{"key":"d311bf3060c160bb","hanji":"山歌","tl":"san-ko","headword":"e7250cc9135ff80a","sources":[{"source":"kautian","id":"25444"}],"accents":[],"tags":["戲劇"],"main":true}
+{"key":"d311bf3060c160bb","hanji":"山歌","tl":"san-ko","headword":"e7250cc9135ff80a","sources":[{"source":"kautian","id":"25444"}],"accents":[],"tags":["歌"],"main":true}
 {"key":"d311dec8f85b701a","hanji":"竹雞仔","tl":"tik-kue-á","headword":"b6ec7949af9570ce","sources":[{"source":"kautian","id":"2815"}],"accents":[],"tags":["鳥類"]}
 {"key":"d3168fd42e1e53da","hanji":"禪","tl":"siâm","headword":"87b6d52554d285b9","sources":[{"source":"kautian","id":"12234"}],"accents":[],"tags":["風俗"]}
 {"key":"d317536219cdf7f1","hanji":"洗衫枋","tl":"sé-sann-pang","headword":"45cde4e87c04ad2a","sources":[{"source":"kautian","id":"5148"}],"accents":["宜蘭偏漳腔","臺中偏漳腔"],"tags":["用具","針黹"],"main":true}
@@ -18,7 +18,7 @@
 {"key":"d31da21ed07269ce","hanji":"sir-tián-lè-sù","tl":"sir-tián-lè-sù","headword":"2f53f0e88273e1a1","sources":[{"source":"kautian","id":"20506"}],"accents":[],"tags":["外來語"],"main":true}
 {"key":"d31e4d2da9bc2919","hanji":"炮仔","tl":"phàu-á","headword":"f05d68d893cc42dd","sources":[{"source":"kautian","id":"5181"}],"accents":[],"tags":["娛樂"],"main":true}
 {"key":"d31e7e3f69d0ae1d","hanji":"標準化防禦率","tl":"piau-tsún-huà hông-gū-lu̍t","headword":"bcec511d3d68d2a4","sources":[{"source":"taigitv","id":"2356"}],"accents":[],"tags":["野球","球類"]}
-{"key":"d3213ff07c5c6696","hanji":"史","tl":"sú","headword":"cf010e404db011bf","sources":[{"source":"kautian","id":"14696"}],"accents":[],"tags":[],"main":true}
+{"key":"d3213ff07c5c6696","hanji":"史","tl":"sú","headword":"cf010e404db011bf","sources":[{"source":"kautian","id":"14696"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"d324b97742ee1ac8","hanji":"頓椅頓桌","tl":"tǹg-í-tǹg-toh","headword":"11018a0cdb7bea08","sources":[{"source":"kautian","id":"10324"}],"accents":[],"tags":["肢體"],"main":true}
 {"key":"d326f8752d17bf14","hanji":"基地","tl":"ki-tuē","headword":"6ba11811ef774dac","sources":[{"source":"kautian","id":"7093"}],"accents":[],"tags":["建築","軍事"]}
 {"key":"d329132b63dda2b2","hanji":"相公","tl":"siòng-kong","headword":"8210efea7fada54d","sources":[{"source":"kautian","id":"5231"}],"accents":[],"tags":["稱呼","婚姻"],"main":true}

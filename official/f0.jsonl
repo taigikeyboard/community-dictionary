@@ -87,7 +87,7 @@
 {"key":"f078a6d665f9c415","hanji":"細漢","tl":"sè-hàn","headword":"346c645a67026d16","sources":[{"source":"kautian","id":"7768"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":[],"main":true}
 {"key":"f078ca20686ff46c","hanji":"插喙插舌","tl":"tshap-tshuì-tshap-tsi̍h","headword":"b02b8fc3f5e593d4","sources":[{"source":"kautian","id":"8388"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"f078dc47c7d29113","hanji":"杜鵑","tl":"tōo-kuan","headword":"abd00f53549354be","sources":[{"source":"kautian","id":"3269"}],"accents":[],"tags":["鳥類","花草"],"main":true}
-{"key":"f07bb7330f186001","hanji":"尹","tl":"Ún","headword":"ff6f432d1af47089","sources":[{"source":"kautian","id":"21818"}],"accents":[],"tags":[],"main":true}
+{"key":"f07bb7330f186001","hanji":"尹","tl":"Ún","headword":"ff6f432d1af47089","sources":[{"source":"kautian","id":"21818"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"f07c906c9fba656c","hanji":"保正","tl":"pó-tsìng","headword":"db04842c1329181d","sources":[{"source":"kautian","id":"4709"}],"accents":[],"tags":["服務"]}
 {"key":"f07e7cd0c093da7b","hanji":"心意","tl":"sim-ì","headword":"d9c1d06137f8163f","sources":[{"source":"kautian","id":"1095"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"f07f5ae04a5a82ed","hanji":"毋通","tl":"m̄-thang","headword":"5564067b4c403cb5","sources":[{"source":"kautian","id":"1060"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔"],"tags":["副詞"],"main":true}

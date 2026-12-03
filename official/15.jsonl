@@ -101,7 +101,7 @@
 {"key":"15b71bdf3edd9e71","hanji":"小賣","tl":"sió-buē","headword":"b837c2f69efdb663","sources":[{"source":"kautian","id":"522"}],"accents":[],"tags":["商業"]}
 {"key":"15ba1de0fbeaede5","hanji":"拋捙輪","tl":"pha-tshia-lin","headword":"1c7859a6ac6fbdc8","sources":[{"source":"kautian","id":"4025"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔"],"tags":["肢體"],"main":true}
 {"key":"15bbdc4905424d2f","hanji":"溶去","tl":"iûnn--khì","headword":"e95c7ec814bf215f","sources":[{"source":"stti","id":"102006-1"}],"accents":[],"tags":[]}
-{"key":"15bc87da7be03b17","hanji":"連","tl":"liân","headword":"2eb116a0f77917c1","sources":[{"source":"kautian","id":"7905"}],"accents":[],"tags":["連詞"],"main":true}
+{"key":"15bc87da7be03b17","hanji":"連","tl":"liân","headword":"2eb116a0f77917c1","sources":[{"source":"kautian","id":"7905"}],"accents":[],"tags":["姓名","連詞"],"main":true}
 {"key":"15bcbc46db8c1d3f","hanji":"飯","tl":"huān","headword":"9cc07767f5ffc6e0","sources":[{"source":"kautian","id":"16213"}],"accents":[],"tags":[],"main":true}
 {"key":"15be203bbc98978c","hanji":"牛罵頭","tl":"Gû-mâ-thâu","headword":"47176321a602cf41","sources":[{"source":"kautian","id":"21599"}],"accents":[],"tags":["地號名"],"main":true}
 {"key":"15be8230505544e3","hanji":"豐富","tl":"hong-hù","headword":"a07c1619996d01e1","sources":[{"source":"kautian","id":"12635"}],"accents":[],"tags":["車站","地號名","狀態"],"main":true}
@@ -127,7 +127,7 @@
 {"key":"15df634e09b712ef","hanji":"拼貼畫","tl":"phing-tah-uē","headword":"f48ceec80586ea27","sources":[{"source":"stti","id":"103744-1"}],"accents":[],"tags":[]}
 {"key":"15e06a6f7cb28efd","hanji":"鈍跤鈍手","tl":"tūn-kha-tūn-tshiú","headword":"078bc1b39ff99392","sources":[{"source":"kautian","id":"20134"}],"accents":[],"tags":["才調"],"main":true}
 {"key":"15e14505de4ca440","hanji":"斑","tl":"pan","headword":"968442e5ca2a4ed4","sources":[{"source":"kautian","id":"16015"}],"accents":[],"tags":[],"main":true}
-{"key":"15e2c1cf30489f1b","hanji":"公所","tl":"kong-sóo","headword":"72e460293f0b3b00","sources":[{"source":"kautian","id":"666"}],"accents":[],"tags":["政治"],"main":true}
+{"key":"15e2c1cf30489f1b","hanji":"公所","tl":"kong-sóo","headword":"72e460293f0b3b00","sources":[{"source":"kautian","id":"666"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"15e32b7681b36454","hanji":"彩霞","tl":"tshái-hâ","headword":"d551229248c80604","sources":[{"source":"stti","id":"103814-3"}],"accents":[],"tags":[]}
 {"key":"15e4d24f99471bd5","hanji":"認捌","tl":"līn-bat","headword":"32442e47674effc6","sources":[{"source":"kautian","id":"14451"}],"accents":[],"tags":[]}
 {"key":"15e68e6a8498f09f","hanji":"出去","tl":"tshut-khì","headword":"125ba2550f263d0e","sources":[{"source":"kautian","id":"22551"}],"accents":[],"tags":[],"main":true}
@@ -137,7 +137,7 @@
 {"key":"15ef233bf41d2e5a","hanji":"每局被上壘率","tl":"muí kio̍k pī tsiūnn-luí-lu̍t","headword":"4e660f4ac5144a3e","sources":[{"source":"taigitv","id":"2385"}],"accents":[],"tags":["野球","球類"]}
 {"key":"15efd27c999b6e8b","hanji":"西北雨","tl":"sai-pak-hǒo","headword":"def7efa33b3e229b","sources":[{"source":"kautian","id":"2838"}],"accents":["鹿港偏泉腔"],"tags":["現象","天氣"]}
 {"key":"15f1b201cf1b2d39","hanji":"人心","tl":"lîn-sim","headword":"4f5df2ceabddd73b","sources":[{"source":"kautian","id":"24397"}],"accents":[],"tags":["做人"]}
-{"key":"15f44b3e7c376275","hanji":"台積電","tl":"Tâi-tsik-tiān","headword":"a93e2ac14e593bee","sources":[{"source":"taigitv","id":"282"}],"accents":[],"tags":["商業","經濟","工業"]}
+{"key":"15f44b3e7c376275","hanji":"台積電","tl":"Tâi-tsik-tiān","headword":"a93e2ac14e593bee","sources":[{"source":"taigitv","id":"282"}],"accents":[],"tags":["經濟","公司","工業"]}
 {"key":"15f4c63ff54e4f36","hanji":"秩","tl":"tia̍t","headword":"56fb890ca10f2755","sources":[{"source":"kautian","id":"15569"}],"accents":[],"tags":[],"main":true}
 {"key":"15f62258b69c35b5","hanji":"北斗星","tl":"pak-táu-tshenn","headword":"511fd0cd49b212c6","sources":[{"source":"kautian","id":"18011"}],"accents":[],"tags":[],"main":true}
 {"key":"15fa1296f9b020a8","hanji":"你","tl":"lú","headword":"f071485521d861fb","sources":[{"source":"kautian","id":"2868"}],"accents":["臺北偏泉腔","馬公偏泉腔"],"tags":["代名詞"]}

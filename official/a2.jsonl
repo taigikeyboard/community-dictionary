@@ -32,7 +32,7 @@
 {"key":"a230a27cbdf97048","hanji":"參茸","tl":"sim-jiông","headword":"15bcca440b5e915f","sources":[{"source":"kautian","id":"7045"}],"accents":[],"tags":["醫療","食物"],"main":true}
 {"key":"a2312b4c38092c4b","hanji":"拍空","tl":"phah-khang","headword":"af4b9946c48b645f","sources":[{"source":"kungge","id":"L4001"}],"accents":[],"tags":[]}
 {"key":"a231d3aae500cbf2","hanji":"受刑人","tl":"siū-hîng-lîn","headword":"08ce6a191682e985","sources":[{"source":"kautian","id":"23729"}],"accents":[],"tags":["身世"]}
-{"key":"a232b19b2223cb61","hanji":"駱","tl":"lo̍k","headword":"690f0875ccc19607","sources":[{"source":"kautian","id":"17035"}],"accents":[],"tags":[],"main":true}
+{"key":"a232b19b2223cb61","hanji":"駱","tl":"lo̍k","headword":"690f0875ccc19607","sources":[{"source":"kautian","id":"17035"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"a2333ac0c060b3e9","hanji":"寒酸","tl":"hân-suan","headword":"395ff302a1a5a83a","sources":[{"source":"kautian","id":"14316"}],"accents":[],"tags":[],"main":true}
 {"key":"a238cd2e5eddbf76","hanji":"碣仔","tl":"khiat-á","headword":"9ddf73c99b68e5f2","sources":[{"source":"kautian","id":"19748"}],"accents":[],"tags":[],"main":true}
 {"key":"a23a71f64d0143ba","hanji":"從事","tl":"tsiông-sū","headword":"24ee501054ad4a7d","sources":[{"source":"kautian","id":"22269"}],"accents":[],"tags":["勞動"],"main":true}
@@ -110,7 +110,7 @@
 {"key":"a2aab22faa5e1046","hanji":"越權","tl":"ua̍t-khuân","headword":"4caf1903f845bdb8","sources":[{"source":"kautian","id":"27569"}],"accents":[],"tags":[],"main":true}
 {"key":"a2aab525d02caf9f","hanji":"幼瓷","tl":"iù-huî","headword":"b88b8f4e63013ca1","sources":[{"source":"stti","id":"104217-2"}],"accents":[],"tags":[]}
 {"key":"a2ab08c041c9095c","hanji":"答喙鼓","tl":"tap-tshuì-kóo","headword":"a5e390875c2dc21a","sources":[{"source":"kautian","id":"8873"},{"source":"stti","id":"101230-1"}],"accents":["金門偏泉腔"],"tags":["戲劇","動作"],"main":true}
-{"key":"a2abdba5c2e02282","hanji":"警局","tl":"kìng-kio̍k","headword":"ad30a102885c1720","sources":[{"source":"kautian","id":"26755"}],"accents":[],"tags":["建築"]}
+{"key":"a2abdba5c2e02282","hanji":"警局","tl":"kìng-kio̍k","headword":"ad30a102885c1720","sources":[{"source":"kautian","id":"26755"}],"accents":[],"tags":["建築","機關"]}
 {"key":"a2accf264d134d7a","hanji":"肚綰","tl":"tóo-kuānn","headword":"2d068b538b7be080","sources":[{"source":"kautian","id":"3378"}],"accents":[],"tags":["衫仔褲"],"main":true}
 {"key":"a2add38ef7a823e3","hanji":"七坐八爬九發牙。","tl":"Tshit tsē peh pê káu huat-gê.","headword":"667607d279389f11","sources":[{"source":"kautian","id":"26883"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"a2af833e53a8af4c","hanji":"落水","tl":"lo̍h-tsuí","headword":"cb519f5a9227edf9","sources":[{"source":"kautian","id":"9883"}],"accents":[],"tags":[],"main":true}

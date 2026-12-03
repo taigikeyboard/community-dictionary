@@ -17,7 +17,7 @@
 {"key":"3b14d599f2c228a0","hanji":"籐","tl":"tîn","headword":"5a95e10619f36029","sources":[{"source":"kautian","id":"17449"}],"accents":[],"tags":[],"main":true}
 {"key":"3b14f298df90edb0","hanji":"桃仔","tl":"thôr-á","headword":"1e72be3aa774b23a","sources":[{"source":"kautian","id":"6100"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["食物","作物"]}
 {"key":"3b183e5f967ae78a","hanji":"敏豆","tl":"bín-tāu","headword":"ee6b33c46d68ca4b","sources":[{"source":"kautian","id":"7346"}],"accents":[],"tags":["食物","作物"],"main":true}
-{"key":"3b1957092ad0369a","hanji":"鐘","tl":"Tsiong","headword":"c82c5bf0f4b880af","sources":[{"source":"kautian","id":"22092"}],"accents":[],"tags":[]}
+{"key":"3b1957092ad0369a","hanji":"鐘","tl":"Tsiong","headword":"c82c5bf0f4b880af","sources":[{"source":"kautian","id":"22092"}],"accents":[],"tags":["姓名"]}
 {"key":"3b19e8ae99cd47c3","hanji":"海墘營","tl":"Hái-kînn-iânn","headword":"81bce356639a778d","sources":[{"source":"kautian","id":"21691"}],"accents":[],"tags":["地號名"],"main":true}
 {"key":"3b1b4940aed46594","hanji":"細gí仔","tl":"sè-gí-á","headword":"82201eac801e4524","sources":[{"source":"stti","id":"100158-2"}],"accents":[],"tags":[]}
 {"key":"3b1cc9829a8cfc38","hanji":"酥","tl":"soo","headword":"0ae001ea5f796038","sources":[{"source":"kautian","id":"9134"}],"accents":[],"tags":[],"main":true}
@@ -56,7 +56,7 @@
 {"key":"3b4597414632374d","hanji":"蓋","tl":"kap","headword":"ba54e44e60a80296","sources":[{"source":"kautian","id":"17599"}],"accents":[],"tags":[],"main":true}
 {"key":"3b4833415712f3b5","hanji":"書","tl":"su","headword":"5aca5a600ef4c129","sources":[{"source":"kautian","id":"6078"}],"accents":[],"tags":["法律","教育"],"main":true}
 {"key":"3b494939bda7c73f","hanji":"小鬼仔殼","tl":"siáu-kuí-á-khak","headword":"3808179865282a57","sources":[{"source":"kautian","id":"425"},{"source":"stti","id":"101278-2"}],"accents":[],"tags":["用具","娛樂"],"main":true}
-{"key":"3b499371b39dff6d","hanji":"情歌","tl":"tsîng-kua","headword":"23b76ea8ae2c67ca","sources":[{"source":"kautian","id":"22978"}],"accents":[],"tags":["戲劇"],"main":true}
+{"key":"3b499371b39dff6d","hanji":"情歌","tl":"tsîng-kua","headword":"23b76ea8ae2c67ca","sources":[{"source":"kautian","id":"22978"}],"accents":[],"tags":["歌"],"main":true}
 {"key":"3b4bcdd9afb44e3d","hanji":"地下道","tl":"tuē-hā-tō","headword":"8353161634978715","sources":[{"source":"kautian","id":"2293"}],"accents":[],"tags":["道路"]}
 {"key":"3b4c3c2671a9783b","hanji":"透視畫法","tl":"thàu-sī uē-huat","headword":"61230adb4949cedb","sources":[{"source":"taigitv","id":"1638"}],"accents":[],"tags":["藝術"]}
 {"key":"3b4c7e9a502439b2","hanji":"未曾未","tl":"bē-tsîng-bē","headword":"c5d12752bd2d3d7f","sources":[{"source":"kautian","id":"1776"}],"accents":[],"tags":["副詞"]}
@@ -131,7 +131,7 @@
 {"key":"3ba1cfe2373652ce","hanji":"起跑點","tl":"khí-pháu-tiám","headword":"6031d445d3c0de5b","sources":[{"source":"taigitv","id":"215"}],"accents":[],"tags":["身份","政治"]}
 {"key":"3ba1da7f3495ecc8","hanji":"擠浮線","tl":"tsik-phû-suànn","headword":"c5ff6d6a24e85a62","sources":[{"source":"kungge","id":"O5075"}],"accents":[],"tags":[]}
 {"key":"3ba6fe6ce29c5592","hanji":"性別","tl":"sìng-pia̍t","headword":"e0ede98f8c44fd97","sources":[{"source":"kautian","id":"22611"},{"source":"stti","id":"103584-1"}],"accents":[],"tags":["婚姻"],"main":true}
-{"key":"3ba906323b82d537","hanji":"烏","tl":"oo","headword":"3c3bc60205d994c6","sources":[{"source":"kautian","id":"6227"}],"accents":["鹿港偏泉腔","金門偏泉腔","馬公偏泉腔"],"tags":["色水"],"main":true}
+{"key":"3ba906323b82d537","hanji":"烏","tl":"oo","headword":"3c3bc60205d994c6","sources":[{"source":"kautian","id":"6227"}],"accents":["鹿港偏泉腔","金門偏泉腔","馬公偏泉腔"],"tags":["姓名","色水"],"main":true}
 {"key":"3bab1fa8989c326c","hanji":"日常","tl":"ji̍t-siông","headword":"defa989e17bdd641","sources":[{"source":"kautian","id":"1046"}],"accents":[],"tags":["時間"],"main":true}
 {"key":"3bab76d63b9ff302","hanji":"烏天暗地","tl":"oo-thinn-àm-tē","headword":"f783e328a2614d0b","sources":[{"source":"kautian","id":"6242"}],"accents":[],"tags":["現象","天氣"],"main":true}
 {"key":"3babca11d34ad256","hanji":"爛糊糊","tl":"nuā-kôo-kôo","headword":"d57efa6f685011e1","sources":[{"source":"kautian","id":"13109"}],"accents":[],"tags":["狀態"],"main":true}

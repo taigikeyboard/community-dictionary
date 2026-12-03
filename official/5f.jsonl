@@ -33,7 +33,7 @@
 {"key":"5f2a88ea942c787d","hanji":"齒戳","tl":"khí-thok","headword":"f42efd8078c0b3f6","sources":[{"source":"kungge","id":"P2027"}],"accents":[],"tags":["工具"]}
 {"key":"5f2e4ee3c9b056ad","hanji":"白仁","tl":"pe̍h-jîn","headword":"47e99181f4ff3fba","sources":[{"source":"kautian","id":"1866"}],"accents":[],"tags":["人體","食物"],"main":true}
 {"key":"5f319ca154f46064","hanji":"保溼","tl":"pó-sip","headword":"c619d7013357bdbd","sources":[{"source":"taigitv","id":"1329"}],"accents":[],"tags":["化妝"]}
-{"key":"5f33fee72193fd52","hanji":"步","tl":"pōo","headword":"763469d32953f872","sources":[{"source":"kautian","id":"3275"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["肢體","數詞"],"main":true}
+{"key":"5f33fee72193fd52","hanji":"步","tl":"pōo","headword":"763469d32953f872","sources":[{"source":"kautian","id":"3275"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["姓名","肢體","數詞"],"main":true}
 {"key":"5f3486c30e7c16a5","hanji":"三七仔","tl":"sam-tshit-á","headword":"8a61f6e1179df4ba","sources":[{"source":"kautian","id":"220"}],"accents":[],"tags":["服務"],"main":true}
 {"key":"5f357b9099c3b0bc","hanji":"氈","tl":"tsinn","headword":"a9a326b433ec9e74","sources":[{"source":"kautian","id":"17092"}],"accents":[],"tags":[],"main":true}
 {"key":"5f368c35cd3897ac","hanji":"釋迦","tl":"sik-khiau","headword":"dcbc1db13949ab45","sources":[{"source":"kautian","id":"13042"}],"accents":[],"tags":["食物","作物","神明"]}

@@ -1,6 +1,6 @@
 {"key":"0e013b94cfabe357","hanji":"基督宗教","tl":"Ki-tok tsong-kàu","headword":"55600c3e09d5190b","sources":[{"source":"stti","id":"101582-1"}],"accents":[],"tags":[]}
 {"key":"0e05396530c72370","hanji":"戇神","tl":"gōng-sîn","headword":"51339e0930516585","sources":[{"source":"kautian","id":"13423"}],"accents":[],"tags":["表情"],"main":true}
-{"key":"0e09766331567e1a","hanji":"庾","tl":"Lú","headword":"559ba7d5b16cf238","sources":[{"source":"kautian","id":"21966"}],"accents":[],"tags":[]}
+{"key":"0e09766331567e1a","hanji":"庾","tl":"Lú","headword":"559ba7d5b16cf238","sources":[{"source":"kautian","id":"21966"}],"accents":[],"tags":["姓名"]}
 {"key":"0e0aa6e2f61a3f0a","hanji":"殖民經濟","tl":"si̍t-bîn king-tsè","headword":"141c37cf88744616","sources":[{"source":"stti","id":"104376-1"}],"accents":[],"tags":[]}
 {"key":"0e0aba91c2f5e21f","hanji":"金仔店","tl":"kim-á-tiàm","headword":"39c93f15cf78cfba","sources":[{"source":"kautian","id":"4522"}],"accents":[],"tags":["建築","商業"],"main":true}
 {"key":"0e0b7e4df6b7a982","hanji":"民俗","tl":"bîn-sio̍k","headword":"ce109cbf77f6d4a9","sources":[{"source":"kautian","id":"1734"},{"source":"stti","id":"100542-1"}],"accents":[],"tags":["國家","風俗"],"main":true}
@@ -18,7 +18,7 @@
 {"key":"0e15cbd37ef0d9e7","hanji":"老風騷","tl":"lāu-hong-so","headword":"9fdef09d1647edf1","sources":[{"source":"kautian","id":"28177"}],"accents":[],"tags":["道德"],"main":true}
 {"key":"0e16b1b259cb6a20","hanji":"雕像","tl":"tiau-siōng","headword":"f9ccb96799313821","sources":[{"source":"kautian","id":"25367"}],"accents":[],"tags":["藝術"],"main":true}
 {"key":"0e17ca361944e296","hanji":"塗豆醬","tl":"thôo-tāu-tsiùnn","headword":"e84c9d8bfe182f9f","sources":[{"source":"taigitv","id":"1232"}],"accents":[],"tags":["食食"]}
-{"key":"0e18861c6439ab8b","hanji":"鄒","tl":"Tsoo","headword":"e55f8f5161b4dd5a","sources":[{"source":"kautian","id":"22023"}],"accents":[],"tags":[]}
+{"key":"0e18861c6439ab8b","hanji":"鄒","tl":"Tsoo","headword":"e55f8f5161b4dd5a","sources":[{"source":"kautian","id":"22023"}],"accents":[],"tags":["姓名"]}
 {"key":"0e1af62a7c7fad28","hanji":"拚生理","tl":"piànn-sing-lí","headword":"cd161e93ba035d7f","sources":[{"source":"kautian","id":"3997"}],"accents":[],"tags":["商業"],"main":true}
 {"key":"0e215f81f30a1859","hanji":"湠種","tl":"thuànn-tsíng","headword":"1b2500168ea3372d","sources":[{"source":"kautian","id":"8558"},{"source":"stti","id":"102525-4"}],"accents":[],"tags":["植物"],"main":true}
 {"key":"0e21b8078ef1109a","hanji":"花蓮","tl":"Hue-lian","headword":"c88da13400928149","sources":[{"source":"kautian","id":"20790"}],"accents":[],"tags":["車站","地號名"]}
@@ -173,10 +173,10 @@
 {"key":"0eeedb5960e72739","hanji":"楗","tl":"kāinn","headword":"89e7f856f08d0756","sources":[{"source":"kautian","id":"9570"}],"accents":["金門偏泉腔"],"tags":["動作"]}
 {"key":"0eef684de04d4f4e","hanji":"進貨","tl":"tsìn-huè","headword":"9c5fe9d5eae50bde","sources":[{"source":"kautian","id":"26516"},{"source":"stti","id":"104482-1"}],"accents":[],"tags":[],"main":true}
 {"key":"0ef16970930aeab3","hanji":"腿庫","tl":"thuí-khòo","headword":"1d549ff06cb79075","sources":[{"source":"kautian","id":"10767"}],"accents":[],"tags":["食物","動物"],"main":true}
-{"key":"0ef4dce9581b034d","hanji":"連接號","tl":"liân-tsiap-hō","headword":"b8e8d7c8723684db","sources":[{"source":"stti","id":"101726-1"}],"accents":[],"tags":[]}
+{"key":"0ef4dce9581b034d","hanji":"連接號","tl":"liân-tsiap-hō","headword":"b8e8d7c8723684db","sources":[{"source":"stti","id":"101726-1"}],"accents":[],"tags":["標點"]}
 {"key":"0ef5c5cc8aac65b6","hanji":"漂浮性","tl":"phiau-hû-sìng","headword":"f7edcf44dfeb282e","sources":[{"source":"stti","id":"102171-1"}],"accents":[],"tags":[]}
 {"key":"0ef6979197af422d","hanji":"討契兄","tl":"thó-khè-hiann","headword":"1e18bae347e00389","sources":[{"source":"kautian","id":"6729"}],"accents":[],"tags":["婚姻"],"main":true}
 {"key":"0efbc8c8c3a53605","hanji":"儲","tl":"tû","headword":"a0528ffb2948b2dd","sources":[{"source":"kautian","id":"17058"}],"accents":[],"tags":[],"main":true}
-{"key":"0efbce7c17d1d3ed","hanji":"歐","tl":"au","headword":"f799b3e37e05e8b5","sources":[{"source":"kautian","id":"16740"}],"accents":[],"tags":[],"main":true}
+{"key":"0efbce7c17d1d3ed","hanji":"歐","tl":"au","headword":"f799b3e37e05e8b5","sources":[{"source":"kautian","id":"16740"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"0efc885a7b864328","hanji":"三角肌","tl":"sann-kak-ki","headword":"7335c172bb49b747","sources":[{"source":"stti","id":"102772-1"}],"accents":[],"tags":[]}
 {"key":"0efeed3bf11e1be3","hanji":"番麥羹湯","tl":"huan-be̍h kinn-thng","headword":"677280a601bf95b8","sources":[{"source":"taigitv","id":"471"}],"accents":[],"tags":["食物"]}

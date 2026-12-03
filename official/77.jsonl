@@ -38,7 +38,7 @@
 {"key":"774584c5634b75ed","hanji":"進退","tl":"tsìn-thè","headword":"045c1bf730d46125","sources":[{"source":"kautian","id":"9124"}],"accents":[],"tags":[],"main":true}
 {"key":"774ac7d35e49e2bf","hanji":"噤喙","tl":"khiūnn-tshuì","headword":"849b5f1ac1504f39","sources":[{"source":"kautian","id":"11601"}],"accents":["三峽偏泉腔","宜蘭偏漳腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["醫療"],"main":true}
 {"key":"774c0e41c5461f96","hanji":"硬角","tl":"ngī-kak","headword":"e320b2b9dc0e5fc8","sources":[{"source":"kautian","id":"29890"}],"accents":[],"tags":[]}
-{"key":"774e1aa00510b887","hanji":"陸委會","tl":"Lio̍k-uí-huē","headword":"79dbba0333f50476","sources":[{"source":"kautian","id":"24308"}],"accents":[],"tags":["團體"],"main":true}
+{"key":"774e1aa00510b887","hanji":"陸委會","tl":"Lio̍k-uí-huē","headword":"79dbba0333f50476","sources":[{"source":"kautian","id":"24308"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"774f0bb461bf4951","hanji":"勉","tl":"bián","headword":"8ff18c7340b97490","sources":[{"source":"kautian","id":"15186"}],"accents":[],"tags":[],"main":true}
 {"key":"774fa5897c19a1c4","hanji":"承包","tl":"sîng-pau","headword":"38850d8d26b151a7","sources":[{"source":"kautian","id":"25622"}],"accents":[],"tags":[],"main":true}
 {"key":"7750512b2c8cd423","hanji":"挨挨𤲍𤲍","tl":"ue-ue-khueh-khueh","headword":"43afe44015a5e4a1","sources":[{"source":"kautian","id":"20199"}],"accents":[],"tags":[]}
@@ -143,7 +143,7 @@
 {"key":"77ef9f192a01e4c0","hanji":"究竟","tl":"kiù-kìng","headword":"702e018f54e1231d","sources":[{"source":"kautian","id":"22457"}],"accents":[],"tags":["副詞"],"main":true}
 {"key":"77f04b4503586b47","hanji":"軟晡","tl":"nńg-poo","headword":"bc7596644a0eeede","sources":[{"source":"kautian","id":"7959"}],"accents":[],"tags":["時間"],"main":true}
 {"key":"77f5cff87b9c79b3","hanji":"鰇魚羹","tl":"liû-hû-kinn","headword":"5d6c1f43e46edc30","sources":[{"source":"kautian","id":"13049"}],"accents":[],"tags":["食物"]}
-{"key":"77f7e83f799432a9","hanji":"頓號","tl":"tùn-hō","headword":"c50b928abd347bb3","sources":[{"source":"stti","id":"102121-1"}],"accents":[],"tags":[]}
+{"key":"77f7e83f799432a9","hanji":"頓號","tl":"tùn-hō","headword":"c50b928abd347bb3","sources":[{"source":"stti","id":"102121-1"}],"accents":[],"tags":["標點"]}
 {"key":"77f96ee47511e777","hanji":"東勢角","tl":"Tang-sì-kak","headword":"7e2c654527933f8c","sources":[{"source":"kautian","id":"21648"}],"accents":[],"tags":["地號名"],"main":true}
 {"key":"77fa11a226c17d97","hanji":"乘法分配律","tl":"sîng-huat hun-phuè-lu̍t","headword":"79760a79a73be657","sources":[{"source":"stti","id":"103885-1"}],"accents":[],"tags":[]}
 {"key":"77fa3232b224accf","hanji":"所致","tl":"sóo-tì","headword":"b5943cdbfac97768","sources":[{"source":"kautian","id":"26182"}],"accents":[],"tags":[],"main":true}

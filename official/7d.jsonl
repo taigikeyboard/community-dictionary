@@ -77,7 +77,7 @@
 {"key":"7d891eb4064e7a8c","hanji":"妥","tl":"thò","headword":"e2dcb33120593899","sources":[{"source":"kautian","id":"14853"}],"accents":[],"tags":[],"main":true}
 {"key":"7d89deb3d5c5b4bb","hanji":"阻力","tl":"tsóo-li̍k","headword":"28fd2ae8d40cf700","sources":[{"source":"kautian","id":"23743"}],"accents":[],"tags":[],"main":true}
 {"key":"7d8bfadadca56274","hanji":"設法","tl":"siat-huat","headword":"89b459e2cb868a17","sources":[{"source":"kautian","id":"23638"}],"accents":[],"tags":["心理"],"main":true}
-{"key":"7d92c5fbc9b41845","hanji":"龍","tl":"liông","headword":"d006b67293cf7b0d","sources":[{"source":"kautian","id":"12092"}],"accents":[],"tags":["神明"],"main":true}
+{"key":"7d92c5fbc9b41845","hanji":"龍","tl":"liông","headword":"d006b67293cf7b0d","sources":[{"source":"kautian","id":"12092"}],"accents":[],"tags":["姓名","神明"],"main":true}
 {"key":"7d94a84c0fd12c35","hanji":"草蜞","tl":"tsháu-khî","headword":"fb0e6d60a1b75d63","sources":[{"source":"kautian","id":"28171"}],"accents":[],"tags":[],"main":true}
 {"key":"7d95bbe082e93606","hanji":"呢","tl":"nî","headword":"34710992abcbf288","sources":[{"source":"kautian","id":"14962"}],"accents":[],"tags":[],"main":true}
 {"key":"7d9717a208049b71","hanji":"撮","tl":"tshok","headword":"1153e5d999ece405","sources":[{"source":"kautian","id":"11104"}],"accents":[],"tags":["數詞"],"main":true}
@@ -134,11 +134,11 @@
 {"key":"7de013c99a1570a5","hanji":"大狗齒仔","tl":"tuā-káu-khí-á","headword":"adbb5842d21cf02c","sources":[{"source":"stti","id":"100127-3"}],"accents":[],"tags":[]}
 {"key":"7de01d77dfc11315","hanji":"自我","tl":"tsū-ngóo","headword":"548ed7ce9645df4d","sources":[{"source":"kautian","id":"2659"}],"accents":[],"tags":["個性","代名詞"],"main":true}
 {"key":"7de0ef2c05be48ee","hanji":"謗","tl":"pòng","headword":"56b65b174917c24c","sources":[{"source":"kautian","id":"17177"}],"accents":[],"tags":[],"main":true}
-{"key":"7de1948ff4906aee","hanji":"顧","tl":"kòo","headword":"ff55de2220c4435e","sources":[{"source":"kautian","id":"13169"}],"accents":[],"tags":["稱呼"],"main":true}
+{"key":"7de1948ff4906aee","hanji":"顧","tl":"kòo","headword":"ff55de2220c4435e","sources":[{"source":"kautian","id":"13169"}],"accents":[],"tags":["稱呼","姓名"],"main":true}
 {"key":"7de336665e3c118e","hanji":"抾恨","tl":"khioh-hīn","headword":"fbdd7419798a844f","sources":[{"source":"kautian","id":"4052"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"7de491d3e128f60a","hanji":"哲學家","tl":"tiat-ha̍k-ka","headword":"52ad5c3314e64eaa","sources":[{"source":"kautian","id":"29993"}],"accents":[],"tags":["軍公教","教育"],"main":true}
 {"key":"7de4d1d07e440309","hanji":"了解","tl":"liáu-kái","headword":"83c0e4199d83564e","sources":[{"source":"kautian","id":"22132"}],"accents":[],"tags":["心理"],"main":true}
-{"key":"7de7edbf61a2ad68","hanji":"呂","tl":"lī","headword":"2827bc11f109d11a","sources":[{"source":"kautian","id":"14838"}],"accents":[],"tags":[],"main":true}
+{"key":"7de7edbf61a2ad68","hanji":"呂","tl":"lī","headword":"2827bc11f109d11a","sources":[{"source":"kautian","id":"14838"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"7de801dac394015d","hanji":"妻","tl":"tshe","headword":"f4ad492a8f08f972","sources":[{"source":"kautian","id":"3760"}],"accents":[],"tags":["稱呼","婚姻"],"main":true}
 {"key":"7de86ce00cbbac7a","hanji":"詼仙","tl":"khue-sian","headword":"31c2da58a82a64b1","sources":[{"source":"kautian","id":"28278"}],"accents":[],"tags":["個性"],"main":true}
 {"key":"7de8d6273824f70d","hanji":"自卑","tl":"tsū-pi","headword":"faaaad4c96c83791","sources":[{"source":"kautian","id":"25069"}],"accents":[],"tags":["個性"],"main":true}

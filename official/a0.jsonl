@@ -96,7 +96,7 @@
 {"key":"a0aaeb0d91eed810","hanji":"天狗食日","tl":"thian-káu-tsia̍h-li̍t","headword":"0cf3b3fab8c905ac","sources":[{"source":"kautian","id":"13912"}],"accents":[],"tags":[]}
 {"key":"a0ab0f8dca1abd82","hanji":"查扣","tl":"tshâ-khàu","headword":"0284210b0e2b51b2","sources":[{"source":"kautian","id":"24788"}],"accents":[],"tags":["法律"],"main":true}
 {"key":"a0ac24f20718ad8b","hanji":"鋼板","tl":"kǹg-pán","headword":"a8e1b540367de307","sources":[{"source":"kungge","id":"O1077"}],"accents":[],"tags":[]}
-{"key":"a0ac47353aa5d140","hanji":"麥","tl":"be̍h","headword":"0303f08eb49af3e7","sources":[{"source":"kautian","id":"8087"}],"accents":[],"tags":["食物","作物"],"main":true}
+{"key":"a0ac47353aa5d140","hanji":"麥","tl":"be̍h","headword":"0303f08eb49af3e7","sources":[{"source":"kautian","id":"8087"}],"accents":[],"tags":["食物","作物","姓名"],"main":true}
 {"key":"a0acdb2bfbf1ca69","hanji":"秧仔","tl":"ng-á","headword":"65bf3ba83fbf3805","sources":[{"source":"kautian","id":"6432"}],"accents":[],"tags":["植物"],"main":true}
 {"key":"a0b102bfbe364ac7","hanji":"學期","tl":"ha̍k-kî","headword":"2723408f4d249c59","sources":[{"source":"kautian","id":"11630"},{"source":"stti","id":"102436-1"}],"accents":[],"tags":["教育"],"main":true}
 {"key":"a0b126bbf049a54b","hanji":"徛泅","tl":"khiā-siû","headword":"91cf9400ae0b9e39","sources":[{"source":"kautian","id":"7247"}],"accents":[],"tags":["運動"],"main":true}

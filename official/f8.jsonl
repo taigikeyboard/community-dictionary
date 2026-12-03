@@ -28,7 +28,7 @@
 {"key":"f833b513119db30d","hanji":"主體","tl":"tsú-thé","headword":"27e718d37f8331a7","sources":[{"source":"kautian","id":"23854"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"f8348d5a99ee420e","hanji":"奇幻","tl":"kî-huàn","headword":"3d8e30b64234852f","sources":[{"source":"kautian","id":"23730"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"f83521afb613d579","hanji":"推軟仔","tl":"thui-nńg-á","headword":"6dbeeed352a2fa93","sources":[{"source":"kautian","id":"28480"}],"accents":[],"tags":["道德"],"main":true}
-{"key":"f835a9344d7b1720","hanji":"水","tl":"tsuí","headword":"571f1733285cbfdd","sources":[{"source":"kautian","id":"814"},{"source":"stti","id":"100360-1"}],"accents":[],"tags":["現象","地理","礦物","數詞"],"main":true}
+{"key":"f835a9344d7b1720","hanji":"水","tl":"tsuí","headword":"571f1733285cbfdd","sources":[{"source":"kautian","id":"814"},{"source":"stti","id":"100360-1"}],"accents":[],"tags":["現象","地理","礦物","姓名","數詞"],"main":true}
 {"key":"f83874bdcafd08c7","hanji":"純然","tl":"sûn-jiân","headword":"6c597cfeaf18a3b3","sources":[{"source":"kautian","id":"6518"}],"accents":[],"tags":["心境","個性","程度"],"main":true}
 {"key":"f838e8ebc8b2847f","hanji":"荏懶","tl":"lám-nuā","headword":"d8fe2c48642464a0","sources":[{"source":"kautian","id":"6665"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔"],"tags":["個性"],"main":true}
 {"key":"f83a8fa6f5c97ca3","hanji":"phi̋n-tsí hit-tah","tl":"phi̋n-tsí hit-tah","headword":"ca4acef28d2b40fc","sources":[{"source":"taigitv","id":"2029"}],"accents":[],"tags":["野球","球類"]}
@@ -69,7 +69,7 @@
 {"key":"f86935748a6b0468","hanji":"歹看頭","tl":"pháinn-khuànn-thâu","headword":"6977ac207dfa2e72","sources":[{"source":"kautian","id":"19968"}],"accents":[],"tags":[],"main":true}
 {"key":"f86d09603584aa66","hanji":"入侵","tl":"ji̍p-tshim","headword":"bac5832429d51ee7","sources":[{"source":"kautian","id":"23685"}],"accents":[],"tags":[],"main":true}
 {"key":"f86fd273eaa3e17b","hanji":"扮公伙仔","tl":"pān-kong-hué-á","headword":"eebc114badb84f4a","sources":[{"source":"kautian","id":"11958"},{"source":"stti","id":"103467-1"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["運動"],"main":true}
-{"key":"f870f3af7a3b6116","hanji":"武","tl":"bú","headword":"32ac9425c22a7b73","sources":[{"source":"kautian","id":"4249"}],"accents":[],"tags":["軍事","運動"],"main":true}
+{"key":"f870f3af7a3b6116","hanji":"武","tl":"bú","headword":"32ac9425c22a7b73","sources":[{"source":"kautian","id":"4249"}],"accents":[],"tags":["姓名","軍事","運動"],"main":true}
 {"key":"f878a7ca90c16111","hanji":"心軟","tl":"sim-nńg","headword":"68c756f57e802ca5","sources":[{"source":"kautian","id":"17950"}],"accents":[],"tags":[],"main":true}
 {"key":"f8796bbdbffe6245","hanji":"配偶","tl":"phuè-ngóo","headword":"4da2ee473dbd60da","sources":[{"source":"stti","id":"104034-1"}],"accents":[],"tags":[]}
 {"key":"f87a8c95b65e7274","hanji":"用品","tl":"iōng-phín","headword":"34da0cb1cdc55402","sources":[{"source":"kautian","id":"23282"}],"accents":[],"tags":["用具"],"main":true}

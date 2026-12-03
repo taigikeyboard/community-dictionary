@@ -53,7 +53,7 @@
 {"key":"af59218c598592c0","hanji":"絞","tl":"káu","headword":"4c5a2f3122b47460","sources":[{"source":"kautian","id":"16115"}],"accents":[],"tags":[],"main":true}
 {"key":"af5f996e41cdcd78","hanji":"蜈蜞","tl":"môo-khî","headword":"8e3afec30780dfb3","sources":[{"source":"kautian","id":"10043"}],"accents":["臺北偏泉腔","高雄混合腔"],"tags":["動物"]}
 {"key":"af5fd473b980892b","hanji":"鮢鱖魚","tl":"tsu-kè-hû","headword":"7b166cc577f5c07c","sources":[{"source":"kautian","id":"20280"}],"accents":[],"tags":[]}
-{"key":"af61b5c28888410e","hanji":"孔","tl":"khóng","headword":"74a3ef8f3abe7904","sources":[{"source":"kautian","id":"14649"}],"accents":[],"tags":[],"main":true}
+{"key":"af61b5c28888410e","hanji":"孔","tl":"khóng","headword":"74a3ef8f3abe7904","sources":[{"source":"kautian","id":"14649"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"af6203c470960edc","hanji":"相關","tl":"siong-kuan","headword":"d422781e29c82ccf","sources":[{"source":"kautian","id":"22149"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"af6282e00f0b17c7","hanji":"威風","tl":"ui-hong","headword":"573255f71c2f32dd","sources":[{"source":"kautian","id":"4838"}],"accents":[],"tags":["外貌","態度"],"main":true}
 {"key":"af63a7b173fb7f61","hanji":"頷頸","tl":"ǎm-kún","headword":"85995dfc0575f426","sources":[{"source":"kautian","id":"12082"}],"accents":["鹿港偏泉腔"],"tags":["人體"]}
@@ -134,13 +134,13 @@
 {"key":"afeda3f1e39b6d90","hanji":"投射","tl":"tâu-siā","headword":"dc24732b9501a5ab","sources":[{"source":"kautian","id":"24742"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"aff13c901eb7477c","hanji":"龍獅運動","tl":"liông-sai ūn-tōng","headword":"8ff3e1deb70eac45","sources":[{"source":"taigitv","id":"1259"}],"accents":[],"tags":["運動"]}
 {"key":"aff19598ef8a8b1b","hanji":"好玄","tl":"hònn-hiân","headword":"3d23f8d547f3057a","sources":[{"source":"kautian","id":"14002"}],"accents":[],"tags":[],"main":true}
-{"key":"aff1d060e1ee5ae6","hanji":"闕","tl":"khuat","headword":"4e7da7cf55a01182","sources":[{"source":"kautian","id":"17274"}],"accents":[],"tags":[],"main":true}
+{"key":"aff1d060e1ee5ae6","hanji":"闕","tl":"khuat","headword":"4e7da7cf55a01182","sources":[{"source":"kautian","id":"17274"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"aff4322c1333a79c","hanji":"轉移","tl":"tsuán-î","headword":"6cb2532951ef3321","sources":[{"source":"kautian","id":"22994"}],"accents":[],"tags":[],"main":true}
 {"key":"aff47b85bc0628c2","hanji":"輸血","tl":"su-hueh","headword":"bea85d6c547e7764","sources":[{"source":"kautian","id":"11963"}],"accents":[],"tags":["醫療"],"main":true}
 {"key":"aff558c4534632d9","hanji":"波動","tl":"pho-tōng","headword":"a563bc925d7a2c90","sources":[{"source":"kautian","id":"23135"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"aff5a560259ec5ef","hanji":"鰻仔栽","tl":"muâ-á-tsai","headword":"5fec93d3482a1608","sources":[{"source":"kautian","id":"27557"}],"accents":[],"tags":["魚類"],"main":true}
 {"key":"aff7e4ed8ce8ff9a","hanji":"慈天宮","tl":"Tsû-thian-kiong","headword":"b7b6c4f145f2849e","sources":[{"source":"kautian","id":"21523"}],"accents":[],"tags":["宮廟"],"main":true}
-{"key":"aff863dfd10c1d8c","hanji":"林","tl":"lîm","headword":"4348f43c2ecd3998","sources":[{"source":"kautian","id":"4192"}],"accents":[],"tags":["現象","團體"],"main":true}
+{"key":"aff863dfd10c1d8c","hanji":"林","tl":"lîm","headword":"4348f43c2ecd3998","sources":[{"source":"kautian","id":"4192"}],"accents":[],"tags":["現象","姓名","團體"],"main":true}
 {"key":"aff929b4b3c8cc73","hanji":"冰雕","tl":"ping-tiau","headword":"3119e9d2419a64c8","sources":[{"source":"stti","id":"100639-1"}],"accents":[],"tags":[]}
 {"key":"aff9875d4d719e9d","hanji":"膨風龜","tl":"phòng-hong-ku","headword":"672a516a8c41e978","sources":[{"source":"kautian","id":"11869"}],"accents":[],"tags":["食物","個性"],"main":true}
 {"key":"affb7c307a77ac81","hanji":"中外野手","tl":"tiong-guā-iá-tshiú","headword":"f17fd3ef653bc2c9","sources":[{"source":"taigitv","id":"1563"}],"accents":[],"tags":["野球","球類"]}

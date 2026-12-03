@@ -47,7 +47,7 @@
 {"key":"47445df1457d5726","hanji":"大本","tl":"tuā-pún","headword":"633ce1f09d981c88","sources":[{"source":"kautian","id":"289"}],"accents":[],"tags":["財產","數詞"],"main":true}
 {"key":"4744a46fb78111a3","hanji":"學仔","tl":"o̍h-á","headword":"74dff0f3299e886c","sources":[{"source":"kautian","id":"11615"},{"source":"stti","id":"103493-1"}],"accents":[],"tags":["教育"],"main":true}
 {"key":"47460ed9c8ba4760","hanji":"灘","tl":"than","headword":"e78be577c1d1471f","sources":[{"source":"kautian","id":"17489"}],"accents":[],"tags":[],"main":true}
-{"key":"4747e19473bc5387","hanji":"地檢署","tl":"Tē-kiám-sú","headword":"c362571bce18ae8d","sources":[{"source":"kautian","id":"23209"}],"accents":[],"tags":["建築","法律"],"main":true}
+{"key":"4747e19473bc5387","hanji":"地檢署","tl":"Tē-kiám-sú","headword":"c362571bce18ae8d","sources":[{"source":"kautian","id":"23209"}],"accents":[],"tags":["建築","法律","機關"],"main":true}
 {"key":"47481f1917a1e803","hanji":"掠直","tl":"lia̍h-ti̍t","headword":"96b9e43e7cb09fac","sources":[{"source":"kautian","id":"7354"}],"accents":[],"tags":[],"main":true}
 {"key":"47488a95549d2e90","hanji":"糖","tl":"thn̂g","headword":"f178fe3adabb5506","sources":[{"source":"kautian","id":"11827"}],"accents":[],"tags":["食物"],"main":true}
 {"key":"4749b3bc383ab6e9","hanji":"彰化市","tl":"Tsiong-huà-tshī","headword":"57e1d5e95ece0a1f","sources":[{"source":"kautian","id":"21016"}],"accents":[],"tags":["縣市"],"main":true}
@@ -71,7 +71,7 @@
 {"key":"4762ff890052267e","hanji":"厭","tl":"iàn","headword":"d96c3f582b489053","sources":[{"source":"kautian","id":"16469"}],"accents":[],"tags":[],"main":true}
 {"key":"4765bdf2d3b0dd09","hanji":"轉輪","tl":"tńg-lûn","headword":"b2641c9e6aa18f21","sources":[{"source":"kautian","id":"12640"}],"accents":[],"tags":["表情"],"main":true}
 {"key":"476a03153ebd34a6","hanji":"指引","tl":"tsí-ín","headword":"b6e2d7466f1b710c","sources":[{"source":"kautian","id":"25150"}],"accents":[],"tags":["動作"],"main":true}
-{"key":"476a4849e9d348a3","hanji":"申","tl":"sin","headword":"190047aeaa5dce3f","sources":[{"source":"kautian","id":"1849"}],"accents":[],"tags":["時間","家庭","動作"],"main":true}
+{"key":"476a4849e9d348a3","hanji":"申","tl":"sin","headword":"190047aeaa5dce3f","sources":[{"source":"kautian","id":"1849"}],"accents":[],"tags":["時間","家庭","姓名","動作"],"main":true}
 {"key":"476b26cb344bda82","hanji":"色點","tl":"sik-tiám","headword":"44b48800a345ed5e","sources":[{"source":"stti","id":"103397-1"}],"accents":[],"tags":[]}
 {"key":"476c40e530c9d1b6","hanji":"位值","tl":"uī-ta̍t","headword":"79fbfcafcaf782fc","sources":[{"source":"stti","id":"103411-1"}],"accents":[],"tags":[]}
 {"key":"476cd0dee1c4c543","hanji":"頡","tl":"khiat","headword":"a10ed65b3bd57c50","sources":[{"source":"kautian","id":"16869"}],"accents":[],"tags":[],"main":true}
@@ -92,9 +92,9 @@
 {"key":"4788acc65a9e9a5c","hanji":"並列句","tl":"pīng-lia̍t-kù","headword":"52b92dd1e1d8b44c","sources":[{"source":"stti","id":"100910-1"}],"accents":[],"tags":[]}
 {"key":"47894aeadac59233","hanji":"墜直平分","tl":"tuī-ti̍t pîng-hun","headword":"a6e779c068e8a099","sources":[{"source":"stti","id":"103718-2"}],"accents":[],"tags":[]}
 {"key":"478a2839ce370d56","hanji":"低脂奶品類","tl":"kē-tsi lin-phín-luī","headword":"ebd2cdaf09357bbb","sources":[{"source":"stti","id":"100799-1"}],"accents":[],"tags":[]}
-{"key":"478b2445ad042b4d","hanji":"伏","tl":"ho̍k","headword":"bd0033dfb0713401","sources":[{"source":"kautian","id":"14742"}],"accents":[],"tags":[],"main":true}
-{"key":"478fc5405e1dcd02","hanji":"石川佳彥","tl":"Tsio̍h-tshuan Ka-gān","headword":"7b94d9285933d4a6","sources":[{"source":"taigitv","id":"57"}],"accents":[],"tags":["身份","運動"]}
-{"key":"479072a2d3b99968","hanji":"民政局","tl":"bîn-tsìng-kio̍k","headword":"5838a2ed2a67aec0","sources":[{"source":"kautian","id":"23706"}],"accents":[],"tags":["建築"],"main":true}
+{"key":"478b2445ad042b4d","hanji":"伏","tl":"ho̍k","headword":"bd0033dfb0713401","sources":[{"source":"kautian","id":"14742"}],"accents":[],"tags":["姓名"],"main":true}
+{"key":"478fc5405e1dcd02","hanji":"石川佳彥","tl":"Tsio̍h-tshuan Ka-gān","headword":"7b94d9285933d4a6","sources":[{"source":"taigitv","id":"57"}],"accents":[],"tags":["姓名","運動"]}
+{"key":"479072a2d3b99968","hanji":"民政局","tl":"bîn-tsìng-kio̍k","headword":"5838a2ed2a67aec0","sources":[{"source":"kautian","id":"23706"}],"accents":[],"tags":["建築","機關"],"main":true}
 {"key":"47916210641f9c0c","hanji":"毫米","tl":"hô-bí","headword":"15d9f796003a7732","sources":[{"source":"kautian","id":"25751"}],"accents":[],"tags":["數詞"],"main":true}
 {"key":"47951cc6e13b52be","hanji":"枵飢失頓","tl":"iau-ki-sit-tǹg","headword":"49456ab3e578b0f8","sources":[{"source":"kautian","id":"14142"}],"accents":[],"tags":[],"main":true}
 {"key":"47956512bf229285","hanji":"尖喙剪仔","tl":"tsiam-tshuì-tsián-á","headword":"6d544c07bd65baec","sources":[{"source":"kungge","id":"G2011"}],"accents":[],"tags":["工具"]}

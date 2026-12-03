@@ -14,7 +14,7 @@
 {"key":"1b1df65716ea2144","hanji":"破豆","tl":"phò-tāu","headword":"4f88c6ac1f6ef9c0","sources":[{"source":"kautian","id":"14222"}],"accents":["三峽偏泉腔","臺中偏漳腔"],"tags":[],"main":true}
 {"key":"1b1df735999ceb8c","hanji":"庫存","tl":"khòo-tsûn","headword":"b66ff4c352f11fd7","sources":[{"source":"kautian","id":"22834"}],"accents":[],"tags":[],"main":true}
 {"key":"1b1ea21b9820dc09","hanji":"狗蝨","tl":"káu-sat","headword":"5d7c8700d71beb87","sources":[{"source":"kautian","id":"4365"}],"accents":[],"tags":["昆蟲"],"main":true}
-{"key":"1b2050670b3bcac2","hanji":"立法院","tl":"Li̍p-huat-īnn","headword":"607167380e83b7ef","sources":[{"source":"kautian","id":"22258"},{"source":"stti","id":"100599-1"}],"accents":[],"tags":["政治","團體","方位"],"main":true}
+{"key":"1b2050670b3bcac2","hanji":"立法院","tl":"Li̍p-huat-īnn","headword":"607167380e83b7ef","sources":[{"source":"kautian","id":"22258"},{"source":"stti","id":"100599-1"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"1b2333c6133075eb","hanji":"畢氏定理","tl":"Pit--sī tīng-lí","headword":"47e920bcce69d693","sources":[{"source":"stti","id":"104222-1"}],"accents":[],"tags":[]}
 {"key":"1b2458a853c0ef96","hanji":"再生","tl":"tsài-sing","headword":"6834b0118afbecba","sources":[{"source":"kautian","id":"23868"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"1b24e77ccc17f920","hanji":"亂世","tl":"luān-sè","headword":"d7d9ce3562ffb1f7","sources":[{"source":"kautian","id":"9308"}],"accents":[],"tags":[],"main":true}
@@ -101,7 +101,7 @@
 {"key":"1b9a8cdd8e84f3a3","hanji":"深造","tl":"tshim-tsō","headword":"80862770c39ea7f5","sources":[{"source":"kautian","id":"7550"}],"accents":[],"tags":["教育"],"main":true}
 {"key":"1b9bba5d61fc7a76","hanji":"𪁎趒","tl":"tshio-tiô","headword":"bd404f582bdf82b4","sources":[{"source":"kautian","id":"13496"}],"accents":[],"tags":["動物","植物","態度"],"main":true}
 {"key":"1b9c330c48198856","hanji":"長方形","tl":"tiông-hong-hîng","headword":"ff45248d38300b6e","sources":[{"source":"stti","id":"101102-1"}],"accents":[],"tags":[]}
-{"key":"1b9ce84af485af0f","hanji":"戚","tl":"tshik","headword":"421158f213c713ec","sources":[{"source":"kautian","id":"15739"}],"accents":[],"tags":[],"main":true}
+{"key":"1b9ce84af485af0f","hanji":"戚","tl":"tshik","headword":"421158f213c713ec","sources":[{"source":"kautian","id":"15739"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"1b9dc05ed8eb838e","hanji":"連續乘除法","tl":"liân-sio̍k sîng-tî-huat","headword":"e6d5b3f76ccab354","sources":[{"source":"stti","id":"104291-1"}],"accents":[],"tags":[]}
 {"key":"1b9ed98e1d4e472f","hanji":"落人","tl":"làu-lâng","headword":"174a1f12e8e50cb7","sources":[{"source":"kautian","id":"13779"}],"accents":[],"tags":[],"main":true}
 {"key":"1ba16a99093df640","hanji":"頭眩目暗","tl":"thâu-hîn-ba̍k-àm","headword":"40e933ca9de76be9","sources":[{"source":"kautian","id":"12065"}],"accents":[],"tags":["病症"],"main":true}
@@ -160,7 +160,7 @@
 {"key":"1bf33f7c504a5e3a","hanji":"茶籠仔","tl":"tê-láng-á","headword":"eccd75dc97a52116","sources":[{"source":"kungge","id":"B1006"}],"accents":[],"tags":[]}
 {"key":"1bf3e1158015d550","hanji":"明","tl":"bîn","headword":"48188b7867a7fe0e","sources":[{"source":"kautian","id":"15058"}],"accents":[],"tags":[],"main":true}
 {"key":"1bf3f3e8fa705b20","hanji":"母囝椅","tl":"bú-kánn-í","headword":"d4a8e7a26d9a19d0","sources":[{"source":"kautian","id":"1698"}],"accents":["三峽偏泉腔"],"tags":["用具"]}
-{"key":"1bf47a754587a4b0","hanji":"屠","tl":"tôo","headword":"57e8a5605751e148","sources":[{"source":"kautian","id":"15702"}],"accents":[],"tags":[],"main":true}
+{"key":"1bf47a754587a4b0","hanji":"屠","tl":"tôo","headword":"57e8a5605751e148","sources":[{"source":"kautian","id":"15702"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"1bf47f49466f42c6","hanji":"星圖","tl":"tshenn-tôo","headword":"99cfada093af2cdd","sources":[{"source":"stti","id":"103759-1"}],"accents":[],"tags":[]}
 {"key":"1bf672c9bdfa9ef7","hanji":"𣻸捋捋","tl":"siûnn-luah-luah","headword":"35159749a3bb6497","sources":[{"source":"kautian","id":"17723"}],"accents":[],"tags":[],"main":true}
 {"key":"1bf91823ada93dc3","hanji":"臭腥仔","tl":"tshàu-tshenn-á","headword":"36c0d7c30283a08e","sources":[{"source":"kautian","id":"6573"}],"accents":[],"tags":["動物"],"main":true}
@@ -168,4 +168,4 @@
 {"key":"1bfa8ec2669d9a02","hanji":"藏水沬","tl":"tshàng-tsuí-bī","headword":"8b2929bafb780616","sources":[{"source":"kautian","id":"12598"}],"accents":["臺北偏泉腔","臺中偏漳腔"],"tags":["運動"],"main":true}
 {"key":"1bfb843c01c43b15","hanji":"輪","tl":"lián","headword":"69e104ea62411c6a","sources":[{"source":"kautian","id":"11477"},{"source":"stti","id":"102400-1"}],"accents":[],"tags":["數詞"],"main":true}
 {"key":"1bfe41fcadaa6666","hanji":"大兄","tl":"tuā-hiann","headword":"b80d5e7b92f16cbb","sources":[{"source":"kautian","id":"273"}],"accents":[],"tags":["稱呼","家庭"],"main":true}
-{"key":"1bff65c042ae82aa","hanji":"人","tl":"lîn","headword":"f6a71885432d8f0e","sources":[{"source":"kautian","id":"45"}],"accents":[],"tags":[]}
+{"key":"1bff65c042ae82aa","hanji":"人","tl":"lîn","headword":"f6a71885432d8f0e","sources":[{"source":"kautian","id":"45"}],"accents":[],"tags":["姓名"]}

@@ -116,7 +116,7 @@
 {"key":"edafcf0cbb43378e","hanji":"貢","tl":"kòng","headword":"09be96f673eab9c0","sources":[{"source":"kautian","id":"15637"}],"accents":[],"tags":[],"main":true}
 {"key":"edb1acb92855092a","hanji":"發粿","tl":"huat-ké","headword":"e3732f9741bf2460","sources":[{"source":"kautian","id":"8749"}],"accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["食物"]}
 {"key":"edb2c09f438763b1","hanji":"另存新檔","tl":"līng-tsûn sin-tòng","headword":"d8ffd0717e330163","sources":[{"source":"stti","id":"103147-1"}],"accents":[],"tags":[]}
-{"key":"edb4fa05a9d67287","hanji":"章","tl":"tsiunn","headword":"45918453130d7f65","sources":[{"source":"kautian","id":"7687"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["藝術","數詞"],"main":true}
+{"key":"edb4fa05a9d67287","hanji":"章","tl":"tsiunn","headword":"45918453130d7f65","sources":[{"source":"kautian","id":"7687"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["姓名","藝術","數詞"],"main":true}
 {"key":"edb6c01f7d859596","hanji":"二重唱","tl":"jī-tiông-tshiùnn","headword":"f71063d21ba7932b","sources":[{"source":"stti","id":"102730-1"}],"accents":[],"tags":[]}
 {"key":"edb6d8cfc5cdf333","hanji":"淺緣","tl":"tshián-iân","headword":"d6ac1487d2ecfe20","sources":[{"source":"kautian","id":"13728"}],"accents":[],"tags":[],"main":true}
 {"key":"edbc22164ba314f3","hanji":"海波","tl":"hái-pho","headword":"c271253b3c30e644","sources":[{"source":"kautian","id":"29315"}],"accents":[],"tags":["現象"],"main":true}
@@ -140,7 +140,7 @@
 {"key":"edd8974c8b8b9444","hanji":"魚刺","tl":"hû-tshì","headword":"3401236086143b17","sources":[{"source":"kautian","id":"8107"}],"accents":[],"tags":["動物"]}
 {"key":"edd93a96377a9f4d","hanji":"肉雞仔","tl":"bah-ke-á","headword":"6b3c349f403f7cd5","sources":[{"source":"kautian","id":"2816"}],"accents":[],"tags":["食物","鳥類"],"main":true}
 {"key":"edd9aee91353dea3","hanji":"貓兒竹","tl":"bâ-jî-tik","headword":"14378cb12ce2dd27","sources":[{"source":"kautian","id":"11921"}],"accents":[],"tags":["建築","花草"],"main":true}
-{"key":"eddac9005f7829c6","hanji":"甄","tl":"tsin","headword":"7fe7628118144a8d","sources":[{"source":"kautian","id":"17669"}],"accents":[],"tags":[],"main":true}
+{"key":"eddac9005f7829c6","hanji":"甄","tl":"tsin","headword":"7fe7628118144a8d","sources":[{"source":"kautian","id":"17669"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"eddbd9b44076d032","hanji":"甕底油","tl":"àng-té-iû","headword":"9fb0a99be07ea3bb","sources":[{"source":"taigitv","id":"1739"}],"accents":[],"tags":["料理"]}
 {"key":"eddc8e4b7b201c26","hanji":"雞母","tl":"ke-bór","headword":"07e645b8860c38ca","sources":[{"source":"kautian","id":"12670"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["鳥類"]}
 {"key":"eddf46cd382ddd51","hanji":"坯","tl":"phe","headword":"7c0d6a6fce5dc211","sources":[{"source":"kautian","id":"3703"}],"accents":[],"tags":[]}

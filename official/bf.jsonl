@@ -43,7 +43,7 @@
 {"key":"bf4f18a621dc1606","hanji":"無要緊","tl":"bô á-kín","headword":"bcf99f1e49961fba","sources":[{"source":"kautian","id":"8623"}],"accents":["宜蘭偏漳腔","臺中偏漳腔"],"tags":["程度","副詞"]}
 {"key":"bf4f22fa65d743c5","hanji":"組手","tl":"tsoo-tshiú","headword":"c84fd366e50513a3","sources":[{"source":"taigitv","id":"1081"}],"accents":[],"tags":["武術"]}
 {"key":"bf52d1fc1d079ccd","hanji":"百姓","tl":"peh-sènn","headword":"de622ed1d07edb30","sources":[{"source":"kautian","id":"2670"}],"accents":[],"tags":["國家"],"main":true}
-{"key":"bf5363e33cc41cb5","hanji":"饒","tl":"jiâu","headword":"d283145fac53985c","sources":[{"source":"kautian","id":"13044"}],"accents":[],"tags":["心理"],"main":true}
+{"key":"bf5363e33cc41cb5","hanji":"饒","tl":"jiâu","headword":"d283145fac53985c","sources":[{"source":"kautian","id":"13044"}],"accents":[],"tags":["姓名","心理"],"main":true}
 {"key":"bf536f9681d684cf","hanji":"聽友","tl":"thiann-iú","headword":"7aa59172d1e1bdd4","sources":[{"source":"kautian","id":"25964"}],"accents":[],"tags":[],"main":true}
 {"key":"bf543b9e2ae185ad","hanji":"家私頭仔","tl":"ke-si-thâu-á","headword":"f1d7af1cafe55688","sources":[{"source":"kautian","id":"18748"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["工具"],"main":true}
 {"key":"bf5444c5463c2902","hanji":"聚落","tl":"tsū-lo̍h","headword":"f5cd8dcdfd761974","sources":[{"source":"stti","id":"102232-1"}],"accents":[],"tags":[]}
@@ -129,7 +129,7 @@
 {"key":"bfc6b426c5572897","hanji":"校","tl":"kàu","headword":"8271d3970ae5ed91","sources":[{"source":"kautian","id":"15497"}],"accents":[],"tags":[],"main":true}
 {"key":"bfc90cba65f3c6bb","hanji":"讀物","tl":"tho̍k-bu̍t","headword":"76ac33094071aa8f","sources":[{"source":"kautian","id":"26774"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"bfc981fc702649ce","hanji":"哪未","tl":"ná buē","headword":"125fdf2befa1f475","sources":[{"source":"kautian","id":"5813"}],"accents":[],"tags":["副詞"],"main":true}
-{"key":"bfca8016a0bd0ddb","hanji":"馮","tl":"Pâng","headword":"b962e5a0937c5049","sources":[{"source":"kautian","id":"22011"}],"accents":[],"tags":[],"main":true}
+{"key":"bfca8016a0bd0ddb","hanji":"馮","tl":"Pâng","headword":"b962e5a0937c5049","sources":[{"source":"kautian","id":"22011"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"bfcc61935932c521","hanji":"慢性病","tl":"bān-sìng-pēnn","headword":"c39755be60178195","sources":[{"source":"stti","id":"104684-1"}],"accents":[],"tags":[]}
 {"key":"bfcc65c55ff5c2ac","hanji":"麟洛鄉","tl":"Lîn-lo̍k-hiong","headword":"b4752577d7a2bf39","sources":[{"source":"kautian","id":"21161"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"bfce10a223c28ae0","hanji":"省水器","tl":"síng-tsuí-khì","headword":"228429e925c87632","sources":[{"source":"stti","id":"104582-1"}],"accents":[],"tags":[]}
@@ -137,7 +137,7 @@
 {"key":"bfd048eb6e447bc2","hanji":"鋁","tl":"lī","headword":"9de9619315b13944","sources":[{"source":"kautian","id":"16859"}],"accents":[],"tags":[],"main":true}
 {"key":"bfd7272e3c6dbf37","hanji":"東石鄉","tl":"Tang-tsio̍h-hiong","headword":"0c9d1ad9c74fc180","sources":[{"source":"kautian","id":"21086"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"bfd8b70f016df6a9","hanji":"核","tl":"hi̍k","headword":"a7f048acb512d954","sources":[{"source":"kautian","id":"15502"}],"accents":[],"tags":[],"main":true}
-{"key":"bfd8cb1ffc059c5a","hanji":"端木","tl":"Tuan-bo̍k","headword":"b329115ae670ad8b","sources":[{"source":"kautian","id":"22030"}],"accents":[],"tags":[],"main":true}
+{"key":"bfd8cb1ffc059c5a","hanji":"端木","tl":"Tuan-bo̍k","headword":"b329115ae670ad8b","sources":[{"source":"kautian","id":"22030"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"bfd9d7916e75d21c","hanji":"phu-lóo-phé-lá","tl":"phu-lóo-phé-lá","headword":"f10630acdd31784e","sources":[{"source":"kautian","id":"20487"}],"accents":[],"tags":["外來語"],"main":true}
 {"key":"bfda17235ec3295e","hanji":"暝","tl":"mê","headword":"09d7cf945174b653","sources":[{"source":"kautian","id":"10534"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["時間"],"main":true}
 {"key":"bfda367ac1b9b3f0","hanji":"對聯","tl":"tuì-liân","headword":"cbbdf40d7568d3aa","sources":[{"source":"stti","id":"104681-1"}],"accents":[],"tags":[]}
@@ -165,4 +165,4 @@
 {"key":"bffcf9103b5dbfe5","hanji":"代訓球員","tl":"tāi-hùn kiû-uân","headword":"7fbc40f23abdb422","sources":[{"source":"taigitv","id":"2061"}],"accents":[],"tags":["野球","球類"]}
 {"key":"bffcfa90ada9d82a","hanji":"酒配","tl":"tsiú-phè","headword":"ec9af47f21648159","sources":[{"source":"kautian","id":"6854"}],"accents":[],"tags":["食物"]}
 {"key":"bffe3edd5958fca1","hanji":"青草","tl":"tshenn-tsháu","headword":"bfecbc1e83660837","sources":[{"source":"kautian","id":"26218"}],"accents":[],"tags":["花草"],"main":true}
-{"key":"bfffc4d218180384","hanji":"泉裕泰","tl":"Tsuânn Lū-thài","headword":"9346b03fa70c400a","sources":[{"source":"taigitv","id":"69"}],"accents":[],"tags":["身份"]}
+{"key":"bfffc4d218180384","hanji":"泉裕泰","tl":"Tsuânn Lū-thài","headword":"9346b03fa70c400a","sources":[{"source":"taigitv","id":"69"}],"accents":[],"tags":["姓名"]}

@@ -20,7 +20,7 @@
 {"key":"c4185b6f7e1aa303","hanji":"國際公約","tl":"kok-tsè kong-iok","headword":"5803d5823d647646","sources":[{"source":"stti","id":"101571-1"}],"accents":[],"tags":[]}
 {"key":"c41a7e90206fb82a","hanji":"撮","tl":"tsuat","headword":"0a6a46609be82b21","sources":[{"source":"kautian","id":"16721"}],"accents":[],"tags":[],"main":true}
 {"key":"c41d24d1118ce8a0","hanji":"老","tl":"ló","headword":"bfa28172dd3eeb8d","sources":[{"source":"kautian","id":"14794"}],"accents":[],"tags":[],"main":true}
-{"key":"c41d6e265f7e9183","hanji":"蘇","tl":"soo","headword":"b09ca155bc34f1b6","sources":[{"source":"kautian","id":"17403"}],"accents":[],"tags":[],"main":true}
+{"key":"c41d6e265f7e9183","hanji":"蘇","tl":"soo","headword":"b09ca155bc34f1b6","sources":[{"source":"kautian","id":"17403"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"c41f6caf7b13f032","hanji":"行","tl":"lîng","headword":"4ea2de53747d86ba","sources":[{"source":"kautian","id":"14805"}],"accents":[],"tags":[],"main":true}
 {"key":"c4215fb0b7649216","hanji":"大量","tl":"tāi-liōng","headword":"68b1a456a54b534f","sources":[{"source":"kautian","id":"458"}],"accents":[],"tags":["程度","副詞"],"main":true}
 {"key":"c4264fd12dcaf630","hanji":"韭菜","tl":"kú-tshài","headword":"d15d477672f6d727","sources":[{"source":"kautian","id":"5642"}],"accents":[],"tags":["食物","作物"],"main":true}
@@ -129,7 +129,7 @@
 {"key":"c4d88aa0eebc1bb2","hanji":"憐憫","tl":"liân-bín","headword":"280f2536ab3151ce","sources":[{"source":"kautian","id":"11088"}],"accents":[],"tags":[],"main":true}
 {"key":"c4d9a8da8863931c","hanji":"訂貨","tl":"tīng-huè","headword":"8574e0d12af028a4","sources":[{"source":"kautian","id":"25165"}],"accents":[],"tags":[],"main":true}
 {"key":"c4d9dfa14d91c69c","hanji":"尺","tl":"tshioh","headword":"35995f817d1aba32","sources":[{"source":"kautian","id":"789"},{"source":"kungge","id":"F2004"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["用具","工具","數詞"],"main":true}
-{"key":"c4dc0bb9934ddf1c","hanji":"符","tl":"hû","headword":"9a708db089c748bc","sources":[{"source":"kautian","id":"7689"}],"accents":[],"tags":["風俗"],"main":true}
+{"key":"c4dc0bb9934ddf1c","hanji":"符","tl":"hû","headword":"9a708db089c748bc","sources":[{"source":"kautian","id":"7689"}],"accents":[],"tags":["姓名","風俗"],"main":true}
 {"key":"c4dc59dbedce0554","hanji":"前例","tl":"tsîng-lē","headword":"efc0f4be8bc6e4ae","sources":[{"source":"kautian","id":"28918"}],"accents":[],"tags":[]}
 {"key":"c4df35575208e524","hanji":"慷交","tl":"khóng-kau","headword":"b583cd8c1c8727b3","sources":[{"source":"kautian","id":"29379"}],"accents":[],"tags":["交陪","個性"],"main":true}
 {"key":"c4e0cf7701959a83","hanji":"硬掙","tl":"ngē-tsiānn","headword":"89e66c990c49d188","sources":[{"source":"kautian","id":"8799"}],"accents":[],"tags":["外貌","衫仔褲","人生"],"main":true}

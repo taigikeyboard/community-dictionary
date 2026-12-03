@@ -105,7 +105,7 @@
 {"key":"3689793d06de7cc8","hanji":"急病","tl":"kip-pīnn","headword":"11a1af941e480ca8","sources":[{"source":"kautian","id":"18594"}],"accents":[],"tags":[]}
 {"key":"368a150c55856ba5","hanji":"坵","tl":"khu","headword":"574c5d0672d22a05","sources":[{"source":"kautian","id":"3754"}],"accents":[],"tags":["數詞"],"main":true}
 {"key":"368d52820270ba34","hanji":"多數","tl":"to-sòo","headword":"ea09e1a887e618b6","sources":[{"source":"kautian","id":"22237"}],"accents":[],"tags":["數詞"],"main":true}
-{"key":"368e48785425a14e","hanji":"藺","tl":"Līn","headword":"20f910305ef41cae","sources":[{"source":"kautian","id":"22089"}],"accents":[],"tags":[],"main":true}
+{"key":"368e48785425a14e","hanji":"藺","tl":"Līn","headword":"20f910305ef41cae","sources":[{"source":"kautian","id":"22089"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"368fb53334655ca2","hanji":"肉餅","tl":"bah-piánn","headword":"cf17629d3d56265a","sources":[{"source":"kautian","id":"2780"}],"accents":[],"tags":["食物"],"main":true}
 {"key":"369246a832c518c8","hanji":"角頭","tl":"kak-thâu","headword":"7947c38ba4e9cc0a","sources":[{"source":"kautian","id":"3502"}],"accents":[],"tags":[],"main":true}
 {"key":"3692d9b9aa6502f9","hanji":"卑南","tl":"Pi-lâm","headword":"f3abaea1c19c9401","sources":[{"source":"kautian","id":"21639"}],"accents":[],"tags":["地號名"],"main":true}

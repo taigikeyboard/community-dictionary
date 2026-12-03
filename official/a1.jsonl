@@ -10,7 +10,7 @@
 {"key":"a10a898c96b3b3c1","hanji":"拙","tl":"tsuat","headword":"f24b2ed96e2db0c7","sources":[{"source":"kautian","id":"15049"}],"accents":[],"tags":[],"main":true}
 {"key":"a10d03a1e8ec3c68","hanji":"風吹輪","tl":"hong-tshue-lián","headword":"a5da64bb26cf327b","sources":[{"source":"kautian","id":"5593"}],"accents":[],"tags":["娛樂"],"main":true}
 {"key":"a10dfd9f5b71a906","hanji":"副領隊","tl":"hù-niá-tuī","headword":"dc4fa195f577e4cd","sources":[{"source":"taigitv","id":"2080"}],"accents":[],"tags":["野球","球類"]}
-{"key":"a10e20958825ef17","hanji":"問號","tl":"būn-hō","headword":"dd9e07d6d265218c","sources":[{"source":"stti","id":"101562-1"}],"accents":[],"tags":[]}
+{"key":"a10e20958825ef17","hanji":"問號","tl":"būn-hō","headword":"dd9e07d6d265218c","sources":[{"source":"stti","id":"101562-1"}],"accents":[],"tags":["標點"]}
 {"key":"a1108fd0e990ecd6","hanji":"琶","tl":"pê","headword":"4884b03148da207c","sources":[{"source":"kautian","id":"16083"}],"accents":[],"tags":[],"main":true}
 {"key":"a115a77800a0911c","hanji":"閃開","tl":"siám-khui","headword":"09fa470e36bd61cd","sources":[{"source":"kautian","id":"6863"}],"accents":[],"tags":["動作"]}
 {"key":"a116508636ec631e","hanji":"晟手","tl":"tshiânn-tshiú","headword":"0cb23b026ad96725","sources":[{"source":"kungge","id":"S7002"}],"accents":[],"tags":[]}
@@ -97,7 +97,7 @@
 {"key":"a1a450108ecce92a","hanji":"音色真厚","tl":"im-sik tsin kāu","headword":"c15d9ee29d854a07","sources":[{"source":"stti","id":"101283-1"}],"accents":[],"tags":[]}
 {"key":"a1a50c83e2537a7f","hanji":"西門","tl":"Se-mn̂g","headword":"0801cdd9607e5f28","sources":[{"source":"kautian","id":"21328"}],"accents":[],"tags":["車站","地號名"],"main":true}
 {"key":"a1a85fcb87ecaf47","hanji":"做醮","tl":"tsòr-tsiòr","headword":"ca7b65958c130228","sources":[{"source":"kautian","id":"6999"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["風俗"]}
-{"key":"a1a9936ce3d8d223","hanji":"褒歌","tl":"po-kua","headword":"5b3b7dbaa6933dd2","sources":[{"source":"kautian","id":"11372"}],"accents":[],"tags":["戲劇","藝術"],"main":true}
+{"key":"a1a9936ce3d8d223","hanji":"褒歌","tl":"po-kua","headword":"5b3b7dbaa6933dd2","sources":[{"source":"kautian","id":"11372"}],"accents":[],"tags":["藝術","歌"],"main":true}
 {"key":"a1aa0bf9c76237ef","hanji":"虛身荏底","tl":"hi-sin-lám-té","headword":"48af92ac667a3e43","sources":[{"source":"kautian","id":"20095"}],"accents":[],"tags":[],"main":true}
 {"key":"a1ab6afba3fc5791","hanji":"認知","tl":"jīn-ti","headword":"c10a5c0a512c0af4","sources":[{"source":"kautian","id":"22546"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"a1ac600e3f271675","hanji":"變速","tl":"piàn-sok","headword":"3b7f95c220e3e775","sources":[{"source":"kautian","id":"26778"}],"accents":[],"tags":["運動"],"main":true}

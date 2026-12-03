@@ -38,7 +38,7 @@
 {"key":"fc40859167f14af9","hanji":"指指","tl":"kí-tsáinn","headword":"98cc480608199094","sources":[{"source":"kautian","id":"5024"},{"source":"stti","id":"103877-1"}],"accents":["臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["人體"],"main":true}
 {"key":"fc426fdcbf5b7dea","hanji":"雙城","tl":"Siang-siânn","headword":"490a61a4c76dc290","sources":[{"source":"kautian","id":"28015"}],"accents":[],"tags":["車站","地號名"],"main":true}
 {"key":"fc44bf0796cd481d","hanji":"一甲子","tl":"tsi̍t kah-tsí","headword":"74c07ef7759f2f31","sources":[{"source":"kautian","id":"15"}],"accents":[],"tags":["時間","人生"],"main":true}
-{"key":"fc47ec09bae2942a","hanji":"閔","tl":"bín","headword":"0f10fb1cf53479b3","sources":[{"source":"kautian","id":"16202"}],"accents":[],"tags":[],"main":true}
+{"key":"fc47ec09bae2942a","hanji":"閔","tl":"bín","headword":"0f10fb1cf53479b3","sources":[{"source":"kautian","id":"16202"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"fc4b72c0627dadff","hanji":"網域","tl":"bāng-hi̍k","headword":"58001d5e6792ed00","sources":[{"source":"kautian","id":"24913"}],"accents":[],"tags":["網路"],"main":true}
 {"key":"fc4b892fcf39c157","hanji":"立夏","tl":"li̍p-hē","headword":"11d51bcf9fe5941a","sources":[{"source":"kautian","id":"20346"},{"source":"stti","id":"103250-1"}],"accents":[],"tags":["節氣"],"main":true}
 {"key":"fc4e90f2237881bb","hanji":"大細仙","tl":"tuā-suè-sian","headword":"0acf960925fdd449","sources":[{"source":"kautian","id":"19882"}],"accents":["宜蘭偏漳腔"],"tags":[]}
@@ -86,7 +86,7 @@
 {"key":"fc86aa6cdfd8b16e","hanji":"指","tl":"tsńg","headword":"6e512354eec71254","sources":[{"source":"kautian","id":"15258"}],"accents":["鹿港偏泉腔","三峽偏泉腔","金門偏泉腔"],"tags":[]}
 {"key":"fc889f6e03213058","hanji":"交通運輸","tl":"kau-thong ūn-su","headword":"dcae8be09fcce38e","sources":[{"source":"stti","id":"100607-1"}],"accents":[],"tags":[]}
 {"key":"fc8cb07b3f0f942a","hanji":"討厭","tl":"thó-ià","headword":"a14696074502438c","sources":[{"source":"kautian","id":"6764"}],"accents":[],"tags":["心理"],"main":true}
-{"key":"fc8cd7111a1ab2cc","hanji":"項","tl":"hāng","headword":"aff675a4ba40a721","sources":[{"source":"kautian","id":"9219"}],"accents":[],"tags":["數詞"],"main":true}
+{"key":"fc8cd7111a1ab2cc","hanji":"項","tl":"hāng","headword":"aff675a4ba40a721","sources":[{"source":"kautian","id":"9219"}],"accents":[],"tags":["姓名","數詞"],"main":true}
 {"key":"fc8e6bf7527a076a","hanji":"自信","tl":"tsū-sìn","headword":"03bc1601ed73dfa7","sources":[{"source":"kautian","id":"2688"}],"accents":[],"tags":["心境"],"main":true}
 {"key":"fc9079eabadf4a6e","hanji":"三分人，七分妝。","tl":"Sann hun lâng, tshit hun tsng.","headword":"4ad1cbfb712e3be1","sources":[{"source":"kautian","id":"26907"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"fc92cba7e9af0e5c","hanji":"樹葉","tl":"tshiū-hio̍h","headword":"57f9f40f5e2fa8b7","sources":[{"source":"kautian","id":"25915"}],"accents":[],"tags":["植物"],"main":true}
@@ -138,9 +138,9 @@
 {"key":"fce661fa6b51043e","hanji":"合唱團","tl":"ha̍p-tshiùnn-thuânn","headword":"941447a3aa316925","sources":[{"source":"stti","id":"100650-1"}],"accents":[],"tags":[]}
 {"key":"fce88e58dfdf7fe4","hanji":"平手","tl":"pînn-tshiú","headword":"2928eceffca8eb1b","sources":[{"source":"kautian","id":"25528"}],"accents":[],"tags":["動作","程度"]}
 {"key":"fcea605d59b4dc35","hanji":"血滓","tl":"hueh-tái","headword":"1029be38799bd46a","sources":[{"source":"kautian","id":"29201"}],"accents":[],"tags":[],"main":true}
-{"key":"fcea7564946d12c0","hanji":"鮑","tl":"pāu","headword":"8408eca46863080f","sources":[{"source":"kautian","id":"17040"}],"accents":[],"tags":[],"main":true}
+{"key":"fcea7564946d12c0","hanji":"鮑","tl":"pāu","headword":"8408eca46863080f","sources":[{"source":"kautian","id":"17040"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"fceb370733cd8103","hanji":"彎","tl":"uan","headword":"8f6de242477ca921","sources":[{"source":"kautian","id":"13192"}],"accents":[],"tags":[],"main":true}
-{"key":"fced2718b2d17f48","hanji":"歌","tl":"ko","headword":"3d893985edb3eb21","sources":[{"source":"kautian","id":"10561"}],"accents":[],"tags":["戲劇"],"main":true}
+{"key":"fced2718b2d17f48","hanji":"歌","tl":"ko","headword":"3d893985edb3eb21","sources":[{"source":"kautian","id":"10561"}],"accents":[],"tags":["歌"],"main":true}
 {"key":"fcf0fcc083043256","hanji":"品行","tl":"phín-hīng","headword":"768681b654fe4864","sources":[{"source":"kautian","id":"4787"}],"accents":[],"tags":["道德"],"main":true}
 {"key":"fcf1921d862f81a7","hanji":"腰骨","tl":"io-kut","headword":"610da5b37847be10","sources":[{"source":"kautian","id":"9938"}],"accents":[],"tags":["人體"],"main":true}
 {"key":"fcf1bb94607c4a6d","hanji":"至","tl":"tsì","headword":"5a10d850864fbf3e","sources":[{"source":"kautian","id":"14800"}],"accents":[],"tags":[],"main":true}

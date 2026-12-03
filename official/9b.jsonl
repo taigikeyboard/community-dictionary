@@ -80,7 +80,7 @@
 {"key":"9b786d350d0fa30a","hanji":"大海毋驚大水。","tl":"Tuā-hái m̄ kiann tuā-tsuí.","headword":"95462ea5735d9ac6","sources":[{"source":"kautian","id":"27738"}],"accents":[],"tags":[],"main":true}
 {"key":"9b79e1d91f3f2b53","hanji":"落山","tl":"lo̍h-suann","headword":"14e2603fcda23c9f","sources":[{"source":"kautian","id":"14401"}],"accents":[],"tags":[],"main":true}
 {"key":"9b7a4dc25d8e0f29","hanji":"白死殺","tl":"pe̍h-sí-sat","headword":"bf027170858dec88","sources":[{"source":"kautian","id":"27595"}],"accents":[],"tags":["表情","色水"],"main":true}
-{"key":"9b7acf94a8d3099b","hanji":"侯","tl":"hâu","headword":"79249fd5bc6a458f","sources":[{"source":"kautian","id":"15164"}],"accents":[],"tags":[],"main":true}
+{"key":"9b7acf94a8d3099b","hanji":"侯","tl":"hâu","headword":"79249fd5bc6a458f","sources":[{"source":"kautian","id":"15164"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"9b7c18c118e9e876","hanji":"經倒","tl":"kenn--tó","headword":"b640a5e23cf4ed96","sources":[{"source":"stti","id":"104252-1"}],"accents":[],"tags":[]}
 {"key":"9b7c535b38893966","hanji":"染","tl":"jiám","headword":"26dc1d291cea6c89","sources":[{"source":"kautian","id":"5069"}],"accents":[],"tags":["病症","交陪","動作"],"main":true}
 {"key":"9b7cacf7a8cb65bb","hanji":"鱔魚","tl":"siān-hî","headword":"a833c84b1c30956f","sources":[{"source":"kautian","id":"13326"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["食物","魚類"],"main":true}
@@ -117,7 +117,7 @@
 {"key":"9bb346e36c0c96c9","hanji":"投票權","tl":"tâu-phiò-khuân","headword":"90d38e60fafc8fc0","sources":[{"source":"stti","id":"100857-1"}],"accents":[],"tags":[]}
 {"key":"9bb3968e33de624e","hanji":"動員","tl":"tōng-guân","headword":"01be764312821ba6","sources":[{"source":"kautian","id":"7042"}],"accents":[],"tags":["軍事"]}
 {"key":"9bb446fa13f9165b","hanji":"搶奪","tl":"tshiúnn-tua̍t","headword":"66ac091aaff44946","sources":[{"source":"kautian","id":"24596"}],"accents":[],"tags":["災害","法律"],"main":true}
-{"key":"9bb49458c3113392","hanji":"鐘","tl":"tsing","headword":"486b1be024bc011b","sources":[{"source":"kautian","id":"13041"}],"accents":[],"tags":["用具"],"main":true}
+{"key":"9bb49458c3113392","hanji":"鐘","tl":"tsing","headword":"486b1be024bc011b","sources":[{"source":"kautian","id":"13041"}],"accents":[],"tags":["用具","姓名"],"main":true}
 {"key":"9bb7548f9c6bffd2","hanji":"干樂","tl":"kan-lo̍k","headword":"6f56fafb5c5bae23","sources":[{"source":"kautian","id":"513"},{"source":"stti","id":"103677-1"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["娛樂"],"main":true}
 {"key":"9bb7f6edff1262cd","hanji":"巨集","tl":"kī-tsi̍p","headword":"7656c420e2a38a66","sources":[{"source":"taigitv","id":"1784"}],"accents":[],"tags":["軟體","資訊"]}
 {"key":"9bbbc233b0ff9ce4","hanji":"若","tl":"lio̍k","headword":"490dc2aa192864b5","sources":[{"source":"kautian","id":"15356"}],"accents":[],"tags":[]}

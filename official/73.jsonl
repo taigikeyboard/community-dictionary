@@ -25,7 +25,7 @@
 {"key":"732d824043bd919e","hanji":"泅","tl":"siû","headword":"ab17468cf0bb43f1","sources":[{"source":"kautian","id":"4258"}],"accents":[],"tags":["娛樂"],"main":true}
 {"key":"732de571f47f44cd","hanji":"精彩","tl":"tsing-tshái","headword":"0b9279cc10bd9d4a","sources":[{"source":"kautian","id":"22949"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"732fe17f4d3de39c","hanji":"臭老羶","tl":"tshàu-lāu-hiàn","headword":"fb3b5a50f30c3481","sources":[{"source":"kautian","id":"27625"}],"accents":[],"tags":["色水"],"main":true}
-{"key":"7330d265d90425c4","hanji":"夏","tl":"hā","headword":"36e575e5eb5754ad","sources":[{"source":"kautian","id":"5859"}],"accents":[],"tags":["時間","稱呼","國家"],"main":true}
+{"key":"7330d265d90425c4","hanji":"夏","tl":"hā","headword":"36e575e5eb5754ad","sources":[{"source":"kautian","id":"5859"}],"accents":[],"tags":["時間","稱呼","姓名","國家"],"main":true}
 {"key":"7332cf17ff9fe025","hanji":"蘆藤","tl":"lôo-tîn","headword":"39bb1d3478672b31","sources":[{"source":"kautian","id":"13005"}],"accents":[],"tags":["花草"],"main":true}
 {"key":"7333606ebac17f63","hanji":"凶年","tl":"hiong-nî","headword":"dc82d13facf4200e","sources":[{"source":"kautian","id":"649"}],"accents":[],"tags":[],"main":true}
 {"key":"73358ef7695204c8","hanji":"搖籃","tl":"oo-nâ","headword":"12db801f34f353a3","sources":[{"source":"kautian","id":"9561"}],"accents":["新竹偏泉腔"],"tags":["人生"]}
@@ -80,7 +80,7 @@
 {"key":"7385dd33aecb6945","hanji":"草囷","tl":"tsháu-khûn","headword":"7ef58d704b254a76","sources":[{"source":"kautian","id":"14236"}],"accents":[],"tags":[],"main":true}
 {"key":"73895b4d0bc5dd8b","hanji":"靜音","tl":"tsīng-im","headword":"9e1ab8f49304df6e","sources":[{"source":"kautian","id":"26698"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"738aa1be3a32fd2c","hanji":"育飼","tl":"ior-tshī","headword":"97c57ef74d740ee8","sources":[{"source":"kautian","id":"3376"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["人生"]}
-{"key":"738ea0cf93765c3c","hanji":"玉城丹尼","tl":"Gio̍k-siânn Tan-lî","headword":"21f9b3c589c2481d","sources":[{"source":"taigitv","id":"56"}],"accents":[],"tags":["身份","政治"]}
+{"key":"738ea0cf93765c3c","hanji":"玉城丹尼","tl":"Gio̍k-siânn Tan-lî","headword":"21f9b3c589c2481d","sources":[{"source":"taigitv","id":"56"}],"accents":[],"tags":["姓名","政治"]}
 {"key":"738f48f478fb4e7f","hanji":"絞群絞黨","tl":"ká-kûn-ká-tóng","headword":"b6f8f47cb0896c9b","sources":[{"source":"kautian","id":"28337"}],"accents":[],"tags":["團體"],"main":true}
 {"key":"7390b8c2f4de52e6","hanji":"蹛院","tl":"tuà-īnn","headword":"3b45fd6a177c26be","sources":[{"source":"kautian","id":"14522"}],"accents":[],"tags":["醫療","動作"],"main":true}
 {"key":"73910edaa268e8cc","hanji":"班長","tl":"pan-tiúnn","headword":"1f35bab815001da6","sources":[{"source":"kautian","id":"6350"}],"accents":[],"tags":["軍公教","軍事","教育"],"main":true}
@@ -121,7 +121,7 @@
 {"key":"73b8010e6c8c8f3f","hanji":"龜龜鱉鱉","tl":"ku-ku-pih-pih","headword":"8002e92d5dab0e13","sources":[{"source":"kautian","id":"14504"}],"accents":[],"tags":["個性"],"main":true}
 {"key":"73b803efa6b514e1","hanji":"烏面抐桮","tl":"oo-bīn-lā-pue","headword":"3649e4b9611f1e20","sources":[{"source":"kautian","id":"6270"}],"accents":[],"tags":["鳥類"],"main":true}
 {"key":"73bb1f45a93704ab","hanji":"幅","tl":"pak","headword":"cdac5978a035ef9c","sources":[{"source":"kautian","id":"8323"}],"accents":[],"tags":["數詞"],"main":true}
-{"key":"73bd597656ac7194","hanji":"唐","tl":"tông","headword":"37f114b5182fd67c","sources":[{"source":"kautian","id":"15435"}],"accents":[],"tags":[],"main":true}
+{"key":"73bd597656ac7194","hanji":"唐","tl":"tông","headword":"37f114b5182fd67c","sources":[{"source":"kautian","id":"15435"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"73be397a60241502","hanji":"同性","tl":"tông-sìng","headword":"c61b1cbe6f9040a7","sources":[{"source":"kautian","id":"26105"}],"accents":[],"tags":["婚姻"],"main":true}
 {"key":"73be9a164aeca514","hanji":"耳珠","tl":"hī-tsu","headword":"cd1d2d9162cd337d","sources":[{"source":"kautian","id":"2703"}],"accents":[],"tags":["人體"]}
 {"key":"73c0ff1aa707b380","hanji":"族群械鬥","tl":"tso̍k-kûn hāi-tàu","headword":"45c3b095ebd99cb6","sources":[{"source":"stti","id":"101617-1"}],"accents":[],"tags":[]}

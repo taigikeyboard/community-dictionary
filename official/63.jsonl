@@ -14,7 +14,7 @@
 {"key":"631483dfda775455","hanji":"鰗","tl":"hôo","headword":"6cc7ee60c438d4a2","sources":[{"source":"kautian","id":"17433"}],"accents":[],"tags":[],"main":true}
 {"key":"631580dea904da79","hanji":"守寡","tl":"tsiúnn-kuánn","headword":"b197f7596be07367","sources":[{"source":"kautian","id":"2396"}],"accents":[],"tags":["婚姻"]}
 {"key":"6319835a25cbf1ab","hanji":"臊菜","tl":"tsho-tshài","headword":"365bcc351bf0236b","sources":[{"source":"kautian","id":"12326"}],"accents":[],"tags":["食物"],"main":true}
-{"key":"631bd590fa6e2d1a","hanji":"翟","tl":"Ti̍k","headword":"dd6dd30fd1813202","sources":[{"source":"kautian","id":"22031"}],"accents":[],"tags":[],"main":true}
+{"key":"631bd590fa6e2d1a","hanji":"翟","tl":"Ti̍k","headword":"dd6dd30fd1813202","sources":[{"source":"kautian","id":"22031"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"631bd9df42065fda","hanji":"歕火","tl":"pûn-hé","headword":"59826659d58cc5cb","sources":[{"source":"kautian","id":"11744"}],"accents":[],"tags":["動作"]}
 {"key":"631c5deac8cd9694","hanji":"景平","tl":"Kíng-pîng","headword":"c96ae5132d43b287","sources":[{"source":"kautian","id":"27698"}],"accents":[],"tags":["車站","地號名"],"main":true}
 {"key":"631c6fd7e79f862a","hanji":"徙跤","tl":"suá-kha","headword":"e6e1eaf1f810ca63","sources":[{"source":"kautian","id":"7269"}],"accents":[],"tags":["肢體"],"main":true}
@@ -125,7 +125,7 @@
 {"key":"63cd779853e0b625","hanji":"隱","tl":"ún","headword":"ad877c2a041bfe71","sources":[{"source":"kautian","id":"12431"}],"accents":[],"tags":["勞動"],"main":true}
 {"key":"63d0090a41ed7a28","hanji":"載貨車","tl":"tsài-huè-tshia","headword":"e53a492239925c4c","sources":[{"source":"kautian","id":"20023"}],"accents":[],"tags":[],"main":true}
 {"key":"63d03553cd509dd5","hanji":"大細目","tl":"tuā-suè-ba̍k","headword":"330556c9f286fb66","sources":[{"source":"kautian","id":"437"}],"accents":[],"tags":["人體","心境","個性","做人"]}
-{"key":"63d67e93fb3698a7","hanji":"楚","tl":"tshóo","headword":"d8efa60fa61b1a36","sources":[{"source":"kautian","id":"17696"}],"accents":[],"tags":[],"main":true}
+{"key":"63d67e93fb3698a7","hanji":"楚","tl":"tshóo","headword":"d8efa60fa61b1a36","sources":[{"source":"kautian","id":"17696"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"63d70ead44a0edd0","hanji":"酵母菌","tl":"kànn-bó-khún","headword":"a5b2be4614b573f1","sources":[{"source":"stti","id":"102286-1"}],"accents":[],"tags":[]}
 {"key":"63d824cc378ed54f","hanji":"通電線圈","tl":"thong-tiān suànn-khuan","headword":"585fba5b4ccc0503","sources":[{"source":"stti","id":"101715-1"}],"accents":[],"tags":[]}
 {"key":"63d840ca3c33e5e4","hanji":"門","tl":"muî","headword":"5352286ac7beaef3","sources":[{"source":"kautian","id":"4495"}],"accents":["宜蘭偏漳腔"],"tags":["建築","數詞"]}

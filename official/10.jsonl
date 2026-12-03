@@ -59,7 +59,7 @@
 {"key":"10671557a0f955eb","hanji":"偝巾","tl":"āng-kirn","headword":"217e8ba3eca7457a","sources":[{"source":"kautian","id":"6926"}],"accents":["三峽偏泉腔"],"tags":["用具"]}
 {"key":"106765002312f921","hanji":"發狂","tl":"huat-kông","headword":"2459a0ce85cc5f52","sources":[{"source":"kautian","id":"8711"}],"accents":[],"tags":[],"main":true}
 {"key":"1069fb6f2d3b2be4","hanji":"鐮𠠝仔","tl":"liâm-li̍k-á","headword":"a257c377aabea387","sources":[{"source":"kautian","id":"29691"}],"accents":[],"tags":["工具","農業"],"main":true}
-{"key":"106ca62b1c73e517","hanji":"封","tl":"hong","headword":"1986e05d9c5f4e57","sources":[{"source":"kautian","id":"4852"}],"accents":[],"tags":["飲食","法律","動作"],"main":true}
+{"key":"106ca62b1c73e517","hanji":"封","tl":"hong","headword":"1986e05d9c5f4e57","sources":[{"source":"kautian","id":"4852"}],"accents":[],"tags":["飲食","姓名","法律","動作"],"main":true}
 {"key":"106d698953fb44ed","hanji":"推理","tl":"thui-lí","headword":"c57afa3810f19bcc","sources":[{"source":"kautian","id":"28962"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"106ef2a91c6a9513","hanji":"宣示","tl":"suan-sī","headword":"39d2ca2c52724094","sources":[{"source":"kautian","id":"23219"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"10773171f2a35260","hanji":"龍眼乾","tl":"gîng-gíng-kuann","headword":"771d39fe825f6e21","sources":[{"source":"kautian","id":"12107"}],"accents":[],"tags":["食物"]}
@@ -77,7 +77,7 @@
 {"key":"108c36b28026d425","hanji":"回歸","tl":"hê-kui","headword":"941f4bbbf6935004","sources":[{"source":"kautian","id":"23457"}],"accents":[],"tags":["動作"]}
 {"key":"108c408a030fb7f1","hanji":"花栽","tl":"hue-tsai","headword":"62399b42b8079728","sources":[{"source":"kautian","id":"4454"}],"accents":[],"tags":["植物"],"main":true}
 {"key":"108e032b316d9f65","hanji":"嬸婆","tl":"tsím-pôr","headword":"abe8341a7d3b99c5","sources":[{"source":"kautian","id":"12495"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["稱呼","家庭"]}
-{"key":"108e95e6e355b7c6","hanji":"民航局","tl":"bîn-hâng-kio̍k","headword":"c8beb63988ba58a4","sources":[{"source":"kautian","id":"23861"}],"accents":[],"tags":["團體"],"main":true}
+{"key":"108e95e6e355b7c6","hanji":"民航局","tl":"bîn-hâng-kio̍k","headword":"c8beb63988ba58a4","sources":[{"source":"kautian","id":"23861"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"108f2dcf23d4dd55","hanji":"祭典活動","tl":"tsè-tián ua̍h-tōng","headword":"00c266a5c7952025","sources":[{"source":"stti","id":"101655-1"}],"accents":[],"tags":[]}
 {"key":"1092a1958decff98","hanji":"神聖","tl":"sîn-sìng","headword":"f77d4950bdb7a534","sources":[{"source":"kautian","id":"23484"}],"accents":[],"tags":["心境"],"main":true}
 {"key":"10951696be0caec6","hanji":"相拍","tl":"sann-phah","headword":"574bd36d88536efa","sources":[{"source":"kautian","id":"5248"}],"accents":["金門偏泉腔"],"tags":["肢體"]}

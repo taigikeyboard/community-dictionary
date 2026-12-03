@@ -143,7 +143,7 @@
 {"key":"0ac23bb8c78b11b4","hanji":"嗾著","tl":"tsa̍k--tio̍h","headword":"f58cbbeec0717d5d","sources":[{"source":"kautian","id":"10399"}],"accents":["臺中偏漳腔"],"tags":["飲食"]}
 {"key":"0ac4afdcb332a4cf","hanji":"分家伙","tl":"pun-ke-hé","headword":"783d0d4e464dc3cc","sources":[{"source":"kautian","id":"20312"}],"accents":[],"tags":[]}
 {"key":"0acaff61a55e7de0","hanji":"醬瓜仔","tl":"tsiùnn-kue-á","headword":"d8b37e93c79ff032","sources":[{"source":"kautian","id":"12674"}],"accents":["鹿港偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["食物"],"main":true}
-{"key":"0acba44fa239d6b0","hanji":"賴","tl":"luā","headword":"c9f6da8576f9c0a1","sources":[{"source":"kautian","id":"11907"}],"accents":[],"tags":["家庭"],"main":true}
+{"key":"0acba44fa239d6b0","hanji":"賴","tl":"luā","headword":"c9f6da8576f9c0a1","sources":[{"source":"kautian","id":"11907"}],"accents":[],"tags":["家庭","姓名"],"main":true}
 {"key":"0aceb175e245965e","hanji":"內勤","tl":"lāi-khûn","headword":"6e364565aff6307f","sources":[{"source":"kautian","id":"26013"}],"accents":[],"tags":[]}
 {"key":"0acfb840f154c856","hanji":"逆境","tl":"gi̍k-kíng","headword":"1c832ee6f3f11894","sources":[{"source":"kautian","id":"24827"}],"accents":[],"tags":[],"main":true}
 {"key":"0ad01b7bdf453f73","hanji":"假","tl":"ké","headword":"1144202756df2500","sources":[{"source":"kautian","id":"6909"}],"accents":[],"tags":["態度","動作","程度"],"main":true}
@@ -166,7 +166,7 @@
 {"key":"0ae96e4e715d529a","hanji":"象","tl":"tshiūnn","headword":"bceb65a64f6ad3b1","sources":[{"source":"kautian","id":"9033"},{"source":"stti","id":"102825-1"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["獸","娛樂"],"main":true}
 {"key":"0aec27e45b413d59","hanji":"搟","tl":"hián","headword":"3f2e3f02b0cf7076","sources":[{"source":"kautian","id":"9480"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"0aedb5a5ddf1c265","hanji":"湳塗","tl":"làm-thôo","headword":"2aebf2677c5791ba","sources":[{"source":"kautian","id":"14330"}],"accents":["臺北偏泉腔"],"tags":["現象","地理"],"main":true}
-{"key":"0af36d04042f8dd5","hanji":"專名號","tl":"tsuan-miâ-hō","headword":"a71a91e20253907d","sources":[{"source":"stti","id":"101585-1"}],"accents":[],"tags":[]}
+{"key":"0af36d04042f8dd5","hanji":"專名號","tl":"tsuan-miâ-hō","headword":"a71a91e20253907d","sources":[{"source":"stti","id":"101585-1"}],"accents":[],"tags":["標點"]}
 {"key":"0af3b262f0860e03","hanji":"會用得","tl":"ē-īng-tit","headword":"6d501c99cdc1c6c2","sources":[{"source":"kautian","id":"9584"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"0af497a73dc1595d","hanji":"gá-suh 爐","tl":"gá-suh-lôo","headword":"5c83c4ebf426fdb9","sources":[{"source":"taigitv","id":"819"}],"accents":[],"tags":["食物","料理"]}
 {"key":"0af64ceaf8f26cd3","hanji":"脹","tl":"tiònn","headword":"963e48bc59381b35","sources":[{"source":"kautian","id":"8899"}],"accents":["臺南混合腔"],"tags":["病症","表情","狀態"]}

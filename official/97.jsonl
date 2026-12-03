@@ -62,7 +62,7 @@
 {"key":"975d94efea6eabc0","hanji":"毒計","tl":"to̍k-kè","headword":"a62d7e2c48abbdc3","sources":[{"source":"kautian","id":"5145"}],"accents":[],"tags":["做人"],"main":true}
 {"key":"976011e41d79165e","hanji":"四分之三投法","tl":"sì hun tsi sann tâu-huat","headword":"17b7bbc0bc890886","sources":[{"source":"taigitv","id":"2001"}],"accents":[],"tags":["野球","球類"]}
 {"key":"9763851ac88b695f","hanji":"筋肉適能","tl":"kin-bah sik-lîng","headword":"100d252201d0a878","sources":[{"source":"stti","id":"103377-1"}],"accents":[],"tags":[]}
-{"key":"9763bc07635139f8","hanji":"歌","tl":"kua","headword":"33c5843ddc429bf7","sources":[{"source":"kautian","id":"10562"}],"accents":[],"tags":["戲劇"],"main":true}
+{"key":"9763bc07635139f8","hanji":"歌","tl":"kua","headword":"33c5843ddc429bf7","sources":[{"source":"kautian","id":"10562"}],"accents":[],"tags":["歌"],"main":true}
 {"key":"976411a695d751fe","hanji":"預防","tl":"ī-hông","headword":"2fe13e5a4a419373","sources":[{"source":"kautian","id":"22444"}],"accents":[],"tags":["醫療"],"main":true}
 {"key":"97641973b38c2ed5","hanji":"斷路","tl":"tn̄g-lōo","headword":"9df52f5596ced2a3","sources":[{"source":"kautian","id":"12501"},{"source":"stti","id":"102554-1"}],"accents":[],"tags":["交陪"],"main":true}
 {"key":"97662786f4de0a1a","hanji":"工頭","tl":"kang-thâu","headword":"23bf77e503f620df","sources":[{"source":"kautian","id":"534"}],"accents":[],"tags":[],"main":true}
@@ -74,7 +74,7 @@
 {"key":"977237f976bb59a5","hanji":"兇狂","tl":"hiong-kông","headword":"b57bf1cbf28ac3b6","sources":[{"source":"kautian","id":"2062"}],"accents":[],"tags":["心境"],"main":true}
 {"key":"977266415ab71d2f","hanji":"聯招","tl":"liân-tsiau","headword":"5bb1190e4fc89628","sources":[{"source":"kautian","id":"23433"}],"accents":[],"tags":["教育"],"main":true}
 {"key":"97742e58a12d0552","hanji":"白雲母","tl":"pe̍h-hûn-bú","headword":"db004817074c2310","sources":[{"source":"stti","id":"103232-1"}],"accents":[],"tags":[]}
-{"key":"977570f929c73dd3","hanji":"國府","tl":"Kok-hú","headword":"3a93377bdb0b4c17","sources":[{"source":"kautian","id":"24289"}],"accents":[],"tags":["團體"],"main":true}
+{"key":"977570f929c73dd3","hanji":"國府","tl":"Kok-hú","headword":"3a93377bdb0b4c17","sources":[{"source":"kautian","id":"24289"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"977791220a3597ba","hanji":"水蛆","tl":"tsuí-tshi","headword":"eb2fc466983ab015","sources":[{"source":"kautian","id":"27468"},{"source":"stti","id":"102841-1"}],"accents":[],"tags":["昆蟲"],"main":true}
 {"key":"9777be730b21f689","hanji":"血氣","tl":"huih-khì","headword":"916d1b395e228cce","sources":[{"source":"kautian","id":"2701"}],"accents":[],"tags":["人體","醫療"]}
 {"key":"9778deccab3fed9f","hanji":"膨疱","tl":"phòng-phā","headword":"2dbb5e4cdcfd3de8","sources":[{"source":"kautian","id":"11867"},{"source":"stti","id":"104025-1"}],"accents":[],"tags":["病症"],"main":true}
@@ -158,7 +158,7 @@
 {"key":"97f53415b896c502","hanji":"密婆","tl":"bi̍t-pô","headword":"ee5cb250f9489047","sources":[{"source":"kautian","id":"7163"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔"],"tags":["獸"],"main":true}
 {"key":"97f70e36efc0297d","hanji":"注血射","tl":"tsù-huih-siā","headword":"25451c633d77acc6","sources":[{"source":"kautian","id":"29338"}],"accents":[],"tags":[]}
 {"key":"97f78f05904e90f0","hanji":"跤胴骨","tl":"kha-tâng-kut","headword":"e543695d9ba1ac07","sources":[{"source":"kautian","id":"10097"}],"accents":[],"tags":["人體"],"main":true}
-{"key":"97f9129948bfb7a7","hanji":"紅","tl":"hông","headword":"79c447ab8fb0e39e","sources":[{"source":"kautian","id":"5366"}],"accents":[],"tags":["色水"],"main":true}
+{"key":"97f9129948bfb7a7","hanji":"紅","tl":"hông","headword":"79c447ab8fb0e39e","sources":[{"source":"kautian","id":"5366"}],"accents":[],"tags":["姓名","色水"],"main":true}
 {"key":"97f965744b9efa95","hanji":"學區","tl":"ha̍k-khu","headword":"1c56469d312b2558","sources":[{"source":"kautian","id":"25351"}],"accents":[],"tags":["教育"],"main":true}
 {"key":"97f9bf066bbf84e4","hanji":"兩岸","tl":"lióng-huānn","headword":"f2abcb4528df20e3","sources":[{"source":"kautian","id":"22166"}],"accents":[],"tags":["方位"],"main":true}
 {"key":"97f9c5303aeccbbe","hanji":"半音","tl":"puànn-im","headword":"71f94f80520a52bc","sources":[{"source":"stti","id":"100441-1"}],"accents":[],"tags":[]}

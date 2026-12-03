@@ -11,7 +11,7 @@
 {"key":"01103f12d0ae113d","hanji":"舉例","tl":"kí-lē","headword":"2a5ed7d48b3641aa","sources":[{"source":"kautian","id":"23346"}],"accents":[],"tags":[],"main":true}
 {"key":"0110ce78e8b10316","hanji":"水抽仔","tl":"tsuí-thiu-á","headword":"e0e0ede902aa87d7","sources":[{"source":"kautian","id":"17927"}],"accents":[],"tags":[],"main":true}
 {"key":"0110f8e74a245b05","hanji":"吐吐","tl":"thóo-thóo","headword":"f6527fa66a54e1e6","sources":[{"source":"kautian","id":"2158"}],"accents":[],"tags":["外貌"],"main":true}
-{"key":"01121c14d6e817c9","hanji":"冒號","tl":"mōo-hō","headword":"771b77eb26291e1a","sources":[{"source":"stti","id":"101140-1"}],"accents":[],"tags":[]}
+{"key":"01121c14d6e817c9","hanji":"冒號","tl":"mōo-hō","headword":"771b77eb26291e1a","sources":[{"source":"stti","id":"101140-1"}],"accents":[],"tags":["標點"]}
 {"key":"011715eb03488b25","hanji":"開查某","tl":"khai-tsa-bóo","headword":"b3be466420ebe7eb","sources":[{"source":"kautian","id":"9176"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"011b0432c58fb189","hanji":"快送","tl":"khuài-sàng","headword":"ba9820eea97b3410","sources":[{"source":"taigitv","id":"262"}],"accents":[],"tags":["商業","民生"]}
 {"key":"011d1dde1b397b7c","hanji":"類","tl":"luī","headword":"d8991252f20a7177","sources":[{"source":"kautian","id":"12926"}],"accents":[],"tags":[],"main":true}

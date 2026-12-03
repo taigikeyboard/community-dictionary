@@ -47,7 +47,7 @@
 {"key":"ff4cd7c3348bb089","hanji":"游泳箍仔","tl":"iû-íng-khoo-á","headword":"7a5e6e7f4a292151","sources":[{"source":"kautian","id":"29270"}],"accents":[],"tags":[],"main":true}
 {"key":"ff4ec69f76927f2d","hanji":"前例","tl":"tsiân-lē","headword":"efc0f4be8bc6e4ae","sources":[{"source":"kautian","id":"28918"}],"accents":[],"tags":[],"main":true}
 {"key":"ff5032d7182779fd","hanji":"張掇","tl":"tiunn-tuah","headword":"bc235c188b90cce3","sources":[{"source":"kautian","id":"7210"}],"accents":[],"tags":["心理"],"main":true}
-{"key":"ff5118e0ad1093c6","hanji":"尚","tl":"siōng","headword":"498906f9c492fc21","sources":[{"source":"kautian","id":"15002"}],"accents":[],"tags":[],"main":true}
+{"key":"ff5118e0ad1093c6","hanji":"尚","tl":"siōng","headword":"498906f9c492fc21","sources":[{"source":"kautian","id":"15002"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"ff52218732175de1","hanji":"泰安","tl":"Thài-an","headword":"fd7247e58663d69b","sources":[{"source":"kautian","id":"20662"}],"accents":[],"tags":["車站","地號名"],"main":true}
 {"key":"ff55e137009f1f4a","hanji":"奢華品","tl":"tshia-hua-phín","headword":"e219d0a8b22547de","sources":[{"source":"taigitv","id":"223"}],"accents":[],"tags":["頭路","經濟"]}
 {"key":"ff56d7ec4abb715a","hanji":"儒家","tl":"Jû-ka","headword":"8b3aa9f158e8f4e6","sources":[{"source":"kautian","id":"26674"},{"source":"stti","id":"102425-1"}],"accents":[],"tags":["教育"],"main":true}
@@ -163,4 +163,4 @@
 {"key":"fff973045f62f9c4","hanji":"會仔","tl":"hē-á","headword":"199a8eacf4200678","sources":[{"source":"kautian","id":"9578"}],"accents":[],"tags":["財務","法律"]}
 {"key":"fffaf51b73409c4d","hanji":"廣播劇","tl":"kóng-pò-kio̍k","headword":"a88c008097e60d51","sources":[{"source":"kautian","id":"11047"},{"source":"stti","id":"102315-1"}],"accents":[],"tags":["戲劇"]}
 {"key":"fffd91d4449e0fcc","hanji":"燈","tl":"ting","headword":"dbba59a5cd0ddb67","sources":[{"source":"kautian","id":"11770"}],"accents":[],"tags":["用具"],"main":true}
-{"key":"ffffebc61b595ee9","hanji":"扈","tl":"Hōo","headword":"8c869ce613449aad","sources":[{"source":"kautian","id":"21973"}],"accents":[],"tags":[],"main":true}
+{"key":"ffffebc61b595ee9","hanji":"扈","tl":"Hōo","headword":"8c869ce613449aad","sources":[{"source":"kautian","id":"21973"}],"accents":[],"tags":["姓名"],"main":true}

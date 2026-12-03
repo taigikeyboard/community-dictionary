@@ -89,7 +89,7 @@
 {"key":"5689d3abe01f3c66","hanji":"所得","tl":"sóo-tit","headword":"ef29c1b7be094def","sources":[{"source":"kautian","id":"4086"}],"accents":[],"tags":["財產"]}
 {"key":"568af1762c9928e9","hanji":"半路","tl":"puànn-lōo","headword":"2d3746ed6cee2344","sources":[{"source":"kautian","id":"1582"}],"accents":[],"tags":["道路","狀態"],"main":true}
 {"key":"568b016a2096f049","hanji":"縣政","tl":"kuān-tsìng","headword":"a8bf46715b8c7c62","sources":[{"source":"kautian","id":"25360"}],"accents":[],"tags":["政治"],"main":true}
-{"key":"568e5e32f0f5c528","hanji":"蔣","tl":"Tsiúnn","headword":"54976f281eb1bbbc","sources":[{"source":"kautian","id":"22048"}],"accents":[],"tags":[],"main":true}
+{"key":"568e5e32f0f5c528","hanji":"蔣","tl":"Tsiúnn","headword":"54976f281eb1bbbc","sources":[{"source":"kautian","id":"22048"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"568e64538991dee2","hanji":"和","tl":"hô","headword":"308af1eb5d41ddf9","sources":[{"source":"kautian","id":"3698"},{"source":"stti","id":"100942-1"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"5690922207b4bf2b","hanji":"挹墓粿","tl":"ip-bōo-ké","headword":"a9f793ab49720f6c","sources":[{"source":"kautian","id":"6058"}],"accents":[],"tags":["風俗"]}
 {"key":"56939b5da3b0ec55","hanji":"代替","tl":"tāi-thuè","headword":"be29147e9405e953","sources":[{"source":"kautian","id":"1359"}],"accents":[],"tags":["動作"]}

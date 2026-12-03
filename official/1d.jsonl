@@ -14,7 +14,7 @@
 {"key":"1d1a3a8f50bf2002","hanji":"立法","tl":"li̍p-huat","headword":"cd0f7d2283cddb2a","sources":[{"source":"kautian","id":"23865"},{"source":"stti","id":"100598-1"}],"accents":[],"tags":["法律"],"main":true}
 {"key":"1d1b763694ac3f24","hanji":"大使館","tl":"tāi-sài-kuán","headword":"50f0a0d427d6d521","sources":[{"source":"taigitv","id":"411"}],"accents":[],"tags":["政治"]}
 {"key":"1d1bf4c5e53770ac","hanji":"跤仔","tl":"kha-á","headword":"84e2f7d84fdd494d","sources":[{"source":"kautian","id":"10068"}],"accents":[],"tags":["身世"],"main":true}
-{"key":"1d1d3f48438ab040","hanji":"鄔","tl":"Oo","headword":"9731cf7a0cdb14a1","sources":[{"source":"kautian","id":"22024"}],"accents":[],"tags":[],"main":true}
+{"key":"1d1d3f48438ab040","hanji":"鄔","tl":"Oo","headword":"9731cf7a0cdb14a1","sources":[{"source":"kautian","id":"22024"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"1d1e355a21354334","hanji":"菝仔","tl":"pa̍t-á","headword":"55675f0c414c5fee","sources":[{"source":"kautian","id":"8936"},{"source":"kungge","id":"F3049-1"}],"accents":["三峽偏泉腔","宜蘭偏漳腔","新竹偏泉腔","臺中偏漳腔"],"tags":["食物","作物"]}
 {"key":"1d224814df59fe2c","hanji":"晾","tl":"nî","headword":"c4cc9ef37b7068f8","sources":[{"source":"kautian","id":"8474"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["勞動"]}
 {"key":"1d224d1b25884560","hanji":"簡化","tl":"kán-huà","headword":"2a0f503fc99b46b0","sources":[{"source":"kautian","id":"23833"}],"accents":[],"tags":["程度"],"main":true}

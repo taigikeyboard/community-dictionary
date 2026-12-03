@@ -55,7 +55,7 @@
 {"key":"aa59a3b526555bde","hanji":"橋","tl":"kiô","headword":"74378fc38c464bb5","sources":[{"source":"kautian","id":"11699"}],"accents":[],"tags":["道路"],"main":true}
 {"key":"aa5e0c62559b5161","hanji":"入門看人意，出門看山勢。","tl":"Ji̍p-mn̂g khuànn lâng ì, tshut-mn̂g khuànn suann-sì.","headword":"65b49b20433651f8","sources":[{"source":"kautian","id":"29706"}],"accents":[],"tags":[],"main":true}
 {"key":"aa5e4cf9e0527eed","hanji":"拍麻雀","tl":"phah-mâ-tshiok","headword":"856179ad4ba9074f","sources":[{"source":"kautian","id":"4097"}],"accents":["臺中偏漳腔"],"tags":["娛樂"]}
-{"key":"aa5e6a20e1045fc0","hanji":"宣","tl":"suan","headword":"a3e1bd00e2d73598","sources":[{"source":"kautian","id":"15219"}],"accents":[],"tags":[],"main":true}
+{"key":"aa5e6a20e1045fc0","hanji":"宣","tl":"suan","headword":"a3e1bd00e2d73598","sources":[{"source":"kautian","id":"15219"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"aa61c30afc3e0053","hanji":"長本","tl":"tn̂g-pún","headword":"2486e8912fdd87c1","sources":[{"source":"kautian","id":"29125"}],"accents":[],"tags":[],"main":true}
 {"key":"aa63c861672dff62","hanji":"後援出賽","tl":"āu-uān tshut-sài","headword":"2975138b395c4fb8","sources":[{"source":"taigitv","id":"2364"}],"accents":[],"tags":["野球","球類"]}
 {"key":"aa646d456b0b942a","hanji":"抾字紙","tl":"khioh jī-tsuá","headword":"ed6368f9bee07dd9","sources":[{"source":"stti","id":"103745-1"}],"accents":[],"tags":[]}
@@ -85,7 +85,7 @@
 {"key":"aa8740b061b12576","hanji":"大細目，懸低耳。","tl":"Tuā-sè-ba̍k, kuân-kē-hīnn.","headword":"3d7901c0ca015e2b","sources":[{"source":"kautian","id":"26935"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"aa8a50041775408e","hanji":"罐仔","tl":"kuàn-á","headword":"63b167b8fb91d767","sources":[{"source":"kautian","id":"13335"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"aa8d7c78ff28d070","hanji":"運轉手","tl":"ūn-tsuán-tshiú","headword":"f44a6eeb286dc15b","sources":[{"source":"kautian","id":"10243"}],"accents":[],"tags":["服務"],"main":true}
-{"key":"aa8d81f0fac3a7cc","hanji":"狄","tl":"Ti̍k","headword":"a543aec3d24ca885","sources":[{"source":"kautian","id":"21873"}],"accents":[],"tags":[],"main":true}
+{"key":"aa8d81f0fac3a7cc","hanji":"狄","tl":"Ti̍k","headword":"a543aec3d24ca885","sources":[{"source":"kautian","id":"21873"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"aa8df3af67753fa8","hanji":"對方","tl":"tuì-hong","headword":"0deb0b14e2377f34","sources":[{"source":"kautian","id":"22310"}],"accents":[],"tags":["代名詞"],"main":true}
 {"key":"aa8f2a38ce5aabf5","hanji":"興建","tl":"hing-kiàn","headword":"587f791576bcdde0","sources":[{"source":"kautian","id":"22340"}],"accents":[],"tags":["建築"],"main":true}
 {"key":"aa8f976d0ba14d9e","hanji":"海龜","tl":"hái-ku","headword":"50736f1bbe7286b5","sources":[{"source":"kautian","id":"23394"}],"accents":[],"tags":["動物"],"main":true}

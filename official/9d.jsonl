@@ -31,10 +31,10 @@
 {"key":"9d3aafaef5aa103f","hanji":"主宰","tl":"tsú-tsáinn","headword":"f794bcac337cd30c","sources":[{"source":"kautian","id":"24430"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"9d40badce5609743","hanji":"蓆","tl":"tshio̍h","headword":"f6d5db5ac828e1c2","sources":[{"source":"kautian","id":"10784"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"9d430429119032a2","hanji":"改善","tl":"kái-siān","headword":"f50ac4ac8f5bb907","sources":[{"source":"kautian","id":"22171"}],"accents":[],"tags":["動作"],"main":true}
-{"key":"9d45bdca41211373","hanji":"費","tl":"Pì","headword":"0ff2b17580d30b5c","sources":[{"source":"kautian","id":"22005"}],"accents":[],"tags":[]}
+{"key":"9d45bdca41211373","hanji":"費","tl":"Pì","headword":"0ff2b17580d30b5c","sources":[{"source":"kautian","id":"22005"}],"accents":[],"tags":["姓名"]}
 {"key":"9d45ea7aa8ff36cc","hanji":"對不住","tl":"tuì-put-tsū","headword":"2408753da6460917","sources":[{"source":"kautian","id":"10449"}],"accents":[],"tags":["做人"],"main":true}
 {"key":"9d4624d5f61a1886","hanji":"臭屁仙","tl":"tshàu-phuì-sian","headword":"f998c3e1f7a53b80","sources":[{"source":"kautian","id":"6563"}],"accents":[],"tags":["個性","道德"],"main":true}
-{"key":"9d47c7df1d5004fd","hanji":"白","tl":"pe̍h","headword":"f87c2c224114d718","sources":[{"source":"kautian","id":"1850"}],"accents":["鹿港偏泉腔","臺南混合腔","金門偏泉腔","馬公偏泉腔"],"tags":["家庭","程度","色水"],"main":true}
+{"key":"9d47c7df1d5004fd","hanji":"白","tl":"pe̍h","headword":"f87c2c224114d718","sources":[{"source":"kautian","id":"1850"}],"accents":["鹿港偏泉腔","臺南混合腔","金門偏泉腔","馬公偏泉腔"],"tags":["家庭","姓名","程度","色水"],"main":true}
 {"key":"9d49423cd5416679","hanji":"前鎮高中","tl":"Tsiân-tìn Ko-tiong","headword":"7efcdad033ad12f5","sources":[{"source":"kautian","id":"21357"}],"accents":[],"tags":["車站","地號名"],"main":true}
 {"key":"9d51cd90c726fab8","hanji":"造勢","tl":"tsō-sè","headword":"faf2b1c859c53f03","sources":[{"source":"kautian","id":"23316"}],"accents":[],"tags":["政治"],"main":true}
 {"key":"9d52e1f6bb556ceb","hanji":"傷口","tl":"siong-kháu","headword":"e849939013e55f47","sources":[{"source":"kautian","id":"9305"},{"source":"stti","id":"104520-2"}],"accents":[],"tags":["病症"],"main":true}

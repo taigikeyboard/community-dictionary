@@ -64,7 +64,7 @@
 {"key":"b35955e618334ed6","hanji":"雜貨仔店","tl":"tsa̍p-hèr-á-tiàm","headword":"b8fcaf6cfd74d6bb","sources":[{"source":"kautian","id":"14525"}],"accents":["鹿港偏泉腔","新竹偏泉腔"],"tags":["建築","商業"]}
 {"key":"b3596d738745d3bb","hanji":"分道喙","tl":"pun-tō-tshuì","headword":"fffd125837aeda85","sources":[{"source":"taigitv","id":"314"}],"accents":[],"tags":["交通","民生"]}
 {"key":"b359ab1bc5cd6970","hanji":"麥當勞","tl":"Be̍h-tong-lô","headword":"82b8109d563275d3","sources":[{"source":"taigitv","id":"211"}],"accents":[],"tags":["食物"]}
-{"key":"b35b2861267b499d","hanji":"人","tl":"jîn","headword":"f6a71885432d8f0e","sources":[{"source":"kautian","id":"45"}],"accents":[],"tags":[],"main":true}
+{"key":"b35b2861267b499d","hanji":"人","tl":"jîn","headword":"f6a71885432d8f0e","sources":[{"source":"kautian","id":"45"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"b35e0296c606d8fc","hanji":"護法","tl":"hōo-huat","headword":"583dbb1ef2297558","sources":[{"source":"kautian","id":"13146"}],"accents":[],"tags":["信徒"],"main":true}
 {"key":"b35ec98bc3997d71","hanji":"有一个款","tl":"ū tsi̍t ê khuán","headword":"34caba55ed4d7a07","sources":[{"source":"kautian","id":"27398"}],"accents":[],"tags":[],"main":true}
 {"key":"b361e44b6b2ef00c","hanji":"衰旺","tl":"sue-ōng","headword":"bcc934b6fbf601f4","sources":[{"source":"kautian","id":"18861"}],"accents":[],"tags":[],"main":true}
@@ -101,9 +101,9 @@
 {"key":"b389526e1a3a42b4","hanji":"緣份","tl":"iân-hūn","headword":"176f7cf017f5f727","sources":[{"source":"kautian","id":"26660"}],"accents":[],"tags":["婚姻","做人"],"main":true}
 {"key":"b38a1acb9ba3da14","hanji":"拋近路","tl":"pha-kūn-lōo","headword":"e08bd99feb827dd0","sources":[{"source":"kautian","id":"4043"}],"accents":[],"tags":["運輸"]}
 {"key":"b38d51b0833beb12","hanji":"牛奶霜","tl":"gû-ni-song","headword":"5ba622ff3b102882","sources":[{"source":"taigitv","id":"859"}],"accents":[],"tags":["食物","飲料"]}
-{"key":"b38e16c29bef881f","hanji":"池","tl":"tî","headword":"db2adb7404aa7587","sources":[{"source":"kautian","id":"2584"}],"accents":[],"tags":["建築","方位"],"main":true}
+{"key":"b38e16c29bef881f","hanji":"池","tl":"tî","headword":"db2adb7404aa7587","sources":[{"source":"kautian","id":"2584"}],"accents":[],"tags":["建築","姓名","方位"],"main":true}
 {"key":"b38eea4986899610","hanji":"繼承","tl":"kè-sîng","headword":"0e141180213cb1a0","sources":[{"source":"kautian","id":"23841"}],"accents":[],"tags":[],"main":true}
-{"key":"b391faef43d0e501","hanji":"喬","tl":"kiâu","headword":"3257245c2bf561ff","sources":[{"source":"kautian","id":"15951"}],"accents":[],"tags":[],"main":true}
+{"key":"b391faef43d0e501","hanji":"喬","tl":"kiâu","headword":"3257245c2bf561ff","sources":[{"source":"kautian","id":"15951"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"b3921a3daad5fdd7","hanji":"受當袂起","tl":"siū-tng-bē-khí","headword":"a5ddbd3af3b53f89","sources":[{"source":"kautian","id":"3670"}],"accents":[],"tags":["語言"]}
 {"key":"b392b90e85b28aaa","hanji":"酵母","tl":"kà-bú","headword":"790daad831c77afb","sources":[{"source":"kautian","id":"10871"}],"accents":[],"tags":["動物"]}
 {"key":"b3946515a53bd0e2","hanji":"漁","tl":"hû","headword":"8fce5ae4ddd0e736","sources":[{"source":"kautian","id":"16531"}],"accents":[],"tags":[]}
@@ -127,7 +127,7 @@
 {"key":"b3a9b7cd7cd7d6cb","hanji":"疊貨","tl":"thia̍p-huè","headword":"534cc865375fdb1d","sources":[{"source":"kautian","id":"20196"}],"accents":[],"tags":[],"main":true}
 {"key":"b3a9e5d2e9035daa","hanji":"幾若","tl":"kuí-nā","headword":"d6950b938b43ab1b","sources":[{"source":"kautian","id":"8329"}],"accents":[],"tags":["數詞"],"main":true}
 {"key":"b3aca2871bdd3589","hanji":"奸雄","tl":"kan-hiông","headword":"c14dfc9f44f4a2c6","sources":[{"source":"kautian","id":"2378"}],"accents":[],"tags":["身世"],"main":true}
-{"key":"b3adf4919334f34d","hanji":"葉","tl":"ia̍p","headword":"2be5df721c8a9974","sources":[{"source":"kautian","id":"16380"}],"accents":[],"tags":[],"main":true}
+{"key":"b3adf4919334f34d","hanji":"葉","tl":"ia̍p","headword":"2be5df721c8a9974","sources":[{"source":"kautian","id":"16380"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"b3b0d5f282720c0a","hanji":"紅皮菜","tl":"âng-phuê-tshài","headword":"5b5cb8bcb6ceada9","sources":[{"source":"kautian","id":"28606"}],"accents":[],"tags":[],"main":true}
 {"key":"b3b1745f66aaea87","hanji":"會堪得","tl":"ē-kham-tit","headword":"c8f0c4d9084601df","sources":[{"source":"kautian","id":"9612"}],"accents":[],"tags":[],"main":true}
 {"key":"b3b1f87afaf59c25","hanji":"簿仔","tl":"pho̍k-á","headword":"884b3566d3b02c20","sources":[{"source":"kautian","id":"12819"}],"accents":[],"tags":["用具"],"variant":"俗唸作"}

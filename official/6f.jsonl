@@ -25,7 +25,7 @@
 {"key":"6f28d7594a19f21c","hanji":"無閒𩑾𩑾","tl":"bô-îng-tshih-tshih","headword":"b7e93093ed351c4d","sources":[{"source":"kautian","id":"27268"}],"accents":[],"tags":[],"main":true}
 {"key":"6f2fdca2e3668a94","hanji":"幼蟲","tl":"iù-thâng","headword":"3512a97ed25a4a3f","sources":[{"source":"stti","id":"100520-1"}],"accents":[],"tags":[]}
 {"key":"6f30001dca862ac2","hanji":"輸入欄","tl":"su-li̍p-nuâ","headword":"e47444b438b91b33","sources":[{"source":"taigitv","id":"1747"}],"accents":[],"tags":["軟體","電腦"]}
-{"key":"6f35c660540ac8b8","hanji":"縣議會","tl":"kuān-gī-huē","headword":"775e53da668a0b0f","sources":[{"source":"stti","id":"102473-1"}],"accents":[],"tags":[]}
+{"key":"6f35c660540ac8b8","hanji":"縣議會","tl":"kuān-gī-huē","headword":"775e53da668a0b0f","sources":[{"source":"stti","id":"102473-1"}],"accents":[],"tags":["機關"]}
 {"key":"6f36f9ef4b2d1652","hanji":"原型","tl":"guân-hîng","headword":"6b0b83089cce1092","sources":[{"source":"kautian","id":"26306"}],"accents":[],"tags":["形狀"],"main":true}
 {"key":"6f3722928d6ef38a","hanji":"善男信女","tl":"siān-lâm-sìn-lí","headword":"b7efb10166c16c0f","sources":[{"source":"kautian","id":"8195"}],"accents":[],"tags":["信徒"],"main":true}
 {"key":"6f386461d48801aa","hanji":"歲數","tl":"huè-sòo","headword":"8da39d4fb798944f","sources":[{"source":"kautian","id":"29507"}],"accents":[],"tags":["人生"],"main":true}
@@ -92,7 +92,7 @@
 {"key":"6f9b733bc2e4a22f","hanji":"桌頭","tl":"toh-thâu","headword":"43ebb0c1b9ad1791","sources":[{"source":"kautian","id":"6143"}],"accents":["臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["信徒"],"main":true}
 {"key":"6f9cfd50ca1fefe5","hanji":"粗飽","tl":"tshoo-pá","headword":"69f813c9e812a5f6","sources":[{"source":"kautian","id":"7766"}],"accents":[],"tags":["飲食"],"main":true}
 {"key":"6f9f316a835bd0af","hanji":"急救","tl":"kip-kiù","headword":"d697f51e6ca1ccb9","sources":[{"source":"kautian","id":"24785"},{"source":"stti","id":"103740-1"}],"accents":[],"tags":["醫療"],"main":true}
-{"key":"6fa02cb493c52348","hanji":"警察局","tl":"kìng-tshat-kio̍k","headword":"36e6b2300f041a82","sources":[{"source":"kautian","id":"13036"}],"accents":[],"tags":["建築","軍公教"]}
+{"key":"6fa02cb493c52348","hanji":"警察局","tl":"kìng-tshat-kio̍k","headword":"36e6b2300f041a82","sources":[{"source":"kautian","id":"13036"}],"accents":[],"tags":["建築","軍公教","機關"]}
 {"key":"6fa1e63c09620e72","hanji":"地層","tl":"tuē-tsân","headword":"6c267166639354a1","sources":[{"source":"kautian","id":"26113"}],"accents":[],"tags":["現象","地理"]}
 {"key":"6fa1f28e7350dd37","hanji":"bak-kuh","tl":"bak-kuh","headword":"41509475cd773955","sources":[{"source":"kautian","id":"20379"}],"accents":[],"tags":["外來語"],"main":true}
 {"key":"6fa2430826ee4678","hanji":"佛珠","tl":"hu̍t-tsu","headword":"21d0d88dc48da399","sources":[{"source":"kautian","id":"23718"}],"accents":[],"tags":["風俗"],"main":true}
@@ -143,7 +143,7 @@
 {"key":"6fde77380ea2ae39","hanji":"膩","tl":"lī","headword":"81102aa7f9f9c631","sources":[{"source":"kautian","id":"16963"}],"accents":[],"tags":[]}
 {"key":"6fe07840e0e05a58","hanji":"新店溪","tl":"Sin-tiàm-khe","headword":"3fe02b4758f160cb","sources":[{"source":"kautian","id":"21426"}],"accents":[],"tags":["河川"],"main":true}
 {"key":"6fe31fe318811e75","hanji":"姓名","tl":"sìng-bîng","headword":"beed1d450e3a01ad","sources":[{"source":"kautian","id":"24484"}],"accents":[],"tags":["稱呼"]}
-{"key":"6fe350ce0e2ba3ea","hanji":"燕","tl":"Ian","headword":"4bdb2c0609a07eec","sources":[{"source":"kautian","id":"22055"}],"accents":[],"tags":[],"main":true}
+{"key":"6fe350ce0e2ba3ea","hanji":"燕","tl":"Ian","headword":"4bdb2c0609a07eec","sources":[{"source":"kautian","id":"22055"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"6fe472e6f374c776","hanji":"重huàinn-huàinn","tl":"tāng-huàinn-huàinn","headword":"bf11b8ef31fefb5b","sources":[{"source":"kautian","id":"29133"}],"accents":[],"tags":[],"main":true}
 {"key":"6fe5a6f2f13ea4ee","hanji":"以物易物","tl":"í bu̍t i̍k bu̍t","headword":"966583ae74de08d4","sources":[{"source":"stti","id":"103113-2"}],"accents":[],"tags":[]}
 {"key":"6fe6410aa7c831d6","hanji":"潤餅𩛩","tl":"lǔn-piánn-kauh","headword":"e024b9c2f044b173","sources":[{"source":"kautian","id":"11201"}],"accents":["鹿港偏泉腔"],"tags":["食物","風俗"]}

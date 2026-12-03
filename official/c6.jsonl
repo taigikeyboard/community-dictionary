@@ -33,7 +33,7 @@
 {"key":"c631ae7b4c7c44f5","hanji":"開幕","tl":"khai-bōo","headword":"79a23d1b9eb9d4e9","sources":[{"source":"kautian","id":"9197"}],"accents":[],"tags":["戲劇"],"main":true}
 {"key":"c631d97f63e088da","hanji":"堪","tl":"kham","headword":"e765a5d4ecf5a9d2","sources":[{"source":"kautian","id":"8249"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"c6354b5a8a1ed7e1","hanji":"無風無搖，倒大樹。","tl":"Bô-hong-bô-iô, tó tuā-tshiū.","headword":"f7567f9e5f4f6948","sources":[{"source":"kautian","id":"28975"}],"accents":[],"tags":["俗諺"],"main":true}
-{"key":"c6365a4fb5ab95c2","hanji":"歌謠","tl":"kua-iâu","headword":"f628df06beb24fe2","sources":[{"source":"kautian","id":"10599"},{"source":"stti","id":"102163-1"}],"accents":[],"tags":["戲劇"],"main":true}
+{"key":"c6365a4fb5ab95c2","hanji":"歌謠","tl":"kua-iâu","headword":"f628df06beb24fe2","sources":[{"source":"kautian","id":"10599"},{"source":"stti","id":"102163-1"}],"accents":[],"tags":["歌"],"main":true}
 {"key":"c6388df6ee4a7e95","hanji":"衛星","tl":"uē-tshenn","headword":"3899c5bfa984d4bf","sources":[{"source":"kautian","id":"11362"}],"accents":[],"tags":["天文","工業"],"main":true}
 {"key":"c638c918cd3cd108","hanji":"胚胎","tl":"phue-thai","headword":"3080e06921f05ec1","sources":[{"source":"stti","id":"101261-1"}],"accents":[],"tags":[]}
 {"key":"c63c014609c279cf","hanji":"秀朗橋","tl":"Siù-lóng-kiô","headword":"b96e3ba1dd6e026c","sources":[{"source":"kautian","id":"27697"}],"accents":[],"tags":["車站","地號名"],"main":true}
@@ -137,7 +137,7 @@
 {"key":"c6c7b68b36d0c6c6","hanji":"醒目","tl":"tshínn-ba̍k","headword":"9b9ea6113eaeb387","sources":[{"source":"kautian","id":"19554"}],"accents":[],"tags":["狀態"]}
 {"key":"c6c8e9d184f15e39","hanji":"跋筊","tl":"pua̍h-kiáu","headword":"7066cc258b64b3ac","sources":[{"source":"kautian","id":"9129"}],"accents":["鹿港偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["娛樂"],"main":true}
 {"key":"c6ca71dd67b4e455","hanji":"紹介","tl":"siāu-kài","headword":"dcb545d171b51997","sources":[{"source":"kautian","id":"7732"}],"accents":[],"tags":[],"main":true}
-{"key":"c6cb0dd532b50063","hanji":"人事局","tl":"Lîn-sū-kio̍k","headword":"6a32d0c6b251db57","sources":[{"source":"kautian","id":"25979"}],"accents":[],"tags":["團體"]}
+{"key":"c6cb0dd532b50063","hanji":"人事局","tl":"Lîn-sū-kio̍k","headword":"6a32d0c6b251db57","sources":[{"source":"kautian","id":"25979"}],"accents":[],"tags":["機關"]}
 {"key":"c6cbc3cda809f66b","hanji":"星圖","tl":"sing-tôo","headword":"99cfada093af2cdd","sources":[{"source":"stti","id":"103759-1"}],"accents":[],"tags":[]}
 {"key":"c6d180b9476849c2","hanji":"鼓吹","tl":"kóo-tshui","headword":"c28280ae6777bd35","sources":[{"source":"kautian","id":"10361"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"c6d18ae888d099e3","hanji":"拂","tl":"hut","headword":"d876823128047942","sources":[{"source":"kautian","id":"3947"}],"accents":[],"tags":["動作"],"main":true}

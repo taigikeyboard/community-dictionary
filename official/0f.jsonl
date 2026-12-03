@@ -97,7 +97,7 @@
 {"key":"0fa5e275550cab67","hanji":"米奶","tl":"bí-lin","headword":"bf91968b4c75dd55","sources":[{"source":"kautian","id":"2639"}],"accents":[],"tags":["食物"]}
 {"key":"0fa7f0a2c0a0d989","hanji":"下晡","tl":"e-poo","headword":"ed40156a79eea100","sources":[{"source":"kautian","id":"432"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔"],"tags":["時間"]}
 {"key":"0fad1541c950f97d","hanji":"發落","tl":"hua̍t-lo̍h","headword":"6025e7235234a561","sources":[{"source":"kautian","id":"8745"}],"accents":[],"tags":[],"main":true}
-{"key":"0fb1143a7c078bb8","hanji":"衛","tl":"uē","headword":"d9281aef997fa2a5","sources":[{"source":"kautian","id":"16820"}],"accents":[],"tags":[],"main":true}
+{"key":"0fb1143a7c078bb8","hanji":"衛","tl":"uē","headword":"d9281aef997fa2a5","sources":[{"source":"kautian","id":"16820"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"0fb35c51b95db4f2","hanji":"點","tl":"tiám","headword":"b23808f3242125f4","sources":[{"source":"kautian","id":"12451"},{"source":"taigitv","id":"1756"},{"source":"stti","id":"102543-1"}],"accents":[],"tags":["軟體","數詞"],"main":true}
 {"key":"0fb392be3fe6cfff","hanji":"尚","tl":"sióng","headword":"a0d9ff57edcf46cb","sources":[{"source":"kautian","id":"15001"}],"accents":[],"tags":[],"main":true}
 {"key":"0fb75a48276160a4","hanji":"妥瑞症","tl":"Thò-suī-tsìng","headword":"2630d09c7b83c626","sources":[{"source":"taigitv","id":"481"}],"accents":[],"tags":["病症","保健"]}
@@ -148,6 +148,6 @@
 {"key":"0ffc146dae76b26a","hanji":"陰","tl":"iam","headword":"6127fae9826927c3","sources":[{"source":"kautian","id":"15905"}],"accents":[],"tags":[],"main":true}
 {"key":"0ffd467d4d5ec559","hanji":"海洛因","tl":"hái-lo̍k-in","headword":"d697a4adcb03164a","sources":[{"source":"taigitv","id":"278"}],"accents":[],"tags":["法律","民生"]}
 {"key":"0ffeb0f3993479f9","hanji":"紅牙","tl":"âng-gê","headword":"1b1dc65632ebffbe","sources":[{"source":"kautian","id":"5385"}],"accents":[],"tags":["色水"],"main":true}
-{"key":"0fff15c519dd43d1","hanji":"唐","tl":"tn̂g","headword":"161613e49502e8f0","sources":[{"source":"kautian","id":"15436"}],"accents":[],"tags":[],"main":true}
+{"key":"0fff15c519dd43d1","hanji":"唐","tl":"tn̂g","headword":"161613e49502e8f0","sources":[{"source":"kautian","id":"15436"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"0fff174d2d6785fd","hanji":"幔","tl":"mua","headword":"c9a13b0bcf9b4480","sources":[{"source":"kautian","id":"10444"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["衫仔褲"],"main":true}
 {"key":"0fff672b895cf834","hanji":"底片","tl":"té-phìnn","headword":"29077d961c1c62e2","sources":[{"source":"kautian","id":"3825"}],"accents":[],"tags":["用具","娛樂","藝術"],"main":true}

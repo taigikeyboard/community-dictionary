@@ -3,7 +3,7 @@
 {"key":"e607b705b01eb89f","hanji":"侵入","tl":"tshim-ji̍p","headword":"946a587c45669b33","sources":[{"source":"kautian","id":"23746"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"e6088251f0487792","hanji":"羅","tl":"lôr","headword":"7bde3ae7bb7f9222","sources":[{"source":"kautian","id":"17326"}],"accents":["臺南混合腔","高雄混合腔"],"tags":[]}
 {"key":"e60905a9d6a7a18d","hanji":"本地人","tl":"pún-tuē-lâng","headword":"d0eb0483a4c00d5b","sources":[{"source":"kautian","id":"18068"}],"accents":[],"tags":[]}
-{"key":"e60928eea80bbd91","hanji":"房","tl":"pâng","headword":"943605581f3f98f5","sources":[{"source":"kautian","id":"3934"}],"accents":[],"tags":["建築","家庭"],"main":true}
+{"key":"e60928eea80bbd91","hanji":"房","tl":"pâng","headword":"943605581f3f98f5","sources":[{"source":"kautian","id":"3934"}],"accents":[],"tags":["建築","家庭","姓名"],"main":true}
 {"key":"e60b6b2276900909","hanji":"加班車","tl":"ka-pan-tshia","headword":"5d09168de5a10971","sources":[{"source":"kautian","id":"30076"}],"accents":[],"tags":["運輸"],"main":true}
 {"key":"e60d2f7328c23f17","hanji":"目睭花花，匏仔看做菜瓜。","tl":"Ba̍k-tsiu hue-hue, pû-á khuànn-tsò tshài-kue.","headword":"98546e30dc19feec","sources":[{"source":"kautian","id":"26983"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"e60f80cb4d38c576","hanji":"數位","tl":"sòo-uī","headword":"8479e4d2abe916df","sources":[{"source":"kautian","id":"22890"}],"accents":[],"tags":["工業"],"main":true}
@@ -70,7 +70,7 @@
 {"key":"e67029a030f0324e","hanji":"遺言","tl":"uî-giân","headword":"86b42cfddae3a3f0","sources":[{"source":"kautian","id":"11964"}],"accents":[],"tags":["人生","風俗"],"main":true}
 {"key":"e6715de4741f563b","hanji":"理事","tl":"lí-sū","headword":"4166d96fc9a336d3","sources":[{"source":"kautian","id":"7656"}],"accents":[],"tags":["團體"],"main":true}
 {"key":"e6722ff8df4bf452","hanji":"慄","tl":"lik","headword":"7074a0d23e15af4f","sources":[{"source":"kautian","id":"16252"}],"accents":[],"tags":[],"main":true}
-{"key":"e675e5078d22ccf8","hanji":"柴","tl":"tshâ","headword":"e39aa1ef9c3bd78b","sources":[{"source":"kautian","id":"6080"}],"accents":[],"tags":["植物"],"main":true}
+{"key":"e675e5078d22ccf8","hanji":"柴","tl":"tshâ","headword":"e39aa1ef9c3bd78b","sources":[{"source":"kautian","id":"6080"}],"accents":[],"tags":["植物","姓名"],"main":true}
 {"key":"e6772a0e374ca577","hanji":"闢","tl":"pi̍k","headword":"6fcfdf67f6e9bfd2","sources":[{"source":"kautian","id":"17468"}],"accents":[],"tags":[],"main":true}
 {"key":"e67a43a28cbe42f6","hanji":"臺灣玉仔","tl":"Tâi-uân-gi̍k-á","headword":"d4209a866d2ac66c","sources":[{"source":"kungge","id":"S3004"}],"accents":[],"tags":[]}
 {"key":"e67b05f276ae0b26","hanji":"宣導","tl":"suan-tō","headword":"0a0ecca5ce5fdbf2","sources":[{"source":"kautian","id":"22971"}],"accents":[],"tags":["動作"],"main":true}

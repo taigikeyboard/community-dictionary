@@ -1,5 +1,5 @@
 {"key":"cb004ce69f64badb","hanji":"挽搣","tl":"bán-me","headword":"33b3f28a0337dd82","sources":[{"source":"kautian","id":"18766"},{"source":"stti","id":"104407-3"}],"accents":[],"tags":[],"main":true}
-{"key":"cb00e424431b4679","hanji":"高","tl":"ko","headword":"1b8e102d06f76fbc","sources":[{"source":"kautian","id":"6801"}],"accents":[],"tags":["國家","形狀"],"main":true}
+{"key":"cb00e424431b4679","hanji":"高","tl":"ko","headword":"1b8e102d06f76fbc","sources":[{"source":"kautian","id":"6801"}],"accents":[],"tags":["姓名","國家","形狀"],"main":true}
 {"key":"cb0104e88c462984","hanji":"把守","tl":"pé-siú","headword":"cd989f285ac98ffc","sources":[{"source":"kautian","id":"28797"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"cb017b387261c9cc","hanji":"吻","tl":"bún","headword":"e6570fa7f82ddc2c","sources":[{"source":"kautian","id":"14836"}],"accents":[],"tags":[],"main":true}
 {"key":"cb0271dd596b160c","hanji":"疫苗","tl":"i̍k-biâu","headword":"a15f1e2883a7cd33","sources":[{"source":"kautian","id":"23750"},{"source":"stti","id":"103790-1"}],"accents":[],"tags":["醫療"],"main":true}
@@ -53,7 +53,7 @@
 {"key":"cb60d3c548c6aba9","hanji":"入口","tl":"li̍p-kháu","headword":"ba9479e408e76a6b","sources":[{"source":"kautian","id":"24004"}],"accents":[],"tags":["運輸"]}
 {"key":"cb621fd87cd8d622","hanji":"草絪","tl":"tsháu-in","headword":"016eb5c99057b8ab","sources":[{"source":"kautian","id":"6590"}],"accents":[],"tags":["植物"],"main":true}
 {"key":"cb6397a407cc8ef2","hanji":"夾仔","tl":"ngeh-á","headword":"3319a8f7ae6637c0","sources":[{"source":"kautian","id":"3027"},{"source":"kungge","id":"F2007"}],"accents":[],"tags":["用具","工具"],"main":true}
-{"key":"cb66486f51a55f88","hanji":"司馬","tl":"Su-má","headword":"8518403802d20f6b","sources":[{"source":"kautian","id":"21835"}],"accents":[],"tags":[],"main":true}
+{"key":"cb66486f51a55f88","hanji":"司馬","tl":"Su-má","headword":"8518403802d20f6b","sources":[{"source":"kautian","id":"21835"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"cb667044d672b0e6","hanji":"龍交龍，鳳交鳳，隱痀的交侗戇。","tl":"Lîng kau lîng, hōng kau hōng, ún-ku--ê kau tòng-gōng.","headword":"0a5e0f36008986cd","sources":[{"source":"kautian","id":"27205"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"cb68f57c4f3feb72","hanji":"鐵鉎","tl":"thih-sian","headword":"8ac6652682a36dc2","sources":[{"source":"kautian","id":"13156"}],"accents":[],"tags":["現象","糞埽"],"main":true}
 {"key":"cb69036362b5122d","hanji":"西南","tl":"se-lâm","headword":"2ef73fa2ad37977c","sources":[{"source":"kautian","id":"25574"}],"accents":[],"tags":["方位"],"main":true}
@@ -144,7 +144,7 @@
 {"key":"cbee9de902f57d41","hanji":"𠕇","tl":"tāinn","headword":"f31f352dfbe17072","sources":[{"source":"kautian","id":"13568"}],"accents":["金門偏泉腔"],"tags":["程度"]}
 {"key":"cbeefdf921bbc6b2","hanji":"當當時","tl":"tng-tong-sî","headword":"80588b17f7ecd37c","sources":[{"source":"kautian","id":"27662"}],"accents":[],"tags":[],"main":true}
 {"key":"cbef6380fc25d5b3","hanji":"地方民間信仰","tl":"tē-hong bîn-kan sìn-gióng","headword":"872b40e94d4d8b8a","sources":[{"source":"stti","id":"100670-1"}],"accents":[],"tags":[]}
-{"key":"cbefddc696832a53","hanji":"狐","tl":"hôo","headword":"3f22a11f4e4c65f4","sources":[{"source":"kautian","id":"15106"}],"accents":[],"tags":[],"main":true}
+{"key":"cbefddc696832a53","hanji":"狐","tl":"hôo","headword":"3f22a11f4e4c65f4","sources":[{"source":"kautian","id":"15106"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"cbf05d347f3eed66","hanji":"和尚","tl":"hê-siūnn","headword":"b91e07109fa76a8f","sources":[{"source":"kautian","id":"3715"}],"accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["信徒"]}
 {"key":"cbf1671a0f6ea0c0","hanji":"臺北小城","tl":"Tâi-pak Sió-siânn","headword":"4c8064e7c14efd0b","sources":[{"source":"kautian","id":"28017"}],"accents":[],"tags":["車站","地號名"],"main":true}
 {"key":"cbf1c73837625d97","hanji":"橫","tl":"hîng","headword":"c30515c403f8a62a","sources":[{"source":"kautian","id":"16927"}],"accents":[],"tags":[],"main":true}

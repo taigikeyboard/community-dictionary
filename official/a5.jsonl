@@ -5,7 +5,7 @@
 {"key":"a508fe41bbea6470","hanji":"膨","tl":"phòng","headword":"1ae7f3847d17fa82","sources":[{"source":"kautian","id":"11857"}],"accents":[],"tags":[],"main":true}
 {"key":"a50c1f8013fa15d8","hanji":"木屐","tl":"ba̍k-kia̍h","headword":"1ad08871b0cc2264","sources":[{"source":"kautian","id":"1013"}],"accents":["臺北偏泉腔","臺南混合腔","高雄混合腔"],"tags":["衫仔褲"],"main":true}
 {"key":"a50ce940e7f94d4b","hanji":"肴","tl":"ngâu","headword":"224917e7d1218ae7","sources":[{"source":"kautian","id":"15128"}],"accents":[],"tags":[],"main":true}
-{"key":"a50d85e5c41acf7a","hanji":"國稅局","tl":"Kok-suè-kio̍k","headword":"1ae7e91e33444320","sources":[{"source":"kautian","id":"23939"}],"accents":[],"tags":["團體"],"main":true}
+{"key":"a50d85e5c41acf7a","hanji":"國稅局","tl":"Kok-suè-kio̍k","headword":"1ae7e91e33444320","sources":[{"source":"kautian","id":"23939"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"a50f811c6ee00512","hanji":"挨","tl":"ere","headword":"f8beb9cb7fa2753c","sources":[{"source":"kautian","id":"5959"}],"accents":["三峽偏泉腔"],"tags":["戲劇","勞動"]}
 {"key":"a50ff060583b089f","hanji":"關心","tl":"kuan-sim","headword":"b1be08643e159d52","sources":[{"source":"kautian","id":"12905"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"a510bfc0d3b4c6bc","hanji":"分支","tl":"hun-tsi","headword":"326ef3c6c3e4b03d","sources":[{"source":"kautian","id":"25458"}],"accents":[],"tags":["程度"],"main":true}
@@ -42,7 +42,7 @@
 {"key":"a54cd958eef4b888","hanji":"配對","tl":"phuè-tuì","headword":"33a59c66deb40b36","sources":[{"source":"kautian","id":"25724"}],"accents":[],"tags":["婚姻"],"main":true}
 {"key":"a54db579db3ba1a3","hanji":"絕路","tl":"tsua̍t-lōo","headword":"31dd629e32b594ec","sources":[{"source":"kautian","id":"8882"}],"accents":[],"tags":["人生","交陪"],"main":true}
 {"key":"a54e0e4cb43b70e4","hanji":"接納","tl":"tsiap-la̍p","headword":"7686437ea0ca32af","sources":[{"source":"kautian","id":"7366"},{"source":"stti","id":"104166-1"}],"accents":[],"tags":[],"main":true}
-{"key":"a54fe6738e18d425","hanji":"紀","tl":"kí","headword":"d952d85041571e53","sources":[{"source":"kautian","id":"15336"}],"accents":[],"tags":[],"main":true}
+{"key":"a54fe6738e18d425","hanji":"紀","tl":"kí","headword":"d952d85041571e53","sources":[{"source":"kautian","id":"15336"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"a5521214a017020a","hanji":"社會變遷","tl":"siā-huē piàn-tshian","headword":"547a2020df840628","sources":[{"source":"stti","id":"101064-1"}],"accents":[],"tags":[]}
 {"key":"a5529b4cfea916f9","hanji":"俱","tl":"khū","headword":"3650bcb370ac9cc3","sources":[{"source":"kautian","id":"15399"}],"accents":[],"tags":[],"main":true}
 {"key":"a5530683947fc7d2","hanji":"落水平平沉，全無重頭輕。","tl":"Lo̍h tsuí pênn-pênn tîm, tsuân bô tāng-thâu-khin.","headword":"a6c66e2b3853d8c8","sources":[{"source":"kautian","id":"27173"}],"accents":[],"tags":["俗諺"],"main":true}

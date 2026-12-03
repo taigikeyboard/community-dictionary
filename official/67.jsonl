@@ -89,7 +89,7 @@
 {"key":"678033f37b7625b4","hanji":"前瞻計畫","tl":"tsiân-tsiam kè-uē","headword":"d60e735ea03078a8","sources":[{"source":"taigitv","id":"201"}],"accents":[],"tags":["經濟","政治","工程"]}
 {"key":"678054441dc648bd","hanji":"定位枋","tl":"tīng-uī-pang","headword":"e72d6b9af7d14798","sources":[{"source":"stti","id":"103570-1"}],"accents":[],"tags":[]}
 {"key":"6780a24a92b0bf35","hanji":"有效","tl":"iú-hāu","headword":"81cacdafa0bacdc5","sources":[{"source":"kautian","id":"22292"}],"accents":[],"tags":[]}
-{"key":"678175298ea542fa","hanji":"冷","tl":"líng","headword":"cc3cfb13c13379f4","sources":[{"source":"kautian","id":"2874"}],"accents":[],"tags":["天氣","心境","態度"],"main":true}
+{"key":"678175298ea542fa","hanji":"冷","tl":"líng","headword":"cc3cfb13c13379f4","sources":[{"source":"kautian","id":"2874"}],"accents":[],"tags":["天氣","姓名","心境","態度"],"main":true}
 {"key":"6782473798ff7a4e","hanji":"酒杯","tl":"tsiú-pue","headword":"36c9d6d6ff457f4b","sources":[{"source":"kautian","id":"6829"}],"accents":[],"tags":["碗箸"],"main":true}
 {"key":"67844779f5b2a106","hanji":"獎助金","tl":"tsióng-tsōo-kim","headword":"e8bca3d6175f1c77","sources":[{"source":"kautian","id":"24634"}],"accents":[],"tags":["財產"],"main":true}
 {"key":"6786d10a2f901204","hanji":"水平","tl":"tsuí-pînn","headword":"2e649694da898c16","sources":[{"source":"kautian","id":"23117"}],"accents":[],"tags":["程度"]}
@@ -107,7 +107,7 @@
 {"key":"679efec2e6268bbc","hanji":"下港","tl":"ē-káng","headword":"e450961530b4a3e3","sources":[{"source":"kautian","id":"445"}],"accents":[],"tags":["地理","方位"],"main":true}
 {"key":"67a28619881bb6d7","hanji":"健身房","tl":"kiān-sin-pâng","headword":"f2388365ee2d14d4","sources":[{"source":"kautian","id":"30131"},{"source":"taigitv","id":"1211"},{"source":"stti","id":"104066-1"}],"accents":[],"tags":["建築","健身"],"main":true}
 {"key":"67a29fb7791ccc63","hanji":"祭","tl":"tsè","headword":"e4148999179aaf85","sources":[{"source":"kautian","id":"7684"}],"accents":[],"tags":["風俗"],"main":true}
-{"key":"67a42ce4f5f7afda","hanji":"傅","tl":"pòo","headword":"42996a10ace6b9f8","sources":[{"source":"kautian","id":"15924"}],"accents":[],"tags":[],"main":true}
+{"key":"67a42ce4f5f7afda","hanji":"傅","tl":"pòo","headword":"42996a10ace6b9f8","sources":[{"source":"kautian","id":"15924"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"67aa80eab32b2bed","hanji":"人情世事","tl":"lîn-tsîng-sè-sū","headword":"2d2423a0fb503593","sources":[{"source":"kautian","id":"136"}],"accents":[],"tags":["交陪"]}
 {"key":"67aaddbf6e83fbdb","hanji":"藍莓","tl":"nâ-m̂","headword":"b174520515a6e8c0","sources":[{"source":"taigitv","id":"770"}],"accents":[],"tags":["食物","植物"]}
 {"key":"67ace649c92cab50","hanji":"紅茶","tl":"âng-tê","headword":"fe19c959ba18d2e6","sources":[{"source":"kautian","id":"5409"}],"accents":[],"tags":["食物"],"main":true}

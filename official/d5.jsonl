@@ -85,7 +85,7 @@
 {"key":"d57c9a49d5e9b157","hanji":"貓里","tl":"Bâ-lí","headword":"75039882a96f9fed","sources":[{"source":"kautian","id":"21778"}],"accents":[],"tags":["地號名"],"main":true}
 {"key":"d57e1ed15265b5dd","hanji":"蘇式","tl":"soo-sik","headword":"bf44895d70d9a89d","sources":[{"source":"kungge","id":"O7007"}],"accents":[],"tags":[]}
 {"key":"d57fc1213911a738","hanji":"在地鳥","tl":"tsāi-tē-tsiáu","headword":"232940838a87e780","sources":[{"source":"kautian","id":"27353"}],"accents":[],"tags":[],"main":true}
-{"key":"d584bba9088859b9","hanji":"苻","tl":"Hû","headword":"81525c2639817843","sources":[{"source":"kautian","id":"21921"}],"accents":[],"tags":[],"main":true}
+{"key":"d584bba9088859b9","hanji":"苻","tl":"Hû","headword":"81525c2639817843","sources":[{"source":"kautian","id":"21921"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"d585a92f9812fd3a","hanji":"鏢","tl":"pio","headword":"16d49cddd1ad1c47","sources":[{"source":"kautian","id":"12898"}],"accents":[],"tags":["軍事"],"main":true}
 {"key":"d586f1467cb14fac","hanji":"中途","tl":"tiong-tôo","headword":"e958ca7713f3e4e2","sources":[{"source":"kautian","id":"719"}],"accents":[],"tags":["道路"],"main":true}
 {"key":"d58a594fe0a1d694","hanji":"人口密度","tl":"jîn-kháu bi̍t-tōo","headword":"8a519b331b66270e","sources":[{"source":"stti","id":"100036-1"}],"accents":[],"tags":[]}

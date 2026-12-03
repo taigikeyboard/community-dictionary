@@ -136,7 +136,7 @@
 {"key":"7fe4b145bcfe0860","hanji":"助燃性","tl":"tsōo-jiân-sìng","headword":"51f3c8846b6343ce","sources":[{"source":"stti","id":"103434-1"}],"accents":[],"tags":[]}
 {"key":"7fe4d84434b93e6e","hanji":"戇的也有一項會。","tl":"Gōng--ê iā ū tsi̍t hāng ē.","headword":"14accee7f615f720","sources":[{"source":"kautian","id":"27235"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"7fe500f2af9338e5","hanji":"遍佈","tl":"piàn-pòo","headword":"4449ac80064bab2d","sources":[{"source":"kautian","id":"26581"}],"accents":[],"tags":["程度"],"main":true}
-{"key":"7fe6140390404efb","hanji":"郭","tl":"Keh","headword":"bc882de009ec7c24","sources":[{"source":"kautian","id":"21986"}],"accents":[],"tags":[],"otherAccents":[{"source":"kautian","id":"15900","accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"]}]}
+{"key":"7fe6140390404efb","hanji":"郭","tl":"Keh","headword":"bc882de009ec7c24","sources":[{"source":"kautian","id":"21986"}],"accents":[],"tags":["姓名"],"otherAccents":[{"source":"kautian","id":"15900","accents":["臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"]}]}
 {"key":"7fe7408cf72a5a7f","hanji":"看有起","tl":"khuànn-ū-khí","headword":"35f12782fb313349","sources":[{"source":"kautian","id":"5327"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"7fea52e247861fb5","hanji":"全音","tl":"tsuân-im","headword":"06514bff51d8ec49","sources":[{"source":"stti","id":"100628-1"}],"accents":[],"tags":[]}
 {"key":"7fed6f8eb3b2ef1d","hanji":"姨丈","tl":"î-tiǔnn","headword":"9ff72a7b658e06b5","sources":[{"source":"kautian","id":"4826"}],"accents":["鹿港偏泉腔"],"tags":["稱呼","家庭"]}

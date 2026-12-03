@@ -93,7 +93,7 @@
 {"key":"c39ced9fa1ca0dd9","hanji":"天琴座","tl":"Thian-khîm-tsō","headword":"ea8fbfd749145e51","sources":[{"source":"stti","id":"100286-1"}],"accents":[],"tags":[]}
 {"key":"c39dc3aa6e577f3a","hanji":"敝","tl":"pē","headword":"8fda570cabdc15a8","sources":[{"source":"kautian","id":"15752"}],"accents":[],"tags":[],"main":true}
 {"key":"c39e4e3442380f80","hanji":"協會","tl":"hia̍p-huē","headword":"da264dcdade5c6f8","sources":[{"source":"kautian","id":"3669"}],"accents":[],"tags":["團體"],"main":true}
-{"key":"c39fa5395987501f","hanji":"客家歌仔","tl":"kheh-ka kua-á","headword":"8ed86a5ef369d2f5","sources":[{"source":"stti","id":"101156-1"}],"accents":[],"tags":[]}
+{"key":"c39fa5395987501f","hanji":"客家歌仔","tl":"kheh-ka kua-á","headword":"8ed86a5ef369d2f5","sources":[{"source":"stti","id":"101156-1"}],"accents":[],"tags":["歌"]}
 {"key":"c3a40c261c2ef604","hanji":"耘","tl":"ûn","headword":"f5a9fa3a1a7dbc71","sources":[{"source":"kautian","id":"15592"}],"accents":[],"tags":[],"main":true}
 {"key":"c3aaab8931c3a5ef","hanji":"飽穗的稻仔，頭犁犁。","tl":"Pá-suī ê tiū-á, thâu-lê-lê.","headword":"b5adae543191e840","sources":[{"source":"kautian","id":"27180"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"c3ab9950b578d236","hanji":"柔軟","tl":"liû-nńg","headword":"0c28548bf6872a18","sources":[{"source":"kautian","id":"23900"}],"accents":[],"tags":["形狀"]}
@@ -108,7 +108,7 @@
 {"key":"c3ba1af3008c1b92","hanji":"頭等","tl":"thâu-tíng","headword":"466a01d73159fe8c","sources":[{"source":"kautian","id":"19574"}],"accents":[],"tags":[],"main":true}
 {"key":"c3ba3b3b37e7f9b0","hanji":"靂","tl":"li̍k","headword":"1be4e32e0185c920","sources":[{"source":"kautian","id":"17542"}],"accents":[],"tags":[],"main":true}
 {"key":"c3ba615b7c358513","hanji":"迪","tl":"ti̍k","headword":"81a15e65e7cadf37","sources":[{"source":"kautian","id":"15381"}],"accents":[],"tags":[],"main":true}
-{"key":"c3bf19a27fecfe01","hanji":"范姜","tl":"Huān-Kiong","headword":"16df167685e27b5b","sources":[{"source":"kautian","id":"21923"}],"accents":[],"tags":[],"main":true}
+{"key":"c3bf19a27fecfe01","hanji":"范姜","tl":"Huān-Kiong","headword":"16df167685e27b5b","sources":[{"source":"kautian","id":"21923"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"c3c3d7a0bfdc0a37","hanji":"耳","tl":"jí","headword":"650c586bc67a3e99","sources":[{"source":"kautian","id":"2593"}],"accents":[],"tags":["人體","動物"]}
 {"key":"c3c440bb5ededc6e","hanji":"熱脹冷縮","tl":"lia̍t-tiòng-líng-sok","headword":"ef97c84f2ecb8348","sources":[{"source":"taigitv","id":"261"}],"accents":[],"tags":["科學"]}
 {"key":"c3cb226438e01189","hanji":"奈米","tl":"nāi-bí","headword":"f91e82687f70a625","sources":[{"source":"taigitv","id":"31"},{"source":"stti","id":"103566-1"}],"accents":[],"tags":["工業","科學"]}

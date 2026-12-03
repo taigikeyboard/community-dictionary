@@ -2,7 +2,7 @@
 {"key":"d402e3db9aae66d0","hanji":"頷胿","tl":"ām-kui","headword":"89c469e382b3cc94","sources":[{"source":"kautian","id":"12066"}],"accents":["臺南混合腔"],"tags":["人體"],"main":true}
 {"key":"d404d4445b1333fc","hanji":"胃腸炎","tl":"uī-tn̂g-iām","headword":"cd7dbbb04fb364d8","sources":[{"source":"stti","id":"104593-1"}],"accents":[],"tags":[]}
 {"key":"d405b48ea90e1b5b","hanji":"論文","tl":"lūn-bûn","headword":"2fa3ed94fc01b292","sources":[{"source":"kautian","id":"11400"}],"accents":[],"tags":["教育"],"main":true}
-{"key":"d4073225d2cb091c","hanji":"楊","tl":"iûnn","headword":"eff4d29fa4d6a481","sources":[{"source":"kautian","id":"16271"}],"accents":[],"tags":[],"main":true}
+{"key":"d4073225d2cb091c","hanji":"楊","tl":"iûnn","headword":"eff4d29fa4d6a481","sources":[{"source":"kautian","id":"16271"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"d407e4165643a2e1","hanji":"馬鈴薯","tl":"má-lîng-tsî","headword":"35e2e8867d75bba9","sources":[{"source":"kautian","id":"6869"}],"accents":["宜蘭偏漳腔","高雄混合腔"],"tags":["食物","作物"],"main":true}
 {"key":"d4086bd0207f4582","hanji":"手面","tl":"tshiú-bīn","headword":"a7d14778221827ec","sources":[{"source":"kautian","id":"1004"}],"accents":[],"tags":["人體","財產"],"main":true}
 {"key":"d40a378a01c2b870","hanji":"佗位","tl":"tuē","headword":"e076af550a949266","sources":[{"source":"kautian","id":"2894"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["代名詞"],"variant":"合音唸作"}
@@ -21,7 +21,7 @@
 {"key":"d429a6489729b9cd","hanji":"合","tl":"kah","headword":"3ffa4f6c53685620","sources":[{"source":"kautian","id":"14753"}],"accents":[],"tags":[],"main":true}
 {"key":"d42d9438d522066b","hanji":"自然文學","tl":"tsū-jiân bûn-ha̍k","headword":"4fbfe8f8b8d1d486","sources":[{"source":"stti","id":"103384-1"}],"accents":[],"tags":[]}
 {"key":"d4310c83e5d48268","hanji":"牛車","tl":"gû-tshia","headword":"95d497eda2630fbb","sources":[{"source":"kautian","id":"25496"}],"accents":[],"tags":["車站","農業"],"main":true}
-{"key":"d4334808c91e7a49","hanji":"焦","tl":"tsiau","headword":"af39aa35180a9a6b","sources":[{"source":"kautian","id":"16068"}],"accents":[],"tags":[],"main":true}
+{"key":"d4334808c91e7a49","hanji":"焦","tl":"tsiau","headword":"af39aa35180a9a6b","sources":[{"source":"kautian","id":"16068"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"d436a5827c9ebb1f","hanji":"石距","tl":"tsio̍h-kī","headword":"05f0652266745bde","sources":[{"source":"kautian","id":"27249"}],"accents":[],"tags":["魚類"],"main":true}
 {"key":"d4378270ca5dc8f2","hanji":"挐","tl":"jî","headword":"565a28fda57b9e82","sources":[{"source":"kautian","id":"5958"}],"accents":[],"tags":["表情","程度"]}
 {"key":"d437b0f5f74f41e9","hanji":"息","tl":"sik","headword":"6388cf7dc3505043","sources":[{"source":"kautian","id":"15465"}],"accents":[],"tags":[],"main":true}

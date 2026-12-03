@@ -773,7 +773,7 @@ cached older page does not know.
 
 Tag review against 教典 (maintainer 2026-12-02, 「根據教典的標籤分類,review現有詞彙的標籤」,
 recommended options taken): the 附錄 俗諺 (分類 首字一畫 … 首字其他筆畫) now map to 俗語, 470 official
-lines; the 百家姓 (bare stroke counts) stay untagged. 俗語 means 俗諺 and fixed 熟語 (four-character
+lines; the 百家姓 (bare stroke counts) stay untagged (2026-12-03: now 姓名). 俗語 means 俗諺 and fixed 熟語 (four-character
 idioms, figurative phrases), not ordinary words. Community files compared with the 教典 line of their
 reading or headword: 2,211 of 2,341 agree; 80 iTaigi files corrected by a confirmed list (63 ordinary
 words lose 俗語, 17 take 教典's category, as 被 → 家私, 欱 → 食食); 40 are left with no tag. A tag the
@@ -1067,6 +1067,11 @@ Pre-implementation review 2026-12-02: go with revisions, folded in here.
 | T2 | `feat(site)` | two-level `TAGS` from the confirmed sheet; by-name map; group-beside-child helper (`rowTags`, `inTagOrder`, `tagsErrors`); `wordsWithTag`, `searchTags` with its own cap, home index (children without Tâi-lô), form panel, tag page children, labels; name tests. Pushed together with T3 | Done 2026-12-02 on local branch `tags-t2`, unpushed until T3 joins it. Post-impl review: the panel shuts on focus out and resize, has role group, the › names picked children, Escape ignores IME, a draft with a group beside its child keeps the child; a word typed in full lists before the tags (Enter opens it) |
 | T3 | `feat(data)` | `scripts/official-tags.js` maps to children; `import-official.js` rerun (tags only change, checked line by line as for 首字N畫) | Done 2026-12-02: 24,194 of 42,290 lines retagged, no other field changed, no old group lost (moves 家私 → 穿插, 宗教 → 風俗); new categories add 副詞 702, 風俗 562, 車站 539, 人生 452, 方位 424, 交陪 308. 新詞 titles under 20 words folded: 鼻子 筋肉 肌肉 → 人體, 眼睛 目睭 → 外貌 (重巡, 烏目箍: looks), 動物伴用品 → 用具, 水果 肉 黃豆製品 → 食物, 馬鈴薯 → 點心 (馬鈴薯片, 馬鈴薯球). Only 孽譎仔話 (contributors only) has no line |
 | T4 | `feat(data)` | `scripts/retag-itaigi.js` (rerunnable, dry run by default, `checkEntryFile` before the first write): an iTaigi file whose reading or headword has a 教典 line swaps each tag G for the children of that line's 教典 categories whose group is G, or was G before T3 (a five-row moved-from table: 衣帽鞋襪, 珠寶飾品, 理容、化妝, 縫紉洗熨 from 家私; 婚喪喜慶 from 宗教), so a 衣帽鞋襪 word's 家私 becomes its 穿插 child; a G no category gives stays; result deduplicated, in `TAG_NAMES` order; contributors' files untouched. Files without a 教典 line keep today's groups (1,085 stay 家私, 386 宗教; a listed review of those two is the bounded follow-up) | Done 2026-12-02: 3,443 iTaigi files have a 教典 line (3,315 by key, 128 by headword); 1,701 change (1,968 group tags swapped; 171 whose tags would only reorder left as written), at most 4 tags on a file; 家私 → 穿插 child on 35, 宗教 → 風俗 on 16; a rerun changes nothing |
+
+After T4 (maintainer 2026-12-03): five more children, 姓名 (人物), 公司 (生理), 機關 (社會), 標點 (讀冊),
+歌 (𨑨迌). Official lines reach them by the 百家姓 categories (二畫 … 其他筆畫 → 姓名), 台語新詞 人名 →
+姓名 (was 身份), and a by-Hanji list in `scripts/official-tags.js` (`WORD_CHILDREN`: the child replaces
+its listed broader tags). Reimport: 42,290 lines, tags only — 姓名 337, 機關 75, 歌 26, 標點 25, 公司 5.
 
 T1 rulings (maintainer 2026-12-02, recommended options taken):
 

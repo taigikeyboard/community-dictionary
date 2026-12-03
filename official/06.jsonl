@@ -142,7 +142,7 @@
 {"key":"06d3beb1dc87cc4e","hanji":"放燄火","tl":"pàng-iām-hué","headword":"aa339295c029be8d","sources":[{"source":"kautian","id":"18474"}],"accents":[],"tags":[],"main":true}
 {"key":"06d51bb305547c20","hanji":"無臭無潲","tl":"bô-tshàu-bô-siâu","headword":"66ed1464fb32a008","sources":[{"source":"kautian","id":"29113"}],"accents":[],"tags":["道德","狀態"],"main":true}
 {"key":"06da6dd038634351","hanji":"七爺","tl":"Tshit-iâ","headword":"af49fda3de127dff","sources":[{"source":"kautian","id":"145"}],"accents":[],"tags":["神明"],"main":true}
-{"key":"06e1401f8bfafac7","hanji":"呂","tl":"lū","headword":"2827bc11f109d11a","sources":[{"source":"kautian","id":"14838"}],"accents":[],"tags":[]}
+{"key":"06e1401f8bfafac7","hanji":"呂","tl":"lū","headword":"2827bc11f109d11a","sources":[{"source":"kautian","id":"14838"}],"accents":[],"tags":["姓名"]}
 {"key":"06e2ab2ca2f99c97","hanji":"玩","tl":"uán","headword":"6d3d593db8caf3db","sources":[{"source":"kautian","id":"15109"}],"accents":[],"tags":[],"main":true}
 {"key":"06e44c8f0b299eee","hanji":"天篷","tl":"thian-pông","headword":"23da5f1690bc9a19","sources":[{"source":"kautian","id":"1180"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["建築"],"main":true}
 {"key":"06e573f57084f986","hanji":"挼","tl":"juê","headword":"d470be84a7fbfe8d","sources":[{"source":"kautian","id":"5984"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["肢體"],"main":true}

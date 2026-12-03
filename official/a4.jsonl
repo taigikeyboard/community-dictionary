@@ -67,7 +67,7 @@
 {"key":"a46b8ecc9fe9b167","hanji":"根頭","tl":"kin-thâu","headword":"584eda7c6194f5cf","sources":[{"source":"kautian","id":"28467"}],"accents":[],"tags":["植物"],"main":true}
 {"key":"a46cac9482ab6588","hanji":"登入","tl":"ting-ji̍p","headword":"ab80edaa61005d3e","sources":[{"source":"taigitv","id":"1901"}],"accents":[],"tags":["網路"]}
 {"key":"a47171435fdd891a","hanji":"芒種雨","tl":"bông-tsíng-hōo","headword":"6bc85bdf9a6d228d","sources":[{"source":"kautian","id":"13664"}],"accents":[],"tags":["現象"],"main":true}
-{"key":"a47276f5c5f65f90","hanji":"邵","tl":"Siāu","headword":"5cd9e9cbbb600016","sources":[{"source":"kautian","id":"21897"}],"accents":[],"tags":[]}
+{"key":"a47276f5c5f65f90","hanji":"邵","tl":"Siāu","headword":"5cd9e9cbbb600016","sources":[{"source":"kautian","id":"21897"}],"accents":[],"tags":["姓名"]}
 {"key":"a4739fc37744cdfa","hanji":"象","tl":"siòng","headword":"049307352e0ab3ab","sources":[{"source":"kautian","id":"16172"}],"accents":[],"tags":[],"main":true}
 {"key":"a479e79bfe6d2999","hanji":"八珍","tl":"pat-tin","headword":"00566ffa15a16d2b","sources":[{"source":"kautian","id":"119"}],"accents":[],"tags":["醫療","食物","道德"],"main":true}
 {"key":"a47d806094c3b682","hanji":"早起時仔","tl":"tsái-sî-á","headword":"4d9f18301a9c119a","sources":[{"source":"kautian","id":"2506"}],"accents":[],"tags":["時間"],"variant":"合音唸作"}
@@ -105,7 +105,7 @@
 {"key":"a4b007773da2b35f","hanji":"統計表","tl":"thóng-kè-pió","headword":"114269c5ad3e3eff","sources":[{"source":"stti","id":"101680-1"}],"accents":[],"tags":[]}
 {"key":"a4b1071ef2b611c3","hanji":"言詞","tl":"giân-sû","headword":"a03203175e645d18","sources":[{"source":"kautian","id":"3475"},{"source":"stti","id":"103504-1"}],"accents":[],"tags":["語言"],"main":true}
 {"key":"a4b1e3ca7011d9d3","hanji":"箍","tl":"khoo","headword":"ab02e83b83a473ef","sources":[{"source":"kautian","id":"10682"},{"source":"taigitv","id":"2277"}],"accents":[],"tags":["野球","球類","數詞","形狀"],"main":true}
-{"key":"a4b28982fbabed77","hanji":"交通部","tl":"Kau-thong-pōo","headword":"3d7db6aecd3badb2","sources":[{"source":"kautian","id":"30113"}],"accents":[],"tags":["運輸","團體"],"main":true}
+{"key":"a4b28982fbabed77","hanji":"交通部","tl":"Kau-thong-pōo","headword":"3d7db6aecd3badb2","sources":[{"source":"kautian","id":"30113"}],"accents":[],"tags":["運輸","機關"],"main":true}
 {"key":"a4b4eec4ce84e163","hanji":"遺書","tl":"uî-su","headword":"2ee4ad637f617bcf","sources":[{"source":"kautian","id":"11972"}],"accents":[],"tags":["人生","風俗"],"main":true}
 {"key":"a4b631a65c097c67","hanji":"同姒仔","tl":"tâng-sǎi-á","headword":"0c32e85460b33327","sources":[{"source":"kautian","id":"2183"}],"accents":["鹿港偏泉腔","三峽偏泉腔"],"tags":["稱呼","家庭"]}
 {"key":"a4b9015f8f4bc627","hanji":"折衷家庭","tl":"tsiat-thiong ka-tîng","headword":"7e9d9a552d9780d1","sources":[{"source":"stti","id":"100866-1"}],"accents":[],"tags":[]}

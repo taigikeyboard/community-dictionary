@@ -18,7 +18,7 @@
 {"key":"1e27457492071417","hanji":"接骨木","tl":"tsiap-kut-bo̍k","headword":"2687a21feb9966e8","sources":[{"source":"taigitv","id":"908"}],"accents":[],"tags":["食物","植物"]}
 {"key":"1e277000c057a013","hanji":"候補","tl":"hāu-póo","headword":"068f2c8ed38984a8","sources":[{"source":"kautian","id":"5763"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"1e2af6d939a77199","hanji":"放假","tl":"hòng-kà","headword":"7ecd661844cb06a6","sources":[{"source":"kautian","id":"23893"}],"accents":[],"tags":[]}
-{"key":"1e2be027d9e28ee3","hanji":"玉城丹尼","tl":"Gio̍k-siânn Tan-nî","headword":"21f9b3c589c2481d","sources":[{"source":"taigitv","id":"56"}],"accents":[],"tags":["身份","政治"]}
+{"key":"1e2be027d9e28ee3","hanji":"玉城丹尼","tl":"Gio̍k-siânn Tan-nî","headword":"21f9b3c589c2481d","sources":[{"source":"taigitv","id":"56"}],"accents":[],"tags":["姓名","政治"]}
 {"key":"1e2d574b1be7cf09","hanji":"歕雞胿仔","tl":"pûn ke-kui-á","headword":"cceacfc2d8f39308","sources":[{"source":"kautian","id":"11767"}],"accents":["臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["娛樂"],"main":true}
 {"key":"1e2df722eca4f2c8","hanji":"a小調","tl":"a sió-tiāu","headword":"02226b2f490eeade","sources":[{"source":"stti","id":"104760-1"}],"accents":[],"tags":[]}
 {"key":"1e31e1c3e950c2e5","hanji":"根節","tl":"kin-tsat","headword":"caf96a86abc07dee","sources":[{"source":"kautian","id":"6135"}],"accents":[],"tags":[],"main":true}
@@ -71,7 +71,7 @@
 {"key":"1e7f0410c9a18c6a","hanji":"工地","tl":"kang-tuē","headword":"c0d6eaab3312ba78","sources":[{"source":"kautian","id":"24677"}],"accents":[],"tags":["方位"]}
 {"key":"1e7f5c5d459fc5bc","hanji":"埕","tl":"tiânn","headword":"92fb1834c74cd42c","sources":[{"source":"kautian","id":"5858"}],"accents":["臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔"],"tags":["厝邊"],"main":true}
 {"key":"1e80b2463be49293","hanji":"過暝","tl":"kè-mî","headword":"b1c3e149cd82de41","sources":[{"source":"kautian","id":"13788"}],"accents":[],"tags":[]}
-{"key":"1e816c66f508d837","hanji":"城","tl":"siânn","headword":"0a5c9d79b51bb466","sources":[{"source":"kautian","id":"4818"}],"accents":[],"tags":["建築","厝邊","地理","國家"],"main":true}
+{"key":"1e816c66f508d837","hanji":"城","tl":"siânn","headword":"0a5c9d79b51bb466","sources":[{"source":"kautian","id":"4818"}],"accents":[],"tags":["建築","厝邊","地理","姓名","國家"],"main":true}
 {"key":"1e82c56a519f4867","hanji":"壓味","tl":"ah-bī","headword":"6e65e2e10f339d18","sources":[{"source":"kautian","id":"12160"}],"accents":[],"tags":["飲食"],"main":true}
 {"key":"1e87fac55d686899","hanji":"拍抐涼","tl":"phah-lâ-liâng","headword":"816f4531295a1afd","sources":[{"source":"kautian","id":"4038"}],"accents":[],"tags":["動作"]}
 {"key":"1e8801ac38ab7071","hanji":"婆仔","tl":"pô-á","headword":"af943a7244317e46","sources":[{"source":"kautian","id":"7147"}],"accents":[],"tags":[],"main":true}
@@ -133,7 +133,7 @@
 {"key":"1ecd099c0c5f9041","hanji":"生鉎","tl":"sinn-sian","headword":"874c793fc267a87d","sources":[{"source":"kautian","id":"1992"}],"accents":[],"tags":["現象"]}
 {"key":"1ece27fc502b0e55","hanji":"揤電鈴","tl":"tshi̍h tiān-lîng","headword":"9e77a22e24431b0d","sources":[{"source":"kautian","id":"6056"}],"accents":[],"tags":["肢體"],"main":true}
 {"key":"1ed136cfe5fd0581","hanji":"敢若","tl":"kán-ná","headword":"7a38d9a210b3b68c","sources":[{"source":"kautian","id":"8444"}],"accents":[],"tags":["副詞"]}
-{"key":"1ed200ac5c1f4a4c","hanji":"消防局","tl":"siau-hông-kio̍k","headword":"1ea1d5d0dea3ea9b","sources":[{"source":"stti","id":"101431-1"}],"accents":[],"tags":[]}
+{"key":"1ed200ac5c1f4a4c","hanji":"消防局","tl":"siau-hông-kio̍k","headword":"1ea1d5d0dea3ea9b","sources":[{"source":"stti","id":"101431-1"}],"accents":[],"tags":["機關"]}
 {"key":"1ed25b0faa8e7e1f","hanji":"注心","tl":"tsù-sim","headword":"ff7d7d6372088294","sources":[{"source":"kautian","id":"28491"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"1ed298f0c95460bd","hanji":"龍眼","tl":"lîng-gíng","headword":"7a4030530eed9435","sources":[{"source":"kautian","id":"12106"}],"accents":["鹿港偏泉腔","三峽偏泉腔"],"tags":["食物","花草"],"main":true}
 {"key":"1ed30ed9befc0b2a","hanji":"鬥陣","tl":"tàu-tǐn","headword":"306956533b80bc3b","sources":[{"source":"kautian","id":"6855"}],"accents":["鹿港偏泉腔"],"tags":["副詞"]}

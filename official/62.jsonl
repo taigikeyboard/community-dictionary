@@ -110,7 +110,7 @@
 {"key":"629957b7321662f2","hanji":"夠夠","tl":"kàu-kàu","headword":"ba46b87fea14c386","sources":[{"source":"kautian","id":"7112"}],"accents":[],"tags":["程度","副詞"],"main":true}
 {"key":"629999af23fe53dc","hanji":"落定","tl":"lo̍h-tiānn","headword":"f654fc5a018e5070","sources":[{"source":"kautian","id":"28160"}],"accents":[],"tags":[],"main":true}
 {"key":"629a5cb21997ee78","hanji":"圓舞曲","tl":"Înn-bú-khik","headword":"c45da74c9ee07321","sources":[{"source":"stti","id":"101964-1"}],"accents":[],"tags":[]}
-{"key":"629a68108708d863","hanji":"俞","tl":"Jî","headword":"34955797d931ba6e","sources":[{"source":"kautian","id":"21900"}],"accents":[],"tags":[]}
+{"key":"629a68108708d863","hanji":"俞","tl":"Jî","headword":"34955797d931ba6e","sources":[{"source":"kautian","id":"21900"}],"accents":[],"tags":["姓名"]}
 {"key":"629c5df5cadd55cf","hanji":"頂過","tl":"tíng-kuè","headword":"9ee322d35064b413","sources":[{"source":"kautian","id":"8065"}],"accents":[],"tags":["時間"],"main":true}
 {"key":"629dab18017393a4","hanji":"生囝師仔，飼囝師傅。","tl":"Senn-kiánn sai-á, tshī kiánn sai-hū.","headword":"33dc75142d522bd0","sources":[{"source":"kautian","id":"26974"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"629e3aa53d94c8da","hanji":"撇橫","tl":"phiat-huâinn","headword":"341b788270cc27f8","sources":[{"source":"stti","id":"104693-1"}],"accents":[],"tags":[]}
@@ -159,7 +159,7 @@
 {"key":"62df1f2c2a1e3f8e","hanji":"坉塗","tl":"thūn-thôo","headword":"eb09215a7b27b621","sources":[{"source":"kautian","id":"3041"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"62dff7558813f158","hanji":"褪齒","tl":"thǹg-khí","headword":"04132138b169a221","sources":[{"source":"kautian","id":"11896"}],"accents":[],"tags":["人體"],"main":true}
 {"key":"62e0dad8713110cb","hanji":"刻印仔","tl":"khik-ìn-á","headword":"a102af0834c2518f","sources":[{"source":"kautian","id":"3628"}],"accents":[],"tags":["勞動"],"main":true}
-{"key":"62e14f49dc013f58","hanji":"彭","tl":"phînn","headword":"ee41293a27c995f7","sources":[{"source":"kautian","id":"15982"}],"accents":[],"tags":[]}
+{"key":"62e14f49dc013f58","hanji":"彭","tl":"phînn","headword":"ee41293a27c995f7","sources":[{"source":"kautian","id":"15982"}],"accents":[],"tags":["姓名"]}
 {"key":"62e166050a169eeb","hanji":"雞毛管仔","tl":"ke-mn̂g-kóng-á","headword":"b0291cb707f6f89e","sources":[{"source":"kautian","id":"28251"}],"accents":[],"tags":["醫療"],"main":true}
 {"key":"62e1ce3f8c6c5b6c","hanji":"井","tl":"tsínn","headword":"4f7fa330af16e831","sources":[{"source":"kautian","id":"567"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["厝邊","用具"]}
 {"key":"62e278677147fcc8","hanji":"注","tl":"tù","headword":"b5f523fcb9d239f7","sources":[{"source":"kautian","id":"4316"}],"accents":[],"tags":["財務","娛樂","數詞"],"main":true}

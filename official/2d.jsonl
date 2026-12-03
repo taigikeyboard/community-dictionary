@@ -108,7 +108,7 @@
 {"key":"2da13740455bec94","hanji":"紙篋仔","tl":"tsuá-kheh-á","headword":"67a437c8b8a71cdb","sources":[{"source":"kautian","id":"6521"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"2da1638d14c743e1","hanji":"電線","tl":"tiān-suànn","headword":"85b0151b391f7624","sources":[{"source":"kautian","id":"10338"},{"source":"stti","id":"102118-1"}],"accents":[],"tags":["工具"],"main":true}
 {"key":"2da211ee69f0e4ce","hanji":"慢板","tl":"bān-pán","headword":"f0a2a53da71cb0f2","sources":[{"source":"stti","id":"104685-1"}],"accents":[],"tags":[]}
-{"key":"2da2562ccc60d044","hanji":"傳統歌謠","tl":"thuân-thóng kua-iâu","headword":"341c7e60922e43c3","sources":[{"source":"stti","id":"101943-1"}],"accents":[],"tags":[]}
+{"key":"2da2562ccc60d044","hanji":"傳統歌謠","tl":"thuân-thóng kua-iâu","headword":"341c7e60922e43c3","sources":[{"source":"stti","id":"101943-1"}],"accents":[],"tags":["歌"]}
 {"key":"2da491604b3089eb","hanji":"臭柿仔","tl":"tshàu-khī-á","headword":"a3ac64120a8d9ac2","sources":[{"source":"kautian","id":"6575"},{"source":"stti","id":"104392-2"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","金門偏泉腔"],"tags":["食物","作物"],"main":true}
 {"key":"2da7bc350056032d","hanji":"金額","tl":"kim-gia̍h","headword":"9cb15209b188c718","sources":[{"source":"kautian","id":"22273"}],"accents":[],"tags":["財務"],"main":true}
 {"key":"2daa8c4ea255b020","hanji":"螺絲港","tl":"Lôo-si-káng","headword":"0b49571bb419fb11","sources":[{"source":"kautian","id":"21786"}],"accents":[],"tags":["地號名"],"main":true}

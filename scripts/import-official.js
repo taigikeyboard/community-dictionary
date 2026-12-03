@@ -8,7 +8,7 @@ import { parseArgs } from 'node:util';
 import { cleanText, entryKey, issueText, readingIssues } from '../lib/entry.js';
 import { EXAMPLES_PATH, OFFICIAL_ACCENTS, OFFICIAL_DIR, OFFICIAL_SOURCES, OFFICIAL_VARIANTS, officialHeadword, serializeExamples, serializeReading, shardPath, SOURCE_ORDER } from '../lib/official.js';
 import { parseCsv } from './import-batch.js';
-import { inTagOrder, kautianTags, kunggeTags, taigitvTags } from './official-tags.js';
+import { inTagOrder, kautianTags, kunggeTags, taigitvTags, withWordChild } from './official-tags.js';
 
 // Writes the official snapshot (roadmap § Official base words) from the raw sources, laid out as
 // <source>/<file> (TaigiKeyboard's dictionary/sources/official without its data/raw levels):
@@ -309,8 +309,8 @@ async function mergeGroups(candidates, keys) {
       }
     }
     // the site tags of every word spelled so (中和 is a 詞目 twice: a district and a station), except
-    // another 詞目 whose 語音差異 only happens to spell it so
-    const tags = inTagOrder(group.filter((c) => c.sheet !== ACCENT_SHEET || sameWord(c, best)).flatMap((c) => c.tags));
+    // another 詞目 whose 語音差異 only happens to spell it so, then the child its Hanji names (WORD_CHILDREN)
+    const tags = withWordChild(best.hanji, inTagOrder(group.filter((c) => c.sheet !== ACCENT_SHEET || sameWord(c, best)).flatMap((c) => c.tags)));
     // a 俗唸作 / 合音唸作 reading of the line's own 詞目, unless it is the 詞目's own reading too
     const variant = best.sheet === HEADWORD_SHEET ? undefined : OFFICIAL_VARIANTS.find((name) => group.some((c) => sameWord(c, best) && c.sheet === KAUTIAN_SHEETS.indexOf(name)));
     const reading = { key, hanji: best.hanji, tl: best.tl, headword: await officialHeadword(best.source, best.id), sources, accents: accentsOf(best), tags };

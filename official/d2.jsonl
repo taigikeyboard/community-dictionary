@@ -110,7 +110,7 @@
 {"key":"d2be113e5ca58f27","hanji":"后","tl":"hōo","headword":"cf3e39526fa8ed6f","sources":[{"source":"kautian","id":"14759"}],"accents":["宜蘭偏漳腔","金門偏泉腔"],"tags":[],"otherAccents":[{"source":"kautian","id":"14758","accents":["宜蘭偏漳腔","金門偏泉腔"]}],"main":true}
 {"key":"d2c518365facef23","hanji":"肥","tl":"puî","headword":"5b8ed2a378d74569","sources":[{"source":"kautian","id":"4420"}],"accents":["鹿港偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["農業","程度","狀態"],"main":true}
 {"key":"d2c647084d62132f","hanji":"汰","tl":"thuā","headword":"4f9b4b07858b4c49","sources":[{"source":"kautian","id":"3280"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["針黹","交陪"],"main":true}
-{"key":"d2c89290ad2c54fc","hanji":"褚","tl":"Thú","headword":"06a5f9143d669d5f","sources":[{"source":"kautian","id":"22035"}],"accents":[],"tags":[],"main":true}
+{"key":"d2c89290ad2c54fc","hanji":"褚","tl":"Thú","headword":"06a5f9143d669d5f","sources":[{"source":"kautian","id":"22035"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"d2ca62f3d82995f7","hanji":"㴙","tl":"tsha̍p","headword":"750db475bf9ef4c5","sources":[{"source":"kautian","id":"17590"}],"accents":[],"tags":[],"main":true}
 {"key":"d2cb25da439ac515","hanji":"吹","tl":"tshue","headword":"d246232773c28034","sources":[{"source":"kautian","id":"2967"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["現象","表情","感官"],"main":true}
 {"key":"d2cb52e46f06bad4","hanji":"王梨酥","tl":"ông-lâi-soo","headword":"ebbe2c29f656e929","sources":[{"source":"kautian","id":"13953"}],"accents":[],"tags":[],"main":true}

@@ -52,7 +52,7 @@
 {"key":"ea55d875a101334d","hanji":"結親","tl":"kiat-tshin","headword":"390b0c70072ebb7a","sources":[{"source":"kautian","id":"8891"}],"accents":[],"tags":["婚姻","風俗"],"main":true}
 {"key":"ea57c79f7fb8eaf2","hanji":"路頭","tl":"lōo-thâu","headword":"d331ce971d9d4ee8","sources":[{"source":"kautian","id":"10238"}],"accents":[],"tags":[],"main":true}
 {"key":"ea587a85218d48a4","hanji":"批橐仔","tl":"phe-lok-á","headword":"3d82209c8be92a28","sources":[{"source":"kautian","id":"18333"}],"accents":[],"tags":[]}
-{"key":"ea5963018018eab8","hanji":"柯","tl":"kua","headword":"bf06567c7dc98502","sources":[{"source":"kautian","id":"5074"}],"accents":[],"tags":["飲食"],"main":true}
+{"key":"ea5963018018eab8","hanji":"柯","tl":"kua","headword":"bf06567c7dc98502","sources":[{"source":"kautian","id":"5074"}],"accents":[],"tags":["飲食","姓名"],"main":true}
 {"key":"ea598d89128c2667","hanji":"肺炎","tl":"hì-iām","headword":"ee2ad7df71f9c686","sources":[{"source":"kautian","id":"4444"},{"source":"stti","id":"103651-1"}],"accents":[],"tags":["病症"],"main":true}
 {"key":"ea5bb63551cdc549","hanji":"奏","tl":"tsàu","headword":"f3b92e327884bd93","sources":[{"source":"kautian","id":"4820"}],"accents":[],"tags":["戲劇"],"main":true}
 {"key":"ea61589a5cc6e928","hanji":"目墘","tl":"ba̍k-kînn","headword":"34614bdfbf87050d","sources":[{"source":"kautian","id":"18128"}],"accents":[],"tags":["人體"],"main":true}
@@ -118,7 +118,7 @@
 {"key":"eaaa55758bbc6639","hanji":"美人計","tl":"bí-jîn-kè","headword":"4e937e95ac200c8e","sources":[{"source":"kautian","id":"29950"}],"accents":[],"tags":[],"main":true}
 {"key":"eaab624302afb2ef","hanji":"狗𩸶仔","tl":"káu-gām-á","headword":"b4d02438d0a8dfd6","sources":[{"source":"kautian","id":"4330"}],"accents":[],"tags":["魚類"],"main":true}
 {"key":"eaab81d132eeae14","hanji":"仿仔雞","tl":"hóng-á-kue","headword":"cbd972dcbde22226","sources":[{"source":"kautian","id":"2058"}],"accents":[],"tags":["食物","鳥類"]}
-{"key":"eaad262da7dce2c6","hanji":"國會","tl":"kok-huē","headword":"38a3bfed355457c2","sources":[{"source":"kautian","id":"22658"}],"accents":[],"tags":["政治"],"main":true}
+{"key":"eaad262da7dce2c6","hanji":"國會","tl":"kok-huē","headword":"38a3bfed355457c2","sources":[{"source":"kautian","id":"22658"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"eab01ad88ad28c41","hanji":"戳","tl":"thok","headword":"f5f48d0ce50814b4","sources":[{"source":"kautian","id":"12479"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"eab2395366631ce2","hanji":"臺灣議會設置請願運動","tl":"Tâi-uân Gī-huē Siat-tì Tshíng-guān Ūn-tōng","headword":"807eee521d0b8d22","sources":[{"source":"stti","id":"102253-1"}],"accents":[],"tags":[]}
 {"key":"eab2bbfbc94004fa","hanji":"竹","tl":"tiok","headword":"2058c5b7b396a895","sources":[{"source":"kautian","id":"14791"}],"accents":[],"tags":[],"main":true}

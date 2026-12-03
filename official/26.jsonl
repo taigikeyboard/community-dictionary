@@ -42,7 +42,7 @@
 {"key":"263d80684bb80fc7","hanji":"香案","tl":"hiunn-uànn","headword":"70727172dacea3f5","sources":[{"source":"kautian","id":"5619"}],"accents":[],"tags":["風俗"],"main":true}
 {"key":"263e6185d6f1a247","hanji":"弄獅","tl":"lāng-sai","headword":"da16b4cd0103798c","sources":[{"source":"kautian","id":"3188"},{"source":"stti","id":"104734-1"}],"accents":[],"tags":["風俗"],"main":true}
 {"key":"263e7ef3eb4cf6fb","hanji":"酒精棉片","tl":"tsiú-tsing mî-phìnn","headword":"fc82f4eed0775b42","sources":[{"source":"taigitv","id":"1359"}],"accents":[],"tags":["醫療","化妝"]}
-{"key":"263f410bc5b3077a","hanji":"袁","tl":"Uân","headword":"6bbe2f470cbc0a66","sources":[{"source":"kautian","id":"21952"}],"accents":[],"tags":[],"main":true}
+{"key":"263f410bc5b3077a","hanji":"袁","tl":"Uân","headword":"6bbe2f470cbc0a66","sources":[{"source":"kautian","id":"21952"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"263f4697753e1a93","hanji":"過敏","tl":"kè-bín","headword":"496033ac4ae664b7","sources":[{"source":"kautian","id":"22443"}],"accents":[],"tags":["病症"]}
 {"key":"264009f7bfec0b6b","hanji":"遇","tl":"bǔ","headword":"09ccde4fdd44dcfb","sources":[{"source":"kautian","id":"10144"}],"accents":["鹿港偏泉腔"],"tags":["動作"]}
 {"key":"2643bd51e37a255f","hanji":"泄","tl":"tshuā","headword":"e7c09bf42dee96ce","sources":[{"source":"kautian","id":"6338"}],"accents":[],"tags":["病症","表情"],"main":true}
@@ -85,7 +85,7 @@
 {"key":"26823d39d19199e1","hanji":"白肉底","tl":"pe̍h-bah-tué","headword":"b9be2770b4d92387","sources":[{"source":"kautian","id":"29594"}],"accents":[],"tags":["外貌"]}
 {"key":"268773678e6d949f","hanji":"掠車","tl":"lia̍h-tshia","headword":"66df2437ff2209bb","sources":[{"source":"kautian","id":"29591"}],"accents":[],"tags":["運輸"],"main":true}
 {"key":"26877b381bf9f216","hanji":"諦","tl":"tè","headword":"be61c16f6f9c5ac0","sources":[{"source":"kautian","id":"16988"}],"accents":[],"tags":[],"main":true}
-{"key":"268815693fec6cfd","hanji":"竺","tl":"tiok","headword":"44e9652e9502a17b","sources":[{"source":"kautian","id":"15122"}],"accents":[],"tags":[],"main":true}
+{"key":"268815693fec6cfd","hanji":"竺","tl":"tiok","headword":"44e9652e9502a17b","sources":[{"source":"kautian","id":"15122"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"268b16a7f02f66d7","hanji":"鏡頭","tl":"kiànn-thâu","headword":"6909aab891141b34","sources":[{"source":"kautian","id":"12921"}],"accents":[],"tags":["藝術"],"main":true}
 {"key":"268f16f0e44fd6d1","hanji":"慢且","tl":"bān-tshiánn","headword":"0f29fb4262609f6b","sources":[{"source":"kautian","id":"10507"}],"accents":[],"tags":["副詞"],"main":true}
 {"key":"268f3064808bd069","hanji":"尻脊骿","tl":"kha-tsiah-phiann","headword":"5ab7406efb505681","sources":[{"source":"kautian","id":"1752"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["人體"],"main":true}
@@ -116,7 +116,7 @@
 {"key":"26b96fbbffe0d6b1","hanji":"曷使","tl":"a̍h-sái","headword":"76248d8a5ef8c40c","sources":[{"source":"kautian","id":"5013"}],"accents":[],"tags":["副詞"],"main":true}
 {"key":"26bc4114d71b4213","hanji":"瀨","tl":"luā","headword":"4a48ccb674aba813","sources":[{"source":"kautian","id":"12794"}],"accents":[],"tags":["地理"],"main":true}
 {"key":"26be6b3c496aa649","hanji":"海產糜","tl":"hái-sán-muâi","headword":"cb91c5da8e978bb9","sources":[{"source":"kautian","id":"6198"}],"accents":[],"tags":["食物"]}
-{"key":"26beb90b808cd6c5","hanji":"田","tl":"tiân","headword":"d1f3079571e03cab","sources":[{"source":"kautian","id":"14725"}],"accents":[],"tags":[],"main":true}
+{"key":"26beb90b808cd6c5","hanji":"田","tl":"tiân","headword":"d1f3079571e03cab","sources":[{"source":"kautian","id":"14725"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"26c0c32d983a2442","hanji":"筍乾","tl":"sún-kuann","headword":"c5f6491d1ccdc687","sources":[{"source":"kautian","id":"8869"}],"accents":[],"tags":["食物"],"main":true}
 {"key":"26c21bd3d4cbc77a","hanji":"分食","tl":"pun-tsia̍h","headword":"86a5e42152cd9b4e","sources":[{"source":"kautian","id":"20310"}],"accents":[],"tags":[],"main":true}
 {"key":"26c5a949dc3fbec7","hanji":"番麥羹湯","tl":"huan-be̍h kenn-thng","headword":"677280a601bf95b8","sources":[{"source":"taigitv","id":"471"}],"accents":[],"tags":["食物"]}

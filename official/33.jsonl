@@ -85,7 +85,7 @@
 {"key":"3386132873b89789","hanji":"媠面","tl":"suí-bīn","headword":"a919a3c43b8da733","sources":[{"source":"kautian","id":"13735"}],"accents":[],"tags":[],"main":true}
 {"key":"33869276f943a364","hanji":"姪","tl":"ti̍t","headword":"b6ab4f68ce1769ac","sources":[{"source":"kautian","id":"15212"}],"accents":[],"tags":[],"main":true}
 {"key":"33882d677293a526","hanji":"方針","tl":"hong-tsiam","headword":"e6b3b08ff0d9e976","sources":[{"source":"kautian","id":"23053"}],"accents":[],"tags":[],"main":true}
-{"key":"3388eccc10c62fa5","hanji":"卓","tl":"toh","headword":"c9ac27d54e3a1b9b","sources":[{"source":"kautian","id":"14955"}],"accents":[],"tags":[],"main":true}
+{"key":"3388eccc10c62fa5","hanji":"卓","tl":"toh","headword":"c9ac27d54e3a1b9b","sources":[{"source":"kautian","id":"14955"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"33896d67527e1cc7","hanji":"袚鍊","tl":"phua̍h-liān","headword":"1fc79d52abe08a47","sources":[{"source":"kautian","id":"7882"}],"accents":[],"tags":["珠寶","化妝"],"main":true}
 {"key":"338bcffb9a69b851","hanji":"平聲","tl":"piânn-siann","headword":"4b1980926a89f903","sources":[{"source":"stti","id":"103185-1"}],"accents":[],"tags":[]}
 {"key":"338bec0c3e1ef5ab","hanji":"嘈","tl":"tsha̍uh","headword":"e3d3b51138eedab6","sources":[{"source":"kautian","id":"16472"}],"accents":[],"tags":[],"main":true}
@@ -143,7 +143,7 @@
 {"key":"33da84d342c26dd6","hanji":"用語","tl":"iōng-gí","headword":"7e3dfb77ddc07e7e","sources":[{"source":"kautian","id":"24445"}],"accents":[],"tags":["語言"],"main":true}
 {"key":"33daf1226c3c67a7","hanji":"大雪","tl":"tāi-suat","headword":"31aef223de5c99c3","sources":[{"source":"kautian","id":"20360"},{"source":"stti","id":"102820-1"}],"accents":[],"tags":["節氣"],"main":true}
 {"key":"33db85520e05a06d","hanji":"按時","tl":"àn-sî","headword":"8ac8cbfb9321327d","sources":[{"source":"kautian","id":"25149"}],"accents":[],"tags":["動作"],"main":true}
-{"key":"33dbbe1ccd584f0a","hanji":"瞿","tl":"Khû","headword":"2a32c51e1a3dc3fb","sources":[{"source":"kautian","id":"22075"}],"accents":[],"tags":[],"main":true}
+{"key":"33dbbe1ccd584f0a","hanji":"瞿","tl":"Khû","headword":"2a32c51e1a3dc3fb","sources":[{"source":"kautian","id":"22075"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"33dd0272c188d1c3","hanji":"醴","tl":"lé","headword":"7466423af4ea7fab","sources":[{"source":"kautian","id":"17420"}],"accents":[],"tags":[],"main":true}
 {"key":"33decc5e3a2b7cfd","hanji":"佛經","tl":"pu̍t-king","headword":"8180b2cad112067a","sources":[{"source":"kautian","id":"24733"}],"accents":[],"tags":["風俗"]}
 {"key":"33dfc2dae576cdae","hanji":"目彩","tl":"ba̍k-tshái","headword":"8866fba47e7b2667","sources":[{"source":"kautian","id":"28206"},{"source":"taigitv","id":"1440"}],"accents":[],"tags":["化妝"],"main":true}

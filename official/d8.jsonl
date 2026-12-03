@@ -14,7 +14,7 @@
 {"key":"d81934e1ed4db1ea","hanji":"守節","tl":"siú-tsiat","headword":"0af58a4f8bfe1a64","sources":[{"source":"kautian","id":"2384"}],"accents":[],"tags":["婚姻","道德"],"main":true}
 {"key":"d82069e4d695a0cb","hanji":"現代五項","tl":"hiān-tāi gōo-hāng","headword":"d769d0d597694f89","sources":[{"source":"taigitv","id":"1166"}],"accents":[],"tags":["運動"]}
 {"key":"d8233c481d487d10","hanji":"麵粉","tl":"mī-hún","headword":"21fc8918e7eb19cf","sources":[{"source":"kautian","id":"13062"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["食物"],"main":true}
-{"key":"d8237f5678ec06c2","hanji":"耿","tl":"Kíng","headword":"34f5b3ff2f2d7273","sources":[{"source":"kautian","id":"21950"}],"accents":[],"tags":[],"main":true}
+{"key":"d8237f5678ec06c2","hanji":"耿","tl":"Kíng","headword":"34f5b3ff2f2d7273","sources":[{"source":"kautian","id":"21950"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"d823dc71c9936bc6","hanji":"廳","tl":"thing","headword":"8d3da8ec2270fd47","sources":[{"source":"kautian","id":"17548"}],"accents":[],"tags":[],"main":true}
 {"key":"d824e23b9c0f3651","hanji":"牽磕","tl":"khan-kha̍p","headword":"e1528283305bd699","sources":[{"source":"kautian","id":"28520"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"d824fbe99d6274be","hanji":"風力傳播","tl":"hong-li̍k thuân-pòo","headword":"1efb226ac0ae5ad4","sources":[{"source":"stti","id":"101300-1"}],"accents":[],"tags":[]}
@@ -71,7 +71,7 @@
 {"key":"d86fb80aa8971c8e","hanji":"刺","tl":"tshiah","headword":"6a61ee3dbcbdeb22","sources":[{"source":"kautian","id":"3597"}],"accents":[],"tags":["個性","勞動"],"main":true}
 {"key":"d870d1949b789567","hanji":"西螺鎮","tl":"Sai-lê-tìn","headword":"6fc35f8ae8c4393b","sources":[{"source":"kautian","id":"21060"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"d873faa82ab20df5","hanji":"順手","tl":"sūn-tshiú","headword":"313ee07ac33c5f9f","sources":[{"source":"kautian","id":"9228"}],"accents":[],"tags":["動作"],"main":true}
-{"key":"d8751c3bfb46060c","hanji":"總督府","tl":"Tsóng-tok-hú","headword":"2515170315e39139","sources":[{"source":"stti","id":"102524-1"}],"accents":[],"tags":[]}
+{"key":"d8751c3bfb46060c","hanji":"總督府","tl":"Tsóng-tok-hú","headword":"2515170315e39139","sources":[{"source":"stti","id":"102524-1"}],"accents":[],"tags":["機關"]}
 {"key":"d877f9c906508454","hanji":"后","tl":"hiōr","headword":"0d1f7a0ff85f07d6","sources":[{"source":"kautian","id":"14758"}],"accents":["臺南混合腔","高雄混合腔"],"tags":[],"otherAccents":[{"source":"kautian","id":"14759","accents":["臺南混合腔","高雄混合腔"]}]}
 {"key":"d8788c94430c9f1f","hanji":"表達","tl":"piáu-ta̍t","headword":"66b7641dd20caaba","sources":[{"source":"kautian","id":"22224"},{"source":"stti","id":"101088-1"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"d878e330cc9cac57","hanji":"鬼仔","tl":"kuí-á","headword":"081ec0dfb5db277f","sources":[{"source":"kautian","id":"6813"}],"accents":[],"tags":["人生"],"main":true}

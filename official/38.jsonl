@@ -104,7 +104,7 @@
 {"key":"38b24242237f6c21","hanji":"武聖廟","tl":"Bú-sìng-biō","headword":"7d71f25cb45e6259","sources":[{"source":"kautian","id":"21503"}],"accents":[],"tags":["宮廟"],"main":true}
 {"key":"38b2b8117e6402c8","hanji":"作畫","tl":"tsok-uē","headword":"56f0a480d9ae1785","sources":[{"source":"stti","id":"103423-1"}],"accents":[],"tags":[]}
 {"key":"38b45003595a13fc","hanji":"當然","tl":"tong-liân","headword":"3388a116ea349485","sources":[{"source":"kautian","id":"9763"}],"accents":[],"tags":["副詞"]}
-{"key":"38b4aa2778d97055","hanji":"詹","tl":"tsiam","headword":"59c40807686f2da7","sources":[{"source":"kautian","id":"16415"}],"accents":[],"tags":[],"main":true}
+{"key":"38b4aa2778d97055","hanji":"詹","tl":"tsiam","headword":"59c40807686f2da7","sources":[{"source":"kautian","id":"16415"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"38b5236017970ad3","hanji":"民間","tl":"bîn-kan","headword":"52cdc30954da26b4","sources":[{"source":"kautian","id":"1782"}],"accents":[],"tags":["國家"],"main":true}
 {"key":"38bc7d67dd484b9a","hanji":"搜揣","tl":"tshiau-tshē","headword":"9acd86d22362c221","sources":[{"source":"kautian","id":"27308"},{"source":"taigitv","id":"102"}],"accents":[],"tags":["資訊","動作"]}
 {"key":"38bc8e1560d5b0c6","hanji":"涎","tl":"siân","headword":"c34f53be73c6dc5b","sources":[{"source":"kautian","id":"15779"}],"accents":[],"tags":[],"main":true}

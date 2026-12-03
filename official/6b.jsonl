@@ -159,7 +159,7 @@
 {"key":"6bf3d66a5f684eed","hanji":"在地人","tl":"tsāi-tuē-lâng","headword":"719b49b11381dccb","sources":[{"source":"kautian","id":"2163"}],"accents":[],"tags":[]}
 {"key":"6bf40360b3ac53d2","hanji":"各行各業","tl":"kok-hâng-kok-gia̍p","headword":"e2be1979101a8532","sources":[{"source":"kautian","id":"24717"}],"accents":[],"tags":[],"main":true}
 {"key":"6bf474ad5e4debe4","hanji":"過意","tl":"kè-ì","headword":"35ef9134c6fa4491","sources":[{"source":"kautian","id":"10224"}],"accents":[],"tags":["心理"]}
-{"key":"6bf48a1be2ab8887","hanji":"練","tl":"liān","headword":"60b84e6ba454da30","sources":[{"source":"kautian","id":"11281"}],"accents":[],"tags":[],"main":true}
+{"key":"6bf48a1be2ab8887","hanji":"練","tl":"liān","headword":"60b84e6ba454da30","sources":[{"source":"kautian","id":"11281"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"6bf56c89830db7ed","hanji":"留","tl":"lâu","headword":"e6e701a516bb49d0","sources":[{"source":"kautian","id":"6335"}],"accents":[],"tags":[],"main":true}
 {"key":"6bf571f2256e9396","hanji":"答謝","tl":"tap-siā","headword":"8aabd31a6179f83c","sources":[{"source":"kautian","id":"8895"}],"accents":[],"tags":[],"main":true}
 {"key":"6bf62a25775e2b50","hanji":"平方公寸","tl":"pîng-hong kong-tshùn","headword":"9f2ff1437c51a4cb","sources":[{"source":"stti","id":"103170-1"}],"accents":[],"tags":[]}

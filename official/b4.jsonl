@@ -60,7 +60,7 @@
 {"key":"b4594eb1e173e397","hanji":"空大","tl":"khong-tāi","headword":"cf4033c6f805b918","sources":[{"source":"kautian","id":"25128"}],"accents":[],"tags":["教育"],"main":true}
 {"key":"b45b7161bc40632a","hanji":"陸","tl":"la̍k","headword":"24600b26c91a5c5a","sources":[{"source":"kautian","id":"15912"}],"accents":[],"tags":[],"main":true}
 {"key":"b45bc6f892d24791","hanji":"鬚根","tl":"tshiu-kin","headword":"12c6b91fd8b13972","sources":[{"source":"stti","id":"102662-1"}],"accents":[],"tags":[]}
-{"key":"b45caf8b4bdfa0f0","hanji":"戈","tl":"Ko","headword":"60065d2ded9842e2","sources":[{"source":"kautian","id":"21820"}],"accents":[],"tags":[],"main":true}
+{"key":"b45caf8b4bdfa0f0","hanji":"戈","tl":"Ko","headword":"60065d2ded9842e2","sources":[{"source":"kautian","id":"21820"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"b45f67318f783e54","hanji":"車輪","tl":"tshia-lián","headword":"382d34c1357fe376","sources":[{"source":"kautian","id":"3498"}],"accents":[],"tags":["運輸"],"main":true}
 {"key":"b45f80521272ce9c","hanji":"砂","tl":"se","headword":"99d353c66953ca77","sources":[{"source":"kautian","id":"15324"}],"accents":[],"tags":[],"main":true}
 {"key":"b45f9d782e7955dd","hanji":"𤺪頭","tl":"siān-thâu","headword":"7ebc353ad362a969","sources":[{"source":"kautian","id":"17721"}],"accents":[],"tags":[],"main":true}

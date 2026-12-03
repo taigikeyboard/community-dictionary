@@ -76,7 +76,7 @@
 {"key":"f4715e580f2df146","hanji":"潰","tl":"khuì","headword":"b90b0f29ea101231","sources":[{"source":"kautian","id":"17671"}],"accents":[],"tags":[],"main":true}
 {"key":"f472f0d7a76f75bc","hanji":"意","tl":"ì","headword":"898fa4d0a942bc61","sources":[{"source":"kautian","id":"9426"}],"accents":[],"tags":[],"main":true}
 {"key":"f473027213e3bd3b","hanji":"半導體","tl":"puànn-tō-thé","headword":"b5458a2ae8498f80","sources":[{"source":"kautian","id":"22857"}],"accents":[],"tags":["工業"],"main":true}
-{"key":"f4766c7fecebfa77","hanji":"莫","tl":"Bo̍h","headword":"62bf35d8b3be4b9c","sources":[{"source":"kautian","id":"21982"}],"accents":[],"tags":[],"main":true}
+{"key":"f4766c7fecebfa77","hanji":"莫","tl":"Bo̍h","headword":"62bf35d8b3be4b9c","sources":[{"source":"kautian","id":"21982"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"f4786991e613bb20","hanji":"櫳仔飯","tl":"lông-á-pn̄g","headword":"71967cafa73d256c","sources":[{"source":"kautian","id":"19674"}],"accents":[],"tags":[],"main":true}
 {"key":"f47888219cbd7837","hanji":"貨運","tl":"hè-ūn","headword":"8f1228be232a7c5d","sources":[{"source":"kautian","id":"25245"}],"accents":[],"tags":["車站"]}
 {"key":"f47af412fabd2416","hanji":"行板","tl":"hîng-pán","headword":"67ca332b0477cfb0","sources":[{"source":"stti","id":"100772-1"}],"accents":[],"tags":[]}

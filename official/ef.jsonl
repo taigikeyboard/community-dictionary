@@ -73,7 +73,7 @@
 {"key":"ef8da62132234701","hanji":"表面積","tl":"piáu-bīn-tsik","headword":"5b929f0fb6f04597","sources":[{"source":"stti","id":"101086-1"}],"accents":[],"tags":[]}
 {"key":"ef94dab8081fc215","hanji":"枵了過飢","tl":"iau-liáu-kuè-ki","headword":"24a56a2efdd2a26d","sources":[{"source":"kautian","id":"20056"}],"accents":[],"tags":[],"main":true}
 {"key":"ef95ecce52c7ab1a","hanji":"料","tl":"liāu","headword":"b0ed9958ffb138e4","sources":[{"source":"kautian","id":"6004"}],"accents":[],"tags":["動作"],"main":true}
-{"key":"ef99273c1701eb44","hanji":"臺灣總督府","tl":"Tâi-uân Tsóng-tok-hú","headword":"8d148a9b925f5fa4","sources":[{"source":"stti","id":"102251-1"}],"accents":[],"tags":[]}
+{"key":"ef99273c1701eb44","hanji":"臺灣總督府","tl":"Tâi-uân Tsóng-tok-hú","headword":"8d148a9b925f5fa4","sources":[{"source":"stti","id":"102251-1"}],"accents":[],"tags":["機關"]}
 {"key":"ef99cc93b3e9ae55","hanji":"籠床","tl":"lâng-sn̂g","headword":"de61d31aa89c476d","sources":[{"source":"kautian","id":"13236"}],"accents":[],"tags":["碗箸"],"main":true}
 {"key":"ef9ae4ee3199d57c","hanji":"風力傳播","tl":"hong-li̍k thuân-pò","headword":"1efb226ac0ae5ad4","sources":[{"source":"stti","id":"101300-1"}],"accents":[],"tags":[]}
 {"key":"ef9b93502f317783","hanji":"痱仔","tl":"puì-á","headword":"cb40af71c9ab230b","sources":[{"source":"kautian","id":"9741"}],"accents":[],"tags":["病症"],"main":true}
@@ -101,7 +101,7 @@
 {"key":"efcb9a0e49df77b6","hanji":"青磅白磅","tl":"tshenn-pōng-pe̍h-pōng","headword":"c8399718e60540de","sources":[{"source":"kautian","id":"4639"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"efcc32d5b32594da","hanji":"彰化","tl":"Tsiong-huà","headword":"ce62888404a2c723","sources":[{"source":"kautian","id":"20670"}],"accents":[],"tags":["車站","地號名"]}
 {"key":"efcd7623cd60b10f","hanji":"點油做記號。","tl":"Tiám iû tsò kì-hō.","headword":"b8667216fe3badb6","sources":[{"source":"kautian","id":"29028"}],"accents":[],"tags":["俗諺"],"main":true}
-{"key":"efd006dc19b62c5d","hanji":"靳","tl":"Kìn","headword":"3b3527da858d6291","sources":[{"source":"kautian","id":"22026"}],"accents":[],"tags":[],"main":true}
+{"key":"efd006dc19b62c5d","hanji":"靳","tl":"Kìn","headword":"3b3527da858d6291","sources":[{"source":"kautian","id":"22026"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"efd06bb2194e64aa","hanji":"招","tl":"tsiau","headword":"4bfbc1cc9a5a4538","sources":[{"source":"kautian","id":"3967"}],"accents":[],"tags":["運動","動作","數詞"],"main":true}
 {"key":"efd1faab588a6064","hanji":"動態描寫","tl":"tōng-thài biâu-siá","headword":"d94a5afcdf96bdd1","sources":[{"source":"stti","id":"101549-1"}],"accents":[],"tags":[]}
 {"key":"efd213f95519a09e","hanji":"指定讓渡","tl":"tsí-tīng jiōng-tōo","headword":"ef8ba6123182b686","sources":[{"source":"taigitv","id":"1574"}],"accents":[],"tags":["野球","球類"]}

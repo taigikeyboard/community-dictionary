@@ -24,7 +24,7 @@
 {"key":"932a499c7e836aa6","hanji":"態度","tl":"thāi-tōo","headword":"6e7959bc678dbb32","sources":[{"source":"kautian","id":"10513"},{"source":"stti","id":"104682-1"}],"accents":[],"tags":["態度"],"main":true}
 {"key":"932a5d34a441016b","hanji":"撆紮","tl":"pih-tsah","headword":"d2d17415badf9e75","sources":[{"source":"kautian","id":"11076"}],"accents":[],"tags":["外貌"],"main":true}
 {"key":"932bc6c9e1eff693","hanji":"危","tl":"huî","headword":"5cf837c959efbfb3","sources":[{"source":"kautian","id":"14749"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":[]}
-{"key":"932c1d1dc934d3a3","hanji":"孫","tl":"Sng","headword":"67057c61388ebd47","sources":[{"source":"kautian","id":"21934"}],"accents":[],"tags":[]}
+{"key":"932c1d1dc934d3a3","hanji":"孫","tl":"Sng","headword":"67057c61388ebd47","sources":[{"source":"kautian","id":"21934"}],"accents":[],"tags":["姓名"]}
 {"key":"932c28e53f04f9bb","hanji":"公債","tl":"kong-tsè","headword":"d4e54d958a72a90e","sources":[{"source":"kautian","id":"738"}],"accents":[],"tags":["財產"],"main":true}
 {"key":"932c5458bc71c90c","hanji":"柴梳","tl":"sâ-se","headword":"fac89e6336e863ec","sources":[{"source":"kautian","id":"6122"}],"accents":["臺南混合腔"],"tags":["用具","化妝"]}
 {"key":"932e5b540fe5c397","hanji":"漚翕","tl":"àu-hip","headword":"7fd0b6e4cd65876a","sources":[{"source":"kautian","id":"19859"}],"accents":[],"tags":["天氣"],"main":true}
@@ -161,7 +161,7 @@
 {"key":"93cfa9bfbbd51715","hanji":"俗價","tl":"sio̍k-kè","headword":"55c95fc467e03617","sources":[{"source":"kautian","id":"4750"}],"accents":[],"tags":["財務"],"main":true}
 {"key":"93d07a9aed1fc55a","hanji":"竹塹","tl":"Tik-tsām","headword":"f66142ec658f8c18","sources":[{"source":"kautian","id":"21625"}],"accents":[],"tags":["地號名"]}
 {"key":"93d085b11591b38b","hanji":"秋分","tl":"tshiu-hun","headword":"898a10149365efd2","sources":[{"source":"kautian","id":"20355"},{"source":"stti","id":"101234-1"}],"accents":[],"tags":["節氣"],"main":true}
-{"key":"93d124c2a7500956","hanji":"彭","tl":"phênn","headword":"ee41293a27c995f7","sources":[{"source":"kautian","id":"15982"}],"accents":[],"tags":[],"main":true}
+{"key":"93d124c2a7500956","hanji":"彭","tl":"phênn","headword":"ee41293a27c995f7","sources":[{"source":"kautian","id":"15982"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"93d219ab38d473b2","hanji":"金崙","tl":"Kim-lun","headword":"971f34b10eceb3eb","sources":[{"source":"kautian","id":"20828"}],"accents":[],"tags":["車站","地號名"],"main":true}
 {"key":"93d6a35d956008b1","hanji":"𪐞染液","tl":"tòo-ní-i̍k","headword":"d5f59a9a60a24303","sources":[{"source":"taigitv","id":"1382"}],"accents":[],"tags":["化妝"]}
 {"key":"93da1c70897dd7d2","hanji":"發癀","tl":"huat-hông","headword":"fe1dab9595e085f4","sources":[{"source":"kautian","id":"8755"},{"source":"stti","id":"104411-2"}],"accents":[],"tags":["病症"],"main":true}

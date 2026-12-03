@@ -51,7 +51,7 @@
 {"key":"ec5612e77fae590d","hanji":"無常","tl":"bû-siông","headword":"91d7024785d50d0b","sources":[{"source":"kautian","id":"25794"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"ec572d5d4f92a984","hanji":"番","tl":"han","headword":"1b392548a29b3f6e","sources":[{"source":"kautian","id":"16085"}],"accents":[],"tags":[],"main":true}
 {"key":"ec59e0cc382c7544","hanji":"泡麵","tl":"phàu-mī","headword":"9089010348dcda1a","sources":[{"source":"kautian","id":"4369"}],"accents":[],"tags":["食物"],"main":true}
-{"key":"ec59e2a8a9870cac","hanji":"錢","tl":"tsînn","headword":"18356f8d736e584d","sources":[{"source":"kautian","id":"11988"}],"accents":["金門偏泉腔"],"tags":["財產"],"main":true}
+{"key":"ec59e2a8a9870cac","hanji":"錢","tl":"tsînn","headword":"18356f8d736e584d","sources":[{"source":"kautian","id":"11988"}],"accents":["金門偏泉腔"],"tags":["姓名","財產"],"main":true}
 {"key":"ec5ac5f034f5bfe9","hanji":"河溪","tl":"ôr-khe","headword":"67a5c0ac634d2ec8","sources":[{"source":"kautian","id":"4294"}],"accents":["臺南混合腔"],"tags":["天文"]}
 {"key":"ec5b1ab2a398f8d5","hanji":"釐","tl":"lî","headword":"21da73b196754429","sources":[{"source":"kautian","id":"17271"}],"accents":[],"tags":[],"main":true}
 {"key":"ec5f1f4a915cf9ae","hanji":"福利","tl":"hok-lī","headword":"ce22f2cf455aeb99","sources":[{"source":"kautian","id":"10666"}],"accents":[],"tags":[],"main":true}
@@ -96,7 +96,7 @@
 {"key":"ecabf3d8ae4257fe","hanji":"單位分數","tl":"tan-uī hun-sòo","headword":"79a2707fd2576c3f","sources":[{"source":"stti","id":"101763-1"}],"accents":[],"tags":[]}
 {"key":"ecac0db110236773","hanji":"合軀","tl":"ha̍h-su","headword":"7cc07bd8e05f3710","sources":[{"source":"kautian","id":"2261"}],"accents":[],"tags":["衫仔褲","化妝"],"main":true}
 {"key":"ecace8202fe1a2f7","hanji":"沙埔","tl":"sua-poo","headword":"adfbf2e87793b59e","sources":[{"source":"kautian","id":"3310"}],"accents":[],"tags":["現象","地理"],"main":true}
-{"key":"ecad8e799a1c90b3","hanji":"原","tl":"guân","headword":"8267f47bb1551d4c","sources":[{"source":"kautian","id":"15424"}],"accents":[],"tags":[],"main":true}
+{"key":"ecad8e799a1c90b3","hanji":"原","tl":"guân","headword":"8267f47bb1551d4c","sources":[{"source":"kautian","id":"15424"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"ecaec3986f86103b","hanji":"雞卵卷","tl":"ke-nn̄g-kńg","headword":"8ed5fe64bd2bc748","sources":[{"source":"kautian","id":"12681"}],"accents":[],"tags":["食物"],"main":true}
 {"key":"ecb21c44eec5f520","hanji":"東方","tl":"tang-hong","headword":"a3c4da538093928f","sources":[{"source":"kautian","id":"22969"}],"accents":[],"tags":["地理","方位"],"main":true}
 {"key":"ecb42cba86d6c7f8","hanji":"大橋","tl":"Tuā-kiô","headword":"d0555c9bc5c5997a","sources":[{"source":"kautian","id":"28073"}],"accents":[],"tags":["車站","地號名"],"main":true}

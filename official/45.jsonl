@@ -65,7 +65,7 @@
 {"key":"455201cd7386611c","hanji":"奸","tl":"kan","headword":"1252efe5b6c04b1e","sources":[{"source":"kautian","id":"2271"}],"accents":[],"tags":["個性","道德"],"main":true}
 {"key":"4554626df776cee7","hanji":"車","tl":"tshia","headword":"f06806789c44143f","sources":[{"source":"kautian","id":"3394"}],"accents":[],"tags":["針黹","運輸"],"main":true}
 {"key":"455581d957cf8a7b","hanji":"褫","tl":"thí","headword":"8c07b01eb63680f1","sources":[{"source":"kautian","id":"11885"}],"accents":[],"tags":["肢體"],"main":true}
-{"key":"45563af543be1e62","hanji":"警察局","tl":"kíng-tshat-kio̍k","headword":"36e6b2300f041a82","sources":[{"source":"kautian","id":"13036"}],"accents":[],"tags":["建築","軍公教"],"main":true}
+{"key":"45563af543be1e62","hanji":"警察局","tl":"kíng-tshat-kio̍k","headword":"36e6b2300f041a82","sources":[{"source":"kautian","id":"13036"}],"accents":[],"tags":["建築","軍公教","機關"],"main":true}
 {"key":"455900de3c1ea339","hanji":"婦","tl":"hū","headword":"209ca88952c37315","sources":[{"source":"kautian","id":"7135"}],"accents":[],"tags":["稱呼","婚姻"],"main":true}
 {"key":"4559d47375a85f82","hanji":"hu-lái àu-tooh","tl":"hu-lái àu-tooh","headword":"6058eaba7c2e74ed","sources":[{"source":"taigitv","id":"2199"}],"accents":[],"tags":["野球","球類"]}
 {"key":"455bb3921df8d0cf","hanji":"資金","tl":"tsu-kim","headword":"4087abb165b3f105","sources":[{"source":"kautian","id":"22148"}],"accents":[],"tags":["財產"],"main":true}
@@ -86,7 +86,7 @@
 {"key":"45732ae7d01c29bd","hanji":"三斑蠓","tl":"sam-pan-báng","headword":"cf6bc916e18d49ef","sources":[{"source":"stti","id":"102785-1"}],"accents":[],"tags":[]}
 {"key":"45747adfa559fd10","hanji":"動詞","tl":"tōng-sû","headword":"5ee9834301383d12","sources":[{"source":"kautian","id":"26818"},{"source":"stti","id":"101547-1"}],"accents":[],"tags":["語言"],"main":true}
 {"key":"457787f30287e809","hanji":"芫荽","tl":"uan-sui","headword":"cbe09615e7bf2819","sources":[{"source":"kautian","id":"4461"}],"accents":["金門偏泉腔","馬公偏泉腔"],"tags":["食物","作物"]}
-{"key":"457a6384bf0215ab","hanji":"司法院","tl":"Su-huat-īnn","headword":"eafc960640cc702e","sources":[{"source":"stti","id":"103150-1"}],"accents":[],"tags":[]}
+{"key":"457a6384bf0215ab","hanji":"司法院","tl":"Su-huat-īnn","headword":"eafc960640cc702e","sources":[{"source":"stti","id":"103150-1"}],"accents":[],"tags":["機關"]}
 {"key":"457bace82630d37d","hanji":"苓雅運動園區","tl":"Lîng-ngá Ūn-tōng Hn̂g-khu","headword":"40cfa588fff20b7e","sources":[{"source":"kautian","id":"28612"}],"accents":[],"tags":["車站","地號名"],"main":true}
 {"key":"457c75c67a0ed580","hanji":"存範","tl":"tshûn-pān","headword":"21dfb0df6b6d189c","sources":[{"source":"kautian","id":"2406"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"4582aac469bc9671","hanji":"撐篙","tl":"the-ko","headword":"8130b7c9b55e66bc","sources":[{"source":"kautian","id":"11089"}],"accents":[],"tags":["運輸"],"main":true}
@@ -121,7 +121,7 @@
 {"key":"45b3b3af3aa8c9d0","hanji":"bo̍k-sìn-gù","tl":"bo̍k-sìn-gù","headword":"1beb3df735303fae","sources":[{"source":"kautian","id":"20387"}],"accents":[],"tags":["外來語"],"main":true}
 {"key":"45b4528770beafec","hanji":"煏","tl":"piak","headword":"787379e288a9f3f4","sources":[{"source":"kautian","id":"9689"}],"accents":[],"tags":["飲食"],"main":true}
 {"key":"45b5381dad7943b7","hanji":"在內","tl":"tsāi-lāi","headword":"45de5683d4241401","sources":[{"source":"kautian","id":"28915"}],"accents":[],"tags":["方位"],"main":true}
-{"key":"45b82d7058f2cfc1","hanji":"方","tl":"png","headword":"fcaed146ede6cc37","sources":[{"source":"kautian","id":"14661"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":[],"main":true}
+{"key":"45b82d7058f2cfc1","hanji":"方","tl":"png","headword":"fcaed146ede6cc37","sources":[{"source":"kautian","id":"14661"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["姓名"],"main":true}
 {"key":"45babd24a70d0e49","hanji":"咖啡濾紙","tl":"ka-pi lū-tsuá","headword":"e0c242ef9c3bd1d4","sources":[{"source":"taigitv","id":"963"}],"accents":[],"tags":["飲料"]}
 {"key":"45bbd05443e4d035","hanji":"翠","tl":"tshuì","headword":"ec30fa4ced4d9968","sources":[{"source":"kautian","id":"16592"}],"accents":[],"tags":[],"main":true}
 {"key":"45bd40804ffcc1b9","hanji":"褪毛","tl":"thǹg-mn̂g","headword":"de98234e8459a178","sources":[{"source":"kautian","id":"14489"}],"accents":[],"tags":["動物","動作"],"main":true}

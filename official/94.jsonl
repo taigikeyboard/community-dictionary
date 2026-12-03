@@ -2,7 +2,7 @@
 {"key":"9403302d7c2599b1","hanji":"布袋戲尪仔","tl":"pòo-tē-hì ang-á","headword":"c7ed435197d7bbb9","sources":[{"source":"stti","id":"103167-1"}],"accents":[],"tags":[]}
 {"key":"940641b7b762cdde","hanji":"跑","tl":"phâu","headword":"0c3e40fd03fb6b37","sources":[{"source":"kautian","id":"16185"}],"accents":[],"tags":[],"main":true}
 {"key":"940678747f30d292","hanji":"新娘衫","tl":"sin-niû-sann","headword":"bd4644de7fa0d688","sources":[{"source":"taigitv","id":"911"}],"accents":[],"tags":["食物","植物"]}
-{"key":"94076d52aede10f6","hanji":"佘","tl":"Siâ","headword":"49350742d1e49f14","sources":[{"source":"kautian","id":"21859"}],"accents":[],"tags":[],"main":true}
+{"key":"94076d52aede10f6","hanji":"佘","tl":"Siâ","headword":"49350742d1e49f14","sources":[{"source":"kautian","id":"21859"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"9409180d971bf589","hanji":"令旗","tl":"līng-kî","headword":"c723a8d8d2381c6d","sources":[{"source":"kungge","id":"O1197"}],"accents":[],"tags":[]}
 {"key":"940aca113c617e9d","hanji":"腰內肉","tl":"io-lāi-bah","headword":"3b04b9ed4bffc053","sources":[{"source":"kautian","id":"9879"}],"accents":[],"tags":["食物","動物"],"main":true}
 {"key":"940c10845ce1d1ee","hanji":"黍仔","tl":"sué-á","headword":"c5487af9cae994e7","sources":[{"source":"kautian","id":"9232"}],"accents":[],"tags":["食物","作物"]}

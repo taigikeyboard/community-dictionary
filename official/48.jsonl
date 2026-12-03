@@ -55,7 +55,7 @@
 {"key":"484bc7c909b3be2d","hanji":"姦情","tl":"kan-tsîng","headword":"4fb87da7d551a1b9","sources":[{"source":"kautian","id":"4841"}],"accents":[],"tags":["婚姻"],"main":true}
 {"key":"484be46349b5164a","hanji":"一體","tl":"it-thé","headword":"60cf3187ade75d48","sources":[{"source":"kautian","id":"25975"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"484c7d80559ea405","hanji":"遠足","tl":"uán-tsiok","headword":"424f5a2d2f902e0e","sources":[{"source":"kautian","id":"10879"}],"accents":[],"tags":["旅行"],"main":true}
-{"key":"484cb3e414d713bd","hanji":"荀","tl":"sûn","headword":"0a9e6f158b8b0ba3","sources":[{"source":"kautian","id":"15616"}],"accents":[],"tags":[],"main":true}
+{"key":"484cb3e414d713bd","hanji":"荀","tl":"sûn","headword":"0a9e6f158b8b0ba3","sources":[{"source":"kautian","id":"15616"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"484cbcc47e9f0fb1","hanji":"干","tl":"kan","headword":"c9a37b93154d5af8","sources":[{"source":"kautian","id":"204"}],"accents":[],"tags":["時間","軍事","動作"],"main":true}
 {"key":"484e78d9dd7f256b","hanji":"當今","tl":"tong-kim","headword":"ff16e6d3936db598","sources":[{"source":"kautian","id":"24333"}],"accents":[],"tags":["時間"],"main":true}
 {"key":"484f2088512ff3b0","hanji":"十二段變奏","tl":"tsa̍p-jī-tuānn piàn-tsàu","headword":"c121430c12ef8b80","sources":[{"source":"stti","id":"102765-1"}],"accents":[],"tags":[]}
@@ -95,7 +95,7 @@
 {"key":"4893f2592f69eb3b","hanji":"犧牲","tl":"hi-sing","headword":"968c3bc81a61c1e7","sources":[{"source":"kautian","id":"13100"}],"accents":[],"tags":[],"main":true}
 {"key":"4894642dadf7b948","hanji":"羊頭眩","tl":"iûnn-thâu-hîn","headword":"a374dd8ce49f2b90","sources":[{"source":"kautian","id":"20240"}],"accents":["金門偏泉腔"],"tags":[],"main":true}
 {"key":"4894d8b392ee291a","hanji":"牛舌餅","tl":"gû-tsi̍h-piánn","headword":"13bd786d273eff09","sources":[{"source":"kautian","id":"25011"}],"accents":[],"tags":["食物"],"main":true}
-{"key":"4895aea5550067fa","hanji":"姬","tl":"Ki","headword":"706dddbd69ed9826","sources":[{"source":"kautian","id":"21932"}],"accents":[],"tags":[],"main":true}
+{"key":"4895aea5550067fa","hanji":"姬","tl":"Ki","headword":"706dddbd69ed9826","sources":[{"source":"kautian","id":"21932"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"4895efb217f69146","hanji":"無排序 lí-sirh-tooh","tl":"bô-pâi-sū lí-sirh-tooh","headword":"ed72d050490ff5cf","sources":[{"source":"taigitv","id":"1828"}],"accents":[],"tags":["軟體","資訊"]}
 {"key":"48994865a72d5d9b","hanji":"故事","tl":"kòo-sū","headword":"b0039eadf8bf44dc","sources":[{"source":"kautian","id":"5012"}],"accents":[],"tags":[],"main":true}
 {"key":"489a6d53076ea9c4","hanji":"彈性限度","tl":"tân-sìng hān-tōo","headword":"7f7d492735f12ac1","sources":[{"source":"stti","id":"102317-1"}],"accents":[],"tags":[]}

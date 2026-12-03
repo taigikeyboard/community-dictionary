@@ -49,7 +49,7 @@
 {"key":"8c41a40ed842b01a","hanji":"水力傳播","tl":"tsuí-li̍k thuân-pò","headword":"558787357499d7da","sources":[{"source":"stti","id":"100362-1"}],"accents":[],"tags":[]}
 {"key":"8c423bd6904df41c","hanji":"塭仔","tl":"ùn-á","headword":"44208d8ee74a5743","sources":[{"source":"kautian","id":"9365"},{"source":"stti","id":"104307-2"}],"accents":[],"tags":["漁業"],"main":true}
 {"key":"8c43f4c193f06e78","hanji":"平埔原住民","tl":"Pînn-poo Guân-tsū-bîn","headword":"3be7bb525bf9dee0","sources":[{"source":"kautian","id":"28469"}],"accents":[],"tags":[]}
-{"key":"8c4616272ff33944","hanji":"蕭","tl":"siau","headword":"aa73fbc0a30f666d","sources":[{"source":"kautian","id":"16974"}],"accents":[],"tags":[],"main":true}
+{"key":"8c4616272ff33944","hanji":"蕭","tl":"siau","headword":"aa73fbc0a30f666d","sources":[{"source":"kautian","id":"16974"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"8c48ac9e004b69bf","hanji":"傳播","tl":"thuân-pò","headword":"32d0a1aa5a378765","sources":[{"source":"kautian","id":"23326"}],"accents":[],"tags":["動作"]}
 {"key":"8c48d0ee01d69bc5","hanji":"開張","tl":"khai-tiong","headword":"deb337dfbb587a13","sources":[{"source":"kautian","id":"9183"}],"accents":[],"tags":["商業"],"main":true}
 {"key":"8c4c05c136385818","hanji":"膨獅獅","tl":"phòng-sai-sai","headword":"9027e7e4d705fb21","sources":[{"source":"kautian","id":"11876"}],"accents":[],"tags":["表情","形狀"],"main":true}
@@ -86,7 +86,7 @@
 {"key":"8c76a45cfc85bc98","hanji":"𨂿","tl":"uaih","headword":"5d802057a98c3335","sources":[{"source":"kautian","id":"13479"}],"accents":[],"tags":["病症"]}
 {"key":"8c76d3188008ce8e","hanji":"套路","tl":"thò-lōo","headword":"aa7e3fa00010fa47","sources":[{"source":"taigitv","id":"1071"}],"accents":[],"tags":["武術"]}
 {"key":"8c78a17dc8864118","hanji":"三層仔","tl":"sam-tsân-á","headword":"81db52e3532caa9a","sources":[{"source":"kautian","id":"17842"}],"accents":["宜蘭偏漳腔","臺中偏漳腔"],"tags":[],"main":true}
-{"key":"8c78abcd43c5f560","hanji":"盛","tl":"sīng","headword":"7780442103c60857","sources":[{"source":"kautian","id":"7638"}],"accents":[],"tags":["狀態"],"main":true}
+{"key":"8c78abcd43c5f560","hanji":"盛","tl":"sīng","headword":"7780442103c60857","sources":[{"source":"kautian","id":"7638"}],"accents":[],"tags":["姓名","狀態"],"main":true}
 {"key":"8c79abab6f835e30","hanji":"墜直","tl":"tuī-ti̍t","headword":"a030b11edd4a907f","sources":[{"source":"stti","id":"101153-2"}],"accents":[],"tags":[]}
 {"key":"8c7bc255658f392f","hanji":"操煩","tl":"tshau-huân","headword":"b4dc9e332fa1e501","sources":[{"source":"kautian","id":"11683"}],"accents":[],"tags":["心理"],"main":true}
 {"key":"8c7c2e1417c5edd0","hanji":"糖尿病","tl":"thn̂g-liō-pīnn","headword":"ba5bdbb6225dc4d3","sources":[{"source":"kautian","id":"11843"}],"accents":[],"tags":["病症"]}

@@ -167,4 +167,4 @@
 {"key":"84f2d2dd95ae5e11","hanji":"痚呴病","tl":"he-ku-pīnn","headword":"34aa1a2d200a74a5","sources":[{"source":"kautian","id":"19169"}],"accents":[],"tags":[]}
 {"key":"84f5f69033a52e1f","hanji":"陸運","tl":"lio̍k-ūn","headword":"9276de990402cb9b","sources":[{"source":"stti","id":"104304-1"}],"accents":[],"tags":[]}
 {"key":"84fcc281e83c513b","hanji":"硩扁","tl":"teh-pínn","headword":"ea6321575738f2b3","sources":[{"source":"kautian","id":"8792"}],"accents":[],"tags":["形狀"],"main":true}
-{"key":"84ff7319e62694fd","hanji":"樂","tl":"ga̍k","headword":"94dcb826d73b6d59","sources":[{"source":"kautian","id":"11110"}],"accents":[],"tags":["娛樂"],"main":true}
+{"key":"84ff7319e62694fd","hanji":"樂","tl":"ga̍k","headword":"94dcb826d73b6d59","sources":[{"source":"kautian","id":"11110"}],"accents":[],"tags":["姓名","娛樂"],"main":true}

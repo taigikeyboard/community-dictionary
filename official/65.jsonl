@@ -12,7 +12,7 @@
 {"key":"651da2504d97dd57","hanji":"實例","tl":"si̍t-lē","headword":"091a82581fa755f9","sources":[{"source":"kautian","id":"25863"}],"accents":[],"tags":[],"main":true}
 {"key":"651fafadaeb64759","hanji":"食祖","tl":"tsia̍h-tsóo","headword":"f6d98d9f5039870b","sources":[{"source":"kautian","id":"5623"}],"accents":[],"tags":["風俗"],"main":true}
 {"key":"652177559bd6ac60","hanji":"蹛的環境","tl":"tuà ê khuân-kíng","headword":"6610a56c497b57cf","sources":[{"source":"stti","id":"103574-1"}],"accents":[],"tags":[]}
-{"key":"652326795750fd10","hanji":"姚","tl":"iâu","headword":"3534fd13c18456dc","sources":[{"source":"kautian","id":"15204"}],"accents":[],"tags":[],"main":true}
+{"key":"652326795750fd10","hanji":"姚","tl":"iâu","headword":"3534fd13c18456dc","sources":[{"source":"kautian","id":"15204"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"6524d82ac840c050","hanji":"年輪","tl":"nî-lûn","headword":"b64d61a88a630a7a","sources":[{"source":"kautian","id":"30035"}],"accents":[],"tags":["植物"],"main":true}
 {"key":"652561180dfdd1b3","hanji":"鱖魚","tl":"kè-hû","headword":"f7dd76dddb7ac7c0","sources":[{"source":"kautian","id":"13327"}],"accents":[],"tags":["食物","魚類"]}
 {"key":"65260351e306b423","hanji":"食偌濟，做偌濟，註好好。","tl":"Tsia̍h guā-tsē, tsò guā-tsē, tsù-hó-hó.","headword":"966cb85c2d79b093","sources":[{"source":"kautian","id":"29749"}],"accents":[],"tags":["俗諺"],"main":true}
@@ -34,7 +34,7 @@
 {"key":"6540807d2c5ac164","hanji":"大鑼","tl":"tuā-lô","headword":"5ec4dc8bda5e0358","sources":[{"source":"stti","id":"102834-1"}],"accents":[],"tags":[]}
 {"key":"6544124f86fc996b","hanji":"鐵鍤","tl":"thih-tshiah","headword":"1b5ae3728061344a","sources":[{"source":"kautian","id":"14546"}],"accents":[],"tags":["用具","農業"],"main":true}
 {"key":"654ac16ccd627837","hanji":"開放港口","tl":"khai-hòng káng-kháu","headword":"2a33a7f211a3208e","sources":[{"source":"stti","id":"101903-1"}],"accents":[],"tags":[]}
-{"key":"654c8eed0c0da93b","hanji":"議會","tl":"gī-huē","headword":"ce84549bfa19e1f7","sources":[{"source":"kautian","id":"13033"},{"source":"stti","id":"102628-1"}],"accents":[],"tags":["政治","國家"],"main":true}
+{"key":"654c8eed0c0da93b","hanji":"議會","tl":"gī-huē","headword":"ce84549bfa19e1f7","sources":[{"source":"kautian","id":"13033"},{"source":"stti","id":"102628-1"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"654d8cc12ede5c16","hanji":"體能","tl":"thé-lîng","headword":"856ab223da490bbf","sources":[{"source":"kautian","id":"23548"},{"source":"stti","id":"102670-1"}],"accents":[],"tags":["才調"],"main":true}
 {"key":"654e21839255b39f","hanji":"歹瓜厚子，歹人厚言語。","tl":"Pháinn kue kāu tsí, pháinn-lâng kāu giân-gí.","headword":"4d1096083169aa17","sources":[{"source":"kautian","id":"26955"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"65523f481bb2b867","hanji":"田螺含水過冬。","tl":"Tshân-lê kâm tsuí kuè tang.","headword":"a466bfbe7f64fcef","sources":[{"source":"kautian","id":"26980"}],"accents":[],"tags":["俗諺"],"main":true}

@@ -39,7 +39,7 @@
 {"key":"1832a86b713b7e84","hanji":"宛然","tl":"uán-liân","headword":"53e11fdf79a62cfb","sources":[{"source":"kautian","id":"3852"}],"accents":[],"tags":["副詞"]}
 {"key":"1835027bfe7746ec","hanji":"碾","tl":"lián","headword":"36df1c129666ae6a","sources":[{"source":"kautian","id":"16774"}],"accents":[],"tags":[],"main":true}
 {"key":"1837788eb83d9b22","hanji":"未","tl":"bēr","headword":"920141440882d8e1","sources":[{"source":"kautian","id":"1653"}],"accents":["三峽偏泉腔","金門偏泉腔","新竹偏泉腔"],"tags":["副詞","助詞"]}
-{"key":"1838122a22c20884","hanji":"周","tl":"tsiu","headword":"79ead05a5ed6dbfb","sources":[{"source":"kautian","id":"14964"}],"accents":[],"tags":[],"main":true}
+{"key":"1838122a22c20884","hanji":"周","tl":"tsiu","headword":"79ead05a5ed6dbfb","sources":[{"source":"kautian","id":"14964"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"18394a4d722d4606","hanji":"反輾轉","tl":"píng-lìn-tńg","headword":"bb0ec958ca63b96a","sources":[{"source":"kautian","id":"1187"}],"accents":[],"tags":["動作"]}
 {"key":"183ddd71648af2d0","hanji":"羞","tl":"tshiu","headword":"5e6dcc2fc4918fe4","sources":[{"source":"kautian","id":"7727"}],"accents":[],"tags":[],"main":true}
 {"key":"18437b40040ff755","hanji":"諾羅病毒","tl":"Lo̍k-lô pīnn-to̍k","headword":"e70711f0dea2a3ec","sources":[{"source":"taigitv","id":"438"}],"accents":[],"tags":["病症","保健"]}

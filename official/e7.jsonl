@@ -9,7 +9,7 @@
 {"key":"e7133d8909b0745d","hanji":"辭職","tl":"sî-tsit","headword":"1731e053bc9f2c5d","sources":[{"source":"kautian","id":"12894"}],"accents":[],"tags":[],"main":true}
 {"key":"e7138a0538fcd82b","hanji":"清數","tl":"tshing-siàu","headword":"975ec90693178615","sources":[{"source":"kautian","id":"7563"}],"accents":[],"tags":["財務"],"main":true}
 {"key":"e713e841bed0ad2f","hanji":"徛壽","tl":"khiā-siū","headword":"ad487c55855a6dae","sources":[{"source":"kautian","id":"7270"}],"accents":[],"tags":["人生","風俗"],"main":true}
-{"key":"e71437b61e244347","hanji":"黎","tl":"lê","headword":"630e1f79a33e6b39","sources":[{"source":"kautian","id":"16884"}],"accents":[],"tags":[],"main":true}
+{"key":"e71437b61e244347","hanji":"黎","tl":"lê","headword":"630e1f79a33e6b39","sources":[{"source":"kautian","id":"16884"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"e7168ce5de80516f","hanji":"麥仔","tl":"be̍h-á","headword":"96aba1caaebb2e8d","sources":[{"source":"kautian","id":"8095"}],"accents":[],"tags":["食物","作物"],"main":true}
 {"key":"e71719d1b3037fe8","hanji":"鋼琴曲","tl":"kǹg-khîm-khik","headword":"5fc7784883a454bc","sources":[{"source":"stti","id":"102486-1"}],"accents":[],"tags":[]}
 {"key":"e7198eb3fe817597","hanji":"逐暝","tl":"ta̍k-mê","headword":"f153e5dc3e5a49db","sources":[{"source":"kautian","id":"19051"}],"accents":[],"tags":[],"main":true}
@@ -88,7 +88,7 @@
 {"key":"e775d571a5662fa6","hanji":"合倚","tl":"ha̍p-uá","headword":"75f728957041e742","sources":[{"source":"kautian","id":"2198"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"e7786261e574efa2","hanji":"醃缸","tl":"iam-kng","headword":"f9cc79848501ddaa","sources":[{"source":"kautian","id":"11495"}],"accents":["宜蘭偏漳腔","臺南混合腔"],"tags":["飲食"]}
 {"key":"e77a503e8264d7dc","hanji":"天狗食月","tl":"thian-káu-tsia̍h-ge̍h","headword":"3fc21fda90319944","sources":[{"source":"kautian","id":"17932"}],"accents":["馬公偏泉腔"],"tags":[]}
-{"key":"e7840d72c9715eb6","hanji":"民間歌謠","tl":"bîn-kan kua-iâu","headword":"c5164af32728587c","sources":[{"source":"stti","id":"103211-1"}],"accents":[],"tags":[]}
+{"key":"e7840d72c9715eb6","hanji":"民間歌謠","tl":"bîn-kan kua-iâu","headword":"c5164af32728587c","sources":[{"source":"stti","id":"103211-1"}],"accents":[],"tags":["歌"]}
 {"key":"e78bd5607437da17","hanji":"紅外線","tl":"âng-guā-suànn","headword":"b5ab061ea46bc148","sources":[{"source":"kautian","id":"26267"}],"accents":[],"tags":["現象"],"main":true}
 {"key":"e78be16d9162c94a","hanji":"薄荷","tl":"po̍k-hô","headword":"3a01620b6352f100","sources":[{"source":"kautian","id":"12323"}],"accents":[],"tags":["醫療","花草"],"main":true}
 {"key":"e78c82dfcc25b983","hanji":"岩石","tl":"gâm-tsio̍h","headword":"4f4fa2188dc62837","sources":[{"source":"kautian","id":"25619"},{"source":"stti","id":"100967-1"}],"accents":[],"tags":["現象"],"main":true}

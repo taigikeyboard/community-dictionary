@@ -42,7 +42,7 @@
 {"key":"4a4fe4f75eb523da","hanji":"人數","tl":"jîn-sòo","headword":"c4ad0768064f8a10","sources":[{"source":"kautian","id":"22900"}],"accents":[],"tags":["數詞"],"main":true}
 {"key":"4a50e19c6b7931a8","hanji":"大使","tl":"tāi-sài","headword":"2c6e4bbfb34c34f3","sources":[{"source":"kautian","id":"339"}],"accents":[],"tags":["服務","外交"],"main":true}
 {"key":"4a5364771f6d84b5","hanji":"麻雀","tl":"bâ-tshiok","headword":"b42627136bf04f81","sources":[{"source":"kautian","id":"8123"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔"],"tags":["娛樂"]}
-{"key":"4a539f83dbb45005","hanji":"政府單位","tl":"tsìng-hú tan-uī","headword":"59c3f6520268bc27","sources":[{"source":"stti","id":"101183-1"}],"accents":[],"tags":[]}
+{"key":"4a539f83dbb45005","hanji":"政府單位","tl":"tsìng-hú tan-uī","headword":"59c3f6520268bc27","sources":[{"source":"stti","id":"101183-1"}],"accents":[],"tags":["機關"]}
 {"key":"4a552d8e4bd9250b","hanji":"洗身軀","tl":"sé-hun-su","headword":"b8ff84fad148a848","sources":[{"source":"kautian","id":"5139"}],"accents":["宜蘭偏漳腔"],"tags":["化妝"]}
 {"key":"4a5694b4cda591aa","hanji":"戽斗","tl":"hòo-táu","headword":"8055393b1c1a58a0","sources":[{"source":"kautian","id":"3893"}],"accents":[],"tags":["外貌","農業"],"main":true}
 {"key":"4a57139f24f30091","hanji":"墓","tl":"bōo","headword":"8565144449bc215e","sources":[{"source":"kautian","id":"10412"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":["人生","風俗"]}

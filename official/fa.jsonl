@@ -31,7 +31,7 @@
 {"key":"fa39f49cc05c5840","hanji":"截","tl":"tsue̍h","headword":"a7a3284b5df7373b","sources":[{"source":"kautian","id":"16507"}],"accents":["臺北偏泉腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":[]}
 {"key":"fa3adcebfc6478a3","hanji":"國賠","tl":"kok-puê","headword":"973b0fcfafe47bbc","sources":[{"source":"kautian","id":"25214"}],"accents":[],"tags":["政治"],"main":true}
 {"key":"fa3b369423fd5631","hanji":"孤獨","tl":"koo-to̍k","headword":"c6a1ec0682eb284d","sources":[{"source":"kautian","id":"3866"}],"accents":[],"tags":[],"main":true}
-{"key":"fa3b45d640d9d4b0","hanji":"國安會","tl":"Kok-an-huē","headword":"6c128f710c9cc304","sources":[{"source":"kautian","id":"26393"}],"accents":[],"tags":["團體"],"main":true}
+{"key":"fa3b45d640d9d4b0","hanji":"國安會","tl":"Kok-an-huē","headword":"6c128f710c9cc304","sources":[{"source":"kautian","id":"26393"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"fa478d4ddcdd68cc","hanji":"航權","tl":"hâng-kuân","headword":"fe1fc659bf00eec3","sources":[{"source":"kautian","id":"26359"}],"accents":[],"tags":["運輸"]}
 {"key":"fa4a09436b5821dd","hanji":"階段","tl":"kai-tuānn","headword":"145bed103b889fdf","sources":[{"source":"kautian","id":"9248"}],"accents":[],"tags":[],"main":true}
 {"key":"fa4b2df2a0a34947","hanji":"手工","tl":"tshiú-kang","headword":"46cb6c6d1eebed93","sources":[{"source":"kautian","id":"827"}],"accents":[],"tags":["才調","程度"],"main":true}
@@ -120,7 +120,7 @@
 {"key":"fada7d3d2cc78aca","hanji":"解釋","tl":"kái-sik","headword":"f3129e2dd587eb7c","sources":[{"source":"kautian","id":"10048"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"fadce2af3fa1fbf0","hanji":"幹","tl":"kàn","headword":"78c4c0889c6aca74","sources":[{"source":"kautian","id":"9420"}],"accents":[],"tags":[],"main":true}
 {"key":"fadd7c680ef557fc","hanji":"加菜金","tl":"ka-tshài-kim","headword":"55c41012f2120b74","sources":[{"source":"kautian","id":"30077"}],"accents":[],"tags":["財產"],"main":true}
-{"key":"fade67b94a8e0efc","hanji":"虞","tl":"Gû","headword":"e31e40333e4b28d1","sources":[{"source":"kautian","id":"22020"}],"accents":[],"tags":[],"main":true}
+{"key":"fade67b94a8e0efc","hanji":"虞","tl":"Gû","headword":"e31e40333e4b28d1","sources":[{"source":"kautian","id":"22020"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"fadebfd298792ad8","hanji":"陳","tl":"tîn","headword":"d30891c80b5e525b","sources":[{"source":"kautian","id":"15907"}],"accents":[],"tags":[],"main":true}
 {"key":"fadf36221be59634","hanji":"歇","tl":"hioh","headword":"fc45c1c930ff3fa4","sources":[{"source":"kautian","id":"9633"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔"],"tags":["動作"],"main":true}
 {"key":"fadf808a5ea6918a","hanji":"隔金","tl":"keh-kim","headword":"aed3a02d503d52b3","sources":[{"source":"kungge","id":"P5003"}],"accents":[],"tags":[]}

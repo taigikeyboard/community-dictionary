@@ -2,7 +2,7 @@
 {"key":"d602f276f7030802","hanji":"私奇","tl":"sai-khia","headword":"4c14f5efdd3a7953","sources":[{"source":"kautian","id":"3364"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["財產","狀態"],"main":true}
 {"key":"d6058596894c3a60","hanji":"空氣柱","tl":"khong-khì-thiāu","headword":"07a1f852d0e0aaae","sources":[{"source":"stti","id":"101067-1"}],"accents":[],"tags":[]}
 {"key":"d60703f9aa156c74","hanji":"椰子","tl":"iâ-tsí","headword":"2d447c62b3d376ba","sources":[{"source":"kautian","id":"9575"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["食物","作物"],"main":true}
-{"key":"d60b19eb5784ccfe","hanji":"環保局","tl":"Khuân-pó-kio̍k","headword":"5704620f099a56ad","sources":[{"source":"stti","id":"102513-1"}],"accents":[],"tags":[]}
+{"key":"d60b19eb5784ccfe","hanji":"環保局","tl":"Khuân-pó-kio̍k","headword":"5704620f099a56ad","sources":[{"source":"stti","id":"102513-1"}],"accents":[],"tags":["機關"]}
 {"key":"d60b2fa2a3530b64","hanji":"沐沐泅","tl":"bo̍k-bo̍k-siû","headword":"1dc074bbb51c1200","sources":[{"source":"kautian","id":"3300"}],"accents":[],"tags":["肢體"],"main":true}
 {"key":"d60ba24ffb54eeaf","hanji":"潛能","tl":"tsiâm-lîng","headword":"0064985870ef5ac2","sources":[{"source":"kautian","id":"24927"}],"accents":[],"tags":["才調"],"main":true}
 {"key":"d60c5a9c84aa1779","hanji":"招會仔","tl":"tsio-huē-á","headword":"e5498dc02665e63b","sources":[{"source":"kautian","id":"4120"}],"accents":[],"tags":["財務"],"main":true}
@@ -145,7 +145,7 @@
 {"key":"d6e333654219ce07","hanji":"梳妝台","tl":"se-tsng-tâi","headword":"cbd404a4547852ca","sources":[{"source":"taigitv","id":"1493"}],"accents":[],"tags":["化妝"]}
 {"key":"d6e4c732b2ba3bd3","hanji":"女性","tl":"lí-sìng","headword":"8d2faf0cbd33ed36","sources":[{"source":"kautian","id":"22152"}],"accents":[],"tags":["婚姻"]}
 {"key":"d6eac77749210672","hanji":"助手","tl":"tsōo-tshiú","headword":"966a83780e8ffb5d","sources":[{"source":"kautian","id":"25078"}],"accents":[],"tags":["身世"],"main":true}
-{"key":"d6eddc7fad52de3f","hanji":"九","tl":"káu","headword":"b6c6b9c9127100b6","sources":[{"source":"kautian","id":"41"}],"accents":[],"tags":["程度","數詞"],"main":true}
+{"key":"d6eddc7fad52de3f","hanji":"九","tl":"káu","headword":"b6c6b9c9127100b6","sources":[{"source":"kautian","id":"41"}],"accents":[],"tags":["姓名","程度","數詞"],"main":true}
 {"key":"d6f542d3b1eeffa6","hanji":"一隻牛剝雙領皮。","tl":"Tsi̍t tsiah gû pak siang niá phuê.","headword":"a9a66ae60ab0c335","sources":[{"source":"kautian","id":"26869"}],"accents":[],"tags":["俗諺"],"main":true}
 {"key":"d6f5ff0f087593a7","hanji":"塗石流","tl":"thôo-tsio̍h-lâu","headword":"8a785a284f190ad9","sources":[{"source":"kautian","id":"14366"}],"accents":[],"tags":[],"main":true}
 {"key":"d6f843ada3dfb36c","hanji":"惡化","tl":"ok-huà","headword":"8953823f4c412f04","sources":[{"source":"kautian","id":"22640"}],"accents":[],"tags":["病症"],"main":true}

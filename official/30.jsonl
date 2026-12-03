@@ -53,7 +53,7 @@
 {"key":"305d4bb860088fce","hanji":"歹空","tl":"pháinn-khang","headword":"9e5fc55863180744","sources":[{"source":"kautian","id":"975"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"3060004c9744c307","hanji":"墟","tl":"hi","headword":"901afdcdcbcdfef2","sources":[{"source":"kautian","id":"10982"}],"accents":[],"tags":["商業"],"main":true}
 {"key":"3061e161c3e7cd17","hanji":"跤尖手幼","tl":"kha-tsiam-tshiú-iù","headword":"c6486409a8d418d2","sources":[{"source":"kautian","id":"10074"}],"accents":[],"tags":["外貌"],"main":true}
-{"key":"3062276954b3c064","hanji":"馬","tl":"bé","headword":"7df94d176081446e","sources":[{"source":"kautian","id":"6798"}],"accents":[],"tags":["獸","稱呼"],"main":true}
+{"key":"3062276954b3c064","hanji":"馬","tl":"bé","headword":"7df94d176081446e","sources":[{"source":"kautian","id":"6798"}],"accents":[],"tags":["獸","稱呼","姓名"],"main":true}
 {"key":"306400d34373faed","hanji":"欲無","tl":"bueh-bô","headword":"15030f1e1d4c5c94","sources":[{"source":"kautian","id":"29831"}],"accents":[],"tags":["副詞"]}
 {"key":"3064d7ad45007d38","hanji":"面相","tl":"bīn-siòng","headword":"b95612f07b73129d","sources":[{"source":"kautian","id":"29959"}],"accents":[],"tags":["人體"],"main":true}
 {"key":"3068dee73001774b","hanji":"放任","tl":"hòng-līm","headword":"aa8c01e52eb05ac7","sources":[{"source":"kautian","id":"26186"}],"accents":[],"tags":["個性","態度"]}

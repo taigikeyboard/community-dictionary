@@ -8,7 +8,7 @@
 {"key":"290618c461410d15","hanji":"蛋","tl":"tàn","headword":"f2e257f35e4f528c","sources":[{"source":"kautian","id":"15873"}],"accents":[],"tags":[],"main":true}
 {"key":"290635a8d488bcd9","hanji":"神主牌","tl":"sîn-tsú-pâi","headword":"213c81f7aadcc42a","sources":[{"source":"kautian","id":"18815"},{"source":"stti","id":"104390-1"}],"accents":[],"tags":[],"main":true}
 {"key":"2907921e36da8a06","hanji":"重型","tl":"tāng-hîng","headword":"86c3693029955037","sources":[{"source":"kautian","id":"26285"}],"accents":[],"tags":["程度"],"main":true}
-{"key":"2908c435cbd798df","hanji":"仇","tl":"siû","headword":"63a36130be079d20","sources":[{"source":"kautian","id":"571"}],"accents":[],"tags":["做人"],"main":true}
+{"key":"2908c435cbd798df","hanji":"仇","tl":"siû","headword":"63a36130be079d20","sources":[{"source":"kautian","id":"571"}],"accents":[],"tags":["姓名","做人"],"main":true}
 {"key":"2908d0a51e36204b","hanji":"端的","tl":"tuann-tiah","headword":"10c637de30350695","sources":[{"source":"kautian","id":"27283"}],"accents":[],"tags":["程度"]}
 {"key":"290903dbde39447b","hanji":"袂用得","tl":"buē-īng-lit","headword":"3f0f7a8d9f1521cc","sources":[{"source":"kautian","id":"6636"}],"accents":[],"tags":["副詞"]}
 {"key":"290981b52d8e6dc5","hanji":"竹蓆","tl":"tik-tshio̍h","headword":"9339200760abf09d","sources":[{"source":"kautian","id":"2779"}],"accents":[],"tags":["用具"],"main":true}
@@ -17,13 +17,13 @@
 {"key":"290ca048c8c13eee","hanji":"螕","tl":"pi","headword":"5ed3b33c88c6d956","sources":[{"source":"kautian","id":"16978"}],"accents":[],"tags":[],"main":true}
 {"key":"290eb1f55d828d8f","hanji":"分錢的","tl":"pun-tsînn--ê","headword":"921aec9e7bfc5349","sources":[{"source":"kautian","id":"17892"}],"accents":[],"tags":[],"main":true}
 {"key":"291000bba5e96a63","hanji":"偕","tl":"kai","headword":"af2b59014dba9481","sources":[{"source":"kautian","id":"15656"}],"accents":[],"tags":[],"main":true}
-{"key":"29108ac88d3ba3d4","hanji":"國","tl":"kok","headword":"8c6b596ce82e4ee9","sources":[{"source":"kautian","id":"7071"}],"accents":[],"tags":[],"main":true}
+{"key":"29108ac88d3ba3d4","hanji":"國","tl":"kok","headword":"8c6b596ce82e4ee9","sources":[{"source":"kautian","id":"7071"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"2910f0a0fc008ed0","hanji":"溢奶","tl":"ik-ni","headword":"b85eaa5e803d1643","sources":[{"source":"kautian","id":"9650"}],"accents":[],"tags":["動作"]}
 {"key":"29148571e3f36bbb","hanji":"病院","tl":"pēnn-ìnn","headword":"13277e3f07ccbcc7","sources":[{"source":"kautian","id":"6357"}],"accents":["臺中偏漳腔"],"tags":["醫療","建築"]}
 {"key":"2916560e8f2f0fa2","hanji":"撒潑","tl":"sāi-phuat","headword":"6a2302df0576d7f7","sources":[{"source":"kautian","id":"29813"}],"accents":[],"tags":[],"main":true}
 {"key":"291a17877723aebd","hanji":"溼","tl":"sip","headword":"fedc43e00564ad8e","sources":[{"source":"kautian","id":"12203"}],"accents":[],"tags":[],"main":true}
 {"key":"291c49c37b2ddf08","hanji":"柴刻的糕仔印","tl":"tshâ khik ê ko-á-ìn","headword":"2f6389e14f3b4677","sources":[{"source":"kungge","id":"O1125"}],"accents":[],"tags":[]}
-{"key":"291e6bd3b4aca534","hanji":"貝","tl":"puè","headword":"5d207c5390f0238c","sources":[{"source":"kautian","id":"14921"}],"accents":[],"tags":[],"main":true}
+{"key":"291e6bd3b4aca534","hanji":"貝","tl":"puè","headword":"5d207c5390f0238c","sources":[{"source":"kautian","id":"14921"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"291e8c93e40d9816","hanji":"集合","tl":"tsi̍p-ha̍p","headword":"3ce076bf23b9c7d0","sources":[{"source":"kautian","id":"9235"}],"accents":[],"tags":[],"main":true}
 {"key":"292b30e5314f306b","hanji":"承攬","tl":"sîng-lám","headword":"61916eefa56f4276","sources":[{"source":"kautian","id":"24056"}],"accents":[],"tags":[],"main":true}
 {"key":"292b6960d940ca6c","hanji":"咖哩","tl":"ka-lí","headword":"4e42fd65b3778090","sources":[{"source":"kautian","id":"3722"},{"source":"taigitv","id":"719"}],"accents":[],"tags":["食物","料理"],"main":true}

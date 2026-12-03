@@ -66,11 +66,11 @@
 {"key":"206f92dbcbfea605","hanji":"聖嬰現象","tl":"Sìng-ing Hiān-siōng","headword":"36570ddc44c60976","sources":[{"source":"taigitv","id":"134"}],"accents":[],"tags":["天氣","科學"]}
 {"key":"206ff46586e777f2","hanji":"錘","tl":"thuî","headword":"5598cffd383abcc1","sources":[{"source":"kautian","id":"12414"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"2070fd1d9358df6d","hanji":"貪心","tl":"tham-sim","headword":"63bc5a4b6e09d46a","sources":[{"source":"kautian","id":"7910"}],"accents":[],"tags":["個性","道德"],"main":true}
-{"key":"20721944f47fec13","hanji":"國科會","tl":"Kok-kho-huē","headword":"437d0487c7cf07fc","sources":[{"source":"kautian","id":"24843"}],"accents":[],"tags":["團體"],"main":true}
+{"key":"20721944f47fec13","hanji":"國科會","tl":"Kok-kho-huē","headword":"437d0487c7cf07fc","sources":[{"source":"kautian","id":"24843"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"207640158ffbee9c","hanji":"國民教育","tl":"kok-bîn kàu-io̍k","headword":"63ed72395f0f5afd","sources":[{"source":"stti","id":"101563-1"}],"accents":[],"tags":[]}
 {"key":"207940ec66d85d18","hanji":"蹄","tl":"terê","headword":"d9af0695f11610ff","sources":[{"source":"kautian","id":"11909"}],"accents":["三峽偏泉腔"],"tags":["動物"]}
 {"key":"207a14f611a32513","hanji":"笊籬","tl":"tsuá-lî","headword":"276fffb5f1b873fe","sources":[{"source":"kautian","id":"18823"}],"accents":["金門偏泉腔"],"tags":[]}
-{"key":"207a516e22fc6660","hanji":"巫","tl":"Bû","headword":"0ab3eb3c17f63b85","sources":[{"source":"kautian","id":"21866"}],"accents":[],"tags":[],"main":true}
+{"key":"207a516e22fc6660","hanji":"巫","tl":"Bû","headword":"0ab3eb3c17f63b85","sources":[{"source":"kautian","id":"21866"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"20816d2aa357e449","hanji":"文學體裁","tl":"bûn-ha̍k thé-tshâi","headword":"2cee23a34d7b23f6","sources":[{"source":"stti","id":"103033-1"}],"accents":[],"tags":[]}
 {"key":"2082022919763a8c","hanji":"老神在在","tl":"lāu-sîn-tsāi-tsāi","headword":"74977266cc1aac93","sources":[{"source":"kautian","id":"2707"}],"accents":[],"tags":["態度"],"main":true}
 {"key":"2085e2789b4e678c","hanji":"撰","tl":"tsuān","headword":"41a67725502e1c04","sources":[{"source":"kautian","id":"16722"}],"accents":[],"tags":[],"main":true}
@@ -97,7 +97,7 @@
 {"key":"20b0076bd00b8f43","hanji":"遇","tl":"bū","headword":"09ccde4fdd44dcfb","sources":[{"source":"kautian","id":"10144"}],"accents":["新竹偏泉腔"],"tags":["動作"],"variant":"俗唸作"}
 {"key":"20b024ff3d1d9388","hanji":"頂目睫毛","tl":"tíng ba̍k-tsiah-mn̂g","headword":"28b2473159b893e0","sources":[{"source":"taigitv","id":"1423"}],"accents":[],"tags":["化妝"]}
 {"key":"20b077d3afc33958","hanji":"頂面","tl":"tíng-bīn","headword":"6e2f49e5f5ef7f21","sources":[{"source":"kautian","id":"8046"}],"accents":[],"tags":["身世","方位"],"main":true}
-{"key":"20b1d18ebf4bc982","hanji":"聞","tl":"bûn","headword":"58798894bcb2cffc","sources":[{"source":"kautian","id":"16594"}],"accents":[],"tags":[],"main":true}
+{"key":"20b1d18ebf4bc982","hanji":"聞","tl":"bûn","headword":"58798894bcb2cffc","sources":[{"source":"kautian","id":"16594"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"20b2247a696dc923","hanji":"少年家","tl":"siàu-liân-ke","headword":"52d93ab2f6318e2d","sources":[{"source":"kautian","id":"903"}],"accents":[],"tags":[],"main":true}
 {"key":"20b39b002c03b288","hanji":"協調性","tl":"hia̍p-tiau-sìng","headword":"1fdeae8fa75021fc","sources":[{"source":"stti","id":"100931-1"}],"accents":[],"tags":[]}
 {"key":"20b3b498f3f63100","hanji":"出嫁","tl":"tshut-kè","headword":"f3bebaaaaa481967","sources":[{"source":"kautian","id":"1564"}],"accents":[],"tags":["婚姻","風俗"],"main":true}
@@ -141,7 +141,7 @@
 {"key":"20f0cbb5dddac8d6","hanji":"山可移，性不可改。","tl":"San khó î, sìng put-khó kái.","headword":"45e2e72a0b8e7be0","sources":[{"source":"kautian","id":"27666"}],"accents":[],"tags":[],"main":true}
 {"key":"20f19321c600f110","hanji":"àu-tsuh","tl":"àu-tsuh","headword":"ac0842753067a6f4","sources":[{"source":"kautian","id":"20373"},{"source":"stti","id":"103118-1"}],"accents":[],"tags":["外來語"],"main":true}
 {"key":"20f5ec607f58c782","hanji":"袂按算","tl":"bē àn-sǹg","headword":"6a4763e92277d91b","sources":[{"source":"kautian","id":"6648"}],"accents":[],"tags":["狀態"],"main":true}
-{"key":"20f6654308c9c38d","hanji":"費","tl":"huì","headword":"7eda0c91ad763f8f","sources":[{"source":"kautian","id":"9040"}],"accents":[],"tags":[],"main":true}
+{"key":"20f6654308c9c38d","hanji":"費","tl":"huì","headword":"7eda0c91ad763f8f","sources":[{"source":"kautian","id":"9040"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"20f6be1f25b5834b","hanji":"質譜快檢技術","tl":"tsit-phóo khuài-kiám ki-su̍t","headword":"a099ed6bfa11a184","sources":[{"source":"taigitv","id":"118"}],"accents":[],"tags":["農業","科學"]}
 {"key":"20f95b9dfdc56222","hanji":"貿工","tl":"ba̍uh-kang","headword":"cf1e71e77aa200f9","sources":[{"source":"kautian","id":"9048"}],"accents":[],"tags":[]}
 {"key":"20fa6336f7c8c62c","hanji":"諍","tl":"tsènn","headword":"ae7cf0648bc7d41c","sources":[{"source":"kautian","id":"11382"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":[],"main":true}

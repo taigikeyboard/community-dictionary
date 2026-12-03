@@ -41,7 +41,7 @@
 {"key":"0840bccd0ae85415","hanji":"磐","tl":"puânn","headword":"b14655152a26c1c8","sources":[{"source":"kautian","id":"17641"}],"accents":[],"tags":[],"main":true}
 {"key":"0841f7128495303d","hanji":"滿漢全席","tl":"buán-hàn-tsuân-si̍k","headword":"6e4378a2a5f7bd4f","sources":[{"source":"kautian","id":"25318"}],"accents":[],"tags":["食物"],"main":true}
 {"key":"0843291a820c75df","hanji":"領先","tl":"líng-sian","headword":"1dedec85c863ce52","sources":[{"source":"kautian","id":"22500"}],"accents":[],"tags":["程度"],"main":true}
-{"key":"0843bae1602540f6","hanji":"張","tl":"tiunn","headword":"81f52a6d4648f37d","sources":[{"source":"kautian","id":"7179"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["家庭","數詞"],"main":true}
+{"key":"0843bae1602540f6","hanji":"張","tl":"tiunn","headword":"81f52a6d4648f37d","sources":[{"source":"kautian","id":"7179"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["家庭","姓名","數詞"],"main":true}
 {"key":"0843d458c0d53c25","hanji":"密室","tl":"bi̍t-sik","headword":"60cea38355fc7a4e","sources":[{"source":"kautian","id":"24564"}],"accents":[],"tags":["建築"],"main":true}
 {"key":"08442e6d8dd78cc9","hanji":"批判","tl":"phue-phuànn","headword":"5be45caa86848b03","sources":[{"source":"kautian","id":"23460"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"0844846c400809b0","hanji":"oo-lián","tl":"oo-lián","headword":"7f0a97f3528ddb9b","sources":[{"source":"kautian","id":"20474"}],"accents":[],"tags":["外來語"],"main":true}
@@ -82,7 +82,7 @@
 {"key":"087c78bfa29794fa","hanji":"才閣","tl":"tsiah-koh","headword":"d4f852092631b288","sources":[{"source":"kautian","id":"27377"}],"accents":[],"tags":["副詞"],"main":true}
 {"key":"087ca338364550d5","hanji":"做人","tl":"tsò-lâng","headword":"307ed6b17329291e","sources":[{"source":"kautian","id":"6922"}],"accents":[],"tags":[],"main":true}
 {"key":"087e641645ffb0b8","hanji":"幼聲","tl":"iù-siann","headword":"b3cf8e8dee5fb6e7","sources":[{"source":"kautian","id":"1823"}],"accents":[],"tags":["態度","聲音"],"main":true}
-{"key":"0882f07dcfb216b1","hanji":"歌仔冊","tl":"kua-á-tsheh","headword":"cf8bdc984c220d99","sources":[{"source":"kautian","id":"14437"}],"accents":[],"tags":[],"main":true}
+{"key":"0882f07dcfb216b1","hanji":"歌仔冊","tl":"kua-á-tsheh","headword":"cf8bdc984c220d99","sources":[{"source":"kautian","id":"14437"}],"accents":[],"tags":["歌"],"main":true}
 {"key":"088482631b0f5aa0","hanji":"搬遷","tl":"puan-tshian","headword":"bed16f08c0c56717","sources":[{"source":"kautian","id":"29629"}],"accents":[],"tags":["稅厝","動作"],"main":true}
 {"key":"0884de18d2841d1c","hanji":"連署","tl":"liân-sú","headword":"bfe99d92b0180d23","sources":[{"source":"kautian","id":"23507"}],"accents":[],"tags":["勞動"],"main":true}
 {"key":"0887d3be8ee93a55","hanji":"藍牙耳機","tl":"nâ-gê hī-ki","headword":"70739a7dde4c8271","sources":[{"source":"taigitv","id":"1936"}],"accents":[],"tags":["電腦"]}
@@ -100,7 +100,7 @@
 {"key":"089ccfe6ccc4a919","hanji":"標語","tl":"phiau-gí","headword":"8ca4702fcd95e8c6","sources":[{"source":"kautian","id":"28808"}],"accents":[],"tags":["語言"]}
 {"key":"089d9782beeab7d5","hanji":"楹仔","tl":"ênn-á","headword":"0870e55a149a4673","sources":[{"source":"kautian","id":"9645"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔"],"tags":["建築"],"main":true}
 {"key":"089de991c421aeae","hanji":"拆火灶","tl":"thiah-hué-tsàu","headword":"a603f35a4607fe14","sources":[{"source":"kautian","id":"20313"}],"accents":[],"tags":[],"main":true}
-{"key":"089fa609deeb8417","hanji":"程","tl":"thiânn","headword":"3fea690051af336d","sources":[{"source":"kautian","id":"16105"}],"accents":[],"tags":[],"main":true}
+{"key":"089fa609deeb8417","hanji":"程","tl":"thiânn","headword":"3fea690051af336d","sources":[{"source":"kautian","id":"16105"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"08a0501a3768928c","hanji":"漁樵耕讀刻花橫梁","tl":"gû-tsiâu king-tho̍k khik-hue huâinn-niû","headword":"5bd5f5be071267f3","sources":[{"source":"kungge","id":"O1178"}],"accents":[],"tags":[]}
 {"key":"08a218ee1a1eda6d","hanji":"鼻蹤獵狗","tl":"phīnn-tsong la̍h-káu","headword":"bd381545ae85af0f","sources":[{"source":"taigitv","id":"1959"}],"accents":[],"tags":["寵物"]}
 {"key":"08a2869ae6299a83","hanji":"質地","tl":"tsit-tuē","headword":"41bcb4485e0fe070","sources":[{"source":"kautian","id":"24638"}],"accents":[],"tags":["衫仔褲"]}

@@ -4,7 +4,7 @@
 {"key":"b70312c07a46ea39","hanji":"魚鱗𤺅仔","tl":"hû-lân-tshè-á","headword":"6b6bc4abee35b2fb","sources":[{"source":"kautian","id":"8148"}],"accents":["臺北偏泉腔"],"tags":["病症"]}
 {"key":"b7032b258c909da4","hanji":"變換","tl":"piàn-uānn","headword":"8465d92b3410ce92","sources":[{"source":"kautian","id":"24662"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"b70864459e3e093c","hanji":"樹林口","tl":"Tshiū-nâ-kháu","headword":"07e744ed86f8aa7f","sources":[{"source":"kautian","id":"21772"}],"accents":[],"tags":["地號名"],"main":true}
-{"key":"b7098861304830f0","hanji":"關","tl":"kuan","headword":"f66478662ce6da28","sources":[{"source":"kautian","id":"12901"}],"accents":[],"tags":["風俗","程度"],"main":true}
+{"key":"b7098861304830f0","hanji":"關","tl":"kuan","headword":"f66478662ce6da28","sources":[{"source":"kautian","id":"12901"}],"accents":[],"tags":["姓名","風俗","程度"],"main":true}
 {"key":"b709913c39ff7598","hanji":"配頭","tl":"phuè-thâu","headword":"f54f6e4f08c4c19a","sources":[{"source":"kautian","id":"6884"}],"accents":[],"tags":["食物"],"main":true}
 {"key":"b70c0e164ad54907","hanji":"落尾手","tl":"lo̍h-bué-tshiú","headword":"859e081d3d821555","sources":[{"source":"kautian","id":"9904"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"b71082a7dddfc932","hanji":"解決","tl":"kái-kuat","headword":"641d065befbd2f04","sources":[{"source":"kautian","id":"10011"}],"accents":[],"tags":["動作"],"main":true}
@@ -74,7 +74,7 @@
 {"key":"b76e619d7044b22f","hanji":"會員","tl":"huē-guân","headword":"92e88ad9ac7a7bca","sources":[{"source":"kautian","id":"22399"}],"accents":[],"tags":[]}
 {"key":"b76e7df975b574f1","hanji":"三角褲","tl":"sann-kak-khòo","headword":"a51931da366c7ba1","sources":[{"source":"kautian","id":"335"}],"accents":[],"tags":["衫仔褲"],"main":true}
 {"key":"b77174d717c3cbbd","hanji":"前金","tl":"tsiân-kim","headword":"e10b78df2ebe9069","sources":[{"source":"kautian","id":"4722"}],"accents":[],"tags":["車站","地號名","財產"],"main":true}
-{"key":"b774c5823bcc9b86","hanji":"刪節號","tl":"san-tsiat-hō","headword":"473a7ccaede2acb0","sources":[{"source":"stti","id":"100813-1"}],"accents":[],"tags":[]}
+{"key":"b774c5823bcc9b86","hanji":"刪節號","tl":"san-tsiat-hō","headword":"473a7ccaede2acb0","sources":[{"source":"stti","id":"100813-1"}],"accents":[],"tags":["標點"]}
 {"key":"b774db75a66126f6","hanji":"枷","tl":"ka","headword":"f7a759398318dd32","sources":[{"source":"kautian","id":"15274"}],"accents":[],"tags":[],"main":true}
 {"key":"b7762961475383a0","hanji":"雙方","tl":"siang-hong","headword":"a72d801e647be02b","sources":[{"source":"kautian","id":"12663"}],"accents":[],"tags":[],"main":true}
 {"key":"b7780448f3e12af4","hanji":"大餅","tl":"tuā-piánn","headword":"77f2ae49276db82d","sources":[{"source":"kautian","id":"506"}],"accents":[],"tags":["婚姻","風俗"],"main":true}

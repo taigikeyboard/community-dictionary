@@ -52,11 +52,11 @@
 {"key":"234eeb18d45c988d","hanji":"目睫毛膠","tl":"ba̍k-tsiah-mn̂g-ka","headword":"1c3cc3705df8b1bf","sources":[{"source":"taigitv","id":"1429"}],"accents":[],"tags":["化妝"]}
 {"key":"2352d7534db36606","hanji":"仝音詞","tl":"kāng-im-sû","headword":"60c627ba769a5d14","sources":[{"source":"stti","id":"100656-2"}],"accents":[],"tags":[]}
 {"key":"2353a1b378758782","hanji":"作田","tl":"tsoh-tshân","headword":"ab87063f29a8cc19","sources":[{"source":"kautian","id":"2891"}],"accents":[],"tags":["農業"],"main":true}
-{"key":"235416db1af24eba","hanji":"顏智","tl":"Gân-tì","headword":"2bf6b3914969e7ca","sources":[{"source":"taigitv","id":"511"}],"accents":[],"tags":["身份"]}
+{"key":"235416db1af24eba","hanji":"顏智","tl":"Gân-tì","headword":"2bf6b3914969e7ca","sources":[{"source":"taigitv","id":"511"}],"accents":[],"tags":["姓名"]}
 {"key":"2354fa4591b52ceb","hanji":"悽慘落魄","tl":"tshi-tshám-lo̍k-phik","headword":"2a8b823c1412a507","sources":[{"source":"kautian","id":"7272"}],"accents":[],"tags":[],"main":true}
 {"key":"2356459d262ef983","hanji":"斬截","tl":"tsám-tsue̍h","headword":"8bee7b61f745b641","sources":[{"source":"kautian","id":"29239"}],"accents":[],"tags":[]}
 {"key":"235672a1ae9e3dd9","hanji":"搬","tl":"puann","headword":"9c772563a2fa058c","sources":[{"source":"kautian","id":"9490"}],"accents":[],"tags":[],"main":true}
-{"key":"2357505c3042162b","hanji":"龐","tl":"pâng","headword":"b3d91353cfaf3138","sources":[{"source":"kautian","id":"17380"}],"accents":[],"tags":[],"main":true}
+{"key":"2357505c3042162b","hanji":"龐","tl":"pâng","headword":"b3d91353cfaf3138","sources":[{"source":"kautian","id":"17380"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"2358a91ac36640ad","hanji":"湠卵","tl":"thuànn-nn̄g","headword":"068c887e4761414e","sources":[{"source":"stti","id":"101648-3"}],"accents":[],"tags":[]}
 {"key":"2358ab4299a69299","hanji":"火鍋","tl":"hé-ko","headword":"7320cb61fe63df4d","sources":[{"source":"kautian","id":"1288"}],"accents":[],"tags":["碗箸"]}
 {"key":"2359ec6487cc623a","hanji":"奸計","tl":"kan-kè","headword":"858177de4640f966","sources":[{"source":"kautian","id":"18208"}],"accents":[],"tags":["心境"],"main":true}

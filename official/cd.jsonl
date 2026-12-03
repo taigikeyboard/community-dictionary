@@ -84,10 +84,10 @@
 {"key":"cd7a05b7324a3b8b","hanji":"貴參參","tl":"kuì-som-som","headword":"363136be4fc9c639","sources":[{"source":"kautian","id":"9080"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"cd7cae628ef0cf15","hanji":"香火","tl":"hiunn-hué","headword":"fead10c154676f58","sources":[{"source":"kautian","id":"5580"}],"accents":["宜蘭偏漳腔","高雄混合腔"],"tags":["風俗"],"main":true}
 {"key":"cd7dc920feb3d45c","hanji":"新臺票","tl":"Sin-tâi-phiò","headword":"9ee4c0853cbeb34c","sources":[{"source":"kautian","id":"28578"}],"accents":[],"tags":[],"main":true}
-{"key":"cd7f1c7c674f3274","hanji":"夏","tl":"hē","headword":"624cc2384b727a46","sources":[{"source":"kautian","id":"15441"}],"accents":[],"tags":[],"main":true}
+{"key":"cd7f1c7c674f3274","hanji":"夏","tl":"hē","headword":"624cc2384b727a46","sources":[{"source":"kautian","id":"15441"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"cd800e9a91232fca","hanji":"犅","tl":"káng","headword":"df01a9c20baff820","sources":[{"source":"kautian","id":"8569"}],"accents":[],"tags":["動物"],"main":true}
 {"key":"cd84b370eb772967","hanji":"佮","tl":"kah","headword":"64d2f05f3c635bf4","sources":[{"source":"kautian","id":"3524"}],"accents":[],"tags":["連詞"],"main":true}
-{"key":"cd884a6cdc9a8b02","hanji":"樊","tl":"Hân","headword":"eb453e446e3cf58c","sources":[{"source":"kautian","id":"22041"}],"accents":[],"tags":[]}
+{"key":"cd884a6cdc9a8b02","hanji":"樊","tl":"Hân","headword":"eb453e446e3cf58c","sources":[{"source":"kautian","id":"22041"}],"accents":[],"tags":["姓名"]}
 {"key":"cd88c06cf213f718","hanji":"參政權","tl":"tsham-tsìng-khuân","headword":"7c6b19c3dd3084e3","sources":[{"source":"stti","id":"101554-1"}],"accents":[],"tags":[]}
 {"key":"cd88f984440a54a2","hanji":"審議","tl":"sím-gī","headword":"8ff14881791d71d2","sources":[{"source":"kautian","id":"25884"}],"accents":[],"tags":["法律"],"main":true}
 {"key":"cd8918d757de9052","hanji":"中國割包","tl":"Tiong-kok kuah-pau","headword":"43ef4095a1c600fb","sources":[{"source":"taigitv","id":"982"}],"accents":[],"tags":["食食"]}

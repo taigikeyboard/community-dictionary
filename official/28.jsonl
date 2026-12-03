@@ -105,7 +105,7 @@
 {"key":"289e9221bd460816","hanji":"細粒子","tl":"sè-lia̍p-tsí","headword":"87daa0d97db71f54","sources":[{"source":"kautian","id":"7760"}],"accents":[],"tags":["外貌"],"main":true}
 {"key":"289efb5a230327a3","hanji":"釣","tl":"tiàu","headword":"53208fc74d05dc26","sources":[{"source":"kautian","id":"15902"}],"accents":[],"tags":[],"main":true}
 {"key":"289f79d7a30103b8","hanji":"科技","tl":"kho-ki","headword":"a5b33a6e33817044","sources":[{"source":"kautian","id":"22229"},{"source":"stti","id":"101236-1"}],"accents":[],"tags":["工業"],"main":true}
-{"key":"289fa2a9a960c9a7","hanji":"縣府","tl":"kuān-hú","headword":"3fd27730829e62a9","sources":[{"source":"kautian","id":"22603"}],"accents":[],"tags":["政治","團體","國家"],"main":true}
+{"key":"289fa2a9a960c9a7","hanji":"縣府","tl":"kuān-hú","headword":"3fd27730829e62a9","sources":[{"source":"kautian","id":"22603"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"28a7decce96a7b89","hanji":"堅冰","tl":"kian-ping","headword":"48fb5924d49e4187","sources":[{"source":"stti","id":"102427-2"}],"accents":[],"tags":[]}
 {"key":"28a96c6789dc067d","hanji":"咻咻叫","tl":"hiu-hiu-kiò","headword":"0fedff7fb80bacfd","sources":[{"source":"kautian","id":"4795"}],"accents":[],"tags":["聲音"],"main":true}
 {"key":"28aa5497d3873f15","hanji":"花蓮港","tl":"Hue-lian-káng","headword":"1799e0fb0d64b133","sources":[{"source":"kautian","id":"21417"}],"accents":[],"tags":["港口"]}

@@ -20,8 +20,8 @@
 {"key":"54241c71a7f74ce5","hanji":"重篤篤","tl":"tāng-tauh-tauh","headword":"3f717e62dfb1ccbd","sources":[{"source":"kautian","id":"28352"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"54250b6970f7bf01","hanji":"瞞騙","tl":"muâ-phiàn","headword":"8e038aecfd3297fe","sources":[{"source":"kautian","id":"11821"}],"accents":[],"tags":[],"main":true}
 {"key":"542b412ebacdbf30","hanji":"用字遣詞","tl":"iōng-jī-khián-sû","headword":"dbe08b39bbcff68f","sources":[{"source":"stti","id":"100580-1"}],"accents":[],"tags":[]}
-{"key":"542efdf5e831146e","hanji":"成","tl":"sîng","headword":"ad4ee41622ad4e4b","sources":[{"source":"kautian","id":"2427"}],"accents":[],"tags":["動作","程度"],"main":true}
-{"key":"54312b164f3cd064","hanji":"文建會","tl":"Bûn-kiàn-huē","headword":"65b5cd2a60d4c643","sources":[{"source":"kautian","id":"23697"}],"accents":[],"tags":["建築"],"main":true}
+{"key":"542efdf5e831146e","hanji":"成","tl":"sîng","headword":"ad4ee41622ad4e4b","sources":[{"source":"kautian","id":"2427"}],"accents":[],"tags":["姓名","動作","程度"],"main":true}
+{"key":"54312b164f3cd064","hanji":"文建會","tl":"Bûn-kiàn-huē","headword":"65b5cd2a60d4c643","sources":[{"source":"kautian","id":"23697"}],"accents":[],"tags":["建築","機關"],"main":true}
 {"key":"5432b2197833b11e","hanji":"農場主管","tl":"lông-tiûnn tsú-kuán","headword":"1b5b464f6f6f0fc0","sources":[{"source":"taigitv","id":"2081"}],"accents":[],"tags":["野球","球類"]}
 {"key":"543474d8aac73edb","hanji":"𣁳仔","tl":"khat-á","headword":"050c5950415dd5be","sources":[{"source":"kautian","id":"13555"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"54348963dfb2391c","hanji":"孝女","tl":"hàu-lí","headword":"a68810274c0ccaf2","sources":[{"source":"kautian","id":"3063"}],"accents":[],"tags":["風俗"],"main":true}
@@ -40,7 +40,7 @@
 {"key":"54566a5199689da5","hanji":"塗糜","tl":"thôo-muê","headword":"92af2aa8d4164020","sources":[{"source":"kautian","id":"13768"}],"accents":[],"tags":["現象","地理"],"main":true}
 {"key":"54591bd5505a3d0c","hanji":"目睭遮","tl":"ba̍k-tsiu-lia","headword":"75c77e321cc2394f","sources":[{"source":"kautian","id":"13985"}],"accents":[],"tags":[]}
 {"key":"545a8640c60f72e8","hanji":"惡形","tl":"ok-hîng","headword":"68c730ec828f0e69","sources":[{"source":"kautian","id":"29862"}],"accents":[],"tags":[],"main":true}
-{"key":"545b40c8817872bc","hanji":"逗點","tl":"tōo-tiám","headword":"60f491a223f03c88","sources":[{"source":"stti","id":"101708-1"}],"accents":[],"tags":[]}
+{"key":"545b40c8817872bc","hanji":"逗點","tl":"tōo-tiám","headword":"60f491a223f03c88","sources":[{"source":"stti","id":"101708-1"}],"accents":[],"tags":["標點"]}
 {"key":"545d55e1e5966314","hanji":"拍光粉","tl":"phah-kng-hún","headword":"07c4273f63fc117f","sources":[{"source":"taigitv","id":"1479"}],"accents":[],"tags":["化妝"]}
 {"key":"545f7961a807dd39","hanji":"專業","tl":"tsuan-gia̍p","headword":"f9e707334c604201","sources":[{"source":"kautian","id":"22161"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"5460082f6e088620","hanji":"心血管病變","tl":"sim-hueh-kńg pēnn-piàn","headword":"f9916a97d80274cd","sources":[{"source":"stti","id":"103007-1"}],"accents":[],"tags":[]}

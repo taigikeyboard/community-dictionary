@@ -86,14 +86,14 @@
 {"key":"22889051d76ab240","hanji":"恬才","tl":"tiām-tsâi","headword":"a177680a6ccbacc7","sources":[{"source":"kautian","id":"29295"}],"accents":[],"tags":["態度"],"main":true}
 {"key":"228bd669052c5794","hanji":"奪","tl":"tua̍t","headword":"486b0bb516f35404","sources":[{"source":"kautian","id":"10417"}],"accents":[],"tags":[],"main":true}
 {"key":"228e5a10bb0fcc0e","hanji":"抽長","tl":"thiu-tn̂g","headword":"157f6392297922c9","sources":[{"source":"kautian","id":"4041"}],"accents":[],"tags":["人體","植物"],"main":true}
-{"key":"228f0b2c78b69793","hanji":"夏侯","tl":"Hā-hôo","headword":"c06fedec2ccaba60","sources":[{"source":"kautian","id":"21933"}],"accents":[],"tags":[],"main":true}
+{"key":"228f0b2c78b69793","hanji":"夏侯","tl":"Hā-hôo","headword":"c06fedec2ccaba60","sources":[{"source":"kautian","id":"21933"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"229107118bac1601","hanji":"逐","tl":"ta̍k","headword":"e8e73021c78441e4","sources":[{"source":"kautian","id":"7896"}],"accents":[],"tags":["代名詞"],"main":true}
 {"key":"2293454ba8aaec36","hanji":"挑紗的戰甲","tl":"thiàu-se ê tsiàn-kah","headword":"c1a024d6009ac0d3","sources":[{"source":"kungge","id":"O5048"}],"accents":[],"tags":[]}
 {"key":"22951590b3241873","hanji":"玻璃紙","tl":"po-lê-tsuá","headword":"dd603d3014df4219","sources":[{"source":"stti","id":"103785-1"}],"accents":[],"tags":[]}
 {"key":"22982ff363bfe188","hanji":"表明","tl":"piáu-bîng","headword":"d1d325e08239a9e2","sources":[{"source":"kautian","id":"25635"}],"accents":[],"tags":["態度"],"main":true}
 {"key":"229a48d66e8d7ec1","hanji":"山溝","tl":"suann-kau","headword":"f37de578937c5533","sources":[{"source":"kautian","id":"467"}],"accents":[],"tags":["現象","地理"],"main":true}
 {"key":"229b5ee9ca1ee478","hanji":"龍獅運動","tl":"lîng-sai ūn-tōng","headword":"8ff3e1deb70eac45","sources":[{"source":"taigitv","id":"1259"}],"accents":[],"tags":["運動"]}
-{"key":"229c4fd3fda8f8a0","hanji":"倪","tl":"Gê","headword":"22bfaf1f2bb0da8f","sources":[{"source":"kautian","id":"21926"}],"accents":[],"tags":[],"main":true}
+{"key":"229c4fd3fda8f8a0","hanji":"倪","tl":"Gê","headword":"22bfaf1f2bb0da8f","sources":[{"source":"kautian","id":"21926"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"229c596b1d7babc9","hanji":"批","tl":"phue","headword":"fea1e3eae6bfcb37","sources":[{"source":"kautian","id":"3195"},{"source":"stti","id":"101136-1"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["商業","網路","動作","數詞"],"main":true}
 {"key":"229ed87062a8ad46","hanji":"貼心","tl":"tah-sim","headword":"b50bb8cd89f41ca6","sources":[{"source":"kautian","id":"9049"}],"accents":[],"tags":["婚姻","做人","程度"],"main":true}
 {"key":"22a2d4ff92287228","hanji":"兼任","tl":"kiam-līm","headword":"1ff45f305d83e96f","sources":[{"source":"kautian","id":"5734"}],"accents":[],"tags":[]}
@@ -115,7 +115,7 @@
 {"key":"22ba24726d62dc27","hanji":"論據","tl":"lūn-kì","headword":"212b98d1f97c252e","sources":[{"source":"stti","id":"102392-1"}],"accents":[],"tags":[]}
 {"key":"22ba42e296a84f69","hanji":"柔軟","tl":"jiû-nńg","headword":"0c28548bf6872a18","sources":[{"source":"kautian","id":"23900"}],"accents":[],"tags":["形狀"],"main":true}
 {"key":"22ba666ef26f3142","hanji":"扶","tl":"hû","headword":"9ad885d6830f28bd","sources":[{"source":"kautian","id":"3149"}],"accents":[],"tags":["風俗","做人","肢體"],"main":true}
-{"key":"22bae8caf0ef0662","hanji":"桂","tl":"kuì","headword":"d472d0371ad04d4a","sources":[{"source":"kautian","id":"15505"}],"accents":[],"tags":[],"main":true}
+{"key":"22bae8caf0ef0662","hanji":"桂","tl":"kuì","headword":"d472d0371ad04d4a","sources":[{"source":"kautian","id":"15505"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"22bb9ef3f87b07cd","hanji":"寶扇","tl":"pó-sìnn","headword":"f429d6969e9ac228","sources":[{"source":"kungge","id":"O5025"}],"accents":[],"tags":[]}
 {"key":"22bd689f4dcc01d0","hanji":"大目孔","tl":"tuā-ba̍k-khóng","headword":"f5c3db1b2dd2c433","sources":[{"source":"kautian","id":"13888"}],"accents":[],"tags":[],"main":true}
 {"key":"22bd6cdd890fb426","hanji":"暖暖區","tl":"Luán-luán-khu","headword":"a83fecc006e3cc4c","sources":[{"source":"kautian","id":"21229"}],"accents":[],"tags":["縣市"],"main":true}

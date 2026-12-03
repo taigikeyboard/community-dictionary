@@ -43,7 +43,7 @@
 {"key":"4f389b3ee907cc74","hanji":"孤跤跍","tl":"koo-kha-khû","headword":"1e6fffaff6f360a6","sources":[{"source":"taigitv","id":"1842"}],"accents":[],"tags":["健身"]}
 {"key":"4f38b9f938da4bd5","hanji":"區","tl":"khu","headword":"b99378c595ae7ddd","sources":[{"source":"kautian","id":"7010"}],"accents":[],"tags":["政治","國家","方位"],"main":true}
 {"key":"4f39048d3a9f81cd","hanji":"徛柱","tl":"khiā-thiāu","headword":"b30d9c25ada3382c","sources":[{"source":"kungge","id":"P4006"}],"accents":[],"tags":[]}
-{"key":"4f393c7de6408a9a","hanji":"龔","tl":"Kíng","headword":"cbe2f32b198a41bf","sources":[{"source":"kautian","id":"22097"}],"accents":[],"tags":[],"main":true}
+{"key":"4f393c7de6408a9a","hanji":"龔","tl":"Kíng","headword":"cbe2f32b198a41bf","sources":[{"source":"kautian","id":"22097"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"4f3a0e1663cf8397","hanji":"測驗","tl":"tshik-giām","headword":"50d2a06250983f1e","sources":[{"source":"kautian","id":"8560"}],"accents":[],"tags":["教育"],"main":true}
 {"key":"4f3cd49669fe3812","hanji":"召鏡","tl":"tiàu-kiànn","headword":"52e4948049bfddae","sources":[{"source":"kautian","id":"1628"},{"source":"stti","id":"101621-1"}],"accents":["鹿港偏泉腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["用具","天文","工業"],"main":true}
 {"key":"4f3dd7e7f04febfe","hanji":"包容","tl":"pau-iông","headword":"cb778395705157f6","sources":[{"source":"kautian","id":"24434"}],"accents":[],"tags":["做人"],"main":true}

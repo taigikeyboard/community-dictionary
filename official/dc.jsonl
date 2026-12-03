@@ -41,7 +41,7 @@
 {"key":"dc48a16de1a2f782","hanji":"厚","tl":"hiō","headword":"0fc4709495209441","sources":[{"source":"kautian","id":"15187"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","馬公偏泉腔","新竹偏泉腔"],"tags":[]}
 {"key":"dc4a0609fd041220","hanji":"盤喙錦","tl":"puânn-tshuì-kím","headword":"5b7eb032c450bd15","sources":[{"source":"kautian","id":"11228"},{"source":"stti","id":"102563-1"}],"accents":[],"tags":["戲劇","動作"]}
 {"key":"dc4d780996223491","hanji":"千金","tl":"tshian-kim","headword":"3a0c1b42d003e041","sources":[{"source":"kautian","id":"371"}],"accents":[],"tags":["稱呼","家庭","程度"],"main":true}
-{"key":"dc4db4fed2052295","hanji":"姜","tl":"khiong","headword":"93acc3a49cb479d8","sources":[{"source":"kautian","id":"15207"}],"accents":[],"tags":[],"main":true}
+{"key":"dc4db4fed2052295","hanji":"姜","tl":"khiong","headword":"93acc3a49cb479d8","sources":[{"source":"kautian","id":"15207"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"dc4f2da9b7760cad","hanji":"起竹背","tl":"khí-tik-puè","headword":"25cded3c8dc9613c","sources":[{"source":"kungge","id":"B4010"}],"accents":[],"tags":[]}
 {"key":"dc51311507644617","hanji":"心肝蒂","tl":"sim-kuann-tì","headword":"54270f4cb9569ca3","sources":[{"source":"kautian","id":"17923"}],"accents":[],"tags":[],"main":true}
 {"key":"dc5158ac2f91573b","hanji":"蕨貓","tl":"kerh-niau","headword":"489bd567c593fed9","sources":[{"source":"kautian","id":"11899"}],"accents":["新竹偏泉腔"],"tags":["食物","花草"]}

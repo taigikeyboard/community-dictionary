@@ -23,7 +23,7 @@
 {"key":"c726d97a42dba4a3","hanji":"執硬","tl":"tsip-ngē","headword":"78526962a9516010","sources":[{"source":"kautian","id":"29489"}],"accents":[],"tags":["個性"],"main":true}
 {"key":"c72c8f59d837141c","hanji":"伊斯蘭教","tl":"I-su-lân-kàu","headword":"d1734f6fcca390a6","sources":[{"source":"stti","id":"100613-1"}],"accents":[],"tags":[]}
 {"key":"c72e7fb8e4c02d13","hanji":"病院","tl":"pǐnn-ǐnn","headword":"13277e3f07ccbcc7","sources":[{"source":"kautian","id":"6357"}],"accents":["鹿港偏泉腔"],"tags":["醫療","建築"]}
-{"key":"c72eda7de870bc1a","hanji":"李","tl":"lí","headword":"2cdc942247b1e0cf","sources":[{"source":"kautian","id":"3217"}],"accents":[],"tags":["花草","家庭"],"main":true}
+{"key":"c72eda7de870bc1a","hanji":"李","tl":"lí","headword":"2cdc942247b1e0cf","sources":[{"source":"kautian","id":"3217"}],"accents":[],"tags":["花草","家庭","姓名"],"main":true}
 {"key":"c72ff2724149fd5c","hanji":"生長命短","tl":"sinn-tn̂g-miā-tué","headword":"3b3b5f1a3f426c4f","sources":[{"source":"kautian","id":"27511"}],"accents":[],"tags":[]}
 {"key":"c7304a37be807a7e","hanji":"瀏覽","tl":"liû-lám","headword":"301bfab2ffe93f56","sources":[{"source":"stti","id":"102556-1"}],"accents":[],"tags":[]}
 {"key":"c73545b7fe694036","hanji":"東部","tl":"tang-pōo","headword":"e51316483dcf7708","sources":[{"source":"kautian","id":"23466"}],"accents":[],"tags":["地理","方位"],"main":true}
@@ -68,7 +68,7 @@
 {"key":"c761f70ca0a7a9e4","hanji":"忠厚","tl":"tiong-hōo","headword":"c25c3748ed83bc50","sources":[{"source":"kautian","id":"3910"}],"accents":[],"tags":["個性"],"main":true}
 {"key":"c7633995f571c6c5","hanji":"抽驗","tl":"thiu-giām","headword":"7500da6eb5be55e3","sources":[{"source":"kautian","id":"26184"}],"accents":[],"tags":["勞動"],"main":true}
 {"key":"c763e96fbb29e75a","hanji":"粒","tl":"lia̍p","headword":"8b99c3e9144e69c5","sources":[{"source":"kautian","id":"7713"}],"accents":[],"tags":["數詞"],"main":true}
-{"key":"c764ef1cfac71f10","hanji":"市政府","tl":"Tshī-tsìng-hú","headword":"b7fdbb360e5b8ff2","sources":[{"source":"kautian","id":"21321"},{"source":"stti","id":"100491-1"}],"accents":[],"tags":["車站","地號名"],"main":true}
+{"key":"c764ef1cfac71f10","hanji":"市政府","tl":"Tshī-tsìng-hú","headword":"b7fdbb360e5b8ff2","sources":[{"source":"kautian","id":"21321"},{"source":"stti","id":"100491-1"}],"accents":[],"tags":["車站","地號名","機關"],"main":true}
 {"key":"c7692525f38674c8","hanji":"優惠","tl":"iu-huī","headword":"58617e408e5cd6a9","sources":[{"source":"kautian","id":"22895"}],"accents":[],"tags":["財務"],"main":true}
 {"key":"c76bb73d55d21ef1","hanji":"火龍果","tl":"hé-lîng-kó","headword":"317e7e2390d2b69e","sources":[{"source":"taigitv","id":"769"}],"accents":[],"tags":["食物","植物"]}
 {"key":"c76c2cd814604065","hanji":"咖啡因","tl":"ka-pi-in","headword":"51dc9eb47ffd216c","sources":[{"source":"taigitv","id":"742"}],"accents":[],"tags":["保健","食物"]}
@@ -101,7 +101,7 @@
 {"key":"c7892c65d6313098","hanji":"佃農","tl":"tiān-lông","headword":"46b7342b7bd68903","sources":[{"source":"kautian","id":"18291"}],"accents":[],"tags":[],"main":true}
 {"key":"c789a2b54bb4620c","hanji":"業債","tl":"gia̍p-tsè","headword":"393a0a0172567c25","sources":[{"source":"kautian","id":"9615"}],"accents":[],"tags":["風俗"],"main":true}
 {"key":"c78ea3d95b3e087c","hanji":"魚鰓","tl":"hî-tshi","headword":"73bbfbe11b8234c0","sources":[{"source":"kautian","id":"8145"},{"source":"stti","id":"101752-1"}],"accents":[],"tags":["動物"],"main":true}
-{"key":"c78f1e898c18de03","hanji":"中油","tl":"Tiong-iû","headword":"e2810c5cd3af58a2","sources":[{"source":"kautian","id":"24679"}],"accents":[],"tags":[],"main":true}
+{"key":"c78f1e898c18de03","hanji":"中油","tl":"Tiong-iû","headword":"e2810c5cd3af58a2","sources":[{"source":"kautian","id":"24679"}],"accents":[],"tags":["公司"],"main":true}
 {"key":"c78f7b07eb61f0f0","hanji":"石榴","tl":"sia̍h-liû","headword":"c78ce516d61eaf8b","sources":[{"source":"kautian","id":"1994"}],"accents":["鹿港偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["食物","作物"],"main":true}
 {"key":"c791e1ebc3e478b7","hanji":"圓滿","tl":"uân-buán","headword":"ece75766b070b588","sources":[{"source":"kautian","id":"9394"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"c793386504b5c97a","hanji":"下半暝","tl":"ē-puànn-mê","headword":"5d1f30ee87c77396","sources":[{"source":"kautian","id":"286"}],"accents":[],"tags":["時間"],"main":true}

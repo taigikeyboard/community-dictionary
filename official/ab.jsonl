@@ -128,7 +128,7 @@
 {"key":"abe19dbeb926911d","hanji":"戲尪仔","tl":"hì-ang-á","headword":"18b4a407a0afc161","sources":[{"source":"stti","id":"102502-1"}],"accents":[],"tags":[]}
 {"key":"abe4695cf7287ee1","hanji":"筆者","tl":"pit-tsiá","headword":"c3f21a6b9fc99b76","sources":[{"source":"kautian","id":"22197"}],"accents":[],"tags":[],"main":true}
 {"key":"abe4b58929434516","hanji":"流豬哥瀾","tl":"lâu-ti-ko-nuā","headword":"a774c75963b60802","sources":[{"source":"kautian","id":"5208"}],"accents":[],"tags":["態度","道德"],"main":true}
-{"key":"abe6306e11b7b555","hanji":"沙","tl":"sua","headword":"40c72f4db943ec63","sources":[{"source":"kautian","id":"3287"}],"accents":[],"tags":["現象","地理"],"main":true}
+{"key":"abe6306e11b7b555","hanji":"沙","tl":"sua","headword":"40c72f4db943ec63","sources":[{"source":"kautian","id":"3287"}],"accents":[],"tags":["現象","地理","姓名"],"main":true}
 {"key":"abe6cb6f0344cc64","hanji":"一个錢看做𥴊壺仔大。","tl":"Tsi̍t ê tsînn khuànn-tsò kám-ôo-á tuā.","headword":"b33dd184468b7a54","sources":[{"source":"kautian","id":"27836"}],"accents":[],"tags":[],"main":true}
 {"key":"abeafc1a406ed02e","hanji":"花蓮溪","tl":"Hue-lian-khe","headword":"a703d91a029ae491","sources":[{"source":"kautian","id":"21478"}],"accents":[],"tags":["河川"]}
 {"key":"abeb222d737c6a5b","hanji":"木耳","tl":"bo̍k-mí","headword":"3cb1fd840868e670","sources":[{"source":"kautian","id":"918"}],"accents":[],"tags":["食物","作物"]}

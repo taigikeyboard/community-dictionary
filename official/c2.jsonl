@@ -113,7 +113,7 @@
 {"key":"c297283798175a96","hanji":"罔","tl":"bóng","headword":"581a4fee5cee39f0","sources":[{"source":"kautian","id":"4415"}],"accents":[],"tags":["副詞"],"main":true}
 {"key":"c29749a444308642","hanji":"頂遍","tl":"tíng-piàn","headword":"2e365c1bb6a7114f","sources":[{"source":"kautian","id":"27261"}],"accents":[],"tags":[],"main":true}
 {"key":"c298f67388fb1c05","hanji":"挽水","tl":"bán-tsuí","headword":"c1a32bf01ee45da9","sources":[{"source":"stti","id":"104385-2"}],"accents":[],"tags":[]}
-{"key":"c29adb273c7b96dc","hanji":"邱","tl":"Khu","headword":"fa177ecf0092b509","sources":[{"source":"kautian","id":"21896"}],"accents":[],"tags":[],"main":true}
+{"key":"c29adb273c7b96dc","hanji":"邱","tl":"Khu","headword":"fa177ecf0092b509","sources":[{"source":"kautian","id":"21896"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"c29b3dcf524bbf6e","hanji":"面頭前","tl":"bīn-thâu-tsîng","headword":"8ccf4e340ac9e222","sources":[{"source":"kautian","id":"5677"}],"accents":["三峽偏泉腔"],"tags":["副詞"],"main":true}
 {"key":"c29c331942687502","hanji":"垃圾","tl":"lap-sap","headword":"8ce2593f75e49934","sources":[{"source":"kautian","id":"3777"}],"accents":["鹿港偏泉腔","金門偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["糞埽"]}
 {"key":"c29e51dfb27d8a04","hanji":"烏道","tl":"oo-tō","headword":"ccc004f6e4fa1bcf","sources":[{"source":"kautian","id":"6304"}],"accents":[],"tags":["團體"],"main":true}
@@ -123,7 +123,7 @@
 {"key":"c2a4bbd20cdc6c06","hanji":"舊症","tl":"kū-tsìng","headword":"2add0d556b6b0d23","sources":[{"source":"kautian","id":"20281"}],"accents":[],"tags":[],"main":true}
 {"key":"c2a5edc7a0fb526c","hanji":"牚","tl":"thènn","headword":"3bb31a21e3fbfdbd","sources":[{"source":"kautian","id":"8568"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"c2a5febc17fac0a4","hanji":"奇妙","tl":"kî-miāu","headword":"9470f69e4355f5a1","sources":[{"source":"kautian","id":"3780"}],"accents":[],"tags":["狀態"],"main":true}
-{"key":"c2a73505fbfb2b32","hanji":"東方","tl":"Tong-hong","headword":"e2edad23b947c898","sources":[{"source":"kautian","id":"21890"}],"accents":[],"tags":[],"main":true}
+{"key":"c2a73505fbfb2b32","hanji":"東方","tl":"Tong-hong","headword":"e2edad23b947c898","sources":[{"source":"kautian","id":"21890"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"c2ac1358410df362","hanji":"公館鄉","tl":"Kong-kuán-hiong","headword":"4407b8eb27ad7ebf","sources":[{"source":"kautian","id":"20984"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"c2b0721630db9310","hanji":"赤崁","tl":"Tshiah-khàm","headword":"3d7349a38d500ab5","sources":[{"source":"kautian","id":"21636"}],"accents":[],"tags":["地號名"],"main":true}
 {"key":"c2b0c88c14e927e5","hanji":"契母","tl":"khè-bó","headword":"f5772005fd2cdfe3","sources":[{"source":"kautian","id":"4833"}],"accents":[],"tags":["稱呼"]}

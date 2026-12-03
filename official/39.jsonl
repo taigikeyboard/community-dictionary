@@ -88,7 +88,7 @@
 {"key":"3996a38697474a99","hanji":"萬有引力","tl":"bān-iú-ín-li̍k","headword":"39d39beea8ce78f3","sources":[{"source":"stti","id":"104595-1"}],"accents":[],"tags":[]}
 {"key":"3997568ab5f81e78","hanji":"方案","tl":"hong-àn","headword":"40da051fe131ee36","sources":[{"source":"kautian","id":"22523"}],"accents":[],"tags":[],"main":true}
 {"key":"399a0b3db72f5ebd","hanji":"食色","tl":"tsia̍h-sik","headword":"636c4fecc89e0f2f","sources":[{"source":"kautian","id":"5590"},{"source":"taigitv","id":"1832"},{"source":"kungge","id":"L4003"}],"accents":[],"tags":["飲食","軟體"],"main":true}
-{"key":"399a3ae7a93905f1","hanji":"安","tl":"an","headword":"a6a78a1e6e411a39","sources":[{"source":"kautian","id":"2281"}],"accents":[],"tags":["心境","動作","狀態"],"main":true}
+{"key":"399a3ae7a93905f1","hanji":"安","tl":"an","headword":"a6a78a1e6e411a39","sources":[{"source":"kautian","id":"2281"}],"accents":[],"tags":["姓名","心境","動作","狀態"],"main":true}
 {"key":"399c8276a1cc41b7","hanji":"冤枉觀音媽偷食鹹膎。","tl":"Uan-óng Kuan-im-má thau tsia̍h kiâm-kê.","headword":"617f30a16a552492","sources":[{"source":"kautian","id":"27739"}],"accents":[],"tags":[],"main":true}
 {"key":"399e10f1da5c0696","hanji":"綰","tl":"kuānn","headword":"07f499ca65691eb1","sources":[{"source":"kautian","id":"16582"}],"accents":[],"tags":[],"main":true}
 {"key":"399e420e422d0bec","hanji":"阿爹","tl":"a-tia","headword":"9a12620e57e54971","sources":[{"source":"kautian","id":"4587"}],"accents":["新竹偏泉腔"],"tags":["稱呼","家庭"],"main":true}

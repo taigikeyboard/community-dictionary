@@ -3,7 +3,7 @@
 {"key":"9e07e75a921764e2","hanji":"縫","tl":"phāng","headword":"90dab97e4a82ef09","sources":[{"source":"kautian","id":"12249"}],"accents":[],"tags":[],"main":true}
 {"key":"9e090968359903c0","hanji":"捋","tl":"luah","headword":"e231b1c42f0e6001","sources":[{"source":"kautian","id":"5992"}],"accents":[],"tags":["肢體"],"main":true}
 {"key":"9e0b97773d12ecd0","hanji":"復健教練","tl":"ho̍k-kiān kàu-liān","headword":"f7624c7afb1b085c","sources":[{"source":"taigitv","id":"2078"}],"accents":[],"tags":["野球","球類"]}
-{"key":"9e0c1e3b0154e2e2","hanji":"皮","tl":"phuê","headword":"f813184a207a5cde","sources":[{"source":"kautian","id":"1853"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["人體","動物","態度"],"main":true}
+{"key":"9e0c1e3b0154e2e2","hanji":"皮","tl":"phuê","headword":"f813184a207a5cde","sources":[{"source":"kautian","id":"1853"}],"accents":["宜蘭偏漳腔","臺南混合腔","高雄混合腔","臺中偏漳腔"],"tags":["人體","動物","姓名","態度"],"main":true}
 {"key":"9e0dc491de414613","hanji":"檔","tl":"tóng","headword":"146844b6385172ac","sources":[{"source":"kautian","id":"12186"}],"accents":[],"tags":["軍事","網路"],"main":true}
 {"key":"9e0eb8f3cf057b0a","hanji":"捲","tl":"kńg","headword":"8b985effadd966c7","sources":[{"source":"kautian","id":"7287"},{"source":"taigitv","id":"1758"}],"accents":["鹿港偏泉腔","三峽偏泉腔","臺北偏泉腔","臺南混合腔","高雄混合腔","金門偏泉腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["軟體","電腦"],"main":true}
 {"key":"9e0fcfa449a6112e","hanji":"臭焦","tl":"tshàu-ta","headword":"b1e4f78d5659a7e1","sources":[{"source":"kautian","id":"6588"}],"accents":[],"tags":["飲食","財務","財產"],"main":true}
@@ -92,7 +92,7 @@
 {"key":"9e8a08cfd9a5e2fc","hanji":"必叉","tl":"pit-tshe","headword":"0740b983c888a892","sources":[{"source":"kautian","id":"13561"}],"accents":[],"tags":[],"main":true}
 {"key":"9e8a7bbd6f77df42","hanji":"旅費","tl":"lí-huì","headword":"2b0f7f6e3b56da89","sources":[{"source":"kautian","id":"6048"}],"accents":[],"tags":["旅行"],"main":true}
 {"key":"9e8b204733dcadc1","hanji":"豸","tl":"thuā","headword":"795397134df6f64f","sources":[{"source":"kautian","id":"14920"}],"accents":[],"tags":[],"main":true}
-{"key":"9e90d5dd4b94c88e","hanji":"標點","tl":"piau-tiám","headword":"23ddc4d7534eb2b5","sources":[{"source":"kautian","id":"25893"}],"accents":[],"tags":["語言"],"main":true}
+{"key":"9e90d5dd4b94c88e","hanji":"標點","tl":"piau-tiám","headword":"23ddc4d7534eb2b5","sources":[{"source":"kautian","id":"25893"}],"accents":[],"tags":["標點"],"main":true}
 {"key":"9e919c958c5011aa","hanji":"蟻","tl":"hiā","headword":"ae19cdf5b9656d51","sources":[{"source":"kautian","id":"17338"}],"accents":[],"tags":[],"main":true}
 {"key":"9e9345f9a05f975d","hanji":"藥片","tl":"io̍h-phìnn","headword":"90e766c53ce9ab9e","sources":[{"source":"kautian","id":"12842"}],"accents":[],"tags":["醫療"],"main":true}
 {"key":"9e965288ac30b89c","hanji":"告密","tl":"kò-bi̍t","headword":"dc07dc74f7eabada","sources":[{"source":"kautian","id":"28730"}],"accents":[],"tags":["動作"],"main":true}

@@ -67,14 +67,14 @@
 {"key":"816d935f88c28001","hanji":"英語","tl":"Ing-gú","headword":"a2b225e157896fe7","sources":[{"source":"kautian","id":"22655"}],"accents":[],"tags":["教育","語言"]}
 {"key":"816dcd100270ce41","hanji":"打馬膠路","tl":"tiám-má-ka-lōo","headword":"133097ba02c13940","sources":[{"source":"kautian","id":"1755"}],"accents":[],"tags":["道路"]}
 {"key":"817191b8d162d19a","hanji":"幾何","tl":"kí-hô","headword":"bb6fc103afec7cd1","sources":[{"source":"kautian","id":"23406"}],"accents":[],"tags":["形狀"],"main":true}
-{"key":"817290b264cd4e40","hanji":"感嘆號","tl":"kám-thàn-hō","headword":"8067defe3768714d","sources":[{"source":"stti","id":"102668-2"}],"accents":[],"tags":[]}
+{"key":"817290b264cd4e40","hanji":"感嘆號","tl":"kám-thàn-hō","headword":"8067defe3768714d","sources":[{"source":"stti","id":"102668-2"}],"accents":[],"tags":["標點"]}
 {"key":"8175014df3bda393","hanji":"見天","tl":"khiàn-thian","headword":"ee862d4243d1de2d","sources":[{"source":"kautian","id":"29537"}],"accents":[],"tags":["個性","肢體"],"main":true}
 {"key":"8176396f5f93e4ff","hanji":"類別","tl":"luī-pia̍t","headword":"e3182ac707942524","sources":[{"source":"kautian","id":"23190"}],"accents":[],"tags":[],"main":true}
 {"key":"817a15f8bc83c507","hanji":"耶","tl":"iâ","headword":"5e0e634ad1918729","sources":[{"source":"kautian","id":"15339"}],"accents":[],"tags":[],"main":true}
 {"key":"817ad33c20721637","hanji":"無時陣","tl":"bô-sî-tsūn","headword":"f9c4cca477147320","sources":[{"source":"kautian","id":"28253"}],"accents":[],"tags":[],"main":true}
 {"key":"817afb22a4e9d4f9","hanji":"附帶","tl":"hù-tài","headword":"7a373234243b9bd2","sources":[{"source":"kautian","id":"24508"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"817b343817f9f879","hanji":"九龍杯","tl":"kiú-liông-pue","headword":"b1e3e9c776f2a595","sources":[{"source":"stti","id":"100023-1"}],"accents":[],"tags":[]}
-{"key":"817b4a7aca443691","hanji":"樓","tl":"lâu","headword":"93ce0e384ec8ac80","sources":[{"source":"kautian","id":"11149"}],"accents":[],"tags":["建築"],"main":true}
+{"key":"817b4a7aca443691","hanji":"樓","tl":"lâu","headword":"93ce0e384ec8ac80","sources":[{"source":"kautian","id":"11149"}],"accents":[],"tags":["建築","姓名"],"main":true}
 {"key":"817be01db687bf0c","hanji":"鬥鈕仔","tl":"tàu-liú-á","headword":"64368f105899a705","sources":[{"source":"kautian","id":"27500"}],"accents":[],"tags":[],"main":true}
 {"key":"8180bcfb3f791c7b","hanji":"中範","tl":"tiong-pān","headword":"d256f3ea631c876b","sources":[{"source":"kautian","id":"13901"}],"accents":[],"tags":[],"main":true}
 {"key":"818480446ce08dd0","hanji":"相","tl":"sann","headword":"4730d168fbebf2a5","sources":[{"source":"kautian","id":"5223"}],"accents":[],"tags":["副詞"],"main":true}
@@ -118,7 +118,7 @@
 {"key":"81bdfe9c866201e5","hanji":"大姊頭仔","tl":"tuā-tsí-thâu-á","headword":"e32cf164fd8d5a10","sources":[{"source":"kautian","id":"27290"}],"accents":[],"tags":["身世"],"main":true}
 {"key":"81be252231c2cca9","hanji":"刺仔","tl":"tshì-á","headword":"0b3df140c08aada7","sources":[{"source":"kautian","id":"3621"}],"accents":[],"tags":["花草"],"main":true}
 {"key":"81be6c644d082c1f","hanji":"常在","tl":"tshiâng-tsāi","headword":"6b71ea4a0b3ba7b6","sources":[{"source":"kautian","id":"7192"}],"accents":[],"tags":["副詞"],"main":true}
-{"key":"81be906f997c7787","hanji":"萬","tl":"bān","headword":"0aa3b808cc51bdff","sources":[{"source":"kautian","id":"9861"}],"accents":[],"tags":["程度","數詞"],"main":true}
+{"key":"81be906f997c7787","hanji":"萬","tl":"bān","headword":"0aa3b808cc51bdff","sources":[{"source":"kautian","id":"9861"}],"accents":[],"tags":["姓名","程度","數詞"],"main":true}
 {"key":"81bfc225d29d7195","hanji":"搪頭","tl":"tn̄g-thâu","headword":"4a0868b757031453","sources":[{"source":"kautian","id":"29155"}],"accents":[],"tags":[],"main":true}
 {"key":"81c082894608244b","hanji":"諺語","tl":"gān-gí","headword":"f3f449927a8db0d3","sources":[{"source":"stti","id":"102480-1"}],"accents":[],"tags":[]}
 {"key":"81c09144a075ec3f","hanji":"攑手","tl":"gia̍h-tshiú","headword":"fbfa85f19a687577","sources":[{"source":"kautian","id":"13095"}],"accents":[],"tags":["肢體"],"main":true}
@@ -175,4 +175,4 @@
 {"key":"81fd0b99617a49ab","hanji":"迷宮","tl":"bê-kiong","headword":"b412d07a9bd5d36d","sources":[{"source":"kautian","id":"23764"}],"accents":[],"tags":["娛樂"],"main":true}
 {"key":"81feecfd41c6171b","hanji":"落難","tl":"lo̍h-lān","headword":"7c2bd7bfbfd34328","sources":[{"source":"kautian","id":"9972"}],"accents":[],"tags":[],"main":true}
 {"key":"81ff1f065b3a21a5","hanji":"金婚","tl":"kim-hun","headword":"4795d268597a292b","sources":[{"source":"kautian","id":"4602"}],"accents":[],"tags":["婚姻"],"main":true}
-{"key":"81ff998ca3e39ae8","hanji":"玉","tl":"gio̍k","headword":"b8156fa7811dc32e","sources":[{"source":"kautian","id":"1836"}],"accents":[],"tags":["珠寶","礦物"],"main":true}
+{"key":"81ff998ca3e39ae8","hanji":"玉","tl":"gio̍k","headword":"b8156fa7811dc32e","sources":[{"source":"kautian","id":"1836"}],"accents":[],"tags":["珠寶","礦物","姓名"],"main":true}

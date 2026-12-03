@@ -1,4 +1,4 @@
-{"key":"9a00242304e2332c","hanji":"會社","tl":"huē-siā","headword":"055b2fb61a9935d3","sources":[{"source":"kautian","id":"9593"},{"source":"stti","id":"104557-1"}],"accents":[],"tags":["商業"],"main":true}
+{"key":"9a00242304e2332c","hanji":"會社","tl":"huē-siā","headword":"055b2fb61a9935d3","sources":[{"source":"kautian","id":"9593"},{"source":"stti","id":"104557-1"}],"accents":[],"tags":["公司"],"main":true}
 {"key":"9a0130f4d6205ea5","hanji":"父親節","tl":"Hū-tshin-tseh","headword":"7b215bda313fbd16","sources":[{"source":"stti","id":"100394-1"}],"accents":[],"tags":[]}
 {"key":"9a01ed251c3df390","hanji":"弄龍弄獅","tl":"lāng-liông lāng-sai","headword":"99e9e26f608a1f94","sources":[{"source":"stti","id":"102255-1"}],"accents":[],"tags":[]}
 {"key":"9a042efa0ee2c3a9","hanji":"喃","tl":"nauh","headword":"0743a0bc49031684","sources":[{"source":"kautian","id":"8165"}],"accents":[],"tags":[],"main":true}
@@ -26,7 +26,7 @@
 {"key":"9a1dd14fd8a234c3","hanji":"罩被仔","tl":"tà-phuē-á","headword":"292420d1b4c6773a","sources":[{"source":"kautian","id":"27274"}],"accents":[],"tags":[],"main":true}
 {"key":"9a1e80a625072fdd","hanji":"精心","tl":"tsing-sim","headword":"8378e82a89d44839","sources":[{"source":"kautian","id":"23973"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"9a1ffa912390326b","hanji":"掃地","tl":"sàu-tèr","headword":"bea707a5a641c65a","sources":[{"source":"kautian","id":"26841"}],"accents":["三峽偏泉腔"],"tags":["勞動"]}
-{"key":"9a2106a76b3ea01f","hanji":"閻","tl":"giâm","headword":"07b278259d7a5f40","sources":[{"source":"kautian","id":"17023"}],"accents":[],"tags":[],"main":true}
+{"key":"9a2106a76b3ea01f","hanji":"閻","tl":"giâm","headword":"07b278259d7a5f40","sources":[{"source":"kautian","id":"17023"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"9a21e8c0eaa0265d","hanji":"氣溫計","tl":"khì-un-kè","headword":"a1ace82cfc334010","sources":[{"source":"stti","id":"101406-1"}],"accents":[],"tags":[]}
 {"key":"9a2250f999aca1cc","hanji":"花環","tl":"hue-khuân","headword":"90d2e2fcf25837b6","sources":[{"source":"kautian","id":"4475"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"9a23b5dc830144c0","hanji":"星座","tl":"tshenn-tsō","headword":"deae1cf08f578eb3","sources":[{"source":"stti","id":"101196-1"}],"accents":[],"tags":[]}
@@ -162,7 +162,7 @@
 {"key":"9adc5103dd93bca3","hanji":"水生植物","tl":"tsuí-sing si̍t-bu̍t","headword":"65a1c07e48180791","sources":[{"source":"stti","id":"100366-1"}],"accents":[],"tags":[]}
 {"key":"9ade063bd01717fb","hanji":"硬鼻","tl":"ngē-phīnn","headword":"ac153444d9d03b57","sources":[{"source":"kautian","id":"29103"}],"accents":[],"tags":["個性"],"main":true}
 {"key":"9ade7cafade101bf","hanji":"溢奶","tl":"ik-ling","headword":"b85eaa5e803d1643","sources":[{"source":"kautian","id":"9650"}],"accents":[],"tags":["動作"],"main":true}
-{"key":"9aded221b44f4b6e","hanji":"慕容","tl":"Bōo-iông","headword":"99055de8145c3d92","sources":[{"source":"kautian","id":"22039"}],"accents":[],"tags":[],"main":true}
+{"key":"9aded221b44f4b6e","hanji":"慕容","tl":"Bōo-iông","headword":"99055de8145c3d92","sources":[{"source":"kautian","id":"22039"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"9adedf58daf83de1","hanji":"護身符","tl":"hōo-sin-hû","headword":"70860f1659f98f5e","sources":[{"source":"kautian","id":"13142"}],"accents":[],"tags":["風俗"],"main":true}
 {"key":"9adfed2bf56ecd34","hanji":"慼","tl":"tshik","headword":"2c3569a7f995e304","sources":[{"source":"kautian","id":"16703"}],"accents":[],"tags":[],"main":true}
 {"key":"9ae0a2c321377d56","hanji":"南勢角","tl":"Lâm-sì-kak","headword":"707634a548a029bb","sources":[{"source":"kautian","id":"21317"}],"accents":[],"tags":["車站","地號名"],"main":true}

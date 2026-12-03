@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { TAG_LIMIT } from '../lib/entry.js';
-import { inTagOrder, kautianTags, kunggeTags, taigitvTags } from '../scripts/official-tags.js';
+import { inTagOrder, kautianTags, kunggeTags, taigitvTags, withWordChild } from '../scripts/official-tags.js';
 import { planRetag, retagTags } from '../scripts/retag-itaigi.js';
 import { checkForm } from '../site/logic.js';
 import { TAG_BY_NAME, TAG_NAMES, TAGS, tagWithChildren, withoutCoveredGroups } from '../site/tags.js';
@@ -53,7 +53,16 @@ test('official categories map to the narrowest tag: a child, else its group', ()
   assert.deepEqual(kautianTags('時間節令,舊地名'), ['時間', '地號名']);
   assert.deepEqual(kautianTags('泛稱,生活狀況'), []);
   assert.deepEqual(taigitvTags([{ title: '化妝形容' }, { title: '體育' }, { title: '棒球' }]), ['化妝', '野球']);
+  assert.deepEqual(taigitvTags([{ title: '人名' }]), ['姓名']);
+  assert.deepEqual(kautianTags('全部,十畫'), ['姓名']);
   assert.deepEqual(kunggeTags({ childTypeName: '設備' }), ['工具']);
+});
+
+test('word children: a listed Hanji takes its child in place of the tags it narrows, keeping the rest', () => {
+  // trace: 唸歌 [戲劇, 藝術] → 歌 joins, 戲劇 narrowed away; 藝術 stays, site order (藝術 before 歌)
+  assert.deepEqual(withWordChild('唸歌', ['戲劇', '藝術']), ['藝術', '歌']);
+  assert.deepEqual(withWordChild('立法院', ['政治', '團體', '方位']), ['機關']);
+  assert.deepEqual(withWordChild('歌仔戲', ['戲劇']), ['戲劇']);
 });
 
 test('retag-itaigi: groups swap for what the 教典 分類 give under them, or what T3 moved out', () => {

@@ -46,7 +46,7 @@
 {"key":"415c27ad11e6f8e3","hanji":"芭蕉","tl":"pa-tsio","headword":"5973510535338f7e","sources":[{"source":"kautian","id":"24773"}],"accents":[],"tags":["作物"],"main":true}
 {"key":"415d81530aa75b4c","hanji":"做瘦氣","tl":"tsuè-sán-khuì","headword":"6436500b03c7dfe6","sources":[{"source":"kautian","id":"6993"}],"accents":[],"tags":["婚姻"]}
 {"key":"4161f91eb954e223","hanji":"口福","tl":"kháu-hok","headword":"398b831daae20769","sources":[{"source":"kautian","id":"30189"}],"accents":[],"tags":["飲食"],"main":true}
-{"key":"4168295205238906","hanji":"公署","tl":"kong-sú","headword":"0d7c61dee9dc7261","sources":[{"source":"kautian","id":"24013"}],"accents":[],"tags":["團體"],"main":true}
+{"key":"4168295205238906","hanji":"公署","tl":"kong-sú","headword":"0d7c61dee9dc7261","sources":[{"source":"kautian","id":"24013"}],"accents":[],"tags":["機關"],"main":true}
 {"key":"416842b6bbf8993a","hanji":"無事無白","tl":"bô-sū-bô-pe̍h","headword":"5e144f328f1beeed","sources":[{"source":"kautian","id":"29146"}],"accents":[],"tags":["副詞"],"main":true}
 {"key":"41686fb5c452a31e","hanji":"排除","tl":"pâi-tî","headword":"078bc9eaefd338b2","sources":[{"source":"kautian","id":"22639"}],"accents":[],"tags":["動作"]}
 {"key":"41689c3a1da1b025","hanji":"心思","tl":"sim-su","headword":"e4d537c6229774cc","sources":[{"source":"kautian","id":"24419"}],"accents":[],"tags":["心境"],"main":true}
@@ -106,7 +106,7 @@
 {"key":"41c2d8daa0bf0ebc","hanji":"俊","tl":"tsùn","headword":"70155ac3a97f7634","sources":[{"source":"kautian","id":"15171"}],"accents":[],"tags":[],"main":true}
 {"key":"41c3361d6c8c0163","hanji":"得人疼","tl":"tit-lâng-thiànn","headword":"0026ba4f27f91a77","sources":[{"source":"kautian","id":"7184"}],"accents":[],"tags":[],"main":true}
 {"key":"41c33a45fee632db","hanji":"趣","tl":"tshù","headword":"495843525605c902","sources":[{"source":"kautian","id":"16839"}],"accents":[],"tags":[],"main":true}
-{"key":"41c40e94a90884d9","hanji":"童","tl":"tâng","headword":"eb9090a7e67fb811","sources":[{"source":"kautian","id":"8774"}],"accents":[],"tags":["風俗"],"main":true}
+{"key":"41c40e94a90884d9","hanji":"童","tl":"tâng","headword":"eb9090a7e67fb811","sources":[{"source":"kautian","id":"8774"}],"accents":[],"tags":["姓名","風俗"],"main":true}
 {"key":"41c49a792a437806","hanji":"九層炊","tl":"káu-tsàn-tshue","headword":"c6e00157cb4852e3","sources":[{"source":"taigitv","id":"883"}],"accents":[],"tags":["食物","點心"]}
 {"key":"41c552fd74900d32","hanji":"通霄鎮","tl":"Thong-siau-tìn","headword":"bfecdd9e5ba59bff","sources":[{"source":"kautian","id":"20978"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"41c5da75450c5b9a","hanji":"禮拜日","tl":"lé-pài-li̍t","headword":"46d7947840e58f99","sources":[{"source":"kautian","id":"12532"}],"accents":[],"tags":["時間"]}

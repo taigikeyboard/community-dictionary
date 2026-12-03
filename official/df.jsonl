@@ -71,7 +71,7 @@
 {"key":"df71f3e7e78decb5","hanji":"吊死","tl":"tiàu--sí","headword":"a8051fddc4ccc8b9","sources":[{"source":"kautian","id":"2164"}],"accents":["金門偏泉腔"],"tags":["人生"],"main":true}
 {"key":"df76b08e77f22b75","hanji":"離離落落","tl":"li-li-lak-lak","headword":"97cc827d30991078","sources":[{"source":"kautian","id":"12733"}],"accents":[],"tags":["狀態"],"main":true}
 {"key":"df777e345444fb72","hanji":"無限","tl":"bô-hān","headword":"e73eaaa325e2c022","sources":[{"source":"kautian","id":"8621"}],"accents":[],"tags":["程度"]}
-{"key":"df780bfed8f5bcff","hanji":"古","tl":"kóo","headword":"0e33af7dff65bba4","sources":[{"source":"kautian","id":"1396"}],"accents":[],"tags":["時間","家庭","程度"],"main":true}
+{"key":"df780bfed8f5bcff","hanji":"古","tl":"kóo","headword":"0e33af7dff65bba4","sources":[{"source":"kautian","id":"1396"}],"accents":[],"tags":["時間","家庭","姓名","程度"],"main":true}
 {"key":"df78c7268cfad075","hanji":"拔","tl":"pue̍h","headword":"10aec22974d0191a","sources":[{"source":"kautian","id":"3963"}],"accents":["鹿港偏泉腔","三峽偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","馬公偏泉腔","臺中偏漳腔"],"tags":["用具","衫仔褲","動作"],"main":true}
 {"key":"df7c6724c5f7d7c8","hanji":"定做","tl":"tiānn-tsò","headword":"0074a6c11bbf422e","sources":[{"source":"kautian","id":"3846"},{"source":"stti","id":"103723-1"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"df7d868fd87e18e3","hanji":"老娼頭","tl":"lāu-tshang-thâu","headword":"b64d118b71045e30","sources":[{"source":"kautian","id":"2720"}],"accents":[],"tags":["服務"],"main":true}
@@ -98,11 +98,11 @@
 {"key":"df99125510c0c9c3","hanji":"虱目魚","tl":"sat-ba̍k-hî","headword":"a27423a1f327f9f2","sources":[{"source":"kautian","id":"4529"}],"accents":["臺南混合腔","高雄混合腔"],"tags":["食物","魚類"],"main":true}
 {"key":"df992c7b9c67942f","hanji":"蔬菜類","tl":"soo-tshài-luī","headword":"d0ba18642f888f76","sources":[{"source":"stti","id":"102375-1"}],"accents":[],"tags":[]}
 {"key":"df9ae82c9542ba39","hanji":"通","tl":"thong","headword":"2d58c3cf7301e5e6","sources":[{"source":"kautian","id":"7901"}],"accents":[],"tags":["數詞"],"main":true}
-{"key":"df9b3caebcf1093b","hanji":"尤","tl":"iû","headword":"06a3cb1d659ea09e","sources":[{"source":"kautian","id":"17617"}],"accents":[],"tags":[],"main":true}
+{"key":"df9b3caebcf1093b","hanji":"尤","tl":"iû","headword":"06a3cb1d659ea09e","sources":[{"source":"kautian","id":"17617"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"df9c1d5f6dbc8e52","hanji":"太陽電池","tl":"thài-iông tiān-tî","headword":"0aad1ce5c03e15f4","sources":[{"source":"stti","id":"100300-1"}],"accents":[],"tags":[]}
 {"key":"df9d8826fd97bf97","hanji":"抗","tl":"khòng","headword":"efc01e25026d4d29","sources":[{"source":"kautian","id":"14876"}],"accents":[],"tags":[],"main":true}
 {"key":"dfa076b60d808ff0","hanji":"燒滾滾","tl":"sio-kún-kún","headword":"e50ad0fef1ac13d0","sources":[{"source":"kautian","id":"11801"}],"accents":[],"tags":["飲食","天氣","程度"],"main":true}
-{"key":"dfa0ddefb783e72b","hanji":"果","tl":"kó","headword":"52a7d714473ec496","sources":[{"source":"kautian","id":"4194"}],"accents":[],"tags":["食物","作物"],"main":true}
+{"key":"dfa0ddefb783e72b","hanji":"果","tl":"kó","headword":"52a7d714473ec496","sources":[{"source":"kautian","id":"4194"}],"accents":[],"tags":["食物","作物","姓名"],"main":true}
 {"key":"dfa1edff9cc700eb","hanji":"拍交落","tl":"phah-ka-la̍uh","headword":"82f9a31a611b260f","sources":[{"source":"kautian","id":"4000"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"dfa293cc5535e3f4","hanji":"相交插","tl":"sio-kau-tshap","headword":"e56a1e7c037ec742","sources":[{"source":"kautian","id":"5237"}],"accents":[],"tags":["交陪"],"main":true}
 {"key":"dfa2c599212f7b74","hanji":"頭擺","tl":"thâu-pái","headword":"11e48b6b44c297f2","sources":[{"source":"kautian","id":"12084"}],"accents":[],"tags":["程度"],"main":true}

@@ -46,7 +46,7 @@
 {"key":"35385d3988af6e70","hanji":"六甲區","tl":"La̍k-kah-khu","headword":"8230aff663e83508","sources":[{"source":"kautian","id":"21104"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"3538ce37a523cb98","hanji":"會和","tl":"ē-hô","headword":"9327afab719b748e","sources":[{"source":"kautian","id":"19813"}],"accents":[],"tags":["財務"],"main":true}
 {"key":"353914db05414bbe","hanji":"芳苑鄉","tl":"Hong-uán-hiong","headword":"1704e3beb312092c","sources":[{"source":"kautian","id":"21038"}],"accents":[],"tags":["縣市"],"main":true}
-{"key":"353e47ae78068b92","hanji":"丁","tl":"ting","headword":"a687f4d0b04b2bfa","sources":[{"source":"kautian","id":"39"}],"accents":[],"tags":["時間","家庭"],"main":true}
+{"key":"353e47ae78068b92","hanji":"丁","tl":"ting","headword":"a687f4d0b04b2bfa","sources":[{"source":"kautian","id":"39"}],"accents":[],"tags":["時間","家庭","姓名"],"main":true}
 {"key":"35438c2cf293f279","hanji":"受虐待","tl":"siū gi̍k-thāi","headword":"8ccc5700da65eca3","sources":[{"source":"stti","id":"103555-2"}],"accents":[],"tags":[]}
 {"key":"3543cdce96079f04","hanji":"玉蘭","tl":"gio̍k-lân","headword":"a60046305cce61bf","sources":[{"source":"kungge","id":"F1007"}],"accents":[],"tags":[]}
 {"key":"35449a6109477f80","hanji":"清新","tl":"tshing-sin","headword":"8e2c00425374841d","sources":[{"source":"kautian","id":"23401"}],"accents":[],"tags":["色水"],"main":true}

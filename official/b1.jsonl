@@ -10,7 +10,7 @@
 {"key":"b10d59243b4492c9","hanji":"花蕊","tl":"hue-luí","headword":"3e13a361e5c290e6","sources":[{"source":"kautian","id":"4471"},{"source":"stti","id":"101074-1"}],"accents":[],"tags":["植物"],"main":true}
 {"key":"b10d65422eaf53ab","hanji":"征服","tl":"tsing-ho̍k","headword":"53e64a93ae3d21dc","sources":[{"source":"kautian","id":"24488"}],"accents":[],"tags":["勞動"],"main":true}
 {"key":"b10e5257ffcaaa06","hanji":"刑罰","tl":"hîng-hua̍t","headword":"17d5a55f8de433bf","sources":[{"source":"kautian","id":"2240"}],"accents":[],"tags":["法律"],"main":true}
-{"key":"b11074d9beae9268","hanji":"穆","tl":"Bo̍k","headword":"e70e6dcf83e16352","sources":[{"source":"kautian","id":"22057"}],"accents":[],"tags":[],"main":true}
+{"key":"b11074d9beae9268","hanji":"穆","tl":"Bo̍k","headword":"e70e6dcf83e16352","sources":[{"source":"kautian","id":"22057"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"b111b4a6e2b58ab9","hanji":"否定","tl":"hónn-tīng","headword":"b9cf9901810b4e73","sources":[{"source":"kautian","id":"24739"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"b1131793267a8498","hanji":"草坪","tl":"tsháu-pînn","headword":"2ef75b15908e21a7","sources":[{"source":"kautian","id":"18839"}],"accents":[],"tags":[]}
 {"key":"b113cbc5ebbb2e00","hanji":"桌櫃","tl":"toh-kuī","headword":"383537fb3e65fbf1","sources":[{"source":"kautian","id":"6146"}],"accents":[],"tags":["用具"],"main":true}
@@ -62,7 +62,7 @@
 {"key":"b156819d809c195f","hanji":"尿裙仔","tl":"jiō-kûn-á","headword":"414f228804453206","sources":[{"source":"kautian","id":"18316"}],"accents":[],"tags":[],"main":true}
 {"key":"b157f1a7690ac854","hanji":"智覺","tl":"tì-kak","headword":"4d6f6cf3da77c5fb","sources":[{"source":"kautian","id":"14324"}],"accents":[],"tags":[],"main":true}
 {"key":"b15b92d99c6b9146","hanji":"生份人","tl":"tshinn-hūn-lâng","headword":"09fc431dc928193f","sources":[{"source":"kautian","id":"1883"}],"accents":[],"tags":["交陪"]}
-{"key":"b15d621240bdc2c5","hanji":"余","tl":"Û","headword":"b164e662163586c3","sources":[{"source":"kautian","id":"21860"}],"accents":[],"tags":[],"main":true}
+{"key":"b15d621240bdc2c5","hanji":"余","tl":"Û","headword":"b164e662163586c3","sources":[{"source":"kautian","id":"21860"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"b15dc86e7ef53ec7","hanji":"得失","tl":"tik-sit","headword":"0d1f362f1d45af13","sources":[{"source":"kautian","id":"7191"}],"accents":[],"tags":[],"main":true}
 {"key":"b15e38d26e9de024","hanji":"洗骨","tl":"sué-kut","headword":"543a89b70909ae53","sources":[{"source":"kautian","id":"29266"}],"accents":[],"tags":[]}
 {"key":"b15f2d91c722639f","hanji":"生平","tl":"sing-pîng","headword":"62739a35acab6755","sources":[{"source":"kautian","id":"24709"}],"accents":[],"tags":[],"main":true}
@@ -104,7 +104,7 @@
 {"key":"b19c8d1f269b20fe","hanji":"褪腹裼","tl":"thǹg-bat-theh","headword":"4b9d184fe4842c3a","sources":[{"source":"kautian","id":"11894"}],"accents":["臺中偏漳腔"],"tags":["衫仔褲"]}
 {"key":"b19f224288e5685b","hanji":"萵","tl":"ue","headword":"9254356e21a1ac1c","sources":[{"source":"kautian","id":"16378"}],"accents":[],"tags":[],"main":true}
 {"key":"b1a0ff3a7a7a41b1","hanji":"替換","tl":"thuè-uānn","headword":"94bf3ef49520d528","sources":[{"source":"kautian","id":"8505"}],"accents":[],"tags":["動作"]}
-{"key":"b1a198c2f7ae5574","hanji":"俞","tl":"jû","headword":"9009e823fd64ae16","sources":[{"source":"kautian","id":"15177"}],"accents":[],"tags":[],"main":true}
+{"key":"b1a198c2f7ae5574","hanji":"俞","tl":"jû","headword":"9009e823fd64ae16","sources":[{"source":"kautian","id":"15177"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"b1a2a503c63f61e2","hanji":"家具","tl":"ka-kū","headword":"5d72b8f78cfc325f","sources":[{"source":"kautian","id":"22730"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"b1a46f7c0d666a7b","hanji":"五摠頭","tl":"ngóo-tsáng-thâu","headword":"8d0558cc50006d72","sources":[{"source":"kautian","id":"29545"}],"accents":[],"tags":[],"main":true}
 {"key":"b1a76525b601ab4a","hanji":"蕩","tl":"tōng","headword":"1ae94f4172c9ea56","sources":[{"source":"kautian","id":"16973"}],"accents":[],"tags":[],"main":true}

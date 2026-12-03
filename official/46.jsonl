@@ -114,7 +114,7 @@
 {"key":"46a82f0460a52b69","hanji":"數據","tl":"sòo-kì","headword":"03b78bf07a2eebc5","sources":[{"source":"kautian","id":"22567"}],"accents":[],"tags":["網路"],"main":true}
 {"key":"46a9f46fa7e5a2cd","hanji":"車號","tl":"tshia-hō","headword":"967f1792359da576","sources":[{"source":"kautian","id":"24229"}],"accents":[],"tags":["車站"],"main":true}
 {"key":"46aa065f002d7ac0","hanji":"貓咪","tl":"niau-bî","headword":"c78acd74689e562b","sources":[{"source":"kautian","id":"11926"}],"accents":["高雄混合腔"],"tags":["獸"],"main":true}
-{"key":"46aa092db7fc6837","hanji":"驚嘆號","tl":"king-thàn-hō","headword":"876f6e39b3dfb570","sources":[{"source":"stti","id":"102668-1"}],"accents":[],"tags":[]}
+{"key":"46aa092db7fc6837","hanji":"驚嘆號","tl":"king-thàn-hō","headword":"876f6e39b3dfb570","sources":[{"source":"stti","id":"102668-1"}],"accents":[],"tags":["標點"]}
 {"key":"46abc02aeba61fc7","hanji":"高等","tl":"ko-tíng","headword":"207f2a8a8027fb4f","sources":[{"source":"kautian","id":"25205"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"46ad1e98ee8e4203","hanji":"水份","tl":"tsuí-hūn","headword":"a813058b249ddd45","sources":[{"source":"kautian","id":"23699"},{"source":"stti","id":"100363-1"}],"accents":[],"tags":["醫療"],"main":true}
 {"key":"46adb757cb668bae","hanji":"重任","tl":"tiōng-līm","headword":"3dc17a215f780bbf","sources":[{"source":"kautian","id":"30008"}],"accents":[],"tags":[]}

@@ -107,7 +107,7 @@
 {"key":"e97e4d7fda65bb76","hanji":"放帖仔","tl":"pàng-thiap-á","headword":"ba6852c217305f6e","sources":[{"source":"kautian","id":"4030"}],"accents":[],"tags":["風俗"],"main":true}
 {"key":"e97e9589021b6c2d","hanji":"讀取","tl":"tho̍k-tshí","headword":"49b0c23c4bf91bac","sources":[{"source":"taigitv","id":"1805"}],"accents":[],"tags":["軟體","資訊"]}
 {"key":"e97e9b08b9a03ad2","hanji":"電動織鍊仔機","tl":"tiān-tōng tsit-liān-á-ki","headword":"da7f12aea6085ad3","sources":[{"source":"kungge","id":"M6025"}],"accents":[],"tags":["工具"]}
-{"key":"e97fb67e28618076","hanji":"鹿","tl":"lo̍k","headword":"f98e32cdba292032","sources":[{"source":"kautian","id":"8086"},{"source":"stti","id":"104311-1"}],"accents":["臺南混合腔","馬公偏泉腔"],"tags":["獸"],"main":true}
+{"key":"e97fb67e28618076","hanji":"鹿","tl":"lo̍k","headword":"f98e32cdba292032","sources":[{"source":"kautian","id":"8086"},{"source":"stti","id":"104311-1"}],"accents":["臺南混合腔","馬公偏泉腔"],"tags":["獸","姓名"],"main":true}
 {"key":"e97fc611f2ff6853","hanji":"摻","tl":"tshàm","headword":"e20dfe28c96bd6fe","sources":[{"source":"kautian","id":"10526"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"e97fc8e84d7c4381","hanji":"循","tl":"sūn","headword":"540274b93712ab84","sources":[{"source":"kautian","id":"8325"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"e980f8b222504304","hanji":"下日仔","tl":"ē-li̍t-á","headword":"65e725d01c51a8d1","sources":[{"source":"kautian","id":"28317"}],"accents":[],"tags":["時間"]}
@@ -182,4 +182,4 @@
 {"key":"e9fcd576d497b217","hanji":"成做","tl":"tsiânn-tsuè","headword":"2c228525e000ecc9","sources":[{"source":"kautian","id":"2520"}],"accents":[],"tags":["動作"]}
 {"key":"e9ffa42b6d3375d7","hanji":"殺球","tl":"sat-kiû","headword":"49fd3afbf1c7c50a","sources":[{"source":"taigitv","id":"1319"}],"accents":[],"tags":["球類"]}
 {"key":"e9ffb4729ce79cc8","hanji":"阿里山山脈","tl":"A-lí-san Suann-me̍h","headword":"c151e032636bdb5d","sources":[{"source":"stti","id":"101111-1"}],"accents":[],"tags":[]}
-{"key":"e9ffb6fc90353d39","hanji":"官府","tl":"kuann-hú","headword":"142773836655e3ed","sources":[{"source":"kautian","id":"20325"}],"accents":[],"tags":["政治"],"main":true}
+{"key":"e9ffb6fc90353d39","hanji":"官府","tl":"kuann-hú","headword":"142773836655e3ed","sources":[{"source":"kautian","id":"20325"}],"accents":[],"tags":["機關"],"main":true}

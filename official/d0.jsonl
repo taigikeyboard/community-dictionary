@@ -1,5 +1,5 @@
 {"key":"d0022da2c8519f49","hanji":"抾字紙的","tl":"khioh-lī-tsuá--ê","headword":"8f8d72cd11c38a33","sources":[{"source":"kautian","id":"4007"}],"accents":[],"tags":["服務"]}
-{"key":"d0042e828b20f7ec","hanji":"教育部","tl":"Kàu-io̍k-pōo","headword":"2a3ecc0893962506","sources":[{"source":"kautian","id":"30121"}],"accents":[],"tags":["團體","教育"],"main":true}
+{"key":"d0042e828b20f7ec","hanji":"教育部","tl":"Kàu-io̍k-pōo","headword":"2a3ecc0893962506","sources":[{"source":"kautian","id":"30121"}],"accents":[],"tags":["機關","教育"],"main":true}
 {"key":"d004356eac580c23","hanji":"樂手","tl":"ga̍k-tshiú","headword":"b56f51cee3f20445","sources":[{"source":"kautian","id":"25336"}],"accents":[],"tags":[],"main":true}
 {"key":"d0056d206335265e","hanji":"教職員","tl":"kàu-tsit-uân","headword":"58d3165c89a691d5","sources":[{"source":"kautian","id":"25749"}],"accents":[],"tags":["軍公教"],"main":true}
 {"key":"d00aff6486638a24","hanji":"賣掉","tl":"buē-tiāu","headword":"6d5bfe0b5ab66f7c","sources":[{"source":"kautian","id":"24935"}],"accents":[],"tags":["程度"]}
@@ -135,7 +135,7 @@
 {"key":"d0d913b4a92d392d","hanji":"按下","tl":"àn-hā","headword":"f4a7faaa95fef7c7","sources":[{"source":"kautian","id":"26238"}],"accents":[],"tags":["動作"],"main":true}
 {"key":"d0d9671b75c5ebca","hanji":"以為","tl":"í-uî","headword":"439a5e0dfe89ec48","sources":[{"source":"kautian","id":"22414"}],"accents":[],"tags":["心理","心境"],"main":true}
 {"key":"d0da9512e9e40db8","hanji":"能量","tl":"lîng-liōng","headword":"d75ceb180927e45f","sources":[{"source":"kautian","id":"22801"},{"source":"stti","id":"101475-1"}],"accents":[],"tags":["礦物"],"main":true}
-{"key":"d0dac77c957925fd","hanji":"虎","tl":"hóo","headword":"7fd8fa09b3807d0e","sources":[{"source":"kautian","id":"4482"}],"accents":[],"tags":["獸"],"main":true}
+{"key":"d0dac77c957925fd","hanji":"虎","tl":"hóo","headword":"7fd8fa09b3807d0e","sources":[{"source":"kautian","id":"4482"}],"accents":[],"tags":["獸","姓名"],"main":true}
 {"key":"d0dae12b8ccf314f","hanji":"黃酸雨季節","tl":"n̂g-sng-hōo kuì-tseh","headword":"31aa6836315a952b","sources":[{"source":"stti","id":"101623-1"}],"accents":[],"tags":[]}
 {"key":"d0dfa018db595e59","hanji":"扛","tl":"kong","headword":"4309963420bad3de","sources":[{"source":"kautian","id":"14777"}],"accents":[],"tags":[],"main":true}
 {"key":"d0dfe491b4e6e0b8","hanji":"影跡","tl":"iánn-jiah","headword":"e3dd3a157cece509","sources":[{"source":"kautian","id":"13814"}],"accents":[],"tags":[]}

@@ -68,7 +68,7 @@
 {"key":"327b020237ee669a","hanji":"分辨","tl":"hun-piān","headword":"8e5588c0a312ee4b","sources":[{"source":"kautian","id":"23562"}],"accents":[],"tags":["勞動"],"main":true}
 {"key":"327ecd1c0de85865","hanji":"我","tl":"ngóo","headword":"d0cb8b74af783e75","sources":[{"source":"kautian","id":"3140"}],"accents":[],"tags":["代名詞"],"main":true}
 {"key":"3281790b202f0072","hanji":"銀幣","tl":"gûn-pè","headword":"db427e3bdb31c508","sources":[{"source":"kautian","id":"30238"}],"accents":[],"tags":["財產"]}
-{"key":"3281cebaeaa9ac77","hanji":"晁","tl":"Tiâu","headword":"c914374fb58524b2","sources":[{"source":"kautian","id":"21937"}],"accents":[],"tags":[],"main":true}
+{"key":"3281cebaeaa9ac77","hanji":"晁","tl":"Tiâu","headword":"c914374fb58524b2","sources":[{"source":"kautian","id":"21937"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"32821ad7281dc672","hanji":"熇熱","tl":"ho-jua̍h","headword":"2c3a1a69266375ae","sources":[{"source":"kautian","id":"19414"}],"accents":[],"tags":[],"main":true}
 {"key":"32875059a642451c","hanji":"鳥鼠仔","tl":"niáu-tshí-á","headword":"97a6515e1dc91582","sources":[{"source":"taigitv","id":"1672"}],"accents":[],"tags":["電腦"]}
 {"key":"328828f04d412b27","hanji":"草猴","tl":"tsháu-kâu","headword":"037476ea98269fba","sources":[{"source":"kautian","id":"6589"}],"accents":["三峽偏泉腔","臺北偏泉腔","宜蘭偏漳腔","臺南混合腔","高雄混合腔","馬公偏泉腔","新竹偏泉腔","臺中偏漳腔"],"tags":["昆蟲"],"main":true}

@@ -42,7 +42,7 @@
 {"key":"61512edd941c12ed","hanji":"規身軀","tl":"kui-sin-khu","headword":"441b6543bb38b8f3","sources":[{"source":"kautian","id":"7861"}],"accents":[],"tags":["人體"],"main":true}
 {"key":"6151a0841b015b9c","hanji":"總鋪","tl":"tsóng-phoo","headword":"2c1c9c2aa9055c07","sources":[{"source":"kautian","id":"12282"}],"accents":[],"tags":["用具"],"main":true}
 {"key":"6151fa58aef02a03","hanji":"別日","tl":"pa̍t-li̍t","headword":"bb2a32fae76f936b","sources":[{"source":"kautian","id":"2974"}],"accents":[],"tags":["時間"]}
-{"key":"61531d2b62c63337","hanji":"地方政府","tl":"tē-hng tsìng-hú","headword":"3638260e30e3a10e","sources":[{"source":"stti","id":"100672-1"}],"accents":[],"tags":[]}
+{"key":"61531d2b62c63337","hanji":"地方政府","tl":"tē-hng tsìng-hú","headword":"3638260e30e3a10e","sources":[{"source":"stti","id":"100672-1"}],"accents":[],"tags":["機關"]}
 {"key":"6154faab18a6411f","hanji":"哆囉滿","tl":"To-lô-buán","headword":"1771d2664b3855f0","sources":[{"source":"kautian","id":"21668"}],"accents":[],"tags":["地號名"],"main":true}
 {"key":"6157b0f213b44a64","hanji":"空地","tl":"khàng-tuē","headword":"578a7b2ef06e5347","sources":[{"source":"kautian","id":"4384"}],"accents":[],"tags":["厝邊","方位"]}
 {"key":"61580de59dd5dd9c","hanji":"大將","tl":"tāi-tsiòng","headword":"0063526e8ce35d35","sources":[{"source":"kautian","id":"23687"}],"accents":[],"tags":["身世"],"main":true}
@@ -74,7 +74,7 @@
 {"key":"617a3f32f6c23c9a","hanji":"標靶藥物","tl":"piau-pé io̍h-bu̍t","headword":"d1b3f092cff5464c","sources":[{"source":"taigitv","id":"174"}],"accents":[],"tags":["醫療","保健"]}
 {"key":"617b155ffadb37b6","hanji":"菜母","tl":"tshài-bú","headword":"3045ccc2a7958886","sources":[{"source":"kautian","id":"19862"}],"accents":[],"tags":[],"main":true}
 {"key":"617cac48da7b75e4","hanji":"淨零排放","tl":"tsīng-lîng pâi-hòng","headword":"9ef11905db27f38f","sources":[{"source":"taigitv","id":"285"}],"accents":[],"tags":["天氣"]}
-{"key":"617cd4b38488f61e","hanji":"簡","tl":"kán","headword":"e1b39d63c07ef223","sources":[{"source":"kautian","id":"17240"}],"accents":[],"tags":[],"main":true}
+{"key":"617cd4b38488f61e","hanji":"簡","tl":"kán","headword":"e1b39d63c07ef223","sources":[{"source":"kautian","id":"17240"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"617cfc1717abc6d1","hanji":"笒","tl":"gím","headword":"6e5bc56eb22abb74","sources":[{"source":"kautian","id":"15578"}],"accents":[],"tags":[],"main":true}
 {"key":"617edf258e50b403","hanji":"野蠻","tl":"iá-bân","headword":"a31e627c64ddf84c","sources":[{"source":"kautian","id":"8083"}],"accents":[],"tags":["個性"],"main":true}
 {"key":"617fc6b362530e9c","hanji":"電火球仔","tl":"tiān-hé-kiû-á","headword":"9474886ad8fadf12","sources":[{"source":"kautian","id":"10301"}],"accents":[],"tags":["用具"]}

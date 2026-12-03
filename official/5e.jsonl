@@ -58,7 +58,7 @@
 {"key":"5e58ff1a7a767fc7","hanji":"過渡","tl":"kuè-tōo","headword":"237802e3fa18397f","sources":[{"source":"kautian","id":"10218"},{"source":"stti","id":"102097-1"}],"accents":[],"tags":[],"main":true}
 {"key":"5e5922ae926496df","hanji":"虱","tl":"sat","headword":"501f0de8682b204a","sources":[{"source":"kautian","id":"15147"}],"accents":[],"tags":[],"main":true}
 {"key":"5e5aca97a1c08123","hanji":"婢","tl":"pī","headword":"b7f8531560041e77","sources":[{"source":"kautian","id":"15693"}],"accents":[],"tags":[],"main":true}
-{"key":"5e5cb2d0a8482797","hanji":"張許","tl":"Tiunn-Khóo","headword":"964a6f4ee12639b6","sources":[{"source":"kautian","id":"21969"}],"accents":[],"tags":[],"main":true}
+{"key":"5e5cb2d0a8482797","hanji":"張許","tl":"Tiunn-Khóo","headword":"964a6f4ee12639b6","sources":[{"source":"kautian","id":"21969"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"5e5cd9db5299ccb1","hanji":"抹茶","tl":"buah-tê","headword":"ff12232e3dae1314","sources":[{"source":"taigitv","id":"932"}],"accents":[],"tags":["飲料","植物"]}
 {"key":"5e5f23a9b32e69d2","hanji":"萬巒鄉","tl":"Bān-bân-hiong","headword":"30565523b68afe6c","sources":[{"source":"kautian","id":"21166"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"5e5f8fd303f696e2","hanji":"強拍","tl":"kiông-phik","headword":"0d895446b1be623a","sources":[{"source":"stti","id":"104140-1"}],"accents":[],"tags":[]}

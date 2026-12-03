@@ -94,7 +94,7 @@
 {"key":"31a1cf92ed40c885","hanji":"挐氅氅","tl":"lû-tsháng-tsháng","headword":"da2cfaf7b90f57f3","sources":[{"source":"kautian","id":"5977"}],"accents":[],"tags":["狀態"]}
 {"key":"31a2c5201d1929e8","hanji":"桐","tl":"tâng","headword":"c95ea4eb8dd74c17","sources":[{"source":"kautian","id":"15509"}],"accents":[],"tags":[],"main":true}
 {"key":"31a465b3f2e5a45b","hanji":"捲螺仔風","tl":"kńg-lê-á-hong","headword":"858511f07bef86fd","sources":[{"source":"kautian","id":"7416"},{"source":"stti","id":"102495-2"}],"accents":["臺北偏泉腔","臺南混合腔","高雄混合腔","新竹偏泉腔","臺中偏漳腔"],"tags":["現象","災害"],"main":true}
-{"key":"31a4df5552ea1a13","hanji":"畢","tl":"pit","headword":"edf7ab2ddaa53c54","sources":[{"source":"kautian","id":"15808"}],"accents":[],"tags":[],"main":true}
+{"key":"31a4df5552ea1a13","hanji":"畢","tl":"pit","headword":"edf7ab2ddaa53c54","sources":[{"source":"kautian","id":"15808"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"31a50edce24cb5d0","hanji":"鼻目喙","tl":"phīnn-ba̍k-tshuì","headword":"b35947182e82177f","sources":[{"source":"kautian","id":"10944"}],"accents":[],"tags":["人體"],"main":true}
 {"key":"31a5e2bdcc50c8b2","hanji":"棉布","tl":"mî-pòo","headword":"f3e26a70fba5fdb4","sources":[{"source":"kungge","id":"A3013"}],"accents":[],"tags":[]}
 {"key":"31a6a25c453cd997","hanji":"落任","tl":"lo̍h-jīm","headword":"33769b2a5c129499","sources":[{"source":"kautian","id":"19318"}],"accents":[],"tags":[],"main":true}
@@ -135,13 +135,13 @@
 {"key":"31d5887d050de64e","hanji":"軋","tl":"kauh","headword":"d2cf34ec959b2c91","sources":[{"source":"kautian","id":"4486"}],"accents":[],"tags":["運輸"],"main":true}
 {"key":"31d5ac6a07de5145","hanji":"坐底","tl":"tsē-té","headword":"e4442bbad9e19a97","sources":[{"source":"kautian","id":"14046"}],"accents":[],"tags":["動作"]}
 {"key":"31d878cce0a284d4","hanji":"雙溪區","tl":"Siang-khe-khu","headword":"2acc1f8cb4a4ca97","sources":[{"source":"kautian","id":"20929"}],"accents":[],"tags":["縣市"],"main":true}
-{"key":"31d88aaef862f796","hanji":"夾注號","tl":"kiap-tsù-hō","headword":"9939724e1361d05d","sources":[{"source":"stti","id":"100825-1"}],"accents":[],"tags":[]}
+{"key":"31d88aaef862f796","hanji":"夾注號","tl":"kiap-tsù-hō","headword":"9939724e1361d05d","sources":[{"source":"stti","id":"100825-1"}],"accents":[],"tags":["標點"]}
 {"key":"31d8b2041ee0a3f9","hanji":"瓊花","tl":"khîng-hue","headword":"0bc08846280aab02","sources":[{"source":"kautian","id":"12799"}],"accents":[],"tags":["花草"],"main":true}
 {"key":"31d8f90cca11f369","hanji":"多謝","tl":"to-siǎ","headword":"75ba5eaa36f67b8a","sources":[{"source":"kautian","id":"2415"}],"accents":["鹿港偏泉腔"],"tags":["交陪"]}
 {"key":"31d906a2b7a0f701","hanji":"花莓","tl":"hue-m̂","headword":"b6ee7e713c6dc466","sources":[{"source":"kautian","id":"4452"}],"accents":[],"tags":["植物"],"main":true}
 {"key":"31d951ec002dddcb","hanji":"沉底","tl":"tîm-tué","headword":"beff1a9a2a142f46","sources":[{"source":"kautian","id":"3302"}],"accents":[],"tags":["動作","狀態"]}
 {"key":"31db8b32195277a1","hanji":"轉彎","tl":"tńg-uan","headword":"6f73412bd823d69e","sources":[{"source":"kautian","id":"12646"}],"accents":[],"tags":[],"main":true}
-{"key":"31dd08345f24918d","hanji":"陳廖","tl":"Tân-Liāu","headword":"0fa870253ccf063d","sources":[{"source":"kautian","id":"21990"}],"accents":[],"tags":[],"main":true}
+{"key":"31dd08345f24918d","hanji":"陳廖","tl":"Tân-Liāu","headword":"0fa870253ccf063d","sources":[{"source":"kautian","id":"21990"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"31decf828d2c1196","hanji":"阿兄","tl":"a-hiann","headword":"667fe36ad8ae0795","sources":[{"source":"kautian","id":"4520"}],"accents":[],"tags":["稱呼","家庭"],"main":true}
 {"key":"31e09a916f54c393","hanji":"贏面","tl":"iânn-bīn","headword":"02be9882f3bf70a6","sources":[{"source":"kautian","id":"13024"}],"accents":[],"tags":[],"main":true}
 {"key":"31e14f91764cadfe","hanji":"焦燥劑","tl":"ta-sò-tse","headword":"42bbfe9566c84c25","sources":[{"source":"stti","id":"104063-1"}],"accents":[],"tags":[]}

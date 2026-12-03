@@ -5,7 +5,7 @@
 {"key":"7e06cd003ef24c60","hanji":"蹌跤雞","tl":"tshíng-kha-kue","headword":"efc715e37a1695fb","sources":[{"source":"kautian","id":"12400"}],"accents":[],"tags":[]}
 {"key":"7e0830e1d1934b89","hanji":"北投區","tl":"Pak-tâu-khu","headword":"208483e996150303","sources":[{"source":"kautian","id":"20891"}],"accents":[],"tags":["縣市"],"main":true}
 {"key":"7e0cd2550cc98c5a","hanji":"捏頭","tl":"lia̍p-thâu","headword":"ba1d39a82e046022","sources":[{"source":"kungge","id":"P4015"}],"accents":[],"tags":[]}
-{"key":"7e0d32aff817f22b","hanji":"游","tl":"iû","headword":"91742b64837ec1af","sources":[{"source":"kautian","id":"16060"}],"accents":[],"tags":[],"main":true}
+{"key":"7e0d32aff817f22b","hanji":"游","tl":"iû","headword":"91742b64837ec1af","sources":[{"source":"kautian","id":"16060"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"7e0df42728f5dd56","hanji":"皮箱","tl":"phê-siunn","headword":"c6f575becdac32f8","sources":[{"source":"kautian","id":"2000"}],"accents":[],"tags":["用具","旅行"]}
 {"key":"7e0f3fd390d1dd45","hanji":"人權","tl":"lîn-kuân","headword":"588eade7bc693245","sources":[{"source":"kautian","id":"160"}],"accents":[],"tags":["法律"]}
 {"key":"7e116f9a1d1815d1","hanji":"淘汰賽","tl":"tô-thài sài","headword":"af1ec716638807c5","sources":[{"source":"taigitv","id":"88"}],"accents":[],"tags":["野球","球類"]}
@@ -40,7 +40,7 @@
 {"key":"7e36bc34b14582e7","hanji":"盤數","tl":"puânn-siàu","headword":"0d5ccd1e435a75ea","sources":[{"source":"kautian","id":"11235"}],"accents":[],"tags":["財務"],"main":true}
 {"key":"7e3b2e0af41dda79","hanji":"深深","tl":"tshim-tshim","headword":"56a255a0c82b5a47","sources":[{"source":"kautian","id":"23239"}],"accents":[],"tags":["程度"],"main":true}
 {"key":"7e3ff14a7ba9d55a","hanji":"袂講得","tl":"buē-kóng-tit","headword":"909ee9a9d4bfe6a8","sources":[{"source":"kautian","id":"6663"}],"accents":[],"tags":["個性"]}
-{"key":"7e3ff2f1baf832ce","hanji":"苗","tl":"biâu","headword":"18c379780af3b930","sources":[{"source":"kautian","id":"15352"}],"accents":[],"tags":[],"main":true}
+{"key":"7e3ff2f1baf832ce","hanji":"苗","tl":"biâu","headword":"18c379780af3b930","sources":[{"source":"kautian","id":"15352"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"7e418d16d5561879","hanji":"散佈","tl":"sàn-pòo","headword":"ca431efb0c08499a","sources":[{"source":"kautian","id":"25254"}],"accents":[],"tags":[],"main":true}
 {"key":"7e456c4f96e6797a","hanji":"侵蝕作用","tl":"tshim-si̍t tsok-iōng","headword":"3181689ee75ba143","sources":[{"source":"stti","id":"101127-1"}],"accents":[],"tags":[]}
 {"key":"7e487eebc01e6130","hanji":"救命","tl":"kiù-miā","headword":"725dd3b07c44a0ef","sources":[{"source":"kautian","id":"25229"}],"accents":[],"tags":["醫療"],"main":true}
@@ -87,7 +87,7 @@
 {"key":"7e83d1f245203afd","hanji":"拚價數","tl":"piànn-kè-siàu","headword":"b9ee3f2dabc217b7","sources":[{"source":"kautian","id":"18471"}],"accents":[],"tags":[],"main":true}
 {"key":"7e844934ec353a9a","hanji":"學寮","tl":"o̍h-liâu","headword":"4856bbab967b789e","sources":[{"source":"kautian","id":"11634"}],"accents":[],"tags":["建築","教育"]}
 {"key":"7e851d774e27d96e","hanji":"壁爐","tl":"piah-lôo","headword":"c61d744ad8bf4805","sources":[{"source":"kautian","id":"28806"}],"accents":[],"tags":["用具"],"main":true}
-{"key":"7e85d887d2381559","hanji":"元","tl":"guân","headword":"22828772ba217910","sources":[{"source":"kautian","id":"14642"}],"accents":[],"tags":[],"main":true}
+{"key":"7e85d887d2381559","hanji":"元","tl":"guân","headword":"22828772ba217910","sources":[{"source":"kautian","id":"14642"}],"accents":[],"tags":["姓名"],"main":true}
 {"key":"7e87ec8d1a079f4d","hanji":"長尾星","tl":"tn̂g-bué-tshenn","headword":"c9f61ace7e68112a","sources":[{"source":"kautian","id":"4542"}],"accents":[],"tags":["天文","狀態"],"main":true}
 {"key":"7e88e9af4e89f27a","hanji":"拄","tl":"tuh","headword":"9455e80f1316cdcb","sources":[{"source":"kautian","id":"29663"}],"accents":[],"tags":[],"main":true}
 {"key":"7e894849f2a78c7b","hanji":"橐","tl":"lok","headword":"f8f0621556c9935e","sources":[{"source":"kautian","id":"11700"}],"accents":[],"tags":["動作"],"main":true}

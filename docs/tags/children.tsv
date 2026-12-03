@@ -52,7 +52,7 @@ group	child	tl	ja	en	sources	status
 親情	婚姻	hun-in	結婚	Marriage	教典 性別、婚姻; 新詞 婚姻	confirmed 2026-12-02
 人物	身世	sin-sè	身の上	Status	教典 地位、身世、背景	confirmed 2026-12-02
 人物	民族	bîn-tso̍k	民族	Peoples	教典 人種、民族; 新詞 民族	confirmed 2026-12-02
-人物	身份	sin-hūn	身分	Roles	新詞 身分, 學生, 人名	confirmed 2026-12-02
+人物	身份	sin-hūn	身分	Roles	新詞 身分, 學生	confirmed 2026-12-02
 頭路	服務	ho̍k-bū	サービス業	Services	教典 服務業及其他	confirmed 2026-12-02
 頭路	農業	lông-gia̍p	農林業	Farming	教典 農林業; 新詞 農業	confirmed 2026-12-02
 頭路	軍公教	kun-kong-kàu	公務員	Public service	教典 軍公教業	confirmed 2026-12-02
@@ -113,8 +113,8 @@ group	child	tl	ja	en	sources	status
 語詞	代名詞	tāi-bîng-sû	代名詞	Pronouns	教典 代名詞	confirmed 2026-12-02
 語詞	助詞	tsōo-sû	助詞・感動詞	Particles	教典 助詞、嘆詞 (accepted non-headword)	confirmed 2026-12-02
 語詞	疑問詞	gî-būn-sû	疑問詞	Question words	教典 疑問詞 (accepted non-headword)	confirmed 2026-12-02
-人物	姓名	sènn-miâ	人名	Names	luke871016 內政部菜市仔名	confirmed 2026-12-03
-生理	公司	kong-si	会社	Companies	luke871016 台_臺 (台電, 台肥, 台視)	confirmed 2026-12-03
-社會	機關	ki-kuan	官公庁	Government bodies	luke871016 一府五院	confirmed 2026-12-03
-讀冊	標點	piau-tiám	句読点	Punctuation	luke871016 教典僻智識	confirmed 2026-12-03
-𨑨迌	歌	kua	歌	Songs	luke871016 台_臺 (台語歌, 台灣歌)	confirmed 2026-12-03
+人物	姓名	sènn-miâ	人名	Names	教典 百家姓 (N畫); 新詞 人名; luke871016 內政部菜市仔名	confirmed 2026-12-03
+生理	公司	kong-si	会社	Companies	by-Hanji list; luke871016 台_臺 (台電, 台肥, 台視)	confirmed 2026-12-03
+社會	機關	ki-kuan	官公庁	Government bodies	by-Hanji list (WORD_CHILDREN); luke871016 一府五院	confirmed 2026-12-03
+讀冊	標點	piau-tiám	句読点	Punctuation	by-Hanji list; luke871016 教典僻智識	confirmed 2026-12-03
+𨑨迌	歌	kua	歌	Songs	by-Hanji list; luke871016 台_臺 (台語歌, 台灣歌)	confirmed 2026-12-03
