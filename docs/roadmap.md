@@ -1710,3 +1710,40 @@ Zh index build 3–7 ms, a query 0.25–0.5 ms over 26,371 cards (the Taiwanese 
   list (PR conflicts, no per-value source); one mixed file with a `kind` field (the importer would
   rewrite shared files, CI would judge per line); per-sense equivalents (`meaning` has no senses);
   the reference dictionaries' Mandarin (maintainer: not this round).
+
+## Latency monitoring (2026-12-03)
+
+Maintainer 2026-12-03: 「我希望CI能夠測量網站latency」, 「檢查載入頁面速度、搜尋框搜尋速度等等」,
+on GitHub's free minutes (public repository: GitHub-hosted runners are free). One round.
+
+- **Live latency** (`scripts/latency.js`, `.github/workflows/latency.yml`): headless Chromium
+  (Playwright, installed in the job only; the site keeps no dependencies) against the live site,
+  daily at 11:17 Taiwan time and after each successful `pages` deploy. Each run is a fresh context
+  (cache off) under one fixed throttle: 9 Mbps down, 1.5 Mbps up, 150 ms RTT, CPU ×4 (fixed numbers,
+  not a DevTools preset). Measured, median of 5 runs: homepage first byte and word of the day shown;
+  揣詞 cold until 「嘴巴」 lists 喙; a word page cold until its card shows; per keystroke (食, tsia̍h,
+  嘴巴, father, a) the input handler's time and the time to the frame after the redraw, once every
+  word (reference dictionaries included) is in; the
+  transfer size of home / search / official / reference.json. Output: the job summary, one JSON
+  line a run on the `latency-data` branch (written by a second job, the only one holding a write
+  token), `::warning::` over `BUDGET_MS` (never a failure: shared machines vary run to run).
+- **Size budget** (`scripts/size-budget.js`, `validate.yml` on every pull request and push): the
+  built `dist/` data files' gzip -9 size against `BUDGET_KB` (≈1.2× the 2026-12-03 build for the three
+  big files); over budget fails the check, and a raise lands on `main` first. Run from the base revision, so a pull request cannot raise its own budget.
+- First measurement (2026-12-03, one local run, Apple silicon, throttled as above): first byte
+  519 ms, homepage 1,354 ms, 揣詞 cold 5,473 ms, word page cold 5,216 ms, keystrokes 34–67 ms;
+  search.json 1,474 KB, official.json 1,941 KB, reference.json 855 KB transferred.
+
+| Phase | Type | Scope | Status |
+|---|---|---|---|
+| L1 | `feat(ci)` | `scripts/latency.js`, `latency.yml`, `scripts/size-budget.js`, `validate.yml` step | Pending |
+
+### Best practices alignment
+
+- Lab measurement under a fixed throttle for trends, budgets on bytes for gates: web.dev
+  performance budgets (resource-size budgets are stable, timing in shared CI is noisy).
+- `code-review-rules.md` §9: the maintainer asked for numbers, so signposts and medians are in scope;
+  timings warn, only sizes fail.
+- Deliberately not adopted: Lighthouse CI (its page-load scores miss the search flow); real-user
+  monitoring (a third-party beacon on the page; maintainer's call, not this round); a GitHub Pages
+  site for charts (the JSON lines suffice until a trend is wanted).

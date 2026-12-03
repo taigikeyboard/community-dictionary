@@ -26,7 +26,8 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: tree
           fetch-depth: 0
-          # the unit tests import vendor/taigi-converter (build-time romanization)
+          # the unit tests and the size budget's build import vendor/taigi-converter (build-time
+          # romanization)
           submodules: true
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -57,3 +58,10 @@ jobs:
       - name: Compile
         working-directory: tree
         run: node ../tools/scripts/compile.js
+      # the site as readers download it, against the budgets of the base revision (roadmap § Latency
+      # monitoring)
+      - name: Size budget
+        working-directory: tree
+        run: |
+          node scripts/build-site.js
+          node ../tools/scripts/size-budget.js .

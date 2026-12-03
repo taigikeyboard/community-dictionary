@@ -30,7 +30,8 @@ build: ## Build the site into dist/
 preview: build ## Build, then serve dist/ at http://127.0.0.1:8000
 	node scripts/serve.js
 
-ci: test validate build ## Same gates as the Pages workflow
+ci: test validate build ## Same gates as the Pages and validate workflows
+	node scripts/size-budget.js
 
 worker-setup: ## Install wrangler for the submission Worker
 	npm ci --prefix worker

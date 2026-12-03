@@ -1,0 +1,74 @@
+# Measures the live site's latency (roadmap § Latency monitoring): page loads, search and keystrokes
+# under a fixed throttle (scripts/latency.js), daily and after each deploy. The medians go to the
+# job summary, a warning when over budget, and one JSON line a run on the latency-data branch.
+# Public repository: GitHub-hosted runners cost no Actions minutes.
+name: latency
+
+on:
+  schedule:
+    # 11:17 Taiwan time, off the hour (scheduled runs on the hour start late)
+    - cron: '17 3 * * *'
+  workflow_run:
+    workflows: [pages]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: latency
+  cancel-in-progress: false
+
+jobs:
+  # npm, the browser download and Chromium run here, with a read-only token and no stored credentials
+  measure:
+    # after a deploy only when it published
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    outputs:
+      line: ${{ steps.measure.outputs.line }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      # pinned here: the site itself has no dependencies to pin it in
+      - run: npm i --no-save playwright@1.65.2
+      - run: npx playwright install --with-deps chromium
+      - id: measure
+        env:
+          # the deployed commit when a deploy triggered the run
+          DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          node scripts/latency.js --out "$RUNNER_TEMP/latency.jsonl"
+          echo "line=$(cat "$RUNNER_TEMP/latency.jsonl")" >> "$GITHUB_OUTPUT"
+
+  # the only job with a write token: appends the line to the latency-data branch
+  record:
+    needs: measure
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: README.md
+      - name: Append to the latency-data branch
+        env:
+          LINE: ${{ needs.measure.outputs.line }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --depth 1 origin latency-data; then
+            git worktree add -B latency-data "$RUNNER_TEMP/data" FETCH_HEAD
+          else
+            git worktree add --orphan -b latency-data "$RUNNER_TEMP/data"
+          fi
+          printf '%s\n' "$LINE" >> "$RUNNER_TEMP/data/latency.jsonl"
+          git -C "$RUNNER_TEMP/data" add latency.jsonl
+          git -C "$RUNNER_TEMP/data" commit -m "chore(latency): $(date -u +%FT%H:%MZ)"
+          git -C "$RUNNER_TEMP/data" push origin latency-data
