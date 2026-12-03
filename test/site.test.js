@@ -414,7 +414,7 @@ test('index.html preloads the word files exactly on the routes whose page draws 
   const source = page.match(/if \((\/\^#.*?\/)\.test\(location\.hash\)\)/)[1];
   const preloads = new Function(`return ${source}`)();
   // the pages that call loadRows as they render (site/app.js, submit-page.js readingPage)
-  const drawing = new Set(['search', 'word', 'tag', 'contributor', 'contributors', 'attest', 'add']);
+  const drawing = new Set(['search', 'tag', 'contributor', 'contributors', 'attest', 'add']);
   const key = 'a'.repeat(16);
   const hashes = ['', '#/', '#/search', '#/search/x', '#/word/喙/tshuì', '#/word', '#/word/a', '#/tag/動物', '#/tag/', '#/contributor/octocat', '#/contributor', '#/contributors', '#/contributors/x',
     `#/attest/${key}`, `#/add/${key}`, '#/mine', `#/edit/octocat/${key}`, '#/submit', '#/submit/accent', '#/questions', '#/ref/喙/tshuì'];

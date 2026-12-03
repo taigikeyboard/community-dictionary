@@ -2,9 +2,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { audioText, MANIFEST_PATH, parseManifest } from '../lib/audio.js';
-import { credit, fromItaigi, pairText } from '../lib/entry.js';
+import { cardsFile, credit, fromItaigi, pairText } from '../lib/entry.js';
 import { foldSearch } from '../site/logic.js';
-import { examplesFile, officialHeadword, packOfficialRow } from '../lib/official.js';
+import { officialHeadword, packOfficialRow } from '../lib/official.js';
 import { packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { checkEquivalents, checkOfficial, checkTree } from './check-tree.js';
@@ -152,15 +152,38 @@ export function withAudio(rows, manifestText) {
   return rows.map((row) => (recorded.has(audioText(row.tl)) ? { ...row, audio: true } : row));
 }
 
-// The examples the word page fetches: dist/<examplesFile>, one per headword prefix, { headword:
-// [example, …] }: a headword's own 教典 例句 (official/examples.jsonl; roadmap § 俗唸作, 合音唸作 and
-// 例句) as [hanji, tl], or, for a card with none of its own, the 教典 例句 quoted on it (`quoted`,
-// scripts/quoted-examples.js) as [hanji, tl, 詞目id, row key, 詞目 Hanji].
-export async function writeExamples(outDir, lines, quoted) {
-  await mkdir(join(outDir, 'examples'), { recursive: true });
-  const byHeadword = [...lines.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])]), ...quoted];
-  const files = Map.groupBy(byHeadword, ([headword]) => examplesFile(headword));
-  await Promise.all([...files].map(([file, group]) => writeFile(join(outDir, file), JSON.stringify(Object.fromEntries(group)))));
+// Examples by headword, as the word page's card files carry them: a headword's own 教典 例句
+// (official/examples.jsonl; roadmap § 俗唸作, 合音唸作 and 例句) as [hanji, tl], or, for a card with
+// none of its own, the 教典 例句 quoted on it (`quoted`, scripts/quoted-examples.js) as
+// [hanji, tl, 詞目id, row key, 詞目 Hanji].
+const examplesByHeadword = (lines, quoted) => new Map([...lines.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])]), ...quoted]);
+
+// The word page's files (roadmap § Faster cold start C2): dist/<cardsFile(key)>, all 256 prefixes
+// written (an empty one when no key has it), { key: { rows, examples? } } for every row: `rows` its
+// headword's rows and the rows lending that headword a reading (official.otherAccents), in load
+// order and in their search.json / official.json form (`stored`, parallel to `rows`), so
+// logic.js headwordGroups draws the card it draws from every row; `examples` the headword's
+// (examplesByHeadword), left out when it has none.
+export async function writeCards(outDir, rows, stored, examples) {
+  const members = new Map();
+  const add = (headword, i) => members.set(headword, (members.get(headword) ?? new Set()).add(i));
+  for (const [i, row] of rows.entries()) {
+    add(row.headword, i);
+    for (const { headword } of row.official?.otherAccents ?? []) add(headword, i);
+  }
+  // one JSON text per headword, shared by its keys; members were added in load order
+  const payloads = new Map();
+  const payload = (headword) => {
+    if (!payloads.has(headword)) {
+      const own = examples.get(headword);
+      payloads.set(headword, JSON.stringify({ rows: [...members.get(headword)].map((i) => stored[i]), ...(own?.length && { examples: own }) }));
+    }
+    return payloads.get(headword);
+  };
+  const byFile = Map.groupBy(rows, (row) => cardsFile(row.key));
+  const files = Array.from({ length: 256 }, (_, n) => cardsFile(n.toString(16).padStart(2, '0')));
+  await mkdir(join(outDir, 'cards'), { recursive: true });
+  await Promise.all(files.map((file) => writeFile(join(outDir, file), `{${(byFile.get(file) ?? []).map((row) => `${JSON.stringify(row.key)}:${payload(row.headword)}`).join(',')}}`)));
 }
 
 // The community's equivalents (equivalents/) by row key, each row taking its card's (`rows` after
@@ -210,7 +233,7 @@ export function withEquivalents(rows, cards) {
   });
 }
 
-// Writes the dist/ files the header names, and dist/examples/; returns false (after logging)
+// Writes the dist/ files the header names, and dist/cards/; returns false (after logging)
 // on invalid entries, official readings or equivalents.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
 // command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule.
@@ -246,7 +269,7 @@ export async function compile(root, { romanize } = {}) {
   await writeFile(join(outDir, 'search.json'), `${JSON.stringify(attested)}\n`);
   await writeFile(join(outDir, 'official.json'), `${JSON.stringify(unattested)}\n`);
   const quoted = quotedExamples(rows, official.examples);
-  await writeExamples(outDir, official.examples, quoted);
+  await writeCards(outDir, loadOrder, [...attested, ...unattested], examplesByHeadword(official.examples, quoted));
   const reference = buildReference(readings, new Set(rows.map((row) => pairText(row.hanji, row.tl))));
   const packed = orderReference(reference.rows).map((row) => packReferenceRow({ ...row, ...romanize?.(row.tl) }));
   await writeFile(join(outDir, REFERENCE_FILE), `${JSON.stringify(packed)}\n`);

@@ -2,10 +2,10 @@ import { renderAccentForm, renderAddReading } from './accent-page.js';
 import { currentUser, signOut } from './account.js';
 import { cardList, referenceCard } from './cards.js';
 import { discussionSection } from './discussion.js';
-import { loadExamples, loadHome, loadReference, loadRows } from './data.js';
+import { loadCard, loadHome, loadReference, loadRows } from './data.js';
 import { h } from './dom.js';
 import { homeWords, sectionHead } from './home.js';
-import { contributorIndex, headwordGroups, headwordOf, parseRoute, questionsRoute, wordRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
+import { contributorIndex, headwordGroups, parseRoute, questionsRoute, wordRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { renderEdit, renderMine } from './mine-page.js';
 import { renderQuestion, renderQuestions } from './questions-page.js';
@@ -50,18 +50,18 @@ function renderSearch() {
 
 // A cards page: `title` over a lead line (a tag's Tâi-lô), then the words `pick(rows)` chooses,
 // as headword cards (each with every reading of its headword); a failed load says so in place of
-// the cards. Without
-// `headword` (the word page, whose title already names the word) the list is the word page's own.
-function renderCards(title, lead, pick, { headword = true, above = [] } = {}) {
+// the cards. `load` gives { rows, examples }: every word by default, the word page its own card's
+// (data.js loadCard). Without `headword` (the word page, whose title already names the word) the
+// list is the word page's own.
+const everyWord = async () => ({ rows: await loadRows(), examples: null });
+function renderCards(title, lead, pick, { headword = true, above = [], load = everyWord } = {}) {
   document.title = pageTitle(title);
   const list = h('div', { class: headword ? 'cards' : 'cards cards-word' });
   view.replaceChildren(backButton(), hero(title, lead, { isReading: true }), ...above, list);
   // the session decides which attestation a card's 修改 edits (one's own, else the earliest)
-  Promise.all([loadRows(), currentUser()])
-    .then(async ([rows, user]) => {
+  Promise.all([load(), currentUser()])
+    .then(([{ rows, examples }, user]) => {
       const groups = headwordGroups(pick(rows), rows);
-      // the word page: its headwords' official examples, in before the cards are drawn
-      const examples = headword ? null : new Map(await Promise.all(groups.map(async ([first]) => [headwordOf(first), await loadExamples(headwordOf(first))])));
       cardList(list, groups, { headword, user, examples });
       // the word page: each headword's discussion under the cards
       if (!headword && list.isConnected) list.after(...groups.map((group) => discussionSection(group, user, { named: groups.length > 1 })));
@@ -109,7 +109,7 @@ const renderContributor = (name) => renderCards(name, null, (rows) => wordsByCon
 
 // A word's page: its card, under the word itself.
 const renderWord = (hanji, tl) =>
-  renderCards(wordTitle({ hanji, tl }), null, (rows) => wordsSpelled(rows, hanji, tl), { headword: false });
+  renderCards(wordTitle({ hanji, tl }), null, (rows) => wordsSpelled(rows, hanji, tl), { headword: false, load: () => loadCard(hanji, tl) });
 
 // A reference dictionary's word (roadmap § Reference dictionaries): its card, from reference.json
 // alone (the main data is not loaded). A word no longer there was added by a contributor since the

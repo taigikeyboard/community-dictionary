@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
@@ -10,16 +10,24 @@ import { gzipSync } from 'node:zlib';
 // (or pass it: node size-budget.js <root>).
 
 // gzip -9 KB, about 1.2× the 2026-12-03 build (search 1,394, official 1,854, reference 838; home 7,
-// given a round 16): room for months of contributions, not for a format change nobody measured.
+// given a round 16; the largest word page card file, cards/*.json, 34): room for months of
+// contributions, not for a format change nobody measured.
 const BUDGET_KB = { 'home.json': 16, 'search.json': 1700, 'official.json': 2300, 'reference.json': 1000 };
+// a directory's size is its largest file's: the one a reader may have to fetch
+const DIRECTORY_BUDGET_KB = { cards: 42 };
 
 const root = process.argv[2] ?? process.cwd();
 const lines = ['| File | gzip | Budget |', '|---|---|---|'];
 const over = [];
-for (const [file, budget] of Object.entries(BUDGET_KB)) {
-  const kb = Math.round(gzipSync(await readFile(join(root, 'dist', file)), { level: 9 }).length / 1024);
+const gzipKb = async (file) => Math.round(gzipSync(await readFile(join(root, 'dist', file)), { level: 9 }).length / 1024);
+const largest = async (dir) => Math.max(...(await Promise.all((await readdir(join(root, 'dist', dir))).map((name) => gzipKb(join(dir, name))))));
+const sizes = [
+  ...(await Promise.all(Object.entries(BUDGET_KB).map(async ([file, budget]) => [file, await gzipKb(file), budget]))),
+  ...(await Promise.all(Object.entries(DIRECTORY_BUDGET_KB).map(async ([dir, budget]) => [`${dir}/ (largest)`, await largest(dir), budget]))),
+];
+for (const [file, kb, budget] of sizes) {
   lines.push(`| ${file} | ${kb} KB | ${budget} KB |`);
-  if (kb > budget) over.push(`size-budget: dist/${file} is ${kb} KB gzip, over its ${budget} KB budget; shrink it, or raise BUDGET_KB in scripts/size-budget.js on main first (CI reads the budget from the base revision) and re-run`);
+  if (kb > budget) over.push(`size-budget: dist/${file} is ${kb} KB gzip, over its ${budget} KB budget; shrink it, or raise its budget in scripts/size-budget.js on main first (CI reads the budget from the base revision) and re-run`);
 }
 console.log(lines.join('\n'));
 for (const line of over) console.error(line);

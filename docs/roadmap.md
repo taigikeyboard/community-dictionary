@@ -903,9 +903,9 @@ Maintainer choices (2026-12-02, all the recommended options):
   義項 解說 and the audio file names are not imported. A 詞目 that heads no line (no Tâi-lô, or its
   readings all belong to a lower 詞目id) has nowhere to show them: dropped and listed in
   `official/dropped.tsv`.
-- Loaded on the word page only: compile writes `dist/examples/<hh>.json` (hh = headword's first two
-  hex digits, `{headword: [[hanji, tl], …]}`); the word page fetches the files of the headwords it
-  shows before drawing the cards (no layout shift), and lists every official example in the 例句
+- Loaded on the word page only: each key's card in `dist/cards/<kk>.json` carries its headword's
+  examples as `[[hanji, tl], …]` (§ Faster cold start C2; before it, `dist/examples/<hh>.json` by
+  headword prefix); the word page has them before drawing the card (no layout shift), and lists every official example in the 例句
   row of the first reading 教典 credits (the 詞目's `main` reading leads a card, then community readings), after the
   community's. No cap (community's 5 is a form limit); the official example limit is 1,000
   characters (the longest 教典 Tâi-lô is 451).
@@ -1192,7 +1192,7 @@ evidence** (review), never proof alone. `HANJI_UNIT_RE` exported from `import-of
   nothing — none today); a run never crosses punctuation unless the word's own spelling has it
   (人比人，氣死人); a sentence that is the word alone is no example of it but still covers shorter
   words; a spelling another 詞目's 語音差異 gives (otherAccents) counts as shared. Quoted sentences
-  ride in `dist/examples/<hh>.json` as `[hanji, tl, 詞目id, row key, 詞目 Hanji]` and show under the
+  ride in the card files (`dist/cards/<kk>.json`, § Faster cold start C2) as `[hanji, tl, 詞目id, row key, 詞目 Hanji]` and show under the
   reading they were found for with a 教典〈詞目〉 link. Result: 5,207 sentences on 3,075 cards.
 - `official/` never edited for a 教典 mistake (BY-ND); findings go to `docs/audit/official.tsv`.
 - Every write: dry run by default, `--write`, every planned file through `checkEntryFile` and the
@@ -1530,7 +1530,8 @@ Maintainer choices (2026-12-03):
 
 - Community examples live in each attestation's `examples` (`lib/entry.js`); 3 contributor files
   hold one; no iTaigi file does. Official examples: `official/examples.jsonl` per 教典 headword
-  (10,779), written to `dist/examples/<hh>.json` by `scripts/compile.js:150-158`, fetched per
+  (10,779), written to `dist/examples/<hh>.json` by `scripts/compile.js:150-158` (superseded by
+  § Faster cold start C2: `dist/cards/`, `site/data.js loadCard`), fetched per
   headword on the word page (`site/data.js:72-79`, `site/app.js:60-61`) and listed after the
   community's in the 例句 row of the first reading 教典 credits (`site/cards.js:16-25,171,229-237`).
 - Spelling evidence: `syllablesOf`, `align`, `kautianEvidence` (`scripts/audit.js:47-132`).
@@ -1614,7 +1615,7 @@ Maintainer choices (2026-12-03):
   `:271`). Official IDs are stable per (source, id) (`lib/official.js:97,127`).
 - The pattern to follow: `official/examples.jsonl` (`lib/official.js:78,222-251`), checked through
   `scripts/check-tree.js:33,59` by both tree gates (`scripts/validate.js:157`,
-  `scripts/compile.js:167-171`), written to `dist/examples/<hh>.json`
+  `scripts/compile.js:167-171`), written to `dist/examples/<hh>.json` (since § Faster cold start C2: `dist/cards/`)
   (`scripts/compile.js:155-160`), fetched on the word page only (`site/data.js:72-85`,
   `site/app.js:61`).
 - `dictionary.csv` is community-only CC0 (`scripts/compile.js:15-16`, `README.md:10`); `toCsv`
@@ -1763,13 +1764,22 @@ two word files 3.3 MB gzip ≈3.4 s (bandwidth-bound), parse + index + draw ≈0
   the homepage search box starts it on focus. Measured: the files start at 0.18 s instead of 1.1 s,
   done 0.06–0.16 s sooner (the link is the limit, not the start); for a reader who types a few
   seconds after landing, the words are already loading.
-- **C2 — a word page loads its card only** (planned). `dist/cards/<kk>.json` by row-key prefix:
-  each key → its headword's rows plus the rows lending it readings (`otherAccents`) and its 教典
-  examples, rows in their search.json / official.json form; the page hashes (Hanji, Tâi-lô) with
-  `entryKey` and fetches one file (≈22 KB gzip, 256 files, ≈5.6 MB in all); `headwordGroups` runs
-  on that payload unchanged. Expected: a word page ≈1.3 s instead of ≈5.5 s.
+- **C2 — a word page loads its card only.** `dist/cards/<kk>.json` by row-key prefix (`lib/entry.js
+  cardsFile`, all 256 written so any key finds its file), `{ key: { rows, examples? } }` from
+  `scripts/compile.js writeCards`: `rows` the key's headword's rows plus the rows lending it readings
+  (`official.otherAccents`), in load order and in their search.json / official.json form,
+  `examples` the headword's 教典 例句 (own or quoted) as `dist/examples/` held them. `site/data.js
+  loadCard` hashes (Hanji, Tâi-lô) with `entryKey`, fetches that file once, unpacks and indexes the
+  rows as `loadRows` does; the word page runs `wordsSpelled` + `headwordGroups` on them unchanged
+  (checked against every row: 9,179 sampled keys and all 24 lenders give the same groups, examples
+  identical). `dist/examples/`, `examplesFile`, `loadExamples`, `writeExamples` removed; the word
+  page is no longer preloaded. `make preview-mock` rewrites the card files with its fake rows;
+  pages.yml refuses them in `dist/cards/`. Size (2026-12-03): 28 KB gzip on average, 34 KB the
+  largest (`size-budget.js` `cards/*.json` 42), 7.3 MB in all. Trade-off: 修改 / 我遮嘛按呢講 /
+  加一个讀音 from a cold word page now load every word on their own page. Pending: re-base
+  `latency.js` `BUDGET_MS.word` from the first CI run after the deploy.
 
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | C1 | `perf(site)` | route preload in `index.html`, 揣詞 `loadRows` on render, search box loads on focus, route test | Done 2026-12-03 |
-| C2 | `perf(site)` | `dist/cards/`, `loadCard`, word page from it | Pending |
+| C2 | `perf(site)` | `dist/cards/`, `loadCard`, word page from it | Done 2026-12-03 |

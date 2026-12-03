@@ -1,6 +1,7 @@
-import { examplesFile, unpackOfficialRow } from '../lib/official.js';
+import { cardsFile, entryKey } from '../lib/entry.js';
+import { unpackOfficialRow, unpackStoredRow } from '../lib/official.js';
 import { REFERENCE_FILE, unpackReferenceRow } from '../lib/reference.js';
-import { indexRows } from './logic.js';
+import { headwordOf, indexRows } from './logic.js';
 
 // The site's data files (built into dist/ by scripts/build-site.js), each fetched once and cached.
 
@@ -69,18 +70,23 @@ export const loadReference = (() => {
       }));
 })();
 
-// A headword's examples, from the file of its prefix (lib/official.js examplesFile, written by
-// scripts/compile.js writeExamples), each file fetched once: its own 教典 例句 as { hanji, tl } (roadmap
-// § 俗唸作, 合音唸作 and 例句), or the 教典 例句 quoted on its card as { hanji, tl, id, key, word }
-// (詞目id, the reading's row key, the 詞目's Hanji; scripts/quoted-examples.js). [] when it has none
-// or the file fails to load: the card then shows without them.
-const examplesFiles = new Map();
-export function loadExamples(headword) {
-  const file = examplesFile(headword);
-  if (!examplesFiles.has(file)) examplesFiles.set(file, cachedJson(file));
-  return examplesFiles.get(file)().then(
-    (byHeadword) => (byHeadword[headword] ?? []).map(([hanji, tl, id, key, word]) => (id ? { hanji, tl, id, key, word } : { hanji, tl })),
-    () => [],
-  );
+// A word page's card (roadmap § Faster cold start C2), from the file of its key's prefix
+// (lib/entry.js cardsFile, written by scripts/compile.js writeCards), each file fetched once:
+// { rows, examples }, `rows` the key's headword's rows and those lending it a reading, indexed
+// as loadRows' are (so logic.js wordsSpelled and headwordGroups work on them unchanged), `examples`
+// the headword's 教典 例句 by headword: its own as { hanji, tl } (roadmap § 俗唸作, 合音唸作 and 例句),
+// or the ones quoted on its card as { hanji, tl, id, key, word } (詞目id, the reading's row key, the
+// 詞目's Hanji; scripts/quoted-examples.js). A spelling no row has: no rows.
+const cardsFiles = new Map();
+export async function loadCard(hanji, tl) {
+  const key = await entryKey(hanji, tl);
+  const file = cardsFile(key);
+  if (!cardsFiles.has(file)) cardsFiles.set(file, cachedJson(file));
+  const card = (await cardsFiles.get(file)())[key];
+  if (!card) return { rows: [], examples: new Map() };
+  const rows = indexRows(card.rows.map(unpackStoredRow));
+  const headword = headwordOf(rows.find((row) => row.key === key));
+  const examples = (card.examples ?? []).map(([hanji, tl, id, rowKey, word]) => (id ? { hanji, tl, id, key: rowKey, word } : { hanji, tl }));
+  return { rows, examples: new Map([[headword, examples]]) };
 }
 

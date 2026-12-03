@@ -17,7 +17,7 @@ const unique = (values) => [...new Set(values.filter((v) => v !== ''))];
 
 // A reading's examples { hanji, tl } (the community's, then the official ones), each once, as a list:
 // one block per example, its Hanji over its Tâi-lô (after 教典's 用例 boxes); null for none. A 教典
-// 例句 quoted from another 詞目 (`id`, `word`; site/data.js loadExamples) names that 詞目 under it,
+// 例句 quoted from another 詞目 (`id`, `word`; site/data.js loadCard) names that 詞目 under it,
 // linked to its 教典 page.
 function exampleList(examples) {
   const items = new Map();

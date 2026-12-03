@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { writeExamples } from '../scripts/compile.js';
+import { writeCards } from '../scripts/compile.js';
 import { quotedExamples, tokensOf } from '../scripts/quoted-examples.js';
 import { tempRoot } from './fixtures.js';
 
@@ -106,10 +106,23 @@ test('quoting is per card: a sibling reading’s example blocks it, three at mos
   );
 });
 
-test('writeExamples: a headword’s own 例句 and the quoted ones share the prefix file', async (t) => {
+test('writeCards: each key holds its headword’s rows and the rows lending it a reading, in load order, with its examples', async (t) => {
   const outDir = tempRoot(t);
-  const own = `ab${'0'.repeat(14)}`;
-  const quoted = `ab${'1'.repeat(14)}`;
-  await writeExamples(outDir, [{ headword: own, source: 'kautian', id: '1', examples: [{ hanji: '一', tl: 'it' }] }], new Map([[quoted, [['一二', 'it jī', '1', quoted, '一']]]]));
-  assert.deepEqual(JSON.parse(readFileSync(join(outDir, 'examples/ab.json'), 'utf8')), { [own]: [['一', 'it']], [quoted]: [['一二', 'it jī', '1', quoted, '一']] });
+  const key = (prefix, digit) => `${prefix}${digit.repeat(14)}`;
+  const [first, second, lender] = [key('ab', '0'), key('cd', '1'), key('ab', '2')];
+  // the lender's row comes first in load order; `stored` stands in for the search.json / official.json form
+  const rows = [
+    { key: lender, headword: lender, official: { otherAccents: [{ headword: first }] } },
+    { key: first, headword: first },
+    { key: second, headword: first },
+  ];
+  const stored = ['lender row', 'first row', ['second', 'packed']];
+  await writeCards(outDir, rows, stored, new Map([[first, [['一', 'it']]]]));
+  const read = (file) => JSON.parse(readFileSync(join(outDir, 'cards', file), 'utf8'));
+  const card = { rows: ['lender row', 'first row', ['second', 'packed']], examples: [['一', 'it']] };
+  assert.deepEqual(read('ab.json'), { [lender]: { rows: ['lender row'] }, [first]: card });
+  assert.deepEqual(read('cd.json'), { [second]: card });
+  // every prefix has its file, so a key no row has still finds one
+  assert.equal(readdirSync(join(outDir, 'cards')).length, 256);
+  assert.deepEqual(read('00.json'), {});
 });

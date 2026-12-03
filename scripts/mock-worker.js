@@ -4,15 +4,18 @@ import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { entryKey, serializeEntry } from '../lib/entry.js';
+import { unpackOfficialRow, unpackStoredRow } from '../lib/official.js';
+import { headwordOf } from '../site/logic.js';
 import { fakeGitHub, pkcs8Pem, REPO } from '../test/fake-github.js';
 import worker from '../worker/src/index.js';
 import { seal, sign } from '../worker/src/session.js';
+import { writeCards } from './compile.js';
 import { buildHome } from './home.js';
 
 // Local test of sign-in, 我的提交, 修改, submitting and commenting, with fake data and no GitHub: the real
 // Worker (worker/src) runs at http://127.0.0.1:8787 against the in-memory GitHub of the tests,
-// /login signs in at once as the fake contributor `tester`, and dist/ is pointed at it, with three
-// fake collected words added to dist/search.json (and dist/home.json rebuilt); the repository's own entries/ sit on the fake main
+// /login signs in at once as the fake contributor `tester`, and dist/ is pointed at it, with four
+// fake collected words added to dist/search.json (dist/home.json and dist/cards/ rebuilt); the repository's own entries/ sit on the fake main
 // branch too, so 修改 works on anyone's word. Nothing leaves this machine; restarting forgets
 // every submission. Run after a build: `make preview-mock`.
 
@@ -90,6 +93,17 @@ for (const word of FAKE_WORDS) {
   if (!rows.some((row) => row.key === key)) rows.push({ key, hanji, tl, ...(headword !== key && { headword }), attestations: [attestation], poj: '', tps: '' });
 }
 writeFileSync(join(dist, 'search.json'), JSON.stringify(rows));
+// the word pages' card files again, from the rows with the fake ones in (examples as built)
+const official = JSON.parse(readFileSync(join(dist, 'official.json'), 'utf8'));
+const examples = new Map();
+for (const file of readdirSync(join(dist, 'cards'))) {
+  for (const [key, card] of Object.entries(JSON.parse(readFileSync(join(dist, 'cards', file), 'utf8')))) {
+    const row = card.rows.map(unpackStoredRow).find((stored) => stored.key === key);
+    if (card.examples) examples.set(headwordOf(row), card.examples);
+  }
+}
+const loaded = [...rows, ...official.map(unpackOfficialRow)].map((row) => ({ ...row, headword: headwordOf(row) }));
+await writeCards(dist, loaded, [...rows, ...official], examples);
 // the homepage's newest words include the fake ones (the tag counts stay as built)
 writeFileSync(join(dist, 'home.json'), JSON.stringify(buildHome(rows)));
 const config = join(dist, 'site', 'config.js');
