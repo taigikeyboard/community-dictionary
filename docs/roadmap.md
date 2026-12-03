@@ -1665,7 +1665,7 @@ Maintainer choices (2026-12-03):
 | E4 | `feat(data)` | `official/equivalents.jsonl`; `official/README.md`, `import-official.js:251-252`, roadmap § 詞彙比較 / iTaigi text | Done 2026-12-03, db80e85f6 |
 | E5 | `feat(site)` | `dist/equivalents/`, word page card's 華語 line (ja / en: same values, labels in the UI language) | Done 2026-12-03, db80e85f6 |
 | E6 | `feat(site)` | 華語 search (§ Search by Mandarin): equivalents in the row files, `dist/equivalents/` removed, search box 華語 group | Done 2026-12-03, fb20624bf |
-| E7 | `feat(site)` | English / 日本語 searched too (case-free); search menu group headings (華語, 其他辭典) removed | Done 2026-12-03 |
+| E7 | `feat(site)` | English / 日本語 searched too (case-free); search menu group headings (華語, 其他辭典) removed | Done 2026-12-03, d25e925ec |
 
 ### Search by Mandarin (E6, maintainer 2026-12-03: 「評估可以搜尋華語」, auto mode)
 
