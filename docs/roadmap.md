@@ -1318,7 +1318,7 @@ Maintainer choices (2026-12-02):
 | W2 | `feat(site)` | `audio: true` in compile (`audio: <source>` + TTS mark 2026-12-04), play button, licence statement (教典 part) | Live (a4465c49, e92a96ea); manifest lists only files the bucket serves |
 | W3 | `feat(scripts)` | `scripts/audio-tts.js` pilot: both models on 100 readings; maintainer listens and picks | Done (2fd7370a); maintainer picked OmniVoice-Taigi-SuiSiann 2026-12-02 |
 | W4 | `feat(data)` | full synthesis with the picked model, upload, manifest rows, licence statement (合成音 part) | In progress: licence in `sources/README.md`; synthesis running |
-| W5 | `feat(scripts)` | `scripts/audio-official.js`: 台語新詞 + 工藝詞庫 recordings replace synthesis; `mergeManifest` by source rank; licence rows | In progress 2026-12-04 |
+| W5 | `feat(scripts)` | `scripts/audio-official.js`: 台語新詞 + 工藝詞庫 recordings replace synthesis; `mergeManifest` by source rank; licence rows | Done 2026-12-04: code 41339f457, manifest 6b88bd50e (2,218 台語新詞 + 943 工藝詞庫, 56 tts replaced) |
 
 **Picked model (maintainer 2026-12-02): `ga642381/OmniVoice-Taigi-SuiSiann`**, replacing an
 earlier pick of gpt-sovits-tw voiced after 教典 recordings. Why: it holds no 教典 audio (gpt-sovits-tw
