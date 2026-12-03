@@ -1,4 +1,3 @@
-import { equivalentsFile } from '../lib/equivalents.js';
 import { examplesFile, unpackOfficialRow } from '../lib/official.js';
 import { REFERENCE_FILE, unpackReferenceRow } from '../lib/reference.js';
 import { indexRows } from './logic.js';
@@ -70,26 +69,18 @@ export const loadReference = (() => {
       }));
 })();
 
-// A loader of one headword's entry in the per-prefix files compile writes (writeByHeadword):
-// `fileOf(headword)` names the file, each fetched once; `pick(entry)` shapes the headword's entry,
-// undefined when it has none or the file fails to load (the card then shows without it).
-function byHeadword(fileOf, pick) {
-  const files = new Map();
-  return (headword) => {
-    const file = fileOf(headword);
-    if (!files.has(file)) files.set(file, cachedJson(file));
-    return files.get(file)().then((entries) => pick(entries[headword]), () => pick(undefined));
-  };
-}
-
 // A headword's examples, from the file of its prefix (lib/official.js examplesFile, written by
 // scripts/compile.js writeExamples), each file fetched once: its own 教典 例句 as { hanji, tl } (roadmap
 // § 俗唸作, 合音唸作 and 例句), or the 教典 例句 quoted on its card as { hanji, tl, id, key, word }
 // (詞目id, the reading's row key, the 詞目's Hanji; scripts/quoted-examples.js). [] when it has none
 // or the file fails to load: the card then shows without them.
-export const loadExamples = byHeadword(examplesFile, (examples = []) => examples.map(([hanji, tl, id, key, word]) => (id ? { hanji, tl, id, key, word } : { hanji, tl })));
+const examplesFiles = new Map();
+export function loadExamples(headword) {
+  const file = examplesFile(headword);
+  if (!examplesFiles.has(file)) examplesFiles.set(file, cachedJson(file));
+  return examplesFiles.get(file)().then(
+    (byHeadword) => (byHeadword[headword] ?? []).map(([hanji, tl, id, key, word]) => (id ? { hanji, tl, id, key, word } : { hanji, tl })),
+    () => [],
+  );
+}
 
-// A card's equivalents { lang: [value] } (roadmap § Equivalents), from the file of its headword's
-// prefix (lib/equivalents.js equivalentsFile, written by scripts/compile.js writeCardEquivalents), each
-// file fetched once; the official values come first. {} when it has none or the file fails to load.
-export const loadEquivalents = byHeadword(equivalentsFile, (card = {}) => Object.fromEntries(Object.entries(card).map(([lang, values]) => [lang, values.map(([value]) => value)])));

@@ -85,6 +85,32 @@ export function searchRows(index, query, limit = 50) {
   return [...exact, ...prefix, ...rest].slice(0, limit);
 }
 
+// Every row carrying its card's Mandarin (scripts/compile.js withEquivalents) with those values,
+// gathered once per rows array.
+const mandarinIndex = new WeakMap();
+function mandarinRows(rows) {
+  if (!mandarinIndex.has(rows)) mandarinIndex.set(rows, rows.filter((row) => row.equivalents?.zh).map((row) => ({ row, values: row.equivalents.zh })));
+  return mandarinIndex.get(rows);
+}
+
+// Cards whose 華語 matches the query (roadmap § Search by Mandarin), skipping the headwords in
+// `skip` (those the words above already list): a value equal to it first, then one starting with
+// it, then one holding it, each group in row order; [{ row (the row carrying them), values (the
+// matching ones) }].
+export function searchEquivalents(rows, query, limit = 50, skip = new Set()) {
+  const q = query.trim();
+  if (q === '') return [];
+  const ranked = [[], [], []];
+  for (const { row, values } of mandarinRows(rows)) {
+    if (!values.some((value) => value.includes(q)) || skip.has(headwordOf(row))) continue;
+    const matching = values.filter((value) => value.includes(q));
+    const rank = matching.includes(q) ? 0 : matching.some((value) => value.startsWith(q)) ? 1 : 2;
+    // a group already holding `limit` cannot reach the result: a one-character query meets thousands
+    if (ranked[rank].length < limit) ranked[rank].push({ row, values: matching });
+  }
+  return ranked.flat().slice(0, limit);
+}
+
 // contributors' own tags (not in the site's list), gathered once per loaded set of rows
 const ownTagsOf = new WeakMap();
 function ownTags(rows) {

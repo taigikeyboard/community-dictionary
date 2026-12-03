@@ -22,6 +22,7 @@ import {
   questionsRoute,
   recentPage,
   refRoute,
+  searchEquivalents,
   searchRows,
   rowTags,
   searchTags,
@@ -392,4 +393,14 @@ test('two-level tags: a group page holds its children, a row drops a group besid
   assert.deepEqual(rowTags(row('r5', ['家私', '夜市仔'], ['工具'])), ['夜市仔', '工具']);
   // a group beside another group's child stays (車站 is under 交通)
   assert.deepEqual(rowTags(row('r6', [], ['車站', '地號名'])), ['車站', '地號名']);
+});
+
+test('searchEquivalents: equal, then starting, then holding the query, in row order; skipped headwords left out', () => {
+  const row = (key, zh) => ({ key, hanji: key, tl: 'a', attestations: [], ...(zh && { equivalents: { zh } }) });
+  const rows = [row('k1', ['大嘴巴']), row('k2', ['嘴巴', '口']), row('k3', ['嘴巴子']), row('k4'), row('k5', ['嘴'])];
+  const keys = (found) => found.map((f) => [f.row.key, f.values.join('、')]);
+  assert.deepEqual(keys(searchEquivalents(rows, ' 嘴巴 ')), [['k2', '嘴巴'], ['k3', '嘴巴子'], ['k1', '大嘴巴']]);
+  assert.deepEqual(keys(searchEquivalents(rows, '嘴巴', 50, new Set(['k2']))), [['k3', '嘴巴子'], ['k1', '大嘴巴']]);
+  assert.deepEqual(keys(searchEquivalents(rows, '嘴巴', 1)), [['k2', '嘴巴']]);
+  assert.deepEqual(searchEquivalents(rows, ''), []);
 });

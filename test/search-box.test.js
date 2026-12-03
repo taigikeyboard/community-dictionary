@@ -83,8 +83,9 @@ globalThis.localStorage = { getItem: () => null, setItem: () => {} };
 
 // the site's files, the main ones held back until `release()`
 const FILES = {
-  'search.json': [{ key: 'a'.repeat(16), hanji: '阿爸', tl: 'a-pah', attestations: [] }],
-  'official.json': [],
+  'search.json': [{ key: 'a'.repeat(16), hanji: '阿爸', tl: 'a-pah', equivalents: { zh: ['爸爸', '父親'] }, attestations: [] }],
+  // [key, hanji, tl, headword, sources, accents, poj, tps, others, tags, variant, audio, main, zh]
+  'official.json': [['b'.repeat(16), '喙', 'tshuì', 'b'.repeat(16), 'kautian:1', '', '', '', [], '', '', '', '1', '口\n嘴巴']],
   'reference.json': [['阿母', 'a-bó', 'taihoa'], ['', 'a-bú', 'taihoa']],
 };
 let release;
@@ -114,4 +115,19 @@ test('search box: keystrokes before the main words arrive give one 其他辭典 
   input.fire('keydown', { key: 'ArrowDown' });
   assert.equal(results.find((el) => el.classList.contains('active')).textContent, '阿母a-bó');
   assert.equal(results.children[1].getAttribute('role'), 'presentation');
+});
+
+test('search box: a 華語 query lists its cards in a 華語 group, the matched values after the reading; a card the words list is not repeated', async () => {
+  const box = searchBox();
+  const input = box.find((el) => el.tag === 'input');
+  const results = () => box.find((el) => el.tag === 'ul').children.map((li) => li.textContent);
+  input.value = '嘴';
+  box.fire('input', { target: input });
+  await settle();
+  assert.deepEqual(results(), ['華語', '喙tshuì嘴巴']);
+  // 阿爸 is a word match for 爸 already, so its 華語 爸爸 does not bring it twice
+  input.value = '爸';
+  box.fire('input', { target: input });
+  await settle();
+  assert.deepEqual(results(), ['阿爸a-pah']);
 });

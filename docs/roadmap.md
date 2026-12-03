@@ -1647,8 +1647,8 @@ Maintainer choices (2026-12-03):
   `examples.jsonl`) from both tree gates; `validate.js` outside mode refuses `equivalents/`.
 - **Compile**: `dictionary.csv` gains `zh,en,ja` (community only, newline-joined, looked up through a
   key → card headword map; the CSV's own `headword` column keeps the entry's, so 48 rows differ);
-  `dist/equivalents/<hh>.json` `{ headword: { zh: [[value, kind]], en, ja } }`, `kind` official or
-  community, official first (E5). A community line whose headword no card holds is an **orphan**:
+  each card's `{ zh, en, ja }` (official first, each value once) on its first row in search.json /
+  official.json (E6; E5's `dist/equivalents/<hh>.json` removed). A community line whose headword no card holds is an **orphan**:
   skipped, logged as `::warning::` (never an error).
 - **Tools keep lines with their card** (E2): `planJoin` and `planFolds` return `{from, to}` headword
   pairs; one shared function moves every language's lines, the target's same value wins, shards are
@@ -1664,12 +1664,41 @@ Maintainer choices (2026-12-03):
 | E3 | `feat(data)` | iTaigi 華語 (one-off script replaying `fixText`, `recoveredRows`, `HAND`/`KEEP`, both fixes.tsv; unmatched listed, exact count asserted; script deleted after) | Done 2026-12-03, db80e85f6 |
 | E4 | `feat(data)` | `official/equivalents.jsonl`; `official/README.md`, `import-official.js:251-252`, roadmap § 詞彙比較 / iTaigi text | Done 2026-12-03, db80e85f6 |
 | E5 | `feat(site)` | `dist/equivalents/`, word page card's 華語 line (ja / en: same values, labels in the UI language) | Done 2026-12-03, db80e85f6 |
+| E6 | `feat(site)` | 華語 search (§ Search by Mandarin): equivalents in the row files, `dist/equivalents/` removed, search box 華語 group | Done 2026-12-03 |
+
+### Search by Mandarin (E6, maintainer 2026-12-03: 「評估可以搜尋華語」, auto mode)
+
+Measured 2026-12-03 (production gzip: search.json 1,358 KB + official.json 1,927 KB; local Node):
+
+| Layout | Added gzip | Requests |
+|---|---|---|
+| **In the row files** (chosen): a card's equivalents on its first row | +202 KB (+6.6%) | 0 |
+| A separate `{headword: [value]}` index | +470 KB (the 16-hex IDs are over half) | +1 |
+
+Built (same build with and without the new fields, gzip -9): search.json +153 KB, official.json +60 KB
+(+213 KB). A Tâi-lô query also meets Latin 華語 values (Paras, a小調) in this group, under the words.
+
+Zh index build 3–7 ms, a query 0.25–0.5 ms over 26,371 cards (the Taiwanese search: 3–6 ms).
+
+- **Compile**: one merge (official first, then community, each value once, per language) gives each
+  card `{ zh, en, ja }`; the card's first row (search.json rows, then official.json's) carries the
+  non-empty lists as `equivalents` `{ zh?, en?, ja? }` (search.json row field; official.json's packed
+  tail one `"value\nvalue"` cell per language after `main`, cut like the other optional slots).
+  `dist/equivalents/`, `equivalentsFile`, `loadEquivalents` and the `kind` field go (the site never
+  read `kind`; the word page loses its second per-headword fetch).
+- **Word page**: the card's equivalents come from its rows (the one carrying them), as before only on
+  the word page, first reading, after 解說.
+- **Search box** (`isSearch` only, any query): a 華語 group under the words and
+  tags, above 其他辭典: cards whose 華語 equals, starts with, then holds the query, in row order,
+  skipping cards the words above already list; each line the card's leading reading
+  (`headwordGroups`, 教典's main first) and the matching values (「喙 tshuì 嘴巴」); at most 50.
 
 ### Best practices alignment
 
 - One row per (concept, word) in a per-language file keyed by concept ID: Open Multilingual
   Wordnet's `wn-data-<lang>.tab`; locale sidecars: gettext `.po`, CLDR.
-- `code-review-rules.md` §2: the `examples.jsonl` layout, check loop, compile and fetch path.
+- `code-review-rules.md` §2: the `examples.jsonl` layout and check loop; the cards' values ride the
+  rows the site already loads (E6), so no fetch path of their own.
 - `code-review-rules.md` §5: every path that empties a headword moves its lines (E2) or is logged.
 - `planning.md` § No redundant fallback: official and community values merge once, at compile.
 - Deliberately not adopted: `zh/en/ja` fields in every entry file; one line per headword with a

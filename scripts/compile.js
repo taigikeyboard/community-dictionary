@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { audioText, MANIFEST_PATH, parseManifest } from '../lib/audio.js';
 import { credit, fromItaigi, pairText } from '../lib/entry.js';
 import { foldSearch } from '../site/logic.js';
 import { examplesFile, officialHeadword, packOfficialRow } from '../lib/official.js';
 import { packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
-import { EQUIVALENT_LANGS, equivalentsFile } from '../lib/equivalents.js';
+import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { checkEquivalents, checkOfficial, checkTree } from './check-tree.js';
 import { quotedExamples } from './quoted-examples.js';
 import { buildReference, readReference, referenceSummary } from './reference.js';
@@ -157,14 +157,9 @@ export function withAudio(rows, manifestText) {
 // 例句) as [hanji, tl], or, for a card with none of its own, the 教典 例句 quoted on it (`quoted`,
 // scripts/quoted-examples.js) as [hanji, tl, 詞目id, row key, 詞目 Hanji].
 export async function writeExamples(outDir, lines, quoted) {
-  await writeByHeadword(outDir, [...lines.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])]), ...quoted], examplesFile);
-}
-
-// [headword, value] pairs → dist/<fileOf(headword)>, one JSON object { headword: value } per file:
-// the per-headword files the word page fetches (examples, equivalents).
-async function writeByHeadword(outDir, pairs, fileOf) {
-  const files = Map.groupBy(pairs, ([headword]) => fileOf(headword));
-  await Promise.all([...new Set([...files.keys()].map((file) => dirname(join(outDir, file))))].map((dir) => mkdir(dir, { recursive: true })));
+  await mkdir(join(outDir, 'examples'), { recursive: true });
+  const byHeadword = [...lines.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])]), ...quoted];
+  const files = Map.groupBy(byHeadword, ([headword]) => examplesFile(headword));
   await Promise.all([...files].map(([file, group]) => writeFile(join(outDir, file), JSON.stringify(Object.fromEntries(group)))));
 }
 
@@ -186,24 +181,36 @@ export function communityEquivalents(rows, lines) {
   return { byKey, kept: lines.filter((line) => used.has(line.headword)), orphans: lines.filter((line) => !used.has(line.headword)) };
 }
 
-// The equivalents the word page fetches (roadmap § Equivalents): dist/<equivalentsFile>, one per
-// headword prefix, { headword: { lang: [[value, kind]] } }, kind "official" (official/equivalents.jsonl,
-// Mandarin, under its source's licence) or "community" (equivalents/, its orphans already left out);
-// the official values first, then the community's, each value once.
-export async function writeCardEquivalents(outDir, official, community) {
+// Each card's equivalents by headword (roadmap § Equivalents, § Search by Mandarin): { lang: [value] },
+// only the languages it has; the official values (official/equivalents.jsonl, Mandarin, under its
+// source's licence) first, then the community's (equivalents/, its orphans already left out), each
+// value once.
+export function cardEquivalents(official, community) {
   const byHeadword = new Map();
-  const add = (headword, lang, value, kind) => {
+  const add = (headword, lang, value) => {
     const card = byHeadword.get(headword) ?? {};
     const list = (card[lang] ??= []);
-    if (!list.some(([known]) => known === value)) list.push([value, kind]);
+    if (!list.includes(value)) list.push(value);
     byHeadword.set(headword, card);
   };
-  for (const line of official) for (const value of line.values) add(line.headword, 'zh', value, 'official');
-  for (const line of community) add(line.headword, line.lang, line.value, 'community');
-  await writeByHeadword(outDir, [...byHeadword], equivalentsFile);
+  for (const line of official) for (const value of line.values) add(line.headword, 'zh', value);
+  for (const line of community) add(line.headword, line.lang, line.value);
+  return byHeadword;
 }
 
-// Writes the dist/ files the header names, and dist/examples/ and dist/equivalents/; returns false (after logging)
+// The rows, in the order the site loads them (search.json's, then official.json's), each card's
+// equivalents (`cards`, cardEquivalents) on its first row as `equivalents`: the site's search and
+// word page read them from there (site/logic.js searchEquivalents, site/cards.js).
+export function withEquivalents(rows, cards) {
+  const placed = new Set();
+  return rows.map((row) => {
+    if (placed.has(row.headword) || !cards.has(row.headword)) return row;
+    placed.add(row.headword);
+    return { ...row, equivalents: cards.get(row.headword) };
+  });
+}
+
+// Writes the dist/ files the header names, and dist/examples/; returns false (after logging)
 // on invalid entries, official readings or equivalents.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
 // command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule.
@@ -231,10 +238,11 @@ export async function compile(root, { romanize } = {}) {
   // a warning in the pull request's checks, never an error: a contributor's join may leave one
   for (const o of orphans) console.log(`::warning::equivalents/${o.lang}: ${o.headword} "${o.value}" names no card; move it to the card its words joined`);
   await writeFile(join(outDir, 'dictionary.csv'), toCsv(community, byKey));
-  await writeCardEquivalents(outDir, official.equivalents, kept);
-  const attested = rows.filter((row) => row.attestations.length > 0).map((row) => searchRow(row, romanize));
+  // orderRows puts the unattested rows last, so `rows` is already the order the site loads them in
+  const loadOrder = withEquivalents(rows, cardEquivalents(official.equivalents, kept));
+  const attested = loadOrder.filter((row) => row.attestations.length > 0).map((row) => searchRow(row, romanize));
   // packed (lib/official.js); the site unpacks them (site/data.js)
-  const unattested = rows.filter((row) => row.attestations.length === 0).map((row) => packOfficialRow({ ...row, ...romanize?.(row.tl) }));
+  const unattested = loadOrder.filter((row) => row.attestations.length === 0).map((row) => packOfficialRow({ ...row, ...romanize?.(row.tl) }));
   await writeFile(join(outDir, 'search.json'), `${JSON.stringify(attested)}\n`);
   await writeFile(join(outDir, 'official.json'), `${JSON.stringify(unattested)}\n`);
   const quoted = quotedExamples(rows, official.examples);

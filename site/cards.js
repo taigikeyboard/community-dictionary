@@ -170,8 +170,8 @@ function creditLinks(attestations, names) {
 // `examples`, the headword's official examples on the first reading 教典 credits (so they sit beside
 // its source), or the 教典 例句 quoted on this reading (word page only), follow the community's in 例句.
 // `equivalents` { lang: [value] }, the card's 華語 / English / 日本語 (roadmap § Equivalents; word page
-// only), sit on its first reading after the meaning. A 俗唸作 / 合音唸作
-// reading is labelled after its Tâi-lô.
+// only, from the row carrying them, scripts/compile.js withEquivalents), sit on its first reading
+// after the meaning. A 俗唸作 / 合音唸作 reading is labelled after its Tâi-lô.
 function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], equivalents = {} }) {
   const { attestations } = row;
   const own = user ? attestations.find((a) => a.contributor_id === user.id) : null;
@@ -240,7 +240,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
 // then 加一个讀音. With `headword` the card leads with the word, linked to its own page (tag pages,
 // where the word page also holds its 討論, discussion.js); a word page already names it in the
 // heading.
-function wordCard(group, { headword, user = null, examples = null, equivalents = null }) {
+function wordCard(group, { headword, user = null, examples = null }) {
   const [first] = group;
   // the reading the official examples go under: the first 教典 credits (its 詞目's own reading leads,
   // logic.js headwordGroups; community readings come before the rest); a quoted one goes under the
@@ -258,7 +258,8 @@ function wordCard(group, { headword, user = null, examples = null, equivalents =
         user,
         titleHanji: i > 0 ? first.hanji : null,
         examples: examplesOf(row, i),
-        equivalents: i === 0 ? (equivalents?.get(headwordOf(first)) ?? {}) : {},
+        // the word page only, as its examples; the card's equivalents ride on one of its rows
+        equivalents: i === 0 && !headword ? (group.find((reading) => reading.equivalents)?.equivalents ?? {}) : {},
       }),
     ),
     h('a', { class: 'card-add', href: addReadingRoute(first.key) }, icon('plus'), t('card.addReading')),

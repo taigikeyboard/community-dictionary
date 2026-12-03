@@ -2,7 +2,7 @@ import { renderAccentForm, renderAddReading } from './accent-page.js';
 import { currentUser, signOut } from './account.js';
 import { cardList, referenceCard } from './cards.js';
 import { discussionSection } from './discussion.js';
-import { loadEquivalents, loadExamples, loadHome, loadReference, loadRows } from './data.js';
+import { loadExamples, loadHome, loadReference, loadRows } from './data.js';
 import { h } from './dom.js';
 import { homeWords, sectionHead } from './home.js';
 import { contributorIndex, headwordGroups, headwordOf, parseRoute, questionsRoute, wordRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
@@ -57,10 +57,9 @@ function renderCards(title, lead, pick, { headword = true, above = [] } = {}) {
   Promise.all([loadRows(), currentUser()])
     .then(async ([rows, user]) => {
       const groups = headwordGroups(pick(rows), rows);
-      // the word page: its headwords' official examples and equivalents, in before the cards are drawn
-      const perHeadword = (load) => Promise.all(groups.map(async ([first]) => [headwordOf(first), await load(headwordOf(first))])).then((pairs) => new Map(pairs));
-      const [examples, equivalents] = headword ? [null, null] : await Promise.all([perHeadword(loadExamples), perHeadword(loadEquivalents)]);
-      cardList(list, groups, { headword, user, examples, equivalents });
+      // the word page: its headwords' official examples, in before the cards are drawn
+      const examples = headword ? null : new Map(await Promise.all(groups.map(async ([first]) => [headwordOf(first), await loadExamples(headwordOf(first))])));
+      cardList(list, groups, { headword, user, examples });
       // the word page: each headword's discussion under the cards
       if (!headword && list.isConnected) list.after(...groups.map((group) => discussionSection(group, user, { named: groups.length > 1 })));
     })

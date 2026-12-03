@@ -1,7 +1,7 @@
 import { loadReference, loadRows } from './data.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { findExisting, refRoute, searchRows, searchTags, tagRoute, wordRoute } from './logic.js';
+import { findExisting, headwordGroups, headwordOf, refRoute, searchEquivalents, searchRows, searchTags, tagRoute, wordRoute } from './logic.js';
 import { TAG_BY_NAME } from './tags.js';
 import { t, tagLabel, tParts } from './strings.js';
 import { readings, tlSpan } from './word-parts.js';
@@ -15,8 +15,10 @@ const SEARCH_LIMIT = 200;
 // Tags above the words take a few rows at most, so a short query still shows words (roadmap §
 // Two-level tags: some 145 site tags).
 const TAG_RESULTS = 5;
-// The reference dictionaries' group under the words (roadmap § Reference dictionaries) stays short,
-// so the popover never holds more than SEARCH_LIMIT + this many rows.
+// The 華語 group under the words (roadmap § Search by Mandarin) and the reference dictionaries' under
+// it (§ Reference dictionaries) stay short, so the popover never holds more than SEARCH_LIMIT plus
+// these rows.
+const MANDARIN_RESULTS = 50;
 const REFERENCE_RESULTS = 50;
 // the group's heading row, not a menu option (menuKeys skips it)
 const LABEL_CLASS = 'results-label';
@@ -24,8 +26,9 @@ const LABEL_CLASS = 'results-label';
 // One result row: Hanji, Tâi-lô and the readings, linked to `href(row)` when given (the search box:
 // the word's cards; the 腔口差 form's 詞目: its 加一个讀音 page); under a word row of the form it is
 // not linked, since leaving would drop what was typed.
-function resultItem(row, { exact = false, href = null } = {}) {
-  const head = h('span', { class: 'result-head' }, h('span', { class: 'result-hanji' }, row.hanji), tlSpan(row), readings(row));
+// `gloss`: the 華語 values a 華語 result matched, after the readings.
+function resultItem(row, { exact = false, href = null, gloss = null } = {}) {
+  const head = h('span', { class: 'result-head' }, h('span', { class: 'result-hanji' }, row.hanji), tlSpan(row), readings(row), gloss ? h('span', { class: 'result-gloss' }, gloss) : null);
   return h('li', { class: exact ? 'exact' : null }, href ? h('a', { class: 'result-link', href: href(row) }, head) : head);
 }
 
@@ -39,10 +42,12 @@ function tagItem(name) {
 // Popover of words already collected, under whatever field `locate` picks inside `root`:
 // locate(element) → { anchor, values() → { hanji, tl } } or null. It floats over the page, so
 // opening it never moves anything below, and it stays closed while nothing matches. Loads every
-// word on first use; the search box (`isSearch`) also lists matching tags above them (after a word typed in full) and, once the
-// main words are in, loads the reference dictionaries and lists their matches in a labelled group below; `href(row)`
-// links each word row (resultItem). A failed load is retried on the next keystroke. `onRender` runs after every update (rows replaced, opened or closed); the
-// panel and its list are returned for the search box's keyboard control. `onRender({ kept })`: kept is true when the
+// word on first use; the search box (`isSearch`) also lists matching tags above them (after a word
+// typed in full), the cards matching it by 華語 in a labelled group below, and, once the main words
+// are in, loads the reference dictionaries and lists their matches in a labelled group under that;
+// `href(row)` links each word row (resultItem). A failed load is retried on the next keystroke.
+// `onRender` runs after every update (rows replaced, opened or closed); the panel and its list are
+// returned for the search box's keyboard control. `onRender({ kept })`: kept is true when the
 // reference group was only appended, so a row picked with the arrow keys stays picked.
 export function matchesPopover(root, locate, limit, { isSearch = false, href = null, onRender = () => {} } = {}) {
   const results = h('ul', { class: 'results' });
@@ -55,18 +60,28 @@ export function matchesPopover(root, locate, limit, { isSearch = false, href = n
   let referenceLoad = null;
   let active = null;
   const values = () => (active ? active.values() : { hanji: '', tl: '' });
+  // a group of the search box: its heading row, then its rows; none when it has no row
+  const labelled = (label, items) => (items.length === 0 ? [] : [h('li', { class: LABEL_CLASS, role: 'presentation' }, label), ...items]);
   // the reference group's rows for what is typed (the search box sends one query, in hanji)
   const referenceGroup = () => {
     const found = reference ? searchRows(reference, values().hanji, REFERENCE_RESULTS) : [];
-    return found.length === 0 ? [] : [h('li', { class: LABEL_CLASS, role: 'presentation' }, t('search.reference')), ...found.map((row) => resultItem(row, { href: (r) => refRoute(r.hanji, r.tl) }))];
+    return labelled(t('search.reference'), found.map((row) => resultItem(row, { href: (r) => refRoute(r.hanji, r.tl) })));
+  };
+  // the 華語 group's rows for what is typed: cards the words above do not list, each line the card's
+  // leading reading (logic.js headwordGroups) and the values it matched
+  const mandarinGroup = (found) => {
+    const matches = searchEquivalents(rows, values().hanji, MANDARIN_RESULTS, new Set(found.map(({ row }) => headwordOf(row))));
+    const item = ({ row, values: matched }) => resultItem(headwordGroups([row], rows)[0][0], { href, gloss: matched.join('、') });
+    return labelled(t('field.zh'), matches.map(item));
   };
   const update = () => {
     if (active && !root.contains(active.anchor)) active = null;
     const { hanji, tl } = values();
     const found = rows ? findExisting(rows, hanji, tl, limit) : [];
     const foundTags = isSearch ? searchTags(rows ?? [], hanji, TAG_RESULTS) : [];
+    const mandarin = isSearch && rows ? mandarinGroup(found) : [];
     const group = referenceGroup();
-    panel.hidden = found.length === 0 && foundTags.length === 0 && group.length === 0;
+    panel.hidden = found.length === 0 && foundTags.length === 0 && mandarin.length === 0 && group.length === 0;
     if (!panel.hidden) {
       if (panel.parentElement !== active.anchor) active.anchor.append(panel);
       // a word typed in full comes before the tags, so Enter (row 0) opens it: 魚 the word, not the
@@ -76,6 +91,7 @@ export function matchesPopover(root, locate, limit, { isSearch = false, href = n
         ...found.filter(({ exact }) => exact).map(item),
         ...foundTags.map(tagItem),
         ...found.filter(({ exact }) => !exact).map(item),
+        ...mandarin,
         ...group,
       );
     }

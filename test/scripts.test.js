@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { entryKey, NOREPLY_RE, serializeEntry } from '../lib/entry.js';
 import { checkTree } from '../scripts/check-tree.js';
-import { communityEquivalents, groupEntries, writeCardEquivalents, searchRow, toCsv, withAudio, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
+import { cardEquivalents, communityEquivalents, groupEntries, searchRow, toCsv, withAudio, withEquivalents, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
 import { officialHeadword, packOfficialRow, unpackOfficialRow } from '../lib/official.js';
 import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
@@ -358,23 +358,33 @@ test('communityEquivalents: a row takes its card headword’s lines; a line no c
   assert.match(toCsv([row], byKey), new RegExp(`,octocat,${KEY},"八\n捌",eight,\r\n$`));
 });
 
-test('writeCardEquivalents: official values first, each value once, one file per headword prefix', async (t) => {
-  const out = mkdtempSync(join(tmpdir(), 'equivalents-dist-'));
-  t.after(() => rmSync(out, { recursive: true, force: true }));
-  await writeCardEquivalents(
-    out,
-    [{ headword: 'aaaaaaaaaaaaaaaa', source: 'kautian', id: '49', values: ['醫院'] }],
+test('cardEquivalents + withEquivalents: official first, each value once, on the card\'s first row only; official.json round-trips them', () => {
+  const [a, b] = ['a'.repeat(16), 'b'.repeat(16)];
+  const cards = cardEquivalents(
+    [{ headword: a, source: 'kautian', id: '49', values: ['醫院'] }],
     [
-      { lang: 'zh', headword: 'aaaaaaaaaaaaaaaa', value: '病院', source: 'itaigi.tw' },
-      { lang: 'zh', headword: 'aaaaaaaaaaaaaaaa', value: '醫院', source: 'octocat' },
-      { lang: 'en', headword: 'aaaaaaaaaaaaaaaa', value: 'hospital', source: 'octocat' },
-      { lang: 'zh', headword: 'bbbbbbbbbbbbbbbb', value: '八', source: 'itaigi.tw' },
+      { lang: 'zh', headword: a, value: '病院', source: 'itaigi.tw' },
+      { lang: 'zh', headword: a, value: '醫院', source: 'octocat' },
+      { lang: 'en', headword: a, value: 'hospital', source: 'octocat' },
+      { lang: 'zh', headword: b, value: '八', source: 'itaigi.tw' },
     ],
   );
-  assert.deepEqual(JSON.parse(readFileSync(join(out, 'equivalents/aa.json'), 'utf8')), {
-    aaaaaaaaaaaaaaaa: { zh: [['醫院', 'official'], ['病院', 'community']], en: [['hospital', 'community']] },
-  });
-  assert.deepEqual(JSON.parse(readFileSync(join(out, 'equivalents/bb.json'), 'utf8')), { bbbbbbbbbbbbbbbb: { zh: [['八', 'community']] } });
+  assert.deepEqual(Object.fromEntries(cards), { [a]: { zh: ['醫院', '病院'], en: ['hospital'] }, [b]: { zh: ['八'] } });
+  const official = { sources: [{ source: 'kautian', id: '49' }], accents: [], tags: [] };
+  const rows = withEquivalents(
+    [
+      { key: 'c'.repeat(16), hanji: '病院', tl: 'pēnn-īnn', headword: a, official, attestations: [] },
+      { key: 'd'.repeat(16), hanji: '病院', tl: 'pīnn-īnn', headword: a, official, attestations: [] },
+      { key: 'e'.repeat(16), hanji: '九', tl: 'káu', headword: 'e'.repeat(16), official, attestations: [] },
+    ],
+    cards,
+  );
+  assert.deepEqual(rows.map((row) => row.equivalents), [{ zh: ['醫院', '病院'], en: ['hospital'] }, undefined, undefined]);
+  // trace: tail = [others [], tags '', variant '', audio '', main '', zh "醫院\n病院", en "hospital", ja ''] → cut after en
+  const packed = packOfficialRow({ ...rows[0], poj: '', tps: '' });
+  assert.deepEqual(packed.slice(8), [[], '', '', '', '', '醫院\n病院', 'hospital']);
+  assert.deepEqual(unpackOfficialRow(packed), { ...rows[0], poj: '', tps: '' });
+  assert.ok(!('equivalents' in unpackOfficialRow(packOfficialRow({ ...rows[1], poj: '', tps: '' }))));
 });
 
 test('CSV neutralizes formula-like cells', () => {

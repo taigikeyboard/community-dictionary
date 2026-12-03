@@ -169,9 +169,10 @@ test('a word page card labels a 俗唸作 reading and lists the official example
 test('a word page card shows its 華語 and English once, on its first reading, after the meaning', () => {
   const headword = 'f'.repeat(16);
   const main = { key: KEY, hanji: '哼呻', tl: 'hainn-tshan', headword, attestations: [attestation({ meaning: '怨嘆' })] };
-  const other = { key: 'b'.repeat(16), hanji: '哼呻', tl: 'hainn-tshun', headword, attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
+  // the card's equivalents ride on whichever row compile put them on (withEquivalents)
+  const other = { key: 'b'.repeat(16), hanji: '哼呻', tl: 'hainn-tshun', headword, equivalents: { zh: ['抱怨', '埋怨'], en: ['complain'] }, attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
   const list = new FakeElement('div');
-  cardList(list, [[main, other]], { headword: false, equivalents: new Map([[headword, { zh: ['抱怨', '埋怨'], en: ['complain'] }]]) });
+  cardList(list, [[main, other]], { headword: false });
   const card = list.children[0];
   const terms = (details) => [...details.walk()].filter((el) => el.tag === 'dt' || el.tag === 'dd').map((el) => el.textContent);
   const details = [...card.walk()].filter((el) => el.attributes.class === 'card-details');
@@ -179,6 +180,13 @@ test('a word page card shows its 華語 and English once, on its first reading, 
   assert.deepEqual(first.slice(first.indexOf('解說'), first.indexOf('解說') + 6), ['解說', '怨嘆', '華語', '抱怨、埋怨', '英語', 'complain']);
   // the second reading's details (its attestation's own) carry no equivalents
   assert.ok(details.slice(1).every((d) => !terms(d).includes('華語')));
+});
+
+test('a tag page card leaves the 華語 line to the word page', () => {
+  const row = { key: KEY, hanji: '哼呻', tl: 'hainn-tshan', equivalents: { zh: ['抱怨'] }, attestations: [attestation({})] };
+  const list = new FakeElement('div');
+  cardList(list, [[row]], { headword: true });
+  assert.ok(![...list.walk()].some((el) => el.tag === 'dt' && el.textContent === '華語'));
 });
 
 test('only a reading with audio has the audio button after its Tâi-lô; a tap plays its file', async () => {
