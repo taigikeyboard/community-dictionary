@@ -127,6 +127,7 @@ export const TAGS = Object.freeze([
       { name: '身世', tl: 'sin-sè', ja: '身の上', en: 'Status' },
       { name: '民族', tl: 'bîn-tso̍k', ja: '民族', en: 'Peoples' },
       { name: '身份', tl: 'sin-hūn', ja: '身分', en: 'Roles' },
+      { name: '姓名', tl: 'sènn-miâ', ja: '人名', en: 'Names' },
     ],
   },
   {
@@ -145,6 +146,7 @@ export const TAGS = Object.freeze([
       { name: '財產', tl: 'tsâi-sán', ja: '財産', en: 'Wealth' },
       { name: '商業', tl: 'siong-gia̍p', ja: '商業', en: 'Commerce' },
       { name: '經濟', tl: 'king-tsè', ja: '経済', en: 'Economy' },
+      { name: '公司', tl: 'kong-si', ja: '会社', en: 'Companies' },
     ],
   },
   {
@@ -154,6 +156,7 @@ export const TAGS = Object.freeze([
       { name: '法律', tl: 'huat-lu̍t', ja: '法律', en: 'Law' },
       { name: '軍事', tl: 'kun-sū', ja: '軍事', en: 'Military' },
       { name: '政治', tl: 'tsìng-tī', ja: '政治', en: 'Politics' },
+      { name: '機關', tl: 'ki-kuan', ja: '官公庁', en: 'Government bodies' },
       { name: '團體', tl: 'thuân-thé', ja: '団体', en: 'Organisations' },
       { name: '國家', tl: 'kok-ka', ja: '国家', en: 'The nation' },
       { name: '外交', tl: 'guā-kau', ja: '外交', en: 'Diplomacy' },
@@ -166,6 +169,7 @@ export const TAGS = Object.freeze([
       { name: '教育', tl: 'kàu-io̍k', ja: '教育', en: 'Education' },
       { name: '語言', tl: 'gí-giân', ja: '言語', en: 'Language' },
       { name: '學校', tl: 'ha̍k-hāu', ja: '学校', en: 'Schools' },
+      { name: '標點', tl: 'piau-tiám', ja: '句読点', en: 'Punctuation' },
     ],
   },
   {
@@ -197,6 +201,7 @@ export const TAGS = Object.freeze([
       { name: '娛樂', tl: 'gôo-lo̍k', ja: '娯楽', en: 'Entertainment' },
       { name: '藝術', tl: 'gē-su̍t', ja: '芸術', en: 'Arts' },
       { name: '旅行', tl: 'lí-hîng', ja: '旅行', en: 'Travel' },
+      { name: '歌', tl: 'kua', ja: '歌', en: 'Songs' },
     ],
   },
   {
