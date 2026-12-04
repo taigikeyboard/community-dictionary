@@ -253,7 +253,7 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .home-label-row h2 { margin: 0; font: inherit; }
 .home-label-link { margin: -0.25rem 0; padding: 0.25rem 0; color: var(--secondary); font-size: 0.875rem; font-weight: 400; white-space: nowrap; }
 .home-label-link:hover { color: var(--accent); text-decoration: none; }
-/* 今仔日 ê 詞 on a card (Urban Dictionary's word of the day): tall enough for the largest featured word
+/* 隨機一个詞 on a card (Urban Dictionary's word of the day): tall enough for the largest featured word
    (scripts/home.js TODAY_MOST_*; measured over the whole pool, 320–1600px, in all three languages)
    at each headword size, so nothing below it moves when it loads */
 .today-card { position: relative; container-type: inline-size; min-height: 28.5rem; padding: 1.5rem 1.75rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); transition: var(--button-transition); }
@@ -270,11 +270,11 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .today-tags-label { margin-right: 0.375rem; color: var(--secondary); font-size: 0.875rem; }
 /* 新貢獻 ê 詞: one word a card, a page at a time */
 .recent { margin-top: 3rem; }
-/* each new word on a card like 今仔日 ê 詞's (maintainer 2026-12-02) */
+/* each new word on a card like 隨機一个詞's (maintainer 2026-12-02) */
 .recent-list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
 .recent-row { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; height: var(--row-height); padding: 0 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); transition: var(--button-transition); }
 .recent-row.is-empty { background: none; box-shadow: none; }
-/* the whole card opens the word (今仔日 ê 詞 and each new word); the tag and contributor links sit
+/* the whole card opens the word (隨機一个詞 and each new word); the tag and contributor links sit
    above it (maintainer 2026-12-02) */
 .today-hanji::after, .recent-hanji::after { content: ""; position: absolute; inset: 0; }
 /* a lifted card keeps its hover through the 3px it rose, so its bottom edge does not flicker */

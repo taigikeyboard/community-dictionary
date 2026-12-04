@@ -6,18 +6,18 @@ import { face, tagLink, tlSpan } from './word-parts.js';
 
 // The homepage under its search box (dist/home.json, scripts/home.js), set like a printed
 // dictionary (after 教典 and Wiktionary: ruled section heads, left-aligned entries):
-// 今仔日 ê 詞 as one entry on a card; 新貢獻 ê 詞, the community's newest words a card each with
+// 隨機一个詞 as one entry on a card; 新貢獻 ê 詞, the community's newest words a card each with
 // who gave them and when, a page at a time; then every tag, as 教典's 分類索引.
 
 // a section's head: a small label over a hairline rule, `link` (if any) at its right, outside the heading
 export const sectionHead = (text, link = null) =>
   link ? h('div', { class: 'home-label home-label-row' }, h('h2', {}, text), link) : h('h2', { class: 'home-label' }, text);
 
-// one reading of 今仔日 ê 詞: its Tâi-lô, then its accents (腔口)
+// one reading of 隨機一个詞: its Tâi-lô, then its accents (腔口)
 const todayReading = (hanji, { tl, accents }) =>
   h('li', {}, h('span', { class: 'today-tl' }, tlSpan({ hanji, tl })), accents.length > 0 ? h('span', { class: 'today-accents' }, listJoin(accents)) : null);
 
-// 今仔日 ê 詞: the headword; every reading, each with its accents; its tags.
+// 隨機一个詞: the headword; every reading, each with its accents; its tags.
 const todayEntry = (word) => [
   h(
     'header',

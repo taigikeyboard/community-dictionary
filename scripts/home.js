@@ -4,7 +4,7 @@ import { TAG_NAMES, withoutCoveredGroups } from '../site/tags.js';
 import { compare } from './compile.js';
 
 // The homepage's words (dist/home.json): the community's newest words, after Wikipedia's "Did you
-// know" (hooks from the newest content), and the pool 今仔日 ê 詞 picks one word from at random on
+// know" (hooks from the newest content), and the pool 隨機一个詞 picks one word from at random on
 // each visit (site/logic.js randomWord), every reading listed with its accents.
 
 // the longest featured word in Hanji: longer ones would not fit the card on one line

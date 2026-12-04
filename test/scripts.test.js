@@ -576,7 +576,7 @@ test('accent-review: the earliest reading leads, every file of a moving reading 
   assert.deepEqual(writeJoin({ target: 'c2', files: ['entries/octocat/c1.json'] }, base), []);
 });
 
-test('home buildHome: the 今仔日 ê 詞 pool, every reading with its accents', () => {
+test('home buildHome: the 隨機一个詞 pool, every reading with its accents', () => {
   // an official.json row (unpacked) of headword `headword`: no attestations, no contributor's tag
   const officialRow = (key, hanji, tl, headword, accents, extra = {}) => ({ key, hanji, tl, headword, official: { sources: [{ source: 'kautian', id: '1' }], accents, tags: ['人體'], ...extra }, attestations: [] });
   const rows = [

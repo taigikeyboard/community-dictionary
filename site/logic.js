@@ -304,7 +304,7 @@ export function recentPage(words, page) {
   return { page: at, pages, words: words.slice(at * HOME_PAGE_SIZE, (at + 1) * HOME_PAGE_SIZE) };
 }
 
-// 今仔日 ê 詞: a word of `pool` (dist/home.json today) picked at random on each visit; `random`
+// 隨機一个詞: a word of `pool` (dist/home.json today) picked at random on each visit; `random`
 // returns [0, 1) like Math.random; null for an empty pool.
 export const randomWord = (pool, random = Math.random) => pool[Math.floor(random() * pool.length)] ?? null;
 
