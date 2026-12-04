@@ -19,11 +19,13 @@ const TRUSTED_ASSOCIATIONS = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
 const ENTRIES_PREFIX = `${ENTRIES_DIR}/`;
 const OFFICIAL_PREFIX = `${OFFICIAL_DIR}/`;
 const EQUIVALENTS_PREFIX = `${EQUIVALENTS_DIR}/`;
+const isEquivalentPath = (path) => path.startsWith(EQUIVALENTS_PREFIX);
 // the branch the weekly official import pushes (roadmap § Official base words)
 const IMPORT_BRANCH_PREFIX = 'official/';
 
 // import: opened by the GitHub App from an official/* branch → may change official/ only.
-// submission: opened by the GitHub App from any other branch of this repository → ownership checks.
+// submission: opened by the GitHub App from any other branch of this repository → ownership checks;
+// equivalents/ only gains lines (commitEquivalentErrors).
 // member: opened by someone with write access → whole-tree check only, the merge is the review.
 // outside: anyone else → may not change entries/, official/ or equivalents/; entries come through the form.
 export function pullRequestMode({ author, appLogin, association, headRepo, repo, headRef }) {
@@ -47,13 +49,25 @@ function nameStatus(root, args) {
   return changes;
 }
 
-function entryAt(root, rev, path) {
+// A file's text at `rev`, or undefined when it is missing.
+function fileAt(root, rev, path) {
   try {
-    return JSON.parse(git(root, ['show', `${rev}:${path}`]));
+    return git(root, ['show', `${rev}:${path}`]);
   } catch {
     return undefined;
   }
 }
+
+function entryAt(root, rev, path) {
+  try {
+    return JSON.parse(fileAt(root, rev, path));
+  } catch {
+    return undefined;
+  }
+}
+
+// A file's lines at `rev` ([] when it is missing).
+const linesAt = (root, rev, path) => (fileAt(root, rev, path) ?? '').split('\n').filter(Boolean);
 
 // One submission commit by `author` ({ id, login }), against D11 (anyone may edit any entry,
 // maintainer 2026-11-28). Every file the commit leaves behind is either new — then it is the
@@ -113,6 +127,64 @@ function commitOwnershipErrors(root, sha, author, changes) {
   return errors;
 }
 
+
+// The lines `changes` add to equivalents/ between `from` and `to`: [{ path, text, line }]; a line
+// that is not JSON is left to checkEquivalents. `cut`: the shards that lost a line or went.
+function addedEquivalents(root, from, to, changes) {
+  const added = [];
+  const cut = [];
+  for (const { status, path } of changes.filter((c) => isEquivalentPath(c.path))) {
+    if (status !== 'A' && status !== 'M') {
+      cut.push(path);
+      continue;
+    }
+    // an added shard has no previous version (reading it would print git's error)
+    const before = new Set(status === 'A' ? [] : linesAt(root, from, path));
+    const after = new Set(linesAt(root, to, path));
+    if (before.difference(after).size > 0) cut.push(path);
+    for (const text of after.difference(before)) {
+      try {
+        added.push({ path, text, line: JSON.parse(text) });
+      } catch {
+        // checkEquivalents reports the line itself
+      }
+    }
+  }
+  return { added, cut };
+}
+
+// One submission commit's equivalents (roadmap § Equivalents from the form): a shard is only added
+// to or extended, never cut, and every new line is credited to the commit author. Removing or
+// moving lines stays the maintainers'.
+function commitEquivalentErrors(root, sha, author, changes) {
+  const { added, cut } = addedEquivalents(root, `${sha}^`, sha, changes);
+  return [
+    ...cut.map((path) => `${sha}: ${path} may only gain lines in a submission`),
+    ...added
+      .filter(({ line }) => line?.source !== author.login)
+      .map(({ path, text }) => `${sha}: ${path} line ${text} must name commit author ${author.login} as its source`),
+  ];
+}
+
+// The pull request as a whole: every line it adds sits on the headword of an entry file it leaves
+// written at its head (a later commit that moves the entry to another headword strands the line).
+function headEquivalentErrors(root, base, head, changed) {
+  if (!changed.some((c) => isEquivalentPath(c.path))) return [];
+  // `changed` is the three-dot diff: against the merge base, not the base branch's tip
+  const from = git(root, ['merge-base', base, head]).trim();
+  const { added } = addedEquivalents(root, from, head, changed);
+  if (added.length === 0) return [];
+  const headwords = new Set(
+    changed
+      .filter((c) => c.status !== 'D' && c.path.startsWith(ENTRIES_PREFIX))
+      .map((c) => entryAt(root, head, c.path)?.headword)
+      .filter((headword) => headword !== undefined),
+  );
+  return added
+    .filter(({ line }) => !headwords.has(line?.headword))
+    .map(({ path, text }) => `${path} line ${text} is not on the headword of an entry this pull request writes`);
+}
+
 // Pull request checks against the commit range base..head, per mode.
 export function validatePullRequest(root, base, head, mode) {
   if (mode === 'member') return { errors: [], commits: 0 };
@@ -124,15 +196,16 @@ export function validatePullRequest(root, base, head, mode) {
       if (mode === 'import') return path.startsWith(OFFICIAL_PREFIX) ? [] : [`${path}: an official import may only change ${OFFICIAL_PREFIX}`];
       if (path.startsWith(ENTRIES_PREFIX)) return [`${path}: entries can only be changed through the submission form`];
       if (path.startsWith(OFFICIAL_PREFIX)) return [`${path}: official readings change only through the weekly import`];
-      if (path.startsWith(EQUIVALENTS_PREFIX)) return [`${path}: equivalents change only through the maintainers`];
+      if (isEquivalentPath(path)) return [`${path}: equivalents change only through the maintainers and the submission form`];
       return [];
     });
     return { errors, commits: 0 };
   }
 
   const errors = changed
-    .filter(({ path }) => !path.startsWith(ENTRIES_PREFIX))
-    .map(({ path }) => `${path}: a submission may only change ${ENTRIES_PREFIX}`);
+    .filter(({ path }) => !path.startsWith(ENTRIES_PREFIX) && !isEquivalentPath(path))
+    .map(({ path }) => `${path}: a submission may only change ${ENTRIES_PREFIX} and add to ${EQUIVALENTS_PREFIX}`);
+  errors.push(...headEquivalentErrors(root, base, head, changed));
   // One line per commit, oldest first: sha, parent shas, author email.
   const commits = git(root, ['log', '--reverse', '--format=%H%x00%P%x00%ae', `${base}..${head}`])
     .split('\n')
@@ -149,7 +222,11 @@ export function validatePullRequest(root, base, head, mode) {
       continue;
     }
     const changes = nameStatus(root, ['diff-tree', '--no-commit-id', '-r', '--root', sha]);
-    errors.push(...commitOwnershipErrors(root, sha, { id: Number(match[1]), login: match[2] }, changes));
+    const author = { id: Number(match[1]), login: match[2] };
+    errors.push(
+      ...commitOwnershipErrors(root, sha, author, changes.filter((c) => !isEquivalentPath(c.path))),
+      ...commitEquivalentErrors(root, sha, author, changes),
+    );
   }
   return { errors, commits: commits.length };
 }

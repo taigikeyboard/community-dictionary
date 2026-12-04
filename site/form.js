@@ -1,4 +1,5 @@
 import { ACCENT_OTHER, ACCENTS, LIMITS, MAX_EXAMPLES, MAX_WORDS, PROVENANCES, TAG_LIMIT } from '../lib/entry.js';
+import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
 import { isBlankWord } from './logic.js';
@@ -482,8 +483,23 @@ const draftKey = (hash) => `submit-draft:${hash}`;
 export const storeDraft = (hash, draft) => sessionStorage.setItem(draftKey(hash), JSON.stringify(draft));
 
 export function saveDraft(form, wordList, exampleList, hash) {
-  storeDraft(hash, { words: filledPairs(wordList), ...readShared(form, exampleList) });
+  storeDraft(hash, { words: filledPairs(wordList), ...readShared(form, exampleList), ...equivalentFields(form) });
 }
+
+// The 新詞 form's 對應華語、英語、日語 group (roadmap § Equivalents from the form): one field per
+// language, several values split on 、 (lib/equivalents.js splitEquivalents); `draft` refills it.
+export function equivalentGroup(draft) {
+  const fields = EQUIVALENT_LANGS.map((lang) => {
+    const input = textInput(lang);
+    if (typeof draft?.[lang] === 'string') input.value = draft[lang];
+    return field(lang, t(`field.${lang}`), input);
+  });
+  return h('fieldset', { class: 'field' }, h('legend', {}, t('field.equivalents')), h('p', { class: 'field-hint' }, t('form.equivalentsHint')), fields);
+}
+
+// The equivalent fields as typed, { zh, en, ja }; a form without them gives {}.
+export const equivalentFields = (form) =>
+  Object.fromEntries(EQUIVALENT_LANGS.filter((lang) => form.elements[lang]).map((lang) => [lang, form.elements[lang].value]));
 
 // The draft saved on page `hash`, once (it is removed as it is read); null when there is none or it
 // is unreadable.

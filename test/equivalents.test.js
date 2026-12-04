@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { checkEquivalentsFile, serializeEquivalent } from '../lib/equivalents.js';
+import { addEquivalentLines, checkEquivalentsFile, prepareEquivalents, serializeEquivalent, splitEquivalents } from '../lib/equivalents.js';
 import { checkEquivalents } from '../scripts/check-tree.js';
 import { equivalentFiles, moveEquivalents } from '../scripts/equivalents.js';
 
@@ -29,6 +29,27 @@ test('checkEquivalentsFile: path, shard, order, value, source, shape', async () 
   assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'a', 'not a login')]), [`${path}:1: source: must be a GitHub login or itaigi.tw`]);
   assert.deepEqual(await errorsOf(path, ['{"value":"a","headword":"aaaaaaaaaaaaaaaa","source":"o"}']), [`${path}:1: line: fields must be headword,value,source`]);
   assert.deepEqual(await errorsOf(path, ['{"headword":"aaaaaaaaaaaaaaaa", "value":"a","source":"o"}']), [`${path}:1: line: not in canonical form`]);
+});
+
+test('splitEquivalents: the form’s separators, cleaned, blanks and repeats dropped', () => {
+  assert.deepEqual(splitEquivalents(' 嘴巴、口，嘴巴；; mouth , '), ['嘴巴', '口', 'mouth']);
+  assert.deepEqual(splitEquivalents(''), []);
+});
+
+test('prepareEquivalents: cleaned values per language; one issue per kind and field', () => {
+  assert.deepEqual(prepareEquivalents(undefined), { equivalents: {}, issues: [] });
+  assert.deepEqual(prepareEquivalents({ zh: [' 八 ', '八'], en: [], ja: ['\u30cf\u309a'] }), { equivalents: { zh: ['八'], ja: ['パ'] }, issues: [] });
+  const { issues } = prepareEquivalents({ zh: Array.from({ length: 11 }, (_, i) => 'x'.repeat(51 + i)), en: 'eight', fr: ['huit'] });
+  assert.deepEqual(issues.map(({ field, code }) => [field, code]), [['zh', 'too_many'], ['zh', 'too_long'], ['en', 'not_string_list'], ['equivalents.fr', 'unknown_field']]);
+  assert.deepEqual(prepareEquivalents([]).issues, [{ field: 'equivalents', code: 'not_object' }]);
+});
+
+test('addEquivalentLines: sorted into the shard, the shard’s own line wins, null when nothing is new', () => {
+  const a = 'aaaaaaaaaaaaaaaa';
+  const shard = `${line(a, '八', 'itaigi.tw')}\n`;
+  assert.equal(addEquivalentLines(shard, [{ headword: a, value: '捌', source: 'octocat' }, { headword: a, value: '八', source: 'octocat' }]), `${line(a, '八', 'itaigi.tw')}\n${line(a, '捌')}\n`);
+  assert.equal(addEquivalentLines(shard, [{ headword: a, value: '八', source: 'octocat' }]), null);
+  assert.equal(addEquivalentLines(null, [{ headword: a, value: '八', source: 'octocat' }]), `${line(a, '八')}\n`);
 });
 
 test('equivalentFiles: sorted, sharded, each pair once with its first source', () => {

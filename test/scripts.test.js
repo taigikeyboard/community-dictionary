@@ -252,10 +252,51 @@ test('validatePullRequest (submission): files outside entries/, foreign author, 
   git(['merge', '-q', '--no-edit', 'main']);
   const merge = git(['rev-parse', 'HEAD']);
   assert.deepEqual(validatePullRequest(root, base, merge, 'submission').errors, [
-    '.github/workflows/evil.yml: a submission may only change entries/',
+    '.github/workflows/evil.yml: a submission may only change entries/ and add to equivalents/',
     `${outside}: .github/workflows/evil.yml belongs to contributor unknown, not commit author 583231`,
     `${bot}: author someone@example.com is not a GitHub noreply address <id>+<login>@users.noreply.github.com`,
     `${merge}: a submission may not contain merge commits`,
+  ]);
+});
+
+test('validatePullRequest (submission): equivalents only gain the author’s lines on the commit’s own headwords', async (t) => {
+  const { root, write, commit, git, base } = makeRepo(t);
+  git(['checkout', '-q', '-b', 'submit/583231/x']);
+  const shard = `equivalents/zh/${KEY.slice(0, 2)}.jsonl`;
+  const line = (headword, value, source) => JSON.stringify({ headword, value, source });
+  write(`entries/octocat/${KEY}.json`, serializeEntry({ ...accentEntry(), note: 'edited' }));
+  write(shard, `${line(KEY, '八', 'octocat')}\n`);
+  const added = commit(OCTOCAT, 'add');
+  assert.deepEqual(validatePullRequest(root, base, added, 'submission'), { errors: [], commits: 1 });
+
+  // another login's credit, a headword the commit writes no entry of
+  const other = 'ffffffffffffffff';
+  write(`entries/octocat/${KEY}.json`, serializeEntry({ ...accentEntry(), note: 'again' }));
+  write(shard, `${line(KEY, '八', 'octocat')}\n${line(KEY, '捌', 'mallory')}\n`);
+  write(`equivalents/zh/${other.slice(0, 2)}.jsonl`, `${line(other, '九', 'octocat')}\n`);
+  const foreign = commit(OCTOCAT, 'foreign');
+  assert.deepEqual(validatePullRequest(root, added, foreign, 'submission').errors, [
+    `equivalents/zh/ff.jsonl line ${line(other, '九', 'octocat')} is not on the headword of an entry this pull request writes`,
+    `${foreign}: ${shard} line ${line(KEY, '捌', 'mallory')} must name commit author octocat as its source`,
+  ]);
+
+  // a later commit moving the entry to another headword strands the line
+  git(['reset', '-q', '--hard', added]);
+  write(`entries/octocat/${KEY}.json`, serializeEntry({ ...accentEntry(), note: 'edited', headword: other }));
+  const moved = commit(OCTOCAT, 'split');
+  assert.deepEqual(validatePullRequest(root, base, moved, 'submission').errors, [
+    `${shard} line ${line(KEY, '八', 'octocat')} is not on the headword of an entry this pull request writes`,
+  ]);
+
+  // a cut line, a deleted shard
+  git(['reset', '-q', '--hard', added]);
+  write(shard, '');
+  const cut = commit(OCTOCAT, 'cut');
+  rmSync(join(root, shard));
+  const deleted = commit(OCTOCAT, 'delete');
+  assert.deepEqual(validatePullRequest(root, added, deleted, 'submission').errors, [
+    `${cut}: ${shard} may only gain lines in a submission`,
+    `${deleted}: ${shard} may only gain lines in a submission`,
   ]);
 });
 
@@ -309,7 +350,7 @@ test('validatePullRequest: official/ changes only through the import', async (t)
   const head = commit(OCTOCAT, 'import');
   assert.deepEqual(validatePullRequest(root, base, head, 'import').errors, ['README.md: an official import may only change official/']);
   assert.deepEqual(validatePullRequest(root, base, head, 'outside').errors, ['official/0a.jsonl: official readings change only through the weekly import']);
-  assert.ok(validatePullRequest(root, base, head, 'submission').errors.includes('official/0a.jsonl: a submission may only change entries/'));
+  assert.ok(validatePullRequest(root, base, head, 'submission').errors.includes('official/0a.jsonl: a submission may only change entries/ and add to equivalents/'));
 });
 
 test('validatePullRequest (outside): entries/ is off limits, other files are not', async (t) => {
@@ -321,7 +362,7 @@ test('validatePullRequest (outside): entries/ is off limits, other files are not
   const head = commit(MALLORY, 'edit');
   assert.deepEqual(validatePullRequest(root, base, head, 'outside').errors, [
     `entries/octocat/${KEY}.json: entries can only be changed through the submission form`,
-    'equivalents/zh/aa.jsonl: equivalents change only through the maintainers',
+    'equivalents/zh/aa.jsonl: equivalents change only through the maintainers and the submission form',
   ]);
   assert.deepEqual(validatePullRequest(root, base, head, 'member').errors, []);
 });

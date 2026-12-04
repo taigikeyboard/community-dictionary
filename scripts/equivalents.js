@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EQUIVALENT_LANGS, equivalentPath, serializeEquivalent } from '../lib/equivalents.js';
+import { canonicalEquivalents, EQUIVALENT_LANGS, equivalentPath, equivalentShardText, parseEquivalentLines } from '../lib/equivalents.js';
 
 // The maintainer's scripts' side of equivalents/ (roadmap § Equivalents): reading and rewriting the
 // shards, and moving a card's lines when a join or a fold empties its headword.
@@ -11,21 +11,15 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 // The lines of one language as file texts by path (the maintainer's scripts write these): sorted,
 // each (headword, value) once, the first line's source kept.
 export function equivalentFiles(lang, lines) {
-  const unique = new Map();
-  for (const line of lines) {
-    const id = `${line.headword}\n${line.value}`;
-    if (!unique.has(id)) unique.set(id, { headword: line.headword, value: line.value, source: line.source });
-  }
-  const sorted = [...unique].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([, line]) => line);
-  const files = Map.groupBy(sorted, (line) => equivalentPath(lang, line.headword));
-  return new Map([...files].map(([path, group]) => [path, `${group.map(serializeEquivalent).join('\n')}\n`]));
+  const files = Map.groupBy(canonicalEquivalents(lines), (line) => equivalentPath(lang, line.headword));
+  return new Map([...files].map(([path, group]) => [path, equivalentShardText(group)]));
 }
 
 // One shard's lines, or [] when it does not exist.
 function readEquivalents(path, base = root) {
   const file = join(base, path);
   if (!existsSync(file)) return [];
-  return readFileSync(file, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));
+  return parseEquivalentLines(readFileSync(file, 'utf8'));
 }
 
 // Writes `lines` of one language as the shards `paths` (each touched shard listed, so one left with

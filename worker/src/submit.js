@@ -1,4 +1,5 @@
 import { entryKey, entryPath, isHeadwordId, issue, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEntry, serializeEntry } from '../../lib/entry.js';
+import { addEquivalentLines, equivalentPath, prepareEquivalents } from '../../lib/equivalents.js';
 import { findReading, readingKey, shardPath } from '../../lib/official.js';
 import { api, GitHubError, graphql, installationToken } from './github.js';
 
@@ -166,12 +167,12 @@ export class Repo {
   }
 
   // One commit carrying every change of a submission (Git Data API: tree, commit), on top of
-  // `parent` ({ oid, tree }); `changes` maps a path to an entry, or to null to delete it.
+  // `parent` ({ oid, tree }); `changes` maps a path to the file's text, or to null to delete it.
   async createCommit(parent, changes, message, user) {
-    const items = [...changes].map(([path, entry]) =>
-      entry === null
+    const items = [...changes].map(([path, text]) =>
+      text === null
         ? { path, mode: '100644', type: 'blob', sha: null }
-        : { path, mode: '100644', type: 'blob', content: serializeEntry(entry) },
+        : { path, mode: '100644', type: 'blob', content: text },
     );
     const tree = await this.call('POST', '/git/trees', { base_tree: parent.tree, tree: items });
     const commit = await this.call('POST', '/git/commits', { message, tree: tree.sha, parents: [parent.oid], author: author(user) });
@@ -314,6 +315,24 @@ function headwordNote(joined, fresh = null) {
   return fresh === 'shared' ? '\n\nreadings of one new headword' : '';
 }
 
+// The shards a new submission's equivalents go into (roadmap § Equivalents from the form): every
+// value on each card of `headwords`, credited to `login`; a value a card already has keeps its
+// line. One Blobs call, none without equivalents. → Map of path → the shard's new text.
+async function equivalentShards(repo, base, headwords, equivalents, login) {
+  const lines = Object.entries(equivalents).flatMap(([lang, values]) =>
+    headwords.flatMap((headword) => values.map((value) => ({ path: equivalentPath(lang, headword), line: { headword, value, source: login } }))),
+  );
+  const byPath = Map.groupBy(lines, ({ path }) => path);
+  const paths = [...byPath.keys()];
+  const texts = await repo.blobs(paths.map((path) => `${base.oid}:${path}`), 'text');
+  const shards = new Map();
+  for (const [i, path] of paths.entries()) {
+    const text = addEquivalentLines(texts[i], byPath.get(path).map(({ line }) => line));
+    if (text !== null) shards.set(path, text);
+  }
+  return shards;
+}
+
 export async function submitNew(env, user, body, now = Date.now()) {
   const words = body.words;
   if (!Array.isArray(words) || words.length === 0 || words.length > MAX_WORDS) {
@@ -326,7 +345,8 @@ export async function submitNew(env, user, body, now = Date.now()) {
   // new headword anyway, and its commit needs no note)
   const shared = body.sameHeadword === true && words.length > 1 ? newHeadwordId() : null;
   const prepared = words.map((word) => draftEntry(body, word, { ...identity, headword: shared ?? newHeadwordId() }));
-  const issues = prepared.flatMap(({ issues: list }, i) => list.map((found) => ({ ...found, field: `words[${i}].${found.field}` })));
+  const { equivalents, issues: equivalentIssues } = prepareEquivalents(body.equivalents);
+  const issues = [...prepared.flatMap(({ issues: list }, i) => list.map((found) => ({ ...found, field: `words[${i}].${found.field}` }))), ...equivalentIssues];
   if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
 
   let entries = prepared.map(({ entry }) => entry);
@@ -347,9 +367,12 @@ export async function submitNew(env, user, body, now = Date.now()) {
 
   const title = entries.length === 1 ? `add ${safeLabel(entries[0])}` : `add ${entries.length} words`;
   const message = (entries.length === 1 ? title : `${title}\n\n${entries.map(safeLabel).join('\n')}`) + headwordNote(joined, shared ? 'shared' : null);
-  const sha = await repo.createCommit(base, new Map(entries.map((entry, i) => [paths[i], entry])), message, user);
+  // the equivalents belong to each word's card: its own new one, or the joined one
+  const shards = await equivalentShards(repo, base, [...new Set(entries.map((entry) => entry.headword))], equivalents, user.login);
+  const sha = await repo.createCommit(base, new Map([...entries.map((entry, i) => [paths[i], serializeEntry(entry)]), ...shards]), message, user);
   const branch = await repo.createBranch(ownBranch(user, keys[0]), sha, submissions);
-  const lines = codeBlock(entries.map(wordLabel));
+  // the pull request body names the equivalents too; its file marker lists entry files only
+  const lines = codeBlock([...entries.map(wordLabel), ...Object.entries(equivalents).map(([lang, values]) => `${lang}: ${values.join('、')}`)]);
   return repo.openPullRequest(branch, title, prBody(user, lines, paths));
 }
 
@@ -407,7 +430,7 @@ export async function submitEdit(env, user, body) {
   const title = `edit ${safeLabel(old)}`;
   const message = title + headwordNote(joined, body.split === true ? 'split' : null);
   // A changed pair adds the new file and deletes the old one in the same commit.
-  const changes = pairChanged ? new Map([[newPath, entry], [body.path, null]]) : new Map([[body.path, entry]]);
+  const changes = pairChanged ? new Map([[newPath, serializeEntry(entry)], [body.path, null]]) : new Map([[body.path, serializeEntry(entry)]]);
   const sha = await repo.createCommit(target.submission?.head ?? base, changes, message, user);
   const paths = [...changes.keys()];
 

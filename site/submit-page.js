@@ -1,4 +1,5 @@
 import { MAX_EXAMPLES, MAX_WORDS } from '../lib/entry.js';
+import { prepareEquivalents, splitEquivalents } from '../lib/equivalents.js';
 import { currentUser, signIn, submitErrorText, submitWords, WorkerError } from './account.js';
 import { REPO_URL } from './config.js';
 import { loadRows } from './data.js';
@@ -6,6 +7,8 @@ import { h } from './dom.js';
 import {
   accentGroup,
   clearErrors,
+  equivalentFields,
+  equivalentGroup,
   errorSlot,
   EXAMPLE_LIST,
   field,
@@ -26,7 +29,7 @@ import {
 import { checkBatch, duplicateStatus, headwordOf, joinTarget, officialSources, readingsByHeadword, searchRows, wordLabel } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { matchesPopover } from './search-box.js';
-import { listJoin, sentenceJoin, t, tParts } from './strings.js';
+import { describeIssues, listJoin, sentenceJoin, t, tParts } from './strings.js';
 
 // The 提交 choice (腔口差 or 新詞, roadmap § Two submission forms), the 新詞 form and its variants:
 // 修改 (one entry, anyone's) and 我遮嘛按呢講 (an attestation of a collected reading: accents, 這个講法
@@ -186,6 +189,8 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
           ),
           headword?.element,
           field('meaning', t('field.meaning'), textInput('meaning')),
+          // a new word's card only: 修改 changes one entry, and equivalents belong to the card
+          edit ? null : equivalentGroup(draft),
           // 例句 in the same white box as 詞條 (styles.css .form-box)
           h('div', { class: 'field form-box' }, h('span', { class: 'field-label' }, t('field.examples')), examples, errorSlot('examples')),
         ],
@@ -217,7 +222,11 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     const exampleRows = [...examples.children].filter((row) => !isBlankRow(row));
     const shared = readShared(form, examples);
     const pairsTyped = attest ? [{ hanji: attest.hanji, tl: attest.tl }] : rowElements.map(wordValues);
-    const { entries, errors } = await checkBatch(shared, pairsTyped);
+    const checked = await checkBatch(shared, pairsTyped);
+    const { entries } = checked;
+    const typed = Object.fromEntries(Object.entries(equivalentFields(form)).map(([lang, text]) => [lang, splitEquivalents(text)]));
+    const { equivalents, issues: equivalentIssues } = prepareEquivalents(typed);
+    const errors = [...checked.errors, ...describeIssues(equivalentIssues)];
     // 我遮嘛按呢講 has no word row to mark: an error on its locked reading goes to the notice line
     showErrors(form, rowElements, exampleRows, errors.filter((e) => !attest || e.row === undefined));
     if (attest && errors.some((e) => e.row !== undefined)) say(errors.filter((e) => e.row !== undefined).map((e) => e.text).join('；'));
@@ -263,7 +272,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     const pairs = entries.map(({ entry }) => ({ hanji: entry.hanji, tl: entry.tl }));
     const body = edit
       ? { ...shared, ...pairs[0], path: edit.path, ...headword?.choice() }
-      : { ...shared, words: pairs, ...(joinPath && { join: joinPath }) };
+      : { ...shared, words: pairs, ...(joinPath && { join: joinPath }), ...(Object.keys(equivalents).length > 0 && { equivalents }) };
     await sendSubmission({ submit, say, body, entries, goSignIn });
   });
 

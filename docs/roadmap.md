@@ -322,7 +322,7 @@ two operations through `gh api graphql`; a missing `object(expression:)` is plai
 
 | Request | GitHub calls (installation token: +2 once per isolate-hour) |
 |---|---|
-| New submission (≤ 20 words) | `Submissions` + `Blobs` (oid of the ≤ 20 target paths on main) → `POST /git/trees`, `POST /git/commits`, `POST /git/refs` (+ `PATCH` to reset a closed pull request's leftover branch), `POST /pulls` = 6–7 (+1 `Blobs` when the form joins a headword) |
+| New submission (≤ 20 words) | `Submissions` + `Blobs` (oid of the ≤ 20 target paths on main) → `POST /git/trees`, `POST /git/commits`, `POST /git/refs` (+ `PATCH` to reset a closed pull request's leftover branch), `POST /pulls` = 6–7 (+1 `Blobs` when the form joins a headword, +1 `Blobs` reading the equivalents shards when the form has equivalents, § Equivalents from the form) |
 | Edit | `Submissions` + `Blobs` (the target, from the editor's own submission head or main) (+ `Blobs` for a changed pair's new path) → tree, commit, then a new branch + `POST /pulls`, or (`PATCH /pulls/{n}` when the file list grows) + fast-forward `PATCH` of the editor's branch = 5–8 (+1 `Blobs` when the edit joins a headword) |
 | `GET /mine` | `Submissions` (+ one `Blobs` read of every own file, `<head oid>:<path>`) = 1–2 |
 
@@ -340,7 +340,7 @@ more `Submissions` call); past 3 pages (fork spam) requests fail closed (`try_la
 
 Deploy: no open `submit/` pull requests may exist when the new Worker goes live (bodies from the
 old Worker carry no file list) — checked with `gh pr list` right before `npm --prefix worker run deploy`.
-Dogfood: after deploy, the Workers dashboard's CPU time and wall time for one 20-word submission and one `/mine`, also once several submissions are open (GraphQL wall time grows with the queue even though the call count does not).
+Dogfood: after deploy, the Workers dashboard's CPU time and wall time for one 20-word submission (and, since 2026-12-04, one 20-word submission with 10 values in each of 華語, English, 日本語: merging shards costs CPU per word × language × shard size; measured locally 1.2–4.8 ms for 20 zh shards) and one `/mine`, also once several submissions are open (GraphQL wall time grows with the queue even though the call count does not).
 
 Deliberately not adopted: GraphQL `createCommitOnBranch` (one call, but the commit author is the
 App, which breaks D7 and the CI ownership check by noreply address); the pull request files listing
@@ -1613,7 +1613,8 @@ Maintainer choices (2026-12-03):
   "no Mandarin on the site" for the card's 華語 line.
 - **BY-ND cells may be split** into one value each (「BY-ND 的格子可以拆」).
 - **`meaning` stays the Taiwanese 解說**; equivalents written into it move out.
-- Default (not asked): an outside pull request may not change `equivalents/`, as a submission may not.
+- Default (not asked): an outside pull request may not change `equivalents/`; a submission may only
+  add to it since § Equivalents from the form (2026-12-04).
 
 ### Today (grounded in code)
 
@@ -1680,6 +1681,41 @@ Maintainer choices (2026-12-03):
 | E5 | `feat(site)` | `dist/equivalents/`, word page card's 華語 line (ja / en: same values, labels in the UI language) | Done 2026-12-03, db80e85f6 |
 | E6 | `feat(site)` | 華語 search (§ Search by Mandarin): equivalents in the row files, `dist/equivalents/` removed, search box 華語 group | Done 2026-12-03, fb20624bf |
 | E7 | `feat(site)` | English / 日本語 searched too (case-free); search menu group headings (華語, 其他辭典) removed | Done 2026-12-03, d25e925ec |
+| E8 | `feat(submit)` | § Equivalents from the form | In review 2026-12-04 |
+
+### Equivalents from the form (E8, 2026-12-04)
+
+Maintainer ask 2026-12-04: 「提交表單，需要提供欄位輸入對應華語、日語、英語」. Choices (2026-12-04):
+the 新詞 form only; one field per language, several values split on 、; CI lets a submission add
+lines only, credited to its author, on the headwords of entries the same commit writes.
+
+- **Form** (`site/form.js` `equivalentGroup`, `site/submit-page.js`): a 對應 ê 華語、英語、日語
+  group after 解說, on the 新詞 form only (修改 changes one entry, equivalents belong to the card;
+  我遮嘛按呢講 and 腔口差 have none). The fields ride the sign-in draft.
+- **Shared checks** (`lib/equivalents.js`): `splitEquivalents` (、，, ; ；, cleaned, each once),
+  `prepareEquivalents` (`{ zh?, en?, ja? }` lists → cleaned values + issues on `zh` / `en` / `ja`:
+  ≤ `MAX_FORM_EQUIVALENTS` (10) values, each ≤ `EQUIVALENT_LIMIT`), used by the site and the Worker;
+  `addEquivalentLines` merges into a shard (the shard's own line wins); `canonicalEquivalents`
+  is shared with `scripts/equivalents.js`.
+- **Worker** (`submitNew`): the body's `equivalents` go on every word's card headword (its new ID,
+  or the joined reading's), source = the login; one more Blobs call reads the shards from the base
+  branch, and the shard texts join the submission's one commit. The pull request body lists the
+  values; its file marker stays entry files only, so `refuseInReview` never blocks on a shard.
+- **CI** (`scripts/validate.js`): per submission commit (`commitEquivalentErrors`), a shard is
+  added or modified, never cut or deleted, and each new line names the commit author; over the whole
+  pull request (`headEquivalentErrors`, base..head), each added line sits on the headword of an entry
+  file the pull request leaves written at its head, so a later split cannot strand it.
+- **Not covered**: a word whose pair someone already submitted, sent without `join`, keeps its own
+  new headword while its card takes the earliest attestation's (`scripts/compile.js` `groupEntries`),
+  so its lines are orphans (logged by compile, not shown); a pair only an official dictionary lists
+  takes the official headword the same way. Open, for the maintainer.
+- **Merge conflicts**: two open submissions writing the same shard conflict on merge (about 1 in 256
+  per pair per language; `equivalents/en` holds 2 shards and `equivalents/ja` none, so two first
+  values in one new shard always add/add-conflict). CI refuses merge commits on a submission branch,
+  so the fix is a rebase of the later branch onto main.
+- **Deploy**: the Worker first (`npm --prefix worker run deploy`; it accepts bodies without
+  `equivalents`), then push the site: a site live before the Worker sends `equivalents` that the old
+  Worker drops silently.
 
 ### Search by Mandarin (E6, maintainer 2026-12-03: 「評估可以搜尋華語」, auto mode)
 

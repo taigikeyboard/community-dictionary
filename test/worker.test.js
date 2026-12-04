@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import { entryKey, serializeEntry } from '../lib/entry.js';
+import { serializeEquivalent } from '../lib/equivalents.js';
 import { serializeReading, shardPath } from '../lib/official.js';
 import worker from '../worker/src/index.js';
 import { clearTokenCache } from '../worker/src/github.js';
@@ -287,6 +288,29 @@ describe('new submission', () => {
     const res = await post('/submit', { ...form, words: [{ hanji: '水', tl: 'tsuí', accents: ['其他'] }] });
     assert.equal(res.status, 400);
     assert.ok(res.data.issues.some((found) => found.field.startsWith('words[0].')));
+  });
+
+  it('adds the equivalents to the word’s card, credited to the contributor; a value the card has keeps its line', async () => {
+    const other = await seedReading();
+    const line = (value, source = 'octocat') => serializeEquivalent({ headword: JOINED, value, source });
+    gh.branches.get('main').set('equivalents/zh/aa.jsonl', `${line('八', 'itaigi.tw')}\n`);
+    gh.calls.length = 0;
+    const res = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], join: other, ...form, equivalents: { zh: ['八', ' 捌 '], en: ['eight'] } });
+    assert.equal(res.status, 200);
+    const branch = gh.branches.get(gh.pulls[0].head.ref);
+    assert.equal(branch.get('equivalents/zh/aa.jsonl'), `${line('八', 'itaigi.tw')}\n${line('捌')}\n`);
+    assert.equal(branch.get('equivalents/en/aa.jsonl'), `${line('eight')}\n`);
+    assert.equal(gh.commits.length, 1);
+    assert.match(gh.pulls[0].body, /\nzh: 八、捌\nen: eight\n/);
+    // one more read than a join without equivalents: the shards
+    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 4);
+  });
+
+  it('refuses an equivalent past the limits before calling GitHub', async () => {
+    const res = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], ...form, equivalents: { zh: ['八'.repeat(51)], fr: ['huit'] } });
+    assert.equal(res.status, 400);
+    assert.deepEqual(res.data.issues.map(({ field, code }) => [field, code]), [['zh', 'too_long'], ['equivalents.fr', 'unknown_field']]);
+    assert.equal(gh.calls.length, 0);
   });
 
   it('joins an official reading’s headword, read from its shard', async () => {
