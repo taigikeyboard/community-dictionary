@@ -35,13 +35,19 @@ const shortDate = (date) => {
   return t('home.date', { month, day });
 };
 
-// One of the newest words: the word (a link to its page), its readings and its first reading's play
-// button (a button per reading crowds the line) on one line, then who gave it and when.
+// One of the newest words: the word (a link to its page), then its readings and its first reading's
+// play button (a button per reading crowds the line), beside it or on the next line when they do not
+// fit, each reading whole (maintainer 2026-12-04: 鵝卵石's readings were cut short); then who gave
+// it and when.
 function recentRow(word) {
   // a home.json cached from before readings carried their sound has tls only (temporary, remove
   // once the 2026-12-04 deploy has been live a day)
   const readings = word.readings ?? word.tls.map((tl) => ({ tl }));
   const tls = readings.map((reading) => reading.tl);
+  // each reading a Tâi-lô span of its own (hidden with the 台羅 switch, its " /" with it), the
+  // line breaking only between them; the button stays on the last one's line
+  const spans = tls.map((tl, i) => h('span', { class: 'result-tl tl' }, i < tls.length - 1 ? `${tl} /` : tl));
+  const button = audioItem(readings[0]);
   return h(
     'li',
     { class: 'recent-row' },
@@ -49,8 +55,9 @@ function recentRow(word) {
       'p',
       { class: 'recent-head' },
       h('a', { class: 'recent-hanji', href: wordRoute(word.hanji, tls[0]) }, word.hanji || tls.join(' / ')),
-      word.hanji ? h('span', { class: 'result-tl tl' }, tls.join(' / ')) : null,
-      audioItem(readings[0]),
+      word.hanji
+        ? h('span', { class: 'recent-readings' }, spans.slice(0, -1), h('span', { class: 'recent-last' }, spans.at(-1), button))
+        : button,
     ),
     h('p', { class: 'recent-by' }, h('a', { class: 'recent-person', href: contributorRoute(word.name) }, face(word.id, 20), word.name), h('span', { class: 'recent-date' }, shortDate(word.submitted))),
   );
