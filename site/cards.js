@@ -1,15 +1,15 @@
-import { AUDIO_SOURCES, audioKey } from '../lib/audio.js';
+import { AUDIO_SOURCES } from '../lib/audio.js';
 import { credit, fromItaigi } from '../lib/entry.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { kautianIds, OFFICIAL_SOURCES } from '../lib/official.js';
 import { REFERENCE_SOURCES } from '../lib/reference.js';
-import { AUDIO_URL, REPO_URL } from './config.js';
+import { REPO_URL } from './config.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
 import { addReadingRoute, attestRoute, editRoute, headwordOf, officialSources, refRoute, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
 import { listJoin, t } from './strings.js';
-import { contributorLinks, readings, tagLink, tagNav, tlSpan } from './word-parts.js';
+import { audioItem, contributorLinks, readings, tagLink, tagNav, tlSpan } from './word-parts.js';
 
 // Word cards: one card with its copy / share buttons, and a paged list of them.
 
@@ -77,39 +77,6 @@ const copyText = (text, doneLabel) =>
     () => doneLabel,
     (error) => console.warn('clipboard.write.failed', error.name),
   );
-
-// One player for the page, so a new tap stops the word before it; made on the first tap.
-let player = null;
-
-// A reading's audio button (row.audio, its manifest source; compile.js), right after its Tâi-lô: an icon only, no UI
-// text (maintainer 2026-12-02); its aria-label is the Tâi-lô it plays. The key's SHA-256 digest is async, so it is
-// computed when the card is drawn and the tap calls play() synchronously, as iOS requires. A tap
-// on another word aborts this load (AbortError), which is no failure.
-function playButton(row) {
-  const button = h('button', { class: 'icon-button audio-button', type: 'button', 'aria-label': row.tl }, icon('audio'));
-  let url = null;
-  audioKey(row.tl).then(
-    (key) => (url = `${AUDIO_URL}/${key}.mp3`),
-    (error) => console.warn('audio.key.failed', error.name),
-  );
-  button.addEventListener('click', () => {
-    if (!url) return;
-    player ??= new Audio();
-    player.src = url;
-    player.play().catch((error) => {
-      if (error.name !== 'AbortError') console.warn('audio.play.failed', error.name, url);
-    });
-  });
-  return button;
-}
-
-// A reading's audio button, if it has audio; a synthesized sound's TTS mark (maintainer 2026-12-04)
-// shares one item with its button, so the two wrap together.
-function audioItem(row) {
-  if (!row.audio) return null;
-  if (AUDIO_SOURCES[row.audio] !== 'tts') return playButton(row);
-  return h('span', { class: 'audio-pair' }, playButton(row), h('span', { class: 'audio-tts' }, 'TTS'));
-}
 
 // The repository's issue form `template` with the word, its page and `fields` filled in (GitHub asks
 // for a sign-in, as the edit page does).

@@ -490,7 +490,7 @@ test('home buildHome: newest community words first, one row per headword', () =>
     { key: 'k7', ...communityRow('行政區', 'hîng-tsìng-khu', [attest('2026-12-03', { contributor_id: 8628439, source: 'luke871016' })]) },
     // the same contributor's own words, and another's on the import day, still count
     { key: 'k8', ...communityRow('鵝卵石', 'gô-nn̄g-tsio̍h', [attest('2026-11-27', { contributor_id: 8628439 })]) },
-    { key: 'k9', ...communityRow('粿', 'kué', [attest('2026-12-03')]) },
+    { key: 'k9', ...communityRow('粿', 'kué', [attest('2026-12-03')]), audio: 'kautian' },
     // another reading of 鹹粿's headword, newer: one row for both, its reading first
     { key: 'k6', headword: 'k4', ...communityRow('鹹粿', 'kiâm-ké', [attest('2026-11-22')]) },
   ];
@@ -498,21 +498,21 @@ test('home buildHome: newest community words first, one row per headword', () =>
   // (another account, import day) kept; newest first; a credited name gets the grey picture (id null); k4 + k6 share
   // headword k4 → one row, newest (k6, 11-22) first
   assert.deepEqual(buildHome(rows, []).recent, [
-    { hanji: '粿', tls: ['kué'], name: 'octocat', id: 583231, submitted: '2026-12-03' },
-    { hanji: '', tls: ['kué-á'], name: '阿雲', id: null, submitted: '2026-11-28' },
-    { hanji: '鵝卵石', tls: ['gô-nn̄g-tsio̍h'], name: 'octocat', id: 8628439, submitted: '2026-11-27' },
-    { hanji: '鹹粿', tls: ['kiâm-ké', 'kiâm-kué'], name: 'octocat', id: 583231, submitted: '2026-11-22' },
+    { hanji: '粿', readings: [{ tl: 'kué', audio: 'kautian' }], name: 'octocat', id: 583231, submitted: '2026-12-03' },
+    { hanji: '', readings: [{ tl: 'kué-á' }], name: '阿雲', id: null, submitted: '2026-11-28' },
+    { hanji: '鵝卵石', readings: [{ tl: 'gô-nn̄g-tsio̍h' }], name: 'octocat', id: 8628439, submitted: '2026-11-27' },
+    { hanji: '鹹粿', readings: [{ tl: 'kiâm-ké' }, { tl: 'kiâm-kué' }], name: 'octocat', id: 583231, submitted: '2026-11-22' },
   ]);
   // the newest reading has no Hanji, an older one does → the row shows the Hanji
   const noHanji = [{ key: 'n1', ...communityRow('粿', 'kué', [attest('2026-11-20')]) }, { key: 'n2', headword: 'n1', ...communityRow('', 'ké', [attest('2026-11-25')]) }];
-  assert.deepEqual(buildHome(noHanji, []).recent.map((word) => [word.hanji, word.tls]), [['粿', ['ké', 'kué']]]);
+  assert.deepEqual(buildHome(noHanji, []).recent.map((word) => [word.hanji, word.readings.map((reading) => reading.tl)]), [['粿', ['ké', 'kué']]]);
   // more than HOME_RECENT, all on one day: capped, and the same whatever order the rows come in
   const many = Array.from({ length: HOME_RECENT + 3 }, (_, i) => ({ key: `c${i}`, ...communityRow('粿', `kué${String(i).padStart(3, '0')}`, [attest('2026-11-10')]) }));
   const recent = buildHome(many, []).recent;
   assert.equal(recent.length, HOME_RECENT);
   assert.deepEqual(buildHome([...many].reverse(), []).recent, recent);
   // trace: same day → by Tâi-lô, kué000 … kué099 (three digits, so string order is number order)
-  assert.deepEqual(recent.map((word) => word.tls[0]), Array.from({ length: HOME_RECENT }, (_, i) => `kué${String(i).padStart(3, '0')}`));
+  assert.deepEqual(recent.map((word) => word.readings[0].tl), Array.from({ length: HOME_RECENT }, (_, i) => `kué${String(i).padStart(3, '0')}`));
 });
 
 test('accent-review: candidates, decisions and the join plan', () => {
@@ -594,7 +594,7 @@ test('home buildHome: the 隨機一个詞 pool, every reading with its accents',
   ];
   const official = [
     // 教典's 主音讀 leads; a reading no one attested still lists its accents
-    officialRow('o1', '身軀', 'sing-khu', 'k1', ['鹿港偏泉腔', '臺南混合腔'], { main: true }),
+    { ...officialRow('o1', '身軀', 'sing-khu', 'k1', ['鹿港偏泉腔', '臺南混合腔'], { main: true }), audio: 'tts' },
     officialRow('o2', '身軀', 'hun-su', 'k1', ['宜蘭偏漳腔']),
     // more readings than the card holds
     ...Array.from({ length: TODAY_MOST_READINGS }, (_, i) => officialRow(`o${4 + i}`, '走相逐', `tsáu-sio-${'lip'.repeat(i + 1)}`, 'x4', ['鹿港偏泉腔'])),
@@ -609,7 +609,7 @@ test('home buildHome: the 隨機一个詞 pool, every reading with its accents',
     {
       hanji: '身軀',
       readings: [
-        { tl: 'sing-khu', accents: ['鹿港偏泉腔', '臺南混合腔'] },
+        { tl: 'sing-khu', audio: 'tts', accents: ['鹿港偏泉腔', '臺南混合腔'] },
         { tl: 'sin-khu', accents: ['金門偏泉腔', '三峽偏泉腔'] },
         { tl: 'hun-su', accents: ['宜蘭偏漳腔'] },
       ],

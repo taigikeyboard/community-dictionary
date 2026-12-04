@@ -2,7 +2,7 @@ import { h } from './dom.js';
 import { contributorRoute, HOME_PAGE_SIZE, randomWord, recentPage, wordRoute } from './logic.js';
 import { listJoin, t } from './strings.js';
 import { TAGS } from './tags.js';
-import { face, tagLink, tlSpan } from './word-parts.js';
+import { audioItem, face, tagLink, tlSpan } from './word-parts.js';
 
 // The homepage under its search box (dist/home.json, scripts/home.js), set like a printed
 // dictionary (after 教典 and Wiktionary: ruled section heads, left-aligned entries):
@@ -14,8 +14,8 @@ export const sectionHead = (text, link = null) =>
   link ? h('div', { class: 'home-label home-label-row' }, h('h2', {}, text), link) : h('h2', { class: 'home-label' }, text);
 
 // one reading of 隨機一个詞: its Tâi-lô, then its accents (腔口)
-const todayReading = (hanji, { tl, accents }) =>
-  h('li', {}, h('span', { class: 'today-tl' }, tlSpan({ hanji, tl })), accents.length > 0 ? h('span', { class: 'today-accents' }, listJoin(accents)) : null);
+const todayReading = (hanji, { tl, audio, accents }) =>
+  h('li', {}, h('span', { class: 'today-tl' }, tlSpan({ hanji, tl })), audioItem({ tl, audio }), accents.length > 0 ? h('span', { class: 'today-accents' }, listJoin(accents)) : null);
 
 // 隨機一个詞: the headword; every reading, each with its accents; its tags.
 const todayEntry = (word) => [
@@ -35,20 +35,26 @@ const shortDate = (date) => {
   return t('home.date', { month, day });
 };
 
-// One of the newest words: the word (a link to its page) and its readings on one line,
-// then who gave it and when.
-const recentRow = (word) =>
-  h(
+// One of the newest words: the word (a link to its page), its readings and its first reading's play
+// button (a button per reading crowds the line) on one line, then who gave it and when.
+function recentRow(word) {
+  // a home.json cached from before readings carried their sound has tls only (temporary, remove
+  // once the 2026-12-04 deploy has been live a day)
+  const readings = word.readings ?? word.tls.map((tl) => ({ tl }));
+  const tls = readings.map((reading) => reading.tl);
+  return h(
     'li',
     { class: 'recent-row' },
     h(
       'p',
       { class: 'recent-head' },
-      h('a', { class: 'recent-hanji', href: wordRoute(word.hanji, word.tls[0]) }, word.hanji || word.tls.join(' / ')),
-      word.hanji ? h('span', { class: 'result-tl tl' }, word.tls.join(' / ')) : null,
+      h('a', { class: 'recent-hanji', href: wordRoute(word.hanji, tls[0]) }, word.hanji || tls.join(' / ')),
+      word.hanji ? h('span', { class: 'result-tl tl' }, tls.join(' / ')) : null,
+      audioItem(readings[0]),
     ),
     h('p', { class: 'recent-by' }, h('a', { class: 'recent-person', href: contributorRoute(word.name) }, face(word.id, 20), word.name), h('span', { class: 'recent-date' }, shortDate(word.submitted))),
   );
+}
 
 // `count` empty rows, holding the space of words not (yet) there
 const emptyRows = (count) => Array.from({ length: Math.max(0, count) }, () => h('li', { class: 'recent-row is-empty', 'aria-hidden': 'true' }));

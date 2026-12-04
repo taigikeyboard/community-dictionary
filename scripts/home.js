@@ -22,14 +22,18 @@ const HAN_ONLY = /^\p{Script=Han}+$/u;
 // words in one day (maintainer 2026-12-03: keep them out); a contributor's own words still count
 const imported = (attestation) => attestation.source !== '';
 
+// a reading as home.json carries it: its Tâi-lô and, if it has a sound, the sound's source (row.audio,
+// lib/audio.js AUDIO_SOURCES), for its play button
+const homeReading = (tl, audio) => (audio ? { tl, audio } : { tl });
+
 // rows: dist/search.json; official: dist/official.json's rows, unpacked (lib/official.js
 // unpackOfficialRow), which hold the 教典 readings no one has attested yet and their accents.
 export function buildHome(rows, official) {
   // one row per headword, as its card holds all its readings (鵝卵石 giâ / gô once): every community
   // attestation, newest first (same day: by Tâi-lô, so the build is stable), and a headword's row
   // takes its newest attestation's spelling, giver and date (under the name the cards credit; a
-  // credited name gets the grey picture, id null), its readings newest first, and an older
-  // reading's Hanji when the newest has none
+  // credited name gets the grey picture, id null), its readings newest first (each with its audio
+  // source, if it has a sound), and an older reading's Hanji when the newest has none
   const attestations = rows
     .flatMap((row) =>
       row.attestations
@@ -38,6 +42,7 @@ export function buildHome(rows, official) {
           headword: row.headword ?? row.key,
           hanji: row.hanji,
           tl: row.tl,
+          audio: row.audio,
           name: credit(a)[0],
           id: a.credits.length > 0 ? null : a.contributor_id,
           submitted: a.submitted,
@@ -45,9 +50,9 @@ export function buildHome(rows, official) {
     )
     .sort((a, b) => compare(b.submitted, a.submitted) || compare(a.tl, b.tl) || compare(a.name, b.name));
   const byHeadword = new Map();
-  for (const { headword, tl, ...newest } of attestations) {
-    const word = byHeadword.get(headword) ?? { ...newest, tls: [] };
-    if (!word.tls.includes(tl)) word.tls.push(tl);
+  for (const { headword, tl, audio, ...newest } of attestations) {
+    const word = byHeadword.get(headword) ?? { ...newest, readings: [] };
+    if (!word.readings.some((reading) => reading.tl === tl)) word.readings.push(homeReading(tl, audio));
     word.hanji ||= newest.hanji;
     byHeadword.set(headword, word);
   }
@@ -63,7 +68,7 @@ export function buildHome(rows, official) {
   for (const group of headwordGroups(rows, [...rows, ...official])) {
     const [lead] = group;
     if (!HAN_ONLY.test(lead.hanji) || [...lead.hanji].length > TODAY_LONGEST || group.length > TODAY_MOST_READINGS) continue;
-    const readings = group.map((row) => ({ tl: row.tl, accents: rowAccents(row) }));
+    const readings = group.map((row) => ({ ...homeReading(row.tl, row.audio), accents: rowAccents(row) }));
     const accents = readings.flatMap((reading) => reading.accents).length;
     if (accents === 0 || accents > TODAY_MOST_ACCENTS) continue;
     const tags = withoutCoveredGroups([...new Set(group.flatMap((row) => rowTags(row, { official: false })))])

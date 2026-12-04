@@ -1291,8 +1291,9 @@ Maintainer choices (2026-12-02):
 - **Site**: `compile.js` marks a row `audio: <manifest source>` when its key is in the manifest (`withAudio`;
   official.json's packed row gains a trailing `"kautian"` / `"tts"`, 2026-12-04; a 詞目's `main` reading adds one more `"1"`
   after it, 2026-12-03, ≈1% of official.json gzip); a speaker-icon button sits right
-  after the reading's Tâi-lô (maintainer 2026-12-02), with no UI text in any language (its
-  `aria-label` is the Tâi-lô it plays). The key is hashed when the card is drawn, so a tap calls `play()` on
+  after the reading's Tâi-lô (maintainer 2026-12-02; the homepage's cards too since 2026-12-04, a new
+  word's row with its first reading's only; `site/word-parts.js` `audioItem`), with no UI text in any language (its
+  `aria-label` is the Tâi-lô it plays). The key is hashed when the button is drawn, so a tap calls `play()` on
   `https://audio.taigikeyboard.tw/<audioKey>.mp3` inside its gesture (iOS); one shared `Audio`.
   Cards without audio show no button, and a tap never moves the others
   (`feedback_no_layout_shift`).

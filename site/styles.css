@@ -266,13 +266,18 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .today-tl { color: var(--text); font-size: 1.375rem; }
 .today-tl .result-tl { color: inherit; font-size: inherit; }
 .today-accents { color: var(--secondary); font-size: 0.875rem; }
+/* a reading's play button on the homepage cards (word-parts.js audioItem): above the card's link
+   overlay, never shrunk by a long line, its negative margins keep the line's height */
+.today-readings .audio-button, .recent-head .audio-button { flex-shrink: 0; align-self: center; width: 32px; height: 32px; margin: -0.375rem -0.375rem -0.375rem -0.5rem; }
+.today-readings .audio-pair, .recent-head .audio-pair { flex-shrink: 0; }
+.today-card button, .recent-row button { position: relative; z-index: 1; }
 .today-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin: 1rem 0 0; }
 .today-tags-label { margin-right: 0.375rem; color: var(--secondary); font-size: 0.875rem; }
 /* 新貢獻 ê 詞: one word a card, a page at a time */
 .recent { margin-top: 3rem; }
 /* each new word on a card like 隨機一个詞's (maintainer 2026-12-02) */
 .recent-list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
-.recent-row { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; height: var(--row-height); padding: 0 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); transition: var(--button-transition); }
+.recent-row { position: relative; display: flex; min-width: 0; flex-direction: column; justify-content: center; gap: 0.25rem; height: var(--row-height); padding: 0 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); transition: var(--button-transition); }
 .recent-row.is-empty { background: none; box-shadow: none; }
 /* the whole card opens the word (隨機一个詞 and each new word); the tag and contributor links sit
    above it (maintainer 2026-12-02) */
@@ -286,6 +291,9 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .recent-row:not(.is-empty):hover, .recent-row:has(:focus-visible) { box-shadow: var(--surface-shadow-hover); transform: var(--card-lift); }
 .recent-head { display: flex; align-items: baseline; gap: 0.625rem; min-width: 0; margin: 0; white-space: nowrap; }
 .recent-hanji { overflow: hidden; color: var(--heading); font-size: 1.75rem; line-height: 1.4; font-weight: 700; text-overflow: ellipsis; }
+/* a Hanji word stays whole while its Tâi-lô takes the ellipsis; a longer one than the line ellipsizes
+   itself, leaving room for the play button (and its TTS mark) */
+.recent-hanji:has(+ .result-tl) { flex-shrink: 0; max-width: calc(100% - 4.5rem); }
 .recent-head .result-tl { overflow: hidden; color: var(--text); font-size: 1.1875rem; text-overflow: ellipsis; }
 .recent-by { display: flex; align-items: center; gap: 0.5rem; margin: 0.125rem 0 0; color: var(--secondary); font-size: 0.8125rem; }
 .recent-person { display: inline-flex; align-items: center; gap: 0.375rem; color: inherit; }
@@ -627,8 +635,8 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-readings .audio-button, .card-readings .record-button { align-self: center; width: 32px; height: 32px; margin: -0.375rem -0.5rem -0.375rem -0.625rem; }
 /* a synthesized sound's button and its TTS mark (maintainer 2026-12-04): one item on the line, so
    the mark never wraps away from it; the mark starts where the button's box ends */
-.card-readings .audio-pair { display: inline-flex; align-items: center; align-self: center; }
-.card-readings .audio-tts { margin-left: 0.5rem; color: var(--secondary); font-size: 0.75rem; letter-spacing: 0.04em; }
+.audio-pair { display: inline-flex; align-items: center; align-self: center; }
+.audio-tts { margin-left: 0.5rem; color: var(--secondary); font-size: 0.75rem; letter-spacing: 0.04em; }
 /* after a TTS mark the microphone stands further off, so the mark reads as its speaker's */
 .card-readings .audio-pair + .record-button { margin-left: -0.125rem; }
 .reading-hanji { color: var(--heading); font-weight: 600; }
