@@ -177,8 +177,8 @@ function creditLinks(attestations, names) {
 // (compile.js orders attestations by date); 我遮嘛按呢講 shows unless they already attest it.
 // `examples`, the headword's official examples on the first reading 教典 credits (so they sit beside
 // its source), or the 教典 例句 quoted on this reading (word page only), follow the community's in 例句.
-// `equivalents` { lang: [value] }, the card's 華語 / English / 日本語 (roadmap § Equivalents; word page
-// only, from the row carrying them, scripts/compile.js withEquivalents), sit on its first reading
+// `equivalents` { lang: [value] }, the card's 華語 / English / 日本語 (roadmap § Equivalents; from the
+// row carrying them, scripts/compile.js withEquivalents), sit on its first reading
 // after the meaning. A 俗唸作 / 合音唸作 reading is labelled after its Tâi-lô.
 function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], equivalents = {} }) {
   const { attestations } = row;
@@ -266,8 +266,8 @@ function wordCard(group, { headword, user = null, examples = null }) {
         user,
         titleHanji: i > 0 ? first.hanji : null,
         examples: examplesOf(row, i),
-        // the word page only, as its examples; the card's equivalents ride on one of its rows
-        equivalents: i === 0 && !headword ? (group.find((reading) => reading.equivalents)?.equivalents ?? {}) : {},
+        // the card's equivalents ride on one of its rows
+        equivalents: i === 0 ? (group.find((reading) => reading.equivalents)?.equivalents ?? {}) : {},
       }),
     ),
     h('a', { class: 'card-add', href: addReadingRoute(first.key) }, icon('plus'), t('card.addReading')),

@@ -1608,8 +1608,8 @@ Maintainer choices (2026-12-03):
   放」); the reference dictionaries stay as they are.
 - **Sidecar files keyed by the card's headword** (i18n style), not fields in each entry file.
 - **One equivalent per line** (Open Multilingual Wordnet style), each with its source.
-- **Shown on the card** (「iTaigi 已經有華語資料的可以放在網站卡片」, 「一起顯示」): a word page's
-  card lists its 華語, official first, then iTaigi's and the community's. This lifts the 2026-11-21
+- **Shown on the card** (「iTaigi 已經有華語資料的可以放在網站卡片」, 「一起顯示」): every card
+  (word page; tag and contributor pages since 2026-12-04) lists its 華語, official first, then iTaigi's and the community's. This lifts the 2026-11-21
   "no Mandarin on the site" for the card's 華語 line.
 - **BY-ND cells may be split** into one value each (「BY-ND 的格子可以拆」).
 - **`meaning` stays the Taiwanese 解說**; equivalents written into it move out.
@@ -1702,8 +1702,9 @@ Zh index build 3–7 ms, a query 0.25–0.5 ms over 26,371 cards (the Taiwanese 
   tail one `"value\nvalue"` cell per language after `main`, cut like the other optional slots).
   `dist/equivalents/`, `equivalentsFile`, `loadEquivalents` and the `kind` field go (the site never
   read `kind`; the word page loses its second per-headword fetch).
-- **Word page**: the card's equivalents come from its rows (the one carrying them), as before only on
-  the word page, first reading, after 解說.
+- **Word page**: the card's equivalents come from its rows (the one carrying them), first reading,
+  after 解說; since 2026-12-04 on every card page (tag, contributor), not the word page only (maintainer
+  report: contributor page showed no 華語).
 - **Search box** (`isSearch` only, any query): under the words and tags, above the reference words,
   the cards whose 華語, then English, then 日本語 (E7, maintainer 2026-12-03: 「如果英語、日語也有
   data也可以搜尋」) equals, starts with, then holds the query, case-free, in row order, skipping

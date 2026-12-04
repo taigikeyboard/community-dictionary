@@ -182,11 +182,14 @@ test('a word page card shows its 華語 and English once, on its first reading, 
   assert.ok(details.slice(1).every((d) => !terms(d).includes('華語')));
 });
 
-test('a tag page card leaves the 華語 line to the word page', () => {
-  const row = { key: KEY, hanji: '哼呻', tl: 'hainn-tshan', equivalents: { zh: ['抱怨'] }, attestations: [attestation({})] };
+test('a tag or contributor page card shows its 華語 too, from whichever row carries it', () => {
+  const headword = 'f'.repeat(16);
+  const main = { key: KEY, hanji: '哼呻', tl: 'hainn-tshan', headword, attestations: [attestation({})] };
+  const other = { key: 'b'.repeat(16), hanji: '哼呻', tl: 'hainn-tshun', headword, equivalents: { zh: ['抱怨'] }, attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
   const list = new FakeElement('div');
-  cardList(list, [[row]], { headword: true });
-  assert.ok(![...list.walk()].some((el) => el.tag === 'dt' && el.textContent === '華語'));
+  cardList(list, [[main, other]], { headword: true });
+  const terms = [...list.walk()].filter((el) => el.tag === 'dt' || el.tag === 'dd').map((el) => el.textContent);
+  assert.deepEqual(terms.slice(terms.indexOf('華語'), terms.indexOf('華語') + 2), ['華語', '抱怨']);
 });
 
 test('only a reading with audio has the audio button after its Tâi-lô; a tap plays its file', async () => {

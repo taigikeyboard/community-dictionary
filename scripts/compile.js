@@ -231,7 +231,7 @@ export function cardEquivalents(official, community) {
 
 // The rows, in the order the site loads them (search.json's, then official.json's), each card's
 // equivalents (`cards`, cardEquivalents) on its first row as `equivalents`: the site's search and
-// word page read them from there (site/logic.js searchEquivalents, site/cards.js).
+// cards read them from there (site/logic.js searchEquivalents, site/cards.js).
 export function withEquivalents(rows, cards) {
   const placed = new Set();
   return rows.map((row) => {
