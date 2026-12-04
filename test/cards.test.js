@@ -164,13 +164,16 @@ test('an official reading credits its dictionaries, not the names imported with 
   assert.equal(imports.byClass('card-credit').textContent, '教典');
 });
 
-test('a byline drops 匿名 beside a named contributor, and keeps it alone', () => {
+test('a byline never names 匿名: beside a named contributor or alone', () => {
   const itaigi = (credits) => attestation({ contributor: 'taigikeyboard', contributor_id: 241070258, source: 'itaigi', credits });
   const both = renderCard({ key: KEY, hanji: '安親班', tl: 'an-tshin-pan', attestations: [itaigi(['匿名', '潘科元'])] });
   assert.match(both.byClass('card-credit').textContent, /^貢獻者：潘科元 · iTaigi$/);
   assert.doesNotMatch(both.byClass('card-credit').textContent, /匿名/);
   const alone = renderCard({ key: KEY, hanji: '安親班', tl: 'an-tshin-pan', attestations: [itaigi(['匿名'])] });
-  assert.match(alone.byClass('card-credit').textContent, /匿名 · iTaigi$/);
+  assert.equal(alone.byClass('card-credit').textContent, 'iTaigi');
+  // an editor of such a word keeps their credit
+  const edited = renderCard({ key: KEY, hanji: '安親班', tl: 'an-tshin-pan', attestations: [attestation({ contributor: 'taigikeyboard', contributor_id: 241070258, source: 'itaigi', credits: ['匿名'], editors: [{ login: 'octocat', id: 583231 }] })] });
+  assert.equal(edited.byClass('card-credit').textContent, '修改：octocat · iTaigi');
 });
 
 test('a reading whose byline repeats the one above it on the card shows none', () => {

@@ -633,7 +633,7 @@ the official accents ahead of the community's in the one 腔口 row, and names t
 in the byline after the contributors given on the site; an official-only row's byline is its sources
 alone. Bylines (maintainer 2026-12-04, fewer repeated sources): on an official row the official
 sources stand in for one-time imports (iTaigi, 實齋, 建中: their names and the iTaigi link); 匿名
-gives way to a named contributor beside it; a reading whose byline repeats the one above it on the
+(not a person) is never named; a reading whose byline repeats the one above it on the
 card shows none. 修改's 詞目 field is hidden on a shared row (the
 official headword wins anyway). `duplicateStatus` names the source when no person holds the pair.
 Ordering: community rows, then iTaigi, then official-only.

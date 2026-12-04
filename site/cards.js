@@ -173,21 +173,24 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
   ].filter(([, value]) => value !== '' && value !== null);
   // the card's foot: tags on the left, the byline on the right: the contributors (linking to their
   // pages), then the sources; its 貢獻者 label is read aloud and shown on hover, the corner placement
-  // says it to the eye. A reading only its sources credit has them alone.
-  const sources = byline.sources.map(({ name, short = name, href }) => sourceLink(href, short, name));
+  // says it to the eye. A reading no person is named for (only its sources, or only its editors on
+  // an iTaigi word left 匿名) has the rest alone.
+  const people = byline.contributors.length > 0;
+  const parts = [
+    people ? creditLinks(byline.contributors) : null,
+    byline.editors.length > 0 ? [t('card.editors'), ...contributorLinks(byline.editors)] : null,
+    ...byline.sources.map(({ name, short = name, href }) => sourceLink(href, short, name)),
+  ].filter(Boolean);
   const credits =
-    byline.contributors.length > 0
+    parts.length > 0
       ? h(
           'p',
-          { class: 'card-credit', title: t('card.contributors') },
-          h('span', { class: 'unseen' }, t('card.byline')),
-          creditLinks(byline.contributors),
-          byline.editors.length > 0 ? [' · ', t('card.editors'), ...contributorLinks(byline.editors)] : null,
-          sources.flatMap((link) => [' · ', link]),
+          people ? { class: 'card-credit', title: t('card.contributors') } : { class: 'card-credit' },
+          people ? h('span', { class: 'unseen' }, t('card.byline')) : null,
+          // h flattens one level: a part that is itself a list (names, 修改：…) is spread here
+          parts.flatMap((part, i) => [i > 0 ? ' · ' : null, ...[part].flat()]),
         )
-      : sources.length > 0
-        ? h('p', { class: 'card-credit' }, sources.flatMap((link, i) => [i > 0 ? ' · ' : null, link]))
-        : null;
+      : null;
   const tagList = tags.length > 0 ? tagNav(tags.map((name) => tagLink(name))) : null;
   const later = titleHanji !== null;
   const route = wordRoute(row.hanji, row.tl);
