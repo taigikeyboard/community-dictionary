@@ -1935,3 +1935,15 @@ any `/audit`, `/accent-review`, fold or audio batch (a stale `dist/` reads every
   and would drop the names; inside the file the Worker carries them); dropping iTaigi's names
   (removes the 貢獻者 page's iTaigi section and card bylines); `source` on equivalents' shape
   (`itaigi.tw` / login stays, it names a writer, not an import).
+
+## Tags for untagged imports (2026-12-04)
+
+Maintainer 2026-12-04: fill the imported files that had no tags (4,269: 實齋 4,129, iTaigi 129, 建中
+11; the 2 site words are their contributors'). 1,535 filled: 644 inherit their card's tags (official
+reading on the same key, else the card's official readings — homographs already sit on separate
+cards — else tagged sibling entries; two passes), 908 classified by Claude from Hanji, Tâi-lô and
+華語, strict (unsure → empty), then reviewed: 17 reverted to empty (tags taken from another card's
+reading), 18 retagged to agree with their card. Elements: 礦物 only for resource metals (鋁 鋅 鎢 汞
+鈾 鉑 鉻 鋰, as 教典's 資源礦物), other element characters 科學. 2,734 stay untagged, mostly rare
+single characters and 泉腔 variants. Side effect: the word-of-the-day pool (`scripts/home.js`, tagged
+words) grows, so most daily slots change.
