@@ -44,12 +44,22 @@ export const gitBlobSha = (bytes) => createHash('sha1').update(`blob ${bytes.len
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 const decode = (text) => text.replace(/&(amp|lt|gt|quot|apos);/g, (_, name) => ENTITIES[name]);
 
+// Markup dropped until none is left: one pass over <a<b>> would leave a tag's remains behind.
+function withoutTags(text) {
+  let previous;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]+>/g, '');
+  } while (text !== previous);
+  return text;
+}
+
 // A cell's text: paragraphs joined by newlines, <text:s/> as spaces, other markup dropped.
 function cellText(inner) {
   return inner
     .split(/<\/text:p>/)
     .filter((p) => p.includes('<text:p'))
-    .map((p) => decode(p.replace(/<text:s(?: text:c="(\d+)")?\/>/g, (_, n) => ' '.repeat(Number(n ?? 1))).replace(/<[^>]+>/g, '')))
+    .map((p) => decode(withoutTags(p.replace(/<text:s(?: text:c="(\d+)")?\/>/g, (_, n) => ' '.repeat(Number(n ?? 1))))))
     .join('\n');
 }
 
