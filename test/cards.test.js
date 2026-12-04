@@ -217,6 +217,29 @@ test('a synthesized reading is marked TTS beside its audio button; a recorded on
   assert.deepEqual(marks, [['TTS'], []]);
 });
 
+test('a reading no human recording covers offers the 提供錄音 issue form, the word filled in; a recorded one does not', () => {
+  const synthesized = { key: KEY, hanji: '食', tl: 'Tsia̍h', audio: 'tts', attestations: [attestation({})] };
+  const recorded = { key: 'b'.repeat(16), hanji: '食', tl: 'tsia̍h-á', headword: KEY, audio: 'kautian', attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
+  const silent = { key: 'c'.repeat(16), hanji: '食', tl: 'tsia̍h-pá', headword: KEY, attestations: [attestation({ contributor: 'other', contributor_id: 2 })] };
+  const { all } = renderCard([synthesized, recorded, silent]);
+  const links = all('card-readings').map((line) => [...line.walk()].filter((el) => el.attributes?.class === 'icon-button record-button'));
+  assert.deepEqual(links.map((found) => found.length), [1, 0, 1]);
+  const url = new URL(links[0][0].attributes.href);
+  assert.equal(url.searchParams.get('template'), 'recording.yml');
+  assert.equal(url.searchParams.get('word'), '食 Tsia̍h');
+  assert.equal(url.searchParams.get('title'), 'recording: 食 Tsia̍h');
+  assert.match(url.searchParams.get('page'), /#\/word\/%E9%A3%9F\/Tsia%CC%8Dh$/);
+  assert.equal(links[0][0].attributes['aria-label'], '提供錄音');
+});
+
+test('a card\'s 回報 link opens the report form with the word, its entry and its page filled in', () => {
+  const { all } = renderCard([{ key: KEY, hanji: '食', tl: 'Tsia̍h', attestations: [attestation({})] }]);
+  const report = all('card-actions').flatMap((actions) => [...actions.walk()]).find((el) => el.attributes?.['aria-label'] === '回報問題');
+  const params = Object.fromEntries(new URL(report.attributes.href).searchParams);
+  assert.deepEqual({ ...params, page: undefined }, { template: 'report.yml', title: 'report: 食 Tsia̍h', word: '食 Tsia̍h', source: `entry ${KEY}`, page: undefined });
+  assert.match(params.page, /#\/word\/%E9%A3%9F\/Tsia%CC%8Dh$/);
+});
+
 test('a reference card names its dictionary by its short name (no licence), and offers no edit, report, attest or new reading', () => {
   const card = referenceCard({ hanji: '阿母', tl: 'a-bó', source: 'taihoa', poj: '', tps: 'ㄚ ㆠㄜˋ' });
   const links = [...card.walk()].filter((el) => el.attributes.href);

@@ -1300,6 +1300,18 @@ Maintainer choices (2026-12-02):
   `AUDIO_SOURCES` in `lib/audio.js` maps each manifest source to its kind, `human` or `tts`; a `tts`
   sound shows a small grey 「TTS」 beside its speaker (not 「合成」, maintainer's wording). A new
   source (e.g. community recordings) is one line there; compile refuses an unlisted source.
+- **Community recordings** (W6, maintainer 2026-12-04: 「頁面可以加一個增加錄音的按鈕，讓使用者上傳，
+  上傳後我自己再手動處理就好」): a reading no human recording covers (no audio, or `tts` only) shows
+  a microphone right after its audio (`recordLink`, `site/cards.js`). It opens the 提供錄音 issue
+  form `.github/ISSUE_TEMPLATE/recording.yml` with the word and page filled in; the contributor
+  attaches the file (GitHub takes `.mp3` / `.wav`, and phone videos `.mp4` / `.mov`; not `.m4a`,
+  so the form says to record a video or zip it), names an
+  accent if they like, and releases it under CC BY 4.0 (maintainer pick 2026-12-04). No Worker or
+  R2 change: the maintainer listens and adds accepted files by hand. Why an issue form: the batch
+  CSV path already works this way, GitHub sign-in is the anti-bot gate
+  (`project_discussion_auth`), and GitHub hosts the attachment. Not yet decided: the manifest
+  source name and the byline credit for a recording (CC BY needs one) — settled when the first
+  recording is added.
 - **Licence statement**: `sources/README.md` § Word audio, the page the site footer links — 教典
   recordings (CC BY-ND 3.0 TW, unchanged), 「合成音」 for the rest with the model, its upstream terms
   and the voice's credit.
@@ -1317,6 +1329,7 @@ Maintainer choices (2026-12-02):
 | W3 | `feat(scripts)` | `scripts/audio-tts.js` pilot: both models on 100 readings; maintainer listens and picks | Done (2fd7370a); maintainer picked OmniVoice-Taigi-SuiSiann 2026-12-02 |
 | W4 | `feat(data)` | full synthesis with the picked model, upload, manifest rows, licence statement (合成音 part) | In progress: licence in `sources/README.md`; synthesis running |
 | W5 | `feat(scripts)` | `scripts/audio-official.js`: 台語新詞 + 工藝詞庫 recordings replace synthesis; `mergeManifest` by source rank; licence rows | Done 2026-12-04: code 41339f457, manifest 6b88bd50e (2,218 台語新詞 + 943 工藝詞庫, 56 tts replaced) |
+| W6 | `feat(site)` | 提供錄音 microphone + issue form (community recordings, added by hand) | Done 2026-12-04 |
 
 **Picked model (maintainer 2026-12-02): `ga642381/OmniVoice-Taigi-SuiSiann`**, replacing an
 earlier pick of gpt-sovits-tw voiced after 教典 recordings. Why: it holds no 教典 audio (gpt-sovits-tw

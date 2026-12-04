@@ -1,0 +1,43 @@
+# Opened from a word card's microphone button (site/cards.js), which prefills word and page; shown
+# only on readings no human recording covers. The maintainer listens and adds the file by hand
+# (roadmap § Word audio, W6).
+name: 提供錄音 Send a recording
+description: 替無真人錄音的讀音錄一个音 — record a reading that has no human recording yet
+title: "recording: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        - 一个讀音一个檔案，唸一擺就好 One file per reading, said once
+        - 檔案 Files: `.mp3`、`.wav`；手機錄影 `.mp4`、`.mov` 嘛會使 Phone videos work too
+        - GitHub 無收 `.m4a`（手機錄音機常用的），請改用錄影，抑是先壓做 `.zip` GitHub refuses `.m4a` (most phone recorders): record a video instead, or zip it
+        - 收錄 ê 錄音會掛你的 GitHub 名 Recordings are credited to your GitHub account
+  - type: input
+    id: word
+    attributes:
+      label: 詞 Word
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 網址 Page
+  - type: input
+    id: accent
+    attributes:
+      label: 腔口 Accent
+      description: 你講的腔口抑是所在，譬如「鹿港」 — your accent or hometown, e.g. 鹿港
+  - type: textarea
+    id: audio
+    attributes:
+      label: 錄音 Recording
+      description: 共檔案拖入來 — drag the file here
+    validations:
+      required: true
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: 授權 Licence
+      options:
+        - label: 這是我家己的聲，我同意用 CC BY 4.0 公開 This is my own voice; I release it under CC BY 4.0
+          required: true

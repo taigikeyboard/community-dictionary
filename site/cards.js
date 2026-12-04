@@ -111,6 +111,29 @@ function audioItem(row) {
   return h('span', { class: 'audio-pair' }, playButton(row), h('span', { class: 'audio-tts' }, 'TTS'));
 }
 
+// The repository's issue form `template` with the word, its page and `fields` filled in (GitHub asks
+// for a sign-in, as the edit page does).
+function issueUrl(template, prefix, row, route, fields = {}) {
+  const url = new URL(`${REPO_URL}/issues/new`);
+  url.search = new URLSearchParams({
+    template,
+    title: `${prefix}: ${wordLabel(row)}`,
+    word: wordLabel(row),
+    page: `${location.origin}${location.pathname}${route}`,
+    ...fields,
+  });
+  return url.href;
+}
+
+// A reading no human recording covers (none, or synthesized only) gets a microphone after its
+// audio: the 提供錄音 issue form, where a contributor attaches a recording the maintainer adds by
+// hand (roadmap § Word audio, W6).
+function recordLink(row, route) {
+  if (AUDIO_SOURCES[row.audio] === 'human') return null;
+  const label = t('card.record');
+  return h('a', { class: 'icon-button record-button', href: issueUrl('recording.yml', 'recording', row, route), target: '_blank', rel: 'noopener', title: label, 'aria-label': label }, icon('mic'));
+}
+
 // A link to a word's source dictionary, opened in a new tab: its short name, the full one on hover.
 // No licence on the card: the homepage footer names every source's (maintainer 2026-12-02).
 const sourceLink = (href, short, name = short, className = 'card-source') => h('a', { class: className, href, target: '_blank', rel: 'noopener', title: name }, short);
@@ -131,24 +154,16 @@ function copyShareButtons(row, route) {
 }
 
 // A community or official card's buttons: copy and share (copyShareButtons). `target`, the attestation a word's 修改 edits (anyone may edit any entry, D11), adds
-// 修改 before them; 回報 opens the repository's issue form with the word filled in (GitHub asks for a
-// sign-in, as the edit page does).
+// 修改 before them; 回報 opens the repository's issue form with the word filled in.
 function cardActions(row, route, target) {
   const label = t('card.edit');
-  const report = new URL(`${REPO_URL}/issues/new`);
-  report.search = new URLSearchParams({
-    template: 'report.yml',
-    title: `report: ${wordLabel(row)}`,
-    word: wordLabel(row),
-    source: `entry ${row.key}`,
-    page: `${location.origin}${location.pathname}${route}`,
-  });
+  const report = issueUrl('report.yml', 'report', row, route, { source: `entry ${row.key}` });
   return h(
     'div',
     { class: 'card-actions' },
     target ? h('a', { class: 'icon-button', href: editRoute(target.contributor, row.key), title: label, 'aria-label': label }, icon('edit')) : null,
     ...copyShareButtons(row, route),
-    h('a', { class: 'icon-button', href: report.href, target: '_blank', rel: 'noopener', title: t('card.report'), 'aria-label': t('card.report') }, icon('flag')),
+    h('a', { class: 'icon-button', href: report, target: '_blank', rel: 'noopener', title: t('card.report'), 'aria-label': t('card.report') }, icon('flag')),
   );
 }
 
@@ -216,18 +231,19 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
         : null;
   const tagList = tags.length > 0 ? tagNav(tags.map((name) => tagLink(name))) : null;
   const later = titleHanji !== null;
+  const route = wordRoute(row.hanji, row.tl);
   const readingLine = h(
     'p',
     { class: 'card-readings' },
     later && row.hanji !== titleHanji ? h('span', { class: 'reading-hanji' }, row.hanji) : null,
     tlSpan(row, later ? { switchable: false } : {}),
     audioItem(row),
+    recordLink(row, route),
     row.official?.variant ? h('span', { class: 'reading-variant' }, t(`variant.${row.official.variant}`)) : null,
     readings(row),
   );
   // the head line (the headword, or the reading) shares a row with the buttons, so a long word
   // wraps before them instead of running under them
-  const route = wordRoute(row.hanji, row.tl);
   const first = title ?? readingLine;
   const second = title ? readingLine : null;
   return h(
