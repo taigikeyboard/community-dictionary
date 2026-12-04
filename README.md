@@ -4,6 +4,56 @@ A community dictionary of Taiwanese words: accent variation (腔口差), new wor
 
 <https://taigikeyboard.tw/community-dictionary/>
 
+## Structure
+
+| Path | Holds |
+|---|---|
+| `entries/<login>/<key>.json` | Community readings, one file each |
+| `equivalents/<lang>/<hh>.jsonl` | Community 華語 / English / 日本語 equivalents |
+| `official/` | Official readings, generated from `sources/`, read-only |
+| `audio/manifest.tsv` | Which recording or synthesized file each word's audio is |
+| `sources/` | Raw files of the official and reference dictionaries |
+| `site/`, `worker/` | The static site; the Cloudflare Worker that turns submissions into pull requests |
+| `lib/`, `scripts/`, `test/` | Shared data code; build, import and check scripts; tests |
+| `docs/roadmap.md` | Design and phase history |
+
+`dist/` is build output, not tracked.
+
+## Data
+
+`<key>` = first 16 hex characters of SHA-256 over `hanji + "\n" + tl` (NFC, Tâi-lô lower-cased,
+spaces to hyphens). `headword` = 16 hex characters shared by the readings on one card. `<hh>` = a
+shard: the first two hex characters of the key or headword.
+
+**Entry** (`entries/`)
+
+| Field | Meaning |
+|---|---|
+| `tl`, `hanji` | Tâi-lô; Hanji or kana (may be empty) |
+| `headword` | The card this reading belongs to |
+| `accents`, `place` | 教典's ten accents or 其他; `place` is the text for 其他 |
+| `tags` | Up to 5 semantic tags |
+| `meaning` | 解說, in Taiwanese |
+| `examples` | Up to 5 `{ hanji, tl }` sentences |
+| `note` | The contributor's explanation, including where the word was seen |
+| `provenance` | `""` not said, `heard`, or `coined` |
+| `contributor`, `contributor_id` | GitHub login and id; ownership goes by the id |
+| `display_name` | A name credited instead of the login (may be empty) |
+| `submitted` | Date of submission |
+| `editors` | Others who changed it, `{ login, id }` |
+| `itaigi_contributors` | iTaigi's credits for a word imported from iTaigi |
+
+**Equivalent** (`equivalents/`): `{ headword, value, source }`, one per line; `source` is
+`itaigi.tw` or the login that wrote it.
+
+**Official reading** (`official/<hh>.jsonl`): `{ key, hanji, tl, headword, sources: [{ source, id }],
+accents, tags }`, plus optional `otherAccents`, `variant` (俗唸作 / 合音唸作) and `main` (the 詞目's
+main reading). Alongside: `examples.jsonl` (教典 例句), `equivalents.jsonl` (official 華語),
+`dropped.tsv` (what the import left out). Details: [`official/README.md`](official/README.md).
+
+**Audio** (`audio/manifest.tsv`): `audioKey tl source id`; `source` is `kautian`, `taigitv`,
+`kungge` (recordings) or `tts` (synthesized; `id` = model and version).
+
 ## Licence
 
 - Code (the site, the Worker, scripts, tests): Apache License 2.0, see [`LICENSE`](LICENSE).
