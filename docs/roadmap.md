@@ -1728,7 +1728,7 @@ Measured 2026-12-03 (production gzip: search.json 1,358 KB + official.json 1,927
 | A separate `{headword: [value]}` index | +470 KB (the 16-hex IDs are over half) | +1 |
 
 Built (same build with and without the new fields, gzip -9): search.json +153 KB, official.json +60 KB
-(+213 KB). A Tâi-lô query also meets Latin 華語 values (Paras, a小調) and, since E7, English ones (any
+(+213 KB). A Tâi-lô query also meets Latin 華語 values (LED, a小調) and, since E7, English ones (any
 substring), listed under the words.
 
 Zh index build 3–7 ms, a query 0.25–0.5 ms over 26,371 cards (the Taiwanese search: 3–6 ms).
@@ -1947,3 +1947,13 @@ reading), 18 retagged to agree with their card. Elements: 礦物 only for resour
 鈾 鉑 鉻 鋰, as 教典's 資源礦物), other element characters 科學. 2,734 stay untagged, mostly rare
 single characters and 泉腔 variants. Side effect: the word-of-the-day pool (`scripts/home.js`, tagged
 words) grows, so most daily slots change.
+
+## 華語 equivalents that were not 華語 (2026-12-04)
+
+Maintainer 2026-12-04 (「apply」): `equivalents/zh/` lines from iTaigi whose value is not 華語, as
+listed in `docs/equivalents/zh-cleanup.tsv` (action, shard, line at the time, value, word): 26
+deleted (iTaigi contributor names from a shifted export column, 注音, Tâi-lô), 281 moved to
+`equivalents/en/` (Pokémon's English names, English words), 39 kept (brands and acronyms Mandarin
+writes as is: 7-11, LED, YouTube, Google, Python …; 匿名 on 隱名 / 藏名 / 覕名). Left for a separate
+round: 22 of the deleted lines sit on iTaigi cards whose own columns are shifted (`hanji` holds the
+華語, `tl` the Taiwanese Hanji, e.g. 反芻 / 翻石).
