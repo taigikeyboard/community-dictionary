@@ -1,6 +1,8 @@
 // Semantic tags in two levels (roadmap § Two-level tags): groups, each with its finer children, in
 // this order. Every name is a headword of the Ministry of Education dictionary (教典), with its Tâi-lô
-// reading, except the grammar terms 副詞, 連詞, 助詞 and 疑問詞 (read 文讀; maintainer 2026-12-02).
+// reading, except the grammar terms 副詞, 連詞, 助詞 and 疑問詞 (read 文讀; maintainer 2026-12-02) and
+// Pokémon, the 師大台文 names' contributor tag made a group as it stood, its name its own reading
+// (maintainer 2026-12-04; tagReading leaves it out where it would repeat the name).
 // The name is also the key stored in entries and used in routes, so `ja` and `en` are display
 // labels only (site/strings.js tagLabel). Entries store the narrowest tag that fits; a group is
 // derived from its child, never stored beside it.
@@ -268,7 +270,15 @@ export const TAGS = Object.freeze([
     ],
   },
   { name: '外來語', tl: 'guā-lâi-gí', ja: '外来語', en: 'Loanwords', children: [] },
+  { name: 'Pokémon', tl: 'Pokémon', ja: 'ポケモン', en: 'Pokémon', children: [] },
 ]);
+
+// A site tag's Tâi-lô to show beside its name: null for a contributor's own tag, and for one whose
+// reading is its name (Pokémon), which would only repeat it.
+export function tagReading(name) {
+  const tl = TAG_BY_NAME.get(name)?.tl;
+  return tl && tl !== name ? tl : null;
+}
 
 // Any site tag, group or child, by name, each group followed by its children.
 export const TAG_BY_NAME = new Map(TAGS.flatMap((group) => [[group.name, group], ...group.children.map((child) => [child.name, child])]));

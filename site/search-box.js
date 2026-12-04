@@ -3,7 +3,7 @@ import { h } from './dom.js';
 import { icon } from './icons.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { findExisting, headwordGroups, headwordOf, refRoute, searchEquivalents, searchRows, searchTags, tagRoute, wordRoute } from './logic.js';
-import { TAG_BY_NAME } from './tags.js';
+import { tagReading } from './tags.js';
 import { t, tagLabel, tParts } from './strings.js';
 import { readings, tlSpan } from './word-parts.js';
 
@@ -33,7 +33,7 @@ function resultItem(row, { exact = false, href = null, gloss = null } = {}) {
 
 // One tag row of the search box: #label and the tag's Tâi-lô (site tags only), linked to its cards.
 function tagItem(name) {
-  const reading = TAG_BY_NAME.get(name)?.tl;
+  const reading = tagReading(name);
   const head = h('span', { class: 'result-head' }, h('span', { class: 'result-hanji tag' }, tagLabel(name)), reading ? h('span', { class: 'result-tl tl' }, reading) : null);
   return h('li', {}, h('a', { class: 'result-link', href: tagRoute(name) }, head));
 }

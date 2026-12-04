@@ -14,7 +14,7 @@ import { initSettings } from './settings.js';
 import { initSidebar } from './sidebar.js';
 import { formatNumber, HTML_LANG, language, setLanguage, t, tagLabel } from './strings.js';
 import { renderAttest, renderSubmit, renderSubmitChoice } from './submit-page.js';
-import { TAG_BY_NAME } from './tags.js';
+import { TAG_BY_NAME, tagReading } from './tags.js';
 import { contributorLinks, tagLink, tagNav } from './word-parts.js';
 
 // The router and startup: the homepage (search box and words), the 揣詞 search page and
@@ -72,9 +72,9 @@ function renderCards(title, lead, pick, { headword = true, above = [], load = ev
 // A tag's page: every word carrying it, or for a group one of its children, whose links sit above
 // the cards.
 function renderTag(tag) {
-  const { tl = null, children = [] } = TAG_BY_NAME.get(tag) ?? {};
+  const { children = [] } = TAG_BY_NAME.get(tag) ?? {};
   const links = children.length > 0 ? [tagNav(children.map((child) => tagLink(child.name, child.tl)), 'tag-children')] : [];
-  renderCards(tagLabel(tag), tl, (rows) => wordsWithTag(rows, tag), { above: links });
+  renderCards(tagLabel(tag), tagReading(tag), (rows) => wordsWithTag(rows, tag), { above: links });
 }
 
 // a line's count: the number drawn, its unit read aloud and shown on hover
