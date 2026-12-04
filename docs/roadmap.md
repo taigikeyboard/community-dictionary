@@ -2016,3 +2016,24 @@ meaning); `scripts/compile.js:22,128` (CSV column); `scripts/import-batch.js:20,
   above). Deliberately not adopted: keeping `meaning` in the schema but hidden from the form (a
   field nobody can fill stays a dead column); showing 華語 equivalents in its place on the homepage
   (a separate design choice, not asked).
+
+## 師大台文 Pokémon names (2026-12-04)
+
+Maintainer 2026-12-04: the 269 iTaigi entries credited 師大台文 looked like Pokémon names; check their
+華語 / English, retag the Pokémon ones `Pokémon` and add 日本語 from real data, never made up.
+
+- Check: every entry's iTaigi English equivalent is a species name in PokeAPI
+  (`data/v2/csv/pokemon_species_names.csv` at commit `5787c890a4`, 2026-12-03; language 9 `en`):
+  269 of 269, after folding the apostrophe (iTaigi `Farfetch'd`, PokeAPI `Farfetch’d`). 217 華語
+  match PokeAPI's `zh-hant` name; the other 52 are the older Taiwanese translations of the same
+  species (艾比郎 = 快拳郎 Hitmonchan, 乘龍 = 拉普拉斯 Lapras), the English settling it.
+- 日本語: PokeAPI's `ja` name of that species (language 11; identical to `ja-hrkt` for all 269), one
+  `equivalents/ja` line per card (268 cards: 三尾牛's two readings share one), source
+  `taigikeyboard`. Ledger with the species ID per line, by headword: `docs/equivalents/pokemon-ja.tsv`.
+- Tags: `Pokémon`, a contributor tag (valid in the tag script: Latin letters with a tone mark), not
+  a site tag. 21 cards keep the tags of a real Taiwanese sense beside it: nine whose 華語 also names
+  one (著猴 中邪, 幼齒, 牛屎龜 獨角仙, 皮皮, 爛糊糊, 蠓仔水 防蚊液, 滾蛟龍, 歹物仔 鬼, 睏大豬 睡懶覺) and
+  twelve real words, most with an official reading on the card (狡怪, 加鵻, 菜鳥仔, 火雞母, 鼓吹花,
+  拳頭師, 飯匙銃, 大眾爺, 龜山島, 掠交替, 石敢當, 有應公). The other 248 lose their earlier tags (動物,
+  植物…, which described the Pokémon) and, without a site tag, leave the 今仔日 ê 詞 pool.
+  Official tags on a card are untouched.
