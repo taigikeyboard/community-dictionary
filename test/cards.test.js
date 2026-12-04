@@ -151,6 +151,39 @@ test('an official reading lists its accents with the rest and its sources in the
   assert.deepEqual(linksTo('#/attest/'), [`#/attest/${KEY}`, `#/attest/${'b'.repeat(16)}`]);
 });
 
+test('an official reading credits its dictionaries, not the names imported with it nor iTaigi', () => {
+  const official = { sources: [{ source: 'kautian', id: '4524' }], accents: [] };
+  const imported = attestation({ contributor: 'taigikeyboard', contributor_id: 241070258, source: 'itaigi', credits: ['匿名', '阿明'], editors: [{ login: 'editor', id: 2 }] });
+  const listed = attestation({ contributor: 'luke871016', contributor_id: 3, source: 'luke871016' });
+  const site = attestation({ contributor: 'someone', contributor_id: 1, editors: [{ login: 'fixer', id: 4 }] });
+  const shared = renderCard({ key: KEY, hanji: '阿母', tl: 'a-bú', official, attestations: [imported, listed, site] });
+  // the site contributor and their editor stay; the imports' names, editors and the iTaigi link give way to 教典
+  assert.match(shared.byClass('card-credit').textContent, /^貢獻者：someone · 修改：fixer · 教典$/);
+  // a reading only imports attest has its sources alone
+  const imports = renderCard({ key: KEY, hanji: '阿母', tl: 'a-bú', official, attestations: [imported, listed] });
+  assert.equal(imports.byClass('card-credit').textContent, '教典');
+});
+
+test('a byline drops 匿名 beside a named contributor, and keeps it alone', () => {
+  const itaigi = (credits) => attestation({ contributor: 'taigikeyboard', contributor_id: 241070258, source: 'itaigi', credits });
+  const both = renderCard({ key: KEY, hanji: '安親班', tl: 'an-tshin-pan', attestations: [itaigi(['匿名', '潘科元'])] });
+  assert.match(both.byClass('card-credit').textContent, /^貢獻者：潘科元 · iTaigi$/);
+  assert.doesNotMatch(both.byClass('card-credit').textContent, /匿名/);
+  const alone = renderCard({ key: KEY, hanji: '安親班', tl: 'an-tshin-pan', attestations: [itaigi(['匿名'])] });
+  assert.match(alone.byClass('card-credit').textContent, /匿名 · iTaigi$/);
+});
+
+test('a reading whose byline repeats the one above it on the card shows none', () => {
+  const itaigi = attestation({ contributor: 'taigikeyboard', contributor_id: 241070258, source: 'itaigi', credits: ['匿名'] });
+  const khak = { key: KEY, hanji: '紅麴', tl: 'âng-khak', attestations: [itaigi] };
+  const kiok = { key: 'b'.repeat(16), hanji: '紅麴', tl: 'âng-kiok', headword: KEY, attestations: [itaigi] };
+  const other = { key: 'c'.repeat(16), hanji: '紅麴', tl: 'âng-khiok', headword: KEY, attestations: [attestation({})] };
+  const { all } = renderCard([khak, kiok, other]);
+  // the second reading's byline matches the first's and is left out; the third's differs
+  assert.deepEqual(all('card-reading').map((section) => [...section.walk()].filter((el) => el.attributes.class === 'card-credit').length), [1, 0, 1]);
+  assert.match(all('card-credit')[1].textContent, /octocat/);
+});
+
 test('a word page card labels a 俗唸作 reading and lists the official examples after the community’s', () => {
   const headword = 'f'.repeat(16);
   const main = { key: KEY, hanji: '危險', tl: 'guî-hiám', headword, official: { sources: [{ source: 'kautian', id: '2253' }], accents: [], tags: [] }, attestations: [attestation({ examples: [{ hanji: '真危險', tl: 'tsin guî-hiám' }] })] };

@@ -1,4 +1,4 @@
-import { credit } from '../lib/entry.js';
+import { credit, fromImport } from '../lib/entry.js';
 import { headwordGroups, HOME_RECENT, rowAccents, rowTags } from '../site/logic.js';
 import { TAG_NAMES, withoutCoveredGroups } from '../site/tags.js';
 import { compare } from './compile.js';
@@ -18,9 +18,6 @@ export const TODAY_MOST_TAGS = 2;
 
 const HAN_ONLY = /^\p{Script=Han}+$/u;
 
-// imported lists (iTaigi's words, 實齋's 腔口差 list, 建中's 輸入法詞庫增補) would fill the newest
-// words in one day (maintainer 2026-12-03: keep them out); a contributor's own words still count
-const imported = (attestation) => attestation.source !== '';
 
 // a reading as home.json carries it: its Tâi-lô and, if it has a sound, the sound's source (row.audio,
 // lib/audio.js AUDIO_SOURCES), for its play button
@@ -37,7 +34,9 @@ export function buildHome(rows, official) {
   const attestations = rows
     .flatMap((row) =>
       row.attestations
-        .filter((a) => !imported(a))
+        // imported lists (iTaigi's words, 實齋's 腔口差 list, 建中's 輸入法詞庫增補) would fill the newest
+        // words in one day (maintainer 2026-12-03: keep them out); a contributor's own words still count
+        .filter((a) => !fromImport(a))
         .map((a) => ({
           headword: row.headword ?? row.key,
           hanji: row.hanji,

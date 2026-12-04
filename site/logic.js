@@ -3,6 +3,7 @@ import {
   credit,
   entryKey,
   entryPath,
+  fromImport,
   fromItaigi,
   LOGIN_RE,
   MAX_WORDS,
@@ -205,6 +206,24 @@ export function contributorIndex(rows) {
   listed.delete(ANONYMOUS);
   const list = [...listed].map((name) => ({ name, count: counts.get(name) })).sort((a, b) => b.count - a.count || byName.compare(a.name, b.name));
   return { site: list.filter((c) => site.has(c.name)), itaigi: list.filter((c) => !site.has(c.name)) };
+}
+
+// What a reading's byline names, as plain data (maintainer 2026-12-04: fewer repeated sources).
+// An official reading names its dictionaries instead of what a one-time import brought (iTaigi,
+// 實齋, 建中: their names, editors and the iTaigi link); whoever gave it on the site stays. 匿名
+// gives way to a named contributor beside it. `contributors` are { name, provenance }, the
+// provenance (這个講法) of the first attestation crediting the name; `sources` { name, short, href }.
+// A card leaves out a byline that repeats the reading above (site/cards.js wordCard).
+const ITAIGI_LINK = { name: 'iTaigi', href: 'https://itaigi.tw/' };
+export function bylineOf(row) {
+  const official = officialSources(row);
+  const credited = official.length > 0 ? row.attestations.filter((a) => !fromImport(a)) : row.attestations;
+  const names = [...new Set(credited.flatMap(credit))];
+  const named = names.filter((name) => name !== ANONYMOUS);
+  const contributors = (named.length > 0 ? named : names).map((name) => ({ name, provenance: credited.find((a) => credit(a).includes(name)).provenance }));
+  const editors = [...new Set(credited.flatMap((a) => a.editors.map((e) => e.login)))].filter((login) => !names.includes(login));
+  const itaigi = official.length === 0 && row.attestations.some(fromItaigi) ? [ITAIGI_LINK] : [];
+  return { contributors, editors, sources: [...itaigi, ...official] };
 }
 
 // A row's headword ID: search.json leaves it out when it is the row's own key (scripts/compile.js).

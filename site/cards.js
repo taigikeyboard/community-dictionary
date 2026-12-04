@@ -1,19 +1,16 @@
 import { AUDIO_SOURCES } from '../lib/audio.js';
-import { credit, fromItaigi } from '../lib/entry.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { kautianIds, OFFICIAL_SOURCES } from '../lib/official.js';
 import { REFERENCE_SOURCES } from '../lib/reference.js';
 import { REPO_URL } from './config.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { addReadingRoute, attestRoute, editRoute, headwordOf, officialSources, refRoute, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
+import { addReadingRoute, attestRoute, bylineOf, editRoute, headwordOf, refRoute, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
 import { listJoin, t } from './strings.js';
 import { audioItem, contributorLinks, readings, tagLink, tagNav, tlSpan } from './word-parts.js';
 
 // Word cards: one card with its copy / share buttons, and a paged list of them.
-
-const unique = (values) => [...new Set(values.filter((v) => v !== ''))];
 
 // A reading's examples { hanji, tl } (the community's, then the official ones), each once, as a list:
 // one block per example, its Hanji over its Tâi-lô (after 教典's 用例 boxes); null for none. A 教典
@@ -135,22 +132,21 @@ function cardActions(row, route, target) {
 }
 
 // The byline's names, each linked, with how its contributor knows the word (這个講法) after it.
-function creditLinks(attestations, names) {
-  return names.flatMap((name, i) => {
-    const provenance = attestations.find((a) => credit(a).includes(name))?.provenance;
-    return [
+function creditLinks(contributors) {
+  return contributors.flatMap(({ name, provenance }, i) =>
+    [
       i > 0 ? t('list.separator') : null,
       ...contributorLinks([name]),
       provenance ? h('span', { class: 'card-provenance' }, t('card.provenance', { label: t(`provenance.${provenance}`) })) : null,
-    ].filter(Boolean);
-  });
+    ].filter(Boolean),
+  );
 }
 
 // One reading of a headword card: a row merges its attestations (accents, examples,
 // who is credited; a word brought over from iTaigi credits its iTaigi names and links
 // iTaigi). An official reading (roadmap § Official base words) puts its dictionary's accents ahead
-// of the community's and names its sources (教典 linked to the word's page) with iTaigi in the
-// byline by their short names; every source's licence the homepage footer links once (index.html). `title`, on the first
+// of the community's and names its sources (教典 linked to the word's page) in the byline by their
+// short names; every source's licence the homepage footer links once (index.html). `title`, on the first
 // reading of a card that leads with its headword, shares the head line with the buttons and puts the
 // reading under it; otherwise the reading is the head line, and on a later reading of a card
 // (`titleHanji`, the card title's Hanji) it names its own Hanji when they differ and keeps its
@@ -161,8 +157,9 @@ function creditLinks(attestations, names) {
 // its source), or the 教典 例句 quoted on this reading (word page only), follow the community's in 例句.
 // `equivalents` { lang: [value] }, the card's 華語 / English / 日本語 (roadmap § Equivalents; from the
 // row carrying them, scripts/compile.js withEquivalents), sit on its first reading
-// after the accents. A 俗唸作 / 合音唸作 reading is labelled after its Tâi-lô.
-function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], equivalents = {} }) {
+// after the accents. A 俗唸作 / 合音唸作 reading is labelled after its Tâi-lô. `byline`, what its
+// byline names (logic.js bylineOf), empty when it repeats the reading above.
+function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], equivalents = {}, byline }) {
   const { attestations } = row;
   const own = user ? attestations.find((a) => a.contributor_id === user.id) : null;
   const target = own ?? attestations[0] ?? null;
@@ -174,23 +171,18 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
     ...EQUIVALENT_LANGS.map((lang) => [t(`field.${lang}`), (equivalents[lang] ?? []).join('、')]),
     [t('field.examples'), exampleList([...attestations.flatMap((a) => a.examples), ...examples])],
   ].filter(([, value]) => value !== '' && value !== null);
-  const contributors = unique(attestations.flatMap(credit));
-  const itaigiWord = attestations.some(fromItaigi);
-  // everyone else who changed a community entry, after the contributors as 修改：…
-  const editors = unique(attestations.flatMap((a) => a.editors.map((e) => e.login))).filter((login) => !contributors.includes(login));
-  // the word's sources (iTaigi, the official dictionaries), named after its contributors
-  const sources = [...(itaigiWord ? [{ name: 'iTaigi', href: 'https://itaigi.tw/' }] : []), ...officialSources(row)].map(({ name, short = name, href }) => sourceLink(href, short, name));
-  // the card's foot: tags on the left, the contributors on the right as a byline (linking to their
+  // the card's foot: tags on the left, the byline on the right: the contributors (linking to their
   // pages), then the sources; its 貢獻者 label is read aloud and shown on hover, the corner placement
-  // says it to the eye. A reading only the official dictionaries list has its sources alone.
-  const byline =
-    contributors.length > 0
+  // says it to the eye. A reading only its sources credit has them alone.
+  const sources = byline.sources.map(({ name, short = name, href }) => sourceLink(href, short, name));
+  const credits =
+    byline.contributors.length > 0
       ? h(
           'p',
           { class: 'card-credit', title: t('card.contributors') },
           h('span', { class: 'unseen' }, t('card.byline')),
-          creditLinks(attestations, contributors),
-          editors.length > 0 ? [' · ', t('card.editors'), ...contributorLinks(editors)] : null,
+          creditLinks(byline.contributors),
+          byline.editors.length > 0 ? [' · ', t('card.editors'), ...contributorLinks(byline.editors)] : null,
           sources.flatMap((link) => [' · ', link]),
         )
       : sources.length > 0
@@ -219,10 +211,12 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
     h('div', { class: 'card-head' }, first, cardActions(row, route, target)),
     second,
     details.length > 0 ? h('dl', { class: 'card-details' }, details.flatMap(([label, value]) => [h('dt', {}, label), h('dd', {}, value)])) : null,
-    tagList || byline ? h('footer', { class: 'card-foot' }, tagList, byline) : null,
+    tagList || credits ? h('footer', { class: 'card-foot' }, tagList, credits) : null,
     own ? null : h('a', { class: 'card-attest', href: attestRoute(row.key) }, t('card.attest')),
   );
 }
+
+const NO_BYLINE = { contributors: [], editors: [], sources: [] };
 
 // One headword card: its readings (`group`, search.json rows sharing a headword), one section each,
 // then 加一个讀音. With `headword` the card leads with the word, linked to its own page (tag pages,
@@ -236,6 +230,10 @@ function wordCard(group, { headword, user = null, examples = null }) {
   const credited = Math.max(0, group.findIndex((row) => kautianIds(row.official?.sources).length > 0));
   const headwordExamples = examples?.get(headwordOf(first)) ?? [];
   const examplesOf = (row, i) => headwordExamples.filter((example) => (example.key ? example.key === row.key : i === credited));
+  // a byline the reading above already shows, word for word and link for link, is left out (an
+  // accent-joined card would repeat 匿名 · iTaigi under each reading)
+  const bylines = group.map(bylineOf);
+  const bylineKeys = bylines.map((byline) => JSON.stringify(byline));
   const title = headword ? h('a', { class: 'card-hanji', href: wordRoute(first.hanji, first.tl) }, wordTitle(first)) : null;
   return h(
     'article',
@@ -248,6 +246,7 @@ function wordCard(group, { headword, user = null, examples = null }) {
         examples: examplesOf(row, i),
         // the card's equivalents ride on one of its rows
         equivalents: i === 0 ? (group.find((reading) => reading.equivalents)?.equivalents ?? {}) : {},
+        byline: i > 0 && bylineKeys[i] === bylineKeys[i - 1] ? NO_BYLINE : bylines[i],
       }),
     ),
     h('a', { class: 'card-add', href: addReadingRoute(first.key) }, icon('plus'), t('card.addReading')),
