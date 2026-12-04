@@ -1662,7 +1662,7 @@ Maintainer choices (2026-12-03):
 - **Checks**: `checkEquivalents(root)` (form, limits, sort, shard; one JSONL loop shared with
   `examples.jsonl`) from both tree gates; `validate.js` outside mode refuses `equivalents/`.
 - **Compile**: `dictionary.csv` gains `zh,en,ja` (community only, newline-joined, looked up through a
-  key → card headword map; the CSV's own `headword` column keeps the entry's, so 48 rows differ);
+  key → card headword map; the CSV's own `headword` column keeps the entry's, so 48 rows differed until § Entry identity S2, 2026-12-04);
   each card's `{ zh, en, ja }` (official first, each value once) on its first row in search.json /
   official.json (E6; E5's `dist/equivalents/<hh>.json` removed). A community line whose headword no card holds is an **orphan**:
   skipped, logged as `::warning::` (never an error).
@@ -1921,7 +1921,7 @@ card since the 工藝 import; S2 writes that split into the file and tsio̍h-bu�
 | Phase | Type | Scope | Status |
 |---|---|---|---|
 | S1 | `refactor(schema)` | `lib/entry.js` fields, `SOURCES`, `checkCredits`, `fromItaigi`, `credit`; `worker/src/submit.js`, `site/logic.js` `formToRaw`, `scripts/{validate,home,fold,audio-tts,import-batch,mock-worker}.js`; tests (incl. `test/tags.test.js`); migration run over `entries/`; comments; `README.md`, `sources/README.md`, roadmap § Data model | Done 2026-12-04 |
-| S2 | `fix(data)` | 48 headwords → official | Pending |
+| S2 | `fix(data)` | 48 headwords → official; `scripts/migrate-source.js` deleted | Done 2026-12-04 |
 
 Deploy: `gh pr list` empty just before the push; push, then `npm --prefix worker run deploy` at
 once; list again and close any old-schema pull request opened in between. Rebuild `dist/` before
