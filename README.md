@@ -12,10 +12,10 @@ A community dictionary of Taiwanese words: accent variation (腔口差), new wor
 | `equivalents/<lang>/<hh>.jsonl` | Community 華語 / English / 日本語 equivalents |
 | `official/` | Official readings, generated from `sources/`, read-only |
 | `audio/manifest.tsv` | Which recording or synthesized file each word's audio is |
-| `sources/` | Raw files of the official and reference dictionaries |
+| `sources/` | Raw files of the official and reference dictionaries and of the imported lists |
 | `site/`, `worker/` | The static site; the Cloudflare Worker that turns submissions into pull requests |
 | `lib/`, `scripts/`, `test/` | Shared data code; build, import and check scripts; tests |
-| `docs/roadmap.md` | Design and phase history |
+| `docs/` | Design and phase history (`roadmap.md`); review ledgers for accent variants, audits and tags |
 
 `dist/` is build output, not tracked.
 
@@ -37,8 +37,8 @@ shard: the first two hex characters of the key or headword.
 | `examples` | Up to 5 `{ hanji, tl }` sentences |
 | `note` | The contributor's explanation, including where the word was seen |
 | `provenance` | `""` not said, `heard`, or `coined` |
-| `source` | `""` given on the site, or the one-time import it came from: `itaigi`, `khpoo` (實齋's 腔口差 list), `luke871016` (建中's lists) |
-| `contributor`, `contributor_id` | GitHub login and id; ownership goes by the id |
+| `source` | `""` given on the site, or the one-time import it came from: `itaigi`, `khpoo` (實齋's 腔口差 list), `luke871016` (建中's lists); never changes |
+| `contributor`, `contributor_id` | GitHub login and id; ownership goes by the id. iTaigi and 實齋's list sit under the project account `taigikeyboard` |
 | `credits` | Names credited instead of the login (iTaigi's names, 實齋); empty for words given on the site |
 | `submitted` | Date of submission |
 | `editors` | Others who changed it, `{ login, id }` |
