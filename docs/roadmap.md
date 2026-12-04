@@ -1681,7 +1681,7 @@ Maintainer choices (2026-12-03):
 | E5 | `feat(site)` | `dist/equivalents/`, word page card's 華語 line (ja / en: same values, labels in the UI language) | Done 2026-12-03, db80e85f6 |
 | E6 | `feat(site)` | 華語 search (§ Search by Mandarin): equivalents in the row files, `dist/equivalents/` removed, search box 華語 group | Done 2026-12-03, fb20624bf |
 | E7 | `feat(site)` | English / 日本語 searched too (case-free); search menu group headings (華語, 其他辭典) removed | Done 2026-12-03, d25e925ec |
-| E8 | `feat(submit)` | § Equivalents from the form | In review 2026-12-04 |
+| E8 | `feat(submit)` | § Equivalents from the form | Done 2026-12-04, dbf201358 |
 
 ### Equivalents from the form (E8, 2026-12-04)
 
