@@ -3,21 +3,21 @@
   "tl": "thôo-hún-suh-á",
   "headword": "7a64b41c248b83d3",
   "accents": [],
+  "place": "",
   "tags": [
     "家私",
     "科技"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Weston Sorensen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

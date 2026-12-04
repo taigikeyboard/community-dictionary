@@ -3,20 +3,20 @@
   "tl": "kui-ke-hué-á",
   "headword": "2677c1874f4d05fe",
   "accents": [],
+  "place": "",
   "tags": [
     "家庭"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "江宥呈"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,21 +3,21 @@
   "tl": "tsá-tǹg-tiàm",
   "headword": "c751df648ba967d4",
   "accents": [],
+  "place": "",
   "tags": [
     "食食",
     "生理"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Shen GT"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

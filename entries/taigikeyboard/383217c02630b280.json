@@ -3,20 +3,20 @@
   "tl": "Khìng-guân",
   "headword": "ab6cb1ae0864baac",
   "accents": [],
+  "place": "",
   "tags": [
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "戴宸洋"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

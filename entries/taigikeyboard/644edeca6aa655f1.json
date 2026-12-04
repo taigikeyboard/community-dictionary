@@ -3,21 +3,21 @@
   "tl": "thôo-pi-pu",
   "headword": "3d660a60b4e50abe",
   "accents": [],
+  "place": "",
   "tags": [
     "𨑨迌",
     "家私"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Seng-hian Lau"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

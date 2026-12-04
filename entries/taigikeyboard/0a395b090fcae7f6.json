@@ -3,21 +3,21 @@
   "tl": "iā mè-sì",
   "headword": "0a395b090fcae7f6",
   "accents": [],
+  "place": "",
   "tags": [
     "動作",
     "頭路"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Vic Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,22 +3,22 @@
   "tl": "khioh-ka̍k",
   "headword": "7dd12c9661c956e0",
   "accents": [],
+  "place": "",
   "tags": [
     "才調"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "林南賢",
     "Ôo Siok-tsing",
     "Âng Hiok-siông"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

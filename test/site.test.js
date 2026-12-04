@@ -185,7 +185,7 @@ test('checkBatch with 腔口差 readings: Hanji shared, each reading its own acc
 
 test('one word list: search order (exact, prefix, rest) and the card-page lookups', () => {
   const itaigi = (key, hanji, tl, tags, names) => ({
-    key, hanji, tl, attestations: [{ ...accentEntry(), hanji: undefined, tl: undefined, tags, contributor: 'taigikeyboard', contributor_id: 241070258, itaigi_contributors: names }],
+    key, hanji, tl, attestations: [{ ...accentEntry(), hanji: undefined, tl: undefined, tags, contributor: 'taigikeyboard', contributor_id: 241070258, source: 'itaigi', credits: names }],
   });
   const index = indexRows([
     ...groupEntries([{ key: KEY, entry: accentEntry() }]),
@@ -265,8 +265,8 @@ test('headwordGroups: a reading another word’s 語音差異 shares shows on th
   assert.deepEqual(headwordGroups([rows[0]], rows), [[rows[0]]]);
 });
 
-test('a display name credits the word; the login page still lists it', () => {
-  const index = indexRows(groupEntries([{ key: KEY, entry: { ...accentEntry(), display_name: '阿明' } }]));
+test('a credited name credits the word; the login page still lists it', () => {
+  const index = indexRows(groupEntries([{ key: KEY, entry: { ...accentEntry(), credits: ['阿明'] } }]));
   assert.deepEqual(wordsByContributor(index, '阿明').map((r) => r.key), [KEY]);
   assert.deepEqual(wordsByContributor(index, 'octocat').map((r) => r.key), [KEY]);
 });
@@ -275,17 +275,17 @@ test('contributorIndex: who the 貢獻者 page lists, most words first, each nam
   const attestation = (fields) => ({ ...accentEntry(), hanji: undefined, tl: undefined, contributor: 'taigikeyboard', contributor_id: 241070258, ...fields });
   const row = (key, ...attestations) => ({ key, hanji: key, tl: key, attestations });
   const rows = indexRows([
-    row('k1', attestation({ itaigi_contributors: ['阿明', '匿名'] })),
-    row('k2', attestation({ itaigi_contributors: ['阿明', '阿珠'] })),
-    // a display name on the shared account; octocat edited it
-    row('k3', attestation({ display_name: '實齋', editors: [{ login: 'octocat', id: 1 }] })),
+    row('k1', attestation({ source: 'itaigi', credits: ['阿明', '匿名'] })),
+    row('k2', attestation({ source: 'itaigi', credits: ['阿明', '阿珠'] })),
+    // a credited name on the shared account; octocat edited it
+    row('k3', attestation({ credits: ['實齋'], editors: [{ login: 'octocat', id: 1 }] })),
     // one row, two attestations naming 阿明: counted once
-    row('k4', attestation({ itaigi_contributors: ['阿明'] }), attestation({ contributor: 'luke', contributor_id: 2 })),
-    // luke again behind a display name: luke's page lists it too, 阿珠's too
-    row('k5', attestation({ contributor: 'luke', contributor_id: 2, display_name: '阿珠' })),
+    row('k4', attestation({ source: 'itaigi', credits: ['阿明'] }), attestation({ contributor: 'luke', contributor_id: 2 })),
+    // luke again behind a credited name: luke's page lists it too, 阿珠's too
+    row('k5', attestation({ contributor: 'luke', contributor_id: 2, credits: ['阿珠'] })),
   ]);
   const index = contributorIndex(rows);
-  // trace: site = luke (k4 k5), 阿珠 (k5 display name, k2 iTaigi), octocat (k3 editor), 實齋 (k3);
+  // trace: site = luke (k4 k5), 阿珠 (k5 credited name, k2 iTaigi), octocat (k3 editor), 實齋 (k3);
   // itaigi = 阿明 (k1 k2 k4); 匿名 and taigikeyboard (only behind 實齋) never
   // ties by name, zh-Hant-TW order: Han before Latin
   assert.deepEqual(index.site, [{ name: '阿珠', count: 2 }, { name: 'luke', count: 2 }, { name: '實齋', count: 1 }, { name: 'octocat', count: 1 }]);

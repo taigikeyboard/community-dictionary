@@ -3,20 +3,20 @@
   "tl": "Lāu-kiàm-sian",
   "headword": "ba6d091fe54c0d74",
   "accents": [],
+  "place": "",
   "tags": [
     "動物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "師大台文"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

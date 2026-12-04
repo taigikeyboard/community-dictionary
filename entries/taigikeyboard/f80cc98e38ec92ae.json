@@ -3,21 +3,21 @@
   "tl": "ke-kak-á",
   "headword": "f80cc98e38ec92ae",
   "accents": [],
+  "place": "",
   "tags": [
     "動物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Ôo Siok-tsing",
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

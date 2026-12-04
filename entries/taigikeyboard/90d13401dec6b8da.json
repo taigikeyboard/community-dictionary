@@ -3,20 +3,20 @@
   "tl": "Kóng tsi̍t ê iánn, senn tsi̍t ê kiánn.",
   "headword": "d35c78de4a0d0658",
   "accents": [],
+  "place": "",
   "tags": [
     "俗諺"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "江宥呈"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

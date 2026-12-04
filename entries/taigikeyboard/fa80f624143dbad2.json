@@ -3,21 +3,21 @@
   "tl": "thôo-sua",
   "headword": "253d80f400d07fbe",
   "accents": [],
+  "place": "",
   "tags": [
     "現象",
     "地理"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

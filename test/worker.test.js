@@ -348,10 +348,10 @@ describe('new submission', () => {
     assert.equal(gh.pulls.length, 0);
   });
 
-  it('takes no display name from the form', async () => {
-    assert.equal((await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }, { hanji: '', tl: 'sim-mih' }], ...form, display_name: '阿明' })).status, 200);
-    const files = [...gh.branches.get(gh.pulls[0].head.ref).values()].map((text) => JSON.parse(text).display_name);
-    assert.deepEqual(files, ['', '']);
+  it('takes no source or credited names from the form', async () => {
+    assert.equal((await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }, { hanji: '', tl: 'sim-mih' }], ...form, source: 'itaigi', credits: ['阿明'] })).status, 200);
+    const files = [...gh.branches.get(gh.pulls[0].head.ref).values()].map((text) => [JSON.parse(text).source, JSON.parse(text).credits]);
+    assert.deepEqual(files, [['', []], ['', []]]);
   });
 
   it('keeps words from mentioning people or closing issues in GitHub text', async () => {
@@ -546,7 +546,7 @@ describe('edit', () => {
   });
 
   it('keeps an iTaigi entry’s names and directory through an edit that changes its pair', async () => {
-    const itaigi = { ...accentEntry(), hanji: '公雞', tl: '雞公仔', contributor: 'taigikeyboard', contributor_id: 241070258, itaigi_contributors: ['Chenwujack Chen'] };
+    const itaigi = { ...accentEntry(), hanji: '公雞', tl: '雞公仔', contributor: 'taigikeyboard', contributor_id: 241070258, source: 'itaigi', credits: ['Chenwujack Chen'] };
     const oldPath = `entries/taigikeyboard/${await entryKey(itaigi.hanji, itaigi.tl)}.json`;
     gh.branches.get('main').set(oldPath, serializeEntry(itaigi));
     const res = await post('/submit', { path: oldPath, hanji: '雞公仔', tl: 'ke-kang-á', ...form });
@@ -554,25 +554,25 @@ describe('edit', () => {
     const newPath = `entries/taigikeyboard/${await entryKey('雞公仔', 'ke-kang-á')}.json`;
     assert.deepEqual(gh.commits.map((c) => c.changes), [[['write', newPath], ['delete', oldPath]]]);
     const stored = JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(newPath));
-    assert.deepEqual([stored.contributor, stored.contributor_id, stored.itaigi_contributors, stored.editors], ['taigikeyboard', 241070258, ['Chenwujack Chen'], [{ login: 'octocat', id: 583231 }]]);
+    assert.deepEqual([stored.contributor, stored.contributor_id, stored.source, stored.credits, stored.editors], ['taigikeyboard', 241070258, 'itaigi', ['Chenwujack Chen'], [{ login: 'octocat', id: 583231 }]]);
   });
 
-  it('keeps the stored display name through the contributor’s own edit', async () => {
-    gh.branches.get('main').set(path, serializeEntry({ ...accentEntry(), display_name: '阿明' }));
-    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'mine', display_name: '別名' })).status, 200);
-    assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(path)).display_name, '阿明');
+  it('keeps the stored credited names through the contributor’s own edit', async () => {
+    gh.branches.get('main').set(path, serializeEntry({ ...accentEntry(), credits: ['阿明'] }));
+    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'mine', credits: ['別名'] })).status, 200);
+    assert.deepEqual(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(path)).credits, ['阿明']);
   });
 
-  it('refuses an edit that only sends another display name', async () => {
-    const res = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, display_name: '別名' });
+  it('refuses an edit that only sends other credited names', async () => {
+    const res = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, credits: ['別名'] });
     assert.deepEqual([res.status, res.data.error], [400, 'unchanged']);
     assert.equal(gh.pulls.length, 0);
   });
 
-  it('keeps the display name through another contributor’s edit', async () => {
-    gh.branches.get('main').set(path, serializeEntry({ ...accentEntry(), display_name: '阿明' }));
-    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'theirs', display_name: '冒名' }, { user: OTHER })).status, 200);
-    assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(path)).display_name, '阿明');
+  it('keeps the credited names through another contributor’s edit', async () => {
+    gh.branches.get('main').set(path, serializeEntry({ ...accentEntry(), credits: ['阿明'] }));
+    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'theirs', credits: ['冒名'] }, { user: OTHER })).status, 200);
+    assert.deepEqual(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(path)).credits, ['阿明']);
   });
 
   it('refuses an edit while another contributor’s open submission touches the entry', async () => {

@@ -3,21 +3,21 @@
   "tl": "hoo-lú-bóng",
   "headword": "ee5c47523d17b615",
   "accents": [],
+  "place": "",
   "tags": [
     "身軀",
     "外來語"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Justin Richard Leung"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

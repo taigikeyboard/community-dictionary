@@ -3,21 +3,21 @@
   "tl": "Pang-lâm-suànn",
   "headword": "4c7d7c04acc24235",
   "accents": [],
+  "place": "",
   "tags": [
     "交通",
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Liau Peh-Han"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

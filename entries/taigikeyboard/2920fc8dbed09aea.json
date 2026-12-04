@@ -3,20 +3,20 @@
   "tl": "tsiok mâ-huân",
   "headword": "2920fc8dbed09aea",
   "accents": [],
+  "place": "",
   "tags": [
     "心情"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Simon Xian"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

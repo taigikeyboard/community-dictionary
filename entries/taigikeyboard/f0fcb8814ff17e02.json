@@ -3,21 +3,21 @@
   "tl": "su-ji̍p-huat",
   "headword": "2085f1ee9e4d7ce4",
   "accents": [],
+  "place": "",
   "tags": [
     "科技",
     "讀冊"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Justin Richard Leung"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

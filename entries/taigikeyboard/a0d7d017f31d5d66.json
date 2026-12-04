@@ -3,21 +3,21 @@
   "tl": "tsi̍t-ki tik-ko ah-tó tsi̍t tsûn tsài",
   "headword": "bf0b3190fa094902",
   "accents": [],
+  "place": "",
   "tags": [
     "俗語",
     "家私"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

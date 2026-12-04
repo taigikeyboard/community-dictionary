@@ -3,22 +3,22 @@
   "tl": "ba̍k-ham",
   "headword": "aa4ae983fe7489f5",
   "accents": [],
+  "place": "",
   "tags": [
     "人體"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "匿名",
     "Chenwujack Chen",
     "Hsin-Chia Lin"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

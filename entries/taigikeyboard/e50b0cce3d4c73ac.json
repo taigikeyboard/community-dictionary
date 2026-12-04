@@ -3,21 +3,21 @@
   "tl": "tshàng-tshiu",
   "headword": "a8efcf4b8f28a4cf",
   "accents": [],
+  "place": "",
   "tags": [
     "性地"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Tensai Tung",
     "Ng Liok-san"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

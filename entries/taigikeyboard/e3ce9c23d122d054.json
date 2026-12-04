@@ -3,18 +3,18 @@
   "tl": "南回歸線",
   "headword": "e3ce9c23d122d054",
   "accents": [],
-  "tags": [],
   "place": "",
+  "tags": [],
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "戴宸洋"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

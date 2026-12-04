@@ -3,21 +3,21 @@
   "tl": "Gô-lô-su",
   "headword": "0012cf7ba798f214",
   "accents": [],
+  "place": "",
   "tags": [
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Justin Richard Leung",
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

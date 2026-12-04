@@ -38,9 +38,9 @@ export async function pendingSounds(tls, manifestRows, kautianSounds) {
 
 async function pending(limit) {
   const json = (name) => JSON.parse(readFileSync(join(ROOT, 'dist', name), 'utf8'));
-  // AUDIO_FIRST=<display_name>: that contributor's words synthesize first (first-seen order below)
+  // AUDIO_FIRST=<credited name>: that name's words synthesize first (first-seen order below)
   const first = process.env.AUDIO_FIRST;
-  const byFirst = (row) => (first && row.attestations?.some((a) => a.display_name === first) ? 0 : 1);
+  const byFirst = (row) => (first && row.attestations?.some((a) => a.credits.includes(first)) ? 0 : 1);
   const search = json('search.json').sort((a, b) => byFirst(a) - byFirst(b));
   const tls = [...search.map((row) => row.tl),...json('official.json').map((row) => unpackOfficialRow(row).tl)];
   const kautianSounds = (await readKautianRows()).map((row) => row.tl);

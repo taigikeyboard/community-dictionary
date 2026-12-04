@@ -3,22 +3,22 @@
   "tl": "bûn-pan",
   "headword": "7b72c3c8331b8771",
   "accents": [],
+  "place": "",
   "tags": [
     "動物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "許祐綸",
     "Yu Yung Yeh",
     "Ng Liok-san"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

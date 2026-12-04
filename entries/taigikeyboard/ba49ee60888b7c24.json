@@ -3,20 +3,20 @@
   "tl": "tsong-tiōng",
   "headword": "ba49ee60888b7c24",
   "accents": [],
+  "place": "",
   "tags": [
     "性地"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Justin Richard Leung"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

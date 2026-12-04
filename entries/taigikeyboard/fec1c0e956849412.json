@@ -3,20 +3,20 @@
   "tl": "lâu",
   "headword": "42c7be4a7a0fbde4",
   "accents": [],
+  "place": "",
   "tags": [
     "人物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Cicilia Lee"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

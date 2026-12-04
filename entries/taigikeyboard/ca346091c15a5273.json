@@ -3,20 +3,20 @@
   "tl": "thih-tá",
   "headword": "ca346091c15a5273",
   "accents": [],
+  "place": "",
   "tags": [
     "科技"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Fu-Hsuan Ju"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

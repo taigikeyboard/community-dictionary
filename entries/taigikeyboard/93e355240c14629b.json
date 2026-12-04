@@ -3,20 +3,20 @@
   "tl": "hô-khe",
   "headword": "67a5c0ac634d2ec8",
   "accents": [],
+  "place": "",
   "tags": [
     "天文"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

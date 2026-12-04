@@ -3,21 +3,21 @@
   "tl": "tsuí-kuí-á",
   "headword": "6216a54a1d88154c",
   "accents": [],
+  "place": "",
   "tags": [
     "頭路",
     "社會"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

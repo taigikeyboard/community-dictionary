@@ -338,8 +338,8 @@ export async function submitNew(env, user, body, now = Date.now()) {
   if (!Array.isArray(words) || words.length === 0 || words.length > MAX_WORDS) {
     throw new SubmitError(400, 'invalid', { issues: [issue('words', 'word_count', { max: MAX_WORDS })] });
   }
-  // the site's form has no display name (maintainer 2026-11-29: it is for words collected through the app)
-  const identity = { contributor: user.login, contributor_id: user.id, display_name: '', submitted: taiwanDate(now), editors: [], itaigi_contributors: [] };
+  // a word given on the site comes from no import and credits its contributor's login
+  const identity = { source: '', contributor: user.login, contributor_id: user.id, credits: [], submitted: taiwanDate(now), editors: [] };
   // checked before GitHub is called; the joined headword replaces the placeholder further down.
   // `sameHeadword` (the 腔口差 form): the words are readings of one new headword (one word is a
   // new headword anyway, and its commit needs no note)
@@ -397,15 +397,15 @@ export async function submitEdit(env, user, body) {
   // the headword stays unless the edit joins another reading's or splits off into a new one
   const joined = await joinedReading(repo, base, body.join);
   const headword = joined?.headword ?? (body.split === true ? newHeadwordId() : old.headword);
-  // the stored entry keeps its contributor, display name and date; the provenance is the
+  // the stored entry keeps its source, contributor, credited names and date; the provenance is the
   // contributor's own claim, so only they change it (a form without the field keeps it); anyone
   // else who edits joins its editors
   const identity = {
+    source: old.source,
     contributor: old.contributor,
     contributor_id: old.contributor_id,
-    display_name: old.display_name,
+    credits: old.credits,
     submitted: old.submitted,
-    itaigi_contributors: old.itaigi_contributors,
     editors: old.editors,
     headword,
     provenance: isOwner && body.provenance !== undefined ? body.provenance : old.provenance,

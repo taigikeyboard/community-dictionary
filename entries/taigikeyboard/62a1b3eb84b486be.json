@@ -3,21 +3,21 @@
   "tl": "Tiong-kok Tāi-lio̍k",
   "headword": "62a1b3eb84b486be",
   "accents": [],
+  "place": "",
   "tags": [
     "地號名",
     "社會"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "葉宇喬"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

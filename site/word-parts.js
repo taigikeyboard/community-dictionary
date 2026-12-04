@@ -33,7 +33,7 @@ const defaultFace = () =>
   );
 
 // A contributor's picture `size` pixels wide: their GitHub one by account ID (drawn at twice the
-// size for sharp screens), or the grey default for a display name or an iTaigi name (id null).
+// size for sharp screens), or the grey default for a credited name (id null).
 export const face = (id, size) =>
   id === null
     ? defaultFace()

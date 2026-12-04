@@ -3,22 +3,22 @@
   "tl": "tâng-ki toh-thâu",
   "headword": "d1de8272b02926d0",
   "accents": [],
+  "place": "",
   "tags": [
     "宗教",
     "俗語"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen",
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,21 +3,21 @@
   "tl": "huê-siūnn tsia̍h-tshài bô tsia̍h-tsho tsuan tsia̍h káu-bah tīm bí-ko",
   "headword": "02ec13941586dadc",
   "accents": [],
+  "place": "",
   "tags": [
     "俗語",
     "宗教"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

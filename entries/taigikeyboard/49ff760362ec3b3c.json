@@ -3,18 +3,18 @@
   "tl": "獅刀魚無腸無肚,全食一把膽",
   "headword": "49ff760362ec3b3c",
   "accents": [],
-  "tags": [],
   "place": "",
+  "tags": [],
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

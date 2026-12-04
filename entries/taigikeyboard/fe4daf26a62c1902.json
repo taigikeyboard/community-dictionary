@@ -3,16 +3,18 @@
   "tl": "tsu",
   "headword": "d65fd1f3fd74e541",
   "accents": [],
-  "tags": [],
   "place": "",
+  "tags": [],
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "khpoo",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "實齋",
+  "credits": [
+    "實齋"
+  ],
   "submitted": "2026-12-03",
-  "editors": [],
-  "itaigi_contributors": []
+  "editors": []
 }

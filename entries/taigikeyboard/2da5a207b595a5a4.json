@@ -3,20 +3,20 @@
   "tl": "tsiok suí",
   "headword": "2da5a207b595a5a4",
   "accents": [],
+  "place": "",
   "tags": [
     "形容"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Simon Xian"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

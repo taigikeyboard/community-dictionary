@@ -3,21 +3,21 @@
   "tl": "thiam-pang",
   "headword": "842f5be5c6b5ad32",
   "accents": [],
+  "place": "",
   "tags": [
     "頭路",
     "動作"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "李宇佑"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

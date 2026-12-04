@@ -3,22 +3,22 @@
   "tl": "gia̍h thâu sann tshioh ū sîn-bîng",
   "headword": "24be48d9b4e38fdb",
   "accents": [],
+  "place": "",
   "tags": [
     "宗教",
     "俗語"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Justin Richard Leung",
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

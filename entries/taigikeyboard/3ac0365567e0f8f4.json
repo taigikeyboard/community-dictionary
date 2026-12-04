@@ -3,22 +3,22 @@
   "tl": "óo hīnn-khang",
   "headword": "3ac0365567e0f8f4",
   "accents": [],
+  "place": "",
   "tags": [
     "動作",
     "身軀"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "匿名",
     "薛丞宏"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

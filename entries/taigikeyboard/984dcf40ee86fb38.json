@@ -3,20 +3,20 @@
   "tl": "Sé-hîm",
   "headword": "984dcf40ee86fb38",
   "accents": [],
+  "place": "",
   "tags": [
     "動物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "連宇謙"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

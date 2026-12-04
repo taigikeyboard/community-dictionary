@@ -3,20 +3,20 @@
   "tl": "hóng-á-kiánn",
   "headword": "a87035c6a3193138",
   "accents": [],
+  "place": "",
   "tags": [
     "人物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Tony  Tsai"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

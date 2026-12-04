@@ -3,21 +3,21 @@
   "tl": "sìng-tàn-tsueh",
   "headword": "8f2e2979972001a6",
   "accents": [],
+  "place": "",
   "tags": [
     "時間",
     "宗教"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Justin Richard Leung"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

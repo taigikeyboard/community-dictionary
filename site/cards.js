@@ -165,7 +165,7 @@ function creditLinks(attestations, names) {
 }
 
 // One reading of a headword card: a row merges its attestations (accents, meaning, examples, note,
-// who is credited; a word brought over from iTaigi credits its iTaigi contributors and links
+// who is credited; a word brought over from iTaigi credits its iTaigi names and links
 // iTaigi). An official reading (roadmap § Official base words) puts its dictionary's accents ahead
 // of the community's and names its sources (教典 linked to the word's page) with iTaigi in the
 // byline by their short names; every source's licence the homepage footer links once (index.html). `title`, on the first

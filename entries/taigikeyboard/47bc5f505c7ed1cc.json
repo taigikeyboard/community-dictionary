@@ -3,21 +3,21 @@
   "tl": "hî-lân-tshè",
   "headword": "47bc5f505c7ed1cc",
   "accents": [],
+  "place": "",
   "tags": [
     "病疼",
     "動物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "HsienNin Wu"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

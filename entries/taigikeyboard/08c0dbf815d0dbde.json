@@ -3,20 +3,20 @@
   "tl": "Tāi-pán-sio",
   "headword": "08c0dbf815d0dbde",
   "accents": [],
+  "place": "",
   "tags": [
     "食食"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "許祐綸"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

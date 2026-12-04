@@ -3,21 +3,21 @@
   "tl": "bán-tshài",
   "headword": "fc354d0bdb462c89",
   "accents": [],
+  "place": "",
   "tags": [
     "動作",
     "植物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "何至育"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

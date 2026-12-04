@@ -3,18 +3,18 @@
   "tl": "put-tit-put",
   "headword": "45ba5226bf991a8c",
   "accents": [],
-  "tags": [],
   "place": "",
+  "tags": [],
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

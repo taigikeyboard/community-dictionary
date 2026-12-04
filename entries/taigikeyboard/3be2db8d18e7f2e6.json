@@ -3,21 +3,21 @@
   "tl": "huì khì huì tak",
   "headword": "78eb2289017c3ec9",
   "accents": [],
+  "place": "",
   "tags": [
     "程度"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen",
     "戴宸洋"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

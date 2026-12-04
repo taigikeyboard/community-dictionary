@@ -3,20 +3,20 @@
   "tl": "tsi̍t-siú-kua",
   "headword": "33fa75124c1232a6",
   "accents": [],
+  "place": "",
   "tags": [
     "𨑨迌"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

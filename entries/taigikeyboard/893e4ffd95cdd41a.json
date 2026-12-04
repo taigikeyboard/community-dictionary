@@ -3,21 +3,21 @@
   "tl": "kuan iú tsìng-tiâu,bîn iú su-iok",
   "headword": "893e4ffd95cdd41a",
   "accents": [],
+  "place": "",
   "tags": [
     "社會",
     "俗語"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

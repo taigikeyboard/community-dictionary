@@ -3,21 +3,21 @@
   "tl": "tshì-pho",
   "headword": "6a3d45e3760e54e2",
   "accents": [],
+  "place": "",
   "tags": [
     "植物",
     "食食"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "王智霖"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

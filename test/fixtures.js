@@ -12,18 +12,18 @@ export const accentEntry = () => ({
   tl: 'pueh',
   headword: KEY,
   accents: ['鹿港偏泉腔'],
-  tags: ['食食'],
   place: '',
+  tags: ['食食'],
   meaning: '',
   examples: [],
   note: '鹿港講 pueh。',
   provenance: '',
+  source: '',
   contributor: 'octocat',
   contributor_id: 583231,
-  display_name: '',
+  credits: [],
   submitted: '2026-11-20',
   editors: [],
-  itaigi_contributors: [],
 });
 
 // a throwaway directory, removed after the test

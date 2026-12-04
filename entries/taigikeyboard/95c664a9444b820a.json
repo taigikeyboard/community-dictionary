@@ -3,18 +3,18 @@
   "tl": "guá kap lí",
   "headword": "95c664a9444b820a",
   "accents": [],
-  "tags": [],
   "place": "",
+  "tags": [],
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Yu Yung Yeh"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

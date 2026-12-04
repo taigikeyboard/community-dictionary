@@ -3,21 +3,21 @@
   "tl": "Bí-kok-kuah-pau",
   "headword": "8d1730147d16aabf",
   "accents": [],
+  "place": "",
   "tags": [
     "食食"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Khóo Ka-ióng",
     "Morrison Iûnn"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

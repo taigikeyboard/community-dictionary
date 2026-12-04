@@ -3,20 +3,20 @@
   "tl": "hàn-tsháu tsán",
   "headword": "185e288bf8057e27",
   "accents": [],
+  "place": "",
   "tags": [
     "身軀"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Lîm Tshong-bîng"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

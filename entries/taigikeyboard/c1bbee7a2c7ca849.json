@@ -3,21 +3,21 @@
   "tl": "ti̍t-tsiap-tshī",
   "headword": "c1bbee7a2c7ca849",
   "accents": [],
+  "place": "",
   "tags": [
     "動作"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "匿名",
     "Pochung Pektiong Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

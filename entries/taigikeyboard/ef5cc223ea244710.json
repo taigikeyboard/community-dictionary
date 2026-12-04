@@ -3,22 +3,22 @@
   "tl": "tshiah-kha-sian-á",
   "headword": "3a2d7e48c75256ee",
   "accents": [],
+  "place": "",
   "tags": [
     "醫療",
     "服務"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen",
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

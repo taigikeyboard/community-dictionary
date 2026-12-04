@@ -3,21 +3,21 @@
   "tl": "kiann-kiann",
   "headword": "f0ac9f8e3ad91269",
   "accents": [],
+  "place": "",
   "tags": [
     "性地",
     "心情"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Su-yu Lian"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

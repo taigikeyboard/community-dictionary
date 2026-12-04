@@ -3,21 +3,21 @@
   "tl": "hun-bián-ká",
   "headword": "da2c558539c033ff",
   "accents": [],
+  "place": "",
   "tags": [
     "時間",
     "病疼"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

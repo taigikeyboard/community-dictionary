@@ -3,22 +3,22 @@
   "tl": "liap-iánn-ki",
   "headword": "fbab833ba67a0fdb",
   "accents": [],
+  "place": "",
   "tags": [
     "用具",
     "娛樂",
     "藝術"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Ng Liok-san"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

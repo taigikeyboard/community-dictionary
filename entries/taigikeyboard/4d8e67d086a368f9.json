@@ -3,21 +3,21 @@
   "tl": "put-tap-put-tshit",
   "headword": "ce29b8273bb20277",
   "accents": [],
+  "place": "",
   "tags": [
     "道德"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "張秀蘭",
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

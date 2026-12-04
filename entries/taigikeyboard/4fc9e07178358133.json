@@ -3,16 +3,18 @@
   "tl": "liō",
   "headword": "6632c77d1c19c1d0",
   "accents": [],
-  "tags": [],
   "place": "",
+  "tags": [],
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "khpoo",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "實齋",
+  "credits": [
+    "實齋"
+  ],
   "submitted": "2026-12-03",
-  "editors": [],
-  "itaigi_contributors": []
+  "editors": []
 }

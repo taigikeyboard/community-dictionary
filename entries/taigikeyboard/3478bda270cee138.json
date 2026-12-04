@@ -3,21 +3,21 @@
   "tl": "tiān-náu-tuān-tsân",
   "headword": "b5857d1c36716c38",
   "accents": [],
+  "place": "",
   "tags": [
     "病疼",
     "科技"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

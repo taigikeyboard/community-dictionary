@@ -3,20 +3,20 @@
   "tl": "tshuì-tshiu",
   "headword": "0666f2bdf2f63175",
   "accents": [],
+  "place": "",
   "tags": [
     "人體"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Justin Richard Leung"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -104,19 +104,20 @@ test('tags keep their character rule', () => {
   assert.deepEqual(errorsFor({ tags: ['\u2F0B'] }), ['tags: "\u2F0B" only Han characters, kana, Tâi-lô letters and hyphens are allowed']);
 });
 
-test('itaigi_contributors: distinct one-line names', () => {
-  assert.deepEqual(errorsFor({ itaigi_contributors: ['Liz Lin', '匿名'] }), []);
-  assert.deepEqual(errorsFor({ itaigi_contributors: 'Liz Lin' }), ['itaigi_contributors: must be an array of strings']);
-  assert.deepEqual(errorsFor({ itaigi_contributors: ['a', 'a'] }), ['itaigi_contributors: duplicate value']);
-  assert.deepEqual(errorsFor({ itaigi_contributors: [''] }), ['itaigi_contributors[0]: required']);
-  assert.deepEqual(errorsFor({ itaigi_contributors: ['a\nb'] }), ['itaigi_contributors[0]: must be one line']);
+test('credits: distinct one-line names, at most 50 characters; an iTaigi word needs one', () => {
+  assert.deepEqual(errorsFor({ credits: ['Liz Lin', '匿名'] }), []);
+  assert.deepEqual(errorsFor({ credits: 'Liz Lin' }), ['credits: must be an array of strings']);
+  assert.deepEqual(errorsFor({ credits: ['a', 'a'] }), ['credits: duplicate value']);
+  assert.deepEqual(errorsFor({ credits: [''] }), ['credits[0]: required']);
+  assert.deepEqual(errorsFor({ credits: ['a\nb'] }), ['credits[0]: must be one line']);
+  assert.deepEqual(errorsFor({ credits: ['名'.repeat(51)] }), ['credits[0]: longer than 50 characters']);
+  assert.deepEqual(errorsFor({ source: 'itaigi', credits: ['匿名'] }), []);
+  assert.deepEqual(errorsFor({ source: 'itaigi' }), ['credits: an iTaigi word credits at least one name']);
 });
 
-test('display_name: optional one-line text, at most 50 characters', () => {
-  assert.deepEqual(errorsFor({ display_name: '阿明 (台語社)' }), []);
-  assert.deepEqual(errorsFor({ display_name: 'a\nb' }), ['display_name: must be one line']);
-  assert.deepEqual(errorsFor({ display_name: '名'.repeat(51) }), ['display_name: longer than 50 characters']);
-  assert.deepEqual(prepareEntry(withFields({ display_name: ' 阿明 ' })).entry.display_name, '阿明');
+test('source: a word given on the site or one of the closed imports', () => {
+  for (const ok of ['', 'khpoo', 'luke871016']) assert.deepEqual(errorsFor({ source: ok }), []);
+  assert.deepEqual(errorsFor({ source: 'itaigi.tw' }), ['source: unknown choice "itaigi.tw"']);
 });
 
 test('headword: 16 lowercase hex characters, unrelated to the pair', () => {
@@ -134,10 +135,10 @@ test('provenance: not said, heard or coined', () => {
   assert.deepEqual(errorsFor({ provenance: 'dreamt' }), ['provenance: unknown choice "dreamt"']);
 });
 
-test('credit names the iTaigi contributors, else the display name, else the GitHub login', () => {
+test('credit names the credited names, else the GitHub login', () => {
   assert.deepEqual(credit(accentEntry()), ['octocat']);
-  assert.deepEqual(credit({ ...accentEntry(), display_name: '阿明' }), ['阿明']);
-  assert.deepEqual(credit({ ...accentEntry(), contributor: 'taigikeyboard', itaigi_contributors: ['Liz Lin'] }), ['Liz Lin']);
+  assert.deepEqual(credit({ ...accentEntry(), credits: ['阿明'] }), ['阿明']);
+  assert.deepEqual(credit({ ...accentEntry(), contributor: 'taigikeyboard', source: 'itaigi', credits: ['Liz Lin', '匿名'] }), ['Liz Lin', '匿名']);
 });
 
 test('limits count code points, not UTF-16 units', () => {

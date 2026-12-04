@@ -3,20 +3,20 @@
   "tl": "sann-tn̄g tsîng,nn̄g tǹg āu",
   "headword": "5d7e5e6e425b814a",
   "accents": [],
+  "place": "",
   "tags": [
     "食食"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

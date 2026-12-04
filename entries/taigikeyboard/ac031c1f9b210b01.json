@@ -3,20 +3,20 @@
   "tl": "hîng-tōng-kho-ki",
   "headword": "ac031c1f9b210b01",
   "accents": [],
+  "place": "",
   "tags": [
     "科技"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "金融尬台語"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

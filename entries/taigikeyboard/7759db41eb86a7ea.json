@@ -3,20 +3,20 @@
   "tl": "khang-thâu",
   "headword": "412ab96d4e5911e7",
   "accents": [],
+  "place": "",
   "tags": [
     "狀態"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "金融尬台語"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

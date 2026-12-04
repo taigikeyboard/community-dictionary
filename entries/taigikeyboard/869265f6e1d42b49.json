@@ -3,21 +3,21 @@
   "tl": "im tuā-tsuí",
   "headword": "690c343104c03e6f",
   "accents": [],
+  "place": "",
   "tags": [
     "現象",
     "災害"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

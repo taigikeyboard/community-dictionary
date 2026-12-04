@@ -3,20 +3,20 @@
   "tl": "Âng-tāu-á-pháng",
   "headword": "6ba7b5fd5f6c9e20",
   "accents": [],
+  "place": "",
   "tags": [
     "𨑨迌"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "TWkid Lai"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

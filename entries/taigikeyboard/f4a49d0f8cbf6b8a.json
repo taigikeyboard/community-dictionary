@@ -3,21 +3,21 @@
   "tl": "iau-gō",
   "headword": "f4a49d0f8cbf6b8a",
   "accents": [],
+  "place": "",
   "tags": [
     "身軀",
     "心情"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Jin-Ming Liu"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

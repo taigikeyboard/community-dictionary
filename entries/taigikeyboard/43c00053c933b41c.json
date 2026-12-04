@@ -3,21 +3,21 @@
   "tl": "Sìng-bó-īnn",
   "headword": "43c00053c933b41c",
   "accents": [],
+  "place": "",
   "tags": [
     "宗教",
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Ghung Ahiok"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

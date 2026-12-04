@@ -3,21 +3,21 @@
   "tl": "koh-hīnn-khang",
   "headword": "baeaf588d0ee891b",
   "accents": [],
+  "place": "",
   "tags": [
     "身軀"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "蔡孟蒼",
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

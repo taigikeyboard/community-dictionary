@@ -3,21 +3,21 @@
   "tl": "kàu Lâm-káng ê tián-lám-kuán ê kuann-hong bāng-tsām",
   "headword": "3f1d6912e5040b9e",
   "accents": [],
+  "place": "",
   "tags": [
     "科技",
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Lin Hsuan-tung"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

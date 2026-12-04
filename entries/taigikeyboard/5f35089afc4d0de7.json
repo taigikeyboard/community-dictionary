@@ -3,20 +3,20 @@
   "tl": "tán bô lâng",
   "headword": "5f35089afc4d0de7",
   "accents": [],
+  "place": "",
   "tags": [
     "動作"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chen Ying Bei"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

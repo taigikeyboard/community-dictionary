@@ -3,21 +3,21 @@
   "tl": "lâm-iûnn tsit-á",
   "headword": "912d57ece26d2d2b",
   "accents": [],
+  "place": "",
   "tags": [
     "動物",
     "食食"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Hsing-Liang Ku"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

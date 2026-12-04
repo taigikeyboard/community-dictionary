@@ -3,20 +3,20 @@
   "tl": "àm-tsoh-kî",
   "headword": "36c1f7ca73bc2343",
   "accents": [],
+  "place": "",
   "tags": [
     "醫療"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Hsin-Chia Lin"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

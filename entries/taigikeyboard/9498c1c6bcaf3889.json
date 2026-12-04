@@ -3,22 +3,22 @@
   "tl": "kha-siàu",
   "headword": "e2eda1a52eb2189c",
   "accents": [],
+  "place": "",
   "tags": [
     "人物",
     "外來語"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "匿名",
     "Âng Sîn-Hō"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

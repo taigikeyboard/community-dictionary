@@ -3,20 +3,20 @@
   "tl": "tsia̍h-lâng tsi̍t-kin iā-tio̍h hîng-lâng sì-niú",
   "headword": "88f1702374a62f4a",
   "accents": [],
+  "place": "",
   "tags": [
     "俗語"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

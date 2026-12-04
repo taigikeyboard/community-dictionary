@@ -3,20 +3,20 @@
   "tl": "Tsiam-tshuì-tsiáu",
   "headword": "65a1e500b3c9f164",
   "accents": [],
+  "place": "",
   "tags": [
     "動物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "師大台文"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

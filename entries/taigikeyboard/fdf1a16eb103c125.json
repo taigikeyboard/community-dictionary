@@ -3,21 +3,21 @@
   "tl": "khóng-bîng-ting",
   "headword": "1db314123b953769",
   "accents": [],
+  "place": "",
   "tags": [
     "宗教",
     "家私"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "David Kang"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

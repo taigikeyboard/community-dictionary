@@ -3,21 +3,21 @@
   "tl": "ko-tē hông-gī ki-tē",
   "headword": "24fc8cef3d55b7d9",
   "accents": [],
+  "place": "",
   "tags": [
     "科技",
     "𨑨迌"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "吳昇叡"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

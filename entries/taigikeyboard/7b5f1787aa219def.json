@@ -3,20 +3,20 @@
   "tl": "iau-kuí",
   "headword": "dc0ea027164b4666",
   "accents": [],
+  "place": "",
   "tags": [
     "飲食"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Khóo Ka-ióng"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

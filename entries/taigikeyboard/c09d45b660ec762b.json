@@ -3,21 +3,21 @@
   "tl": "iánn-phìnn",
   "headword": "b82b1f2f74c026d8",
   "accents": [],
+  "place": "",
   "tags": [
     "戲劇",
     "娛樂"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

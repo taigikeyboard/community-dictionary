@@ -3,20 +3,20 @@
   "tl": "tuā-tsuí-tshâ",
   "headword": "4abfc8b7f88884db",
   "accents": [],
+  "place": "",
   "tags": [
     "自然"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Cheng-Hsiu Wu"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

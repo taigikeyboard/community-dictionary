@@ -3,21 +3,21 @@
   "tl": "pháng-hué-lê",
   "headword": "7e4e23f29364cd62",
   "accents": [],
+  "place": "",
   "tags": [
     "家私",
     "交通"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Hsin-Chia Lin"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

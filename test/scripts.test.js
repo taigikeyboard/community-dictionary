@@ -19,7 +19,7 @@ import { audioKey, mergeManifest, parseManifest, serializeManifest, withSynthesi
 import { pendingSounds } from '../scripts/audio-tts.js';
 import { align, findingLine, judgedKeys, kautianEvidence, parseAuditFixes, parseKept, placeTone, planAuto, spellingFindings, syllablesOf, withRefused } from '../scripts/audit.js';
 import { planFolds } from '../scripts/fold.js';
-import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST, IMPORT_ACCOUNT_ID, IMPORTED_LISTS } from '../scripts/home.js';
+import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST } from '../scripts/home.js';
 import { HOME_RECENT } from '../site/logic.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
 import { accentEntry, KEY } from './fixtures.js';
@@ -179,30 +179,34 @@ test('validatePullRequest (submission): a new entry names its author as contribu
   assert.deepEqual(validatePullRequest(root, base, head, 'submission').errors, [`${head}: entries/octocat/e5a555f359c2404d.json names contributor octocat, not commit author mallory`]);
 });
 
-test('validatePullRequest (submission): iTaigi names stay with the entry', async (t) => {
+test('validatePullRequest (submission): source never changes, credited names stay with the entry', async (t) => {
   const { root, write, commit, git, base } = makeRepo(t);
   git(['checkout', '-q', '-b', 'submit/999/x']);
   const path = `entries/octocat/${KEY}.json`;
-  write(path, serializeEntry({ ...accentEntry(), itaigi_contributors: ['Liz Lin'], editors: [{ login: 'mallory', id: 999 }] }));
+  write(path, serializeEntry({ ...accentEntry(), source: 'itaigi', credits: ['Liz Lin'], editors: [{ login: 'mallory', id: 999 }] }));
   const rename = commit(MALLORY, 'add a name');
   git(['reset', '-q', '--hard', base]);
   write('entries/mallory/e5a555f359c2404d.json', serializeEntry({
-    ...accentEntry(), hanji: '做khang-khuè', tl: 'tsò-khang-khuè', contributor: 'mallory', contributor_id: 999, itaigi_contributors: ['Liz Lin'],
+    ...accentEntry(), hanji: '做khang-khuè', tl: 'tsò-khang-khuè', contributor: 'mallory', contributor_id: 999, source: 'itaigi', credits: ['Liz Lin'],
   }));
   const added = commit(MALLORY, 'new with names');
+  git(['reset', '-q', '--hard', base]);
+  write(path, serializeEntry({ ...accentEntry(), source: 'khpoo' }));
+  const relabel = commit(OCTOCAT, 'call my own word imported');
   const errorsOf = (head) => validatePullRequest(root, base, head, 'submission').errors;
   assert.deepEqual(errorsOf(rename), [ownerOnly(rename, path, 583231)]);
-  assert.deepEqual(errorsOf(added), [`${added}: entries/mallory/e5a555f359c2404d.json is a new entry, so it has no iTaigi contributors`]);
+  assert.deepEqual(errorsOf(added), [`${added}: entries/mallory/e5a555f359c2404d.json is a new entry, so it has no source or credited names`]);
+  assert.deepEqual(errorsOf(relabel), [ownerOnly(relabel, path, 583231)]);
 });
 
-test('validatePullRequest (submission): only the contributor changes the display name', async (t) => {
+test('validatePullRequest (submission): only the contributor changes the credited names', async (t) => {
   const { root, write, commit, git, base } = makeRepo(t);
   git(['checkout', '-q', '-b', 'submit/999/x']);
   const path = `entries/octocat/${KEY}.json`;
-  write(path, serializeEntry({ ...accentEntry(), display_name: '冒名', editors: [{ login: 'mallory', id: 999 }] }));
+  write(path, serializeEntry({ ...accentEntry(), credits: ['冒名'], editors: [{ login: 'mallory', id: 999 }] }));
   const foreign = commit(MALLORY, 'rename someone else');
   git(['reset', '-q', '--hard', base]);
-  write(path, serializeEntry({ ...accentEntry(), display_name: '阿明' }));
+  write(path, serializeEntry({ ...accentEntry(), credits: ['阿明'] }));
   const own = commit(OCTOCAT, 'rename myself');
   const errorsOf = (head) => validatePullRequest(root, base, head, 'submission').errors;
   assert.deepEqual(errorsOf(foreign), [ownerOnly(foreign, path, 583231)]);
@@ -435,7 +439,7 @@ test('CSV neutralizes formula-like cells', () => {
 });
 
 test('groupEntries: community words first, then case- and tone-free Tâi-lô, punctuation last', async () => {
-  const itaigi = (hanji, tl) => ({ ...accentEntry(), hanji, tl, contributor: 'taigikeyboard', contributor_id: 241070258, itaigi_contributors: ['阿明'] });
+  const itaigi = (hanji, tl) => ({ ...accentEntry(), hanji, tl, contributor: 'taigikeyboard', contributor_id: 241070258, source: 'itaigi', credits: ['阿明'] });
   const entries = [itaigi('食', 'tsia̍h'), itaigi('遮', 'Tsia'), itaigi('87分', '--hannh'), itaigi('阿', 'a'), { ...accentEntry(), hanji: '鹹', tl: 'kiâm' }];
   const checked = await Promise.all(entries.map(async (entry) => ({ entry, key: await entryKey(entry.hanji, entry.tl) })));
   // trace: kiâm is the only community word; then folded a, tsia (Tsia), tsiah (tsia̍h); "--hannh" folds to "-hannh", no letter first
@@ -456,42 +460,42 @@ test('romanize: POJ only where it differs from tl, TPS per "/" variant', () => {
   assert.deepEqual(romanize('雞公仔'), { poj: '', tps: '' });
 });
 
-// The shared account holds iTaigi's words and words signed by a display name (實齋's 腔口差 list).
-test('entries/taigikeyboard: every entry credits its iTaigi contributors or a display name', async () => {
+// The project account holds iTaigi's words and 實齋's 腔口差 list, each crediting its names.
+test('entries/taigikeyboard: every entry comes from iTaigi or 實齋 ê list and credits names', async () => {
   const dir = new URL('../entries/taigikeyboard/', import.meta.url);
   const files = await readdir(dir);
   assert.ok(files.length > 17000, `${files.length} files`);
   for (const file of files) {
     const entry = JSON.parse(await readFile(new URL(file, dir), 'utf8'));
-    assert.ok(entry.contributor_id === 241070258 && (entry.itaigi_contributors.length > 0) !== (entry.display_name !== ''), file);
+    assert.ok(entry.contributor_id === 241070258 && ['itaigi', 'khpoo'].includes(entry.source) && entry.credits.length > 0, file);
   }
 });
 
 // A search.json row: community (GitHub login) or iTaigi (names), with its tags.
-const communityRow = (hanji, tl, attestations) => ({ hanji, tl, attestations: attestations.map((a) => ({ itaigi_contributors: [], editors: [], ...a })) });
+const communityRow = (hanji, tl, attestations) => ({ hanji, tl, attestations: attestations.map((a) => ({ source: '', credits: [], editors: [], ...a })) });
 const itaigiRow = (hanji, tl, tags, names) => ({
-  hanji, tl, attestations: [{ tags, contributor: 'taigikeyboard', contributor_id: 241070258, editors: [], itaigi_contributors: names }],
+  hanji, tl, attestations: [{ tags, contributor: 'taigikeyboard', contributor_id: 241070258, editors: [], source: 'itaigi', credits: names }],
 });
 
 // a community attestation for the homepage tests: octocat's, tagged 食食, on `submitted`
-const attest = (submitted, extra = {}) => ({ tags: ['食食'], meaning: '', contributor: 'octocat', contributor_id: 583231, display_name: '', submitted, ...extra });
+const attest = (submitted, extra = {}) => ({ tags: ['食食'], meaning: '', contributor: 'octocat', contributor_id: 583231, submitted, ...extra });
 
 test('home buildHome: newest community words first, one row per headword', () => {
   const rows = [
     { key: 'k1', ...itaigiRow('米粉', 'bí-hún', ['食食'], ['阿明']) },
     { key: 'k4', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-20', { meaning: '鹹 ê 粿' })]) },
-    { key: 'k5', ...communityRow('', 'kué-á', [attest('2026-11-28', { contributor: 'hubot', contributor_id: 480938, display_name: '阿雲' })]) },
-    // an imported list under the project's account stays out, display name or not
-    { key: 'k6', ...communityRow('書', 'sir', [attest('2026-12-03', { contributor: 'taigikeyboard', contributor_id: IMPORT_ACCOUNT_ID, display_name: '實齋' })]) },
-    // a list imported under a contributor's own account stays out on its import day only
-    { key: 'k7', ...communityRow('行政區', 'hîng-tsìng-khu', [attest(IMPORTED_LISTS[0].submitted, { contributor_id: IMPORTED_LISTS[0].contributor_id })]) },
-    { key: 'k8', ...communityRow('鵝卵石', 'gô-nn̄g-tsio̍h', [attest('2026-11-27', { contributor_id: IMPORTED_LISTS[0].contributor_id })]) },
-    { key: 'k9', ...communityRow('粿', 'kué', [attest(IMPORTED_LISTS[0].submitted)]) },
+    { key: 'k5', ...communityRow('', 'kué-á', [attest('2026-11-28', { contributor: 'hubot', contributor_id: 480938, credits: ['阿雲'] })]) },
+    // an imported list stays out, under the project's account or a contributor's own
+    { key: 'k6', ...communityRow('書', 'sir', [attest('2026-12-03', { contributor: 'taigikeyboard', contributor_id: 241070258, source: 'khpoo', credits: ['實齋'] })]) },
+    { key: 'k7', ...communityRow('行政區', 'hîng-tsìng-khu', [attest('2026-12-03', { contributor_id: 8628439, source: 'luke871016' })]) },
+    // the same contributor's own words, and another's on the import day, still count
+    { key: 'k8', ...communityRow('鵝卵石', 'gô-nn̄g-tsio̍h', [attest('2026-11-27', { contributor_id: 8628439 })]) },
+    { key: 'k9', ...communityRow('粿', 'kué', [attest('2026-12-03')]) },
     // another reading of 鹹粿's headword, newer: one row for both, its reading first
     { key: 'k6', headword: 'k4', ...communityRow('鹹粿', 'kiâm-ké', [attest('2026-11-22')]) },
   ];
-  // trace: iTaigi, the project's account and k7 (import day) left out; k8 (same account, other day)
-  // and k9 (other account, import day) kept; newest first; a display name gets the grey picture (id null); k4 + k6 share
+  // trace: iTaigi, k6 and k7 (imported lists) left out; k8 (the list's account, own word) and k9
+  // (another account, import day) kept; newest first; a credited name gets the grey picture (id null); k4 + k6 share
   // headword k4 → one row, newest (k6, 11-22) first, meaning from k4
   assert.deepEqual(buildHome(rows).recent, [
     { hanji: '粿', tls: ['kué'], meaning: '', name: 'octocat', id: 583231, submitted: '2026-12-03' },
@@ -564,7 +568,7 @@ test('accent-review: the earliest reading leads, every file of a moving reading 
   // writeJoin: only the headword changes, in canonical form; a file already on the target is left alone
   const base = mkdtempSync(join(tmpdir(), 'accent-review-'));
   context.after(() => rmSync(base, { recursive: true, force: true }));
-  const entry = { hanji: '鹹粿', tl: 'kiâm-ké', headword: 'c1', accents: [], tags: [], place: '', meaning: '鹹', examples: [], note: '', provenance: '', contributor: 'octocat', contributor_id: 583231, display_name: '', submitted: '2026-11-25', editors: [] };
+  const entry = { hanji: '鹹粿', tl: 'kiâm-ké', headword: 'c1', accents: [], tags: [], place: '', meaning: '鹹', examples: [], note: '', provenance: '', contributor: 'octocat', contributor_id: 583231, submitted: '2026-11-25', editors: [] };
   mkdirSync(join(base, 'entries', 'octocat'), { recursive: true });
   writeFileSync(join(base, 'entries', 'octocat', 'c1.json'), serializeEntry(entry));
   assert.deepEqual(writeJoin({ target: 'c2', files: ['entries/octocat/c1.json'] }, base), ['entries/octocat/c1.json']);
@@ -603,7 +607,7 @@ test('import-batch parses quoted CSV cells, CRLF and a BOM', () => {
 });
 
 test('import-batch turns the template CSV into entries credited to the contributor', async () => {
-  const identity = { contributor: 'octocat', contributor_id: 583231, display_name: '', submitted: '2026-11-27', editors: [], itaigi_contributors: [] };
+  const identity = { contributor: 'octocat', contributor_id: 583231, submitted: '2026-11-27', editors: [], source: '', credits: [] };
   const text = await readFile(new URL('../site/batch-template.csv', import.meta.url), 'utf8');
   const { entries, errors } = await rowsToEntries(parseCsv(text), identity);
   assert.deepEqual(errors, []);
@@ -615,7 +619,7 @@ test('import-batch turns the template CSV into entries credited to the contribut
 });
 
 test('import-batch reports every bad row by line and splits lists on ;', async () => {
-  const identity = { contributor: 'octocat', contributor_id: 583231, display_name: '', submitted: '2026-11-27', editors: [], itaigi_contributors: [] };
+  const identity = { contributor: 'octocat', contributor_id: 583231, submitted: '2026-11-27', editors: [], source: '', credits: [] };
   const csv = 'tl,accents,tags\nsiann,臺南混合腔；高雄混合腔,a;b\n,,\nsiann,,\nkhi,火星腔,\n';
   const { entries, errors } = await rowsToEntries(parseCsv(csv), identity);
   assert.deepEqual(entries[0].entry.accents, ['臺南混合腔', '高雄混合腔']);
@@ -691,7 +695,7 @@ test('planFolds: a card whose readings fold into two cards keeps its equivalents
   const add = async (hanji, tl, headword) => {
     const entry = {
       hanji, tl, headword, accents: [], tags: [], place: '', meaning: '', examples: [], note: '', provenance: '',
-      contributor: 'taigikeyboard', contributor_id: 241070258, display_name: '', submitted: '2026-11-28', editors: [], itaigi_contributors: ['阿明'],
+      contributor: 'taigikeyboard', contributor_id: 241070258, submitted: '2026-11-28', editors: [], source: 'itaigi', credits: ['阿明'],
     };
     const key = await entryKey(hanji, tl);
     writeFileSync(join(base, `entries/taigikeyboard/${key}.json`), serializeEntry(entry));
@@ -714,7 +718,7 @@ test('typo-fix: pending groups, the fold plan, its refusals and a rerun', async 
   mkdirSync(join(base, 'entries', 'taigikeyboard'), { recursive: true });
   const itaigiFile = (hanji, tl, headword, tags, names, submitted, extra = {}) => ({
     hanji, tl, headword, accents: [], tags, place: '', meaning: '', examples: [], note: '', provenance: '',
-    contributor: 'taigikeyboard', contributor_id: 241070258, display_name: '', submitted, editors: [], itaigi_contributors: names, ...extra,
+    contributor: 'taigikeyboard', contributor_id: 241070258, submitted, editors: [], source: 'itaigi', credits: names, ...extra,
   });
   const files = new Map();
   const rows = [];
@@ -739,7 +743,7 @@ test('typo-fix: pending groups, the fold plan, its refusals and a rerun', async 
   await add(itaigiFile('甘', 'kâm', '1111111111111111', [], ['阿明'], '2026-11-28', { meaning: '甜' }));
   await official('來', 'lâi', '2222222222222222');
   await add(itaigiFile('粿', 'kè', '3333333333333333', [], ['阿明'], '2026-11-28'));
-  rows.push({ key: await entryKey('粿', 'ké'), hanji: '粿', tl: 'ké', headword: '4444444444444444', attestations: [{ ...accentEntry(), itaigi_contributors: [] }] });
+  rows.push({ key: await entryKey('粿', 'ké'), hanji: '粿', tl: 'ké', headword: '4444444444444444', attestations: [{ ...accentEntry(), source: '', credits: [] }] });
 
   const fixes = parseFixes('date\thanji\twrong\tright\tnote\n2026-12-02\t一百\ttsi̍t-pà\ttsi̍t-pah\t台日\n2026-12-02\t卉\tHùi\thūi\t\n2026-12-02\t卉\tHúi\thūi\t\n2026-12-02\t兜\ttāu\ttau\t\n');
   assert.throws(() => parseFixes('header\n2026-12-02\t一百\ttsi̍t-pà\n'), /:2: needs date, hanji, wrong and right/);
@@ -893,7 +897,7 @@ test('audit: spelling findings, ledgers and the auto plan', async (context) => {
   mkdirSync(join(base, 'entries', 'taigikeyboard'), { recursive: true });
   const itaigi = (hanji, tl, extra = {}) => ({
     hanji, tl, headword: 'aaaaaaaaaaaaaaaa', accents: [], tags: [], place: '', meaning: '', examples: [], note: '', provenance: '',
-    contributor: 'taigikeyboard', contributor_id: 241070258, display_name: '', submitted: '2026-11-28', editors: [], itaigi_contributors: ['阿明'], ...extra,
+    contributor: 'taigikeyboard', contributor_id: 241070258, submitted: '2026-11-28', editors: [], source: 'itaigi', credits: ['阿明'], ...extra,
   });
   const rows = [];
   const add = async (entry, onDisk = true) => {

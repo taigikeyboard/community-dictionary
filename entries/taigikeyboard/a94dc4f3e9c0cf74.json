@@ -3,18 +3,18 @@
   "tl": "án-ne",
   "headword": "a69dc4f9e65264f8",
   "accents": [],
-  "tags": [],
   "place": "",
+  "tags": [],
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Tan-nî Danny Chiou"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

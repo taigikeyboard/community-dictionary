@@ -3,21 +3,21 @@
   "tl": "to-tshuì",
   "headword": "5d3bf0e2f9933b09",
   "accents": [],
+  "place": "",
   "tags": [
     "病症",
     "用具"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

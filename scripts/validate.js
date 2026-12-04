@@ -71,11 +71,12 @@ const linesAt = (root, rev, path) => (fileAt(root, rev, path) ?? '').split('\n')
 
 // One submission commit by `author` ({ id, login }), against D11 (anyone may edit any entry,
 // maintainer 2026-11-28). Every file the commit leaves behind is either new — then it is the
-// author's own, under their directory, with no editors — or the next version of an entry: the same
-// file modified, or a file it deletes in the same commit (a changed pair). A next version keeps the
-// entry's contributor id, date, directory login, display name and provenance (the owner may refile
-// it under their current login and change their display name and provenance), and its editors are the old list plus the
-// author unless the author is the contributor or already listed. A file the commit only deletes must be the author's own.
+// author's own, under their directory, with no source, credited names or editors — or the next
+// version of an entry: the same file modified, or a file it deletes in the same commit (a changed
+// pair). A next version keeps the entry's source, contributor id, date, directory login, credited
+// names and provenance (the owner may refile it under their current login and change their credited
+// names and provenance), and its editors are the old list plus the author unless the author is the
+// contributor or already listed. A file the commit only deletes must be the author's own.
 function commitOwnershipErrors(root, sha, author, changes) {
   const errors = [];
   const at = (rev, path) => entryAt(root, rev, path);
@@ -92,7 +93,7 @@ function commitOwnershipErrors(root, sha, author, changes) {
       continue;
     }
     if (status === 'A') {
-      const moved = deleted.findIndex((d) => readable(d.entry) && d.entry.contributor_id === entry?.contributor_id);
+      const moved = deleted.findIndex((d) => readable(d.entry) && d.entry.contributor_id === entry?.contributor_id && d.entry.source === entry?.source);
       if (moved !== -1) old = deleted.splice(moved, 1)[0].entry;
       if (parseEntryPath(path)?.login !== entry?.contributor) {
         errors.push(`${sha}: ${path} is not under the contributor's own directory ${ENTRIES_PREFIX}${entry?.contributor}/`);
@@ -102,17 +103,16 @@ function commitOwnershipErrors(root, sha, author, changes) {
       if (owner(entry) !== author.id) errors.push(`${sha}: ${path} belongs to contributor ${owner(entry)}, not commit author ${author.id}`);
       else if (entry.contributor !== author.login) errors.push(`${sha}: ${path} names contributor ${entry.contributor}, not commit author ${author.login}`);
       else if (entry.editors?.length !== 0) errors.push(`${sha}: ${path} is a new entry, so it lists no editors`);
-      else if (entry.itaigi_contributors?.length !== 0) errors.push(`${sha}: ${path} is a new entry, so it has no iTaigi contributors`);
+      else if (entry.source !== '' || entry.credits?.length !== 0) errors.push(`${sha}: ${path} is a new entry, so it has no source or credited names`);
       continue;
     }
     // the owner moving their entry files it under their current login
     const refiled = status === 'A' && old.contributor_id === author.id;
     const contributor = refiled ? author.login : old.contributor;
-    // the names a card credits: iTaigi's stay; the display name and the provenance (a first-person
-    // claim) change only by their contributor
-    const sameCredit = JSON.stringify(entry?.itaigi_contributors) === JSON.stringify(old.itaigi_contributors)
-      && (old.contributor_id === author.id || (entry?.display_name === old.display_name && entry?.provenance === old.provenance));
-    if (!entry || entry.contributor_id !== old.contributor_id || entry.submitted !== old.submitted || entry.contributor !== contributor || !sameCredit) {
+    // the credited names and the provenance (a first-person claim) change only by their contributor
+    const sameCredit = old.contributor_id === author.id
+      || (JSON.stringify(entry?.credits) === JSON.stringify(old.credits) && entry?.provenance === old.provenance);
+    if (!entry || entry.source !== old.source || entry.contributor_id !== old.contributor_id || entry.submitted !== old.submitted || entry.contributor !== contributor || !sameCredit) {
       errors.push(`${sha}: ${path} changes who contributed contributor ${owner(old)}'s entry, when, or what only they may say`);
       continue;
     }

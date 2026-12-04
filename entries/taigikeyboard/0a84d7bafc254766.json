@@ -3,21 +3,21 @@
   "tl": "làng-káng",
   "headword": "fa5cfd8e75f3d69e",
   "accents": [],
+  "place": "",
   "tags": [
     "動作"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Ng Liok-san",
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

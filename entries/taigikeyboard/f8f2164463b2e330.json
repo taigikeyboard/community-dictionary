@@ -3,20 +3,20 @@
   "tl": "ta̍k-pái",
   "headword": "96543b5cf80dd273",
   "accents": [],
+  "place": "",
   "tags": [
     "時間"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Hsin-Chia Lin"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

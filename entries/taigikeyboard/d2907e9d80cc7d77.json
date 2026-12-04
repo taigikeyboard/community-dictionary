@@ -3,21 +3,21 @@
   "tl": "sim-kuann lia̍h-thán-huâinn",
   "headword": "d2907e9d80cc7d77",
   "accents": [],
+  "place": "",
   "tags": [
     "俗語",
     "心情"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Tensai Tung"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

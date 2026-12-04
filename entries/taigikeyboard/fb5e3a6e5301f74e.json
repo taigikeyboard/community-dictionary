@@ -3,21 +3,21 @@
   "tl": "hàn-io̍h-pâng",
   "headword": "fb5e3a6e5301f74e",
   "accents": [],
+  "place": "",
   "tags": [
     "病疼",
     "生理"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

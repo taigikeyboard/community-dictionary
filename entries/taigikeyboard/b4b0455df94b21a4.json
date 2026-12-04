@@ -3,21 +3,21 @@
   "tl": "phah-piànn tsò-kang",
   "headword": "b4b0455df94b21a4",
   "accents": [],
+  "place": "",
   "tags": [
     "動作",
     "性地"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

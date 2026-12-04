@@ -3,20 +3,20 @@
   "tl": "Tâi-uân-gí",
   "headword": "bdf0fb0e16a76ffc",
   "accents": [],
+  "place": "",
   "tags": [
     "讀冊"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Dan Iel"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,21 +3,21 @@
   "tl": "pau--ê",
   "headword": "bd0f54805930d2b6",
   "accents": [],
+  "place": "",
   "tags": [
     "食食",
     "生理"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "蘇士傑"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

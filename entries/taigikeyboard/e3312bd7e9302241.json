@@ -3,20 +3,20 @@
   "tl": "tāi-thè-kim",
   "headword": "e3312bd7e9302241",
   "accents": [],
+  "place": "",
   "tags": [
     "生理"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Wei-jen Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,20 +3,20 @@
   "tl": "hun-kî",
   "headword": "2c6d6c7ab5bf2162",
   "accents": [],
+  "place": "",
   "tags": [
     "程度"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Âng Hiok-siông"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

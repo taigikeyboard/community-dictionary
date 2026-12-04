@@ -3,20 +3,20 @@
   "tl": "khai-káng-sik",
   "headword": "9b770b1f36684117",
   "accents": [],
+  "place": "",
   "tags": [
     "科技"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "劉子瑜"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,21 +3,21 @@
   "tl": "huî-á",
   "headword": "09f538a89a0b20e3",
   "accents": [],
+  "place": "",
   "tags": [
     "用具",
     "藝術"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Usiong Koo"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

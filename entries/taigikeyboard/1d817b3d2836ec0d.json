@@ -3,20 +3,20 @@
   "tl": "kóng sè-siann uē",
   "headword": "1d817b3d2836ec0d",
   "accents": [],
+  "place": "",
   "tags": [
     "動作"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Liz Lin"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,20 +3,20 @@
   "tl": "hái-siàu",
   "headword": "b2d47a769dd5d156",
   "accents": [],
+  "place": "",
   "tags": [
     "自然"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "王振義"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

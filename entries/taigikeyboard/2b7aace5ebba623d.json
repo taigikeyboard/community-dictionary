@@ -3,20 +3,20 @@
   "tl": "sé-pán",
   "headword": "2b7aace5ebba623d",
   "accents": [],
+  "place": "",
   "tags": [
     "科技"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Tiunn Lip Lîn"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

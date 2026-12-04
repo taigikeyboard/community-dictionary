@@ -3,21 +3,21 @@
   "tl": "khuànn-hong-suí",
   "headword": "7e01fb28be75fe32",
   "accents": [],
+  "place": "",
   "tags": [
     "頭路",
     "宗教"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

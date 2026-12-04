@@ -3,20 +3,20 @@
   "tl": "khau-á",
   "headword": "9f9bb92a8c9039a2",
   "accents": [],
+  "place": "",
   "tags": [
     "用具"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Wang Ching-Huan"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

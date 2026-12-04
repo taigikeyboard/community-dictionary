@@ -3,21 +3,21 @@
   "tl": "Tiâu-sián ông-tiâu",
   "headword": "37668855b1c05c2f",
   "accents": [],
+  "place": "",
   "tags": [
     "社會",
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "戴宸洋"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

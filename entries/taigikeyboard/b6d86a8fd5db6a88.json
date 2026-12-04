@@ -3,21 +3,21 @@
   "tl": "kheh-tsàn",
   "headword": "d6510f38bd76a52b",
   "accents": [],
+  "place": "",
   "tags": [
     "建築",
     "旅行"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,20 +3,20 @@
   "tl": "a-se",
   "headword": "6d9341175c17c618",
   "accents": [],
+  "place": "",
   "tags": [
     "才調"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "戴宸洋"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

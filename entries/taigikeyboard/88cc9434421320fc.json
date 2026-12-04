@@ -3,20 +3,20 @@
   "tl": "Ku-suann-tó",
   "headword": "09561f6b6e37ff77",
   "accents": [],
+  "place": "",
   "tags": [
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "師大台文"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

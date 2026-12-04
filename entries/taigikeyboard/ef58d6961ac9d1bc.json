@@ -3,21 +3,21 @@
   "tl": "tòng-pha̍k-ko",
   "headword": "ef58d6961ac9d1bc",
   "accents": [],
+  "place": "",
   "tags": [
     "家私"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Liz Lin",
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,21 +3,21 @@
   "tl": "bāng-lōo-âng",
   "headword": "dfc01b535c7a6da9",
   "accents": [],
+  "place": "",
   "tags": [
     "人物",
     "科技"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Tiunn Ka Tsê"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

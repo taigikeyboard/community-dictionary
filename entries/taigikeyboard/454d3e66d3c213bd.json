@@ -3,21 +3,21 @@
   "tl": "Sih-nah-kiap",
   "headword": "454d3e66d3c213bd",
   "accents": [],
+  "place": "",
   "tags": [
     "𨑨迌",
     "人物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Hsin-Chia Lin"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

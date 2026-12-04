@@ -3,21 +3,21 @@
   "tl": "khí-suān",
   "headword": "2382d001518b6670",
   "accents": [],
+  "place": "",
   "tags": [
     "動作",
     "心情"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Herman  Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

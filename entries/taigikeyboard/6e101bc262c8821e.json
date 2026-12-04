@@ -3,20 +3,20 @@
   "tl": "pháinn-tshuán-khuì",
   "headword": "6e101bc262c8821e",
   "accents": [],
+  "place": "",
   "tags": [
     "病疼"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "柯仲恩"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

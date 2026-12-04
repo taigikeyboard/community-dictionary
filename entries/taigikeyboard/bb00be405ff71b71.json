@@ -3,21 +3,21 @@
   "tl": "phīnn-tsuí lâu",
   "headword": "bb00be405ff71b71",
   "accents": [],
+  "place": "",
   "tags": [
     "病疼",
     "身軀"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "薛丞宏"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

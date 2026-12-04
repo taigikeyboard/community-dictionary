@@ -3,21 +3,21 @@
   "tl": "tsi̍t-lâng tsò-tsha̍t,tsi̍t hiong siū-tsuē",
   "headword": "2d3ed04d3fe35b6b",
   "accents": [],
+  "place": "",
   "tags": [
     "俗語",
     "人物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

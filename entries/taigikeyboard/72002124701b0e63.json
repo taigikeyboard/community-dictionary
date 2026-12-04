@@ -3,21 +3,21 @@
   "tl": "kè-kau-tshài",
   "headword": "f07b84f3bbfab33c",
   "accents": [],
+  "place": "",
   "tags": [
     "植物",
     "食食"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Morrison Iûnn"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

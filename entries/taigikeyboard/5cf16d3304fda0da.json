@@ -3,16 +3,18 @@
   "tl": "ir",
   "headword": "ab7e527b94890616",
   "accents": [],
-  "tags": [],
   "place": "",
+  "tags": [],
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "khpoo",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "實齋",
+  "credits": [
+    "實齋"
+  ],
   "submitted": "2026-12-03",
-  "editors": [],
-  "itaigi_contributors": []
+  "editors": []
 }

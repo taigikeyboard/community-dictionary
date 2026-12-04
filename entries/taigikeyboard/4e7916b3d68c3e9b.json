@@ -3,21 +3,21 @@
   "tl": "tiān-tsû-tiûnn",
   "headword": "4e7916b3d68c3e9b",
   "accents": [],
+  "place": "",
   "tags": [
     "讀冊",
     "科技"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Sin-iu Ho"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

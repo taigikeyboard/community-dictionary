@@ -3,21 +3,21 @@
   "tl": "sí-gín-á-póo",
   "headword": "fd6b117ed0c99ddd",
   "accents": [],
+  "place": "",
   "tags": [
     "人物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Miao Chiang Yen",
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

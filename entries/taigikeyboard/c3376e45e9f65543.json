@@ -3,21 +3,21 @@
   "tl": "tshia-tsām",
   "headword": "5f8b4cdbf13aa007",
   "accents": [],
+  "place": "",
   "tags": [
     "運輸",
     "車站"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

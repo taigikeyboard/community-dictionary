@@ -3,20 +3,20 @@
   "tl": "Jī-lîm",
   "headword": "25bc19100ae7084e",
   "accents": [],
+  "place": "",
   "tags": [
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "陳季郎"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,21 +3,21 @@
   "tl": "sin-thé kiān-khong",
   "headword": "e7d6bbfa4e674b3c",
   "accents": [],
+  "place": "",
   "tags": [
     "身軀",
     "病疼"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "許祐綸"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

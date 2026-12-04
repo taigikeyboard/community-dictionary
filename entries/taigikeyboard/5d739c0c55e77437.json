@@ -3,21 +3,21 @@
   "tl": "Lâm-á-khenn",
   "headword": "16d5aefc038f4d0f",
   "accents": [],
+  "place": "",
   "tags": [
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "李昱瑾",
     "謝昱忻"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,22 +3,22 @@
   "tl": "kòng-khann-á",
   "headword": "1cd211a1d6b45c8c",
   "accents": [],
+  "place": "",
   "tags": [
     "人物",
     "身軀"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Payuholake Ukiam Len",
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,20 +3,20 @@
   "tl": "thóo-ní-kóo",
   "headword": "ef16e8d57600167d",
   "accents": [],
+  "place": "",
   "tags": [
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "謝昱忻"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

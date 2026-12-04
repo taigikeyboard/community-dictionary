@@ -3,20 +3,20 @@
   "tl": "hiàn-hueh",
   "headword": "9a512e8f7ea4b170",
   "accents": [],
+  "place": "",
   "tags": [
     "病疼"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "蔡文莉"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,21 +3,21 @@
   "tl": "tshe-kái",
   "headword": "e5f6f5fa688cbad0",
   "accents": [],
+  "place": "",
   "tags": [
     "社會",
     "病疼"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "邱峻翔"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

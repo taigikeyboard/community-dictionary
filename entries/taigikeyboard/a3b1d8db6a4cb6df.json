@@ -3,21 +3,21 @@
   "tl": "suí suí bô tsa̍p-tsn̂g bái bái bô ka-nn̄g",
   "headword": "a3b1d8db6a4cb6df",
   "accents": [],
+  "place": "",
   "tags": [
     "俗語",
     "形容"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

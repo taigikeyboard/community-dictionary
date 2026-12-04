@@ -3,21 +3,21 @@
   "tl": "kik bīn-tshiunn",
   "headword": "99ec346a58a3ab10",
   "accents": [],
+  "place": "",
   "tags": [
     "表情"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "薛丞宏",
     "Min-de Ang"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

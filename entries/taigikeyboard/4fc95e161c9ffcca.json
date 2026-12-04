@@ -3,20 +3,20 @@
   "tl": "Hue-pà-ông",
   "headword": "4fc95e161c9ffcca",
   "accents": [],
+  "place": "",
   "tags": [
     "植物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "師大台文"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

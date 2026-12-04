@@ -3,20 +3,20 @@
   "tl": "Sam-bîn-tsú-gī",
   "headword": "5f29d84b9e8ebe7e",
   "accents": [],
+  "place": "",
   "tags": [
     "社會"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "戴宸洋"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

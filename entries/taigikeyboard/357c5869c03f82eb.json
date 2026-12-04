@@ -3,20 +3,20 @@
   "tl": "sé-ik-ling",
   "headword": "357c5869c03f82eb",
   "accents": [],
+  "place": "",
   "tags": [
     "家私"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Min-de Ang"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

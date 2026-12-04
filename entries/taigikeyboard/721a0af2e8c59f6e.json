@@ -3,21 +3,21 @@
   "tl": "thian-tē hîng-tsai",
   "headword": "721a0af2e8c59f6e",
   "accents": [],
+  "place": "",
   "tags": [
     "自然",
     "宗教"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

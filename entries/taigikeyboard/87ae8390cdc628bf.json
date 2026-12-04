@@ -3,21 +3,21 @@
   "tl": "tiān-hé-hue",
   "headword": "1133b0df5a9bef01",
   "accents": [],
+  "place": "",
   "tags": [
     "科技",
     "自然"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

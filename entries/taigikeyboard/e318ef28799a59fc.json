@@ -3,21 +3,21 @@
   "tl": "Hue-liân-káng",
   "headword": "1799e0fb0d64b133",
   "accents": [],
+  "place": "",
   "tags": [
     "交通",
     "港口"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

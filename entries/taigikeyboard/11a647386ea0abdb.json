@@ -3,21 +3,21 @@
   "tl": "khue-sué",
   "headword": "1695c122bb43e535",
   "accents": [],
+  "place": "",
   "tags": [
     "動作",
     "心情"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Ghung Ahiok"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

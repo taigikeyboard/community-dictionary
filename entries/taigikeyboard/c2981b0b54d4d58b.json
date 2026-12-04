@@ -3,21 +3,21 @@
   "tl": "bô-kàu that tshuì-khang",
   "headword": "c2981b0b54d4d58b",
   "accents": [],
+  "place": "",
   "tags": [
     "俗語",
     "食食"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

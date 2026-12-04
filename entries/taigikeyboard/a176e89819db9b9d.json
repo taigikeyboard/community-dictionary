@@ -3,21 +3,21 @@
   "tl": "tû-tiong-sim-huà",
   "headword": "a176e89819db9b9d",
   "accents": [],
+  "place": "",
   "tags": [
     "科技",
     "社會"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Liau Peh-Han"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

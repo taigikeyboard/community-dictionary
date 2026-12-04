@@ -3,21 +3,21 @@
   "tl": "liap-tiâu",
   "headword": "5d1cf3ef17b24610",
   "accents": [],
+  "place": "",
   "tags": [
     "動作",
     "身軀"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Kevin Hsueh"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

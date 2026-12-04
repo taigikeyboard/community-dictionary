@@ -3,21 +3,21 @@
   "tl": "tsia̍h-tshài tsia̍h kah tōo-tsâi uî-kài",
   "headword": "c02d807ae58c6880",
   "accents": [],
+  "place": "",
   "tags": [
     "宗教",
     "食食"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

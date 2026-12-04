@@ -3,21 +3,21 @@
   "tl": "khang-tsuá-pe̍h-jī",
   "headword": "f33e3c1e6940ba1a",
   "accents": [],
+  "place": "",
   "tags": [
     "讀冊",
     "俗語"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

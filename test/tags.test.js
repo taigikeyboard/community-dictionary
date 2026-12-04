@@ -81,13 +81,13 @@ test('retag-itaigi: groups swap for what the 教典 分類 give under them, or w
 });
 
 test('retag-itaigi: only iTaigi files with a 教典 line, by key or by headword', () => {
-  const entry = (tags, headword, itaigi = ['匿名']) => ({ hanji: '衫', tl: 'sann', headword, tags, itaigi_contributors: itaigi });
+  const entry = (tags, headword, source = 'itaigi') => ({ hanji: '衫', tl: 'sann', headword, tags, source, credits: source === 'itaigi' ? ['匿名'] : [] });
   const line = (key, headword, sources) => ({ key, headword, sources });
   const files = [
     { path: 'entries/taigikeyboard/a.json', key: 'a', entry: entry(['家私'], 'h1') },
     { path: 'entries/taigikeyboard/b.json', key: 'b', entry: entry(['家私'], 'h2') },
     { path: 'entries/taigikeyboard/c.json', key: 'c', entry: entry(['家私'], 'h3') },
-    { path: 'entries/someone/d.json', key: 'd', entry: entry(['家私'], 'h1', []) },
+    { path: 'entries/someone/d.json', key: 'd', entry: entry(['家私'], 'h2', '') },
   ];
   const lines = [
     line('a', 'h9', [{ source: 'kautian', id: '1' }]),

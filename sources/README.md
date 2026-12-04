@@ -29,8 +29,8 @@ the list's own licence.
 
 | File | List | Contributor | Imported |
 |---|---|---|---|
-| `khpoo/khpoo.csv` | 腔口差 readings, one `hanji,tl` row each (TaigiKeyboard's khpoo 齒盤補充辭典, `dictionary/sources/supplementary/khpoo/data/raw/khpoo.csv`, blob 2a43662) | 實齋 (maintainer 2026-12-03: agreed to `LICENSE-DATA`) | 2026-12-03, `entries/taigikeyboard/` with display name 實齋 |
-| `luke871016/*.csv` (6 files) | 建中's 教育部臺灣台語輸入法 詞庫增補 lists, one `漢字,臺灣台語羅馬字` row each after a header ([luke871016/Taigi-Input-method-dictionary-supplement](https://github.com/luke871016/Taigi-Input-method-dictionary-supplement), commit ad55f29; `LKK用字_寫台羅e_詞_20260114.csv` not imported) | 建中 (`luke871016`). Licence: the list's own, [CC BY 4.0](https://github.com/luke871016/Taigi-Input-method-dictionary-supplement/blob/main/LICENSE.md) (copy: `luke871016/LICENSE.md`; maintainer 2026-12-03), not `LICENSE-DATA`: the entries keep it, credit 建中 | 2026-12-03, `entries/luke871016/` |
+| `khpoo/khpoo.csv` | 腔口差 readings, one `hanji,tl` row each (TaigiKeyboard's khpoo 齒盤補充辭典, `dictionary/sources/supplementary/khpoo/data/raw/khpoo.csv`, blob 2a43662) | 實齋 (maintainer 2026-12-03: agreed to `LICENSE-DATA`) | 2026-12-03, `entries/taigikeyboard/`, `source` `khpoo`, credited to 實齋 |
+| `luke871016/*.csv` (6 files) | 建中's 教育部臺灣台語輸入法 詞庫增補 lists, one `漢字,臺灣台語羅馬字` row each after a header ([luke871016/Taigi-Input-method-dictionary-supplement](https://github.com/luke871016/Taigi-Input-method-dictionary-supplement), commit ad55f29; `LKK用字_寫台羅e_詞_20260114.csv` not imported) | 建中 (`luke871016`). Licence: the list's own, [CC BY 4.0](https://github.com/luke871016/Taigi-Input-method-dictionary-supplement/blob/main/LICENSE.md) (copy: `luke871016/LICENSE.md`; maintainer 2026-12-03), not `LICENSE-DATA`: the entries keep it, credit 建中 | 2026-12-03, `entries/luke871016/`, `source` `luke871016` |
 
 ## Reference dictionaries
 

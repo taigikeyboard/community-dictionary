@@ -3,20 +3,20 @@
   "tl": "Kong-kó",
   "headword": "0d27384021863225",
   "accents": [],
+  "place": "",
   "tags": [
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Hui-Min Wang"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

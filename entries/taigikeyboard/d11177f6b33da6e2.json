@@ -3,20 +3,20 @@
   "tl": "píng-pak",
   "headword": "63765f33fa57a10f",
   "accents": [],
+  "place": "",
   "tags": [
     "表情"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Liz Lin"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

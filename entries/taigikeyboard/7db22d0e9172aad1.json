@@ -3,18 +3,18 @@
   "tl": "kong",
   "headword": "7db22d0e9172aad1",
   "accents": [],
-  "tags": [],
   "place": "",
+  "tags": [],
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "李冠毅"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

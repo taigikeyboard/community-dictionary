@@ -3,20 +3,20 @@
   "tl": "pa̍k-tsàng",
   "headword": "3bb8ec9e1e7d5b92",
   "accents": [],
+  "place": "",
   "tags": [
     "飲食"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

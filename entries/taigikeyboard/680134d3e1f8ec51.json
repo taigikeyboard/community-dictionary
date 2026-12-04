@@ -3,21 +3,21 @@
   "tl": "tsuí-ku huân tsuí-ku,tshân-lê huân tshân-lê",
   "headword": "680134d3e1f8ec51",
   "accents": [],
+  "place": "",
   "tags": [
     "俗語",
     "動物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

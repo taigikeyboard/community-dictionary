@@ -69,18 +69,18 @@ One JSON file per entry: `entries/<login>/<key>.json`. `<login>` is the contribu
   "tl": "pueh",
   "headword": "0a15ee4ada350df8",
   "accents": ["鹿港偏泉腔"],
-  "tags": ["食食"],
   "place": "",
+  "tags": ["食食"],
   "meaning": "",
   "examples": [{ "hanji": "…", "tl": "…" }],
   "note": "…the contributor's explanation…",
   "provenance": "",
+  "source": "",
   "contributor": "octocat",
   "contributor_id": 583231,
-  "display_name": "",
+  "credits": [],
   "submitted": "2026-11-20",
-  "editors": [],
-  "itaigi_contributors": []
+  "editors": []
 }
 ```
 
@@ -97,9 +97,9 @@ Ownership is `contributor_id`, never the directory name: a contributor who renam
 | `examples` | no | Example sentences (maintainer 2026-11-20): up to 5, each `{ hanji, tl }` — the sentence in Hanji (or kana) and in Tâi-lô, either may be empty but not both (maintainer 2026-11-26: two columns, several rows like the words). Sentences, so no script rule: punctuation is allowed |
 | `note` | no | the contributor's explanation |
 | `provenance` | yes (may be empty) | `""` not said, `heard` 聽人講過, `coined` 家己創 ê (2026-11-30); only the contributor changes it (Worker and CI) |
-| `display_name` | yes (may be empty) | a name to credit instead of the GitHub login, one line ≤ 50 characters (2026-11-29): reserved for words collected through the app (maintainer 2026-11-29), e.g. people who share one account each signing their own words; the site's form does not set it, so the Worker writes "" on new words and keeps the stored one on every edit, and CI rejects a change by anyone but the contributor; `#/contributor/<login>` still lists the account's words; the homepage pictures go by the credited name: a login shows its GitHub picture, a display name the site's grey default picture; iTaigi names follow the community ones, grey too (2026-11-29) |
+| `source` | yes (may be empty) | `""` for a word given on the site, else the one-time import it came from: `itaigi`, `khpoo` (實齋), `luke871016` (建中); never changes (Worker and CI; § Entry identity, 2026-12-04) |
+| `credits` | yes (may be empty) | names a card credits instead of `contributor`, distinct one-line names ≤ 50 characters: iTaigi's names (at least one on every iTaigi word), 實齋; the form does not set it, so a new word carries `[]`; only the contributor changes it (CI). Replaces `display_name` (2026-11-29) and `itaigi_contributors` (2026-11-28) since 2026-12-04 |
 | `editors` | yes (may be empty) | everyone else who changed the entry, `{ login, id }` in order of first edit (D11, 2026-11-28) |
-| `itaigi_contributors` | yes (may be empty) | the names itaigi.tw credits an entry brought over from iTaigi (2026-11-28); cards credit them instead of `contributor` |
 
 Why one file per entry, one directory per contributor:
 
@@ -201,7 +201,7 @@ Current state (2026-11-27). Superseded wording and dated decisions live in git h
 - **Sidebar**: 語言, 外觀, 字型, 台羅 / 白話字 / 方音符號 switches. Docked and collapsible on wide screens, a drawer on phones. Choices are `<html data-*>` attributes restored before first paint. 外觀 and the reading switches share kautian-mirror's `settings` key; 字型 and 語言 are this site's own (`community-settings`), since kautian-mirror saves its 芫荽 default into the shared key (2026-11-27).
 - **Languages** (2026-11-27): Taiwanese (default), Japanese, English for all interface text and the 27 tag names (`site/strings.js`, `site/tags.js` labels); entry data is never translated. Every Hanji of the Taiwanese text occurs in a 教典 headword (`make check-hanji ODS=kautian.ods`); 台語 is kept although 教典 writes 臺語 (maintainer 2026-11-27).
 - **Tags**: 27 semantic tags named with 教典 headwords; the tag is the stored key and the route, translations are display labels. iTaigi pairs were tagged once (教典 categories, then Claude) before they became entries; the tags are part of their entry files.
-- **iTaigi**: CC0 words from itaigi.tw's official export; since 2026-11-28 ordinary entries under `entries/taigikeyboard/` (§ iTaigi merge), editable like any other. Cards credit their iTaigi contributors (`itaigi_contributors`), with a link to iTaigi.
+- **iTaigi**: CC0 words from itaigi.tw's official export; since 2026-11-28 ordinary entries under `entries/taigikeyboard/` (§ iTaigi merge), editable like any other. Cards credit their iTaigi contributors (`credits`, since 2026-12-04; § Entry identity), with a link to iTaigi.
 - **Submit**: signed out, the button reads 「登入 GitHub 提交」 and keeps the form in sessionStorage across sign-in; signed in, it posts `/submit` and shows 「提交成功」 with the pull request link. The form validates with `lib/entry.js` first; validation and Worker errors are issue codes worded in the reader's language. One's own earlier pair is a row error; another contributor's asks for one confirmation.
 - **Not built yet**: "My submissions" (edit), planned below.
 
@@ -1480,8 +1480,8 @@ share a new headword (2,310), fitting two (20, e.g. 書 sir: 教典's su / si an
 Existing files are not changed. 646 Hanji still have readings on separate cards: 584 reach
 `/accent-review` (listed as `[社群]`, but these are the maintainer's to judge, not 實齋's), 62 sit only on
 official headwords besides the new one and stay as they are. 203 rows are Japanese loanwords written in kana (アルミ a-lú-mih), kept as written.
-`entries/taigikeyboard/` no longer means iTaigi only: each file credits iTaigi names or a display name.
-The homepage newest words leave out the `taigikeyboard` account (iTaigi and imported lists; maintainer 2026-12-03), so the list stays the 11 contributors' words instead of 100 of 實齋's; search ranking (`scripts/compile.js` community-first tier) still counts these readings as community ones.
+`entries/taigikeyboard/` no longer means iTaigi only: each file credits iTaigi names or a display name (since 2026-12-04: `source` `itaigi` or `khpoo`, names in `credits`; § Entry identity).
+The homepage newest words leave out the `taigikeyboard` account (iTaigi and imported lists; maintainer 2026-12-03; since 2026-12-04 every file with a `source`, § Entry identity), so the list stays the 11 contributors' words instead of 100 of 實齋's; search ranking (`scripts/compile.js` community-first tier) still counts these readings as community ones.
 
 ## 建中's 輸入法詞庫增補 lists (2026-12-03)
 
@@ -1505,10 +1505,11 @@ Licence (maintainer 2026-12-03): the list's own CC BY 4.0 (`sources/luke871016/L
 `LICENSE-DATA`; `README.md` § Licence names these entries as the exception, so anything built from
 them (`dictionary.csv`, TaigiKeyboard) credits 建中.
 
-Homepage newest words: `scripts/home.js` `IMPORTED_LISTS` leaves out luke871016's attestations
-submitted 2026-12-03 (the import day), so their own 9 words from 2026-11-27 stay and the list keeps its
-11 words instead of 100 of the import's. A word they add through the site on 2026-12-03 would also stay out.
+Homepage newest words: the import's attestations stay out (until 2026-12-04 by account and import
+day, `IMPORTED_LISTS`; since then by `source` `luke871016`, § Entry identity), so their own 9 words
+from 2026-11-27 stay and the list keeps its 11 words instead of 100 of the import's.
 Later fixes to these files are by hand: `scripts/fold.js` only rewrites iTaigi files.
+Since 2026-12-04 these files carry `source` `luke871016`, which the licence goes by (§ Entry identity).
 
 ## 教典's main reading leads a card (2026-12-03)
 
@@ -1834,3 +1835,103 @@ two word files 3.3 MB gzip ≈3.4 s (bandwidth-bound), parse + index + draw ≈0
 |---|---|---|---|
 | C1 | `perf(site)` | route preload in `index.html`, 揣詞 `loadRows` on render, search box loads on focus, route test | Done 2026-12-03 |
 | C2 | `perf(site)` | `dist/cards/`, `loadCard`, word page from it | Done 2026-12-03 |
+
+## Entry identity — `source` and `credits` (2026-12-04)
+
+Maintainer 2026-12-04: 「itaigi一定要自己一個欄位嗎？標示 sources 不就好了?」, 「iTaigi是一次性匯入,
+之後都不會有新資料了」, then 「ok, fix it, goal: 欄位優雅整潔」 (option `source` + `credits`, and the
+48 stale headwords found in the same review).
+
+### Today (grounded in code)
+
+Three imports, each marked a different way, none by a field that says "imported":
+
+| Import | Files | Marked by | Read at |
+|---|---|---|---|
+| iTaigi (2026-11-28) | 18,637 under `taigikeyboard/` | non-empty `itaigi_contributors` | `lib/entry.js:325` `fromItaigi`; `scripts/validate.js:105,113` |
+| 實齋's 腔口差 list (2026-12-03) | 4,129 under `taigikeyboard/` | `display_name` 實齋 + the account | `scripts/home.js:22` `IMPORT_ACCOUNT_ID` |
+| 建中's lists (2026-12-03) | 2,717 of the 2,726 under `luke871016/` | account + `submitted` day | `scripts/home.js:25` `IMPORTED_LISTS`; `README.md` § Licence |
+
+Two fields credit names instead of the login: `display_name` (one name; only 實齋's files use it)
+and `itaigi_contributors` (several). `lib/entry.js:326` `credit` picks between them. Both imports
+are closed: no new iTaigi, 實齋 or 建中 list rows will arrive.
+
+48 `taigikeyboard/` files share their key with an official reading but keep a headword of their own
+(41 their own key, from before § Headwords); `scripts/compile.js:91` gives the row the official
+headword, so the cards are right and the files are not.
+
+### Design
+
+```json
+{
+  "hanji": "八", "tl": "pueh", "headword": "0a15ee4ada350df8",
+  "accents": [], "place": "", "tags": [], "meaning": "", "examples": [], "note": "",
+  "provenance": "",
+  "source": "",
+  "contributor": "octocat", "contributor_id": 583231, "credits": [],
+  "submitted": "2026-11-20", "editors": []
+}
+```
+
+- **`source`**: the import a file came from, `""` for a word given on the site. Closed list
+  `SOURCES = ['', 'itaigi', 'khpoo', 'luke871016']` in `lib/entry.js`: short ids like the official
+  sources' `kautian`; `khpoo` and `luke871016` are also their `sources/<name>/` directories (iTaigi
+  came from itaigi.tw's export and has none). Never changes after the file is written (Worker keeps
+  it, `validate.js` refuses a change).
+- **`credits`**: the names a card credits instead of `contributor`, `[]` for words given on the site. Replaces
+  `display_name` and `itaigi_contributors`: distinct one-line names ≤ 50 characters
+  (`CREDIT_LIMIT`, not a `LIMITS` key: `LIMITS` lists the text fields). `source: "itaigi"` needs
+  at least one name, so `credit()` never falls back to the project account for an iTaigi word.
+- **New submissions** carry `source: ""` and `credits: []` (Worker writes them; `validate.js`
+  refuses anything else: stricter than before, when a new entry could carry a display name;
+  the owner can still add credits in a later commit, so it is consistency with the Worker, not a
+  guard). A changed pair is matched to its old file by contributor id and `source`.
+- **Order**: `place` moves beside `accents` (it is 其他's text); identity reads source → who →
+  credited names → when → editors. The CSV's column order does not change.
+- **Readers**: `fromItaigi` keeps its name, now `source === 'itaigi'` (the iTaigi link, the 貢獻者
+  page's iTaigi section, search tier, audit, accent-review, fold, retag); `credit` = `credits` when
+  non-empty, else `[contributor]`; `scripts/home.js` leaves out every attestation with a `source`
+  (drops `IMPORT_ACCOUNT_ID`, `IMPORTED_LISTS`); home picture `id` null when `credits` is
+  non-empty; `scripts/audio-tts.js` `AUDIO_FIRST` matches a credited name.
+- **Behaviour kept**: on today's data every card, search order, homepage list, contributor page,
+  home picture and the CSV are the same (pre-impl review mapped all 25,495 attestations: no
+  difference in `credit`, `fromItaigi`, the homepage's imported set or the picture id).
+- **Behaviour changed (labelled)**: (a) the contributor of iTaigi files (the `taigikeyboard`
+  organisation, which no one signs in as) may change their `credits`, as any contributor may their
+  display name today; (b) `AUDIO_FIRST` can also name an iTaigi name; (c) the homepage rule is "no
+  imported list", no longer "not the project account": a word the project account gives on the site
+  would show. (d) A tab opened before the deploy reads new `search.json` / card files with the old
+  `fromItaigi` and shows the load-error line until reloaded (accepted: a reload cures it).
+
+Migration `scripts/migrate-source.js` (one-off, rerunnable, committed with S1 for review, deleted with S2): every entry
+file → new field set; `source` from today's markers (non-empty `itaigi_contributors`; account
+241070258 with display name 實齋; account 8628439 on 2026-12-03), asserting 18,637 / 4,129 / 2,717
+and none overlapping; `credits` = `itaigi_contributors` or `[display_name]` or `[]`.
+
+S2: the 48 files take their official reading's headword. No card changes (`compile.js:91` already
+shows them under it); `dictionary.csv`'s `headword` column changes for these 48 rows (it is written
+from the file, `compile.js:271`), so § Equivalents' "48 rows differ" note goes. 石磨仔 tsio̍h-bō-á
+(iTaigi's slang for a lesbian, joined with tsio̍h-buâ-á in `1868b36de`) has shown on 教典's 石磨仔
+card since the 工藝 import; S2 writes that split into the file and tsio̍h-buâ-á keeps
+`fb777e8b8afa1771` and its 華語 女同性戀. The drift can come back: an official import touches
+`official/` only and the override is silent, so S2 is a one-off that may need repeating.
+
+### Phases
+
+| Phase | Type | Scope | Status |
+|---|---|---|---|
+| S1 | `refactor(schema)` | `lib/entry.js` fields, `SOURCES`, `checkCredits`, `fromItaigi`, `credit`; `worker/src/submit.js`, `site/logic.js` `formToRaw`, `scripts/{validate,home,fold,audio-tts,import-batch,mock-worker}.js`; tests (incl. `test/tags.test.js`); migration run over `entries/`; comments; `README.md`, `sources/README.md`, roadmap § Data model | Done 2026-12-04 |
+| S2 | `fix(data)` | 48 headwords → official | Pending |
+
+Deploy: `gh pr list` empty just before the push; push, then `npm --prefix worker run deploy` at
+once; list again and close any old-schema pull request opened in between. Rebuild `dist/` before
+any `/audit`, `/accent-review`, fold or audio batch (a stale `dist/` reads every row as non-iTaigi).
+
+### Best practices alignment
+
+- `rules/code-review-rules.md` §2 (one marker per fact instead of three), §5 (callers listed above).
+- `rules/planning.md` § No redundant fallback: `credit` reads one list instead of choosing between two.
+- Deliberately not adopted: credits in a sidecar keyed by entry key (a spelling edit changes the key
+  and would drop the names; inside the file the Worker carries them); dropping iTaigi's names
+  (removes the 貢獻者 page's iTaigi section and card bylines); `source` on equivalents' shape
+  (`itaigi.tw` / login stays, it names a writer, not an import).

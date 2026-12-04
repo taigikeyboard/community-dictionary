@@ -3,20 +3,20 @@
   "tl": "tīng-ua̍t",
   "headword": "1301b20d8c80336f",
   "accents": [],
+  "place": "",
   "tags": [
     "科技"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Shen GT"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

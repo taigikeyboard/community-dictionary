@@ -91,7 +91,7 @@ test('an iTaigi card credits its iTaigi contributors, links iTaigi, lists editor
     key: KEY,
     hanji: '青花',
     tl: 'tshenn-hue',
-    attestations: [attestation({ contributor: 'taigikeyboard', contributor_id: 241070258, itaigi_contributors: ['阿明'], editors: [{ login: 'octocat', id: 583231 }] })],
+    attestations: [attestation({ contributor: 'taigikeyboard', contributor_id: 241070258, source: 'itaigi', credits: ['阿明'], editors: [{ login: 'octocat', id: 583231 }] })],
   };
   const { byClass, edit } = renderCard(row);
   const credit = byClass('card-credit').textContent;

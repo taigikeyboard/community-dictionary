@@ -3,20 +3,20 @@
   "tl": "Tâi-uân Bân-lâm-gí Siông-iōng-sû Sû-tián",
   "headword": "06d0c6151e52a2b8",
   "accents": [],
+  "place": "",
   "tags": [
     "讀冊"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Justin Richard Leung"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,21 +3,21 @@
   "tl": "huán-tōng-phài",
   "headword": "09fc9d8990cc52bb",
   "accents": [],
+  "place": "",
   "tags": [
     "社會",
     "人物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Hui-Min Wang"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,20 +3,20 @@
   "tl": "ki-tsuā",
   "headword": "954bbf3f4b0b648a",
   "accents": [],
+  "place": "",
   "tags": [
     "交通"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Ng Liok-san"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

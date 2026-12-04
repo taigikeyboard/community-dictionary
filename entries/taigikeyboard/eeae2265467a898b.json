@@ -3,21 +3,21 @@
   "tl": "phah-khah",
   "headword": "eeae2265467a898b",
   "accents": [],
+  "place": "",
   "tags": [
     "科技",
     "動作"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "蔡文莉"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -3,20 +3,20 @@
   "tl": "tshang-iû-piánn",
   "headword": "6d0fa4bd373a5dd1",
   "accents": [],
+  "place": "",
   "tags": [
     "食食"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Shen GT"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

@@ -17,16 +17,9 @@ export const DAILY_LONGEST = 6;
 
 const HAN_ONLY = /^\p{Script=Han}+$/u;
 
-// the project's own account (taigikeyboard): it holds imported lists — iTaigi's words and 實齋's
-// 腔口差 list — which would fill the newest words in one day (maintainer 2026-12-03: keep them out)
-export const IMPORT_ACCOUNT_ID = 241070258;
-// lists imported under a contributor's own account, by account and import day: that day's words
-// are the list, the contributor's other words still count (建中's 輸入法詞庫增補, maintainer 2026-12-03)
-export const IMPORTED_LISTS = Object.freeze([{ contributor_id: 8628439, submitted: '2026-12-03' }]);
-const imported = (attestation) =>
-  fromItaigi(attestation) ||
-  attestation.contributor_id === IMPORT_ACCOUNT_ID ||
-  IMPORTED_LISTS.some((list) => list.contributor_id === attestation.contributor_id && list.submitted === attestation.submitted);
+// imported lists (iTaigi's words, 實齋's 腔口差 list, 建中's 輸入法詞庫增補) would fill the newest
+// words in one day (maintainer 2026-12-03: keep them out); a contributor's own words still count
+const imported = (attestation) => attestation.source !== '';
 
 // FNV-1a over the UTF-16 code units: a stable, well-spread order that does not follow file order.
 function hash(text) {
@@ -47,7 +40,7 @@ export function buildHome(rows) {
   // one row per headword, as its card holds all its readings (鵝卵石 giâ / gô once): every community
   // attestation, newest first (same day: by Tâi-lô, so the build is stable), and a headword's row
   // takes its newest attestation's spelling, giver and date (under the name the cards credit; a
-  // display name gets the grey picture, id null), its readings newest first, the first meaning, and
+  // credited name gets the grey picture, id null), its readings newest first, the first meaning, and
   // an older reading's Hanji when the newest has none
   const attestations = rows
     .flatMap((row) =>
@@ -59,7 +52,7 @@ export function buildHome(rows) {
           tl: row.tl,
           meaning: a.meaning,
           name: credit(a)[0],
-          id: a.display_name ? null : a.contributor_id,
+          id: a.credits.length > 0 ? null : a.contributor_id,
           submitted: a.submitted,
         })),
     )

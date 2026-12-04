@@ -13,7 +13,7 @@ import { moveEquivalents } from './equivalents.js';
 const root = fileURLToPath(new URL('..', import.meta.url));
 // What a misspelt iTaigi file may carry besides tags and iTaigi names (none of the 2026-12-02
 // typo files carries more); anything else is fixed by hand.
-const MUST_BE_EMPTY = ['accents', 'place', 'meaning', 'examples', 'note', 'provenance', 'display_name', 'editors'];
+const MUST_BE_EMPTY = ['accents', 'place', 'meaning', 'examples', 'note', 'provenance', 'editors'];
 
 // a fold the checks turn down (skipped under skipRefused); any other error still stops the plan
 class Refusal extends Error {}
@@ -92,9 +92,9 @@ export async function planFolds(rows, folds, { ledger, refuse = () => undefined,
       const before = state.get(targetPath);
       const existing = before?.entry ?? (existsSync(join(base, targetPath)) ? read(targetPath) : undefined);
       if (!existing && rightRow && !rightRow.official) throw fail("only a contributor's file holds the right reading; leave it to them");
-      if (existing && existing.itaigi_contributors.length === 0) throw fail(`${targetPath} is no iTaigi file; fold by hand`);
+      if (existing && !fromItaigi(existing)) throw fail(`${targetPath} is no iTaigi file; fold by hand`);
       const entry = existing
-        ? { ...existing, tags: union(existing.tags, wrong.tags), itaigi_contributors: union(existing.itaigi_contributors, wrong.itaigi_contributors), submitted: [existing.submitted, wrong.submitted].sort()[0] }
+        ? { ...existing, tags: union(existing.tags, wrong.tags), credits: union(existing.credits, wrong.credits), submitted: [existing.submitted, wrong.submitted].sort()[0] }
         : { ...wrong, tl: fold.right, headword: rightRow?.headword ?? wrong.headword };
       const step = `${at}: ${existing ? 'folds into the existing file' : rightRow ? 'new file under the official reading' : 'new reading'}`;
       planned.push({ wrongPath, targetPath, step, value: { entry, created: before?.created ?? !existing, official: Boolean(rightRow?.official), lines: [...(before?.lines ?? []), at] } });

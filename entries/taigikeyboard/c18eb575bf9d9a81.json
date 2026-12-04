@@ -3,21 +3,21 @@
   "tl": "tsi̍t-tsiah tsiáu-á pue bē-kuè",
   "headword": "c18eb575bf9d9a81",
   "accents": [],
+  "place": "",
   "tags": [
     "俗語",
     "動物"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

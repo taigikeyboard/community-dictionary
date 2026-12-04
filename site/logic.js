@@ -174,9 +174,9 @@ export function wordsWithTag(rows, tag, { official = true } = {}) {
   return rows.filter((row) => row.attestations.some((a) => carries(a.tags)) || (official && Boolean(row.official) && carries(row.official.tags)));
 }
 
-// The names an attestation is found under on contributor pages: those credited (a display name, a
-// GitHub login, or iTaigi contributors' names), the GitHub login it was given from under a display
-// name (the homepage pictures link logins), and its editors.
+// The names an attestation is found under on contributor pages: those credited (its credited names,
+// else its GitHub login), the GitHub login it was given from under credited names unless it came
+// from iTaigi (the homepage pictures link logins), and its editors.
 const namesOf = (a) => [...credit(a), ...(fromItaigi(a) ? [] : [a.contributor]), ...a.editors.map((e) => e.login)];
 
 // Every word one person gave or edited, for their card page.
@@ -187,7 +187,7 @@ const ANONYMOUS = '匿名';
 const byName = new Intl.Collator('zh-Hant-TW');
 
 // The 貢獻者 page: the names credited on a card or as its editors, each { name, count } with count
-// = wordsByContributor's, most first (a shared account's login stays behind its display names).
+// = wordsByContributor's, most first (a shared account's login stays behind its credited names).
 // `site`: words given here and editors; `itaigi`: iTaigi's credits; a name in both stays in `site`.
 export function contributorIndex(rows) {
   const counts = new Map();
@@ -406,18 +406,18 @@ export function formToRaw(values, identity) {
     tl: values.tl ?? '',
     headword: PLACEHOLDER_HEADWORD,
     accents,
-    tags: values.tags ?? [],
     place: accents.includes(ACCENT_OTHER) ? (values.place ?? '') : '',
+    tags: values.tags ?? [],
     meaning: values.meaning ?? '',
     examples: values.examples ?? [],
     note: values.note ?? '',
     provenance: values.provenance ?? '',
+    source: '',
     contributor: identity.login,
     contributor_id: identity.id,
-    display_name: '',
+    credits: [],
     submitted: identity.today,
     editors: [],
-    itaigi_contributors: [],
   };
 }
 

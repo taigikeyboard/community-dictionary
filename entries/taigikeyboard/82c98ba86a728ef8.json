@@ -3,21 +3,21 @@
   "tl": "hiàm",
   "headword": "5dd7f227c24e254a",
   "accents": [],
+  "place": "",
   "tags": [
     "感官"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Sîn-iông Tè",
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

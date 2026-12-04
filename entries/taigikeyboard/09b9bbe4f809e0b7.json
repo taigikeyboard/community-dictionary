@@ -3,22 +3,22 @@
   "tl": "Khíng-tik-ki",
   "headword": "09b9bbe4f809e0b7",
   "accents": [],
+  "place": "",
   "tags": [
     "食食",
     "生理"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "許祐綸",
     "江宥呈"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

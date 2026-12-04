@@ -3,20 +3,20 @@
   "tl": "kiàn-siàu bô tè pí",
   "headword": "afe6fce9a02e9920",
   "accents": [],
+  "place": "",
   "tags": [
     "俗語"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Tony  Tsai"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

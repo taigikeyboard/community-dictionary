@@ -3,20 +3,20 @@
   "tl": "tsia̍h-tshīng",
   "headword": "471ecc6d0bc17d3f",
   "accents": [],
+  "place": "",
   "tags": [
     "用具"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

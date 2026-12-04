@@ -3,22 +3,22 @@
   "tl": "sian-senn",
   "headword": "a7836e4962eacec7",
   "accents": [],
+  "place": "",
   "tags": [
     "服務",
     "軍公教",
     "教育"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

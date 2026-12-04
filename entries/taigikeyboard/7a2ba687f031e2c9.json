@@ -3,22 +3,22 @@
   "tl": "pau tsuí-kiáu",
   "headword": "7a2ba687f031e2c9",
   "accents": [],
+  "place": "",
   "tags": [
     "食食",
     "動作"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Ôo Siok-tsing",
     "匿名"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

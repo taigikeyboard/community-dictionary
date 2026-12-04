@@ -3,21 +3,21 @@
   "tl": "ngóo-kuí tsua̍t bīng ê sóo-tsāi",
   "headword": "59e13a4923c4014d",
   "accents": [],
+  "place": "",
   "tags": [
     "自然",
     "地號名"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Chenwujack Chen"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }

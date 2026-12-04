@@ -3,20 +3,20 @@
   "tl": "Bú-huat-thian-lú",
   "headword": "e57b7055e1bc14a0",
   "accents": [],
+  "place": "",
   "tags": [
     "𨑨迌"
   ],
-  "place": "",
   "meaning": "",
   "examples": [],
   "note": "",
   "provenance": "",
+  "source": "itaigi",
   "contributor": "taigikeyboard",
   "contributor_id": 241070258,
-  "display_name": "",
-  "submitted": "2026-11-28",
-  "editors": [],
-  "itaigi_contributors": [
+  "credits": [
     "Hingge Lua"
-  ]
+  ],
+  "submitted": "2026-11-28",
+  "editors": []
 }
