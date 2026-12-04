@@ -1133,7 +1133,7 @@ Maintainer choices (2026-12-02):
   漢字羅馬字對應 likewise misses 330 of 4,179 aligned 語音差異 pairs and is lowercase only.
 - Keys: `entryKey` hashes NFC Hanji + lowercased, hyphenated Tâi-lô (`lib/entry.js:188,198`): any
   Hanji, tone or space→hyphen change is a new file. CI already enforces NFC and trim (`:291`).
-- The 漳泉 variant rules are prose only (`.claude/skills/accent-review/SKILL.md:57-61`); their code
+- The 漳泉 variant rules are prose only (`.claude/skills/review/SKILL.md`); their code
   went with `migrate-accent-variants.js` (a5b71cea). `findCandidates` (`accent-review.js:51`)
   relists a Hanji on two headwords unless `decisions.tsv` covers it.
 - `typo-fix.js` folds a wrong iTaigi file into the right one (`scripts/fold.js` since A1): tags unioned (`fold.js:73`), refuses a file

@@ -1,6 +1,6 @@
 ---
-name: accent-review
-description: Review Taiwanese words whose readings share a Hanji but sit on different cards, and join the accent variants (腔口差) onto one headword. Use when the maintainer asks to review or merge accent variants, 合併腔口, 同一个字無仝腔, or runs /accent-review.
+name: review
+description: Review Taiwanese words whose readings share a Hanji but sit on different cards, and join the accent variants (腔口差) onto one headword. Use when the maintainer asks to review or merge accent variants, 合併腔口, 同一个字無仝腔, or runs /review.
 ---
 
 # Accent review (腔口合併審查)

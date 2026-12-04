@@ -7,14 +7,14 @@ description: Audit the community dictionary's readings against 教典's own shee
 
 `scripts/audit.js` checks every community reading (one no official line holds) against what 教典
 attests (roadmap § Audit). A fix a rule proves is written straight away (`auto`); everything else is
-a **review** line Claude judges and the maintainer confirms in batches of 20, as `/accent-review`
+a **review** line Claude judges and the maintainer confirms in batches of 20, as `/review`
 does. Verdicts go to `docs/audit/fixes.tsv` (a fix) or `docs/audit/kept.tsv` (the reading stays),
 so no reading is asked twice.
 
 Talk to the maintainer in 台灣華語. Data and Tâi-lô stay as written.
 
 Checks so far: 羅馬字 (`spelling`). 漢字, 腔口差 split, 標籤 and quoted 例句 follow (roadmap § Audit
-phases); joins stay with `/accent-review`.
+phases); joins stay with `/review`.
 
 ## Steps
 
@@ -46,7 +46,7 @@ phases); joins stay with `/accent-review`.
    `語料` counts the reading (Tâi-lô and Pe̍h-ōe-jī) in taigi-corpus; `舊辭典` lists ChhoeTaigi entries
    of that Hanji (of that reading when the Hanji is empty), those with the reading itself first, six
    at most (`另 N 筆` says how many more); `無此字` / `無此讀音` means none. Before calling a reading
-   wrong, also look the reading itself up as `/accent-review` § Older dictionaries as evidence does
+   wrong, also look the reading itself up as `/review` § Older dictionaries as evidence does
    (another Hanji may hold it). `—` means the clone is missing (`--corpus DIR`, `--chhoetaigi DIR`).
 5. Judge each line with the rules below and show the maintainer **one table**, most certain first:
 
@@ -62,7 +62,7 @@ phases); joins stay with `/accent-review`.
      an unsure one; `grep 無確定 docs/audit/kept.tsv` lists them to revisit).
    A reading an accent-review `decisions.tsv` line names that you fix: also append a `decisions.tsv`
    line with the same verdict and the readings as they will be spelt (note `audit spelling fix`), so
-   `/accent-review` does not list the group again.
+   `/review` does not list the group again.
 7. `node scripts/audit.js apply` (dry run, today's review lines; `spelling-auto` lines were folded when written):
    check each step belongs to this batch. For
    each `card goes: <hanji> <headword>` line, check the repository's discussions for a title ending
@@ -81,7 +81,7 @@ OK for that batch.
 ## Rules for a verdict
 
 - **The official sources are the authority** (教典, 公視台語新詞辭庫, 工藝詞庫, 學科術語; maintainer
-  2026-12-02). Go to the raw ODS sheets as `/accent-review` § 教典's own tables first says: 詞目,
+  2026-12-02). Go to the raw ODS sheets as `/review` § 教典's own tables first says: 詞目,
   又唸作, 俗唸作, 合音唸作, 語音差異, 詞彙比較, 漢字羅馬字對應, 異用字. Cite `教典 <sheet> <id>`.
 - 教典's syllable lists have gaps and slips (羅馬字清單 holds `aì`, `tūa`; lacks some 語音差異
   forms): a missing syllable alone is never enough to call a reading wrong.
@@ -96,7 +96,7 @@ OK for that batch.
 - When the Hanji looks wrong rather than the reading (汝 lí → 教典 writes 你), choose 保留 with note
   `漢字：…`; the 漢字 check handles it.
 - **無確定** when you would be guessing; say what would settle it.
-- Weigh the older dictionaries as `/accent-review` § Older dictionaries as evidence does: they fill
+- Weigh the older dictionaries as `/review` § Older dictionaries as evidence does: they fill
   in where the official sources are silent and lose to them; say so in 理由 when a verdict rests on
   them alone. Cite `<dictionary> <DictWordID>`.
 - Licences: taigi-corpus sources and the older dictionaries are evidence only; never copy their text,
