@@ -73,7 +73,7 @@ async function seedReading() {
 }
 const closePulls = () => gh.pulls.forEach((pr) => (pr.state = 'closed'));
 
-const form = { accents: ['鹿港偏泉腔'], tags: ['食食'], place: '', meaning: '', examples: [], note: '鹿港講 pueh。' };
+const form = { accents: ['鹿港偏泉腔'], tags: ['食食'], place: '', examples: [], note: '鹿港講 pueh。' };
 
 describe('sign-in', () => {
   it('runs the PKCE flow and sets a session for the GitHub user', async () => {
@@ -555,6 +555,13 @@ describe('edit', () => {
     assert.deepEqual(gh.commits.map((c) => c.changes), [[['write', newPath], ['delete', oldPath]]]);
     const stored = JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(newPath));
     assert.deepEqual([stored.contributor, stored.contributor_id, stored.source, stored.credits, stored.editors], ['taigikeyboard', 241070258, 'itaigi', ['Chenwujack Chen'], [{ login: 'octocat', id: 583231 }]]);
+  });
+
+  it('keeps the stored note through an edit from a form without the 說明 field', async () => {
+    gh.branches.get('main').set(path, serializeEntry({ ...accentEntry(), note: '鹿港講 pueh。' }));
+    const { note, ...withoutNote } = form;
+    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...withoutNote, tags: ['食食', '𨑨迌'] })).status, 200);
+    assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(path)).note, note);
   });
 
   it('keeps the stored credited names through the contributor’s own edit', async () => {

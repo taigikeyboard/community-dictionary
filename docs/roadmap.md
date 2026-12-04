@@ -71,7 +71,6 @@ One JSON file per entry: `entries/<login>/<key>.json`. `<login>` is the contribu
   "accents": ["鹿港偏泉腔"],
   "place": "",
   "tags": ["食食"],
-  "meaning": "",
   "examples": [{ "hanji": "…", "tl": "…" }],
   "note": "…the contributor's explanation…",
   "provenance": "",
@@ -93,9 +92,8 @@ Ownership is `contributor_id`, never the directory name: a contributor who renam
 | `headword` | yes | 16 lowercase hex characters, an opaque label shared by the readings of one headword (§ Headwords, 2026-11-30): the Worker gives a new word a random one, or the joined reading's; files that predate it carry their own key |
 | `accents`, `place` | no; `place` when `accents` has 其他 | the ten accents used by the Ministry of Education dictionary, or 其他 with free text (form: a ＋ after the accents, like the tags', opens a floating input; the text becomes one more ticked pill, stored as 其他 + `place`; maintainer 2026-11-26, replaces the 其他：… pill, which replaced the 所在 field) |
 | `tags` | no | up to 5 semantic tags (maintainer 2026-11-21): the site's list (`site/tags.js`) or the contributor's own, each ≤ 10 characters of Han ideographs, kana, Tâi-lô letters and hyphens; whether an own tag is good Taiwanese is checked at review, as with Tâi-lô (D8) |
-| `meaning` | no | The word's 解說 in Taiwanese (no separate source field since 2026-11-20: where the word was seen goes in `note`; Mandarin, English and Japanese equivalents live in `equivalents/` since 2026-12-03, § Equivalents) |
 | `examples` | no | Example sentences (maintainer 2026-11-20): up to 5, each `{ hanji, tl }` — the sentence in Hanji (or kana) and in Tâi-lô, either may be empty but not both (maintainer 2026-11-26: two columns, several rows like the words). Sentences, so no script rule: punctuation is allowed |
-| `note` | no | the contributor's explanation |
+| `note` | no | the contributor's explanation, for the reviewer: not shown on the site and no form asks for it (hidden; an edit keeps it) (2026-12-04, § 解說 folds into 說明, which also removed `meaning`, the 解說) |
 | `provenance` | yes (may be empty) | `""` not said, `heard` 聽人講過, `coined` 家己創 ê (2026-11-30); only the contributor changes it (Worker and CI) |
 | `source` | yes (may be empty) | `""` for a word given on the site, else the one-time import it came from: `itaigi`, `khpoo` (實齋), `luke871016` (建中); never changes (Worker and CI; § Entry identity, 2026-12-04) |
 | `credits` | yes (may be empty) | names a card credits instead of `contributor`, distinct one-line names ≤ 50 characters: iTaigi's names (at least one on every iTaigi word), 實齋; the form does not set it, so a new word carries `[]`; only the contributor changes it (CI). Replaces `display_name` (2026-11-29) and `itaigi_contributors` (2026-11-28) since 2026-12-04 |
@@ -142,7 +140,7 @@ One pull request per phase.
 
 ### Phase 1 — schema and checks
 
-- Limits: Hanji ≤ 50 characters, Tâi-lô ≤ 200 (2026-11-28; were 20 and 80), place ≤ 20, meaning ≤ 100, each example line ≤ 300, note ≤ 1,000; one line per field except `note`.
+- Limits: Hanji ≤ 50 characters, Tâi-lô ≤ 200 (2026-11-28; were 20 and 80), place ≤ 20, each example line ≤ 300, note ≤ 1,000; one line per field except `note`.
 - Character whitelists: none for Hanji and Tâi-lô since 2026-11-28 (§ iTaigi merge; were CJK ideographs, kana, Tâi-lô letters and hyphen / Latin letters, tone marks, hyphen, space, tone digits); tags keep theirs.
 - CI fails when a file name does not match its content's key, when a field breaks a limit, or when a pull request from the App touches anything outside `entries/`.
 - Ownership in CI: for every file a submission commit adds, modifies or deletes, the commit author's id (from the noreply address) must equal the file's `contributor_id` — a second gate behind the Worker's own check.
@@ -168,7 +166,7 @@ Code: `lib/entry.js` (shared), `scripts/validate.js` (CI), `scripts/compile.js`,
 - The contributor's `id` and `login` come only from GitHub's `/user` response, never from the form.
 - Form text never reaches a shell or a template: the entry is `JSON.stringify` output, the commit message and pull request body are built from validated fields.
 - Branch `submit/<user id>/<key>`; pull request title `add` / `edit <hanji> <tl>`; no labels.
-- One submission may carry up to 20 words (maintainer 2026-11-20): they share accents, tags, place, meaning, examples and note; each word is its own entry file, all in one commit and one pull request (branch named after the first word's key, title and commit subject `add <n> words`, the commit body listing the words). The cap counts pull requests, not words.
+- One submission may carry up to 20 words (maintainer 2026-11-20): they share accents, tags, place, examples and note; each word is its own entry file, all in one commit and one pull request (branch named after the first word's key, title and commit subject `add <n> words`, the commit body listing the words). The cap counts pull requests, not words.
 - Edit: the Worker reads the target file; since 2026-11-28 any signed-in contributor may edit any entry (D11), keeping its contributor and adding the editor to `editors`. A changed pair adds the new file and deletes the old one in the same commit. An edit or withdrawal of an entry still in an open submission is one more commit on that branch (fast-forward only, so a concurrent write fails rather than being lost).
 - Caps (initial values): 5 open submissions per contributor, 100 in total. Over the cap, the form says so and nothing is created.
 - Errors shown to the contributor are generic ("already submitted", "please try again later").
@@ -178,7 +176,7 @@ Built (2026-11-26; maintainer: build and test locally now, deploy together with 
 | Choice | Value |
 |---|---|
 | Host | `dict-api.taigikeyboard.tw` as a Workers Custom Domain in `worker/wrangler.jsonc` (the zone is on Cloudflare); `workers_dev` off |
-| Routes | `GET /login?return=#/…` → GitHub; `GET /callback` → back to `SITE_URL` + that hash route (anything else → `#/`); `GET /session` → `{ id, login }` or 401; `POST /logout`; `POST /submit` (new: `{ words: [{ hanji, tl }], accents, tags, place, meaning, examples: [{ hanji, tl }], note }`; edit: the same fields for one word plus `path`); `GET /mine` → `{ submissions: [{ path, entry, pullRequest }] }` (own open submissions) or 401; since H4 `GET /discussion?headword=<id>` and `POST /comment`, since H6 `GET /questions`, `GET /question?number=<n>`, `POST /question` and `POST /answer` (§ Headwords) |
+| Routes | `GET /login?return=#/…` → GitHub; `GET /callback` → back to `SITE_URL` + that hash route (anything else → `#/`); `GET /session` → `{ id, login }` or 401; `POST /logout`; `POST /submit` (new: `{ words: [{ hanji, tl }], accents, tags, place, examples: [{ hanji, tl }] }` (no `note` since 2026-12-04; an edit keeps the stored one); edit: the same fields for one word plus `path`); `GET /mine` → `{ submissions: [{ path, entry, pullRequest }] }` (own open submissions) or 401; since H4 `GET /discussion?headword=<id>` and `POST /comment`, since H6 `GET /questions`, `GET /question?number=<n>`, `POST /question` and `POST /answer` (§ Headwords) |
 | Responses | `{ pullRequest: { url, number } }`, or `{ error: <code> }` with codes `invalid` (+ `errors` from `lib/entry.js`), `already_submitted` (+ `keys`), `cap_contributor`, `cap_total`, `in_review`, `not_found`, `unchanged`, `signed_out`, `forbidden_origin`, `too_large`, `try_later`, and since H4 `reauth`, `comment_refused` — the site maps codes to Taiwanese text |
 | Session | 24 hours, cookie `__Host-session`; the OAuth `state` + PKCE verifier sit in a signed 10-minute `__Host-oauth` cookie (`__Host-`: no sibling subdomain can plant either); each signed value carries its use, so one is never accepted as the other; the GitHub user token is used for `/user` and narrowed for commenting (H4: `__Host-token`, AES-GCM, as long as the shorter of the two GitHub tokens and the session, revoked on sign-out) |
 | Installation token | App JWT (`iss` = client ID) → `GET /repos/{repo}/installation` → token limited to this repository and `contents` + `pull_requests` + `discussions: write`; cached per isolate until five minutes before expiry |
@@ -196,7 +194,7 @@ Current state (2026-11-27). Superseded wording and dated decisions live in git h
 
 - **Build**: static, no bundler; native ES modules, `dist/` mirrors the repo so `site/*.js` imports `../lib/entry.js` directly. `scripts/build-site.js` copies every `site/*.js`, writes the modulepreload list, builds `search.json` (every entry, community and iTaigi alike, since 2026-11-28) and `home.json` (`scripts/home.js`: the newest community words and the word-of-the-day pool), and adds Pe̍h-ōe-jī and 方音符號 at build time through the `vendor/taigi-converter` submodule. No npm dependencies (D3 removed with the bubble map, 2026-12-02). Fonts come from kautian-mirror on the same origin. Local preview: `make preview` (`scripts/serve.js`).
 - **Modules**: `app.js` router and page shells; `page.js` frame (title, back button); `data.js` cached loaders; `search-box.js`; `home.js` homepage words; `form.js` widgets; `submit-page.js`; `cards.js` cards; `word-parts.js` (incl. contributor pictures); `strings.js` UI text; `logic.js` DOM-free logic shared with the build scripts.
-- **Pages** (homepage redesign 2026-12-02: bubble map and statistics removed, maintainer — most dictionary sites show neither): `#/` home — the slogan, a search box, then ruled section heads over cards, each card one link that lifts on hover (maintainer 2026-12-02): 今仔日 ê 詞 (one entry a day, community words every 7th day), 新貢獻 ê 詞 (the newest 100 community words, 10 a page with 頂一頁 / 後一頁, picture and date), every tag with its Tâi-lô (as 教典's 分類索引). Wide screens put the entry beside the list. `#/search` — 揣詞 page with its own search box (no longer linked from the bar, maintainer 2026-12-02). `#/submit` — the form. `#/tag/<name>`, `#/contributor/<name>` (both in the wide column), `#/word/<hanji>/<tl>` — card pages, 60 cards then more on scroll. Subpages have a back button above the title.
+- **Pages** (homepage redesign 2026-12-02: bubble map and statistics removed, maintainer — most dictionary sites show neither): `#/` home — the slogan, a search box, then ruled section heads over cards, each card one link that lifts on hover (maintainer 2026-12-02): 今仔日 ê 詞 (one entry a day, every eligible word alike since 2026-12-04; community words every 7th day before), 新貢獻 ê 詞 (the newest 100 community words, 10 a page with 頂一頁 / 後一頁, picture and date), every tag with its Tâi-lô (as 教典's 分類索引). Wide screens put the entry beside the list. `#/search` — 揣詞 page with its own search box (no longer linked from the bar, maintainer 2026-12-02). `#/submit` — the form. `#/tag/<name>`, `#/contributor/<name>` (both in the wide column), `#/word/<hanji>/<tl>` — card pages, 60 cards then more on scroll. Subpages have a back button above the title.
 - **Top bar** (2026-12-02): a light site bar — the site name at the left (the way home), 我貢獻 ê 詞 and 問問題 as text links and 提交新詞 the one filled button at the right, with the signed-in greeting; under 48rem the links and greeting fold into a ☰ popover. The announcement strip was removed (maintainer).
 - **Sidebar**: 語言, 外觀, 字型, 台羅 / 白話字 / 方音符號 switches. Docked and collapsible on wide screens, a drawer on phones. Choices are `<html data-*>` attributes restored before first paint. 外觀 and the reading switches share kautian-mirror's `settings` key; 字型 and 語言 are this site's own (`community-settings`), since kautian-mirror saves its 芫荽 default into the shared key (2026-11-27).
 - **Languages** (2026-11-27): Taiwanese (default), Japanese, English for all interface text and the 27 tag names (`site/strings.js`, `site/tags.js` labels); entry data is never translated. Every Hanji of the Taiwanese text occurs in a 教典 headword (`make check-hanji ODS=kautian.ods`); 台語 is kept although 教典 writes 臺語 (maintainer 2026-11-27).
@@ -284,7 +282,7 @@ one example per row; the entry point is the last tip above the 提交新詞 form
 
 | Piece | Scope (grounded in code) |
 |---|---|
-| `site/batch-template.csv` | Header `hanji,tl,accents,tags,place,meaning,example_hanji,example_tl,note` + one sample row; copied to `dist/` by `scripts/build-site.js`. |
+| `site/batch-template.csv` | Header `hanji,tl,accents,tags,place,example_hanji,example_tl,note` (`meaning` until 2026-12-04) + one sample row; copied to `dist/` by `scripts/build-site.js`. |
 | `.github/ISSUE_TEMPLATE/batch.yml` | Issue form: CSV textarea (paste or attach a `.csv`), CC0 checkbox. The issue author is the contributor. |
 | `site/submit-page.js` `submitTips` | 「若有準備 CSV 檔案，請來遮 ap-lóo，用這个範本阮較好處理。」 as the last tip above the new-word form (not on 修改). |
 | `scripts/import-batch.js` | `make import-batch ISSUE=12` (or `CSV=… LOGIN=…`): reads the issue via `gh`, looks up the author's id, runs every row through `prepareEntry`, writes `entries/<login>/<key>.json` only when no row fails (else lists each problem by line). The maintainer commits on a branch and opens a PR with `Closes #12` — member mode in `scripts/validate.js`, so ownership checks do not apply; `MAX_WORDS` (form cap) does not apply either. |
@@ -460,7 +458,7 @@ claim, so `scripts/validate.js` lets only the contributor change it (the `displa
 `validate.js:87-88`). Existing files get `""`.
 
 **我遮嘛按呢講.** A button on every reading opens the form prefilled with that reading's Hanji and
-Tâi-lô and `join` = its path, with accents, 這个講法 and 說明 only (maintainer 2026-11-30); it posts the existing `/submit` (an attestation,
+Tâi-lô and `join` = its path, with accents, 這个講法 and 說明 only (maintainer 2026-11-30; 說明 hidden 2026-12-04); it posts the existing `/submit` (an attestation,
 D10). One's own reading shows 修改 instead. Still a pull request and a maintainer merge (D8); each
 one counts against `CAP_PER_CONTRIBUTOR` (5 open, `worker/wrangler.jsonc:20`).
 
@@ -824,7 +822,7 @@ round trip. `#/attest/<key>` (我遮嘛按呢講) unchanged. Drafts stay keyed b
    earliest attestation's or the official headword, `scripts/compile.js:34,72`, so it would not join
    this one): the row says to press 我遮嘛按呢講 on its card. The old 加一个讀音 let a pair others hold
    through after one confirmation (`form.attestedAdvice`); that attestation never moved headword.
-4. Shared: 這个講法 (provenance), 說明. No 解說 / 例句 / 標籤 — they belong to the headword.
+4. Shared: 這个講法 (provenance), 說明 (hidden 2026-12-04). No 解說 / 例句 / 標籤 — they belong to the headword.
 
 **新詞 form** (`#/submit/word`): today's 提交新詞 form unchanged in fields; 腔口 stays optional
 (maintainer 2026-12-02). Several words in it still each get their own headword (they are different
@@ -1613,7 +1611,7 @@ Maintainer choices (2026-12-03):
   (word page; tag and contributor pages since 2026-12-04) lists its 華語, official first, then iTaigi's and the community's. This lifts the 2026-11-21
   "no Mandarin on the site" for the card's 華語 line.
 - **BY-ND cells may be split** into one value each (「BY-ND 的格子可以拆」).
-- **`meaning` stays the Taiwanese 解說**; equivalents written into it move out.
+- **`meaning` stays the Taiwanese 解說**; equivalents written into it move out. (Removed 2026-12-04, § 解說 folds into 說明.)
 - Default (not asked): an outside pull request may not change `equivalents/`; a submission may only
   add to it since § Equivalents from the form (2026-12-04).
 
@@ -1865,7 +1863,7 @@ headword, so the cards are right and the files are not.
 ```json
 {
   "hanji": "八", "tl": "pueh", "headword": "0a15ee4ada350df8",
-  "accents": [], "place": "", "tags": [], "meaning": "", "examples": [], "note": "",
+  "accents": [], "place": "", "tags": [], "examples": [], "note": "",
   "provenance": "",
   "source": "",
   "contributor": "octocat", "contributor_id": 583231, "credits": [],
@@ -1957,3 +1955,64 @@ deleted (iTaigi contributor names from a shifted export column, 注音, Tâi-lô
 writes as is: 7-11, LED, YouTube, Google, Python …; 匿名 on 隱名 / 藏名 / 覕名). Left for a separate
 round: 22 of the deleted lines sit on iTaigi cards whose own columns are shifted (`hanji` holds the
 華語, `tl` the Taiwanese Hanji, e.g. 反芻 / 翻石).
+
+## 解說 folds into 說明 (2026-12-04)
+
+Maintainer 2026-12-04: 「我覺得解說欄位有點不必要」, then 「ok」 to folding it into 說明 (`note`).
+Since § Equivalents a card has its own 華語 / English / 日本語 lines and 例句 carry usage, so the
+one free-text field left is 說明; 10 of 25,495 files hold a `meaning`, all with an empty `note`.
+
+### Today (grounded in code)
+
+`meaning` is read at: `lib/entry.js:29,77,377` (limit 100, field, check); `worker/src/submit.js:19`
+`ENTRY_FIELDS`; `site/submit-page.js:191,204` (form field), `site/form.js:438`, `site/logic.js:411`
+`formToRaw`; `site/cards.js:192` (解說 line); `site/home.js:25,47` (今仔日 ê 詞 sense, newest-words
+line) fed by `scripts/home.js:53-91` (community slot every 7th day = a community word with a
+meaning); `scripts/compile.js:22,128` (CSV column); `scripts/import-batch.js:20,75`,
+`site/batch-template.csv`, `.github/ISSUE_TEMPLATE/batch.yml:13` (大批提交 columns);
+`scripts/accent-review.js:100,104` (「…」 in review lines); `scripts/fold.js:16` `MUST_BE_EMPTY`;
+`scripts/mock-worker.js`; `site/strings.js` `field.meaning`. TaigiKeyboard does not read
+`dictionary.csv` yet (no source for it in its `dictionary/`), so the CSV column can go.
+
+### Design
+
+- `meaning` leaves the schema (`FIELDS`, `LIMITS`, checks), the Worker's `ENTRY_FIELDS`, the form,
+  `formToRaw`, the card, the CSV, the 大批提交 columns (an old CSV with `meaning` fails loudly:
+  unknown column), `field.meaning` strings, mock words (their text moves to `note`).
+- Maintainer 2026-12-04, during the work: 「說明是給reviewer看的，保留，只是網站不需要顯示」 — the
+  note stays in the data and the CSV but no card or homepage shows it; then 「說明欄位都隱藏，如果真的有
+  需要我以後再打開」 — no form shows the 說明 field either (新詞, 我遮嘛按呢講, 腔口差), an edit keeps the
+  stored note (Worker), and `form.attestedAdvice` asks for a different accent or example instead of a
+  note; and 今仔日 ê 詞
+  picks from every word alike (「所有詞隨機挑選」: no community days, `COMMUNITY_EVERY` goes), the
+  same eligibility (all Hanji, ≤ 6 characters, a site tag). The newest words keep their row height
+  and lose the meaning line. On a card the 華語 / English / 日本語 lines follow the accents.
+- accent-review lines show a community contributor's note's first line in 「…」 instead of the meaning; fold keeps
+  refusing a file with a note (`MUST_BE_EMPTY` loses `meaning`).
+- Migration (one-off script, committed and deleted in the same push): every entry file loses
+  `meaning`; the 8 meaningful ones move into the empty `note` (鵝卵石 ×5's 表面金滑…, 蛤玖仔,
+  ha̋i-hàu, 出來 tshuaih); 落缽's 邋遢 becomes a 華語 equivalent of its card (`a479504c9cb0fd44`,
+  source `madmaxieee`); 講一聲's 講一聲 (the word itself) is dropped.
+- Behaviour changed (labelled): no 解說 field or line; no 說明 line on cards (the 8 moved
+  explanations are kept in the files for reviewers, no longer on the site); CSV loses its
+  `meaning` column (no reader counts columns yet); the word-of-the-day pool reshuffles.
+- Deploy: `gh pr list` empty; push, wait for Pages, then `npm --prefix worker run deploy`, then
+  list again. Between push and Worker deploy, the old Worker writes `meaning: ""` and its pull
+  request fails CI loudly (unknown field), nothing lost. A tab opened before the deploy and not
+  reloaded sends 解說 (dropped) and its 說明 (stored, or `""` on an edit, visible in the pull request).
+- Batch CSV keeps its `note` column: the maintainer reads batch issues, so a note there still reaches
+  the reviewer; it is the only way in while the forms hide the field. `field.note` stays in
+  `site/strings.js` for error labels and for turning the field back on.
+
+### Phases
+
+| Phase | Type | Scope | Status |
+|---|---|---|---|
+| M1 | `refactor(schema)` | everything above, tests, migration (`scripts/migrate-meaning.js`, deleted after), `README.md`, roadmap § Data model; Worker deploy | Done 2026-12-04 |
+
+### Best practices alignment
+
+- `rules/code-review-rules.md` §2 (one free-text field instead of two overlapping), §5 (callers
+  above). Deliberately not adopted: keeping `meaning` in the schema but hidden from the form (a
+  field nobody can fill stays a dead column); showing 華語 equivalents in its place on the homepage
+  (a separate design choice, not asked).

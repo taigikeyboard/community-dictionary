@@ -13,7 +13,7 @@ import { moveEquivalents } from './equivalents.js';
 const root = fileURLToPath(new URL('..', import.meta.url));
 // What a misspelt iTaigi file may carry besides tags and iTaigi names (none of the 2026-12-02
 // typo files carries more); anything else is fixed by hand.
-const MUST_BE_EMPTY = ['accents', 'place', 'meaning', 'examples', 'note', 'provenance', 'editors'];
+const MUST_BE_EMPTY = ['accents', 'place', 'examples', 'note', 'provenance', 'editors'];
 
 // a fold the checks turn down (skipped under skipRefused); any other error still stops the plan
 class Refusal extends Error {}

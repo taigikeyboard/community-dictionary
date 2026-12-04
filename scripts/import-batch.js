@@ -17,7 +17,7 @@ import { entryKey, entryPath, issueText, newHeadwordId, prepareEntry, taiwanDate
 //
 // The CSV layout is site/batch-template.csv: one word per row; accents and tags split by ";".
 
-export const COLUMNS = Object.freeze(['hanji', 'tl', 'accents', 'tags', 'place', 'meaning', 'example_hanji', 'example_tl', 'note']);
+export const COLUMNS = Object.freeze(['hanji', 'tl', 'accents', 'tags', 'place', 'example_hanji', 'example_tl', 'note']);
 const LIST_SEPARATOR = /[;；]/;
 // the issue form's CSV field (batch.yml `id: csv`), as GitHub renders it in the issue body
 const CSV_HEADING = /^### CSV\b.*$/m;
@@ -72,7 +72,6 @@ export async function rowsToEntries(rows, identity) {
       accents: splitList(v.accents),
       tags: splitList(v.tags),
       place: v.place,
-      meaning: v.meaning,
       examples: [{ hanji: v.example_hanji, tl: v.example_tl }],
       note: v.note,
       provenance: '',

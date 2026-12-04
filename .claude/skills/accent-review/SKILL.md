@@ -22,7 +22,7 @@ Talk to the maintainer in 台灣華語. Data and Tâi-lô stay as written.
 1. `npm run build` (the script reads `dist/search.json` and `dist/official.json`).
 2. `node scripts/accent-review.js candidates --limit 20` — one group a line:
    `紅麴 ‖ 官 âng-khak[官] ‖ âng-kiok (iTaigi)`. `‖` separates headwords (cards); `官` marks an official
-   headword or reading; `(…)` who gave it; `「…」` its meaning; a leading `[社群]` means a contributor's
+   headword or reading; `(…)` who gave it; `「…」` the first line of its note; a leading `[社群]` means a contributor's
    own file (not iTaigi's) could move. The first line says how many groups are left.
 3. Judge each group with the rules below and show the maintainer **one table**, most certain first:
 

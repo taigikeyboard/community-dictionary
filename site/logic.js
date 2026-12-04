@@ -408,7 +408,6 @@ export function formToRaw(values, identity) {
     accents,
     place: accents.includes(ACCENT_OTHER) ? (values.place ?? '') : '',
     tags: values.tags ?? [],
-    meaning: values.meaning ?? '',
     examples: values.examples ?? [],
     note: values.note ?? '',
     provenance: values.provenance ?? '',

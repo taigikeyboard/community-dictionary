@@ -16,7 +16,7 @@ const MAX_SUBMISSION_COMMITS = 20;
 // open pull requests are read 100 to a GraphQL page; past this many pages (fork spam) the Worker
 // refuses to work rather than miss a submission
 const MAX_PULL_REQUEST_PAGES = 3;
-const ENTRY_FIELDS = ['accents', 'tags', 'place', 'meaning', 'examples', 'note', 'provenance'];
+const ENTRY_FIELDS = ['accents', 'tags', 'place', 'examples', 'note', 'provenance'];
 
 // Every entry path a submission's commits have written or deleted, kept in its pull request body
 // (GitHub's file listing would cost a call per pull request, and reports a changed pair as a rename
@@ -409,6 +409,8 @@ export async function submitEdit(env, user, body) {
     editors: old.editors,
     headword,
     provenance: isOwner && body.provenance !== undefined ? body.provenance : old.provenance,
+    // the forms have no 說明 field (maintainer 2026-12-04: hidden for now), so an edit keeps the stored note
+    note: body.note !== undefined ? body.note : old.note,
   };
   const draft = draftEntry(body, body, identity);
   if (draft.issues.length > 0) throw new SubmitError(400, 'invalid', { issues: draft.issues });

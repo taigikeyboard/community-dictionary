@@ -66,7 +66,7 @@ export function renderAccentForm({ add = null, rows = null } = {}) {
   // the fields every reading shares besides Hanji (the rest of an entry stays empty)
   const sharedValues = () => {
     const data = new FormData(form);
-    return { note: data.get('note') ?? '', provenance: data.get('provenance') ?? '' };
+    return { provenance: data.get('provenance') ?? '' };
   };
   // what is typed, as the draft takeDraft reads back; picking a 詞目 leaves Hanji out, so the
   // chosen word's Hanji fills it there
@@ -79,10 +79,8 @@ export function renderAccentForm({ add = null, rows = null } = {}) {
     field('hanji', t('field.hanji'), hanji),
     h('div', { class: 'field form-box' }, h('span', { class: 'field-label' }, t('accent.readings')), h('p', { class: 'field-hint' }, t('accent.readingsHint')), readings.element),
     provenanceGroup(draft?.provenance),
-    field('note', t('field.note'), textInput('note', { multiline: true })),
     h('div', { class: 'actions' }, submit, notice),
   );
-  if (typeof draft?.note === 'string') form.elements.note.value = draft.note;
 
   // editing a reading or a field clears its error line at once; the next 提交 checks everything again
   const clearError = (event) => {

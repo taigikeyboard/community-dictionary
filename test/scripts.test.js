@@ -19,7 +19,7 @@ import { audioKey, mergeManifest, parseManifest, serializeManifest, withSynthesi
 import { pendingSounds } from '../scripts/audio-tts.js';
 import { align, findingLine, judgedKeys, kautianEvidence, parseAuditFixes, parseKept, placeTone, planAuto, spellingFindings, syllablesOf, withRefused } from '../scripts/audit.js';
 import { planFolds } from '../scripts/fold.js';
-import { buildHome, COMMUNITY_EVERY, DAILY, DAILY_LONGEST } from '../scripts/home.js';
+import { buildHome, DAILY, DAILY_LONGEST } from '../scripts/home.js';
 import { HOME_RECENT } from '../site/logic.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
 import { accentEntry, KEY } from './fixtures.js';
@@ -315,8 +315,8 @@ test('compile merges attestations of one pair into one row', async () => {
   assert.deepEqual(rows[0].attestations.map((a) => a.contributor), ['mallory', 'octocat']);
   assert.equal(
     toCsv(rows),
-    'key,hanji,tl,accents,tags,place,meaning,examples,note,contributors,headword,zh,en,ja\r\n' +
-      `${KEY},八,pueh,三峽偏泉腔; 鹿港偏泉腔,食食; 𨑨迌,,,,"a, ""b""\n鹿港講 pueh。",mallory; octocat,${KEY},,,\r\n`,
+    'key,hanji,tl,accents,tags,place,examples,note,contributors,headword,zh,en,ja\r\n' +
+      `${KEY},八,pueh,三峽偏泉腔; 鹿港偏泉腔,食食; 𨑨迌,,,"a, ""b""\n鹿港講 pueh。",mallory; octocat,${KEY},,,\r\n`,
   );
 });
 
@@ -478,12 +478,12 @@ const itaigiRow = (hanji, tl, tags, names) => ({
 });
 
 // a community attestation for the homepage tests: octocat's, tagged 食食, on `submitted`
-const attest = (submitted, extra = {}) => ({ tags: ['食食'], meaning: '', contributor: 'octocat', contributor_id: 583231, submitted, ...extra });
+const attest = (submitted, extra = {}) => ({ tags: ['食食'], contributor: 'octocat', contributor_id: 583231, submitted, ...extra });
 
 test('home buildHome: newest community words first, one row per headword', () => {
   const rows = [
     { key: 'k1', ...itaigiRow('米粉', 'bí-hún', ['食食'], ['阿明']) },
-    { key: 'k4', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-20', { meaning: '鹹 ê 粿' })]) },
+    { key: 'k4', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-20')]) },
     { key: 'k5', ...communityRow('', 'kué-á', [attest('2026-11-28', { contributor: 'hubot', contributor_id: 480938, credits: ['阿雲'] })]) },
     // an imported list stays out, under the project's account or a contributor's own
     { key: 'k6', ...communityRow('書', 'sir', [attest('2026-12-03', { contributor: 'taigikeyboard', contributor_id: 241070258, source: 'khpoo', credits: ['實齋'] })]) },
@@ -496,12 +496,12 @@ test('home buildHome: newest community words first, one row per headword', () =>
   ];
   // trace: iTaigi, k6 and k7 (imported lists) left out; k8 (the list's account, own word) and k9
   // (another account, import day) kept; newest first; a credited name gets the grey picture (id null); k4 + k6 share
-  // headword k4 → one row, newest (k6, 11-22) first, meaning from k4
+  // headword k4 → one row, newest (k6, 11-22) first
   assert.deepEqual(buildHome(rows).recent, [
-    { hanji: '粿', tls: ['kué'], meaning: '', name: 'octocat', id: 583231, submitted: '2026-12-03' },
-    { hanji: '', tls: ['kué-á'], meaning: '', name: '阿雲', id: null, submitted: '2026-11-28' },
-    { hanji: '鵝卵石', tls: ['gô-nn̄g-tsio̍h'], meaning: '', name: 'octocat', id: 8628439, submitted: '2026-11-27' },
-    { hanji: '鹹粿', tls: ['kiâm-ké', 'kiâm-kué'], meaning: '鹹 ê 粿', name: 'octocat', id: 583231, submitted: '2026-11-22' },
+    { hanji: '粿', tls: ['kué'], name: 'octocat', id: 583231, submitted: '2026-12-03' },
+    { hanji: '', tls: ['kué-á'], name: '阿雲', id: null, submitted: '2026-11-28' },
+    { hanji: '鵝卵石', tls: ['gô-nn̄g-tsio̍h'], name: 'octocat', id: 8628439, submitted: '2026-11-27' },
+    { hanji: '鹹粿', tls: ['kiâm-ké', 'kiâm-kué'], name: 'octocat', id: 583231, submitted: '2026-11-22' },
   ]);
   // the newest reading has no Hanji, an older one does → the row shows the Hanji
   const noHanji = [{ key: 'n1', ...communityRow('粿', 'kué', [attest('2026-11-20')]) }, { key: 'n2', headword: 'n1', ...communityRow('', 'ké', [attest('2026-11-25')]) }];
@@ -568,7 +568,7 @@ test('accent-review: the earliest reading leads, every file of a moving reading 
   // writeJoin: only the headword changes, in canonical form; a file already on the target is left alone
   const base = mkdtempSync(join(tmpdir(), 'accent-review-'));
   context.after(() => rmSync(base, { recursive: true, force: true }));
-  const entry = { hanji: '鹹粿', tl: 'kiâm-ké', headword: 'c1', accents: [], tags: [], place: '', meaning: '鹹', examples: [], note: '', provenance: '', contributor: 'octocat', contributor_id: 583231, submitted: '2026-11-25', editors: [] };
+  const entry = { hanji: '鹹粿', tl: 'kiâm-ké', headword: 'c1', accents: [], tags: [], place: '', examples: [], note: '', provenance: '', contributor: 'octocat', contributor_id: 583231, submitted: '2026-11-25', editors: [] };
   mkdirSync(join(base, 'entries', 'octocat'), { recursive: true });
   writeFileSync(join(base, 'entries', 'octocat', 'c1.json'), serializeEntry(entry));
   assert.deepEqual(writeJoin({ target: 'c2', files: ['entries/octocat/c1.json'] }, base), ['entries/octocat/c1.json']);
@@ -578,11 +578,7 @@ test('accent-review: the earliest reading leads, every file of a moving reading 
 
 test('home buildHome: the word-of-the-day pool', () => {
   const itaigi = Array.from({ length: DAILY + 20 }, (_, i) => ({ key: `i${i}`, ...itaigiRow(`米${'粉'.repeat(1 + (i % 3))}`, `bí-hún${i}`, ['食食'], ['阿明']) }));
-  const community = [
-    { key: 'k1', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-20', { meaning: '鹹 ê 粿' })]) },
-    // the same spelling with another reading: one word of the day per spelling
-    { key: 'k2', ...communityRow('鹹粿', 'kiâm-ké', [attest('2026-11-20', { meaning: '鹹 ê 粿' })]) },
-  ];
+  const community = [{ key: 'k1', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-20', { note: '審查用' })]) }];
   const refused = [
     { key: 'x1', ...itaigiRow('一', 'it', [], ['匿名']) }, // no site tag
     { key: 'x2', ...itaigiRow('lam-á-khóng車', 'lam-á-khóng-tshia', ['交通'], ['阿明']) }, // not all Hanji
@@ -592,13 +588,12 @@ test('home buildHome: the word-of-the-day pool', () => {
   const daily = buildHome(rows).daily;
   assert.equal(daily.length, DAILY);
   assert.ok(daily.every((word) => /^\p{Script=Han}+$/u.test(word.hanji) && [...word.hanji].length <= DAILY_LONGEST && word.tags.length > 0));
-  // trace: one community spelling (鹹粿) on days 0, 7, 14, …; never on the other days
-  daily.forEach((word, day) => assert.equal(word.hanji === '鹹粿', day % COMMUNITY_EVERY === 0, `day ${day}`));
-  assert.equal(daily[0].meaning, '鹹 ê 粿');
+  // every word alike (maintainer 2026-12-04): a word of the day carries no note, the order is stable
+  assert.ok(daily.every((word) => Object.keys(word).join() === 'hanji,tl,tags'));
   assert.deepEqual(buildHome([...rows].reverse()).daily, daily);
-  // a new community word changes only the community days
-  const more = buildHome([...rows, { key: 'k3', ...communityRow('粿', 'kué', [attest('2026-12-01', { meaning: '粿', contributor: 'hubot', contributor_id: 480938 })]) }]).daily;
-  daily.forEach((word, day) => day % COMMUNITY_EVERY !== 0 && assert.deepEqual(more[day], word));
+  assert.ok(!daily.some((word) => ['一', 'lam-á-khóng車', '做惡做毒騎馬碌硞'].includes(word.hanji)));
+  // a community word is no different: with a pool smaller than DAILY, all of them, 鹹粿 among them
+  assert.ok(buildHome([...itaigi.slice(0, 10), ...community]).daily.some((word) => word.hanji === '鹹粿'));
 });
 
 test('import-batch parses quoted CSV cells, CRLF and a BOM', () => {
@@ -694,7 +689,7 @@ test('planFolds: a card whose readings fold into two cards keeps its equivalents
   const rows = [];
   const add = async (hanji, tl, headword) => {
     const entry = {
-      hanji, tl, headword, accents: [], tags: [], place: '', meaning: '', examples: [], note: '', provenance: '',
+      hanji, tl, headword, accents: [], tags: [], place: '', examples: [], note: '', provenance: '',
       contributor: 'taigikeyboard', contributor_id: 241070258, submitted: '2026-11-28', editors: [], source: 'itaigi', credits: ['阿明'],
     };
     const key = await entryKey(hanji, tl);
@@ -717,7 +712,7 @@ test('typo-fix: pending groups, the fold plan, its refusals and a rerun', async 
   context.after(() => rmSync(base, { recursive: true, force: true }));
   mkdirSync(join(base, 'entries', 'taigikeyboard'), { recursive: true });
   const itaigiFile = (hanji, tl, headword, tags, names, submitted, extra = {}) => ({
-    hanji, tl, headword, accents: [], tags, place: '', meaning: '', examples: [], note: '', provenance: '',
+    hanji, tl, headword, accents: [], tags, place: '', examples: [], note: '', provenance: '',
     contributor: 'taigikeyboard', contributor_id: 241070258, submitted, editors: [], source: 'itaigi', credits: names, ...extra,
   });
   const files = new Map();
@@ -739,8 +734,8 @@ test('typo-fix: pending groups, the fold plan, its refusals and a rerun', async 
   // 兜: tāu, untagged, under an official reading → a bare duplicate, deleted only
   await add(itaigiFile('兜', 'tāu', 'eeeeeeeeeeeeeeee', [], ['阿明'], '2026-11-28'));
   await official('兜', 'tau', 'ffffffffffffffff');
-  // 甘: a meaning on the wrong file; 來: the wrong reading is official; 粿: only a contributor has the right one
-  await add(itaigiFile('甘', 'kâm', '1111111111111111', [], ['阿明'], '2026-11-28', { meaning: '甜' }));
+  // 甘: a note on the wrong file; 來: the wrong reading is official; 粿: only a contributor has the right one
+  await add(itaigiFile('甘', 'kâm', '1111111111111111', [], ['阿明'], '2026-11-28', { note: '甜' }));
   await official('來', 'lâi', '2222222222222222');
   await add(itaigiFile('粿', 'kè', '3333333333333333', [], ['阿明'], '2026-11-28'));
   rows.push({ key: await entryKey('粿', 'ké'), hanji: '粿', tl: 'ké', headword: '4444444444444444', attestations: [{ ...accentEntry(), source: '', credits: [] }] });
@@ -780,7 +775,7 @@ test('typo-fix: pending groups, the fold plan, its refusals and a rerun', async 
   ]);
 
   const refuse = (line) => planFixes(rows, parseFixes(`h\n2026-12-02\t${line}\t\n`), decisions, base);
-  await assert.rejects(refuse('甘\tkâm\tkam'), /carries meaning; fix it by hand/);
+  await assert.rejects(refuse('甘\tkâm\tkam'), /carries note; fix it by hand/);
   await assert.rejects(refuse('來\tlâi\tlāi'), /wrong reading is official/);
   await assert.rejects(refuse('粿\tkè\tké'), /only a contributor's file holds the right reading/);
   await assert.rejects(refuse('卉\tHùi\thùi'), /share one key/);
@@ -896,7 +891,7 @@ test('audit: spelling findings, ledgers and the auto plan', async (context) => {
   context.after(() => rmSync(base, { recursive: true, force: true }));
   mkdirSync(join(base, 'entries', 'taigikeyboard'), { recursive: true });
   const itaigi = (hanji, tl, extra = {}) => ({
-    hanji, tl, headword: 'aaaaaaaaaaaaaaaa', accents: [], tags: [], place: '', meaning: '', examples: [], note: '', provenance: '',
+    hanji, tl, headword: 'aaaaaaaaaaaaaaaa', accents: [], tags: [], place: '', examples: [], note: '', provenance: '',
     contributor: 'taigikeyboard', contributor_id: 241070258, submitted: '2026-11-28', editors: [], source: 'itaigi', credits: ['阿明'], ...extra,
   });
   const rows = [];
@@ -912,7 +907,7 @@ test('audit: spelling findings, ledgers and the auto plan', async (context) => {
   await add(itaigi('一百', 'tsi̍t-pà'));
   await add(itaigi('夷', 'ì'));
   await add(itaigi('出來', 'tshuaih'));
-  await add(itaigi('林濁水', 'Lîm Tso̍k-súi', { meaning: '人名' }));
+  await add(itaigi('林濁水', 'Lîm Tso̍k-súi', { note: '人名' }));
   rows.push({ key: await entryKey('來', 'lâi'), hanji: '來', tl: 'lâi', headword: 'ffffffffffffffff', official: { sources: [], accents: [], tags: [] }, attestations: [] });
   const evidence = {
     syllables: new Set(['tsuí', 'sòo', 'huì', 'suí', 'hiáng', 'luî', 'tsi̍t', 'ì', 'î', 'lîm', 'tso̍k', 'lâi']),
@@ -948,17 +943,17 @@ test('audit: spelling findings, ledgers and the auto plan', async (context) => {
   const again = spellingFindings(rows, evidence, await judgedKeys(fixes, kept));
   assert.deepEqual(again.map((f) => f.row.hanji), ['出來', '媠', '響雷', '水素', '卉', '林濁水']);
 
-  // trace: 卉 Hùi is named by an accent-review decision and 林濁水 carries a meaning, so the fold
+  // trace: 卉 Hùi is named by an accent-review decision and 林濁水 carries a note, so the fold
   // refuses both and they turn into review lines; 水素 becomes a new reading
   const reviewed = new Set([await entryKey('卉', 'Hùi')]);
   const auto = await planAuto(rows, findings, '2026-12-02', reviewed, base);
   assert.deepEqual(auto.lines, [{ date: '2026-12-02', check: 'spelling-auto', hanji: '水素', wrong: 'tsúi-sòo', right: 'tsuí-sòo', note: '' }]);
-  assert.deepEqual(auto.refused.map((r) => [r.fold.hanji, r.why.replace(/^.*: /, '')]), [['卉', 'an accent-review decision names this spelling'], ['林濁水', 'entries/taigikeyboard/' + (await entryKey('林濁水', 'Lîm Tso̍k-súi')) + '.json carries meaning; fix it by hand']]);
+  assert.deepEqual(auto.refused.map((r) => [r.fold.hanji, r.why.replace(/^.*: /, '')]), [['卉', 'an accent-review decision names this spelling'], ['林濁水', 'entries/taigikeyboard/' + (await entryKey('林濁水', 'Lîm Tso̍k-súi')) + '.json carries note; fix it by hand']]);
   assert.deepEqual(auto.steps, ['水素 tsúi-sòo → tsuí-sòo: new reading']);
   assert.deepEqual(auto.writes.map((w) => JSON.parse(w.text).tl), ['tsuí-sòo']);
   const reviewNow = withRefused(findings, auto.refused).filter((f) => f.issues.length > 0);
   assert.deepEqual(reviewNow.slice(-2).map((f) => [f.row.hanji, f.issues[0].kind]), [['卉', 'tone'], ['林濁水', 'tone']]);
-  assert.match(of(reviewNow, '林濁水').issues[0].detail, /^→ Lîm Tso̍k-suí（自動修正被拒：.*carries meaning/);
+  assert.match(of(reviewNow, '林濁水').issues[0].detail, /^→ Lîm Tso̍k-suí（自動修正被拒：.*carries note/);
 
   // skipRefused: a contributor's file and a second line on one wrong reading are refused and listed,
   // the other lines still planned; without it the first refusal stops the plan

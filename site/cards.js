@@ -164,7 +164,7 @@ function creditLinks(attestations, names) {
   });
 }
 
-// One reading of a headword card: a row merges its attestations (accents, meaning, examples, note,
+// One reading of a headword card: a row merges its attestations (accents, examples,
 // who is credited; a word brought over from iTaigi credits its iTaigi names and links
 // iTaigi). An official reading (roadmap § Official base words) puts its dictionary's accents ahead
 // of the community's and names its sources (教典 linked to the word's page) with iTaigi in the
@@ -179,21 +179,18 @@ function creditLinks(attestations, names) {
 // its source), or the 教典 例句 quoted on this reading (word page only), follow the community's in 例句.
 // `equivalents` { lang: [value] }, the card's 華語 / English / 日本語 (roadmap § Equivalents; from the
 // row carrying them, scripts/compile.js withEquivalents), sit on its first reading
-// after the meaning. A 俗唸作 / 合音唸作 reading is labelled after its Tâi-lô.
+// after the accents. A 俗唸作 / 合音唸作 reading is labelled after its Tâi-lô.
 function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], equivalents = {} }) {
   const { attestations } = row;
   const own = user ? attestations.find((a) => a.contributor_id === user.id) : null;
   const target = own ?? attestations[0] ?? null;
-  const pick = (field) => unique(attestations.map((a) => a[field]));
   const tags = rowTags(row);
   const accents = rowAccents(row);
   const details = [
     [t('field.accents'), listJoin(accents)],
-    [t('field.meaning'), pick('meaning').join('\n')],
     // 、, not listJoin's comma: a 華語 value may itself hold one (人為刀俎，我為魚肉)
     ...EQUIVALENT_LANGS.map((lang) => [t(`field.${lang}`), (equivalents[lang] ?? []).join('、')]),
     [t('field.examples'), exampleList([...attestations.flatMap((a) => a.examples), ...examples])],
-    [t('field.note'), pick('note').join('\n')],
   ].filter(([, value]) => value !== '' && value !== null);
   const contributors = unique(attestations.flatMap(credit));
   const itaigiWord = attestations.some(fromItaigi);

@@ -92,20 +92,20 @@ export function findCandidates(rows, decisions = []) {
   return candidates.sort((a, b) => compare(a.hanji, b.hanji));
 }
 
-// A reading as review lines show it: its spelling, whether it is official, who gave it, a meaning.
+// A reading as review lines show it: its spelling, whether it is official, who gave it, a note's first line.
 export const readingOf = (row) => ({
   tl: row.tl,
   official: isOfficial(row),
   by: [...new Set(row.attestations.map((a) => (fromItaigi(a) ? 'iTaigi' : a.contributor)))],
-  meaning: row.attestations.find((a) => a.meaning)?.meaning ?? '',
+  note: (row.attestations.find((a) => !fromItaigi(a) && a.note)?.note ?? '').split('\n')[0],
 });
 
 // e.g. âng-khak[官], âng-kiok (iTaigi) 「紅色的麴」
-export const readingLabel = (r) => `${r.tl}${r.official ? '[官]' : ''}${r.by.length > 0 ? ` (${r.by.join(', ')})` : ''}${r.meaning ? ` 「${r.meaning}」` : ''}`;
+export const readingLabel = (r) => `${r.tl}${r.official ? '[官]' : ''}${r.by.length > 0 ? ` (${r.by.join(', ')})` : ''}${r.note ? ` 「${r.note}」` : ''}`;
 
 // One group on one line for review: [社群] first when a contributor's own file could move, headwords
-// split by ‖ (官 marks an official headword or reading), each reading with who gave it and its
-// meaning, e.g. 紅麴 ‖ 官 âng-khak[官] ‖ âng-kiok (iTaigi)
+// split by ‖ (官 marks an official headword or reading), each reading with who gave it and the
+// first line of a note, e.g. 紅麴 ‖ 官 âng-khak[官] ‖ âng-kiok (iTaigi)
 export const candidateLine = ({ hanji, community, headwords }) =>
   [
     `${community ? '[社群] ' : ''}${hanji}`,

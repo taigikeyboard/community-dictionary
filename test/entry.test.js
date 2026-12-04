@@ -45,7 +45,7 @@ test('valid entries: every field but tl is optional', () => {
   // a missing word: Hanji and Tâi-lô only
   assert.deepEqual(errorsFor({ accents: [], note: '' }), []);
   // a new word that is also an accent variation
-  assert.deepEqual(errorsFor({ meaning: '網紅', examples: [{ hanji: '伊是網紅。', tl: 'I sī bāng-âng.' }, { hanji: '', tl: 'Tsit-ê.' }] }), []);
+  assert.deepEqual(errorsFor({ examples: [{ hanji: '伊是網紅。', tl: 'I sī bāng-âng.' }, { hanji: '', tl: 'Tsit-ê.' }] }), []);
   assert.deepEqual(errorsFor({ examples: [{ hanji: '', tl: 'I sī\nbāng-âng.' }] }), ['examples[0].tl: must be one line']);
   assert.deepEqual(errorsFor({ examples: [{ hanji: '', tl: '' }] }), ['examples[0]: empty']);
   assert.deepEqual(errorsFor({ examples: [{ tl: 'a', hanji: 'b' }] }), ['examples[0]: must be an object with hanji and tl, in that order']);
@@ -158,7 +158,7 @@ test('text must be clean, single-line and free of control characters', () => {
     'note: contains a control character U+000D',
   ]);
   assert.deepEqual(errorsFor({ note: 'a\u202Eb' }), ['note: contains a control character U+202E']);
-  assert.deepEqual(errorsFor({ meaning: 'a\u2028b' }), ['meaning: contains a control character U+2028']);
+  assert.deepEqual(errorsFor({ note: 'a\u2028b' }), ['note: contains a control character U+2028']);
   assert.deepEqual(errorsFor({ note: '👩\u200D💻' }), []);
 });
 

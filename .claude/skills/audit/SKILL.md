@@ -23,7 +23,7 @@ phases); joins stay with `/accent-review`.
 3. **Auto fixes** (maintainer 2026-12-02: rule-proven fixes need no batch OK):
    `node scripts/audit.js auto` (dry run) lists each fix and what the fold does (new reading, folds
    into the existing file, new file under the official reading); a `refused:` line is a file the fold
-   will not touch (a meaning, an accent…): it is not written and shows up in `spelling` as a `tone`
+   will not touch (a note, an accent…): it is not written and shows up in `spelling` as a `tone`
    line. For each `card goes: <hanji> <headword>` line, check the repository's discussions for a
    title ending ` · <headword>` (`gh api graphql`); when one exists, stop and ask the maintainer.
    An `equivalents follow:` line moves that card's 華語 (if any) with its readings; an `equivalents stay:`

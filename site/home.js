@@ -5,7 +5,7 @@ import { TAGS } from './tags.js';
 import { face, tagLink, tlSpan } from './word-parts.js';
 
 // The homepage under its search box (dist/home.json, scripts/home.js), set like a printed
-// dictionary (after 教典 and Wiktionary: ruled section heads, left-aligned entries, numbered senses):
+// dictionary (after 教典 and Wiktionary: ruled section heads, left-aligned entries):
 // 今仔日 ê 詞 as one entry on a card; 新貢獻 ê 詞, the community's newest words a card each with
 // who gave them and when, a page at a time; then every tag, as 教典's 分類索引.
 
@@ -13,7 +13,7 @@ import { face, tagLink, tlSpan } from './word-parts.js';
 export const sectionHead = (text, link = null) =>
   link ? h('div', { class: 'home-label home-label-row' }, h('h2', {}, text), link) : h('h2', { class: 'home-label' }, text);
 
-// 今仔日 ê 詞: the headword, its Tâi-lô, its meaning as sense 1 when the community gave one, its tags.
+// 今仔日 ê 詞: the headword, its Tâi-lô, its tags.
 const todayEntry = (word) => [
   h(
     'header',
@@ -22,7 +22,6 @@ const todayEntry = (word) => [
     h('a', { class: 'today-hanji', href: wordRoute(word.hanji, word.tl), style: `--chars: ${Math.max(3, [...word.hanji].length)}` }, word.hanji),
     h('p', { class: 'today-tl' }, tlSpan(word)),
   ),
-  word.meaning ? h('ol', { class: 'today-senses' }, h('li', {}, word.meaning)) : null,
   word.tags.length > 0 ? h('p', { class: 'today-tags' }, h('span', { class: 'today-tags-label' }, t('field.tags')), word.tags.map((name) => tagLink(name))) : null,
 ];
 
@@ -32,7 +31,7 @@ const shortDate = (date) => {
   return t('home.date', { month, day });
 };
 
-// One of the newest words: the word (a link to its page) and its readings on one line, the meaning,
+// One of the newest words: the word (a link to its page) and its readings on one line,
 // then who gave it and when.
 const recentRow = (word) =>
   h(
@@ -44,7 +43,6 @@ const recentRow = (word) =>
       h('a', { class: 'recent-hanji', href: wordRoute(word.hanji, word.tls[0]) }, word.hanji || word.tls.join(' / ')),
       word.hanji ? h('span', { class: 'result-tl tl' }, word.tls.join(' / ')) : null,
     ),
-    h('p', { class: 'recent-meaning' }, word.meaning),
     h('p', { class: 'recent-by' }, h('a', { class: 'recent-person', href: contributorRoute(word.name) }, face(word.id, 20), word.name), h('span', { class: 'recent-date' }, shortDate(word.submitted))),
   );
 

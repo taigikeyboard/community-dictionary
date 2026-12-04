@@ -11,7 +11,6 @@ import {
   equivalentGroup,
   errorSlot,
   EXAMPLE_LIST,
-  field,
   imeKey,
   isBlankRow,
   pairList,
@@ -22,7 +21,6 @@ import {
   showErrors,
   tagGroup,
   takeDraft,
-  textInput,
   WORD_LIST,
   wordValues,
 } from './form.js';
@@ -32,8 +30,8 @@ import { matchesPopover } from './search-box.js';
 import { describeIssues, listJoin, sentenceJoin, t, tParts } from './strings.js';
 
 // The 提交 choice (腔口差 or 新詞, roadmap § Two submission forms), the 新詞 form and its variants:
-// 修改 (one entry, anyone's) and 我遮嘛按呢講 (an attestation of a collected reading: accents, 這个講法
-// and 說明 only); its checks, sending it to the Worker, and the page after it is sent. The 腔口差
+// 修改 (one entry, anyone's) and 我遮嘛按呢講 (an attestation of a collected reading: accents and 這个講法
+// only); its checks, sending it to the Worker, and the page after it is sent. The 腔口差
 // form and 加一个讀音 are in accent-page.js.
 
 // a word row of the form lists only the closest few words already collected
@@ -170,9 +168,9 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     const row = el.closest('.word');
     return row && { anchor: row.querySelector('.word-fields'), values: () => wordValues(row) };
   }, WORD_ROW_LIMIT);
-  // the words share every field below them (one 解說, one set of 例句 and 標籤), so the box says
+  // the words share every field below them (one set of 例句 and 標籤), so the box says
   // that several words must be one meaning
-  // 我遮嘛按呢講 names its reading and asks only where it is said, how it is known and a note
+  // 我遮嘛按呢講 names its reading and asks only where it is said and how it is known
   const form = h(
     'form',
     { class: 'form', novalidate: true },
@@ -188,7 +186,6 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
             words,
           ),
           headword?.element,
-          field('meaning', t('field.meaning'), textInput('meaning')),
           // a new word's card only: 修改 changes one entry, and equivalents belong to the card
           edit ? null : equivalentGroup(draft),
           // 例句 in the same white box as 詞條 (styles.css .form-box)
@@ -197,13 +194,8 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     accentGroup(draft ?? {}),
     provenance,
     attest ? null : tagGroup(draft?.tags ?? []),
-    field('note', t('field.note'), textInput('note', { multiline: true })),
     h('div', { class: 'actions' }, submit, notice),
   );
-  // 我遮嘛按呢講 has no 解說 field
-  for (const name of ['meaning', 'note']) {
-    if (typeof draft?.[name] === 'string' && form.elements[name]) form.elements[name].value = draft[name];
-  }
 
   // Editing a row or a field clears its error line at once; the next 提交 checks everything again.
   const clearError = (event) => {

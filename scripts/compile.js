@@ -18,8 +18,8 @@ import { buildReference, readReference, referenceSummary } from './reference.js'
 // those rows hold (scripts/reference.js, CC BY-SA 4.0).
 
 // new columns go last, so a reader that counts columns keeps working (headword, then the
-// community's equivalents, roadmap § Equivalents)
-const CSV_HEADER = `key,hanji,tl,accents,tags,place,meaning,examples,note,contributors,headword,${EQUIVALENT_LANGS.join(',')}`;
+// community's equivalents, roadmap § Equivalents); meaning left with § 解說 folds into 說明
+const CSV_HEADER = `key,hanji,tl,accents,tags,place,examples,note,contributors,headword,${EQUIVALENT_LANGS.join(',')}`;
 const FORMULA_START_RE = /^[=+\-@\t\r]/;
 const NEEDS_QUOTES_RE = /[",\n]/;
 
@@ -125,7 +125,6 @@ export function toCsv(rows, equivalents = new Map()) {
       unique(pick('accents').flat()).join('; '),
       unique(pick('tags').flat()).join('; '),
       unique(pick('place')).join('\n'),
-      unique(pick('meaning')).join('\n'),
       // one line per example: Hanji / Tâi-lô
       unique(pick('examples').flat().map((e) => [e.hanji, e.tl].filter(Boolean).join(' / '))).join('\n'),
       unique(pick('note')).join('\n'),

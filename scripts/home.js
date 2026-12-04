@@ -1,4 +1,4 @@
-import { credit, fromItaigi } from '../lib/entry.js';
+import { credit } from '../lib/entry.js';
 import { HOME_RECENT, rowTags } from '../site/logic.js';
 import { TAG_NAMES } from '../site/tags.js';
 import { compare } from './compile.js';
@@ -9,9 +9,6 @@ import { compare } from './compile.js';
 
 // the word-of-the-day pool: a year of days before the pool comes round again
 export const DAILY = 366;
-// every so many days the word of the day is a community word with a meaning (day 0, 7, 14, …), so
-// the community's words keep coming back and a new one never shifts the other days' words
-export const COMMUNITY_EVERY = 7;
 // the longest word of the day in Hanji: longer ones would not fit the card on one line
 export const DAILY_LONGEST = 6;
 
@@ -40,8 +37,8 @@ export function buildHome(rows) {
   // one row per headword, as its card holds all its readings (鵝卵石 giâ / gô once): every community
   // attestation, newest first (same day: by Tâi-lô, so the build is stable), and a headword's row
   // takes its newest attestation's spelling, giver and date (under the name the cards credit; a
-  // credited name gets the grey picture, id null), its readings newest first, the first meaning, and
-  // an older reading's Hanji when the newest has none
+  // credited name gets the grey picture, id null), its readings newest first, and an older
+  // reading's Hanji when the newest has none
   const attestations = rows
     .flatMap((row) =>
       row.attestations
@@ -50,7 +47,6 @@ export function buildHome(rows) {
           headword: row.headword ?? row.key,
           hanji: row.hanji,
           tl: row.tl,
-          meaning: a.meaning,
           name: credit(a)[0],
           id: a.credits.length > 0 ? null : a.contributor_id,
           submitted: a.submitted,
@@ -58,10 +54,9 @@ export function buildHome(rows) {
     )
     .sort((a, b) => compare(b.submitted, a.submitted) || compare(a.tl, b.tl) || compare(a.name, b.name));
   const byHeadword = new Map();
-  for (const { headword, tl, meaning, ...newest } of attestations) {
-    const word = byHeadword.get(headword) ?? { ...newest, tls: [], meaning: '' };
+  for (const { headword, tl, ...newest } of attestations) {
+    const word = byHeadword.get(headword) ?? { ...newest, tls: [] };
     if (!word.tls.includes(tl)) word.tls.push(tl);
-    word.meaning ||= meaning;
     word.hanji ||= newest.hanji;
     byHeadword.set(headword, word);
   }
@@ -75,21 +70,10 @@ export function buildHome(rows) {
       .filter((name) => TAG_NAMES.includes(name))
       .sort((a, b) => TAG_NAMES.indexOf(a) - TAG_NAMES.indexOf(b));
     if (!HAN_ONLY.test(row.hanji) || [...row.hanji].length > DAILY_LONGEST || tags.length === 0) continue;
-    const meaning = row.attestations.find((a) => !fromItaigi(a) && a.meaning)?.meaning ?? '';
-    candidates.push({ key: row.key, hanji: row.hanji, tl: row.tl, tags, meaning });
+    candidates.push({ key: row.key, hanji: row.hanji, tl: row.tl, tags });
   }
-  // community words with a meaning (one per spelling) take every COMMUNITY_EVERY-th day, iTaigi's the
-  // rest, each in a stable shuffled order
-  const bySpelling = new Map();
-  for (const word of byHash(candidates.filter((word) => word.meaning))) if (!bySpelling.has(word.hanji)) bySpelling.set(word.hanji, word);
-  const community = [...bySpelling.values()];
-  const itaigi = byHash(candidates.filter((word) => !word.meaning));
-  const daily = [];
-  for (let day = 0, next = 0; day < DAILY; day += 1) {
-    const word = day % COMMUNITY_EVERY === 0 && community.length > 0 ? community[(day / COMMUNITY_EVERY) % community.length] : itaigi[next++];
-    if (!word) break;
-    daily.push({ hanji: word.hanji, tl: word.tl, tags: word.tags, meaning: word.meaning });
-  }
+  // every word alike, in a stable shuffled order (maintainer 2026-12-04: no community days)
+  const daily = byHash(candidates).slice(0, DAILY).map(({ hanji, tl, tags }) => ({ hanji, tl, tags }));
 
   return { recent, daily };
 }

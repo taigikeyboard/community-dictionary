@@ -435,9 +435,7 @@ export function readShared(form, exampleList) {
     accents: data.getAll('accents'),
     tags: data.getAll('tags'),
     place: data.get('place') ?? '',
-    meaning: data.get('meaning') ?? '',
     examples: filledPairs(exampleList),
-    note: data.get('note') ?? '',
     provenance: data.get('provenance') ?? '',
   };
 }

@@ -166,9 +166,9 @@ test('a word page card labels a 俗唸作 reading and lists the official example
   assert.equal(all('card-details').length, 1);
 });
 
-test('a word page card shows its 華語 and English once, on its first reading, after the meaning', () => {
+test('a word page card shows its 華語 and English once, on its first reading, after the accents; never the note', () => {
   const headword = 'f'.repeat(16);
-  const main = { key: KEY, hanji: '哼呻', tl: 'hainn-tshan', headword, attestations: [attestation({ meaning: '怨嘆' })] };
+  const main = { key: KEY, hanji: '哼呻', tl: 'hainn-tshan', headword, attestations: [attestation({ note: '審查用' })] };
   // the card's equivalents ride on whichever row compile put them on (withEquivalents)
   const other = { key: 'b'.repeat(16), hanji: '哼呻', tl: 'hainn-tshun', headword, equivalents: { zh: ['抱怨', '埋怨'], en: ['complain'] }, attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
   const list = new FakeElement('div');
@@ -177,7 +177,8 @@ test('a word page card shows its 華語 and English once, on its first reading, 
   const terms = (details) => [...details.walk()].filter((el) => el.tag === 'dt' || el.tag === 'dd').map((el) => el.textContent);
   const details = [...card.walk()].filter((el) => el.attributes.class === 'card-details');
   const first = terms(details[0]);
-  assert.deepEqual(first.slice(first.indexOf('解說'), first.indexOf('解說') + 6), ['解說', '怨嘆', '華語', '抱怨、埋怨', '英語', 'complain']);
+  assert.deepEqual(first.slice(first.indexOf('華語'), first.indexOf('華語') + 4), ['華語', '抱怨、埋怨', '英語', 'complain']);
+  assert.ok(!first.includes('說明') && !first.includes('審查用'));
   // the second reading's details (its attestation's own) carry no equivalents
   assert.ok(details.slice(1).every((d) => !terms(d).includes('華語')));
 });

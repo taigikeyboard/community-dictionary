@@ -2,7 +2,7 @@ import { TAG_BY_NAME } from './tags.js';
 
 // The interface text in Taiwanese (nan, the default), Japanese and English, and the helpers that
 // word it in the reader's language. DOM-free: scripts/check-hanji.js and the tests import it.
-// Entry data (words, readings, accents, meanings) is never translated; tag names get display
+// Entry data (words, readings, accents, examples) is never translated; tag names get display
 // labels from site/tags.js. Every Hanji in `nan` comes from 教典 (scripts/check-hanji.js).
 
 export const LANGUAGES = Object.freeze(['nan', 'ja', 'en']);
@@ -52,7 +52,6 @@ export const STRINGS = Object.freeze({
     'field.accents': '腔口',
     'field.tags': '標籤',
     'field.place': '其他腔口',
-    'field.meaning': '解說',
     'field.zh': '華語',
     'field.en': '英語',
     'field.ja': '日語',
@@ -78,7 +77,7 @@ export const STRINGS = Object.freeze({
     'form.contributorHas': '原貢獻者已經提交過這个詞',
     'form.attested': '{word}：{people} 已經提交過',
     'form.official': '{word}：{source} 有收錄',
-    'form.attestedAdvice': '{list}。腔口無仝抑是有補充，請寫佇「說明」才閣送一擺。',
+    'form.attestedAdvice': '{list}。若有無仝 ê 腔口抑是例句，請閣送一擺。',
     'submit.title': '提交新詞',
     'submit.choose': '提交',
     'submit.hint': '一般詞彙、新詞',
@@ -246,7 +245,6 @@ export const STRINGS = Object.freeze({
     'field.accents': '訛り',
     'field.tags': 'タグ',
     'field.place': 'その他の訛り',
-    'field.meaning': '意味',
     'field.zh': '中国語',
     'field.en': '英語',
     'field.ja': '日本語',
@@ -272,7 +270,7 @@ export const STRINGS = Object.freeze({
     'form.contributorHas': '元の投稿者がすでにこの語を投稿しています',
     'form.attested': '{word}：{people} さんが投稿済みです',
     'form.official': '{word}：{source}に収録されています',
-    'form.attestedAdvice': '{list}。訛りの違いや補足があれば「備考」に書いてから、もう一度送信してください。',
+    'form.attestedAdvice': '{list}。訛りや例文が違う場合は、もう一度送信してください。',
     'submit.title': '新しい語を投稿',
     'submit.choose': '投稿',
     'submit.hint': '一般の語・新しい語',
@@ -440,7 +438,6 @@ export const STRINGS = Object.freeze({
     'field.accents': 'Accent',
     'field.tags': 'Tags',
     'field.place': 'Other accent',
-    'field.meaning': 'Meaning',
     'field.zh': 'Mandarin',
     'field.en': 'English',
     'field.ja': 'Japanese',
@@ -466,7 +463,7 @@ export const STRINGS = Object.freeze({
     'form.contributorHas': 'The original contributor has already submitted this word',
     'form.attested': '{word}: already submitted by {people}',
     'form.official': '{word}: listed in {source}',
-    'form.attestedAdvice': '{list}. If your accent differs or you have more to add, write it under "Note" and submit again.',
+    'form.attestedAdvice': '{list}. If your accent or examples differ, submit again.',
     'submit.title': 'Submit a word',
     'submit.choose': 'Submit',
     'submit.hint': 'Ordinary words and new words',

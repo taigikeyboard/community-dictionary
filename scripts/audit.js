@@ -219,7 +219,7 @@ export const parseKept = (text) => parseLedger(KEPT, ['date', 'check', 'hanji', 
 export const judgedKeys = async (fixes, kept) =>
   new Set(await Promise.all([...fixes.map((f) => entryKey(f.hanji, f.wrong)), ...kept.map((k) => entryKey(k.hanji, k.tl))]));
 
-// fixes.tsv lines planned through the fold; a line it refuses (a contributor's own file, a meaning,
+// fixes.tsv lines planned through the fold; a line it refuses (a contributor's own file, a note,
 // a reading `refuse` names…) is left out and listed in `refused` with the reason.
 const planLines = (rows, lines, refuse, base) => planFolds(rows, lines, { ledger: FIXES, refuse, skipRefused: true }, base);
 

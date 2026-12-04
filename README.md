@@ -33,9 +33,8 @@ shard: the first two hex characters of the key or headword.
 | `headword` | The card this reading belongs to |
 | `accents`, `place` | 教典's ten accents or 其他; `place` is the text for 其他 |
 | `tags` | Up to 5 semantic tags |
-| `meaning` | 解說, in Taiwanese |
 | `examples` | Up to 5 `{ hanji, tl }` sentences |
-| `note` | The contributor's explanation, including where the word was seen |
+| `note` | The contributor's explanation for the reviewer, including where the word was seen; hidden on the site and its forms for now |
 | `provenance` | `""` not said, `heard`, or `coined` |
 | `source` | `""` given on the site, or the one-time import it came from: `itaigi`, `khpoo` (實齋's 腔口差 list), `luke871016` (建中's lists); never changes |
 | `contributor`, `contributor_id` | GitHub login and id; ownership goes by the id. iTaigi and 實齋's list sit under the project account `taigikeyboard` |

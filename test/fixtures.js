@@ -14,7 +14,6 @@ export const accentEntry = () => ({
   accents: ['鹿港偏泉腔'],
   place: '',
   tags: ['食食'],
-  meaning: '',
   examples: [],
   note: '鹿港講 pueh。',
   provenance: '',

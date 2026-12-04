@@ -80,8 +80,8 @@ test('searchRows matches hanji or the start of a tl syllable', () => {
 
 test('formToRaw keeps place only with the 其他 accent', () => {
   const identity = { login: 'octocat', id: 1, today: '2026-11-20' };
-  const raw = formToRaw({ hanji: '手機', tl: 'tshiú-ki', accents: ['鹿港偏泉腔'], place: 'x', meaning: '手機', note: '' }, identity);
-  assert.deepEqual([raw.accents, raw.place, raw.meaning], [['鹿港偏泉腔'], '', '手機']);
+  const raw = formToRaw({ hanji: '手機', tl: 'tshiú-ki', accents: ['鹿港偏泉腔'], place: 'x', note: '' }, identity);
+  assert.deepEqual([raw.accents, raw.place, 'meaning' in raw], [['鹿港偏泉腔'], '', false]);
   assert.equal(formToRaw({ tl: 'a', accents: ['其他'], place: '澎湖' }, identity).place, '澎湖');
 });
 
@@ -127,7 +127,7 @@ test('findExisting: exact pair first, both fields searched', () => {
 });
 
 test('checkBatch: per-row errors, shared errors once, blank rows skipped, repeats flagged', async () => {
-  const shared = { accents: ['其他'], place: '', meaning: '', note: '' };
+  const shared = { accents: ['其他'], place: '', note: '' };
   const { entries, errors } = await checkBatch(shared, [
     { hanji: '網紅', tl: 'bāng-âng' },
     { hanji: '', tl: '' },

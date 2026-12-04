@@ -46,13 +46,13 @@ const env = {
 
 // collected words of the fake contributor, on the fake main branch and in dist/search.json
 const FAKE_WORDS = [
-  { hanji: '測試', tl: 'tshik-tshì', meaning: '假資料：試看覓', tags: ['讀冊'] },
+  { hanji: '測試', tl: 'tshik-tshì', note: '假資料：試看覓', tags: ['讀冊'] },
   // shows a card's 修改：… line
-  { hanji: '假資料', tl: 'ké tsu-liāu', meaning: '假資料：毋是真 ê 詞', tags: [], editors: [{ login: 'editor-demo', id: 1000002 }] },
+  { hanji: '假資料', tl: 'ké tsu-liāu', note: '假資料：毋是真 ê 詞', tags: [], editors: [{ login: 'editor-demo', id: 1000002 }] },
   // shows a credited name on the card and the grey default picture on the homepage
-  { hanji: '署名', tl: 'sū-miâ', meaning: '假資料：用顯示 ê 名', tags: [], credits: ['測試社團'] },
+  { hanji: '署名', tl: 'sū-miâ', note: '假資料：用顯示 ê 名', tags: [], credits: ['測試社團'] },
   // a second reading of kuragegurashi's 出來 tshuaih: shows a headword card with two readings
-  { hanji: '出來', tl: 'tshaih', meaning: '假資料：tshuaih 無 u ê 講法', tags: [], headword: '3d8f42b33e76096d', provenance: 'heard' },
+  { hanji: '出來', tl: 'tshaih', note: '假資料：tshuaih 無 u ê 講法', tags: [], headword: '3d8f42b33e76096d', provenance: 'heard' },
 ];
 const gh = fakeGitHub(USER);
 globalThis.fetch = gh.fetch;
@@ -75,9 +75,8 @@ for (const word of FAKE_WORDS) {
     accents: [],
     place: '',
     tags: word.tags,
-    meaning: word.meaning,
     examples: [],
-    note: '',
+    note: word.note ?? '',
     provenance: word.provenance ?? '',
     source: '',
     contributor: USER.login,

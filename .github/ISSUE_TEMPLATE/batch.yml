@@ -10,7 +10,7 @@ body:
       value: |
         CSV 範本 Template: https://taigikeyboard.tw/community-dictionary/batch-template.csv
 
-        - 一逝一个詞 One word per row: `hanji,tl,accents,tags,place,meaning,example_hanji,example_tl,note`
+        - 一逝一个詞 One word per row: `hanji,tl,accents,tags,place,example_hanji,example_tl,note`
         - 干焦 `tl` 一定愛寫 Only `tl` is required; 台羅請使用教育部台語羅馬字
         - `accents`、`tags` 濟个用 `;` 分開 Separate several with `;`
         - 收錄 ê 詞會掛你的 GitHub 名 Words are credited to your GitHub account
