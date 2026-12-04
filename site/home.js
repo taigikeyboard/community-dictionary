@@ -1,6 +1,6 @@
 import { h } from './dom.js';
-import { contributorRoute, dailyWord, HOME_PAGE_SIZE, recentPage, wordRoute } from './logic.js';
-import { t } from './strings.js';
+import { contributorRoute, HOME_PAGE_SIZE, randomWord, recentPage, wordRoute } from './logic.js';
+import { listJoin, t } from './strings.js';
 import { TAGS } from './tags.js';
 import { face, tagLink, tlSpan } from './word-parts.js';
 
@@ -13,14 +13,18 @@ import { face, tagLink, tlSpan } from './word-parts.js';
 export const sectionHead = (text, link = null) =>
   link ? h('div', { class: 'home-label home-label-row' }, h('h2', {}, text), link) : h('h2', { class: 'home-label' }, text);
 
-// 今仔日 ê 詞: the headword, its Tâi-lô, its tags.
+// one reading of 今仔日 ê 詞: its Tâi-lô, then its accents (腔口)
+const todayReading = (hanji, { tl, accents }) =>
+  h('li', {}, h('span', { class: 'today-tl' }, tlSpan({ hanji, tl })), accents.length > 0 ? h('span', { class: 'today-accents' }, listJoin(accents)) : null);
+
+// 今仔日 ê 詞: the headword; every reading, each with its accents; its tags.
 const todayEntry = (word) => [
   h(
     'header',
     { class: 'today-head' },
     // --chars sizes the word to its column: a short word grows, a long one still fits one line
-    h('a', { class: 'today-hanji', href: wordRoute(word.hanji, word.tl), style: `--chars: ${Math.max(3, [...word.hanji].length)}` }, word.hanji),
-    h('p', { class: 'today-tl' }, tlSpan(word)),
+    h('a', { class: 'today-hanji', href: wordRoute(word.hanji, word.readings[0].tl), style: `--chars: ${Math.max(3, [...word.hanji].length)}` }, word.hanji),
+    h('ul', { class: 'today-readings' }, word.readings.map((reading) => todayReading(word.hanji, reading))),
   ),
   word.tags.length > 0 ? h('p', { class: 'today-tags' }, h('span', { class: 'today-tags-label' }, t('field.tags')), word.tags.map((name) => tagLink(name))) : null,
 ];
@@ -110,8 +114,10 @@ export function homeWords(loadHome) {
   const everyone = h('a', { class: 'home-label-link', href: '#/contributors' }, t('home.contributors'), ' ›');
   const recent = h('section', { class: 'recent' }, sectionHead(t('home.recent'), everyone), list, pages.pager, invite);
   loadHome().then(
-    ({ daily, recent: words }) => {
-      const word = dailyWord(daily);
+    ({ today: pool, recent: words }) => {
+      // a home.json cached from before the pool was named today has none: the card stays empty
+      // (temporary, remove once the 2026-12-04 deploy has been live a day)
+      const word = randomWord(pool ?? []);
       if (word) card.append(...todayEntry(word).filter(Boolean));
       pages.fill(words);
     },

@@ -94,6 +94,7 @@ for (const word of FAKE_WORDS) {
 writeFileSync(join(dist, 'search.json'), JSON.stringify(rows));
 // the word pages' card files again, from the rows with the fake ones in (examples as built)
 const official = JSON.parse(readFileSync(join(dist, 'official.json'), 'utf8'));
+const officialRows = official.map(unpackOfficialRow);
 const examples = new Map();
 for (const file of readdirSync(join(dist, 'cards'))) {
   for (const [key, card] of Object.entries(JSON.parse(readFileSync(join(dist, 'cards', file), 'utf8')))) {
@@ -101,10 +102,10 @@ for (const file of readdirSync(join(dist, 'cards'))) {
     if (card.examples) examples.set(headwordOf(row), card.examples);
   }
 }
-const loaded = [...rows, ...official.map(unpackOfficialRow)].map((row) => ({ ...row, headword: headwordOf(row) }));
+const loaded = [...rows, ...officialRows].map((row) => ({ ...row, headword: headwordOf(row) }));
 await writeCards(dist, loaded, [...rows, ...official], examples);
 // the homepage's newest words include the fake ones (the tag counts stay as built)
-writeFileSync(join(dist, 'home.json'), JSON.stringify(buildHome(rows)));
+writeFileSync(join(dist, 'home.json'), JSON.stringify(buildHome(rows, officialRows)));
 const config = join(dist, 'site', 'config.js');
 writeFileSync(config, readFileSync(config, 'utf8').replace(/WORKER_URL = '[^']*'/, `WORKER_URL = 'http://127.0.0.1:${PORT}'`));
 

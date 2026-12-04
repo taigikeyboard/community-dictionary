@@ -304,13 +304,9 @@ export function recentPage(words, page) {
   return { page: at, pages, words: words.slice(at * HOME_PAGE_SIZE, (at + 1) * HOME_PAGE_SIZE) };
 }
 
-// 今仔日 ê 詞: the word of `pool` (dist/home.json daily) for the reader's local calendar day, the
-// next one the next day, round the pool again after its last; null for an empty pool.
-export function dailyWord(pool, date = new Date()) {
-  if (pool.length === 0) return null;
-  const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000);
-  return pool[day % pool.length];
-}
+// 今仔日 ê 詞: a word of `pool` (dist/home.json today) picked at random on each visit; `random`
+// returns [0, 1) like Math.random; null for an empty pool.
+export const randomWord = (pool, random = Math.random) => pool[Math.floor(random() * pool.length)] ?? null;
 
 // Hash routes: #/ the homepage, #/search the 揣詞 page, #/submit the choice of forms (#/submit/word 新詞, #/submit/accent
 // 腔口差), #/tag/<name> a tag's cards, #/contributor/<name> a

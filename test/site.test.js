@@ -8,7 +8,6 @@ import {
   checkForm,
   contributorIndex,
   contributorRoute,
-  dailyWord,
   editRoute,
   duplicateStatus,
   joinTarget,
@@ -20,6 +19,7 @@ import {
   parseRoute,
   questionRoute,
   questionsRoute,
+  randomWord,
   recentPage,
   refRoute,
   searchEquivalents,
@@ -43,14 +43,13 @@ import { accentEntry, KEY } from './fixtures.js';
 
 const rows = indexRows(groupEntries([{ key: KEY, entry: accentEntry() }]));
 
-test('dailyWord: one word per local calendar day, round the pool', () => {
+test('randomWord: any word of the pool, null for an empty one', () => {
   const pool = ['a', 'b', 'c'];
-  const morning = new Date(2026, 11, 2, 0, 5);
-  const night = new Date(2026, 11, 2, 23, 55);
-  const tomorrow = new Date(2026, 11, 3, 0, 5);
-  assert.equal(dailyWord(pool, morning), dailyWord(pool, night));
-  assert.equal(pool.indexOf(dailyWord(pool, tomorrow)), (pool.indexOf(dailyWord(pool, morning)) + 1) % pool.length);
-  assert.equal(dailyWord([], morning), null);
+  assert.equal(randomWord(pool, () => 0), 'a');
+  assert.equal(randomWord(pool, () => 0.5), 'b');
+  assert.equal(randomWord(pool, () => 0.999), 'c');
+  assert.ok(pool.includes(randomWord(pool)));
+  assert.equal(randomWord([]), null);
 });
 
 test('recentPage: HOME_PAGE_SIZE words a page, the page held within the pages there are', () => {

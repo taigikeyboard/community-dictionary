@@ -11,8 +11,9 @@ import { gzipSync } from 'node:zlib';
 
 // gzip -9 KB, about 1.2× the 2026-12-03 build (search 1,394, official 1,854, reference 838; home 7,
 // given a round 16; the largest word page card file, cards/*.json, 34): room for months of
-// contributions, not for a format change nobody measured.
-const BUDGET_KB = { 'home.json': 16, 'search.json': 1700, 'official.json': 2300, 'reference.json': 1000 };
+// contributions, not for a format change nobody measured. home.json: 20 since 2026-12-04, when its
+// featured words began carrying every reading with its accents (12 KB that day).
+const BUDGET_KB = { 'home.json': 20, 'search.json': 1700, 'official.json': 2300, 'reference.json': 1000 };
 // a directory's size is its largest file's: the one a reader may have to fetch
 const DIRECTORY_BUDGET_KB = { cards: 42 };
 

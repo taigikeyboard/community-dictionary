@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } f
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compile } from './compile.js';
+import { unpackOfficialRow } from '../lib/official.js';
 import { buildHome } from './home.js';
 import { romanize } from './romanize.js';
 
@@ -34,10 +35,11 @@ cpSync(join(root, 'lib'), join(dist, 'lib'), { recursive: true });
 if (!(await compile(root, { romanize }))) process.exitCode = 1;
 else {
   const rows = JSON.parse(readFileSync(join(dist, 'search.json'), 'utf8'));
-  // the homepage's word of the day and newest community words, from the same rows
-  const home = buildHome(rows);
+  // the homepage's featured-word pool and newest community words, from the same rows
+  const official = JSON.parse(readFileSync(join(dist, 'official.json'), 'utf8')).map(unpackOfficialRow);
+  const home = buildHome(rows, official);
   writeFileSync(join(dist, 'home.json'), JSON.stringify(home));
-  console.log(`build-site: ${home.recent.length} recent, ${home.daily.length} daily words → dist/home.json`);
+  console.log(`build-site: ${home.recent.length} recent, ${home.today.length} featured words → dist/home.json`);
   // the sitemap the site root's robots.txt points to (taigikeyboard.github.io): the homepage only, since the
   // card pages are hash routes, which search engines read as the homepage
   const siteUrl = /<link rel="canonical" href="([^"]+)">/.exec(page)?.[1];

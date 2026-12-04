@@ -19,7 +19,7 @@ import { audioKey, mergeManifest, parseManifest, serializeManifest, withSynthesi
 import { pendingSounds } from '../scripts/audio-tts.js';
 import { align, findingLine, judgedKeys, kautianEvidence, parseAuditFixes, parseKept, placeTone, planAuto, spellingFindings, syllablesOf, withRefused } from '../scripts/audit.js';
 import { planFolds } from '../scripts/fold.js';
-import { buildHome, DAILY, DAILY_LONGEST } from '../scripts/home.js';
+import { buildHome, TODAY_MOST_ACCENTS, TODAY_MOST_READINGS, TODAY_MOST_TAGS } from '../scripts/home.js';
 import { HOME_RECENT } from '../site/logic.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
 import { accentEntry, KEY } from './fixtures.js';
@@ -474,11 +474,11 @@ test('entries/taigikeyboard: every entry comes from iTaigi or 實齋 ê list and
 // A search.json row: community (GitHub login) or iTaigi (names), with its tags.
 const communityRow = (hanji, tl, attestations) => ({ hanji, tl, attestations: attestations.map((a) => ({ source: '', credits: [], editors: [], ...a })) });
 const itaigiRow = (hanji, tl, tags, names) => ({
-  hanji, tl, attestations: [{ tags, contributor: 'taigikeyboard', contributor_id: 241070258, editors: [], source: 'itaigi', credits: names }],
+  hanji, tl, attestations: [{ tags, accents: [], contributor: 'taigikeyboard', contributor_id: 241070258, editors: [], source: 'itaigi', credits: names }],
 });
 
 // a community attestation for the homepage tests: octocat's, tagged 食食, on `submitted`
-const attest = (submitted, extra = {}) => ({ tags: ['食食'], contributor: 'octocat', contributor_id: 583231, submitted, ...extra });
+const attest = (submitted, extra = {}) => ({ tags: ['食食'], accents: [], contributor: 'octocat', contributor_id: 583231, submitted, ...extra });
 
 test('home buildHome: newest community words first, one row per headword', () => {
   const rows = [
@@ -497,7 +497,7 @@ test('home buildHome: newest community words first, one row per headword', () =>
   // trace: iTaigi, k6 and k7 (imported lists) left out; k8 (the list's account, own word) and k9
   // (another account, import day) kept; newest first; a credited name gets the grey picture (id null); k4 + k6 share
   // headword k4 → one row, newest (k6, 11-22) first
-  assert.deepEqual(buildHome(rows).recent, [
+  assert.deepEqual(buildHome(rows, []).recent, [
     { hanji: '粿', tls: ['kué'], name: 'octocat', id: 583231, submitted: '2026-12-03' },
     { hanji: '', tls: ['kué-á'], name: '阿雲', id: null, submitted: '2026-11-28' },
     { hanji: '鵝卵石', tls: ['gô-nn̄g-tsio̍h'], name: 'octocat', id: 8628439, submitted: '2026-11-27' },
@@ -505,12 +505,12 @@ test('home buildHome: newest community words first, one row per headword', () =>
   ]);
   // the newest reading has no Hanji, an older one does → the row shows the Hanji
   const noHanji = [{ key: 'n1', ...communityRow('粿', 'kué', [attest('2026-11-20')]) }, { key: 'n2', headword: 'n1', ...communityRow('', 'ké', [attest('2026-11-25')]) }];
-  assert.deepEqual(buildHome(noHanji).recent.map((word) => [word.hanji, word.tls]), [['粿', ['ké', 'kué']]]);
+  assert.deepEqual(buildHome(noHanji, []).recent.map((word) => [word.hanji, word.tls]), [['粿', ['ké', 'kué']]]);
   // more than HOME_RECENT, all on one day: capped, and the same whatever order the rows come in
   const many = Array.from({ length: HOME_RECENT + 3 }, (_, i) => ({ key: `c${i}`, ...communityRow('粿', `kué${String(i).padStart(3, '0')}`, [attest('2026-11-10')]) }));
-  const recent = buildHome(many).recent;
+  const recent = buildHome(many, []).recent;
   assert.equal(recent.length, HOME_RECENT);
-  assert.deepEqual(buildHome([...many].reverse()).recent, recent);
+  assert.deepEqual(buildHome([...many].reverse(), []).recent, recent);
   // trace: same day → by Tâi-lô, kué000 … kué099 (three digits, so string order is number order)
   assert.deepEqual(recent.map((word) => word.tls[0]), Array.from({ length: HOME_RECENT }, (_, i) => `kué${String(i).padStart(3, '0')}`));
 });
@@ -576,24 +576,49 @@ test('accent-review: the earliest reading leads, every file of a moving reading 
   assert.deepEqual(writeJoin({ target: 'c2', files: ['entries/octocat/c1.json'] }, base), []);
 });
 
-test('home buildHome: the word-of-the-day pool', () => {
-  const itaigi = Array.from({ length: DAILY + 20 }, (_, i) => ({ key: `i${i}`, ...itaigiRow(`米${'粉'.repeat(1 + (i % 3))}`, `bí-hún${i}`, ['食食'], ['阿明']) }));
-  const community = [{ key: 'k1', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-20', { note: '審查用' })]) }];
-  const refused = [
-    { key: 'x1', ...itaigiRow('一', 'it', [], ['匿名']) }, // no site tag
-    { key: 'x2', ...itaigiRow('lam-á-khóng車', 'lam-á-khóng-tshia', ['交通'], ['阿明']) }, // not all Hanji
-    { key: 'x3', ...itaigiRow('做惡做毒騎馬碌硞', 'tsò-ok-tsò-to̍k', ['俗語'], ['阿明']) }, // longer than DAILY_LONGEST
+test('home buildHome: the 今仔日 ê 詞 pool, every reading with its accents', () => {
+  // an official.json row (unpacked) of headword `headword`: no attestations, no contributor's tag
+  const officialRow = (key, hanji, tl, headword, accents, extra = {}) => ({ key, hanji, tl, headword, official: { sources: [{ source: 'kautian', id: '1' }], accents, tags: ['人體'], ...extra }, attestations: [] });
+  const rows = [
+    // an attested official reading: the official accents, then the contributor's
+    { key: 'k1', ...communityRow('身軀', 'sin-khu', [attest('2026-11-20', { tags: ['人體'], accents: ['三峽偏泉腔'] })]), official: { sources: [{ source: 'kautian', id: '1' }], accents: ['金門偏泉腔'], tags: [] } },
+    { key: 'k2', ...communityRow('鹹粿', 'kiâm-kué', [attest('2026-11-21')]) }, // no accents anywhere
+    { key: 'x1', ...communityRow('港口', 'káng-kháu', [attest('2026-11-22', { tags: [], accents: ['臺北偏泉腔'] })]) }, // no site tag
+    { key: 'x2', ...communityRow('lam-á-khóng車', 'lam-á-khóng-tshia', [attest('2026-11-22', { accents: ['臺北偏泉腔'] })]) }, // not all Hanji
+    { key: 'x3', ...communityRow('做惡做毒騎馬碌硞', 'tsò-ok-tsò-to̍k', [attest('2026-11-22', { accents: ['臺北偏泉腔'] })]) }, // longer than TODAY_LONGEST
+    { key: 'x4', ...communityRow('走相逐', 'tsáu-sio-jiok', [attest('2026-11-22', { accents: ['臺北偏泉腔'] })]) },
+    // more accents in all than the card holds
+    { key: 'x5', ...communityRow('搝', 'khiú', [attest('2026-11-22', { accents: Array.from({ length: TODAY_MOST_ACCENTS + 1 }, (_, i) => `腔${i}`) })]) },
+    // every tag of every reading, a group beside its own child once, at most TODAY_MOST_TAGS shown
+    { key: 'k3', ...communityRow('葵扇', 'khuê-sìnn', [attest('2026-11-22', { tags: ['家私', '工具', '工業', '建築'], accents: ['臺北偏泉腔'] })]) },
   ];
-  const rows = [...itaigi, ...community, ...refused];
-  const daily = buildHome(rows).daily;
-  assert.equal(daily.length, DAILY);
-  assert.ok(daily.every((word) => /^\p{Script=Han}+$/u.test(word.hanji) && [...word.hanji].length <= DAILY_LONGEST && word.tags.length > 0));
-  // every word alike (maintainer 2026-12-04): a word of the day carries no note, the order is stable
-  assert.ok(daily.every((word) => Object.keys(word).join() === 'hanji,tl,tags'));
-  assert.deepEqual(buildHome([...rows].reverse()).daily, daily);
-  assert.ok(!daily.some((word) => ['一', 'lam-á-khóng車', '做惡做毒騎馬碌硞'].includes(word.hanji)));
-  // a community word is no different: with a pool smaller than DAILY, all of them, 鹹粿 among them
-  assert.ok(buildHome([...itaigi.slice(0, 10), ...community]).daily.some((word) => word.hanji === '鹹粿'));
+  const official = [
+    // 教典's 主音讀 leads; a reading no one attested still lists its accents
+    officialRow('o1', '身軀', 'sing-khu', 'k1', ['鹿港偏泉腔', '臺南混合腔'], { main: true }),
+    officialRow('o2', '身軀', 'hun-su', 'k1', ['宜蘭偏漳腔']),
+    // more readings than the card holds
+    ...Array.from({ length: TODAY_MOST_READINGS }, (_, i) => officialRow(`o${4 + i}`, '走相逐', `tsáu-sio-${'lip'.repeat(i + 1)}`, 'x4', ['鹿港偏泉腔'])),
+    // official only: no contributor's tag, so not in the pool
+    officialRow('o9', '頭殼', 'thâu-khak', 'o9', ['臺北偏泉腔']),
+  ];
+  const { today } = buildHome(rows, official);
+  const fan = today.find((word) => word.hanji === '葵扇');
+  assert.equal(fan.tags.length, TODAY_MOST_TAGS);
+  assert.ok(!(fan.tags.includes('家私') && fan.tags.includes('工具')));
+  assert.deepEqual(today.filter((word) => word !== fan), [
+    {
+      hanji: '身軀',
+      readings: [
+        { tl: 'sing-khu', accents: ['鹿港偏泉腔', '臺南混合腔'] },
+        { tl: 'sin-khu', accents: ['金門偏泉腔', '三峽偏泉腔'] },
+        { tl: 'hun-su', accents: ['宜蘭偏漳腔'] },
+      ],
+      tags: ['人體'],
+    },
+  ]);
+  // without official.json, only what search.json holds (走相逐's one reading then fits the card)
+  assert.ok(buildHome(rows, []).today.some((word) => word.hanji === '走相逐'));
+  assert.deepEqual(buildHome(rows, []).today.find((word) => word.hanji === '身軀').readings, [{ tl: 'sin-khu', accents: ['金門偏泉腔', '三峽偏泉腔'] }]);
 });
 
 test('import-batch parses quoted CSV cells, CRLF and a BOM', () => {
