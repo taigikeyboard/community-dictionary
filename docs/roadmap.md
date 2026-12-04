@@ -2037,3 +2037,12 @@ Maintainer 2026-12-04: the 269 iTaigi entries credited 師大台文 looked like 
   拳頭師, 飯匙銃, 大眾爺, 龜山島, 掠交替, 石敢當, 有應公). The other 248 lose their earlier tags (動物,
   植物…, which described the Pokémon) and, without a site tag, leave the 今仔日 ê 詞 pool.
   Official tags on a card are untouched.
+- Latin-letter tags, case (maintainer 2026-12-04: 「英文標籤大小寫使用根據最佳實踐」): a tag
+  keeps the word's own spelling — a proper noun as its owner writes it (`Pokémon`, not `pokemon`),
+  any other word in lower case, as a Tâi-lô tag already is. Lower-casing everything (Stack Overflow,
+  GitHub topics) suits technical keywords but would misspell a name shown to readers; Mastodon's
+  hashtags match without regard to case and keep the written form for display. Tags here are compared
+  exactly, so `pokemon` would be a second tag; `Pokémon` is the only Latin tag today (2026-12-04),
+  so nothing merges them. If a case variant turns up, the fix is the Mastodon one: one identity per
+  case-folded tag (not accent-folded: Tâi-lô tone marks tell words apart), shown in its most-used
+  spelling.
