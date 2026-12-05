@@ -1,4 +1,4 @@
-.PHONY: help setup hooks test validate compile build preview ci worker-setup worker-dev check-hanji preview-mock import-batch graphql-check
+.PHONY: help setup hooks test validate compile build preview ci worker-setup worker-dev check-hanji preview-mock import-batch graphql-check tts-start tts-stop tts-upload
 
 ARGS ?=
 
@@ -47,3 +47,13 @@ check-hanji: ## Check the Taiwanese UI text's Hanji against 教典 (ODS=other ex
 
 preview-mock: build ## Preview with a local fake Worker and fake GitHub: sign-in, 我的提交, 修改 (nothing is sent)
 	node scripts/mock-worker.js
+
+tts-start: ## Synthesize word audio until stopped (SHARE=8h / 300 to limit; resumes where it left off)
+	scripts/tts/batch.sh $(or $(SHARE),99999)
+
+tts-stop: ## Stop a running synthesis, then upload and push what it made
+	-pkill -f scripts/tts/batch.sh; pkill -f omnivoice_taigi.py
+	$(MAKE) tts-upload
+
+tts-upload: ## Upload synthesized audio and push the manifest, no new synthesis
+	scripts/tts/batch.sh 0
