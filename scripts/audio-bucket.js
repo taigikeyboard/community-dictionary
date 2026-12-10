@@ -1,13 +1,19 @@
-// What the audio scripts (audio-kautian.js, audio-official.js, audio-tts.js) share about the bucket: the manifest on
-// disk, downloads, which local files the bucket already serves, and the upload list for wrangler.
+// What the audio scripts (audio-kautian.js, audio-official.js, audio-community.js, audio-tts.js) share about the bucket:
+// the manifest on disk, staged recordings, downloads, which local files the bucket already serves, the upload list for
+// wrangler, and the lock a synthesis batch holds.
+import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
-import { MANIFEST_PATH, parseManifest, serializeManifest } from '../lib/audio.js';
+import { promisify } from 'node:util';
+import { AUDIO_SOURCES, MANIFEST_PATH, parseManifest, serializeManifest } from '../lib/audio.js';
+import { unpackOfficialRow } from '../lib/official.js';
 import { AUDIO_URL } from '../site/config.js';
+
+const execFileAsync = promisify(execFile);
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const CACHE = join(ROOT, '.audio-cache');
@@ -44,6 +50,42 @@ export async function inBucket(rows, fileOf) {
   await Promise.all(Array.from({ length: PROBES }, worker));
   return served;
 }
+
+// The staged file of a sound: <source>/mp3/<audioKey>.mp3
+export const stagedFile = (row) => join(CACHE, row.source, 'mp3', `${row.audioKey}.mp3`);
+
+// The staged recordings of a sound, { source, audioKey } (downloaded, maybe not uploaded or listed
+// yet): audio-tts.js neither synthesizes the sound nor uploads a synthesis over it meanwhile. 教典
+// stages elsewhere and is read from its sheet instead, so its mp3/ folder never exists.
+const RECORDING_SOURCES = Object.keys(AUDIO_SOURCES).filter((source) => AUDIO_SOURCES[source] === 'human');
+export const stagedRecordings = (key) => RECORDING_SOURCES.map((source) => ({ source, audioKey: key })).filter((row) => existsSync(stagedFile(row)));
+export const recordingStaged = (key) => stagedRecordings(key).length > 0;
+
+// Held by scripts/tts/batch.sh and audio-community.js for their whole run, never both at once: a
+// recording uploaded during a synthesis upload could be overwritten (both use <audioKey>.mp3).
+export const AUDIO_LOCK = join(CACHE, 'audio.lock');
+
+// Takes AUDIO_LOCK for this process (released on exit), or throws naming the holder.
+export function holdAudioLock(script) {
+  mkdirSync(CACHE, { recursive: true });
+  try {
+    writeFileSync(AUDIO_LOCK, `${process.pid}\n`, { flag: 'wx' });
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    throw new Error(`${script}: pid ${readFileSync(AUDIO_LOCK, 'utf8').trim()} holds ${AUDIO_LOCK} (scripts/tts/batch.sh or audio-community.js); run again after it ends, or remove it if neither runs`);
+  }
+  process.on('exit', () => rmSync(AUDIO_LOCK, { force: true }));
+}
+
+// Encodes `input` as mp3 at `output` without metadata or encoder tag (-bitexact), so a fresh encode
+// of one file matches the bucket's ETag; `extra` goes after the input (e.g. -vn -ac 1).
+export const encodeMp3 = (input, output, extra = []) =>
+  execFileAsync('ffmpeg', ['-v', 'error', '-y', '-i', input, ...extra, '-map_metadata', '-1', '-bitexact', '-codec:a', 'libmp3lame', '-q:a', '4', '-f', 'mp3', output]);
+
+const readDist = (name) => JSON.parse(readFileSync(join(ROOT, 'dist', name), 'utf8'));
+export const readSearchRows = () => readDist('search.json');
+// Every reading's Tâi-lô in dist/ (npm run build first): `search` rows in the order given, then the official ones.
+export const distReadings = (search = readSearchRows()) => [...search.map((row) => row.tl), ...readDist('official.json').map((row) => unpackOfficialRow(row).tl)];
 
 // Downloads `url` to `path` through a .part file, so an interrupted run leaves no file; a file
 // already there is kept. A 404 gives false when `missingOk` (a publisher link that broke), else

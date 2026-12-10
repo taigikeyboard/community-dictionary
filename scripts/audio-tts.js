@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Synthesized audio for every reading no recording gives (教典, 台語新詞, 工藝詞庫) (roadmap § Word audio, W3–W4).
+// Synthesized audio for every reading no recording gives (教典, 台語新詞, 工藝詞庫, community) (roadmap § Word audio, W3–W4).
 //
 //   node scripts/audio-tts.js pending [--limit N]
 //     → .audio-cache/tts/pending.json: [{ audioKey, tl, poj }] for each spoken form in dist/search.json and
-//       dist/official.json (npm run build first) that has no manifest row, no 教典 recording and no staged 台語新詞 / 工藝詞庫 recording
+//       dist/official.json (npm run build first) that has no manifest row, no 教典 recording and no staged recording (台語新詞, 工藝詞庫, community)
 //   python scripts/tts/<model>.py .audio-cache/tts/pending.json .audio-cache/tts/<model>/
 //     → one <audioKey>.mp3 per row; a rerun skips files already there
 //   node scripts/audio-tts.js manifest --model <id> --dir .audio-cache/tts/<model>
@@ -17,10 +17,8 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { audioKey, audioText, withSynthesized } from '../lib/audio.js';
-import { unpackOfficialRow } from '../lib/official.js';
-import { CACHE, inBucket, readManifest, ROOT, writeManifest, writeUploadList } from './audio-bucket.js';
+import { CACHE, distReadings, inBucket, readManifest, readSearchRows, recordingStaged, writeManifest, writeUploadList } from './audio-bucket.js';
 import { readKautianRows } from './audio-kautian.js';
-import { recordingStaged } from './audio-official.js';
 import { romanize } from './romanize.js';
 
 const KEY_FILE_RE = /^([0-9a-f]{16})\.mp3$/;
@@ -37,16 +35,14 @@ export async function pendingSounds(tls, manifestRows, kautianSounds) {
 }
 
 async function pending(limit) {
-  const json = (name) => JSON.parse(readFileSync(join(ROOT, 'dist', name), 'utf8'));
   // AUDIO_FIRST=<credited name>: that name's words synthesize first (first-seen order below)
   const first = process.env.AUDIO_FIRST;
   const byFirst = (row) => (first && row.attestations?.some((a) => a.credits.includes(first)) ? 0 : 1);
-  const search = json('search.json').sort((a, b) => byFirst(a) - byFirst(b));
-  const tls = [...search.map((row) => row.tl),...json('official.json').map((row) => unpackOfficialRow(row).tl)];
+  const tls = distReadings(readSearchRows().sort((a, b) => byFirst(a) - byFirst(b)));
   const kautianSounds = (await readKautianRows()).map((row) => row.tl);
   // POJ for models trained on it (mms-tts-nan); romanize gives "" when it equals the Tâi-lô
   const rows = (await pendingSounds(tls, readManifest(), kautianSounds))
-    // a 台語新詞 / 工藝詞庫 recording staged but not in the manifest yet: not synthesized meanwhile
+    // a recording staged but not in the manifest yet: not synthesized meanwhile
     .filter((row) => !recordingStaged(row.audioKey))
     .slice(0, limit).map((row) => ({ ...row, poj: romanize(row.tl).poj || row.tl }));
   mkdirSync(join(CACHE, 'tts'), { recursive: true });
@@ -59,10 +55,12 @@ async function manifest(model, dir) {
   const tlByKey = new Map(pendingRows.map((row) => [row.audioKey, row.tl]));
   const keys = readdirSync(dir).map((name) => KEY_FILE_RE.exec(name)?.[1]).filter(Boolean);
   const unlisted = keys.filter((key) => !tlByKey.has(key)).length;
-  // a key the manifest holds keeps its row (withSynthesized), so it is neither probed nor uploaded
+  // a key the manifest holds keeps its row (withSynthesized), so it is neither probed nor uploaded;
+  // nor is one a recording staged after this synthesis (it shares the bucket key: an upload would
+  // overwrite the recording)
   const existing = readManifest();
   const held = new Set(existing.map((row) => row.audioKey));
-  const rows = keys.filter((key) => tlByKey.has(key) && !held.has(key)).map((key) => ({ audioKey: key, tl: tlByKey.get(key), source: 'tts', id: model }));
+  const rows = keys.filter((key) => tlByKey.has(key) && !held.has(key) && !recordingStaged(key)).map((key) => ({ audioKey: key, tl: tlByKey.get(key), source: 'tts', id: model }));
   const fileOf = (row) => resolve(dir, `${row.audioKey}.mp3`);
   const served = await inBucket(rows, fileOf);
   const merged = withSynthesized(existing, rows.filter((row) => served.has(row.audioKey)));

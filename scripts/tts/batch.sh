@@ -26,6 +26,19 @@ CACHE=$ROOT/.audio-cache
 MODEL=omnivoice-taigi-suisiann
 OUT=$CACHE/tts/$MODEL
 
+# shared with scripts/audio-community.js (AUDIO_LOCK, scripts/audio-bucket.js): a recording uploaded
+# during the synthesis upload below could be overwritten (both use <audioKey>.mp3); removed on any exit
+LOCK=$CACHE/audio.lock
+mkdir -p "$CACHE"
+if ! (set -C; echo $$ > "$LOCK") 2>/dev/null; then
+  echo "batch: pid $(cat "$LOCK") holds $LOCK (a batch or audio-community.js); remove it if neither runs" >&2
+  exit 1
+fi
+trap 'rm -f "$LOCK"' EXIT
+trap 'exit 130' INT TERM
+
+# a recording listed from another checkout must be in the manifest before synthesis is picked and uploaded
+git -C "$ROOT" pull -q --rebase --autostash
 npm --prefix "$ROOT" run build --silent
 node "$ROOT/scripts/audio-tts.js" pending
 # shellcheck disable=SC2086 # LIMIT is two words on purpose

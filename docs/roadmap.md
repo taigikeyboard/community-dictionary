@@ -1313,9 +1313,21 @@ Maintainer choices (2026-12-02):
   accent if they like, and releases it under CC BY 4.0 (maintainer pick 2026-12-04). No Worker or
   R2 change: the maintainer listens and adds accepted files by hand. Why an issue form: the batch
   CSV path already works this way, GitHub sign-in is the anti-bot gate
-  (`project_discussion_auth`), and GitHub hosts the attachment. Not yet decided: the manifest
-  source name and the byline credit for a recording (CC BY needs one) — settled when the first
-  recording is added.
+  (`project_discussion_auth`), and GitHub hosts the attachment.
+- **Community recordings into the manifest** (W7, maintainer 2026-12-10: 「教典優先」): source
+  `community` (human), ranked after 教典, 台語新詞 and 工藝詞庫 and before `tts`. The maintainer runs
+  `node scripts/audio-community.js <file> --tl <reading> --by <login> --issue <n>`: it refuses a
+  reading no word has and a sound a higher source gives (listed, in 教典's sheet, or staged), encodes
+  mono mp3, uploads with `wrangler r2 object put`, stages it in `.audio-cache/community/mp3/` and
+  lists the row once the bucket serves it (id `<login>#<issue>`, the CC BY 4.0 credit). A synthesis
+  never overwrites a recording, though both share the bucket key `<audioKey>.mp3`:
+  `audio-tts.js pending` skips sounds the manifest, 教典's sheet or a staged recording holds;
+  `audio-tts.js manifest` neither lists nor uploads a synthesis whose sound a recording holds; and
+  `batch.sh` pulls before it picks sounds, and it and `audio-community.js` each hold
+  `.audio-cache/audio.lock` for their whole run, so neither starts while the other runs (a recording
+  uploaded mid-upload could be overwritten).
+  Edge and browser caches (`max-age=2592000`) may keep playing a replaced synthesis for up to 30 days,
+  as with W5. Not yet decided: showing the credit on the card itself.
 - **Licence statement**: `sources/README.md` § Word audio, the page the site footer links — 教典
   recordings (CC BY-ND 3.0 TW, unchanged), 「合成音」 for the rest with the model, its upstream terms
   and the voice's credit.
@@ -1334,6 +1346,7 @@ Maintainer choices (2026-12-02):
 | W4 | `feat(data)` | full synthesis with the picked model, upload, manifest rows, licence statement (合成音 part) | In progress: licence in `sources/README.md`; synthesis running |
 | W5 | `feat(scripts)` | `scripts/audio-official.js`: 台語新詞 + 工藝詞庫 recordings replace synthesis; `mergeManifest` by source rank; licence rows | Done 2026-12-04: code 41339f457, manifest 6b88bd50e (2,218 台語新詞 + 943 工藝詞庫, 56 tts replaced) |
 | W6 | `feat(site)` | 提供錄音 microphone + issue form (community recordings, added by hand) | Done 2026-12-04 |
+| W7 | `feat(scripts)` | `scripts/audio-community.js`: `community` source after the official recordings, before `tts`; synthesis never uploaded over a recording | Done 2026-12-10 |
 
 **Picked model (maintainer 2026-12-02): `ga642381/OmniVoice-Taigi-SuiSiann`**, replacing an
 earlier pick of gpt-sovits-tw voiced after 教典 recordings. Why: it holds no 教典 audio (gpt-sovits-tw

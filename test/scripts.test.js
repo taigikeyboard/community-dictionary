@@ -17,6 +17,7 @@ import { kautianRows } from '../scripts/audio-kautian.js';
 import { addable, kunggeRecordings, taigitvRecordings } from '../scripts/audio-official.js';
 import { audioKey, mergeManifest, parseManifest, serializeManifest, withSynthesized } from '../lib/audio.js';
 import { pendingSounds } from '../scripts/audio-tts.js';
+import { communityRecordingRow, withCommunityRecording } from '../scripts/audio-community.js';
 import { align, findingLine, judgedKeys, kautianEvidence, parseAuditFixes, parseKept, placeTone, planAuto, spellingFindings, syllablesOf, withRefused } from '../scripts/audit.js';
 import { planFolds } from '../scripts/fold.js';
 import { buildHome, TODAY_MOST_ACCENTS, TODAY_MOST_READINGS, TODAY_MOST_TAGS } from '../scripts/home.js';
@@ -1029,4 +1030,30 @@ test('withSynthesized adds a synthesized row only for a sound the manifest does 
   const manifest = [{ audioKey: 'a'.repeat(16), tl: 'tsia̍h', source: 'kautian', id: '9' }];
   const tts = (tl, key) => ({ audioKey: key, tl, source: 'tts', id: 'model-1' });
   assert.deepEqual(withSynthesized(manifest, [tts('tsia̍h', 'a'.repeat(16)), tts('thâu', 'f'.repeat(16))]), [manifest[0], tts('thâu', 'f'.repeat(16))]);
+});
+
+test('a community recording: 教典 and the other recordings come first, it replaces a synthesis or an earlier take', async () => {
+  const row = (tl, source, id) => ({ tl, source, id });
+  const keyed = async (r) => ({ audioKey: await audioKey(r.tl), ...r });
+  const manifest = await Promise.all([row('tsia̍h', 'kautian', '9'), row('thâu', 'tts', 'model-1'), row('kū', 'community', 'a#1')].map(keyed));
+  const readings = new Set(['tsia̍h', 'thâu', 'kū', 'kué']);
+  const known = { readings, higher: manifest };
+  // trace: 教典 rank 0 < community rank 3 → refused; tts rank 4 → replaced
+  await assert.rejects(communityRecordingRow(known, { tl: 'Tsia̍h.', by: 'someone', issue: '5' }), /kautian recording, which comes first/);
+  // a 台語新詞 file staged but not listed comes first too
+  const stagedPts = { readings, higher: [...manifest, await keyed(row('kué', 'taigitv'))] };
+  await assert.rejects(communityRecordingRow(stagedPts, { tl: 'kué', by: 'someone', issue: '5' }), /taigitv recording/);
+  await assert.rejects(communityRecordingRow(known, { tl: 'kue2', by: 'someone', issue: '5' }), /no word reads "kue2"/);
+  const thau = await communityRecordingRow(known, { tl: 'thâu', by: 'someone', issue: '5' });
+  assert.deepEqual(thau, await keyed(row('thâu', 'community', 'someone#5')));
+  const added = withCommunityRecording(manifest, thau);
+  assert.deepEqual(new Set(added.map((r) => `${r.tl} ${r.source}`)), new Set(['tsia̍h kautian', 'thâu community', 'kū community']));
+  // a new take of kū replaces the earlier one
+  const retake = await communityRecordingRow({ readings, higher: added }, { tl: 'kū', by: 'other', issue: '6' });
+  assert.deepEqual(withCommunityRecording(added, retake).filter((r) => r.tl === 'kū'), [retake]);
+  // a later synthesis never takes a recorded sound back
+  assert.deepEqual(withSynthesized(added, [{ ...thau, source: 'tts', id: 'model-1' }]), added);
+  await assert.rejects(communityRecordingRow(known, { tl: ' ', by: 'someone', issue: '5' }), /--tl is empty/);
+  await assert.rejects(communityRecordingRow(known, { tl: 'thâu', by: 'not a login', issue: '5' }), /not a GitHub login/);
+  await assert.rejects(communityRecordingRow(known, { tl: 'thâu', by: 'someone', issue: '#5' }), /not an issue number/);
 });

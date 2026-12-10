@@ -90,8 +90,8 @@ function issueUrl(template, prefix, row, route, fields = {}) {
 }
 
 // A reading no human recording covers (none, or synthesized only) gets a microphone after its
-// audio: the 提供錄音 issue form, where a contributor attaches a recording the maintainer adds by
-// hand (roadmap § Word audio, W6).
+// audio: the 提供錄音 issue form, where a contributor attaches a recording the maintainer adds with
+// scripts/audio-community.js (roadmap § Word audio, W6–W7).
 function recordLink(row, route) {
   if (AUDIO_SOURCES[row.audio] === 'human') return null;
   const label = t('card.record');

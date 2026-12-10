@@ -1,6 +1,6 @@
 # Opened from a word card's microphone button (site/cards.js), which prefills word and page; shown
-# only on readings no human recording covers. The maintainer listens and adds the file by hand
-# (roadmap § Word audio, W6).
+# only on readings no human recording covers. The maintainer listens and adds the file with
+# scripts/audio-community.js (roadmap § Word audio, W6–W7).
 name: 提供錄音 Send a recording
 description: 替無真人錄音的讀音錄一个音 — record a reading that has no human recording yet
 title: "recording: "

@@ -18,16 +18,12 @@
 //
 //   npx --prefix worker wrangler r2 bulk put community-dictionary-audio --remote -y \
 //     -f .audio-cache/upload-official.json --ct audio/mpeg --cc "public, max-age=2592000" --concurrency 8
-import { execFile } from 'node:child_process';
 import { constants, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { promisify } from 'node:util';
 import { audioKey, audioText, mergeManifest, sourceRank } from '../lib/audio.js';
 import { cleanText } from '../lib/entry.js';
-import { CACHE, download, inBucket, readManifest, ROOT, writeManifest, writeUploadList } from './audio-bucket.js';
+import { CACHE, download, encodeMp3, inBucket, readManifest, ROOT, stagedFile, writeManifest, writeUploadList } from './audio-bucket.js';
 import { ids, kunggeReadings, scrapePath } from './import-official.js';
-
-const execFileAsync = promisify(execFile);
 
 const KUNGGE_ORIGIN = 'https://kanggesu.ntcri.gov.tw';
 const SOURCES = join(ROOT, 'sources');
@@ -68,14 +64,6 @@ export function kunggeRecordings(words) {
   });
 }
 
-// The staged file of a sound: <source>/mp3/<audioKey>.mp3
-const stagedFile = (row) => join(CACHE, row.source, 'mp3', `${row.audioKey}.mp3`);
-
-// Whether a recording of this sound is staged (downloaded, maybe not uploaded yet): audio-tts.js
-// does not synthesize it meanwhile.
-export const recordingStaged = (key) => RECORDING_SOURCES.some((source) => existsSync(stagedFile({ source, audioKey: key })));
-const RECORDING_SOURCES = ['taigitv', 'kungge'];
-
 // Downloads each row's file, a few at a time, and stages it: an mp3 as published (a clone where the
 // file system has one), anything else (wav) encoded by ffmpeg without metadata (-bitexact), so a
 // fresh encode matches the bucket's ETag. Returns the rows whose link the publisher broke (404),
@@ -98,7 +86,7 @@ async function stage(rows) {
       mkdirSync(dirname(staged), { recursive: true });
       if (extension === 'mp3') copyFileSync(original, staged, constants.COPYFILE_FICLONE);
       else {
-        await execFileAsync('ffmpeg', ['-v', 'error', '-y', '-i', original, '-map_metadata', '-1', '-bitexact', '-codec:a', 'libmp3lame', '-q:a', '4', '-f', 'mp3', `${staged}.part`]);
+        await encodeMp3(original, `${staged}.part`);
         renameSync(`${staged}.part`, staged);
       }
     }
