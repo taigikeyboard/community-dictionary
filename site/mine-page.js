@@ -78,7 +78,7 @@ export function renderMine() {
         ...[
           mineSection(t('mine.inReview'), pending),
           mineSection(t('mine.collected'), collected),
-          pending.length + collected.length === 0 ? h('p', { class: 'empty' }, t('mine.none')) : null,
+          pending.length + collected.length === 0 ? h('p', { class: 'empty with-mascot' }, t('mine.none')) : null,
         ].filter(Boolean),
       );
     } catch {
@@ -105,7 +105,7 @@ export function renderEdit(login, key) {
       const collected = row?.attestations.find((a) => a.contributor === login);
       const found = submissions.map(inReview).find((word) => word.login === login && word.key === key)
         ?? (collected && { entry: { ...spelling(row), ...collected } });
-      if (!found) return body.replaceChildren(h('p', { class: 'empty' }, t('edit.notFound')));
+      if (!found) return body.replaceChildren(h('p', { class: 'empty with-mascot' }, t('edit.notFound')));
       renderSubmit({ edit: { path, key, entry: found.entry, isOwner: found.entry.contributor_id === user.id, rows } });
     } catch {
       body.replaceChildren(h('p', { class: 'empty' }, t('data.loadError')));

@@ -34,13 +34,17 @@
 
 :root {
   color-scheme: light dark;
-  /* after culturedcode.com/things: a white page with a soft top wash, grey-blue text, Things' own blues
-     (links #2576eb / dark #649fff; filled buttons #4f91fb, hover #649fff, pressed #3c84f3), white surfaces lifted by layered
-     shadows instead of borders, a yellow highlighter and blue hairline-ruled list headings; the
-     dark mode is a graphite one */
+  /* after culturedcode.com/things: a white page with a soft top wash, grey-blue text, white surfaces
+     lifted by layered shadows instead of borders, a yellow highlighter and hairline-ruled list
+     headings; the dark mode is a graphite one. The blues are the mascot's water (2026-12-09): Tsuí-tih
+     #3471a0 for links and filled buttons (5.2:1 on white; hover #3a79a9, pressed #2c6390), a sky
+     #7ab6e2 for links on the dark page, a pale water wash at the top and a deep-sea footer */
   --bg: light-dark(#ffffff, #1b1c1f);
   /* the top of the page, fading into --bg (body background) */
-  --wash: light-dark(#fcfdfe, #232428);
+  --wash: light-dark(#eef6fb, #1f262c);
+  /* the mascot's body (site/mascot.js, and favicon.svg's fill): one colour in both themes, a mid-tone
+     that keeps 3:1 on white (4.25), the dark page (4.01) and dark cards (3.51) */
+  --drop: #3d80b4;
   /* white like the page, BBC style, parted from it by a gridline (--chart-grid) on the wide screen */
   --sidebar-bg: light-dark(#ffffff, #222326);
   --card: light-dark(#ffffff, #26272b);
@@ -51,9 +55,8 @@
   --field: light-dark(#ffffff, #2c2d31);
   --hairline: light-dark(#e3e6ea, #34353a);
   --hover: light-dark(#f3f5f7, #303136);
-  /* from the BBC News chart palette (bbc/bbplot): its blue, the same in both themes (3.3:1 on the
-     dark card), which the form tips tint with (--tint below) */
-  --hue-blue: #1380a1;
+  /* the mascot's blue, the same in both themes, which the form tips tint with (--tint below) */
+  --hue-blue: #3471a0;
   /* after bbplot: the grey gridline (#cbcbcb; the wide sidebar's edge) and the light grey (#dddddd;
      behind a contributor's picture) */
   --chart-grid: light-dark(#cbcbcb, #45464c);
@@ -62,18 +65,26 @@
   --surface-shadow: 0 1px 2px light-dark(rgba(0, 28, 70, 0.07), rgba(0, 0, 0, 0.4)), 0 2px 12px light-dark(rgba(0, 28, 70, 0.07), rgba(0, 0, 0, 0.25));
   --surface-shadow-hover: 0 2px 4px light-dark(rgba(0, 28, 70, 0.09), rgba(0, 0, 0, 0.45)), 0 8px 28px light-dark(rgba(0, 28, 70, 0.11), rgba(0, 0, 0, 0.35));
   --menu-shadow: 0 2px 4px light-dark(rgba(0, 28, 70, 0.08), rgba(0, 0, 0, 0.4)), 0 12px 34px light-dark(rgba(0, 28, 70, 0.14), rgba(0, 0, 0, 0.5));
-  --accent: light-dark(#2576eb, #649fff);
-  --ring: light-dark(rgba(92, 156, 245, 0.2), rgba(100, 159, 255, 0.3));
-  --tag-tint: light-dark(rgba(37, 118, 235, 0.08), rgba(100, 159, 255, 0.16));
-  --tag-tint-hover: light-dark(rgba(37, 118, 235, 0.14), rgba(100, 159, 255, 0.24));
+  --accent: light-dark(#3471a0, #7ab6e2);
+  --ring: light-dark(rgba(52, 113, 160, 0.22), rgba(122, 182, 226, 0.3));
+  /* keyboard focus: a solid accent ring (5.2:1 on white, 6.8:1 on the dark card) past a 2px gap, since
+     --ring alone is a glow too faint to see (1.4:1); the footer's links take a white one on the deep
+     sea, the narrow sidebar's an inset one. Fields keep the glow, with the accent border doubled */
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  --focus-ring-inset: inset 0 0 0 2px var(--accent);
+  --focus-ring-light: 0 0 0 2px #fff;
+  /* a tag at rest is tinted (its text 4.65:1 light, 5.0 dark); hovered it fills with the accent and
+     its text turns to --tag-ink (white 5.2:1 on the droplet blue, the page's black 7.8:1 on the sky) */
+  --tag-tint: light-dark(rgba(52, 113, 160, 0.09), rgba(122, 182, 226, 0.16));
+  --tag-ink: light-dark(#fff, #1b1c1f);
   --highlight: light-dark(rgba(255, 214, 3, 0.38), rgba(255, 214, 3, 0.22));
   --danger: light-dark(#c4262e, #ff7b7b);
   --system-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica,
     "PingFang TC", "Noto Sans TC", Arial, sans-serif;
   --font: var(--system-font);
   --measure: 980px;
-  /* the footer: a dark slate in both themes, a step lighter on the dark page */
-  --footer-bg: light-dark(#2b3240, #323a4a);
+  /* the footer: deep sea in both themes, a step lighter on the dark page */
+  --footer-bg: light-dark(#1f3a52, #243c52);
   /* the wide column of the homepage and the tag / contributor card pages */
   --measure-wide: 1400px;
   --sidebar-width: 18.75rem;
@@ -93,9 +104,9 @@
   --button-soft-hover: light-dark(#dde1e6, #3a3b41);
   --button-soft-active: light-dark(#d3d8de, #45464c);
   --button-soft-text: light-dark(rgba(0, 8, 19, 0.74), rgba(255, 255, 255, 0.82));
-  --button-strong: #4f91fb;
-  --button-strong-hover: #649fff;
-  --button-strong-active: #3c84f3;
+  --button-strong: #3471a0;
+  --button-strong-hover: #3a79a9;
+  --button-strong-active: #2c6390;
   --ghost-hover: light-dark(rgba(4, 15, 26, 0.05), rgba(255, 255, 255, 0.08));
   --ghost-active: light-dark(rgba(4, 15, 26, 0.1), rgba(255, 255, 255, 0.14));
   --button-lift: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -172,9 +183,34 @@ main { flex: 1; width: 100%; max-width: calc(var(--measure) + 3rem); margin: 0 a
 .back-link { display: inline-flex; align-items: center; gap: 0.125rem; height: 1.75rem; margin: 0 0 1rem; padding: 0 0.375rem 0 0.125rem; border: 0; border-radius: var(--radius-inner); background: none; color: var(--accent); font: inherit; font-size: 1.0625rem; cursor: pointer; transition: var(--button-transition); }
 .back-link:hover { background: var(--ghost-hover); text-decoration: none; }
 .back-link:active { transform: var(--button-press); }
-.back-link:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.back-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .back-link .icon { font-size: 1.125rem; }
 main > .hero:first-child { margin-top: 2.75rem; }
+/* the homepage and the 已經送出 page: the mascot over the title, in the row a back link would take */
+main > .hero.has-mascot:first-child { margin-top: 0.5rem; }
+.hero .mascot { display: block; margin: 0 auto 1rem; }
+
+/* --- the mascot, Tsuí-tih (site/mascot.js; favicon.svg is the same drop): it bobs (a soft squash at the
+   bottom of each bounce) and blinks now and then; still when motion is reduced (the rule below
+   that stops every animation) --- */
+/* the bob lifts and stretches the tip up to ~5px past the top of the svg's box: let it show */
+.mascot { overflow: visible; }
+.mascot-drop { fill: var(--drop); }
+.mascot-mouth { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.mascot.is-animated .mascot-body { transform-box: view-box; transform-origin: 60px 130px; animation: mascot-bob 2.4s ease-in-out infinite; }
+.mascot.is-animated .mascot-eyes { transform-box: fill-box; transform-origin: center; animation: mascot-blink 4.2s infinite; }
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  45% { transform: translateY(-5px) scale(0.97, 1.03); }
+  88% { transform: translateY(0) scale(1.04, 0.96); }
+}
+@keyframes mascot-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+/* an empty state that is the end of the road (no words yet, not found): the mascot above the note */
+.with-mascot::before { content: ""; display: block; width: 3.5rem; height: 3.5rem; margin: 0 auto 0.75rem; background: url("favicon.svg") center / contain no-repeat; }
+.discussion .with-mascot::before { margin-left: 0; }
 .hero p { max-width: 30rem; margin: 1rem auto 0; color: var(--secondary); font-size: 1.375rem; line-height: 1.45; }
 
 /* --- existing words: popover under the active word, floating over the form --- */
@@ -217,11 +253,11 @@ main > .hero:first-child { margin-top: 2.75rem; }
 
 /* tags as Things 3 / Bear draw them: a tinted capsule in the accent, no border (maintainer
    2026-12-02); line-height 1.5rem keeps each a 24px target. A card's byline joins names by 、 */
-.tag { display: inline-block; padding: 0 0.5rem; border-radius: var(--radius-inner); background: var(--tag-tint); color: var(--accent); font-size: 0.875rem; line-height: 1.5rem; transition: background var(--duration-feedback); }
+.tag { display: inline-block; padding: 0 0.5rem; border-radius: var(--radius-inner); background: var(--tag-tint); color: var(--accent); font-size: 0.875rem; line-height: 1.5rem; transition: background var(--duration-feedback), color var(--duration-feedback); }
 .tag::before { content: "#"; opacity: 0.6; }
-.tag:hover { background: var(--tag-tint-hover); text-decoration: none; }
+.tag:hover { background: var(--accent); color: var(--tag-ink); text-decoration: none; }
 .person:hover { color: var(--accent); text-decoration: none; }
-.tag:focus-visible, .person:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: 0 0 0 3px var(--ring); }
+.tag:focus-visible, .person:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: var(--focus-ring); }
 .person { color: var(--text); transition: color var(--duration-feedback); }
 /* read aloud, never drawn */
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
@@ -359,7 +395,7 @@ input[type="text"], input[type="search"], textarea {
   appearance: none;
 }
 textarea { min-height: 8rem; resize: vertical; }
-input:focus, textarea:focus { border-color: var(--accent); background: var(--card); box-shadow: 0 0 0 4px var(--ring); }
+input:focus, textarea:focus { border-color: var(--accent); background: var(--card); box-shadow: 0 0 0 1px var(--accent), 0 0 0 4px var(--ring); }
 input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); }
 input::placeholder, textarea::placeholder { color: var(--secondary); opacity: 0.7; }
 .romanized { font-family: var(--system-font); }
@@ -372,7 +408,7 @@ input::placeholder, textarea::placeholder { color: var(--secondary); opacity: 0.
 /* the form's own fields (not the word rows inside their box) are lifted by a shadow, with no border
    until focused or invalid */
 .field > input, .field > textarea { border-color: transparent; box-shadow: var(--surface-shadow); }
-.field > input:focus, .field > textarea:focus { border-color: var(--accent); box-shadow: var(--surface-shadow), 0 0 0 4px var(--ring); }
+.field > input:focus, .field > textarea:focus { border-color: var(--accent); box-shadow: var(--surface-shadow), 0 0 0 1px var(--accent), 0 0 0 4px var(--ring); }
 .field > input[aria-invalid="true"], .field > textarea[aria-invalid="true"] { border-color: var(--danger); }
 
 
@@ -393,7 +429,7 @@ input::placeholder, textarea::placeholder { color: var(--secondary); opacity: 0.
 .icon-button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: var(--radius-inner); background: none; color: var(--secondary); cursor: pointer; transition: var(--button-transition); }
 .icon-button:hover { background: var(--ghost-hover); color: var(--text); }
 .icon-button:active { background: var(--ghost-active); transform: var(--button-press); }
-.icon-button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.icon-button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .icon-button .icon { font-size: 1.125rem; }
 
 /* the 腔口差 form's readings (form.js readingList): one numbered row each, Tâi-lô + remove over that
@@ -417,7 +453,7 @@ input::placeholder, textarea::placeholder { color: var(--secondary); opacity: 0.
 .submit-choice strong { color: var(--accent); font-size: 1.125rem; }
 .submit-choice span { color: var(--secondary); }
 .submit-choice:hover { box-shadow: var(--surface-shadow), var(--button-lift); }
-.submit-choice:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.submit-choice:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 
 /* multiple choice: pills */
@@ -431,7 +467,7 @@ input::placeholder, textarea::placeholder { color: var(--secondary); opacity: 0.
 .pills label:has(input:checked) { background: var(--button-strong); color: #fff; }
 .pills label:has(input:checked):hover { background: var(--button-strong-hover); }
 .pills label:has(input:checked):active { background: var(--button-strong-active); }
-.pills label:has(input:focus-visible) { box-shadow: 0 0 0 3px var(--ring); }
+.pills label:has(input:focus-visible) { box-shadow: var(--focus-ring); }
 
 /* the real inputs stay focusable but invisible; the label is the control */
 .pills label input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
@@ -455,7 +491,7 @@ input::placeholder, textarea::placeholder { color: var(--secondary); opacity: 0.
 }
 .button:hover { background: var(--button-strong-hover); box-shadow: var(--button-lift); }
 .button:active { background: var(--button-strong-active); transform: var(--button-press); }
-.button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* disabled (提交 while a submission is being sent): grey, flat, no hover or press */
 .button:disabled, .button:disabled:hover, .button:disabled:active { background: var(--button-soft); color: var(--secondary); box-shadow: none; transform: none; cursor: not-allowed; }
 /* a button whose label changes: the hidden sizer and the label share one grid cell, so the button
@@ -470,7 +506,7 @@ input::placeholder, textarea::placeholder { color: var(--secondary); opacity: 0.
 .pill-add::after { content: "\200b"; }
 .pill-add:hover, .pill-add[aria-expanded="true"] { background: var(--ghost-hover); color: var(--text); }
 .pill-add:active { background: var(--ghost-active); transform: var(--button-press); }
-.pill-add:focus-visible, .card-attest:focus-visible, .card-add:focus-visible, .text-button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.pill-add:focus-visible, .card-attest:focus-visible, .card-add:focus-visible, .text-button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .pill-add .icon { font-size: 1rem; }
 /* opens leftward (.align-end) when it would leave the column; the base text input's 48px floor
    would make it taller than a pill */
@@ -482,7 +518,7 @@ input.pill-input.align-end { left: auto; right: 0; }
 .tag-family { display: inline-flex; align-items: center; }
 .pill-more { display: inline-flex; align-items: center; justify-content: center; align-self: stretch; width: 1.75rem; padding: 0; border: 0; border-radius: var(--radius-control); background: none; color: var(--secondary); cursor: pointer; transition: var(--button-transition); }
 .pill-more:hover, .pill-more[aria-expanded="true"] { background: var(--ghost-hover); color: var(--text); }
-.pill-more:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.pill-more:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .pill-more .icon { font-size: 1rem; transition: transform var(--duration-feedback); }
 .pill-more[aria-expanded="true"] .icon { transform: rotate(90deg); }
 .tag-family.has-picked label:not(:has(input:checked)) { border-color: var(--button-strong); }
@@ -522,14 +558,14 @@ input.pill-input.align-end { left: auto; right: 0; }
 .corner-button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: var(--radius-inner); background: none; color: var(--secondary); cursor: pointer; transition: var(--button-transition); }
 .corner-button:hover { background: var(--ghost-hover); color: var(--text); }
 .corner-button:active { background: var(--ghost-active); transform: var(--button-press); }
-.corner-button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.corner-button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .corner-button svg { width: 18px; height: 18px; }
 /* kept out of the top bar: a floating button at the window's lower left (where Things keeps its
    sidebar's toolbar), on the card surface so it stays legible over whatever scrolls beneath */
 .corner-button.sidebar-toggle { position: fixed; bottom: 1rem; left: 1rem; z-index: 20; width: 40px; height: 40px; border-radius: var(--radius-control); background: var(--card); box-shadow: var(--surface-shadow); color: var(--secondary); }
 .corner-button.sidebar-toggle:hover { background: var(--card); box-shadow: var(--surface-shadow-hover); color: var(--text); }
 .corner-button.sidebar-toggle:active { background: var(--hover); }
-.corner-button.sidebar-toggle:focus-visible { box-shadow: var(--surface-shadow), 0 0 0 3px var(--ring); }
+.corner-button.sidebar-toggle:focus-visible { box-shadow: var(--surface-shadow), var(--focus-ring); }
 .sidebar-toggle .icon-chevrons, .sidebar-collapse { display: none; }
 
 .sidebar {
@@ -560,13 +596,13 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--radius-control); color: rgba(255, 255, 255, 0.85); transition: var(--button-transition); }
 .social-links a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; text-decoration: none; }
 .social-links a:active { background: rgba(255, 255, 255, 0.2); transform: var(--button-press); }
-.social-links a:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.social-links a:focus-visible { outline: none; box-shadow: var(--focus-ring-light); }
 .social-links svg { flex: none; width: 22px; height: 22px; }
 /* the copyright and the official readings' licences under the icons, quieter than the icons */
 .site-legal { margin: 1rem 0 0; color: rgba(255, 255, 255, 0.65); font-size: 0.875rem; text-align: center; }
 .site-legal a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 0.2em; }
 .site-legal a:hover { color: #fff; text-decoration-color: #fff; }
-.site-legal a:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: 0 0 0 3px var(--ring); }
+.site-legal a:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: var(--focus-ring-light); }
 @media (min-width: 50rem) {
   /* docked, collapsed by default (index.html): slid out and hidden (its controls leave the tab order); display: flex overrides the closed popover's display: none so it can slide */
   .sidebar { position: fixed; display: flex; flex-direction: column; padding-top: 1.5rem; padding-bottom: 0; border-right: 1px solid var(--chart-grid); box-shadow: none; visibility: hidden; transition: transform var(--duration-panel) ease, visibility var(--duration-panel); }
@@ -579,11 +615,11 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
      beside it */
   .sidebar-collapse { position: sticky; bottom: 0; display: flex; flex: none; align-items: center; justify-content: center; height: 40px; margin: auto -1.5rem 0; padding: 0; border: 0; border-top: 1px solid var(--hairline); background: var(--sidebar-bg); color: var(--secondary); cursor: pointer; transition: var(--button-transition); }
   .sidebar-collapse:hover { background: var(--button-soft); color: var(--text); }
-  .sidebar-collapse:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--ring); }
+  .sidebar-collapse:focus-visible { outline: none; box-shadow: var(--focus-ring-inset); }
   .sidebar-collapse svg { width: 18px; height: 18px; }
   .corner-button.sidebar-toggle { inset: 0 auto 0 0; width: var(--sidebar-strip); height: auto; border-right: 1px solid var(--hairline); border-radius: 0; background: transparent; box-shadow: none; }
   .corner-button.sidebar-toggle:hover, .corner-button.sidebar-toggle:active { background: var(--ghost-hover); box-shadow: none; transform: none; }
-  .corner-button.sidebar-toggle:focus-visible { box-shadow: inset 0 0 0 3px var(--ring); }
+  .corner-button.sidebar-toggle:focus-visible { box-shadow: var(--focus-ring-inset); }
   .sidebar-toggle .icon-panel { display: none; }
   .sidebar-toggle .icon-chevrons { display: block; }
   :root[data-sidebar="open"] .sidebar-toggle { display: none; }
@@ -608,13 +644,13 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
   appearance: none;
 }
 .setting select:hover { background-color: var(--ghost-hover); color: var(--text); }
-.setting select:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.setting select:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 /* iOS-style switch */
 .setting input[type="checkbox"] { position: relative; flex: none; width: 44px; height: 26px; margin: 0; border-radius: var(--radius-round); background: var(--border); cursor: pointer; transition: background var(--duration-ui); -webkit-appearance: none; appearance: none; }
 .setting input[type="checkbox"]::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); transition: transform var(--duration-ui); }
 .setting input[type="checkbox"]:checked { background: var(--button-strong); }
 .setting input[type="checkbox"]:checked::before { transform: translateX(18px); }
-.setting input[type="checkbox"]:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.setting input[type="checkbox"]:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 /* --- card pages (#/tag/…, #/contributor/…, #/word/…): a grid of word cards, more added on scroll --- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1rem; }
@@ -699,8 +735,8 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .questions:empty { display: none; }
 .question-link { position: relative; display: block; padding: 0.875rem 2.5rem 0.875rem 1.125rem; border: 1px solid light-dark(rgba(0, 28, 70, 0.06), rgba(255, 255, 255, 0.06)); border-radius: var(--radius); background: light-dark(rgba(0, 52, 126, 0.04), rgba(255, 255, 255, 0.04)); color: var(--text); line-height: 1.3; transition: background var(--duration-ui), border-color var(--duration-ui), box-shadow 0.12s ease-out, transform 0.12s ease-out; }
 .question-link::after { content: ""; position: absolute; top: 50%; right: 1.125rem; width: 0.5rem; height: 0.5rem; border-top: 2px solid currentColor; border-right: 2px solid currentColor; opacity: 0.25; transform: translateY(-50%) rotate(45deg); }
-.question-link:hover { border-color: light-dark(#dde9ff, rgba(100, 159, 255, 0.25)); background: light-dark(#ebf1ff, rgba(100, 159, 255, 0.12)); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.06); text-decoration: none; transform: translateY(-1px); }
-.question-link:active { background: light-dark(#e2ebff, rgba(100, 159, 255, 0.18)); transform: none; }
+.question-link:hover { border-color: light-dark(#d3e5f2, rgba(122, 182, 226, 0.25)); background: light-dark(#eaf3fa, rgba(122, 182, 226, 0.12)); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.06); text-decoration: none; transform: translateY(-1px); }
+.question-link:active { background: light-dark(#ddebf6, rgba(122, 182, 226, 0.18)); transform: none; }
 .question-title { display: block; margin-bottom: 0.125rem; color: var(--heading); font-weight: 700; overflow-wrap: anywhere; }
 .question-meta { display: block; color: var(--secondary); font-size: 0.875rem; }
 main[data-page^="question"] .comment-form :is(input, textarea) { border-color: transparent; background: light-dark(rgba(0, 29, 71, 0.06), rgba(255, 255, 255, 0.06)); }
@@ -723,10 +759,14 @@ main[data-page^="question"] .comment-form :is(input, textarea):focus { border-co
    filled button at the right, in the wide column */
 .topbar { border-bottom: 1px solid var(--hairline); }
 .topbar-inner { display: flex; align-items: center; gap: 1.5rem; max-width: calc(var(--measure-wide) + 3rem); height: 3.5rem; margin: 0 auto; padding: 0 1.5rem; }
-.topbar a:focus-visible, .topbar button:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: 0 0 0 3px var(--ring); }
+.topbar a:focus-visible, .topbar button:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: var(--focus-ring); }
 /* the name gives way first when the bar runs short (a long name in ja / en): cut with an ellipsis */
-.topbar-brand { min-width: 0; margin-right: auto; overflow: hidden; color: var(--heading); font-size: 1.125rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-brand { display: flex; align-items: center; gap: 0.5rem; min-width: 0; margin-right: auto; color: var(--heading); font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
+.topbar-brand span { overflow: hidden; text-overflow: ellipsis; }
 .topbar-brand:hover { color: var(--heading); text-decoration: none; }
+/* the mascot hops a little under the pointer */
+.topbar-brand img { flex: none; transition: transform var(--duration-feedback) var(--ease-emphasized); }
+.topbar-brand:hover img { transform: translateY(-2px); }
 .nav-links { display: flex; align-items: center; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
 .nav-links a { color: var(--text); white-space: nowrap; }
 .nav-links a:hover { color: var(--accent); text-decoration: none; }
@@ -741,7 +781,7 @@ main[data-page^="question"] .comment-form :is(input, textarea):focus { border-co
 .account-greeting:has(.link-button[hidden]) { display: none; }
 .link-button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 0.2em; cursor: pointer; transition: text-decoration-color var(--duration-feedback); }
 .link-button:hover { text-decoration-color: currentColor; }
-.link-button:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: 0 0 0 3px var(--ring); }
+.link-button:focus-visible { outline: none; border-radius: var(--radius-inner); box-shadow: var(--focus-ring); }
 .link-button:disabled { opacity: 0.6; cursor: default; }
 /* narrow: the links fold into the ☰ menu, a popover under the bar's right end */
 @media (max-width: 48rem) {
@@ -764,7 +804,7 @@ main[data-page^="question"] .comment-form :is(input, textarea):focus { border-co
 main > .search { max-width: 36rem; margin: 0 auto; }
 /* the box matches the form's fields: the 12px radius, white, lifted by the surface shadow */
 main > .search input[type="search"] { padding-left: 2.5rem; border-color: transparent; background: var(--card); box-shadow: var(--surface-shadow); }
-main > .search input[type="search"]:focus { border-color: var(--accent); box-shadow: var(--surface-shadow), 0 0 0 4px var(--ring); }
+main > .search input[type="search"]:focus { border-color: var(--accent); box-shadow: var(--surface-shadow), 0 0 0 1px var(--accent), 0 0 0 4px var(--ring); }
 main > .search .search-field > .icon { left: 1rem; }
 main > .search .search-hint { left: 2.5rem; }
 main > .search > .matches { left: 0; right: 0; }

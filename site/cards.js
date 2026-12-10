@@ -280,7 +280,7 @@ const CARD_PAGE_SIZE = 60;
 // words: the next batch loads as the reader scrolls near the end of the list.
 export function cardList(list, words, options) {
   if (words.length === 0) {
-    list.replaceWith(h('p', { class: 'empty' }, t('data.empty')));
+    list.replaceWith(h('p', { class: 'empty with-mascot' }, t('data.empty')));
     return;
   }
   let shown = 0;
