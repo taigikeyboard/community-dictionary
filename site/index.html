@@ -137,7 +137,9 @@
        On a phone the links and the greeting fold into a ☰ menu (a popover); 提交新詞 stays in the bar -->
   <header class="topbar">
     <nav class="topbar-inner" aria-label="網站" data-i18n-aria-label="nav.site">
-      <a class="topbar-brand" href="#/" data-i18n="site.title">台語群眾辭典</a>
+      <!-- the mascot (favicon.svg) beside the name; the name has a span of its own, since data-i18n
+           replaces an element's whole text -->
+      <a class="topbar-brand" href="#/"><img src="favicon.svg" alt="" width="28" height="28"><span data-i18n="site.title">台語群眾辭典</span></a>
       <button class="nav-menu-button" type="button" popovertarget="nav-links" aria-label="選單" title="選單" data-i18n-aria-label="nav.menu" data-i18n-title="nav.menu">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
