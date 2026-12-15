@@ -302,7 +302,7 @@ export function readingPage(titleKey, key, render) {
     .then((rows) => {
       if (!body.isConnected) return;
       const row = rows.find((r) => r.key === key);
-      if (!row) return body.replaceWith(h('p', { class: 'empty' }, t('edit.notFound')));
+      if (!row) return body.replaceWith(h('p', { class: 'empty with-mascot' }, t('edit.notFound')));
       render(row, rows);
     })
     .catch(() => body.isConnected && body.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
@@ -317,7 +317,7 @@ export function renderSubmitted(pullRequest) {
   const url = /^https:\/\/github\.com\//.test(pullRequest?.url) ? pullRequest.url : null;
   view.replaceChildren(
     backButton(),
-    hero(t('submit.done')),
+    hero(t('submit.done'), null, { mascot: true }),
     h(
       'div',
       { class: 'submitted' },

@@ -112,6 +112,7 @@ export function discussionSection(group, user, { named = false } = {}) {
       list.replaceChildren(...data.comments.map(commentItem));
       if (data.discussions[0]) showDiscussion(data.discussions[0]);
       note.textContent = t('discuss.empty');
+      note.classList.add('with-mascot');
       note.hidden = data.comments.length > 0;
     })
     .catch(() => {

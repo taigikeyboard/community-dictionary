@@ -51,6 +51,7 @@ export function renderQuestions(ask = '') {
     .then((questions) => {
       list.replaceChildren(...questions.map(questionItem));
       note.textContent = t('questions.empty');
+      note.classList.add('with-mascot');
       note.hidden = questions.length > 0;
     })
     .catch(() => {
@@ -91,6 +92,7 @@ export function renderQuestion(number) {
       );
     })
     .catch((err) => {
-      body.replaceChildren(h('p', { class: 'empty' }, t(err instanceof WorkerError && err.status === 404 ? 'questions.notFound' : 'data.loadError')));
+      const notFound = err instanceof WorkerError && err.status === 404;
+      body.replaceChildren(h('p', { class: notFound ? 'empty with-mascot' : 'empty' }, t(notFound ? 'questions.notFound' : 'data.loadError')));
     });
 }

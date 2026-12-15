@@ -25,7 +25,7 @@ function renderHome() {
   view.replaceChildren(
     // search first (Baymard: a prominent search field is the one people use), then real words: the
     // word of the day and the newest community words
-    hero(t('home.slogan')),
+    hero(t('home.slogan'), null, { mascot: true }),
     searchBox(),
     homeWords(loadHome),
   );
