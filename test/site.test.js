@@ -420,7 +420,7 @@ test('index.html preloads the word files exactly on the routes whose page draws 
   for (const hash of hashes) assert.equal(preloads.test(hash), drawing.has(parseRoute(hash).page), hash);
 });
 
-test('accents show as their region, once each, and a typed place as written', () => {
-  assert.equal(accentList(['鹿港偏泉腔', '宜蘭偏漳腔', '臺南混合腔', '宜蘭', '海口腔', '其他']), '鹿港、宜蘭、臺南、海口腔、其他');
+test('accents show as their region, once each, a typed place too', () => {
+  assert.equal(accentList(['鹿港偏泉腔', '宜蘭偏漳腔', '臺南混合腔', '宜蘭', '永靖腔', '泉腔', '其他']), '鹿港、宜蘭、臺南、永靖、泉腔、其他');
   assert.equal(accentList([]), '');
 });

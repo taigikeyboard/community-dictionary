@@ -1,4 +1,3 @@
-import { ACCENT_OTHER, ACCENTS } from '../lib/entry.js';
 import { TAG_BY_NAME } from './tags.js';
 
 // The interface text in Taiwanese (nan, the default), Japanese and English, and the helpers that
@@ -628,9 +627,9 @@ export const sentenceJoin = (items) => items.join(t('list.sentences'));
 export const tagLabel = (name) => (current === 'nan' ? name : (TAG_BY_NAME.get(name)?.[current] ?? name));
 
 // An accent as the site names it: by its region alone (鹿港偏泉腔 → 鹿港; maintainer 2026-12-16). The
-// data keeps 教典's full names; a contributor's own `place` text shows as written.
-const ACCENT_REGIONS = new Map(ACCENTS.filter((a) => a !== ACCENT_OTHER).map((a) => [a, a.replace(/(偏泉|偏漳|混合)腔$/, '')]));
-export const accentLabel = (accent) => ACCENT_REGIONS.get(accent) ?? accent;
+// data keeps the full names. A contributor's own `place` text drops its 腔 too (永靖腔 → 永靖), if at
+// least two characters are left to name a place.
+export const accentLabel = (accent) => accent.replace(/^(.{2,}?)(?:偏泉|偏漳|混合)?腔$/u, '$1');
 // A reading's accents on one line, once each: a typed 宜蘭 and 宜蘭偏漳腔 are the same region.
 export const accentList = (accents) => listJoin([...new Set(accents.map(accentLabel))]);
 

@@ -114,7 +114,7 @@ export function accentPills({ accents = [], place = '' } = {}, { suffix = '', de
       });
       slot.before(other);
     }
-    other.querySelector('span').textContent = text;
+    other.querySelector('span').textContent = accentLabel(text);
     other.querySelector('input[type="hidden"]').value = text;
     other.querySelector('input[type="checkbox"]').checked = checked;
     other.querySelector('input[type="hidden"]').disabled = !checked;
