@@ -1,9 +1,10 @@
+import { ACCENT_OTHER, ACCENTS } from '../lib/entry.js';
 import { TAG_BY_NAME } from './tags.js';
 
 // The interface text in Taiwanese (nan, the default), Japanese and English, and the helpers that
 // word it in the reader's language. DOM-free: scripts/check-hanji.js and the tests import it.
 // Entry data (words, readings, accents, examples) is never translated; tag names get display
-// labels from site/tags.js. Every Hanji in `nan` comes from 教典 (scripts/check-hanji.js).
+// labels from site/tags.js, and accents show as their region (accentLabel). Every Hanji in `nan` comes from 教典 (scripts/check-hanji.js).
 
 export const LANGUAGES = Object.freeze(['nan', 'ja', 'en']);
 // <html lang> per language
@@ -625,6 +626,13 @@ export const sentenceJoin = (items) => items.join(t('list.sentences'));
 
 // A site tag's label in the reader's language; contributors' own tags keep their name.
 export const tagLabel = (name) => (current === 'nan' ? name : (TAG_BY_NAME.get(name)?.[current] ?? name));
+
+// An accent as the site names it: by its region alone (鹿港偏泉腔 → 鹿港; maintainer 2026-12-16). The
+// data keeps 教典's full names; a contributor's own `place` text shows as written.
+const ACCENT_REGIONS = new Map(ACCENTS.filter((a) => a !== ACCENT_OTHER).map((a) => [a, a.replace(/(偏泉|偏漳|混合)腔$/, '')]));
+export const accentLabel = (accent) => ACCENT_REGIONS.get(accent) ?? accent;
+// A reading's accents on one line, once each: a typed 宜蘭 and 宜蘭偏漳腔 are the same region.
+export const accentList = (accents) => listJoin([...new Set(accents.map(accentLabel))]);
 
 // A validation issue (lib/entry.js issue codes) as one line for the field it sits under:
 // { field, example?, text }, `example` being the index of the example row. Identity fields are

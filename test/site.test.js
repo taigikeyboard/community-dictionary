@@ -36,7 +36,7 @@ import {
 import { entryKey } from '../lib/entry.js';
 import { OFFICIAL_SOURCES } from '../lib/official.js';
 import { unpackReferenceRow } from '../lib/reference.js';
-import { describeIssues, setLanguage, STRINGS, tagLabel, t } from '../site/strings.js';
+import { accentList, describeIssues, setLanguage, STRINGS, tagLabel, t } from '../site/strings.js';
 import { accentEntry, KEY } from './fixtures.js';
 
 // Tests for the browser-free site logic.
@@ -418,4 +418,9 @@ test('index.html preloads the word files exactly on the routes whose page draws 
   const hashes = ['', '#/', '#/search', '#/search/x', '#/word/喙/tshuì', '#/word', '#/word/a', '#/tag/動物', '#/tag/', '#/contributor/octocat', '#/contributor', '#/contributors', '#/contributors/x',
     `#/attest/${key}`, `#/add/${key}`, '#/mine', `#/edit/octocat/${key}`, '#/submit', '#/submit/accent', '#/questions', '#/ref/喙/tshuì'];
   for (const hash of hashes) assert.equal(preloads.test(hash), drawing.has(parseRoute(hash).page), hash);
+});
+
+test('accents show as their region, once each, and a typed place as written', () => {
+  assert.equal(accentList(['鹿港偏泉腔', '宜蘭偏漳腔', '臺南混合腔', '宜蘭', '海口腔', '其他']), '鹿港、宜蘭、臺南、海口腔、其他');
+  assert.equal(accentList([]), '');
 });

@@ -31,7 +31,7 @@ shard: the first two hex characters of the key or headword.
 |---|---|
 | `tl`, `hanji` | Tâi-lô; Hanji or kana (may be empty) |
 | `headword` | The card this reading belongs to |
-| `accents`, `place` | 教典's ten accents or 其他; `place` is the text for 其他 |
+| `accents`, `place` | 教典's ten accents or 其他 (the site shows each by its region: 鹿港偏泉腔 → 鹿港); `place` is the text for 其他 |
 | `tags` | Up to 5 semantic tags; a Latin-letter tag keeps the word's own spelling (`Pokémon`), other words lower case |
 | `examples` | Up to 5 `{ hanji, tl }` sentences |
 | `note` | The contributor's explanation for the reviewer, including where the word was seen; hidden on the site and its forms for now |

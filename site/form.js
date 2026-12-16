@@ -3,7 +3,7 @@ import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
 import { isBlankWord } from './logic.js';
-import { listJoin, t, tagLabel } from './strings.js';
+import { accentLabel, listJoin, t, tagLabel } from './strings.js';
 import { TAG_BY_NAME, TAGS, withoutCoveredGroups } from './tags.js';
 
 // The submission form's widgets (fields, pill groups, pair lists), its error lines and its draft.
@@ -91,7 +91,8 @@ function addPill(label, { id = null, describedBy = null, maxlength }, { start = 
   return slot;
 }
 
-// 腔口: one pill per accent, full names as lib/entry.js lists them, then a ＋ like the tags'. What
+// 腔口: one pill per accent, named by its region (strings.js accentLabel; the value stays the full
+// name lib/entry.js lists), then a ＋ like the tags'. What
 // is typed under ＋ (any words, not only a place name) becomes one more pill before ＋, already
 // ticked. That pill is the accent 其他 with the text in `place` (lib/entry.js allows one), so typing
 // again replaces its text; unticking it leaves `place` out. `suffix` names one reading's pills
@@ -126,7 +127,7 @@ export function accentPills({ accents = [], place = '' } = {}, { suffix = '', de
       commit: (text) => text !== '' && setOther(text, true),
     },
   );
-  const pills = h('div', { class: 'pills' }, ACCENTS.filter((a) => a !== ACCENT_OTHER).map((a) => pill(accentsName, a, a, { checked: accents.includes(a) })), slot);
+  const pills = h('div', { class: 'pills' }, ACCENTS.filter((a) => a !== ACCENT_OTHER).map((a) => pill(accentsName, a, accentLabel(a), { checked: accents.includes(a) })), slot);
   if (place !== '') setOther(place, accents.includes(ACCENT_OTHER));
   return pills;
 }

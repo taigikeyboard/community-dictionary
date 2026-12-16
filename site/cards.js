@@ -7,7 +7,7 @@ import { h } from './dom.js';
 import { icon } from './icons.js';
 import { addReadingRoute, attestRoute, bylineOf, editRoute, headwordOf, refRoute, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
-import { listJoin, t } from './strings.js';
+import { accentList, t } from './strings.js';
 import { audioItem, contributorLinks, readings, tagLink, tagNav, tlSpan } from './word-parts.js';
 
 // Word cards: one card with its copy / share buttons, and a paged list of them.
@@ -166,7 +166,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
   const tags = rowTags(row);
   const accents = rowAccents(row);
   const details = [
-    [t('field.accents'), listJoin(accents)],
+    [t('field.accents'), accentList(accents)],
     // 、, not listJoin's comma: a 華語 value may itself hold one (人為刀俎，我為魚肉)
     ...EQUIVALENT_LANGS.map((lang) => [t(`field.${lang}`), (equivalents[lang] ?? []).join('、')]),
     [t('field.examples'), exampleList([...attestations.flatMap((a) => a.examples), ...examples])],

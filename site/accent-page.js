@@ -6,7 +6,7 @@ import { clearErrors, field, imeKey, provenanceGroup, readingList, showErrors, s
 import { addReadingRoute, checkBatch, duplicateStatus, headwordOf, isBlankWord, joinTarget, readingsByHeadword, rowAccents, wordLabel } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { matchesPopover } from './search-box.js';
-import { listJoin, t } from './strings.js';
+import { accentList, t } from './strings.js';
 import { readingPage, sendSubmission, submitButton, submitTips } from './submit-page.js';
 
 // The 腔口差 form (roadmap § Two submission forms): readings of one word, each with its own accents,
@@ -43,7 +43,7 @@ function knownReadings(rows, row) {
   const line = (r) => {
     const accents = rowAccents(r);
     // the whole reading, whatever the 台羅 switch: the readings differ only in their Tâi-lô
-    return h('li', {}, wordLabel(r), accents.length > 0 ? ` · ${listJoin(accents)}` : null);
+    return h('li', {}, wordLabel(r), accents.length > 0 ? ` · ${accentList(accents)}` : null);
   };
   return h('div', { class: 'field form-box' }, h('span', { class: 'field-label' }, t('accent.known')), h('ul', { class: 'known-readings' }, readings.map(line)));
 }

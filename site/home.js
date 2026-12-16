@@ -1,6 +1,6 @@
 import { h } from './dom.js';
 import { contributorRoute, HOME_PAGE_SIZE, randomWord, recentPage, wordRoute } from './logic.js';
-import { listJoin, t } from './strings.js';
+import { accentList, t } from './strings.js';
 import { TAGS } from './tags.js';
 import { audioItem, face, tagLink, tlSpan } from './word-parts.js';
 
@@ -15,7 +15,7 @@ export const sectionHead = (text, link = null) =>
 
 // one reading of 隨機一个詞: its Tâi-lô, then its accents (腔口)
 const todayReading = (hanji, { tl, audio, accents }) =>
-  h('li', {}, h('span', { class: 'today-tl' }, tlSpan({ hanji, tl })), audioItem({ tl, audio }), accents.length > 0 ? h('span', { class: 'today-accents' }, listJoin(accents)) : null);
+  h('li', {}, h('span', { class: 'today-tl' }, tlSpan({ hanji, tl })), audioItem({ tl, audio }), accents.length > 0 ? h('span', { class: 'today-accents' }, accentList(accents)) : null);
 
 // 隨機一个詞: the headword; every reading, each with its accents; its tags.
 const todayEntry = (word) => [

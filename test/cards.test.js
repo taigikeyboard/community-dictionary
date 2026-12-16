@@ -139,9 +139,9 @@ test('an official reading lists its accents with the rest and its sources in the
   const alone = { key: KEY, hanji: '八', tl: 'pueh', headword: 'f'.repeat(16), official, attestations: [] };
   const attested = { key: 'b'.repeat(16), hanji: '八', tl: 'peh', headword: 'f'.repeat(16), official, attestations: [attestation({ contributor: 'someone', contributor_id: 1, accents: ['臺北偏泉腔', '鹿港偏泉腔'] })] };
   const { all, linksTo } = renderCard([alone, attested]);
-  assert.match(all('card-details')[0].textContent, /鹿港偏泉腔/);
+  assert.match(all('card-details')[0].textContent, /腔口鹿港(?!偏)/);
   // the dictionary's accents come first, each accent once
-  assert.match(all('card-details')[1].textContent, /腔口鹿港偏泉腔、臺北偏泉腔(?!、)/);
+  assert.match(all('card-details')[1].textContent, /腔口鹿港、臺北(?!、|偏)/);
   // the official-only reading's byline is its sources alone; the attested one names them after its contributor
   assert.equal(all('card-credit')[0].textContent, '教典 · 術語');
   assert.match(all('card-credit')[1].textContent, /someone.* · 教典 · 術語$/);
