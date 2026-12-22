@@ -45,9 +45,11 @@ if (search.errors?.length) throw new Error(`Discussions: ${JSON.stringify(search
 console.log(`Discussions: search ran, ${search.data.search.nodes.length} results`);
 
 // the 問問題 reads: the category exists, its newest questions list, and one discussion by number
-// (the oldest, #10, a headword discussion: the query's shape is what is checked)
+// (the newest of any category: the query's shape is what is checked)
 const questionCategory = target.discussionCategories.nodes.find((c) => c.name === setting('QUESTION_CATEGORY'));
 console.log(`DiscussionTarget: category ${setting('QUESTION_CATEGORY')} ${questionCategory ? 'found' : 'MISSING'}`);
 if (!questionCategory) process.exitCode = 1;
 else console.log(`Questions: ${run('Questions', QUESTIONS_QUERY, { categoryId: questionCategory.id }).discussions.nodes.length} listed`);
-console.log(`Question: #10 ${run('Question', QUESTION_QUERY, { number: 10 }).discussion.comments.nodes.length} comments`);
+const newest = run('Newest', 'query Newest($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { discussions(first: 1) { nodes { number } } } }', {}).discussions.nodes[0];
+if (newest) console.log(`Question: #${newest.number} ${run('Question', QUESTION_QUERY, { number: newest.number }).discussion.comments.nodes.length} comments`);
+else console.log('Question: SKIPPED, the repository has no discussion');
