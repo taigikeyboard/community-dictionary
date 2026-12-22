@@ -504,7 +504,8 @@ random ID, which works for any reading, the first one included. Any editor may d
   2026-11-30): every page on the origin is the maintainer's own static site, and the scoped token
   limits misuse to a comment GitHub moderation can hide or delete.
 - **Comments are plain text.** The site renders `body` as text with line breaks (never `bodyHTML`),
-  cut at 2,000 characters (comments written on github.com have no limit); author login + avatar +
+  cut at 2,000 characters (comments written on github.com have no limit); a comment sent by email
+  reply loses its quoted email and `--` signature; author login + avatar +
   date; 「佇 GitHub 看」 links to the discussion for older comments, edits, reactions and reports.
 - **Moderation is GitHub's**: hide, lock, delete, block a user from the organisation, interaction
   limits. The Worker adds a 2,000-character body limit and the `Origin` check every POST has

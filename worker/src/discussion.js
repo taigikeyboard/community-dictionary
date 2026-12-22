@@ -23,7 +23,7 @@ const SEARCH_RESULTS = 20;
 // what tells the App's discussion apart (belongs) and what the site links; comments are read
 // separately, only for the discussions that belong, so hand-made search hits cost no payload
 const discussionFields = 'id number url title author { __typename login } category { name }';
-const commentFields = 'id body createdAt url author { login }';
+const commentFields = 'id body createdViaEmail createdAt url author { login }';
 
 export const DISCUSSIONS_QUERY = `query Discussions($q: String!) {
   search(type: DISCUSSION, query: $q, first: ${SEARCH_RESULTS}) { nodes { ... on Discussion { ${discussionFields} } } }
@@ -89,7 +89,36 @@ const isQuestion = (env, d) => byApp(env, d) && d.category?.name === env.QUESTIO
 // comments written on github.com are not held to COMMENT_LIMIT: cut in code units first (cheap),
 // then in characters
 const cut = (text) => Array.from(text.slice(0, COMMENT_LIMIT * 2)).slice(0, COMMENT_LIMIT).join('');
-const commentView = (c) => ({ author: c.author?.login ?? null, createdAt: c.createdAt, url: c.url, body: cut(c.body) });
+// A comment sent by replying to GitHub's notification email holds the whole email: keep what the
+// person wrote. Everything goes from the first line that starts a signature (`--`), an Outlook
+// quote (a separator, or From: above Sent: / Date:) or GitHub's own footer (it carries unsubscribe
+// links); then the `>` lines and the "… wrote:" line above them, in which GitHub masks the address
+// and which mail apps wrap over two lines. A signature with no `--` above it cannot be told apart.
+const MASKED_ADDRESS = '***@***.***';
+const EMAIL_TAIL = /^(?:--[ \u00a0]?|_{10,}|-{3,} ?(?:Original Message|原始郵件|原始邮件) ?-{3,})$/i;
+const isEmailTail = (line, next = '') =>
+  EMAIL_TAIL.test(line) ||
+  (/^\*?(?:From|寄件者|寄件人|发件人)\*?[:：]/i.test(line) && /^\*?(?:Sent|Date|寄件日期|日期|发送时间)\*?[:：]/i.test(next)) ||
+  (!line.startsWith('>') && (line.includes('Reply to this email directly') || line.includes('github.com/notifications/')));
+
+function emailReply(text) {
+  let lines = text.split(/\r?\n/);
+  const tail = lines.findIndex((line, i) => isEmailTail(line, lines[i + 1]));
+  if (tail !== -1) lines = lines.slice(0, tail);
+  const quote = lines.findIndex((line) => line.startsWith('>'));
+  if (quote !== -1) {
+    let last = quote - 1;
+    while (last >= 0 && lines[last].trim() === '') last--;
+    let first = last + 1;
+    if (last >= 0 && (lines[last].includes(MASKED_ADDRESS) || /(?:wrote|寫道|写道)[:：]\s*$/.test(lines[last].slice(-20)))) first = last;
+    if (last >= 1 && lines[last - 1].includes(MASKED_ADDRESS)) first = last - 1;
+    // wrapped before the address: the date and name are on the line above
+    if (first >= 1 && first <= last && lines[first].startsWith(MASKED_ADDRESS)) first--;
+    lines.splice(first, quote - first);
+  }
+  return lines.filter((line) => !line.startsWith('>')).join('\n').trim();
+}
+const commentView = (c) => ({ author: c.author?.login ?? null, createdAt: c.createdAt, url: c.url, body: cut(c.createdViaEmail ? emailReply(c.body) : c.body) });
 const discussionView = (d) => ({ id: d.id, number: d.number, url: d.url });
 const questionView = (d) => ({ ...discussionView(d), title: d.title });
 

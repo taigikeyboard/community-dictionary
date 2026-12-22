@@ -815,6 +815,28 @@ describe('discussion', () => {
     assert.deepEqual((await read(HEADWORD)).data.comments.map((c) => c.body), ['阮鹿港嘛按呢講。', '閣一句']);
   });
 
+  it('shows only what the person wrote in a comment sent by email', async () => {
+    const cookies = await signIn();
+    await send('/comment', { headword: HEADWORD, path, body: '> 引用\n\n一般留言' }, cookies);
+    const quoted = '> 但是「等路」是教典 ê 詞呢\r\n>\r\n> —\r\n> Reply to this email directly, view it on GitHub\r\n> <https://github.com/notifications/unsubscribe-auth/TOKEN>\r\n';
+    const signature = '\r\n\r\n-- \r\n電台\r\n(02)0000-0000\r\n';
+    const emails = [
+      `阮無用這个詞。\r\n\r\nSU ***@***.***> 於 2026年12月22日週二 下午8:41寫道：\r\n\r\n${quoted}${signature}`,
+      `第一逝\r\n第二逝\r\n\r\nOn Tue, Dec 22, 2026 at 8:41 PM SU ***@***.***>\r\nwrote:\r\n\r\n${quoted}`,
+      `簽名佇頂懸${signature}\r\nOn Tue, Dec 22, 2026 at 8:41 PM SU <\r\n***@***.***> wrote:\r\n\r\n${quoted}`,
+      `SU ***@***.***> wrote:\r\n${quoted}\r\n寫佇下跤`,
+      '無引用',
+      'Outlook\r\n\r\n________________________________\r\nFrom: SU ***@***.***>\r\nSent: Tuesday\r\n\r\n等路',
+      'Outlook\r\n\r\nFrom: SU ***@***.***>\r\nSent: Tuesday\r\nSubject: Re\r\n\r\n等路',
+      `無 > ê 引用\r\n\r\n${quoted.replaceAll('> ', '')}`.replaceAll('\r\n>', '\r\n'),
+      `Thunderbird\r\n\r\nOn 12/22/26 20:41, SU wrote:\r\n${quoted}\r\n--\r\n(02)0000-0000`,
+    ];
+    const { nodes } = gh.discussions[0].comments;
+    emails.forEach((body, i) => nodes.push({ id: `E${i}`, body, createdViaEmail: true, createdAt: `2099-01-01T00:00:0${i}Z`, url: 'u', author: { login: 'octocat' } }));
+    // a comment written on the site or on github.com keeps its quotes
+    assert.deepEqual((await read(HEADWORD)).data.comments.map((c) => c.body), ['> 引用\n\n一般留言', '阮無用這个詞。', '第一逝\n第二逝', '簽名佇頂懸', '寫佇下跤', '無引用', 'Outlook', 'Outlook', '無 > ê 引用\n\n但是「等路」是教典 ê 詞呢\n\n—', 'Thunderbird']);
+  });
+
   it('ignores a discussion someone else made with the same ID in its title', async () => {
     gh.discussions.push({ id: 'X1', number: 7, url: 'u', title: `fake · ${HEADWORD}`, createdAt: '2026-11-01T00:00:00Z', author: { login: 'mallory' }, comments: { nodes: [{ id: 'c', body: 'spam', createdAt: '2026-11-01T00:00:00Z', url: 'u', author: { login: 'mallory' } }] } });
     assert.deepEqual((await read(HEADWORD)).data, { discussions: [], comments: [] });
