@@ -369,12 +369,13 @@ a.recent-date { color: inherit; }
 .contributor-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.3125rem 0; break-inside: avoid; }
 .contributor-list .person { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .contributor-count { position: relative; color: var(--secondary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-/* wide: the entry on the left, the list in two columns on the right */
+/* wide: the entry on the left, the newest words in two columns on the right (上新 ê 留話 stays one
+   column, as comments are everywhere on the site; maintainer 2026-12-23) */
 @container (min-width: 60rem) {
   .home-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 3.5rem; }
   .today { --hanji-largest: 7rem; }
   .recent { margin-top: 0; }
-  .recent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recent .recent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
   .home-words { --row-height: 9rem; }
