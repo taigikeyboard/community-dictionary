@@ -26,7 +26,7 @@
     "DISCUSSION_BOT": "taigikeyboard",
     "QUESTION_CATEGORY": "問問題"
   },
-  // Rate limits (per Cloudflare location, approximate): GET /discussion, /questions and /question
+  // Rate limits (per Cloudflare location, approximate): GET /discussion, /comments, /questions and /question
   // reads per visitor IP, and reads that miss the cache and reach GitHub whoever asks (600 an hour,
   // against the installation token's 5,000 shared with /submit); POST /comment and /answer per
   // signed-in account, and POST /question on its own.

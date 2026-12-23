@@ -1,5 +1,5 @@
 import { renderAccentForm, renderAddReading } from './accent-page.js';
-import { currentUser, signOut } from './account.js';
+import { currentUser, readRecentComments, signOut } from './account.js';
 import { cardList, referenceCard } from './cards.js';
 import { discussionSection } from './discussion.js';
 import { loadCard, loadHome, loadReference, loadRows } from './data.js';
@@ -24,10 +24,10 @@ function renderHome() {
   document.title = pageTitle();
   view.replaceChildren(
     // search first (Baymard: a prominent search field is the one people use), then real words: the
-    // word of the day and the newest community words
+    // word of the day, the newest community words and the newest comments
     hero(t('home.slogan'), null, { mascot: true }),
     searchBox(),
-    homeWords(loadHome),
+    homeWords(loadHome, readRecentComments),
   );
 }
 

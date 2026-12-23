@@ -16,6 +16,12 @@ const COMMENTS_SHOWN = 30;
 // category (anyone may open a discussion there; theirs are skipped, so a few cannot empty the list)
 const QUESTIONS_SHOWN = 30;
 const QUESTIONS_READ = 100;
+// newest comments the homepage lists, looked for in the RECENT_DISCUSSIONS_READ discussions updated
+// last (an edit, a reply or a hand-made discussion moves one up too, so more are read than shown)
+const RECENT_COMMENTS_SHOWN = 4;
+const RECENT_DISCUSSIONS_READ = 30;
+// comments read of each, so a few hidden ones do not take the shown ones' places
+const RECENT_COMMENTS_READ = 10;
 // search results looked at: hand-made discussions with a copied title could push the App's out of
 // a shorter page
 const SEARCH_RESULTS = 20;
@@ -60,6 +66,15 @@ export const QUESTIONS_QUERY = `query Questions($owner: String!, $name: String!,
   }
 }`;
 
+// a new comment moves its discussion up the UPDATED_AT order
+export const RECENT_COMMENTS_QUERY = `query RecentComments($owner: String!, $name: String!) {
+  repository(owner: $owner, name: $name) {
+    discussions(first: ${RECENT_DISCUSSIONS_READ}, orderBy: { field: UPDATED_AT, direction: DESC }) {
+      nodes { ${discussionFields} comments(last: ${RECENT_COMMENTS_READ}) { nodes { ${commentFields} isMinimized } } }
+    }
+  }
+}`;
+
 const DELETE_MUTATION = `mutation DeleteDiscussion($id: ID!) { deleteDiscussion(input: { id: $id }) { discussion { id } } }`;
 
 export const TARGET_QUERY = `query DiscussionTarget($owner: String!, $name: String!) {
@@ -83,6 +98,8 @@ const COMMENT_MUTATION = `mutation AddComment($discussionId: ID!, $body: String!
 const titleSuffix = (headword) => ` · ${headword}`;
 const byApp = (env, d) => d?.author?.__typename === 'Bot' && d.author.login.replace(/\[bot\]$/, '') === env.DISCUSSION_BOT;
 const belongs = (env, headword, d) => byApp(env, d) && d.category?.name === env.DISCUSSION_CATEGORY && d.title.endsWith(titleSuffix(headword));
+// the word a headword discussion's title names (safeLabel), without its ID; null for any other title
+const titleLabel = (title) => /^(.+) · [0-9a-f]{16}$/.exec(title)?.[1] ?? null;
 // a 問問題: the App's, in QUESTION_CATEGORY (its title is the asker's)
 const isQuestion = (env, d) => byApp(env, d) && d.category?.name === env.QUESTION_CATEGORY;
 
@@ -278,6 +295,25 @@ export async function readQuestions(env) {
         answered: d.isAnswered === true,
       })),
   };
+}
+
+// GET /comments: the newest RECENT_COMMENTS_SHOWN comments of every headword discussion and question,
+// newest first: { comments: [{ author, createdAt, url, body, title, question }] }, `title` the
+// headword's label or the question's title, `question` its number (null on a headword). Comments
+// hidden on GitHub are left out. Anyone may read; the caller caches it.
+export async function readRecentComments(env) {
+  const repo = new Repo(env, await installationToken(env));
+  const data = await repo.query('RecentComments', RECENT_COMMENTS_QUERY);
+  const comments = data.repository.discussions.nodes.flatMap((d) => {
+    const question = isQuestion(env, d);
+    const title = question ? d.title : titleLabel(d.title);
+    if (!question && !(byApp(env, d) && d.category?.name === env.DISCUSSION_CATEGORY && title)) return [];
+    return d.comments.nodes
+      .filter((c) => !c.isMinimized)
+      .map((c) => ({ ...commentView(c), title, question: question ? d.number : null }))
+      .filter((c) => c.body.trim() !== '');
+  });
+  return { comments: comments.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, RECENT_COMMENTS_SHOWN) };
 }
 
 // GET /question?number=<n>: { question: { id, number, url, title }, comments } — its first comment

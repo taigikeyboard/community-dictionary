@@ -1,5 +1,6 @@
+import { taiwanDate } from '../lib/entry.js';
 import { h } from './dom.js';
-import { contributorRoute, HOME_PAGE_SIZE, randomWord, recentPage, wordRoute } from './logic.js';
+import { contributorRoute, HOME_PAGE_SIZE, parseWordLabel, questionRoute, randomWord, recentPage, wordRoute } from './logic.js';
 import { accentList, t } from './strings.js';
 import { TAGS } from './tags.js';
 import { audioItem, face, tagLink, tlSpan } from './word-parts.js';
@@ -7,7 +8,8 @@ import { audioItem, face, tagLink, tlSpan } from './word-parts.js';
 // The homepage under its search box (dist/home.json, scripts/home.js), set like a printed
 // dictionary (after 教典 and Wiktionary: ruled section heads, left-aligned entries):
 // 隨機一个詞 as one entry on a card; 新貢獻 ê 詞, the community's newest words a card each with
-// who gave them and when, a page at a time; then every tag, as 教典's 分類索引.
+// who gave them and when, a page at a time; 最新 ê 留言, the newest comments on any word or question
+// (from the Worker); then every tag, as 教典's 分類索引.
 
 // a section's head: a small label over a hairline rule, `link` (if any) at its right, outside the heading
 export const sectionHead = (text, link = null) =>
@@ -104,6 +106,43 @@ function recentPages(list) {
   return { pager, fill };
 }
 
+// how many comments 最新 ê 留言 holds space for (worker/src/discussion.js RECENT_COMMENTS_SHOWN)
+const HOME_COMMENTS = 4;
+
+// One of the newest comments: the word or question it is on (a link to that page), its first lines,
+// then who wrote it and when (a link to the comment on GitHub).
+function commentRow({ author, createdAt, url, body, title, question }) {
+  const { hanji, tl } = question === null ? parseWordLabel(title) : { hanji: title, tl: '' };
+  // a long word's label is cut short in its discussion's title (worker/src/submit.js safeLabel), and
+  // one whose Tâi-lô holds Hanji reads back without a Tâi-lô: neither names a page here, so the
+  // comment itself is linked
+  const onGitHub = { href: url, rel: 'noopener', target: '_blank' };
+  const page = question !== null ? { href: questionRoute(question) } : title.endsWith('…') || !tl ? onGitHub : { href: wordRoute(hanji, tl) };
+  return h(
+    'li',
+    { class: 'recent-row' },
+    h('p', { class: 'recent-head recent-comment-head' }, h('a', { class: 'recent-hanji', ...page }, hanji || tl), hanji && tl ? h('span', { class: 'result-tl tl' }, tl) : null),
+    h('p', { class: 'recent-comment' }, body),
+    h('p', { class: 'recent-by' }, author ? h('span', {}, author) : null, h('a', { class: 'recent-date', ...onGitHub }, shortDate(taiwanDate(Date.parse(createdAt))))),
+  );
+}
+
+// 最新 ê 留言: its cards fill in once the Worker has answered; the rows' space is held from the
+// start, a line of text in it when there is no comment or the read failed.
+function recentComments(loadComments) {
+  const list = h('ol', { class: 'recent-list' }, emptyRows(HOME_COMMENTS));
+  const say = (text) => list.replaceChildren(h('li', { class: 'recent-row is-empty empty' }, text), ...emptyRows(HOME_COMMENTS - 1));
+  loadComments().then(
+    (comments) => {
+      if (comments.length === 0) return say(t('home.noComments'));
+      const shown = comments.slice(0, HOME_COMMENTS);
+      list.replaceChildren(...shown.map(commentRow), ...emptyRows(HOME_COMMENTS - shown.length));
+    },
+    () => say(t('data.loadError')),
+  );
+  return h('section', { class: 'home-comments' }, sectionHead(t('home.comments')), list);
+}
+
 // every site group, in the site's order; its children are on the group's own page (app.js), so the
 // homepage keeps to one level (maintainer 2026-12-02: 首頁標籤太多有點凌亂)
 const tagIndex = () =>
@@ -114,9 +153,10 @@ const tagIndex = () =>
     h('ul', { class: 'index-list' }, TAGS.map((group) => h('li', {}, tagLink(group.name)))),
   );
 
-// loadHome() → home.json; the entry and the rows fill in once it has loaded. Until then, and if it
-// fails, empty space of their size holds the page still.
-export function homeWords(loadHome) {
+// loadHome() → home.json, loadComments() → the newest comments (account.js); the entry and the rows
+// fill in once each has loaded. Until then, and if home.json fails, empty space of their size holds
+// the page still.
+export function homeWords(loadHome, loadComments) {
   // the entry sits on a card (Urban Dictionary's word of the day; maintainer 2026-12-02)
   const card = h('div', { class: 'today-card' });
   const today = h('section', { class: 'today' }, sectionHead(t('home.today')), card);
@@ -137,5 +177,5 @@ export function homeWords(loadHome) {
     () => {},
   );
   // .home-words is the size container: wide enough, the entry sits beside the list
-  return h('div', { class: 'home-words' }, h('div', { class: 'home-layout' }, today, recent), tagIndex());
+  return h('div', { class: 'home-words' }, h('div', { class: 'home-layout' }, today, recent), recentComments(loadComments), tagIndex());
 }

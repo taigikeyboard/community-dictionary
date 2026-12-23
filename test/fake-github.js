@@ -111,6 +111,14 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
         .map((d) => ({ ...d, isAnswered: Boolean(d.answered), comments: { totalCount: d.comments.nodes.length, nodes: d.comments.nodes.slice(0, 1) } }));
       return { data: { repository: { discussions: { nodes } } } };
     }
+    if (operationName === 'RecentComments') {
+      // GitHub's updatedAt: the discussion's own date, or its newest comment's
+      const updatedAt = (d) => d.comments.nodes.at(-1)?.createdAt ?? d.createdAt;
+      const nodes = gh.discussions
+        .toSorted((a, b) => updatedAt(b).localeCompare(updatedAt(a)))
+        .map((d) => ({ ...d, comments: { nodes: d.comments.nodes.slice(-Number(/comments\(last: (\d+)\)/.exec(query)[1])) } }));
+      return { data: { repository: { discussions: { nodes } } } };
+    }
     if (operationName === 'DiscussionTarget') return { data: { repository: { id: 'R_1', discussionCategories: { nodes: gh.categories } } } };
     if (operationName === 'Submissions') {
       assert.equal(variables.base, 'refs/heads/main');

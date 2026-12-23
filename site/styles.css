@@ -349,6 +349,14 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .recent-pager .text-button[aria-disabled="true"] { color: var(--secondary); opacity: 0.5; text-decoration: none; cursor: default; }
 .recent-page { flex: 1; text-align: center; color: var(--secondary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .recent-invite { margin: 1rem 0 0; font-weight: 600; }
+/* 最新 ê 留言: cards like 新貢獻 ê 詞's, the word on one line, two lines of the comment */
+.home-comments { margin-top: 3.5rem; }
+.recent-comment-head { flex-wrap: nowrap; }
+/* the Hanji whole, the Tâi-lô cut short when both do not fit */
+.recent-comment-head .recent-hanji { flex-shrink: 0; font-size: 1.375rem; }
+.recent-comment-head .result-tl { flex: 0 1 auto; overflow: hidden; font-size: 1rem; text-overflow: ellipsis; }
+.recent-comment { display: -webkit-box; overflow: hidden; margin: 0; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.5; overflow-wrap: anywhere; }
+a.recent-date { color: inherit; }
 /* 標籤: the site's groups only, each a .tag capsule like the cards', wrapping in reading order
    (maintainer 2026-12-02) */
 .home-index { margin-top: 3.5rem; }

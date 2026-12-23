@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { DISCUSSIONS_QUERY, QUESTION_QUERY, QUESTIONS_QUERY, TARGET_QUERY } from '../worker/src/discussion.js';
+import { DISCUSSIONS_QUERY, QUESTION_QUERY, QUESTIONS_QUERY, RECENT_COMMENTS_QUERY, TARGET_QUERY } from '../worker/src/discussion.js';
 import { blobsQuery, SUBMISSIONS_QUERY } from '../worker/src/submit.js';
 
 // Sends the Worker's own GraphQL operations (worker/src/submit.js) to the live repository through
@@ -43,6 +43,9 @@ if (!hasCategory) process.exitCode = 1;
 const search = JSON.parse(execFileSync('gh', ['api', 'graphql', '-f', `query=${DISCUSSIONS_QUERY}`, '-f', 'operationName=Discussions', '-f', `q=repo:${owner}/${name} in:title 0000000000000000`], { encoding: 'utf8' }));
 if (search.errors?.length) throw new Error(`Discussions: ${JSON.stringify(search.errors)}`);
 console.log(`Discussions: search ran, ${search.data.search.nodes.length} results`);
+
+// the homepage's newest comments
+console.log(`RecentComments: ${run('RecentComments', RECENT_COMMENTS_QUERY, {}).discussions.nodes.flatMap((d) => d.comments.nodes).length} comments read`);
 
 // the 問問題 reads: the category exists, its newest questions list, and one discussion by number
 // (the newest of any category: the query's shape is what is checked)

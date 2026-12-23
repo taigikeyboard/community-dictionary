@@ -17,6 +17,7 @@ import {
   headwordGroups,
   indexRows,
   parseRoute,
+  parseWordLabel,
   questionRoute,
   questionsRoute,
   randomWord,
@@ -27,6 +28,7 @@ import {
   rowTags,
   searchTags,
   tagRoute,
+  wordLabel,
   wordRoute,
   wordsByContributor,
   wordsSpelled,
@@ -331,6 +333,16 @@ test('reference rows (no key) search and spell like the site\'s own', () => {
   assert.deepEqual(searchRows(index, 'a').map((r) => r.tl), ['a-bó', 'a-bú']);
   assert.deepEqual(searchRows(index, '母').map((r) => r.tl), ['a-bó']);
   assert.deepEqual(wordsSpelled(index, '', 'bí nâ tsháu').map((r) => r.source), ['sitbut']);
+});
+
+test('parseWordLabel reads a discussion title back into the word', () => {
+  for (const word of [
+    { hanji: '等路', tl: 'tán-lōo' },
+    { hanji: '欲死袂死  欲活袂活', tl: 'beh-sí-bē-sí beh-ua̍h-bē-ua̍h' },
+    { hanji: 'bá 仔', tl: 'bá-á' },
+    { hanji: 'idol', tl: 'Ái-tòo' },
+    { hanji: '', tl: 'a-bú' },
+  ]) assert.deepEqual(parseWordLabel(wordLabel(word)), word);
 });
 
 test('routes: 問問題 carries what 揣詞 searched for; a question is its discussion number', () => {

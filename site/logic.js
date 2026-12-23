@@ -355,6 +355,15 @@ const QUESTION_ROUTE_RE = /^#\/questions\/([1-9][0-9]{0,8})$/;
 
 // A word as one line, "Hanji Tâi-lô" (either may be empty), as 複製詞目 copies it and the form names it.
 export const wordLabel = ({ hanji, tl }) => [hanji, tl].filter(Boolean).join(' ');
+// wordLabel read back into { hanji, tl }: the Tâi-lô starts after the last part holding a Hanji (a
+// phrase's Hanji may hold spaces), else after the first part; one part alone is a Tâi-lô. A few
+// words that mix Hanji and Tâi-lô in one field cannot be told apart.
+export function parseWordLabel(label) {
+  const parts = label.split(' ');
+  if (parts.length === 1) return { hanji: '', tl: label };
+  const start = Math.max(1, parts.findLastIndex((part) => /\p{Script=Han}/u.test(part)) + 1);
+  return { hanji: parts.slice(0, start).join(' '), tl: parts.slice(start).join(' ') };
+}
 // A word's name in a title: its Hanji, or its Tâi-lô when it has none.
 export const wordTitle = ({ hanji, tl }) => hanji || tl;
 

@@ -1,12 +1,12 @@
 import { authorizeUrl, exchangeCode, api, revokeToken, scopeToken } from './github.js';
 import { cookie, randomToken, readCookie, seal, sign, unseal, verify, base64url } from './session.js';
 import { isHeadwordId, issue, isAccountId, LOGIN_RE, QUESTION_NUMBER_RE } from '../../lib/entry.js';
-import { answerQuestion, askQuestion, postComment, readDiscussion, readQuestion, readQuestions } from './discussion.js';
+import { answerQuestion, askQuestion, postComment, readDiscussion, readQuestion, readQuestions, readRecentComments } from './discussion.js';
 import { listOwn, submitEdit, submitNew, SubmitError } from './submit.js';
 
 // Submission Worker: GitHub sign-in for the static site, the endpoints that turn a filled-in form
 // into a pull request, a headword's discussion and the 問問題 questions. Routes: GET /login,
-// /callback, /session, /mine, /discussion, /questions, /question; POST /logout, /submit (new, or
+// /callback, /session, /mine, /discussion, /comments, /questions, /question; POST /logout, /submit (new, or
 // an edit when the body names a path), /comment, /question, /answer.
 
 // __Host-: Secure, Path=/ and no Domain, so a sibling *.taigikeyboard.tw page cannot plant one.
@@ -168,7 +168,8 @@ async function readBody(request) {
 
 const ACTIONS = { '/submit': submitNew };
 // Cache keys: built from validated values alone, never the request (so no header or query string
-// can make a second copy): `headword/<id>`, `question/<number>` or `questions` (the list).
+// can make a second copy): `headword/<id>`, `question/<number>`, `questions` (the list) or `comments`
+// (the homepage's newest).
 const cacheKey = (path) => new Request(`https://discussion.cache.invalid/${path}`);
 
 // Routes that write to GitHub Discussions with the commenter's scoped token: the per-account
@@ -177,9 +178,9 @@ const cacheKey = (path) => new Request(`https://discussion.cache.invalid/${path}
 // handler, and the cached reads it changes, forgotten so a read here shows the new text (the
 // cache is per Cloudflare location: elsewhere the old copy lives out its DISCUSSION_CACHE_SECONDS).
 const COMMENTING = {
-  '/comment': { limiter: 'COMMENT_LIMITER', run: postComment, changes: (body) => [`headword/${body.headword}`] },
-  '/answer': { limiter: 'COMMENT_LIMITER', run: answerQuestion, changes: (body) => [`question/${body.question}`, 'questions'] },
-  '/question': { limiter: 'QUESTION_LIMITER', run: askQuestion, changes: () => ['questions'] },
+  '/comment': { limiter: 'COMMENT_LIMITER', run: postComment, changes: (body) => [`headword/${body.headword}`, 'comments'] },
+  '/answer': { limiter: 'COMMENT_LIMITER', run: answerQuestion, changes: (body) => [`question/${body.question}`, 'questions', 'comments'] },
+  '/question': { limiter: 'QUESTION_LIMITER', run: askQuestion, changes: () => ['questions', 'comments'] },
 };
 const POST_ROUTES = new Set(['/logout', ...Object.keys(COMMENTING), ...Object.keys(ACTIONS)]);
 
@@ -259,6 +260,7 @@ async function route(env, request, ctx) {
       return user ? json(env, request, 200, user) : json(env, request, 401, { error: 'signed_out' });
     }
     if (pathname === '/discussion') return discussion(env, request, ctx);
+    if (pathname === '/comments') return cachedRead(env, request, ctx, cacheKey('comments'), () => readRecentComments(env));
     if (pathname === '/questions') return cachedRead(env, request, ctx, cacheKey('questions'), () => readQuestions(env));
     if (pathname === '/question') return question(env, request, ctx);
     if (pathname === '/mine') {
