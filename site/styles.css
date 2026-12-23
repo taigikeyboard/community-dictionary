@@ -349,7 +349,7 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .recent-pager .text-button[aria-disabled="true"] { color: var(--secondary); opacity: 0.5; text-decoration: none; cursor: default; }
 .recent-page { flex: 1; text-align: center; color: var(--secondary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .recent-invite { margin: 1rem 0 0; font-weight: 600; }
-/* 最新 ê 留言: cards like 新貢獻 ê 詞's, the word on one line, two lines of the comment */
+/* 上新 ê 留話: cards like 新貢獻 ê 詞's, the word on one line, two lines of the comment */
 .home-comments { margin-top: 3.5rem; }
 .recent-comment-head { flex-wrap: nowrap; }
 /* the Hanji whole, the Tâi-lô cut short when both do not fit */

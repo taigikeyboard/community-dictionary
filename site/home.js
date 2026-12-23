@@ -8,7 +8,7 @@ import { audioItem, face, tagLink, tlSpan } from './word-parts.js';
 // The homepage under its search box (dist/home.json, scripts/home.js), set like a printed
 // dictionary (after 教典 and Wiktionary: ruled section heads, left-aligned entries):
 // 隨機一个詞 as one entry on a card; 新貢獻 ê 詞, the community's newest words a card each with
-// who gave them and when, a page at a time; 最新 ê 留言, the newest comments on any word or question
+// who gave them and when, a page at a time; 上新 ê 留話, the newest comments on any word or question
 // (from the Worker); then every tag, as 教典's 分類索引.
 
 // a section's head: a small label over a hairline rule, `link` (if any) at its right, outside the heading
@@ -106,7 +106,7 @@ function recentPages(list) {
   return { pager, fill };
 }
 
-// how many comments 最新 ê 留言 holds space for (worker/src/discussion.js RECENT_COMMENTS_SHOWN)
+// how many comments 上新 ê 留話 holds space for (worker/src/discussion.js RECENT_COMMENTS_SHOWN)
 const HOME_COMMENTS = 4;
 
 // One of the newest comments: the word or question it is on (a link to that page), its first lines,
@@ -127,7 +127,7 @@ function commentRow({ author, createdAt, url, body, title, question }) {
   );
 }
 
-// 最新 ê 留言: its cards fill in once the Worker has answered; the rows' space is held from the
+// 上新 ê 留話: its cards fill in once the Worker has answered; the rows' space is held from the
 // start, a line of text in it when there is no comment or the read failed.
 function recentComments(loadComments) {
   const list = h('ol', { class: 'recent-list' }, emptyRows(HOME_COMMENTS));
