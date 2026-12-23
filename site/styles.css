@@ -358,7 +358,8 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .home-comments .result-tl { font-weight: 400; }
 .home-comments .is-empty { border-color: transparent; background: none; pointer-events: none; }
 .home-comments .is-empty::after { content: none; }
-.home-comments .is-empty .question-title { color: var(--secondary); font-weight: 400; }
+/* a long message runs on into the empty second line, the row no taller */
+.home-comments .is-empty .question-title { height: 1.3em; overflow: visible; color: var(--secondary); font-weight: 400; white-space: normal; }
 /* 標籤: the site's groups only, each a .tag capsule like the cards', wrapping in reading order
    (maintainer 2026-12-02) */
 .home-index { margin-top: 3.5rem; }

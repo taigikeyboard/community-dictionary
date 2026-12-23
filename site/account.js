@@ -62,7 +62,8 @@ const publicRead = (path) => call('GET', path, undefined, { credentials: false }
 // url, body }] }.
 export const readDiscussion = (headword) => publicRead(`/discussion?headword=${encodeURIComponent(headword)}`);
 
-// The newest comments on any word or question: [{ author, createdAt, url, body, title, question }],
+// The words and questions commented on last, each with its newest comment:
+// [{ author, createdAt, url, title, question }],
 // `title` the word's label or the question's title, `question` its number or null.
 export const readRecentComments = async () => (await publicRead('/comments')).comments;
 
