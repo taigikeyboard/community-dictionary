@@ -16,8 +16,9 @@ const COMMENTS_SHOWN = 30;
 // category (anyone may open a discussion there; theirs are skipped, so a few cannot empty the list)
 const QUESTIONS_SHOWN = 30;
 const QUESTIONS_READ = 100;
-// newest comments the homepage lists, looked for in the RECENT_DISCUSSIONS_READ discussions updated
-// last (an edit, a reply or a hand-made discussion moves one up too, so more are read than shown)
+// words and questions commented on last that the homepage lists, looked for in the
+// RECENT_DISCUSSIONS_READ discussions updated last (an edit, a reply or a hand-made discussion moves
+// one up too, so more are read than shown)
 const RECENT_COMMENTS_SHOWN = 4;
 const RECENT_DISCUSSIONS_READ = 30;
 // comments read of each, so a few hidden ones do not take the shown ones' places
@@ -297,10 +298,10 @@ export async function readQuestions(env) {
   };
 }
 
-// GET /comments: the newest RECENT_COMMENTS_SHOWN comments of every headword discussion and question,
-// newest first: { comments: [{ author, createdAt, url, body, title, question }] }, `title` the
-// headword's label or the question's title, `question` its number (null on a headword). Comments
-// hidden on GitHub are left out. Anyone may read; the caller caches it.
+// GET /comments: the RECENT_COMMENTS_SHOWN headwords and questions commented on last, each once with
+// its newest comment, newest first: { comments: [{ author, createdAt, url, title, question }] },
+// `title` the headword's label or the question's title, `question` its number (null on a headword).
+// Comments hidden on GitHub or with no text are passed over. Anyone may read; the caller caches it.
 export async function readRecentComments(env) {
   const repo = new Repo(env, await installationToken(env));
   const data = await repo.query('RecentComments', RECENT_COMMENTS_QUERY);
@@ -308,10 +309,11 @@ export async function readRecentComments(env) {
     const question = isQuestion(env, d);
     const title = question ? d.title : titleLabel(d.title);
     if (!question && !(byApp(env, d) && d.category?.name === env.DISCUSSION_CATEGORY && title)) return [];
-    return d.comments.nodes
-      .filter((c) => !c.isMinimized)
-      .map((c) => ({ ...commentView(c), title, question: question ? d.number : null }))
-      .filter((c) => c.body.trim() !== '');
+    // the comments come oldest first
+    const newest = d.comments.nodes.filter((c) => !c.isMinimized).map(commentView).findLast((c) => c.body.trim() !== '');
+    if (!newest) return [];
+    const { author, createdAt, url } = newest;
+    return [{ author, createdAt, url, title, question: question ? d.number : null }];
   });
   return { comments: comments.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, RECENT_COMMENTS_SHOWN) };
 }

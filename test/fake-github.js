@@ -70,7 +70,7 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
       if (operationName === 'Viewer') return { data: { viewer: { login: token.replace('scoped-', '') } } };
       const discussion = gh.discussions.find((d) => d.id === variables.discussionId);
       if (discussion.locked) return { errors: [{ type: 'FORBIDDEN', message: 'locked' }] };
-      const comment = { id: `C${discussion.comments.nodes.length + 1}`, body: variables.body, createdAt: now(), url: `${discussion.url}#c`, author: { login: token.replace('scoped-', '') } };
+      const comment = { id: `C${discussion.comments.nodes.length + 1}`, body: variables.body, createdAt: now(), url: `${discussion.url}#c${discussion.comments.nodes.length + 1}`, author: { login: token.replace('scoped-', '') } };
       discussion.comments.nodes.push(comment);
       return { data: { addDiscussionComment: { comment } } };
     }

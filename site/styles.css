@@ -349,14 +349,16 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .recent-pager .text-button[aria-disabled="true"] { color: var(--secondary); opacity: 0.5; text-decoration: none; cursor: default; }
 .recent-page { flex: 1; text-align: center; color: var(--secondary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .recent-invite { margin: 1rem 0 0; font-weight: 600; }
-/* 上新 ê 留話: cards like 新貢獻 ê 詞's, the word on one line, two lines of the comment */
+/* 上新 ê 留話: the words and questions commented on last, rows of the 問問題 list (.question-link),
+   each name on one line so every row, empty ones too, is as tall */
 .home-comments { margin-top: 3.5rem; }
-.recent-comment-head { flex-wrap: nowrap; }
-/* the Hanji whole, the Tâi-lô cut short when both do not fit */
-.recent-comment-head .recent-hanji { flex-shrink: 0; font-size: 1.375rem; }
-.recent-comment-head .result-tl { flex: 0 1 auto; overflow: hidden; font-size: 1rem; text-overflow: ellipsis; }
-.recent-comment { display: -webkit-box; overflow: hidden; margin: 0; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.5; overflow-wrap: anywhere; }
-a.recent-date { color: inherit; }
+/* a grid item is as wide as its longest line unless told it may shrink */
+.home-comments li { min-width: 0; }
+.home-comments .question-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-comments .result-tl { font-weight: 400; }
+.home-comments .is-empty { border-color: transparent; background: none; pointer-events: none; }
+.home-comments .is-empty::after { content: none; }
+.home-comments .is-empty .question-title { color: var(--secondary); font-weight: 400; }
 /* 標籤: the site's groups only, each a .tag capsule like the cards', wrapping in reading order
    (maintainer 2026-12-02) */
 .home-index { margin-top: 3.5rem; }
@@ -369,13 +371,12 @@ a.recent-date { color: inherit; }
 .contributor-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.3125rem 0; break-inside: avoid; }
 .contributor-list .person { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .contributor-count { position: relative; color: var(--secondary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-/* wide: the entry on the left, the newest words in two columns on the right (上新 ê 留話 stays one
-   column, as comments are everywhere on the site; maintainer 2026-12-23) */
+/* wide: the entry on the left, the list in two columns on the right */
 @container (min-width: 60rem) {
   .home-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 3.5rem; }
   .today { --hanji-largest: 7rem; }
   .recent { margin-top: 0; }
-  .recent .recent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
   .home-words { --row-height: 9rem; }

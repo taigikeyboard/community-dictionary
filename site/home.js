@@ -8,7 +8,7 @@ import { audioItem, face, tagLink, tlSpan } from './word-parts.js';
 // The homepage under its search box (dist/home.json, scripts/home.js), set like a printed
 // dictionary (after 教典 and Wiktionary: ruled section heads, left-aligned entries):
 // 隨機一个詞 as one entry on a card; 新貢獻 ê 詞, the community's newest words a card each with
-// who gave them and when, a page at a time; 上新 ê 留話, the newest comments on any word or question
+// who gave them and when, a page at a time; 上新 ê 留話, the words and questions commented on last
 // (from the Worker); then every tag, as 教典's 分類索引.
 
 // a section's head: a small label over a hairline rule, `link` (if any) at its right, outside the heading
@@ -106,37 +106,51 @@ function recentPages(list) {
   return { pager, fill };
 }
 
-// how many comments 上新 ê 留話 holds space for (worker/src/discussion.js RECENT_COMMENTS_SHOWN)
+// how many words and questions 上新 ê 留話 holds space for (worker/src/discussion.js RECENT_COMMENTS_SHOWN)
 const HOME_COMMENTS = 4;
 
-// One of the newest comments: the word or question it is on (a link to that page), its first lines,
-// then who wrote it and when (a link to the comment on GitHub).
-function commentRow({ author, createdAt, url, body, title, question }) {
+// One word or question with a new comment, a line as on GitHub's list of discussions: its name, then
+// who commented last and when, never the comment's text (maintainer 2026-12-23: a reader who is
+// interested opens it). The whole row is the link to its page, the card of the 問問題 page's list.
+function commentRow({ author, createdAt, url, title, question }) {
   const { hanji, tl } = question === null ? parseWordLabel(title) : { hanji: title, tl: '' };
   // a long word's label is cut short in its discussion's title (worker/src/submit.js safeLabel), and
   // one whose Tâi-lô holds Hanji reads back without a Tâi-lô: neither names a page here, so the
   // comment itself is linked
   const onGitHub = { href: url, rel: 'noopener', target: '_blank' };
   const page = question !== null ? { href: questionRoute(question) } : title.endsWith('…') || !tl ? onGitHub : { href: wordRoute(hanji, tl) };
+  const meta = [author, shortDate(taiwanDate(Date.parse(createdAt)))].filter(Boolean).join(' · ');
   return h(
     'li',
-    { class: 'recent-row' },
-    h('p', { class: 'recent-head recent-comment-head' }, h('a', { class: 'recent-hanji', ...page }, hanji || tl), hanji && tl ? h('span', { class: 'result-tl tl' }, tl) : null),
-    h('p', { class: 'recent-comment' }, body),
-    h('p', { class: 'recent-by' }, author ? h('span', {}, author) : null, h('a', { class: 'recent-date', ...onGitHub }, shortDate(taiwanDate(Date.parse(createdAt))))),
+    {},
+    h(
+      'a',
+      { class: 'question-link', ...page },
+      h('span', { class: 'question-title' }, hanji || tl, hanji && tl ? h('span', { class: 'result-tl tl' }, ` ${tl}`) : null),
+      h('span', { class: 'question-meta' }, meta),
+    ),
   );
 }
 
-// 上新 ê 留話: its cards fill in once the Worker has answered; the rows' space is held from the
-// start, a line of text in it when there is no comment or the read failed.
+// a row's space with no word in it, or a line of `text`: the same two lines, so the same height
+const commentSpace = (text = '') =>
+  h(
+    'li',
+    text ? {} : { 'aria-hidden': 'true' },
+    h('span', { class: 'question-link is-empty' }, h('span', { class: 'question-title' }, text || '\u00a0'), h('span', { class: 'question-meta' }, '\u00a0')),
+  );
+const commentSpaces = (count) => Array.from({ length: count }, () => commentSpace());
+
+// 上新 ê 留話: its rows fill in once the Worker has answered; their space is held from the start, a
+// line of text in it when there is no comment or the read failed.
 function recentComments(loadComments) {
-  const list = h('ol', { class: 'recent-list' }, emptyRows(HOME_COMMENTS));
-  const say = (text) => list.replaceChildren(h('li', { class: 'recent-row is-empty empty' }, text), ...emptyRows(HOME_COMMENTS - 1));
+  const list = h('ol', { class: 'questions' }, commentSpaces(HOME_COMMENTS));
+  const say = (text) => list.replaceChildren(commentSpace(text), ...commentSpaces(HOME_COMMENTS - 1));
   loadComments().then(
     (comments) => {
       if (comments.length === 0) return say(t('home.noComments'));
       const shown = comments.slice(0, HOME_COMMENTS);
-      list.replaceChildren(...shown.map(commentRow), ...emptyRows(HOME_COMMENTS - shown.length));
+      list.replaceChildren(...shown.map(commentRow), ...commentSpaces(HOME_COMMENTS - shown.length));
     },
     () => say(t('data.loadError')),
   );

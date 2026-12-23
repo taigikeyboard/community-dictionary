@@ -926,12 +926,12 @@ describe('discussion', () => {
     const res = await send('/comment', { headword: HEADWORD, path, body: 'hi' }, cookies);
     assert.deepEqual([res.status, res.data.error], [401, 'reauth']);
   });
-  it('lists the newest comments of every word and question, never hidden, emptied or hand-made ones', async () => {
+  it('lists each word and question once by its newest comment, never hidden, emptied or hand-made ones', async () => {
     assert.deepEqual((await get('/comments')).data, { comments: [] });
     const cookies = await signIn();
     await send('/comment', { headword: HEADWORD, path, body: 'one' }, cookies);
     const asked = await send('/question', { title: '鵝卵石', body: '按怎講？' }, cookies);
-    await send('/comment', { headword: HEADWORD, path, body: 'two' }, cookies);
+    const two = await send('/comment', { headword: HEADWORD, path, body: 'two' }, cookies);
     const by = { author: { __typename: 'Bot', login: 'taigikeyboard' } };
     const comment = (body, more) => ({ body, createdAt: '2027-01-01T00:00:00Z', url: 'u', author: { login: 'mallory' }, ...more });
     gh.discussions[0].comments.nodes.push(comment('spam', { isMinimized: true }), comment('> quoted', { createdViaEmail: true }));
@@ -943,10 +943,9 @@ describe('discussion', () => {
     const { status, data } = await get('/comments');
     assert.equal(status, 200);
     assert.equal(graphqlCalls(), 1);
-    assert.deepEqual(data.comments.map(({ author, body, title, question }) => ({ author, body, title, question })), [
-      { author: 'octocat', body: 'two', title: '八 pueh', question: null },
-      { author: 'octocat', body: '按怎講？', title: '鵝卵石', question: asked.data.question.number },
-      { author: 'octocat', body: 'one', title: '八 pueh', question: null },
+    assert.deepEqual(data.comments, [
+      { author: 'octocat', createdAt: two.data.comment.createdAt, url: two.data.comment.url, title: '八 pueh', question: null },
+      { author: 'octocat', createdAt: asked.data.comment.createdAt, url: asked.data.comment.url, title: '鵝卵石', question: asked.data.question.number },
     ]);
   });
 
@@ -961,15 +960,15 @@ describe('discussion', () => {
     };
     context.after(() => delete globalThis.caches);
     const ctx = { waitUntil: () => {} };
-    const newest = async () => (await (await worker.fetch(new Request(`${WORKER}/comments`), env, ctx)).json()).comments.map((c) => c.body);
+    const newest = async () => (await (await worker.fetch(new Request(`${WORKER}/comments`), env, ctx)).json()).comments.map((c) => c.url);
     const cookies = await signIn();
     assert.deepEqual(await newest(), []);
-    await send('/comment', { headword: HEADWORD, path, body: 'one' }, cookies);
-    assert.deepEqual(await newest(), ['one']);
+    const one = await send('/comment', { headword: HEADWORD, path, body: 'one' }, cookies);
+    assert.deepEqual(await newest(), [one.data.comment.url]);
     const asked = await send('/question', { title: '詞', body: 'two' }, cookies);
-    assert.deepEqual(await newest(), ['two', 'one']);
-    await send('/answer', { question: asked.data.question.number, body: 'three' }, cookies);
-    assert.deepEqual(await newest(), ['three', 'two', 'one']);
+    assert.deepEqual(await newest(), [asked.data.comment.url, one.data.comment.url]);
+    const answer = await send('/answer', { question: asked.data.question.number, body: 'three' }, cookies);
+    assert.deepEqual(await newest(), [answer.data.comment.url, one.data.comment.url]);
     // a second read comes from the cache
     gh.calls.length = 0;
     await newest();
