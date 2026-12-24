@@ -5,9 +5,9 @@ import { api, GitHubError, graphql, installationToken } from './github.js';
 
 // New and edit submissions (any entry may be edited, D11), and the contributor's own open ones:
 // checks duplicates and caps against GitHub state (no database), then writes one commit on a
-// `submit/<id>/<key>` branch and opens the pull request. Every request makes a fixed handful of
-// GitHub calls, whatever the number of entries or open submissions (Workers Free plan,
-// roadmap § Worker budget).
+// `submit/<id>/<key>` branch and opens the pull request, which GitHub merges once CI passes (D8).
+// Every request makes a fixed handful of GitHub calls, whatever the number of entries or open
+// submissions (Workers Free plan, roadmap § Worker budget).
 
 const BRANCH_PREFIX = 'submit/';
 // edits to one open submission land as commits on its branch; past this many it refuses more, so a
@@ -54,6 +54,13 @@ ${names.map((n, i) => `    f${i}: object(expression: $${n}) { ... on Blob { ${fi
   }
 }`;
 }
+
+// Merges the pull request once the checks the `require-pr` ruleset asks for pass; a merge commit, as
+// a squash would lose the contributor's authorship (D7). Turned on with the App's token: a merge by
+// a workflow's GITHUB_TOKEN starts no other workflow, so the site would not be deployed.
+export const AUTO_MERGE_MUTATION = `mutation EnableAutoMerge($pullRequestId: ID!) {
+  enablePullRequestAutoMerge(input: { pullRequestId: $pullRequestId, mergeMethod: MERGE }) { pullRequest { number } }
+}`;
 
 // A refusal the contributor sees; `code` is mapped to Taiwanese text by the site.
 export class SubmitError extends Error {
@@ -201,6 +208,13 @@ export class Repo {
 
   async openPullRequest(branch, title, body) {
     const pr = await this.call('POST', '/pulls', { title, head: branch, base: this.base, body });
+    // the submission stands once its pull request is open: without auto-merge it waits for the
+    // maintainer, while an error here would make the contributor send it again
+    try {
+      await graphql(this.token, 'EnableAutoMerge', AUTO_MERGE_MUTATION, { pullRequestId: pr.node_id });
+    } catch (err) {
+      console.error(`worker: auto-merge not enabled on pull request #${pr.number}, merge it by hand: ${err.message}`);
+    }
     return { url: pr.html_url, number: pr.number };
   }
 

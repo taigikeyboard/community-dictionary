@@ -4,7 +4,7 @@
 
 ## Goal
 
-A git-based community dictionary of Taiwanese words, collected from speakers who are not developers. A contributor signs in with a GitHub account, fills in one form, and presses **Submit**; a pull request is opened for them and the maintainer reviews it. The contributor never sees a fork, a branch or a pull request form.
+A git-based community dictionary of Taiwanese words, collected from speakers who are not developers. A contributor signs in with a GitHub account, fills in one form, and presses **Submit**; a pull request is opened for them and merges by itself once the checks pass (D8). The contributor never sees a fork, a branch or a pull request form.
 
 The site is independent of TaigiKeyboard. The collected words will be imported into TaigiKeyboard as a dictionary source (maintainer 2026-11-25); the import itself is not planned in this roadmap.
 
@@ -21,11 +21,11 @@ Maintainer decisions, 2026-11-20 unless dated otherwise:
 | D5 | A GitHub account is required for every submission (2026-11-12). No anonymous path. |
 | D6 | Submit path = Cloudflare Worker + GitHub sign-in (2026-11-12): contributors are speakers, not developers. |
 | D7 | The contributor is the commit author (`<id>+<login>@users.noreply.github.com`), so the account appears in the repository's Contributors. Pull requests are merged with a merge commit or rebase, never squash (2026-11-12). |
-| D8 | Romanization is Tâi-lô only and is reviewed by hand; the maintainer's merge is the only gate on its correctness. Automated checks cover format and duplicates (2026-11-12). |
+| D8 | Submission pull requests merge automatically once CI passes (maintainer 2026-12-24; was: the maintainer reviews and merges each one, 2026-11-12). Romanization is Tâi-lô only; the checks cover format, duplicates and ownership, not whether a word or its reading is right, so mistakes are corrected after the merge (an edit, `/audit`, or a revert). Later sections that say the maintainer merges a submission predate this. Pull requests not opened by the form are still merged by hand (Dependabot has its own workflow). |
 
 | D9 | One JSON file per entry, in one directory per contributor (about 30 contributors expected). |
 | D10 | Entry identity = (Hanji, Tâi-lô); accents, meaning and the rest are fields. Different contributors may each submit the same pair — the second is an attestation, not a duplicate. The same contributor cannot submit a pair twice. |
-| D11 | Any signed-in contributor can edit any community entry (maintainer 2026-11-28; was own entries only); the original contributor keeps the credit, editors are listed in `editors`. Each edit goes through a pull request and review like a new entry. Withdraw was dropped (maintainer 2026-11-27): a contributor reports a word they want gone. |
+| D11 | Any signed-in contributor can edit any community entry (maintainer 2026-11-28; was own entries only); the original contributor keeps the credit, editors are listed in `editors`. Each edit goes through a pull request and the same checks as a new entry (D8). Withdraw was dropped (maintainer 2026-11-27): a contributor reports a word they want gone. |
 | D12 | (Withdrawn 2026-11-20.) A multiple-choice 腔口差 kind (語音差異 / 詞彙差異 / 其他) was added and then removed the same day; categories were later removed altogether (D3). |
 
 Defaults chosen by the plan (not yet confirmed by the maintainer):
@@ -52,7 +52,7 @@ form → POST /submit    ───────────────▶    val
 ```
 
 - **Sign-in** uses the GitHub App's user authorization (web application flow with `state` and PKCE `S256`). A GitHub App user token carries no scopes, so the consent screen only asks to verify the account. The token exchange needs the client secret, which is why a Worker exists at all. The Worker reads `id` and `login` once; since H4 (2026-11-30) it narrows the user token to this repository's `discussions: write` (`/token/scoped`), keeps only that narrowed token in an encrypted cookie for commenting (§ Headwords) and drops the full one; it keeps no refresh token.
-- **Writing** uses the App's installation token, never the user's token: one submission = one commit = one pull request (maintainer 2026-11-26): the Git Data API builds a tree holding every file of the submission, a commit on it with `author` = the contributor's noreply identity (the App is the committer), and the branch ref pointing at it; then the pull request is opened. (Replaced per-file Contents API commits the same day: one commit per word, about 22 writes for 20 words against GitHub's secondary write limit, and a half-written branch when a call failed.) The App needs `contents: write` and `pull_requests: write` on this repository, and `discussions: write` since H4 (the App creates each headword's discussion).
+- **Writing** uses the App's installation token, never the user's token: one submission = one commit = one pull request (maintainer 2026-11-26): the Git Data API builds a tree holding every file of the submission, a commit on it with `author` = the contributor's noreply identity (the App is the committer), and the branch ref pointing at it; then the pull request is opened and auto-merge turned on (D8; with the App's token, since a merge by a workflow's `GITHUB_TOKEN` would not start the Pages deploy; if GitHub refuses, the error is logged and the pull request waits for a merge by hand). (Replaced per-file Contents API commits the same day: one commit per word, about 22 writes for 20 words against GitHub's secondary write limit, and a half-written branch when a call failed.) The App needs `contents: write` and `pull_requests: write` on this repository, and `discussions: write` since H4 (the App creates each headword's discussion).
 - **Session** is a short-lived value signed by the Worker (HMAC), carried in an HttpOnly cookie (maintainer 2026-11-26, over a bearer token in `localStorage`): the Worker's subdomain and the site are the same site, so `SameSite=Lax` lets the site's credentialed `fetch` send it while page scripts cannot read it. Every POST checks the `Origin` header.
 - **No database.** Rate limits are derived from GitHub state: a cap on open submission pull requests per contributor and in total, counted by branch prefix.
 - **Secrets** (Worker only): App private key (PKCS#8 for WebCrypto), client secret, session signing key, and since H4 `TOKEN_KEY` (encrypts the commenter's token cookie).
@@ -183,9 +183,9 @@ Built (2026-11-26; maintainer: build and test locally now, deploy together with 
 | Duplicate check | the target path on the base branch plus the contributor's own open submissions' file lists (roadmap § Worker budget); a file any other open submission touches is refused with `in_review` (2026-11-28) |
 | Branch name | `submit/<id>/<key>`; `-2`, `-3`… when an open pull request already uses it; a leftover branch of a closed pull request is reset to the base tip |
 | Edit | an entry in the contributor's open submission is read from and edited on that branch (no new pull request, no cap check); otherwise from the base branch in a new pull request. An unchanged pair keeps its file, directory and `contributor`; a changed pair moves to `entries/<current login>/` when the owner edits, and stays under the stored contributor's directory when anyone else does (2026-11-28) |
-| Pull request body | `Submitted by @<login>` (so GitHub notifies them of the review), the Hanji / Tâi-lô list, and the CC0 1.0 line (D4) |
+| Pull request body | `Submitted by @<login>` (so GitHub notifies them of the merge), the Hanji / Tâi-lô list, and the CC0 1.0 line (D4) |
 | Local run | `make worker-dev` (wrangler dev on 127.0.0.1:8787, `--local-upstream` so the callback URL stays local); secrets in `worker/.dev.vars` from `worker/.dev.vars.example` |
-| Abuse limits | Only the caps for now. A per-user rate limit (Workers rate-limit binding), a blocked-ids list and `concurrency` in `validate.yml` were raised by the 2026-11-26 security review (a few accounts can exhaust GitHub's secondary write limit; 20 accounts fill `CAP_TOTAL`; an org block does not reach App-opened pull requests); maintainer 2026-11-26: launch first and observe |
+| Abuse limits | Only the caps for now. A per-user rate limit (Workers rate-limit binding), a blocked-ids list and `concurrency` in `validate.yml` were raised by the 2026-11-26 security review (a few accounts can exhaust GitHub's secondary write limit; 20 accounts fill `CAP_TOTAL`; an org block does not reach App-opened pull requests); maintainer 2026-11-26: launch first and observe. Since submissions merge by themselves (D8, 2026-12-24) an open one lasts about a minute, so the caps no longer limit how much one account adds in a day |
 | Trusted origin | All of `https://taigikeyboard.tw`, which every org project page shares; script on any of them can act for the signed-in visitor (2026-11-26 review). A dedicated origin would reverse D1 |
 
 ### Phase 3 — site
@@ -265,7 +265,7 @@ waits for review). A contributor who wants a word gone reports it.
 Security (review 2026-11-27): identity only from GitHub `/user`; signed `__Host-` HttpOnly cookie;
 POST checks `Origin`; edits read the stored file from the base branch or the editor's own
 submission branch only (since 2026-11-28 anyone may edit, D11); strict `parseEntryPath`; CI re-checks ownership from
-the base revision; every edit is a pull request the maintainer merges. New surface: `GET /mine`
+the base revision; every edit is a pull request that merges only once those checks pass (D8). New surface: `GET /mine`
 answers only for the session's own id; the sign-out button closes a shared-computer session that
 could otherwise edit for 24 hours.
 
@@ -320,13 +320,13 @@ two operations through `gh api graphql`; a missing `object(expression:)` is plai
 
 | Request | GitHub calls (installation token: +2 once per isolate-hour) |
 |---|---|
-| New submission (≤ 20 words) | `Submissions` + `Blobs` (oid of the ≤ 20 target paths on main) → `POST /git/trees`, `POST /git/commits`, `POST /git/refs` (+ `PATCH` to reset a closed pull request's leftover branch), `POST /pulls` = 6–7 (+1 `Blobs` when the form joins a headword, +1 `Blobs` reading the equivalents shards when the form has equivalents, § Equivalents from the form) |
-| Edit | `Submissions` + `Blobs` (the target, from the editor's own submission head or main) (+ `Blobs` for a changed pair's new path) → tree, commit, then a new branch + `POST /pulls`, or (`PATCH /pulls/{n}` when the file list grows) + fast-forward `PATCH` of the editor's branch = 5–8 (+1 `Blobs` when the edit joins a headword) |
+| New submission (≤ 20 words) | `Submissions` + `Blobs` (oid of the ≤ 20 target paths on main) → `POST /git/trees`, `POST /git/commits`, `POST /git/refs` (+ `PATCH` to reset a closed pull request's leftover branch), `POST /pulls`, `EnableAutoMerge` = 7–8 (+1 `Blobs` when the form joins a headword, +1 `Blobs` reading the equivalents shards when the form has equivalents, § Equivalents from the form) |
+| Edit | `Submissions` + `Blobs` (the target, from the editor's own submission head or main) (+ `Blobs` for a changed pair's new path) → tree, commit, then a new branch + `POST /pulls` + `EnableAutoMerge`, or (`PATCH /pulls/{n}` when the file list grows) + fast-forward `PATCH` of the editor's branch = 5–9 (+1 `Blobs` when the edit joins a headword) |
 | `GET /mine` | `Submissions` (+ one `Blobs` read of every own file, `<head oid>:<path>`) = 1–2 |
 
 Open pull requests are read newest first, 100 to a GraphQL page (each page past the first is one
 more `Submissions` call); past 3 pages (fork spam) requests fail closed (`try_later`, logged). `CAP_TOTAL` stays 100. `test/worker.test.js` counts the calls of a
-20-word submission, an edit and `/mine` with 50 open submissions and with none: the same 6 / 6 / 2.
+20-word submission, an edit and `/mine` with 50 open submissions and with none: the same 7 / 7 / 2.
 
 | Piece | Code |
 |---|---|

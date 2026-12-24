@@ -41,6 +41,8 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
     categories: [{ id: 'DIC_1', name: '詞目討論' }, { id: 'DIC_2', name: '問問題' }],
     // true: the token endpoint refuses to scope (a sign-in then sets no commenting token)
     scopeFails: false,
+    // true: GitHub refuses to turn on auto-merge
+    autoMergeFails: false,
     // true: discussions are created locked (a first comment on them is refused)
     lockNew: false,
   };
@@ -97,6 +99,12 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
     if (operationName === 'DeleteDiscussion') {
       gh.discussions = gh.discussions.filter((d) => d.id !== variables.id);
       return { data: { deleteDiscussion: { discussion: { id: variables.id } } } };
+    }
+    if (operationName === 'EnableAutoMerge') {
+      if (gh.autoMergeFails) return { data: { enablePullRequestAutoMerge: null }, errors: [{ type: 'UNPROCESSABLE', message: 'Auto merge is not allowed for this repository' }] };
+      const pr = gh.pulls.find((p) => p.node_id === variables.pullRequestId);
+      pr.autoMerge = /mergeMethod: (\w+)/.exec(query)[1];
+      return { data: { enablePullRequestAutoMerge: { pullRequest: { number: pr.number } } } };
     }
     assert.deepEqual([variables.owner, variables.name], REPO.split('/'));
     if (operationName === 'Question' || operationName === 'QuestionTarget') {
@@ -194,7 +202,7 @@ export function fakeGitHub(user = { id: 583231, login: 'octocat' }) {
 
     if (rest === '/pulls' && method === 'POST') {
       assert.ok(refs.has(body.head), `pull request head ${body.head} must exist`);
-      const pr = { number: gh.pulls.length + 1, state: 'open', title: body.title, body: body.body, html_url: `https://github.com/${REPO}/pull/${gh.pulls.length + 1}`, head: { ref: body.head, repo: { full_name: REPO } } };
+      const pr = { number: gh.pulls.length + 1, node_id: `PR_${gh.pulls.length + 1}`, state: 'open', title: body.title, body: body.body, html_url: `https://github.com/${REPO}/pull/${gh.pulls.length + 1}`, head: { ref: body.head, repo: { full_name: REPO } } };
       gh.pulls.push(pr);
       return reply(201, pr);
     }

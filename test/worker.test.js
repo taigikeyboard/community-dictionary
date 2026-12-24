@@ -238,6 +238,19 @@ describe('new submission', () => {
     assert.equal(gh.branches.get('main').size, 0);
   });
 
+  it('has GitHub merge the pull request, as a merge commit, once its checks pass', async () => {
+    assert.equal((await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], ...form })).status, 200);
+    assert.equal(gh.pulls[0].autoMerge, 'MERGE');
+  });
+
+  it('keeps the submission, open for the maintainer, when auto-merge cannot be turned on', async (t) => {
+    const logged = t.mock.method(console, 'error', () => {});
+    gh.autoMergeFails = true;
+    const res = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], ...form });
+    assert.deepEqual([res.status, res.data.pullRequest?.number], [200, 1]);
+    assert.match(logged.mock.calls[0].arguments[0], /auto-merge not enabled on pull request #1/);
+  });
+
   it('joins the headword of the reading the form names, in one more read', async () => {
     const other = await seedReading();
     gh.calls.length = 0;
@@ -246,7 +259,7 @@ describe('new submission', () => {
     assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(`entries/octocat/${KEY}.json`)).headword, JOINED);
     // the reviewer sees the joined reading's words, not its ID
     assert.equal(gh.commits[0].message, 'add 八 pueh\n\njoins the headword of 八 peh');
-    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 3);
+    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 4);
   });
 
   it('gives each word its own accents and place, as a pair, when the word carries them', async () => {
@@ -303,7 +316,7 @@ describe('new submission', () => {
     assert.equal(gh.commits.length, 1);
     assert.match(gh.pulls[0].body, /\nzh: 八、捌\nen: eight\n/);
     // one more read than a join without equivalents: the shards
-    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 4);
+    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 5);
   });
 
   it('refuses an equivalent past the limits before calling GitHub', async () => {
@@ -322,7 +335,7 @@ describe('new submission', () => {
     assert.equal(res.status, 200);
     assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(`entries/octocat/${KEY}.json`)).headword, 'bbbbbbbbbbbbbbbb');
     assert.equal(gh.commits[0].message, 'add 八 pueh\n\njoins the headword of 八 peh');
-    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 3);
+    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 4);
     closePulls();
     const missing = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], join: 'official/0000000000000000', ...form });
     assert.deepEqual([missing.status, missing.data.error], [404, 'not_found']);
@@ -660,12 +673,12 @@ describe('GitHub call budget (Workers Free plan)', () => {
       mine: await callsFor(() => get('/mine')),
     };
     assert.deepEqual(busy, quiet);
-    // 2 GraphQL reads + tree, commit, ref, pull request; edit the same; /mine 2 reads
-    assert.deepEqual([quiet.add.length, quiet.edit.length, quiet.mine.length], [6, 6, 2]);
+    // 2 GraphQL reads + tree, commit, ref, pull request, auto-merge; edit the same; /mine 2 reads
+    assert.deepEqual([quiet.add.length, quiet.edit.length, quiet.mine.length], [7, 7, 2]);
     // joining a headword reads the joined reading: one call more
     closePulls();
     const joined = await callsFor(() => post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'z', join: path }, { user: { id: 3, login: 'third' } }));
-    assert.equal(joined.length, 7);
+    assert.equal(joined.length, 8);
   });
 
   it('reads past 100 open pull requests and fails closed past 300', async () => {
