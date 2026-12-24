@@ -44,7 +44,8 @@ const fakeLimiter = (max) => {
 let gh;
 const realFetch = globalThis.fetch;
 beforeEach(() => {
-  Object.assign(env, { DISCUSSION_LIMITER: fakeLimiter(30), DISCUSSION_MISS_LIMITER: fakeLimiter(10), COMMENT_LIMITER: fakeLimiter(5), QUESTION_LIMITER: fakeLimiter(5) });
+  // SUBMIT_LIMITER is wide here: the cap tests submit more often than a minute allows
+  Object.assign(env, { DISCUSSION_LIMITER: fakeLimiter(30), DISCUSSION_MISS_LIMITER: fakeLimiter(10), COMMENT_LIMITER: fakeLimiter(5), QUESTION_LIMITER: fakeLimiter(5), SUBMIT_LIMITER: fakeLimiter(100) });
   gh = fakeGitHub();
   globalThis.fetch = gh.fetch;
   clearTokenCache();
@@ -241,6 +242,18 @@ describe('new submission', () => {
   it('has GitHub merge the pull request, as a merge commit, once its checks pass', async () => {
     assert.equal((await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], ...form })).status, 200);
     assert.equal(gh.pulls[0].autoMerge, 'MERGE');
+  });
+
+  it('lets an account submit, new words and edits together, only as often as SUBMIT_LIMITER allows', async () => {
+    env.SUBMIT_LIMITER = fakeLimiter(1);
+    const path = await seedReading();
+    assert.equal((await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], ...form })).status, 200);
+    const edit = { path, hanji: '八', tl: 'peh', ...form, note: 'x' };
+    const refused = await post('/submit', edit);
+    assert.deepEqual([refused.status, refused.data.error], [429, 'try_later']);
+    assert.equal(gh.pulls.length, 1);
+    // another account has its own count
+    assert.equal((await post('/submit', edit, { user: OTHER })).status, 200);
   });
 
   it('keeps the submission, open for the maintainer, when auto-merge cannot be turned on', async (t) => {

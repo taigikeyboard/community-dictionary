@@ -245,6 +245,8 @@ async function post(env, request, path) {
     if (cache) await Promise.all(commenting.changes(body).map((key) => cache.delete(cacheKey(key))));
     return json(env, request, 200, result);
   }
+  // submissions merge by themselves (D8), so the caps on open ones barely hold an account back
+  if (!(await withinLimit(env, 'SUBMIT_LIMITER', String(user.id)))) return json(env, request, 429, { error: 'try_later' });
   const action = path === '/submit' && body.path !== undefined ? submitEdit : ACTIONS[path];
   return json(env, request, 200, { pullRequest: await action(env, user, body) });
 }
