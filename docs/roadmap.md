@@ -4,7 +4,7 @@
 
 ## Goal
 
-A git-based community dictionary of Taiwanese words, collected from speakers who are not developers. A contributor signs in with a GitHub account, fills in one form, and presses **Submit**; a pull request is opened for them, and the maintainer reviews and merges it (D8). The contributor never sees a fork, a branch or a pull request form.
+A git-based community dictionary of Taiwanese words, collected from speakers who are not developers. A contributor signs in with a GitHub account, fills in one form, and presses **Submit**; a pull request is opened for them, merged by itself once the checks pass or by the maintainer (D8). The contributor never sees a fork, a branch or a pull request form.
 
 The site is independent of TaigiKeyboard. The collected words will be imported into TaigiKeyboard as a dictionary source (maintainer 2026-11-25); the import itself is not planned in this roadmap.
 
@@ -21,7 +21,7 @@ Maintainer decisions, 2026-11-20 unless dated otherwise:
 | D5 | A GitHub account is required for every submission (2026-11-12). No anonymous path. |
 | D6 | Submit path = Cloudflare Worker + GitHub sign-in (2026-11-12): contributors are speakers, not developers. |
 | D7 | The contributor is the commit author (`<id>+<login>@users.noreply.github.com`), so the account appears in the repository's Contributors. Pull requests are merged with a merge commit or rebase, never squash (2026-11-12). |
-| D8 | The maintainer reviews and merges each submission pull request (2026-11-12). Auto-merge once CI passes ran 2026-12-24 to 2026-12-28 and is paused (maintainer): `AUTO_MERGE` in `worker/wrangler.jsonc` set to `on` plus a Worker deploy turns it back on for new submissions. Romanization is Tâi-lô only; the checks cover format, duplicates and ownership, not whether a word or its reading is right, so while auto-merge is on mistakes are corrected after the merge (an edit, `/audit`, or a revert). Pull requests not opened by the form are still merged by hand (Dependabot has its own workflow). |
+| D8 | `AUTO_MERGE` in `worker/wrangler.jsonc` decides who merges a submission pull request: `on`, GitHub does once CI passes; `off`, the maintainer reviews and merges it (the only way until 2026-12-24). A change takes a Worker deploy and applies to new submissions. On for now (maintainer 2026-12-28). Romanization is Tâi-lô only; the checks cover format, duplicates and ownership, not whether a word or its reading is right, so while auto-merge is on mistakes are corrected after the merge (an edit, `/audit`, or a revert). Pull requests not opened by the form are still merged by hand (Dependabot has its own workflow). |
 
 | D9 | One JSON file per entry, in one directory per contributor (about 30 contributors expected). |
 | D10 | Entry identity = (Hanji, Tâi-lô); accents, meaning and the rest are fields. Different contributors may each submit the same pair — the second is an attestation, not a duplicate. The same contributor cannot submit a pair twice. |
