@@ -24,6 +24,7 @@ const env = {
   SESSION_KEY: 'test-session-key',
   GITHUB_REPO: REPO,
   BASE_BRANCH: 'main',
+  AUTO_MERGE: 'on',
   SITE_ORIGINS: SITE,
   SITE_URL: `${SITE}/community-dictionary/`,
   CAP_PER_CONTRIBUTOR: '5',
@@ -242,6 +243,13 @@ describe('new submission', () => {
   it('has GitHub merge the pull request, as a merge commit, once its checks pass', async () => {
     assert.equal((await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], ...form })).status, 200);
     assert.equal(gh.pulls[0].autoMerge, 'MERGE');
+  });
+
+  it('leaves the pull request for the maintainer to merge while AUTO_MERGE is off', async (t) => {
+    env.AUTO_MERGE = 'off';
+    t.after(() => (env.AUTO_MERGE = 'on'));
+    assert.equal((await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], ...form })).status, 200);
+    assert.deepEqual(gh.pulls.map((pr) => [pr.state, pr.autoMerge]), [['open', undefined]]);
   });
 
   it('lets an account submit, new words and edits together, only as often as SUBMIT_LIMITER allows', async () => {

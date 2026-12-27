@@ -5,7 +5,8 @@ import { api, GitHubError, graphql, installationToken } from './github.js';
 
 // New and edit submissions (any entry may be edited, D11), and the contributor's own open ones:
 // checks duplicates and caps against GitHub state (no database), then writes one commit on a
-// `submit/<id>/<key>` branch and opens the pull request, which GitHub merges once CI passes (D8).
+// `submit/<id>/<key>` branch and opens the pull request, which GitHub merges once CI passes when
+// AUTO_MERGE is on (D8).
 // Every request makes a fixed handful of GitHub calls, whatever the number of entries or open
 // submissions (Workers Free plan, roadmap § Worker budget).
 
@@ -131,6 +132,7 @@ export class Repo {
     this.owner = env.GITHUB_REPO.split('/')[0];
     this.name = env.GITHUB_REPO.split('/')[1];
     this.base = env.BASE_BRANCH || 'main';
+    this.autoMerge = env.AUTO_MERGE === 'on';
   }
 
   call(method, path, body) {
@@ -208,14 +210,18 @@ export class Repo {
 
   async openPullRequest(branch, title, body) {
     const pr = await this.call('POST', '/pulls', { title, head: branch, base: this.base, body });
-    // the submission stands once its pull request is open: without auto-merge it waits for the
-    // maintainer, while an error here would make the contributor send it again
+    if (this.autoMerge) await this.enableAutoMerge(pr);
+    return { url: pr.html_url, number: pr.number };
+  }
+
+  // The submission stands once its pull request is open: without auto-merge it waits for the
+  // maintainer, while an error here would make the contributor send it again.
+  async enableAutoMerge(pr) {
     try {
       await graphql(this.token, 'EnableAutoMerge', AUTO_MERGE_MUTATION, { pullRequestId: pr.node_id });
     } catch (err) {
       console.error(`worker: auto-merge not enabled on pull request #${pr.number}, merge it by hand: ${err.message}`);
     }
-    return { url: pr.html_url, number: pr.number };
   }
 
   setBody(number, body) {

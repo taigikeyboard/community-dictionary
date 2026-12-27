@@ -32,6 +32,7 @@ const env = {
   SESSION_KEY: 'mock-session-key',
   GITHUB_REPO: REPO,
   BASE_BRANCH: 'main',
+  AUTO_MERGE: 'off',
   SITE_ORIGINS: SITE,
   SITE_URL: `${SITE}/`,
   CAP_PER_CONTRIBUTOR: '5',
