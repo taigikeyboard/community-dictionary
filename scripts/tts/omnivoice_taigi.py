@@ -1,7 +1,8 @@
 # Synthesizes scripts/audio-tts.js's pending list with ga642381/OmniVoice-Taigi-SuiSiann (CC BY-SA
 # 4.0, on k2-fsa/OmniVoice, weights CC BY-NC; voice 王秀容, SuiSiann Dataset 0.2.1, CC BY-SA 4.0;
 # maintainer pick 2026-12-02, roadmap § Word audio). Input is Tâi-lô in citation tones: the model
-# learned tone sandhi from the recordings, so none is applied here.
+# learned tone sandhi from the recordings, so none is applied here. audio-tts.js leaves out readings
+# the model cannot say (modelCanSay).
 #
 #   python scripts/tts/omnivoice_taigi.py <pending.json> <out dir> [--count N] [--minutes M]
 #       [--ref <wav> --ref-text <Tâi-lô>] [--steps N] [--device mps|cpu]
@@ -10,7 +11,7 @@
 # row; files already in <out dir> are skipped, and --count (N new files) or --minutes (the word
 # under way is finished) ends a run early, so a long list runs over several days
 # (scripts/tts/batch.sh). Needs `pip install omnivoice` (torch 2.8 on Apple silicon).
-import argparse, json, re, sys, time, unicodedata
+import argparse, json, sys, time, unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -18,10 +19,6 @@ from common import todo_rows, write_mp3
 
 # the revision every batch uses, so the voice cannot change halfway through the corpus
 REVISION = "034d5c0f22eedcccdc70919f3ceb4b6d79a20eb7"
-# held back until the maintainer has listened to samples (roadmap § Word audio): a letter or mark
-# outside the Tâi-lô the model was trained on — tone 6 (caron) and 9 (double acute), the r of
-# ir/er/or finals, POJ's o͘, other Latin letters
-TAILO_RE = re.compile(r"^[abeghijklmnopstù́̂̄̍\s,.?!'-]+$")
 
 parser = argparse.ArgumentParser()
 parser.add_argument("pending")
@@ -47,9 +44,7 @@ ref_audio, ref_text = (args.ref, args.ref_text) if args.ref else (str(root / "re
 prompt = model.create_voice_clone_prompt(ref_audio=ref_audio, ref_text=ref_text)
 
 out = Path(args.out)
-rows = todo_rows(args.pending, out, "omnivoice-taigi")
-held = [row["tl"] for row in rows if not TAILO_RE.match(unicodedata.normalize("NFD", row["tl"].lower()))]
-todo = [row for row in rows if TAILO_RE.match(unicodedata.normalize("NFD", row["tl"].lower()))][: args.count]
+todo = todo_rows(args.pending, out, "omnivoice-taigi")[: args.count]
 start = time.time()
 done, failed = 0, []
 for row in todo:
@@ -68,4 +63,4 @@ for row in todo:
     done += 1
     if done % 100 == 0:
         print(f"omnivoice-taigi: {done} / {len(todo)}, {(time.time() - start) / done:.2f} s each", flush=True)
-print(f"omnivoice-taigi: {done} in {time.time() - start:.0f}s; {len(held)} held back (letters outside Tâi-lô); {len(failed)} failed: {failed[:5]}")
+print(f"omnivoice-taigi: {done} in {time.time() - start:.0f}s; {len(failed)} failed: {failed[:5]}")

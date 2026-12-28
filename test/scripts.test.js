@@ -17,7 +17,7 @@ import { parseFixes, pendingTypos, planFixes, typoLine, writeFixes } from '../sc
 import { kautianRows } from '../scripts/audio-kautian.js';
 import { addable, kunggeRecordings, taigitvRecordings } from '../scripts/audio-official.js';
 import { audioKey, mergeManifest, parseManifest, serializeManifest, withSynthesized } from '../lib/audio.js';
-import { pendingSounds } from '../scripts/audio-tts.js';
+import { modelCanSay, pendingSounds } from '../scripts/audio-tts.js';
 import { communityRecordingRow, withCommunityRecording } from '../scripts/audio-community.js';
 import { align, findingLine, judgedKeys, kautianEvidence, parseAuditFixes, parseKept, placeTone, planAuto, spellingFindings, syllablesOf, withRefused } from '../scripts/audit.js';
 import { planFolds } from '../scripts/fold.js';
@@ -1067,6 +1067,11 @@ test('audio-tts lists each sayable spoken form no manifest row or 教典 recordi
     { audioKey: await audioKey('tsia̍h-á'), tl: 'tsia̍h-á' },
     { audioKey: await audioKey('hōo i'), tl: 'hōo i' },
   ]);
+});
+
+test('the model says plain Tâi-lô; tone 6 and 9 marks, ir/er finals and POJ letters are held back', () => {
+  for (const tl of ['tsia̍h-á', 'Bûn-tshn̂g', 'hāng-lōo-kóng', "hit-má, sī 'bô'?"]) assert.equal(modelCanSay(tl), true, tl);
+  for (const tl of ['ǎm', 'a̋', 'bér--á', 'àm-gír', 'pe̍h-ōe-jī o͘', 'saⁿ', 'uî-sing-sòo d']) assert.equal(modelCanSay(tl), false, tl);
 });
 
 test('withSynthesized adds a synthesized row only for a sound the manifest does not hold', () => {

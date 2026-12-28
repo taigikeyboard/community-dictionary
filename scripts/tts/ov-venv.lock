@@ -1,6 +1,8 @@
 # The packages of the maintainer's Mac environment (.audio-cache/tts/ov-venv, Python 3.11) that
-# scripts/tts/omnivoice_taigi.py runs in, frozen 2026-12-28, so .github/workflows/tts-trial.yml
-# synthesizes with the same versions.
+# scripts/tts/omnivoice_taigi.py runs in, frozen 2026-12-28, so .github/workflows/tts-daily.yml
+# synthesizes with the same versions. Not named requirements.txt: Dependabot raised torch alone
+# there, which torchaudio refuses. The job that installs them has no secrets. Refresh it from the
+# Mac after an upgrade there: uv pip freeze -p .audio-cache/tts/ov-venv/bin/python
 accelerate==1.16.0
 annotated-doc==0.0.7
 annotated-types==0.8.0
@@ -80,7 +82,7 @@ tensorboardx==2.6.5
 threadpoolctl==3.8.0
 tokenizers==0.23.3
 tomlkit==0.14.0
-torch==2.13.0
+torch==2.8.0
 torchaudio==2.8.0
 tqdm==4.70.1
 transformers==5.25.0

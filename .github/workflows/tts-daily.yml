@@ -1,0 +1,151 @@
+# Daily TTS audio for new words (roadmap § Word audio, W8; maintainer 2026-12-28): synthesizes the
+# readings no audio exists for, uploads them to R2 and lists them in audio/manifest.tsv on main,
+# which deploys the site. It never replaces a file in the bucket, so never a recording: `pending
+# --absent` skips a sound the manifest, 教典's sheet or the bucket holds, the publish job picks
+# again from the main of that moment, and the upload itself refuses an existing key
+# (scripts/tts/upload-new.sh).
+#
+# Same model revision, reference clip, steps and packages (scripts/tts/ov-venv.lock) as
+# scripts/tts/batch.sh on the Mac, on the CPU: about 2 minutes a word. A large import goes faster
+# on the Mac. If publish fails, "Re-run failed jobs" finishes it with the mp3s already made.
+#
+# Environment `audio` (deployments from main only) holds the secrets of the publish job:
+# R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (an R2 token with Object Read & Write on
+# community-dictionary-audio only) and AUDIO_DEPLOY_KEY (a deploy key with write access, on the
+# bypass list of the ruleset require-pr; unlike GITHUB_TOKEN's, its push starts validate and pages).
+# Public repository: GitHub-hosted runners cost no Actions minutes.
+name: tts-daily
+
+on:
+  schedule:
+    # 03:23 Taiwan time, off the hour (scheduled runs on the hour start late)
+    - cron: '23 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tts-daily
+  cancel-in-progress: false
+
+defaults:
+  run:
+    # with pipefail, which the unnamed default lacks
+    shell: bash
+
+jobs:
+  # the model and its ~90 packages run here, with a read-only token and no secrets
+  synthesize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    outputs:
+      made: ${{ steps.synthesize.outputs.made }}
+      log: ${{ steps.synthesize.outputs.log }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # main now, also when a run is run again later
+          ref: main
+          # vendor/taigi-converter: build-time Pe̍h-ōe-jī and 方音符號
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - name: List the readings without audio
+        id: pending
+        run: |
+          npm run build --silent
+          node scripts/audio-tts.js pending --absent | tee "$RUNNER_TEMP/pending.txt"
+          grep '^audio-tts:' "$RUNNER_TEMP/pending.txt" >> "$GITHUB_STEP_SUMMARY"
+          echo "count=$(jq length .audio-cache/tts/pending.json)" >> "$GITHUB_OUTPUT"
+      - if: ${{ steps.pending.outputs.count != '0' }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      # the CPU builds of torch: PyPI's Linux ones bring several GB of CUDA
+      - name: Install ffmpeg and the model's packages
+        if: ${{ steps.pending.outputs.count != '0' }}
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq ffmpeg
+          pip install -q -r scripts/tts/ov-venv.lock --extra-index-url https://download.pytorch.org/whl/cpu
+      # stops after 5 hours, inside GitHub's 6 a job; the next day goes on with the rest
+      - name: Synthesize
+        id: synthesize
+        if: ${{ steps.pending.outputs.count != '0' }}
+        run: |
+          python scripts/tts/omnivoice_taigi.py .audio-cache/tts/pending.json "$RUNNER_TEMP/out" \
+            --minutes 300 --device cpu | tee "$RUNNER_TEMP/log.txt"
+          tail -n 1 "$RUNNER_TEMP/log.txt" >> "$GITHUB_STEP_SUMMARY"
+          echo "made=$(find "$RUNNER_TEMP/out" -name '*.mp3' | wc -l)" >> "$GITHUB_OUTPUT"
+          echo "log=$(tail -n 1 "$RUNNER_TEMP/log.txt")" >> "$GITHUB_OUTPUT"
+      - if: ${{ steps.pending.outputs.count != '0' && steps.synthesize.outputs.made != '0' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tts
+          path: ${{ runner.temp }}/out
+          overwrite: true
+          retention-days: 14
+
+  # the script goes on past a word that fails, and the ones it made are published. A job of its own:
+  # if synthesize failed for it, "Re-run failed jobs" would synthesize again, not publish
+  failed-words:
+    needs: synthesize
+    if: ${{ needs.synthesize.outputs.log != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail when a word failed
+        env:
+          LOG: ${{ needs.synthesize.outputs.log }}
+        run: |
+          echo "$LOG"
+          [[ $LOG == *'; 0 failed'* ]]
+
+  # the only job with secrets: no model and no installed package runs here
+  publish:
+    needs: synthesize
+    if: ${{ !cancelled() && needs.synthesize.outputs.made != '' && needs.synthesize.outputs.made != '0' }}
+    runs-on: ubuntu-latest
+    environment: audio
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          submodules: true
+          ssh-key: ${{ secrets.AUDIO_DEPLOY_KEY }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tts
+          path: ${{ runner.temp }}/out
+      # from main as it is now: a sound that got a recording meanwhile is no longer pending
+      - name: List the files still wanted
+        run: |
+          npm run build --silent
+          node scripts/audio-tts.js pending
+          node scripts/audio-tts.js manifest --model omnivoice-taigi-suisiann --dir "$RUNNER_TEMP/out"
+      - name: Upload to R2, never over an existing file
+        id: upload
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: scripts/tts/upload-new.sh | tee -a "$GITHUB_STEP_SUMMARY"
+      # lists only the files the bucket serves byte for byte, so not one the upload refused; also after
+      # an upload that broke off, for the files it did upload
+      - name: Add the uploaded files to the manifest
+        if: ${{ !cancelled() && steps.upload.outcome != 'skipped' }}
+        run: |
+          node scripts/audio-tts.js manifest --model omnivoice-taigi-suisiann --dir "$RUNNER_TEMP/out" | tee -a "$GITHUB_STEP_SUMMARY"
+          if git diff --quiet -- audio/manifest.tsv; then exit 0; fi
+          npm run build --silent
+          npm test --silent
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "feat(audio): synthesized word audio, batch of $(TZ=Asia/Taipei date +%F)" -- audio/manifest.tsv
+          git pull -q --rebase
+          git push -q origin HEAD:main

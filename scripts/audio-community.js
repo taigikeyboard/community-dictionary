@@ -8,7 +8,8 @@
 // runs this once, after `npm run build` (it waits out scripts/tts/batch.sh, AUDIO_LOCK): the file is encoded
 // as mono mp3 without metadata, uploaded with the maintainer's wrangler login, staged in
 // .audio-cache/community/mp3/<audioKey>.mp3 (gitignored) once the bucket serves it, and listed;
-// then commit audio/manifest.tsv. The row's id `<login>#<issue>` is the CC BY 4.0 credit the form
+// then commit audio/manifest.tsv. Pull first: .github/workflows/tts-daily.yml may have listed a
+// synthesis of the sound; if the push conflicts on its row, keep the `community` one. The row's id `<login>#<issue>` is the CC BY 4.0 credit the form
 // promises.
 //
 // Priority: AUDIO_SOURCES order (lib/audio.js): a sound a higher source gives (listed, in 教典's

@@ -30,7 +30,8 @@ export function writeManifest(rows) {
 // time. The bucket's ETag (the MD5 of a single-part upload, which `wrangler r2 bulk put` makes)
 // must match the local file's, so a key holding another file (a synthesis 教典 now records,
 // another model's take) counts as not served and is uploaded again. The query string keeps
-// Cloudflare's edge from answering with a 404 it cached before the upload.
+// Cloudflare's edge from answering with a 404 it cached before the upload. Without `fileOf`: the
+// audioKeys the bucket serves any file for.
 const PROBES = 32;
 export async function inBucket(rows, fileOf) {
   const served = new Set();
@@ -41,7 +42,8 @@ export async function inBucket(rows, fileOf) {
       const row = rows[next++];
       const url = `${AUDIO_URL}/${row.audioKey}.mp3`;
       const response = await fetch(url + probe, { method: 'HEAD' });
-      if (response.ok) {
+      if (response.ok && !fileOf) served.add(row.audioKey);
+      else if (response.ok) {
         const md5 = createHash('md5').update(readFileSync(fileOf(row))).digest('hex');
         if (response.headers.get('etag')?.replaceAll('"', '') === md5) served.add(row.audioKey);
       } else if (response.status !== 404) throw new Error(`HEAD ${url} → HTTP ${response.status}; rerun when the bucket answers`);
