@@ -10,7 +10,7 @@ import { fakeGitHub, pkcs8Pem, REPO } from '../test/fake-github.js';
 import worker from '../worker/src/index.js';
 import { seal, sign } from '../worker/src/session.js';
 import { writeCards } from './compile.js';
-import { buildHome } from './home.js';
+import { addedTimes, buildHome } from './home.js';
 
 // Local test of sign-in, 我的提交, 修改, submitting and commenting, with fake data and no GitHub: the real
 // Worker (worker/src) runs at http://127.0.0.1:8787 against the in-memory GitHub of the tests,
@@ -106,7 +106,7 @@ for (const file of readdirSync(join(dist, 'cards'))) {
 const loaded = [...rows, ...officialRows].map((row) => ({ ...row, headword: headwordOf(row) }));
 await writeCards(dist, loaded, [...rows, ...official], examples);
 // the homepage's newest words include the fake ones (the tag counts stay as built)
-writeFileSync(join(dist, 'home.json'), JSON.stringify(buildHome(rows, officialRows)));
+writeFileSync(join(dist, 'home.json'), JSON.stringify(buildHome(rows, officialRows, addedTimes(fileURLToPath(new URL('..', import.meta.url))))));
 const config = join(dist, 'site', 'config.js');
 writeFileSync(config, readFileSync(config, 'utf8').replace(/WORKER_URL = '[^']*'/, `WORKER_URL = 'http://127.0.0.1:${PORT}'`));
 

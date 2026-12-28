@@ -21,7 +21,7 @@ import { modelCanSay, pendingSounds } from '../scripts/audio-tts.js';
 import { communityRecordingRow, withCommunityRecording } from '../scripts/audio-community.js';
 import { align, findingLine, judgedKeys, kautianEvidence, parseAuditFixes, parseKept, placeTone, planAuto, spellingFindings, syllablesOf, withRefused } from '../scripts/audit.js';
 import { planFolds } from '../scripts/fold.js';
-import { buildHome, TODAY_MOST_ACCENTS, TODAY_MOST_READINGS, TODAY_MOST_TAGS } from '../scripts/home.js';
+import { addedTimes, buildHome, TODAY_MOST_ACCENTS, TODAY_MOST_READINGS, TODAY_MOST_TAGS } from '../scripts/home.js';
 import { HOME_RECENT } from '../site/logic.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
 import { accentEntry, KEY } from './fixtures.js';
@@ -557,6 +557,34 @@ test('home buildHome: newest community words first, one row per headword', () =>
   assert.deepEqual(buildHome([...many].reverse(), []).recent, recent);
   // trace: same day → by Tâi-lô, kué000 … kué099 (three digits, so string order is number order)
   assert.deepEqual(recent.map((word) => word.readings[0].tl), Array.from({ length: HOME_RECENT }, (_, i) => `kué${String(i).padStart(3, '0')}`));
+});
+
+test('home buildHome: a day\'s words by when they were added, an edited one keeping its place', (t) => {
+  const { root, git } = makeRepo(t);
+  const file = (key) => join(root, 'entries', 'octocat', `${key}.json`);
+  const text = (tl) => serializeEntry({ ...accentEntry(), tl });
+  mkdirSync(dirname(file('a')), { recursive: true });
+  const commit = (time) => {
+    git(['add', '-A']);
+    git(['commit', '-q', '-m', 'entry', `--date=@${time} +0000`]);
+  };
+  writeFileSync(file('k1'), text('kué'));
+  commit(1000);
+  writeFileSync(file('k2'), text('ké'));
+  commit(2000);
+  // an edit of the first word's Tâi-lô that adds examples too: its file is renamed, under half of it kept
+  rmSync(file('k1'));
+  const examples = ['一', '二', '三', '四'].map((n) => ({ hanji: `我${n}擺食粿攏會想著阿媽`, tl: `guá ${n} pái tsia̍h kér lóng ē siūnn-tio̍h a-má`, zh: '' }));
+  writeFileSync(file('k3'), serializeEntry({ ...accentEntry(), tl: 'kér', examples }));
+  commit(3000);
+  const added = addedTimes(root);
+  assert.equal(added.get('octocat/k3'), 1000);
+  assert.equal(added.get('octocat/k2'), 2000);
+  const rows = [['k3', 'a'], ['k2', 'b'], ['new', 'c']].map(([key, tl]) => ({ key, ...communityRow('', tl, [attest('2026-12-28')]) }));
+  // the day still comes first: an older day's word stays under them
+  rows.push({ key: 'k2-old', ...communityRow('', 'd', [attest('2026-12-27')]) });
+  // trace: 'new' not committed → newest; k2 2000; k3 1000 (from k1)
+  assert.deepEqual(buildHome(rows, [], added).recent.map((word) => word.readings[0].tl), ['c', 'b', 'a', 'd']);
 });
 
 test('accent-review: candidates, decisions and the join plan', () => {

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { credit, fromImport } from '../lib/entry.js';
 import { headwordGroups, HOME_RECENT, rowAccents, rowTags } from '../site/logic.js';
 import { TAG_NAMES, withoutCoveredGroups } from '../site/tags.js';
@@ -23,14 +24,40 @@ const HAN_ONLY = /^\p{Script=Han}+$/u;
 // lib/audio.js AUDIO_SOURCES), for its play button
 const homeReading = (tl, audio) => (audio ? { tl, audio } : { tl });
 
+// When each entry file was first committed: 'login/key' → Unix seconds. An entry stores the day alone
+// (submitted), so the order within a day comes from git. An edit that changes the word renames its
+// file, which keeps the first time (-M20%: an edit may also add examples, half a small file or more).
+// A shallow clone has one time for every file (no order to tell).
+export function addedTimes(root) {
+  const log = execFileSync('git', ['log', '-M20%', '--topo-order', '--reverse', '--diff-filter=AR', '--format=%at', '--name-status', '--', 'entries'], {
+    cwd: root,
+    encoding: 'utf8',
+    maxBuffer: 1 << 28,
+    // git warns that it skips rename detection in the bulk imports, which the homepage leaves out
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const times = new Map();
+  const name = (path) => path.slice('entries/'.length, -'.json'.length);
+  let time = 0;
+  for (const line of log.split('\n')) {
+    const [status, path, renamed] = line.split('\t');
+    if (renamed) times.set(name(renamed), times.get(name(path)) ?? time);
+    else if (path) times.set(name(path), time);
+    else if (status) time = Number(status);
+  }
+  return times;
+}
+
 // rows: dist/search.json; official: dist/official.json's rows, unpacked (lib/official.js
-// unpackOfficialRow), which hold the 教典 readings no one has attested yet and their accents.
-export function buildHome(rows, official) {
+// unpackOfficialRow), which hold the 教典 readings no one has attested yet and their accents;
+// added: addedTimes (a file not in it is not committed yet, so it is the newest).
+export function buildHome(rows, official, added = new Map()) {
   // one row per headword, as its card holds all its readings (鵝卵石 giâ / gô once): every community
-  // attestation, newest first (same day: by Tâi-lô, so the build is stable), and a headword's row
-  // takes its newest attestation's spelling, giver and date (under the name the cards credit; a
-  // credited name gets the grey picture, id null), its readings newest first (each with its audio
-  // source, if it has a sound), and an older reading's Hanji when the newest has none
+  // attestation, newest first (same day: by the time it was added, then by Tâi-lô, so the build is
+  // stable), and a headword's row takes its newest attestation's spelling, giver and date (under the
+  // name the cards credit; a credited name gets the grey picture, id null), its readings newest first
+  // (each with its audio source, if it has a sound), and an older reading's Hanji when the newest has
+  // none
   const attestations = rows
     .flatMap((row) =>
       row.attestations
@@ -45,11 +72,12 @@ export function buildHome(rows, official) {
           name: credit(a)[0],
           id: a.credits.length > 0 ? null : a.contributor_id,
           submitted: a.submitted,
+          time: added.get(`${a.contributor}/${row.key}`) ?? Infinity,
         })),
     )
-    .sort((a, b) => compare(b.submitted, a.submitted) || compare(a.tl, b.tl) || compare(a.name, b.name));
+    .sort((a, b) => compare(b.submitted, a.submitted) || compare(b.time, a.time) || compare(a.tl, b.tl) || compare(a.name, b.name));
   const byHeadword = new Map();
-  for (const { headword, tl, audio, ...newest } of attestations) {
+  for (const { headword, tl, audio, time, ...newest } of attestations) {
     const word = byHeadword.get(headword) ?? { ...newest, readings: [] };
     if (!word.readings.some((reading) => reading.tl === tl)) word.readings.push(homeReading(tl, audio));
     word.hanji ||= newest.hanji;

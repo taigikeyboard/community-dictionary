@@ -22,6 +22,8 @@ jobs:
         with:
           # vendor/taigi-converter: build-time Pe̍h-ōe-jī and 方音符號
           submodules: true
+          # the whole history: the homepage orders a day's new words by their commits (scripts/home.js)
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
