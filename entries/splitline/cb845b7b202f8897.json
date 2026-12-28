@@ -1,5 +1,5 @@
 {
-  "hanji": "漉 kôaiⁿ-kôaiⁿ",
+  "hanji": "漉 kuâinn-kuâinn",
   "tl": "lok-kuâinn-kuâinn",
   "headword": "0cb4b8dc5078036c",
   "accents": [
@@ -9,7 +9,12 @@
   "tags": [
     "形容"
   ],
-  "examples": [],
+  "examples": [
+    {
+      "hanji": "落雨了後田裡規个漉kuâinn-kuâinn",
+      "tl": "lo̍h-hōo liáu-āu thôo-kha kui ê kui-ê lok-kuâinn-kuâinn"
+    }
+  ],
   "note": "",
   "provenance": "heard",
   "source": "",
