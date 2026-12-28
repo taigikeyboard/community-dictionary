@@ -1,0 +1,76 @@
+# Trial (maintainer 2026-12-28): can a free runner synthesize the audio of new words, instead of
+# scripts/tts/batch.sh on the maintainer's Mac? Synthesizes a few pending readings with the Mac's
+# settings (scripts/tts/omnivoice_taigi.py defaults: same model revision, reference clip and steps;
+# packages in scripts/tts/requirements.txt), on the CPU. The seed is the same too, but gives other
+# numbers on the CPU than on the Mac's GPU, so a word's take differs: compare the quality. The mp3s
+# are a run artifact to listen to and the time goes to the job summary. Uploads nothing to R2 and
+# changes no manifest.
+# Public repository: GitHub-hosted runners cost no Actions minutes.
+name: tts-trial
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: Number of words to synthesize
+        type: number
+        default: 10
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tts-trial
+  cancel-in-progress: false
+
+jobs:
+  synthesize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        # with pipefail, which the unnamed default lacks: a failed synthesis must fail its step
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # vendor/taigi-converter: build-time Pe̍h-ōe-jī and 方音符號
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      # the CPU builds of torch: PyPI's Linux ones bring several GB of CUDA
+      - run: pip install -q -r scripts/tts/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: List the readings without audio
+        run: |
+          npm run build --silent
+          node scripts/audio-tts.js pending
+      - name: Synthesize
+        env:
+          COUNT: ${{ inputs.count }}
+        run: |
+          python scripts/tts/omnivoice_taigi.py .audio-cache/tts/pending.json "$RUNNER_TEMP/out" \
+            --count "$COUNT" --device cpu | tee "$RUNNER_TEMP/log.txt"
+      # <audioKey>.mp3 → <reading>.mp3, to know what one listens to
+      - name: Name the files by reading
+        run: |
+          mkdir "$RUNNER_TEMP/listen"
+          jq -r '.[] | [.audioKey, .tl] | @tsv' .audio-cache/tts/pending.json |
+            while IFS=$'\t' read -r key tl; do
+              if [ -f "$RUNNER_TEMP/out/$key.mp3" ]; then cp "$RUNNER_TEMP/out/$key.mp3" "$RUNNER_TEMP/listen/$tl.mp3"; fi
+            done
+          { grep '^omnivoice-taigi:' "$RUNNER_TEMP/log.txt"; echo; ls "$RUNNER_TEMP/listen"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tts-trial
+          path: ${{ runner.temp }}/listen
+          if-no-files-found: error
+          retention-days: 14
+      # the script goes on past a word that fails; the ones it made are uploaded above first
+      - name: Fail when a word failed
+        run: grep -q '; 0 failed' "$RUNNER_TEMP/log.txt"
