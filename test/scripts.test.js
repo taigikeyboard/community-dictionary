@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { entryKey, NOREPLY_RE, serializeEntry } from '../lib/entry.js';
+import { spellingProblems } from '../scripts/check-spelling.js';
 import { checkTree } from '../scripts/check-tree.js';
 import { cardEquivalents, communityEquivalents, groupEntries, searchRow, toCsv, withAudio, withEquivalents, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
 import { officialHeadword, packOfficialRow, unpackOfficialRow } from '../lib/official.js';
@@ -178,6 +179,48 @@ test('validatePullRequest (submission): a new entry names its author as contribu
   }));
   const head = commit(MALLORY, 'pose as octocat');
   assert.deepEqual(validatePullRequest(root, base, head, 'submission').errors, [`${head}: entries/octocat/e5a555f359c2404d.json names contributor octocat, not commit author mallory`]);
+});
+
+test('validatePullRequest (submission): an added reading is spelled in Tâi-lô, an edit that keeps an older one passes', async (t) => {
+  const { write, commit, git, root } = makeRepo(t);
+  const add = async (tl, extra = {}) => {
+    const path = `entries/octocat/${await entryKey(extra.hanji ?? '食', tl)}.json`;
+    write(path, serializeEntry({ ...accentEntry(), hanji: '食', tl, ...extra }));
+    return path;
+  };
+  await add('chia̍h');
+  const base = commit(OCTOCAT, 'an older file');
+  await add('chia̍h', { note: '改說明' });
+  const edited = commit(OCTOCAT, 'edit the note');
+  assert.deepEqual(validatePullRequest(root, base, edited, 'submission').errors, []);
+  git(['rm', '-q', `entries/octocat/${await entryKey('食', 'chia̍h')}.json`]);
+  await add('chia̍h', { hanji: '食飯' });
+  const moved = commit(OCTOCAT, 'change the Hanji only');
+  assert.deepEqual(validatePullRequest(root, base, moved, 'submission').errors, []);
+  const path = await add('tshén');
+  const head = commit(OCTOCAT, 'misspelled');
+  assert.deepEqual(validatePullRequest(root, base, head, 'submission').errors, [`${path}: tl: "tshén" is not a Tâi-lô syllable`]);
+  assert.deepEqual(validatePullRequest(root, base, head, 'member').errors, []);
+});
+
+test('spellingProblems: Tâi-lô passes, any other spelling is named with its Tâi-lô when there is one', () => {
+  for (const tl of ['iû-tsî', 'Tâi-uân', 'tsia̍h-pá--ah', 'tn̂g, m̄ sī', 'tsit/tsi̍t', 'hiǎ', 'tsa̋ng', 'tserē', 'T-sut', 'ECMO', 'iû-tsî'.normalize('NFD')]) {
+    assert.deepEqual(spellingProblems(tl), [], tl);
+  }
+  const notSyllable = (s) => `"${s}" is not a Tâi-lô syllable`;
+  const badTone = (s) => `"${s}" has a tone its ending cannot take`;
+  const written = (s, tl) => `"${s}" is written "${tl}" in Tâi-lô`;
+  for (const [tl, problems] of [
+    ['tshén', [notSyllable('tshén')]],
+    ['tň̄g', [notSyllable('tň̄g')]],
+    ['食pn̄g', [notSyllable('食pn̄g')]],
+    ['puēh', [badTone('puēh')]],
+    ['ta̍i', [badTone('ta̍i')]],
+    ['Chia̍h-pn̄g', [written('Chia̍h', 'tsia̍h')]],
+    ['o͘-pêng', [written('o͘', 'oo'), written('pêng', 'pîng')]],
+    ['tai5-gi2', [written('tai5', 'tâi'), written('gi2', 'gí')]],
+    ['tsíu-tsíu', [written('tsíu', 'tsiú')]],
+  ]) assert.deepEqual(spellingProblems(tl), problems, tl);
 });
 
 test('validatePullRequest (submission): source never changes, credited names stay with the entry', async (t) => {

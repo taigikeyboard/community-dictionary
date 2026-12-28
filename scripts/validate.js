@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util';
 import { ENTRIES_DIR, isAccountId, nextEditors, NOREPLY_RE, parseEntryPath } from '../lib/entry.js';
 import { EQUIVALENTS_DIR } from '../lib/equivalents.js';
 import { OFFICIAL_DIR } from '../lib/official.js';
+import { spellingProblems } from './check-spelling.js';
 import { checkEquivalents, checkOfficial, checkTree } from './check-tree.js';
 
 // CI gate: validates every entry file, official shard and equivalents file and, for a pull request,
@@ -24,7 +25,8 @@ const isEquivalentPath = (path) => path.startsWith(EQUIVALENTS_PREFIX);
 const IMPORT_BRANCH_PREFIX = 'official/';
 
 // import: opened by the GitHub App from an official/* branch → may change official/ only.
-// submission: opened by the GitHub App from any other branch of this repository → ownership checks;
+// submission: opened by the GitHub App from any other branch of this repository → ownership checks
+// and the spelling of the readings it adds (headSpellingErrors);
 // equivalents/ only gains lines (commitEquivalentErrors).
 // member: opened by someone with write access → whole-tree check only, the merge is the review.
 // outside: anyone else → may not change entries/, official/ or equivalents/; entries come through the form.
@@ -185,6 +187,21 @@ function headEquivalentErrors(root, base, head, changed) {
     .map(({ path, text }) => `${path} line ${text} is not on the headword of an entry this pull request writes`);
 }
 
+// The spelling of every reading the pull request adds, at its head. A changed (Hanji, reading) pair
+// is a deleted file and an added one; an edit that keeps the reading is not judged on it.
+function headSpellingErrors(root, base, head, changed) {
+  const entries = changed.filter((c) => c.path.startsWith(ENTRIES_PREFIX));
+  const from = git(root, ['merge-base', base, head]).trim();
+  const kept = new Set(entries.filter((c) => c.status === 'D').map((c) => entryAt(root, from, c.path)?.tl));
+  return entries
+    .filter((c) => c.status === 'A')
+    .flatMap(({ path }) => {
+      const tl = entryAt(root, head, path)?.tl;
+      // a file with no readable reading is checkTree's to report
+      return typeof tl === 'string' && !kept.has(tl) ? spellingProblems(tl).map((problem) => `${path}: tl: ${problem}`) : [];
+    });
+}
+
 // Pull request checks against the commit range base..head, per mode.
 export function validatePullRequest(root, base, head, mode) {
   if (mode === 'member') return { errors: [], commits: 0 };
@@ -205,7 +222,7 @@ export function validatePullRequest(root, base, head, mode) {
   const errors = changed
     .filter(({ path }) => !path.startsWith(ENTRIES_PREFIX) && !isEquivalentPath(path))
     .map(({ path }) => `${path}: a submission may only change ${ENTRIES_PREFIX} and add to ${EQUIVALENTS_PREFIX}`);
-  errors.push(...headEquivalentErrors(root, base, head, changed));
+  errors.push(...headEquivalentErrors(root, base, head, changed), ...headSpellingErrors(root, base, head, changed));
   // One line per commit, oldest first: sha, parent shas, author email.
   const commits = git(root, ['log', '--reverse', '--format=%H%x00%P%x00%ae', `${base}..${head}`])
     .split('\n')

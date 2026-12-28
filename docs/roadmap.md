@@ -21,7 +21,7 @@ Maintainer decisions, 2026-11-20 unless dated otherwise:
 | D5 | A GitHub account is required for every submission (2026-11-12). No anonymous path. |
 | D6 | Submit path = Cloudflare Worker + GitHub sign-in (2026-11-12): contributors are speakers, not developers. |
 | D7 | The contributor is the commit author (`<id>+<login>@users.noreply.github.com`), so the account appears in the repository's Contributors. Pull requests are merged with a merge commit or rebase, never squash (2026-11-12). |
-| D8 | `AUTO_MERGE` in `worker/wrangler.jsonc` decides who merges a submission pull request: `on`, GitHub does once CI passes; `off`, the maintainer reviews and merges it (the only way until 2026-12-24). A change takes a Worker deploy and applies to new submissions. On for now (maintainer 2026-12-28). Romanization is Tâi-lô only; the checks cover format, duplicates and ownership, not whether a word or its reading is right, so while auto-merge is on mistakes are corrected after the merge (an edit, `/audit`, or a revert). Pull requests not opened by the form are still merged by hand (Dependabot has its own workflow). |
+| D8 | `AUTO_MERGE` in `worker/wrangler.jsonc` decides who merges a submission pull request: `on`, GitHub does once CI passes; `off`, the maintainer reviews and merges it (the only way until 2026-12-24). A change takes a Worker deploy and applies to new submissions. On for now (maintainer 2026-12-28). Romanization is Tâi-lô only; the checks cover format, duplicates, ownership and (maintainer 2026-12-28) the basic spelling of each new reading (§ Phase 1), not whether a word or its reading is right, so while auto-merge is on mistakes are corrected after the merge (an edit, `/audit`, or a revert). Pull requests not opened by the form are still merged by hand (Dependabot has its own workflow). |
 
 | D9 | One JSON file per entry, in one directory per contributor (about 30 contributors expected). |
 | D10 | Entry identity = (Hanji, Tâi-lô); accents, meaning and the rest are fields. Different contributors may each submit the same pair — the second is an attestation, not a duplicate. The same contributor cannot submit a pair twice. |
@@ -144,7 +144,7 @@ One pull request per phase.
 - Character whitelists: none for Hanji and Tâi-lô since 2026-11-28 (§ iTaigi merge; were CJK ideographs, kana, Tâi-lô letters and hyphen / Latin letters, tone marks, hyphen, space, tone digits); tags keep theirs.
 - CI fails when a file name does not match its content's key, when a field breaks a limit, or when a pull request from the App touches anything outside `entries/`.
 - Ownership in CI: for every file a submission commit adds, modifies or deletes, the commit author's id (from the noreply address) must equal the file's `contributor_id` — a second gate behind the Worker's own check.
-- No check of whether the Tâi-lô is correct (D8).
+- Spelling (maintainer 2026-12-28; there was no check before): every syllable of a reading a submission adds must be one `vendor/taigi-converter` writes back unchanged — a known initial and final, a tone its ending can take, the mark in its place, no Pe̍h-ōe-jī spelling or tone number (`scripts/check-spelling.js`). All-capital letters (`T`, `ECMO`) pass; bare numbers, foreign names and Han characters do not. A failure leaves the pull request open: the maintainer fixes it, or merges past the check when the spelling is meant. Examples, member pull requests and an edit that keeps its reading are not checked. Whether the reading fits its Hanji is not checked (D8).
 
 Built (2026-11-20). Implementation choices the roadmap did not fix (defaults, open to change):
 
@@ -154,12 +154,12 @@ Built (2026-11-20). Implementation choices the roadmap did not fix (defaults, op
 | Stored text | NFC, LF line endings, trimmed; no control, format or line-separator characters except ZWJ, and (2026-11-28) no U+FFFD, lone surrogates or private-use characters, in every text field. The site and the Worker take form input through `prepareEntry` (clean, then validate); CI runs the strict `validateEntry`, which rejects unclean files. |
 | Stored `tl` | Keeps the contributor's case and spaces; only the key normalizes it. |
 | File format | `serializeEntry`: fixed field order, two-space indent, final newline. CI rejects any other formatting. |
-| Pull request modes | **submission** = opened by the App's bot login (repository variable `SUBMIT_APP_LOGIN`, set in Phase 4) from a branch of this repository: only `entries/`, no merge commits, ownership per commit (2026-11-28, D11): a file the author does not own may only be modified or moved with its identity kept and `editors` = old list + author; new files are the author's own (id and login); every non-add change answers to its previous version. **member** (owner, member, collaborator) = whole-tree check only. **outside** = anyone else: may not change `entries/`. |
+| Pull request modes | **submission** = opened by the App's bot login (repository variable `SUBMIT_APP_LOGIN`, set in Phase 4) from a branch of this repository: only `entries/`, no merge commits, the spelling of added readings, ownership per commit (2026-11-28, D11): a file the author does not own may only be modified or moved with its identity kept and `editors` = old list + author; new files are the author's own (id and login); every non-add change answers to its previous version. **member** (owner, member, collaborator) = whole-tree check only. **outside** = anyone else: may not change `entries/`. |
 | Validator trust | CI runs `scripts/validate.js` from the base revision against the head checkout, so a pull request cannot change its own gate; a change to the validator takes effect after it merges. |
 | Directory | Must be a valid GitHub login. A submission that adds a file must put it under `entries/<contributor>/`; existing files stay put after an account rename. One `contributor_id` may hold a key only once across all directories. |
 | Compiled CSV | One row per key; list columns joined with `; `, free-text columns join distinct values with a newline; cells starting with `= + - @` get a leading `'`. `search.json` keeps every attestation in full, including `contributor_id`. |
 
-Code: `lib/entry.js` (shared), `scripts/validate.js` (CI), `scripts/compile.js`, `.github/workflows/validate.yml`, tests in `test/`. Node.js ≥ 24.2 (the validator needs no npm packages): `npm test`, `npm run validate`, `npm run compile`. The site build (not the validator) uses the git submodule `vendor/taigi-converter` (2026-11-21, as kautian-mirror does); clone with `--recurse-submodules` or run `git submodule update --init`.
+Code: `lib/entry.js` (shared), `scripts/validate.js` (CI), `scripts/compile.js`, `.github/workflows/validate.yml`, tests in `test/`. Node.js ≥ 24.2 (the validator needs no npm packages): `npm test`, `npm run validate`, `npm run compile`. The site build and, since 2026-12-28, the validator use the git submodule `vendor/taigi-converter` (2026-11-21, as kautian-mirror does); clone with `--recurse-submodules` or run `git submodule update --init`.
 
 ### Phase 2 — Worker
 
@@ -228,7 +228,7 @@ Deliberately not adopted:
 - **Decap CMS open authoring** — forks under the contributor's account and asks for the `public_repo` scope.
 - **Committing with the contributor's own token** — needs a fork or write access.
 - **A database or KV store** — GitHub state already answers every question the Worker asks.
-- **An automated Tâi-lô validator** — D8.
+- **An automated check that a reading is right for its word** — D8; only basic spelling is checked (§ Phase 1).
 - **Fuzzy duplicate detection** — a near-duplicate reading may be the accent difference itself.
 
 ## Maintenance round 2026-11-27 — cleanup, refactor, i18n

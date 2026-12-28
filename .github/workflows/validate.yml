@@ -19,6 +19,8 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha || github.sha }}
           path: tools
+          # the spelling check uses vendor/taigi-converter's syllable tables
+          submodules: true
           persist-credentials: false
       - name: Check out the tree under test (head revision)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
