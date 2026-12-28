@@ -144,7 +144,7 @@ One pull request per phase.
 - Character whitelists: none for Hanji and Tâi-lô since 2026-11-28 (§ iTaigi merge; were CJK ideographs, kana, Tâi-lô letters and hyphen / Latin letters, tone marks, hyphen, space, tone digits); tags keep theirs.
 - CI fails when a file name does not match its content's key, when a field breaks a limit, or when a pull request from the App touches anything outside `entries/`.
 - Ownership in CI: for every file a submission commit adds, modifies or deletes, the commit author's id (from the noreply address) must equal the file's `contributor_id` — a second gate behind the Worker's own check.
-- Spelling (maintainer 2026-12-28; there was no check before): every syllable of a reading a submission adds must be one `vendor/taigi-converter` writes back unchanged — a known initial and final, a tone its ending can take, the mark in its place, no Pe̍h-ōe-jī spelling or tone number (`scripts/check-spelling.js`). All-capital letters (`T`, `ECMO`) pass; bare numbers, foreign names and Han characters do not. A failure leaves the pull request open: the maintainer fixes it, or merges past the check when the spelling is meant. Examples, member pull requests and an edit that keeps its reading are not checked. Whether the reading fits its Hanji is not checked (D8).
+- Spelling (maintainer 2026-12-28; there was no check before): every syllable of a reading a submission adds must be one `vendor/taigi-converter` writes back unchanged — a known initial and final, a tone its ending can take, the mark in its place, no Pe̍h-ōe-jī spelling or tone number (`scripts/check-spelling.js`). All-capital letters (`T`, `ECMO`) pass; bare numbers, foreign names and Han characters do not. A failure only marks the reading and leaves the pull request open: the converter's rules may be the ones at fault, so nobody rewrites the contributor's entry for it; the maintainer merges by hand once the reading is confirmed. Examples, member pull requests and an edit that keeps its reading are not checked. Whether the reading fits its Hanji is not checked (D8).
 
 Built (2026-11-20). Implementation choices the roadmap did not fix (defaults, open to change):
 
@@ -1350,6 +1350,7 @@ Maintainer choices (2026-12-02):
 | W5 | `feat(scripts)` | `scripts/audio-official.js`: 台語新詞 + 工藝詞庫 recordings replace synthesis; `mergeManifest` by source rank; licence rows | Done 2026-12-04: code 41339f457, manifest 6b88bd50e (2,218 台語新詞 + 943 工藝詞庫, 56 tts replaced) |
 | W6 | `feat(site)` | 提供錄音 microphone + issue form (community recordings, added by hand) | Done 2026-12-04 |
 | W7 | `feat(scripts)` | `scripts/audio-community.js`: `community` source after the official recordings, before `tts`; synthesis never uploaded over a recording | Done 2026-12-10 |
+| W8 | `ci` | `.github/workflows/tts-trial.yml`: synthesis of a few pending readings on a GitHub runner (CPU, the Mac's settings), mp3s as an artifact, no upload; the maintainer listens, then decides on a weekly run (maintainer 2026-12-28) | Trial |
 
 **Picked model (maintainer 2026-12-02): `ga642381/OmniVoice-Taigi-SuiSiann`**, replacing an
 earlier pick of gpt-sovits-tw voiced after 教典 recordings. Why: it holds no 教典 audio (gpt-sovits-tw
