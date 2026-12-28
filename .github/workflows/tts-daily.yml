@@ -6,7 +6,7 @@
 # (scripts/tts/upload-new.sh).
 #
 # Same model revision, reference clip, steps and packages (scripts/tts/ov-venv.lock) as
-# scripts/tts/batch.sh on the Mac, on the CPU: about 2 minutes a word. A large import goes faster
+# scripts/tts/batch.sh on the Mac, on the CPU: 1 to 2 minutes a word. A large import goes faster
 # on the Mac. If publish fails, "Re-run failed jobs" finishes it with the mp3s already made.
 #
 # Environment `audio` (deployments from main only) holds the secrets of the publish job:

@@ -1291,7 +1291,7 @@ Maintainer choices (2026-12-02):
   and readings with letters outside the Tâi-lô the model learned (tone 6/9 marks, the r of
   ir/er/or finals, POJ o͘, other Latin letters; about 1,000) are held back until the maintainer has
   listened to samples (`modelCanSay`). Both show no button. New words: `.github/workflows/tts-daily.yml`
-  synthesizes them every day at about 03:23 Taiwan time on a GitHub runner (CPU, about 2 minutes a
+  synthesizes them every day at about 03:23 Taiwan time on a GitHub runner (CPU, 1 to 2 minutes a
   word) and pushes the manifest to `main` (maintainer 2026-12-28, replacing "by hand on the Mac, no
   schedule" of 2026-12-02). `scripts/tts/batch.sh` stays for a large import (Mac, about 12 s a word).
   Until its audio is made a word shows no button.
@@ -1356,7 +1356,7 @@ Maintainer choices (2026-12-02):
 | W5 | `feat(scripts)` | `scripts/audio-official.js`: 台語新詞 + 工藝詞庫 recordings replace synthesis; `mergeManifest` by source rank; licence rows | Done 2026-12-04: code 41339f457, manifest 6b88bd50e (2,218 台語新詞 + 943 工藝詞庫, 56 tts replaced) |
 | W6 | `feat(site)` | 提供錄音 microphone + issue form (community recordings, added by hand) | Done 2026-12-04 |
 | W7 | `feat(scripts)` | `scripts/audio-community.js`: `community` source after the official recordings, before `tts`; synthesis never uploaded over a recording | Done 2026-12-10 |
-| W8 | `ci` | `.github/workflows/tts-daily.yml`: daily synthesis of new words on a GitHub runner, never over an existing file; the model runs in a job without secrets, a second job uploads and pushes with an R2 token for the one bucket and a deploy key (environment `audio`) | Trial 2026-12-28: 10 words, 127 s each, maintainer accepted the quality; daily run built, needs the environment's secrets |
+| W8 | `ci` | `.github/workflows/tts-daily.yml`: daily synthesis of new words on a GitHub runner, never over an existing file; the model runs in a job without secrets, a second job uploads and pushes with an R2 token for the one bucket and a deploy key (environment `audio`) | Live 2026-12-28: the trial (10 words, 127 s each) accepted by the maintainer; first run 97b0be2e0 made 22 words (73 s each) and listed 21, one reading being edited meanwhile; R2 refused a second upload to one key (run 52232852963) |
 
 **Picked model (maintainer 2026-12-02): `ga642381/OmniVoice-Taigi-SuiSiann`**, replacing an
 earlier pick of gpt-sovits-tw voiced after 教典 recordings. Why: it holds no 教典 audio (gpt-sovits-tw
