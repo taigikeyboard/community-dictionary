@@ -75,6 +75,9 @@ const copyText = (text, doneLabel) =>
     (error) => console.warn('clipboard.write.failed', error.name),
   );
 
+// A hash route's full address: against the site root, also from a plain word page (its <base>).
+const pageUrl = (route) => new URL(route, document.baseURI).href;
+
 // The repository's issue form `template` with the word, its page and `fields` filled in (GitHub asks
 // for a sign-in, as the edit page does).
 function issueUrl(template, prefix, row, route, fields = {}) {
@@ -83,7 +86,7 @@ function issueUrl(template, prefix, row, route, fields = {}) {
     template,
     title: `${prefix}: ${wordLabel(row)}`,
     word: wordLabel(row),
-    page: `${location.origin}${location.pathname}${route}`,
+    page: pageUrl(route),
     ...fields,
   });
   return url.href;
@@ -108,7 +111,7 @@ function copyShareButtons(row, route) {
   return [
     cardAction('copy', t('card.copy'), () => copyText(wordLabel(row), t('card.copied'))),
     cardAction('share', t('card.share'), () => {
-      const url = `${location.origin}${location.pathname}${route}`;
+      const url = pageUrl(route);
       if (!navigator.share) return copyText(url, t('card.linkCopied'));
       navigator.share({ title: pageTitle(wordTitle(row)), url }).catch((error) => {
         if (error.name !== 'AbortError') console.warn('share.failed', error.name);

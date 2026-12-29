@@ -48,6 +48,11 @@ function renderSearch() {
   loadRows().catch(() => {});
 }
 
+// The word page: each headword's discussion under the cards. On a plain page (`plain`), whose address
+// the Worker's sign-in cannot come back to, it comes back to the headword's page in the app.
+const discussions = (groups, user, { plain = false } = {}) =>
+  groups.map((group) => discussionSection(group, user, { named: groups.length > 1, ...(plain && { route: wordRoute(group[0].hanji, group[0].tl) }) }));
+
 // A cards page: `title` over a lead line (a tag's Tâi-lô), then the words `pick(rows)` chooses,
 // as headword cards (each with every reading of its headword); a failed load says so in place of
 // the cards. `load` gives { rows, examples }: every word by default, the word page its own card's
@@ -63,8 +68,7 @@ function renderCards(title, lead, pick, { headword = true, above = [], load = ev
     .then(([{ rows, examples }, user]) => {
       const groups = headwordGroups(pick(rows), rows);
       cardList(list, groups, { headword, user, examples });
-      // the word page: each headword's discussion under the cards
-      if (!headword && list.isConnected) list.after(...groups.map((group) => discussionSection(group, user, { named: groups.length > 1 })));
+      if (!headword && list.isConnected) list.after(...discussions(groups, user));
     })
     .catch(() => list.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
 }
@@ -131,10 +135,31 @@ function renderRef(hanji, tl) {
     .catch(() => list.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
 }
 
+// A plain page for search engines (scripts/word-pages.js; its <main data-plain>) opened by a reader. A
+// word page's cards, already there as text, give way to live ones, with the discussion under them,
+// once their data is in; if it does not load, the text stays. A list of words stays as it is, but for
+// its tags' names in the reader's language (translateStatic words the rest). Every link leaves for the
+// app's own pages, so nothing else is drawn here.
+const { plain } = view.dataset;
+async function renderPlain() {
+  if (plain === '') {
+    for (const el of view.querySelectorAll('[data-tag]')) el.textContent = tagLabel(el.dataset.tag);
+    return;
+  }
+  const words = JSON.parse(plain);
+  const [user, ...cards] = await Promise.all([currentUser(), ...words.map(([hanji, tl]) => loadCard(hanji, tl))]);
+  const groups = cards.flatMap(({ rows }, i) => headwordGroups(wordsSpelled(rows, ...words[i]), rows));
+  if (groups.length === 0) return;
+  const list = h('div', { class: 'cards cards-word' });
+  cardList(list, groups, { headword: false, user, examples: new Map(cards.flatMap(({ examples }) => [...examples])) });
+  view.replaceChildren(backButton(), hero(view.querySelector('h1').textContent, null, { isReading: true }), list, ...discussions(groups, user, { plain: true }));
+}
+
 // Hash routes (logic.js parseRoute): the homepage at #/ and any unknown hash, the 揣詞 page at
 // #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 貢獻者 at #/contributors, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, cards at #/tag/<name>, #/contributor/<name> and
 // #/word/<hanji>/<tl>, a reference word at #/ref/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
 function route() {
+  if (plain !== undefined) return void renderPlain().catch((error) => console.warn('plain.cards.failed', error));
   const target = parseRoute(location.hash);
   // the homepage and the tag / contributor / 貢獻者 pages take the wide column (styles.css main[data-page])
   view.dataset.page = target.page;

@@ -31,11 +31,11 @@ export function commentItem(comment) {
 // with a one-line title field above when `title` is given (its first value when no draft is kept).
 // `post({ text, title })` resolves when it is in. What was typed is kept in sessionStorage under
 // `draftId` across the GitHub sign-in round trip, with a mark that a sign-in was just made for it,
-// so a second `reauth` in a row stops instead of looping.
-export function commentBox(draftId, user, post, { placeholder = t('discuss.placeholder'), send: sendText = t('discuss.send'), signInText = t('discuss.signIn'), title } = {}) {
+// so a second `reauth` in a row stops instead of looping. `route`: where the sign-in comes back to.
+export function commentBox(draftId, user, post, { placeholder = t('discuss.placeholder'), send: sendText = t('discuss.send'), signInText = t('discuss.signIn'), title, route = location.hash } = {}) {
   if (!user) {
     const button = h('button', { class: 'button', type: 'button' }, signInText);
-    button.addEventListener('click', () => signIn(location.hash));
+    button.addEventListener('click', () => signIn(route));
     return button;
   }
   let saved = null;
@@ -75,7 +75,7 @@ export function commentBox(draftId, user, post, { placeholder = t('discuss.place
         // commenting permission, so say so instead of going round again
         if (saved?.signedIn) return say(t('discuss.noToken'));
         sessionStorage.setItem(draftId, JSON.stringify({ text: text.value, title: titleField?.value, signedIn: true }));
-        return signIn(location.hash);
+        return signIn(route);
       }
       say(submitErrorText(err, () => ''));
     } finally {
@@ -87,8 +87,9 @@ export function commentBox(draftId, user, post, { placeholder = t('discuss.place
 
 // `group`: the headword's readings (search.json rows); its first reading (logic.js joinTarget)
 // titles the discussion when the first comment creates it. `user`: the session, or null. `named`:
-// the word page holds several headwords, so the heading names this one.
-export function discussionSection(group, user, { named = false } = {}) {
+// the word page holds several headwords, so the heading names this one. `route`: where a sign-in made
+// here comes back to, when not the page's own address.
+export function discussionSection(group, user, { named = false, route } = {}) {
   const headword = headwordOf(group[0]);
   const list = h('ol', { class: 'comments' });
   const note = h('p', { class: 'empty' }, t('data.loading'));
@@ -120,5 +121,5 @@ export function discussionSection(group, user, { named = false } = {}) {
     });
 
   const heading = named ? `${t('discuss.title')}：${wordLabel(group[0])}` : t('discuss.title');
-  return discussionPanel(heading, commentBox(`comment-draft:${headword}`, user, post), note, list, onGitHub);
+  return discussionPanel(heading, commentBox(`comment-draft:${headword}`, user, post, { route }), note, list, onGitHub);
 }

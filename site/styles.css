@@ -772,6 +772,14 @@ main[data-page^="question"] .comment-form :is(input, textarea):focus { border-co
 .text-button:hover { text-decoration: underline; }
 /* a word page holds a card or two: one centred column instead of a sparse grid */
 .cards-word { grid-template-columns: minmax(0, 36rem); justify-content: center; }
+/* the plain pages for search engines (scripts/word-pages.js): words in columns, one a line; syllables,
+   tags and page numbers in a row that wraps */
+.word-index, .word-syllables, .word-paging { margin: 0; padding: 0; list-style: none; }
+.word-index { columns: 17rem; column-gap: 2.5rem; }
+.word-index li { padding: 0.3125rem 0; break-inside: avoid; overflow-wrap: anywhere; }
+.word-index span { color: var(--secondary); font-size: 0.875rem; }
+.word-syllables, .word-paging { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.word-paging { justify-content: center; margin-top: 2rem; }
 
 /* --- the top of every page: the site bar, part of the page (it scrolls away with it) and of fixed
    height, so every page's title starts at the same place --- */

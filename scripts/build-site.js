@@ -6,6 +6,7 @@ import { compile } from './compile.js';
 import { unpackOfficialRow } from '../lib/official.js';
 import { addedTimes, buildHome } from './home.js';
 import { romanize } from './romanize.js';
+import { writeWordPages } from './word-pages.js';
 
 // Builds the static site into dist/: the pages, the shared lib/ (native ES modules, no bundler)
 // and the data compiled from entries/ (community and iTaigi words alike) and official/. dist/ mirrors the repo layout so site/*.js can import ../lib/entry.js.
@@ -20,6 +21,13 @@ const LIB_MODULES = readdirSync(join(root, 'lib')).filter((name) => name.endsWit
 function moduleTags() {
   const preload = [...LIB_MODULES.map((name) => `lib/${name}`), ...SITE_MODULES.map((name) => `site/${name}`)];
   return preload.map((href) => `  <link rel="modulepreload" href="${href}">`).join('\n');
+}
+
+// A part of index.html the plain pages share (the site bar, the sidebar), without comments or indents.
+function cut(pattern) {
+  const [part] = pattern.exec(page) ?? [];
+  if (!part) throw new Error(`build-site: site/index.html has nothing matching ${pattern}`);
+  return part.replace(/<!--[^]*?-->/g, '').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n');
 }
 
 rmSync(dist, { recursive: true, force: true });
@@ -40,10 +48,13 @@ else {
   const home = buildHome(rows, official, addedTimes(root));
   writeFileSync(join(dist, 'home.json'), JSON.stringify(home));
   console.log(`build-site: ${home.recent.length} recent, ${home.today.length} featured words → dist/home.json`);
-  // the sitemap the site root's robots.txt points to (taigikeyboard.github.io): the homepage only, since the
-  // card pages are hash routes, which search engines read as the homepage
+  // the pages search engines read, and the sitemap the site root's robots.txt points to
+  // (taigikeyboard.github.io)
   const siteUrl = /<link rel="canonical" href="([^"]+)">/.exec(page)?.[1];
   if (!siteUrl) throw new Error('build-site: site/index.html has no canonical link for the sitemap');
-  writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${siteUrl}</loc></url>\n</urlset>\n`);
+  cpSync(join(root, 'site', 'plain', 'plain.js'), join(dist, 'plain.js'));
+  writeFileSync(join(dist, 'shell.html'), `${cut(/<button class="corner-button sidebar-toggle"[^]*?<\/aside>/)}\n${moduleTags()}\n`);
+  const { words, addresses } = writeWordPages(dist, { siteUrl, topbar: cut(/<header class="topbar">[^]*?<\/header>/) });
+  console.log(`build-site: ${words} word pages, ${addresses} addresses → dist/sitemap.xml`);
   console.log('build-site: dist/ ready');
 }

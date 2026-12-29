@@ -20,5 +20,6 @@ export const hero = (title, lead, { isReading = false, mascot = false } = {}) =>
     lead ? h('p', { class: isReading ? 'tl' : null }, lead) : null,
   );
 
-// The 「‹ 轉去頭頁」 link above a subpage's title: always to the homepage.
-export const backButton = () => h('a', { class: 'back-link', href: '#/' }, icon('back'), t('nav.back'));
+// The 「‹ 轉去頭頁」 link above a subpage's title: to the homepage, except on the plain lists of words
+// (scripts/word-pages.js), which go up one level.
+export const backButton = ({ href = '#/', label = t('nav.back') } = {}) => h('a', { class: 'back-link', href }, icon('back'), label);

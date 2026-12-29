@@ -1,0 +1,247 @@
+import { createHash } from 'node:crypto';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createElement, escapeHtml } from './static-dom.js';
+import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
+import { cardList } from '../site/cards.js';
+import { unpackCard } from '../site/data.js';
+import { h } from '../site/dom.js';
+import { foldSearch, headwordGroups, headwordOf, rowTags, tagRoute, wordTitle } from '../site/logic.js';
+import { backButton, hero, pageTitle } from '../site/page.js';
+import { HTML_LANG, t } from '../site/strings.js';
+import { TAG_BY_NAME, tagReading, tagWithChildren } from '../site/tags.js';
+
+// Plain HTML pages for search engines (roadmap § Search engines): the app's pages are hash routes,
+// which a crawler reads as the homepage. dist/word/<word>.html holds every card led by that word;
+// dist/tags/ lists them by tag and dist/words/ by first syllable (every word has one, not every word
+// a tag), so a crawler reaches each from the homepage. The cards come from dist/cards/, the files the
+// app's word page loads, drawn by the app's own site/cards.js (scripts/static-dom.js); once open, the
+// page loads the app (site/plain/plain.js), which puts live cards and the discussion in their place.
+
+// one sitemap file's limit (https://www.sitemaps.org/protocol.html)
+const SITEMAP_LIMIT = 50000;
+const DESCRIPTION_LENGTH = 160;
+// words on one page of a tag (動作 holds some 3,000)
+const TAG_PAGE_SIZE = 300;
+const OTHER_SYLLABLE = '#';
+// a file name's bytes before ".html" and a page number (ext4 allows 255 in all)
+const NAME_BYTES = 200;
+
+const unique = (values) => [...new Set(values.filter(Boolean))];
+const compare = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+// A word or tag as a file name: "/" would be a directory, the Pages upload skips a leading ".", and
+// a long one is cut, with a hash to tell it from another cut at the same place.
+export function fileName(name) {
+  const safe = name.replaceAll('/', '／').replace(/^\./, '．');
+  if (Buffer.byteLength(safe) <= NAME_BYTES) return safe;
+  let cut = '';
+  for (const char of safe) {
+    if (Buffer.byteLength(cut + char) > NAME_BYTES - 9) break;
+    cut += char;
+  }
+  return `${cut}-${createHash('sha256').update(name).digest('hex').slice(0, 8)}`;
+}
+const wordFile = (title) => `word/${fileName(title)}.html`;
+const tagFile = (tag, page = 0) => `tags/${fileName(tag)}${page === 0 ? '' : `-${page + 1}`}.html`;
+
+// A reading as the lists sort it: toneless, the light tone's leading "--" (--khih-lih) left out.
+const sortKey = (tl) => foldSearch(tl).replace(/^-+/, '');
+// The first syllable of a reading ("tsia̍h-pn̄g" → "tsiah"), or "#" when it is not Latin.
+export const firstSyllable = (tl) => /^[a-z]+/.exec(sortKey(tl))?.[0] ?? OTHER_SYLLABLE;
+// "_" is in no syllable, so neither name meets another's; index.html is the list of syllables
+const syllableFile = (syllable) => `words/${syllable === OTHER_SYLLABLE ? '_' : syllable === 'index' ? 'index_' : syllable}.html`;
+
+// a file's address under the site
+const address = (file) => file.split('/').map(encodeURIComponent).join('/').replace(/(^|\/)index\.html$/, '$1');
+
+// The cards files' cards by the page they go on: file → [{ group, examples }], `group` a headword's
+// rows in card order (logic.js headwordGroups), `examples` as data.js unpackCard gives them. Words
+// whose names make one file (公里/分, 公里／分) share a page. A card with neither an equivalent nor an
+// example is left out: a page of a word and its reading alone is what search engines call thin.
+export function cardsByFile(files) {
+  const seen = new Set();
+  const cards = [];
+  for (const file of files) {
+    for (const [key, card] of Object.entries(file)) {
+      const { rows, examples } = unpackCard(card, key);
+      const row = rows.find((r) => r.key === key);
+      if (seen.has(headwordOf(row))) continue;
+      seen.add(headwordOf(row));
+      const [group] = headwordGroups([row], rows);
+      if (examplesOf({ group, examples }).length > 0 || group.some((r) => r.equivalents)) cards.push({ group, examples });
+    }
+  }
+  return Map.groupBy(cards, ({ group }) => wordFile(wordTitle(group[0])));
+}
+
+const examplesOf = ({ group, examples }) => [...group.flatMap((row) => row.attestations.flatMap((a) => a.examples)), ...[...examples.values()].flat()];
+const equivalentsOf = ({ group }, lang) => group.find((row) => row.equivalents)?.equivalents[lang] ?? [];
+
+// The page's <meta name="description">: readings, equivalents, then an example, cut to what a
+// result shows.
+export function describe(title, cards) {
+  const readings = unique(cards.flatMap(({ group }) => group.map((row) => row.tl)));
+  const parts = [`台語「${title}」${title === readings[0] ? '' : `：${readings.slice(0, 6).join('、')}`}`];
+  for (const lang of EQUIVALENT_LANGS) {
+    const values = unique(cards.flatMap((card) => equivalentsOf(card, lang)));
+    if (values.length > 0) parts.push(`${t(`field.${lang}`)}：${values.join('、')}`);
+  }
+  const example = cards.flatMap(examplesOf)[0];
+  if (example) parts.push(`${t('field.examples')}：${[example.hanji, example.tl].filter(Boolean).join(' ')}`);
+  const text = Array.from(parts.join('。').replace(/\s+/g, ' '));
+  return text.length > DESCRIPTION_LENGTH ? `${text.slice(0, DESCRIPTION_LENGTH - 1).join('')}…` : text.join('');
+}
+
+const TAG_ROUTE = tagRoute('');
+// a site tag's link goes to its plain page here, which a crawler can follow
+function plainHref(href) {
+  if (!href.startsWith(TAG_ROUTE)) return href;
+  const tag = decodeURIComponent(href.slice(TAG_ROUTE.length));
+  return TAG_BY_NAME.has(tag) ? address(tagFile(tag)) : href;
+}
+
+// One page. <base> puts every relative address (the app's hash routes and data files too) at the site
+// root. `main` holds what the app needs to take the page over (site/app.js renderPlain): `words`,
+// each card's [hanji, tl], on a word page.
+function pageHtml({ siteUrl, topbar, file, title, description, words = null, body }) {
+  const url = escapeHtml(`${siteUrl}${address(file)}`);
+  const [name, about] = [escapeHtml(pageTitle(title)), escapeHtml(description)];
+  const base = file.split('/').slice(1).map(() => '../').join('');
+  return `<!doctype html>
+<html lang="${HTML_LANG.nan}">
+<head>
+<meta charset="utf-8">
+<base href="${base}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>${name}</title>
+<meta name="description" content="${about}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${t('site.title')}">
+<meta property="og:title" content="${name}">
+<meta property="og:description" content="${about}">
+<meta property="og:url" content="${url}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="plain.js"></script>
+</head>
+<body>
+${topbar}
+<p id="status" class="unseen" role="status"></p>
+<main id="view" data-page="${words ? 'word' : 'list'}" data-plain="${words ? escapeHtml(JSON.stringify(words)) : ''}">${body.map((node) => node.html(plainHref)).join('')}</main>
+</body>
+</html>
+`;
+}
+
+export function wordPage(file, cards, site) {
+  const leads = cards.map(({ group }) => group[0]);
+  const title = wordTitle(leads[0]);
+  const readings = unique(leads.map((row) => row.tl)).filter((tl) => tl !== title);
+  const list = createElement('div');
+  list.setAttribute('class', 'cards cards-word');
+  cardList(list, cards.map(({ group }) => group), { headword: false, examples: new Map(cards.flatMap(({ examples }) => [...examples])) });
+  return pageHtml({
+    ...site,
+    file,
+    title: `${[title, readings.slice(0, 3).join('、')].filter(Boolean).join(' ')} 台語`,
+    description: describe(title, cards),
+    words: leads.map(({ hanji, tl }) => [hanji, tl]),
+    body: [backButton(), hero(title, null, { isReading: true }), list],
+  });
+}
+
+// a word in a list: linked, with its reading (which the 台羅 switch hides) and Mandarin
+const wordItem = ({ file, title, tl, zh }) => h('li', {}, h('a', { href: address(file) }, title), title === tl ? null : [' ', h('span', { class: 'tl' }, tl)], zh ? [' ', h('span', {}, zh)] : null);
+// text the app puts in the reader's language: an interface string (site/app.js translateStatic), a tag's
+// name (renderPlain)
+const uiText = (key) => h('span', { 'data-i18n': key }, t(key));
+const tagName = (tag) => h('span', { 'data-tag': tag }, tag);
+const linkItem = (file, label) => h('li', {}, h('a', { href: address(file) }, label));
+const wordNames = (words) => words.slice(0, 12).map(({ title }) => title).join('、');
+
+// The sitemap's files, name → XML: sitemap.xml alone, or an index of parts past one file's limit.
+export function sitemaps(siteUrl, files) {
+  const xml = (tag, item, urls) =>
+    `<?xml version="1.0" encoding="UTF-8"?>\n<${tag} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `<${item}><loc>${escapeHtml(url)}</loc></${item}>`).join('\n')}\n</${tag}>\n`;
+  const urls = files.map((file) => `${siteUrl}${address(file)}`);
+  if (urls.length <= SITEMAP_LIMIT) return new Map([['sitemap.xml', xml('urlset', 'url', urls)]]);
+  const parts = Array.from({ length: Math.ceil(urls.length / SITEMAP_LIMIT) }, (_, n) => [`sitemap-${n + 1}.xml`, xml('urlset', 'url', urls.slice(n * SITEMAP_LIMIT, (n + 1) * SITEMAP_LIMIT))]);
+  return new Map([...parts, ['sitemap.xml', xml('sitemapindex', 'sitemap', parts.map(([name]) => `${siteUrl}${name}`))]]);
+}
+
+// Writes dist/word/, dist/tags/, dist/words/ and the sitemap; `site` is { siteUrl, topbar } (the
+// site bar's HTML, from index.html). Returns { words, addresses }.
+export function writeWordPages(dist, site) {
+  const cardsDir = join(dist, 'cards');
+  const files = readdirSync(cardsDir).sort().map((name) => JSON.parse(readFileSync(join(cardsDir, name), 'utf8')));
+  for (const dir of ['word', 'tags', 'words']) mkdirSync(join(dist, dir), { recursive: true });
+
+  const written = ['index.html'];
+  const write = (file, html) => {
+    writeFileSync(join(dist, file), html);
+    written.push(file);
+  };
+  const writeList = (file, { title, description, back, heading, lead = null }, ...body) =>
+    write(file, pageHtml({ ...site, file, title, description, body: [backButton(back), hero(heading, lead, { isReading: true }), ...body] }));
+
+  const words = [...cardsByFile(files)].map(([file, cards]) => {
+    const [lead] = cards[0].group;
+    const title = wordTitle(lead);
+    const tags = new Set(cards.flatMap(({ group }) => group.flatMap((row) => rowTags(row))));
+    const zh = unique(cards.flatMap((card) => equivalentsOf(card, 'zh'))).slice(0, 2).join('、');
+    return { file, cards, title, tl: lead.tl, tags, zh, order: `${sortKey(lead.tl)}\n${title}` };
+  });
+  words.sort((a, b) => compare(a.order, b.order));
+  for (const { file, cards } of words) write(file, wordPage(file, cards, site));
+
+  const all = t('wordPage.all');
+  const toAll = { href: 'words/', label: uiText('wordPage.all') };
+  const toTags = { href: 'tags/', label: uiText('field.tags') };
+
+  // a group's page holds its children's words too, as the app's does (site/logic.js wordsWithTag)
+  const tagged = [...TAG_BY_NAME.keys()]
+    .map((tag) => ({ tag, words: words.filter((word) => tagWithChildren(tag).some((name) => word.tags.has(name))) }))
+    .filter((entry) => entry.words.length > 0);
+  for (const { tag, words: own } of tagged) {
+    const pages = Math.ceil(own.length / TAG_PAGE_SIZE);
+    for (let page = 0; page < pages; page += 1) {
+      const shown = own.slice(page * TAG_PAGE_SIZE, (page + 1) * TAG_PAGE_SIZE);
+      const numbers = Array.from({ length: pages }, (_, n) => (n === page ? h('li', { 'aria-current': 'page' }, String(n + 1)) : linkItem(tagFile(tag, n), String(n + 1))));
+      writeList(
+        tagFile(tag, page),
+        {
+          title: `${tag} ê 台語詞${page === 0 ? '' : ` ${page + 1}`}`,
+          description: `${tag}（${tagReading(tag) ?? tag}）ê 台語詞：${wordNames(shown)}…`,
+          back: toTags,
+          heading: tagName(tag),
+          lead: tagReading(tag),
+        },
+        h('ul', { class: 'word-index' }, shown.map(wordItem)),
+        ...(pages > 1 ? [h('nav', { 'aria-label': tag }, h('ul', { class: 'word-paging' }, numbers))] : []),
+      );
+    }
+  }
+
+  const bySyllable = Map.groupBy(words, ({ tl }) => firstSyllable(tl));
+  // "#" sorts before the letters; it goes last
+  const syllables = [...bySyllable.keys()].sort((a, b) => (a === OTHER_SYLLABLE) - (b === OTHER_SYLLABLE) || compare(a, b));
+  for (const syllable of syllables) {
+    const own = bySyllable.get(syllable);
+    writeList(
+      syllableFile(syllable),
+      { title: `${syllable} · ${all}`, description: `${all}，${syllable}：${wordNames(own)}`, back: toAll, heading: syllable },
+      h('ul', { class: 'word-index' }, own.map(wordItem)),
+    );
+  }
+
+  const index = (key) => ({ title: t(key), description: `${t('site.title')}，${t(key)}`, heading: uiText(key) });
+  writeList('tags/index.html', { ...index('field.tags'), back: toAll }, h('ul', { class: 'word-syllables' }, tagged.map(({ tag }) => linkItem(tagFile(tag), tagName(tag)))));
+  writeList('words/index.html', { ...index('wordPage.all'), back: { label: uiText('nav.back') } }, h('ul', { class: 'word-syllables' }, linkItem('tags/index.html', uiText('field.tags')), syllables.map((syllable) => linkItem(syllableFile(syllable), syllable))));
+
+  for (const [name, text] of sitemaps(site.siteUrl, written)) writeFileSync(join(dist, name), text);
+  return { words: words.length, addresses: written.length };
+}

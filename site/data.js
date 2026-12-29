@@ -83,7 +83,12 @@ export async function loadCard(hanji, tl) {
   const file = cardsFile(key);
   if (!cardsFiles.has(file)) cardsFiles.set(file, cachedJson(file));
   const card = (await cardsFiles.get(file)())[key];
-  if (!card) return { rows: [], examples: new Map() };
+  return card ? unpackCard(card, key) : { rows: [], examples: new Map() };
+}
+
+// One entry of a cards file, as loadCard gives it (the build draws the plain word pages from it too,
+// scripts/word-pages.js).
+export function unpackCard(card, key) {
   const rows = indexRows(card.rows.map(unpackStoredRow));
   const headword = headwordOf(rows.find((row) => row.key === key));
   const examples = (card.examples ?? []).map(([hanji, tl, id, rowKey, word]) => (id ? { hanji, tl, id, key: rowKey, word } : { hanji, tl }));

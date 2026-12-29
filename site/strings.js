@@ -194,6 +194,8 @@ export const STRINGS = Object.freeze({
     'variant.合音唸作': '合音唸作',
     'example.quoted': '教典〈{word}〉',
     'card.addReading': '加一个讀音',
+    // the plain word pages (scripts/word-pages.js)
+    'wordPage.all': '全部 ê 詞',
     'add.lead': '加入「{word}」ê 詞目',
     'field.provenance': '這个講法',
     'provenance.heard': '聽人講過',
@@ -390,6 +392,8 @@ export const STRINGS = Object.freeze({
     'variant.合音唸作': '縮約した読み',
     'example.quoted': '教典〈{word}〉の例文',
     'card.addReading': '読み方を追加',
+    // the plain word pages (scripts/word-pages.js)
+    'wordPage.all': 'すべての語',
     'add.lead': '「{word}」の見出しに加えます',
     'field.provenance': 'この言い方',
     'provenance.heard': '聞いたことがある',
@@ -586,6 +590,8 @@ export const STRINGS = Object.freeze({
     'variant.合音唸作': 'contracted',
     'example.quoted': '教典 · {word}',
     'card.addReading': 'Add a reading',
+    // the plain word pages (scripts/word-pages.js)
+    'wordPage.all': 'All words',
     'add.lead': 'Joins the headword “{word}”',
     'field.provenance': 'This word',
     'provenance.heard': 'Heard it',

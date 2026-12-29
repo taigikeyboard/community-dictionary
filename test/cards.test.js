@@ -39,6 +39,7 @@ class FakeElement {
 }
 
 globalThis.document = {
+  baseURI: 'https://taigikeyboard.tw/community-dictionary/',
   createElement: (tag) => new FakeElement(tag),
   createElementNS: (_, tag) => new FakeElement(tag),
   getElementById: () => new FakeElement('div'),

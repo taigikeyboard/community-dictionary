@@ -2096,3 +2096,41 @@ Maintainer 2026-12-04: the 269 iTaigi entries credited 師大台文 looked like 
   so nothing merges them. If a case variant turns up, the fix is the Mastodon one: one identity per
   case-folded tag (not accent-folded: Tâi-lô tone marks tell words apart), shown in its most-used
   spelling.
+
+## Search engines — a plain page per word (2026-12-29)
+
+Every page of the app is a hash route, and search engines drop the fragment, so the whole dictionary
+was one address to them. `scripts/word-pages.js` (run by `scripts/build-site.js`) writes plain HTML
+beside the app, from `dist/cards/`:
+
+- `word/<word>.html`: every card led by that spelling. Only cards with an equivalent or an example
+  (35,230 pages; 50,144 spellings in all): a word and its reading alone is thin content.
+- `tags/<tag>.html`, the site's tags, 300 words a page: a group holds its children's words, as in the
+  app.
+- `words/<syllable>.html`, by toneless first syllable: every word has one, about 17% have no tag. The
+  homepage footer's "All words" is the way in for a crawler.
+- `sitemap.xml` lists them all (36,367 addresses), split under an index past the 50,000 one file may
+  hold.
+
+Same look and functions as the app (maintainer 2026-12-29): the site bar is cut from `site/index.html`
+by the build, and the cards are drawn by `site/cards.js` itself over a small stand-in for the DOM
+(`scripts/static-dom.js`), an icon button leaving an empty box of its size. Once the text is in,
+`site/plain/plain.js` adds the sidebar (`dist/shell.html`) and loads `site/app.js`, whose `renderPlain`
+puts live cards and the discussion in the text's place, at the same places on screen. If a script or the
+data fails to load, the text stays. `<base>` puts every relative address at the site root, so each link
+goes to the app. Signing in to comment comes back to that headword's page in the app: the Worker only
+returns to hash routes. A crawler (by its user agent) is left with the text: rendering 35,000 pages
+with their discussions would use up the Worker's shared limit on discussion reads.
+
+Decisions (maintainer 2026-12-29): one page a word rather than only grouped pages, since people search
+for a single word; tag pages beside them. No author pages: they reach 19% of the words, and most authors
+have fewer than five.
+
+Capacity, measured on this build: 219 MB of files, 247 MB as a GNU tar (what the Pages
+upload makes), 30 MB gzipped. GitHub Pages allows 1 GB a site and 10 minutes a deployment
+(<https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits>). How long
+a deployment of 36,000 files takes is not known until the first one.
+
+Deliberately not adopted: moving the app itself to path routes (GitHub Pages has no rewrites, and every
+shared `#/word/…` link would need a redirect); a second set of card templates for the build (it would
+drift from the app's).
