@@ -1,6 +1,6 @@
 {
   "hanji": "鱙仔魚",
-  "tl": "tsâu-ê-hû (聲調依序念第3、5、5調）",
+  "tl": "tsâu-ê-hû",
   "headword": "c0d347253e722739",
   "accents": [
     "馬公偏泉腔",
@@ -9,12 +9,17 @@
   "place": "湖西",
   "tags": [],
   "examples": [],
-  "note": "",
+  "note": "聲調依序念第3、5、5調",
   "provenance": "heard",
   "source": "",
   "contributor": "Hui7bing5",
   "contributor_id": 373118755,
   "credits": [],
   "submitted": "2026-12-29",
-  "editors": []
+  "editors": [
+    {
+      "login": "siansiansu",
+      "id": 33391637
+    }
+  ]
 }
