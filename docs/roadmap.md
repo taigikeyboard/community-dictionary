@@ -1747,9 +1747,10 @@ lines only, credited to its author, on the headwords of entries the same commit 
   added or modified, never cut, reordered or deleted, and each new line names the commit author; over the whole
   pull request (`headCardLineErrors`, base..head), each added line sits on the headword of an entry
   file the pull request leaves written at its head, so a later split cannot strand it.
-- **Not covered**: a word whose pair someone already submitted, sent without `join`, keeps its own
-  new headword while its card takes the earliest attestation's (`scripts/compile.js` `groupEntries`),
-  so its lines are orphans (logged by compile, not shown). Open, for the maintainer.
+- **A pair already given** (2026-12-29): a word whose pair someone already submitted, sent without
+  `join`, keeps its own new headword while its card takes the earliest attestation's
+  (`scripts/compile.js` `groupEntries`). Compile puts its equivalents and origin on that card
+  (`onTheirCards`); lines whose files sit on several cards stay orphans, logged.
 - **Official pairs** (maintainer 2026-12-29): a new word whose pair an official dictionary has takes
   the official headword in its file and its equivalents (`officialHeadwords` in
   `worker/src/submit.js`; it outranks a joined headword, as compile does). 燒 sio and 邀 io,
@@ -2165,9 +2166,7 @@ them tagged 外來語), 229 loanwords written in kana. 339 tagged cards still ha
 - A join or a fold moves a card's origins with its equivalents (`moveCardLines`).
 - **One at a time**: two open pull requests adding to one shard conflict on merge, so an origin is refused
   (`in_review`) while another open submission adds to the same shard; the shard is in the file marker.
-- **Not covered**: a mixed Taiwanese spelling (ワイア索) counts as Japanese in step 2; a 新詞 submission
-  whose pair someone already gave can orphan its origin, as its equivalents (§ Equivalents from the
-  form); 我貢獻 ê 詞 lists entry files, so an open 加詞源 pull request is not in it. Correcting
+- **Not covered**: a mixed Taiwanese spelling (ワイア索) counts as Japanese in step 2; 我貢獻 ê 詞 lists entry files, so an open 加詞源 pull request is not in it. Correcting
   or removing an origin is the maintainer's, by hand (回報問題 reports one).
 - **Deploy**: the Worker first (`npm --prefix worker run deploy`), then push the site: a site live before
   the Worker gets a 404 from `/etymology`, and the old Worker drops a new word's origin silently. Between

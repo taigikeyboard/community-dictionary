@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { entryKey, NOREPLY_RE, serializeEntry } from '../lib/entry.js';
 import { spellingProblems } from '../scripts/check-spelling.js';
 import { checkTree } from '../scripts/check-tree.js';
-import { cardEquivalents, cardEtymologies, cardRelations, communityEquivalents, groupEntries, searchRow, toCsv, withAudio, withEquivalents, withEtymologies, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
+import { cardEquivalents, cardEtymologies, cardRelations, communityEquivalents, groupEntries, onTheirCards, searchRow, toCsv, withAudio, withEquivalents, withEtymologies, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
 import { officialHeadword, packOfficialRow, unpackOfficialRow } from '../lib/official.js';
 import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
@@ -438,6 +438,16 @@ test('validatePullRequest (submission): new file in another login directory', as
 test('NOREPLY_RE rejects a zero-padded id', () => {
   assert.equal(NOREPLY_RE.exec('999+m@users.noreply.github.com')[1], '999');
   assert.equal(NOREPLY_RE.exec('0999+m@users.noreply.github.com'), null);
+});
+
+test('onTheirCards: a line on a file’s own headword goes to the card its pair is on; files on two cards leave it', () => {
+  const [a, b, own, split] = ['a', 'b', 'c', 'd'].map((x) => x.repeat(16));
+  const rows = [{ key: 'k1', headword: a }, { key: 'k2', headword: b }];
+  const file = (key, headword) => ({ key, entry: { headword } });
+  const checked = [file('k1', a), file('k1', own), file('k1', split), file('k2', split)];
+  const line = (headword) => ({ headword, value: '八' });
+  const moved = onTheirCards([a, own, split, 'e'.repeat(16)].map(line), checked, rows);
+  assert.deepEqual(moved.map((l) => l.headword), [a, a, split, 'e'.repeat(16)]);
 });
 
 test('communityEquivalents: a row takes its card headword’s lines; a line no card holds is an orphan', () => {

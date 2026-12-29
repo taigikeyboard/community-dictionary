@@ -196,6 +196,23 @@ export async function writeCards(outDir, rows, stored, examples, relations = new
   await Promise.all(files.map((file) => writeFile(join(outDir, file), `{${(byFile.get(file) ?? []).map((row) => `${JSON.stringify(row.key)}:${payload(row.headword)}`).join(',')}}`)));
 }
 
+// Equivalents or origins (`lines`) on the card their word is on. A word whose pair someone gave before
+// keeps a headword of its own in its file (`checked`) while its card has the earliest attestation's
+// (groupEntries), so a line on a headword no card holds follows the files carrying it to their card
+// (`rows`, after official headwords apply); files on several cards leave it where it is, an orphan.
+export function onTheirCards(lines, checked, rows) {
+  const cards = new Set(rows.map((row) => row.headword));
+  const cardOf = new Map(rows.map((row) => [row.key, row.headword]));
+  const moved = new Map();
+  for (const { key, entry } of checked) {
+    if (!cards.has(entry.headword)) moved.set(entry.headword, (moved.get(entry.headword) ?? new Set()).add(cardOf.get(key)));
+  }
+  return lines.map((line) => {
+    const [card, ...others] = moved.get(line.headword) ?? [];
+    return card === undefined || others.length > 0 ? line : { ...line, headword: card };
+  });
+}
+
 // The community's equivalents (equivalents/) by row key, each row taking its card's (`rows` after
 // official headwords apply; a card's rows share them), the lines some card holds (`kept`), and the
 // orphans: lines whose headword no card holds any more (a join or a re-import moved it), which
@@ -313,12 +330,13 @@ export async function compile(root, { romanize } = {}) {
   const rows = withAudio(withOfficial(community, await withOtherHeadwords(official.readings)), manifest);
   const outDir = join(root, 'dist');
   await mkdir(outDir, { recursive: true });
-  const { byKey, kept, orphans } = communityEquivalents(rows, equivalents.lines);
+  const { byKey, kept, orphans } = communityEquivalents(rows, onTheirCards(equivalents.lines, checked, rows));
   // a warning in the pull request's checks, never an error: a contributor's join may leave one
   for (const o of orphans) console.log(`::warning::equivalents/${o.lang}: ${o.headword} "${o.value}" names no card; move it to the card its words joined`);
   const headwords = new Set(rows.map((row) => row.headword));
-  const origins = etymologies.lines.filter((line) => headwords.has(line.headword));
-  for (const o of etymologies.lines) if (!headwords.has(o.headword)) console.log(`::warning::etymologies/: ${o.headword} "${o.lang} ${o.word}" names no card; move it to the card its words joined`);
+  const originLines = onTheirCards(etymologies.lines, checked, rows);
+  const origins = originLines.filter((line) => headwords.has(line.headword));
+  for (const o of originLines) if (!headwords.has(o.headword)) console.log(`::warning::etymologies/: ${o.headword} "${o.lang} ${o.word}" names no card; move it to the card its words joined`);
   // community data only: neither 教典's origins nor those read off a kana spelling
   const givenOrigins = Map.groupBy(origins, (line) => line.headword);
   const originsByKey = new Map(rows.map((row) => [row.key, (givenOrigins.get(row.headword) ?? []).map(({ lang, word }) => [lang, word])]));
