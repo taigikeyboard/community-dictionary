@@ -1690,7 +1690,8 @@ Maintainer choices (2026-12-03):
 - **Community** `equivalents/<lang>/<hh>.jsonl` (`zh`, `en`, `ja`), one line per equivalent:
   `{"headword","value","source"}`; `source` = `itaigi.tw` or the GitHub login at write time (credit
   only, never permission). Value: one line, cleaned, ≤ `EQUIVALENT_LIMIT` (50). Sorted by headword
-  then value in code-unit order; (headword, value) once per file. `LICENSE-DATA` (iTaigi's CC0).
+  in code-unit order, a card's values in the order given (issue 87, 2026-12-29; before: by value);
+  (headword, value) once per file. `LICENSE-DATA` (iTaigi's CC0).
 - **Official** `official/equivalents.jsonl`, written by `import-official.js`, one line per upstream
   word: `{"headword","source","id","values"}`, sorted by headword, `SOURCE_ORDER`, id (code-unit order);
   (headword, source, id) unique; the headword must be some line's. A value attaches to the headword
@@ -1731,7 +1732,8 @@ lines only, credited to its author, on the headwords of entries the same commit 
 - **Form** (`site/form.js` `equivalentGroup`, `site/submit-page.js`): a 對應 ê 華語、英語、日語
   group after 解說, on the 新詞 form only (修改 changes one entry, equivalents belong to the card;
   我遮嘛按呢講 and 腔口差 have none). The fields ride the sign-in draft.
-- **Shared checks** (`lib/equivalents.js`): `splitEquivalents` (、，, ; ；, cleaned, each once),
+- **Shared checks** (`lib/equivalents.js`): `splitEquivalents` (、 , ; ；, cleaned, each once;
+  a full-width ， stays in its sentence since 2026-12-29),
   `prepareEquivalents` (`{ zh?, en?, ja? }` lists → cleaned values + issues on `zh` / `en` / `ja`:
   ≤ `MAX_FORM_EQUIVALENTS` (10) values, each ≤ `EQUIVALENT_LIMIT`), used by the site and the Worker;
   `addEquivalentLines` merges into a shard (the shard's own line wins); `canonicalEquivalents`
@@ -1741,7 +1743,7 @@ lines only, credited to its author, on the headwords of entries the same commit 
   branch, and the shard texts join the submission's one commit. The pull request body lists the
   values; its file marker stays entry files only, so `refuseInReview` never blocks on a shard.
 - **CI** (`scripts/validate.js`): per submission commit (`commitEquivalentErrors`), a shard is
-  added or modified, never cut or deleted, and each new line names the commit author; over the whole
+  added or modified, never cut, reordered or deleted, and each new line names the commit author; over the whole
   pull request (`headEquivalentErrors`, base..head), each added line sits on the headword of an entry
   file the pull request leaves written at its head, so a later split cannot strand it.
 - **Not covered**: a word whose pair someone already submitted, sent without `join`, keeps its own
@@ -1754,7 +1756,8 @@ lines only, credited to its author, on the headwords of entries the same commit 
   so the fix is a rebase of the later branch onto main.
 - **Deploy**: the Worker first (`npm --prefix worker run deploy`; it accepts bodies without
   `equivalents`), then push the site: a site live before the Worker sends `equivalents` that the old
-  Worker drops silently.
+  Worker drops silently. The order change of 2026-12-29 went the other way, main first: the old CI
+  refuses a shard whose values are not sorted.
 
 ### Search by Mandarin (E6, maintainer 2026-12-03: 「評估可以搜尋華語」, auto mode)
 

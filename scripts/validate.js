@@ -131,7 +131,8 @@ function commitOwnershipErrors(root, sha, author, changes) {
 
 
 // The lines `changes` add to equivalents/ between `from` and `to`: [{ path, text, line }]; a line
-// that is not JSON is left to checkEquivalents. `cut`: the shards that lost a line or went.
+// that is not JSON is left to checkEquivalents. `cut`: the shards that lost or reordered a line, or
+// went.
 function addedEquivalents(root, from, to, changes) {
   const added = [];
   const cut = [];
@@ -143,7 +144,8 @@ function addedEquivalents(root, from, to, changes) {
     // an added shard has no previous version (reading it would print git's error)
     const before = new Set(status === 'A' ? [] : linesAt(root, from, path));
     const after = new Set(linesAt(root, to, path));
-    if (before.difference(after).size > 0) cut.push(path);
+    const left = [...after].filter((text) => before.has(text));
+    if (left.join('\n') !== [...before].join('\n')) cut.push(path);
     for (const text of after.difference(before)) {
       try {
         added.push({ path, text, line: JSON.parse(text) });
@@ -161,7 +163,7 @@ function addedEquivalents(root, from, to, changes) {
 function commitEquivalentErrors(root, sha, author, changes) {
   const { added, cut } = addedEquivalents(root, `${sha}^`, sha, changes);
   return [
-    ...cut.map((path) => `${sha}: ${path} may only gain lines in a submission`),
+    ...cut.map((path) => `${sha}: ${path} may only gain lines in a submission, the others kept in order`),
     ...added
       .filter(({ line }) => line?.source !== author.login)
       .map(({ path, text }) => `${sha}: ${path} line ${text} must name commit author ${author.login} as its source`),

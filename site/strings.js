@@ -453,7 +453,7 @@ export const STRINGS = Object.freeze({
     'field.words': 'Words',
     'field.example': 'Example {field}',
     'form.wordsHint': 'Submit words with the same meaning (different spellings or ways of saying it) together on one page; submit words with different meanings separately.',
-    'form.equivalentsHint': 'Separate several with 、 or a comma.',
+    'form.equivalentsHint': 'Separate several with 、 or an English comma (,).',
     'form.addWord': 'Add a word',
     'form.removeWord': 'Remove this word',
     'form.addExample': 'Add an example',

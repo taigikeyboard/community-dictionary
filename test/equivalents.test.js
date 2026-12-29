@@ -22,8 +22,11 @@ test('checkEquivalentsFile: path, shard, order, value, source, shape', async () 
   assert.deepEqual(await errorsOf('equivalents/fr/aa.jsonl', []), ['equivalents/fr/aa.jsonl: not of the form equivalents/<zh|en|ja>/<hh>.jsonl']);
   const path = 'equivalents/en/aa.jsonl';
   assert.deepEqual(await errorsOf(path, [line('bbbbbbbbbbbbbbbb', 'eight')]), [`${path}:1: headword: belongs in equivalents/en/bb.jsonl`]);
-  assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'b'), line('aaaaaaaaaaaaaaaa', 'a')]), [`${path}:2: line: sorted by headword then value, each pair once`]);
-  assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'a'), line('aaaaaaaaaaaaaaaa', 'a')]), [`${path}:2: line: sorted by headword then value, each pair once`]);
+  // a card's values stay in the order given
+  assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'b'), line('aaaaaaaaaaaaaaaa', 'a')]), []);
+  assert.deepEqual(await errorsOf(path, [line('aabbbbbbbbbbbbbb', 'a'), line('aaaaaaaaaaaaaaaa', 'a')]), [`${path}:2: line: sorted by headword, each (headword, value) once`]);
+  assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'a'), line('aaaaaaaaaaaaaaaa', 'b'), line('aaaaaaaaaaaaaaaa', 'a', 'mallory')]), [`${path}:3: line: sorted by headword, each (headword, value) once`]);
+  assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'a'), line('aaaaaaaaaaaaaaaa', 'a')]), [`${path}:2: line: sorted by headword, each (headword, value) once`]);
   assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'x'.repeat(51))]), [`${path}:1: value: longer than 50 characters`]);
   assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', ' a')]), [`${path}:1: value: not normalized (NFC, LF, trimmed, not empty)`]);
   assert.deepEqual(await errorsOf(path, [line('aaaaaaaaaaaaaaaa', 'a', 'not a login')]), [`${path}:1: source: must be a GitHub login or itaigi.tw`]);
@@ -32,7 +35,9 @@ test('checkEquivalentsFile: path, shard, order, value, source, shape', async () 
 });
 
 test('splitEquivalents: the form’s separators, cleaned, blanks and repeats dropped', () => {
-  assert.deepEqual(splitEquivalents(' 嘴巴、口，嘴巴；; mouth , '), ['嘴巴', '口', 'mouth']);
+  assert.deepEqual(splitEquivalents(' 嘴巴、口；嘴巴；; mouth , '), ['嘴巴', '口', 'mouth']);
+  // a full-width comma is the sentence's own
+  assert.deepEqual(splitEquivalents('開關門的雜音，亦指人意見多。、吵'), ['開關門的雜音，亦指人意見多。', '吵']);
   assert.deepEqual(splitEquivalents(''), []);
 });
 
@@ -44,15 +49,18 @@ test('prepareEquivalents: cleaned values per language; one issue per kind and fi
   assert.deepEqual(prepareEquivalents([]).issues, [{ field: 'equivalents', code: 'not_object' }]);
 });
 
-test('addEquivalentLines: sorted into the shard, the shard’s own line wins, null when nothing is new', () => {
+test('addEquivalentLines: after the card’s own lines in the order given, the shard’s own line wins, null when nothing is new', () => {
   const a = 'aaaaaaaaaaaaaaaa';
   const shard = `${line(a, '八', 'itaigi.tw')}\n`;
   assert.equal(addEquivalentLines(shard, [{ headword: a, value: '捌', source: 'octocat' }, { headword: a, value: '八', source: 'octocat' }]), `${line(a, '八', 'itaigi.tw')}\n${line(a, '捌')}\n`);
   assert.equal(addEquivalentLines(shard, [{ headword: a, value: '八', source: 'octocat' }]), null);
+  // 開 sorts after 亦 in code units: the order given stays
+  const given = ['開', '亦'].map((value) => ({ headword: a, value, source: 'octocat' }));
+  assert.equal(addEquivalentLines(`${line('aabbbbbbbbbbbbbb', '九')}\n`, given), `${line(a, '開')}\n${line(a, '亦')}\n${line('aabbbbbbbbbbbbbb', '九')}\n`);
   assert.equal(addEquivalentLines(null, [{ headword: a, value: '八', source: 'octocat' }]), `${line(a, '八')}\n`);
 });
 
-test('equivalentFiles: sorted, sharded, each pair once with its first source', () => {
+test('equivalentFiles: sorted by headword, sharded, each pair once with its first source', () => {
   const files = equivalentFiles('zh', [
     { headword: 'bbbbbbbbbbbbbbbb', value: '九', source: 'octocat' },
     { headword: 'aaaaaaaaaaaaaaaa', value: '捌', source: 'octocat' },
@@ -60,7 +68,7 @@ test('equivalentFiles: sorted, sharded, each pair once with its first source', (
     { headword: 'aaaaaaaaaaaaaaaa', value: '八', source: 'mallory' },
   ]);
   assert.deepEqual([...files.keys()], ['equivalents/zh/aa.jsonl', 'equivalents/zh/bb.jsonl']);
-  assert.equal(files.get('equivalents/zh/aa.jsonl'), `${line('aaaaaaaaaaaaaaaa', '八', 'itaigi.tw')}\n${line('aaaaaaaaaaaaaaaa', '捌')}\n`);
+  assert.equal(files.get('equivalents/zh/aa.jsonl'), `${line('aaaaaaaaaaaaaaaa', '捌')}\n${line('aaaaaaaaaaaaaaaa', '八', 'itaigi.tw')}\n`);
 });
 
 test('checkEquivalents: every shard under equivalents/, a stray file, no directory at all', async (t) => {

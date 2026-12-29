@@ -336,6 +336,14 @@ test('validatePullRequest (submission): equivalents only gain the author’s lin
     `${shard} line ${line(KEY, '八', 'octocat')} is not on the headword of an entry this pull request writes`,
   ]);
 
+  // another line of the card moved behind the new one
+  git(['reset', '-q', '--hard', added]);
+  write(shard, `${line(KEY, '八', 'octocat')}\n${line(KEY, '捌', 'octocat')}\n`);
+  const two = commit(OCTOCAT, 'two');
+  write(shard, `${line(KEY, '捌', 'octocat')}\n${line(KEY, '八', 'octocat')}\n`);
+  const reordered = commit(OCTOCAT, 'reorder');
+  assert.deepEqual(validatePullRequest(root, two, reordered, 'submission').errors, [`${reordered}: ${shard} may only gain lines in a submission, the others kept in order`]);
+
   // a cut line, a deleted shard
   git(['reset', '-q', '--hard', added]);
   write(shard, '');
@@ -343,8 +351,8 @@ test('validatePullRequest (submission): equivalents only gain the author’s lin
   rmSync(join(root, shard));
   const deleted = commit(OCTOCAT, 'delete');
   assert.deepEqual(validatePullRequest(root, added, deleted, 'submission').errors, [
-    `${cut}: ${shard} may only gain lines in a submission`,
-    `${deleted}: ${shard} may only gain lines in a submission`,
+    `${cut}: ${shard} may only gain lines in a submission, the others kept in order`,
+    `${deleted}: ${shard} may only gain lines in a submission, the others kept in order`,
   ]);
 });
 
