@@ -280,7 +280,7 @@ describe('new submission', () => {
     assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(`entries/octocat/${KEY}.json`)).headword, JOINED);
     // the reviewer sees the joined reading's words, not its ID
     assert.equal(gh.commits[0].message, 'add 八 pueh\n\njoins the headword of 八 peh');
-    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 4);
+    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 5);
   });
 
   it('gives each word its own accents and place, as a pair, when the word carries them', async () => {
@@ -337,7 +337,35 @@ describe('new submission', () => {
     assert.equal(gh.commits.length, 1);
     assert.match(gh.pulls[0].body, /\nzh: 八、捌\nen: eight\n/);
     // one more read than a join without equivalents: the shards
-    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 5);
+    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 6);
+  });
+
+  it('puts a word an official dictionary has, and its equivalents, on the official headword', async () => {
+    const official = { key: KEY, hanji: '八', tl: 'pueh', headword: 'bbbbbbbbbbbbbbbb', sources: [{ source: 'kautian', id: '49' }], accents: [] };
+    gh.branches.get('main').set(shardPath(KEY), `${serializeReading(official)}\n`);
+    const other = await seedReading();
+    const headwords = async () => {
+      const branch = gh.branches.get(gh.pulls.at(-1).head.ref);
+      return Promise.all(['pueh', 'puih'].map(async (tl) => JSON.parse(branch.get(`entries/octocat/${await entryKey('八', tl)}.json`)).headword));
+    };
+    const words = [{ hanji: '八', tl: 'pueh' }, { hanji: '八', tl: 'puih' }];
+    assert.equal((await post('/submit', { ...form, words, equivalents: { zh: ['八'] } })).status, 200);
+    const [first, second] = await headwords();
+    assert.equal(first, official.headword);
+    assert.match(second, /^[0-9a-f]{16}$/);
+    assert.notEqual(second, first);
+    const branch = gh.branches.get(gh.pulls.at(-1).head.ref);
+    assert.equal(branch.get('equivalents/zh/bb.jsonl'), `${serializeEquivalent({ headword: official.headword, value: '八', source: 'octocat' })}\n`);
+    closePulls();
+
+    // the official headword outranks a joined one; the other word still joins
+    assert.equal((await post('/submit', { ...form, words, join: other })).status, 200);
+    assert.deepEqual(await headwords(), [official.headword, JOINED]);
+    closePulls();
+
+    // words that part this way are not noted as sharing one new headword
+    assert.equal((await post('/submit', { ...form, words, sameHeadword: true })).status, 200);
+    assert.doesNotMatch(gh.commits.at(-1).message, /one new headword/);
   });
 
   it('refuses an equivalent past the limits before calling GitHub', async () => {
@@ -356,7 +384,7 @@ describe('new submission', () => {
     assert.equal(res.status, 200);
     assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(`entries/octocat/${KEY}.json`)).headword, 'bbbbbbbbbbbbbbbb');
     assert.equal(gh.commits[0].message, 'add 八 pueh\n\njoins the headword of 八 peh');
-    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 4);
+    assert.equal(gh.calls.filter((call) => call.includes('graphql')).length, 5);
     closePulls();
     const missing = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], join: 'official/0000000000000000', ...form });
     assert.deepEqual([missing.status, missing.data.error], [404, 'not_found']);
@@ -694,8 +722,8 @@ describe('GitHub call budget (Workers Free plan)', () => {
       mine: await callsFor(() => get('/mine')),
     };
     assert.deepEqual(busy, quiet);
-    // 2 GraphQL reads + tree, commit, ref, pull request, auto-merge; edit the same; /mine 2 reads
-    assert.deepEqual([quiet.add.length, quiet.edit.length, quiet.mine.length], [7, 7, 2]);
+    // add: 3 GraphQL reads + tree, commit, ref, pull request, auto-merge; edit: 2 reads + the same; /mine 2 reads
+    assert.deepEqual([quiet.add.length, quiet.edit.length, quiet.mine.length], [8, 7, 2]);
     // joining a headword reads the joined reading: one call more
     closePulls();
     const joined = await callsFor(() => post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'z', join: path }, { user: { id: 3, login: 'third' } }));

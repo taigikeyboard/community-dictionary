@@ -320,13 +320,13 @@ two operations through `gh api graphql`; a missing `object(expression:)` is plai
 
 | Request | GitHub calls (installation token: +2 once per isolate-hour) |
 |---|---|
-| New submission (≤ 20 words) | `Submissions` + `Blobs` (oid of the ≤ 20 target paths on main) → `POST /git/trees`, `POST /git/commits`, `POST /git/refs` (+ `PATCH` to reset a closed pull request's leftover branch), `POST /pulls`, `EnableAutoMerge` when on = 6–8 (+1 `Blobs` when the form joins a headword, +1 `Blobs` reading the equivalents shards when the form has equivalents, § Equivalents from the form) |
+| New submission (≤ 20 words) | `Submissions` + `Blobs` (oid of the ≤ 20 target paths on main) + `Blobs` (the words' official shards, for the official headword; 2026-12-29) → `POST /git/trees`, `POST /git/commits`, `POST /git/refs` (+ `PATCH` to reset a closed pull request's leftover branch), `POST /pulls`, `EnableAutoMerge` when on = 7–9 (+1 `Blobs` when the form joins a headword, +1 `Blobs` reading the equivalents shards when the form has equivalents, § Equivalents from the form) |
 | Edit | `Submissions` + `Blobs` (the target, from the editor's own submission head or main) (+ `Blobs` for a changed pair's new path) → tree, commit, then a new branch + `POST /pulls` (+ `EnableAutoMerge` when on), or (`PATCH /pulls/{n}` when the file list grows) + fast-forward `PATCH` of the editor's branch = 5–9 (+1 `Blobs` when the edit joins a headword) |
 | `GET /mine` | `Submissions` (+ one `Blobs` read of every own file, `<head oid>:<path>`) = 1–2 |
 
 Open pull requests are read newest first, 100 to a GraphQL page (each page past the first is one
 more `Submissions` call); past 3 pages (fork spam) requests fail closed (`try_later`, logged). `CAP_TOTAL` stays 100. `test/worker.test.js` counts the calls of a
-20-word submission, an edit and `/mine` with 50 open submissions and with none: the same 7 / 7 / 2 with auto-merge on.
+20-word submission, an edit and `/mine` with 50 open submissions and with none: the same 8 / 7 / 2 with auto-merge on.
 
 | Piece | Code |
 |---|---|
@@ -1748,8 +1748,12 @@ lines only, credited to its author, on the headwords of entries the same commit 
   file the pull request leaves written at its head, so a later split cannot strand it.
 - **Not covered**: a word whose pair someone already submitted, sent without `join`, keeps its own
   new headword while its card takes the earliest attestation's (`scripts/compile.js` `groupEntries`),
-  so its lines are orphans (logged by compile, not shown); a pair only an official dictionary lists
-  takes the official headword the same way. Open, for the maintainer.
+  so its lines are orphans (logged by compile, not shown). Open, for the maintainer.
+- **Official pairs** (maintainer 2026-12-29): a new word whose pair an official dictionary has takes
+  the official headword in its file and its equivalents (`officialHeadwords` in
+  `worker/src/submit.js`; it outranks a joined headword, as compile does). 燒 sio and 邀 io,
+  submitted before this, were moved by hand. An edit that changes a word into an official pair still
+  keeps its headword.
 - **Merge conflicts**: two open submissions writing the same shard conflict on merge (about 1 in 256
   per pair per language; `equivalents/en` holds 2 shards and `equivalents/ja` none, so two first
   values in one new shard always add/add-conflict). CI refuses merge commits on a submission branch,

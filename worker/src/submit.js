@@ -326,6 +326,16 @@ async function joinedReading(repo, base, join) {
   return reading;
 }
 
+// The official headwords of the `keys` an official dictionary has, key → headword, from their shards
+// on the base branch; one Blobs call.
+async function officialHeadwords(repo, base, keys) {
+  const paths = [...new Set(keys.map(shardPath))];
+  const texts = await repo.blobs(paths.map((path) => `${base.oid}:${path}`), 'text');
+  const textOf = new Map(paths.map((path, i) => [path, texts[i]]));
+  const found = keys.map((key) => [key, findReading(textOf.get(shardPath(key)) ?? '', key)?.headword]);
+  return new Map(found.filter(([, headword]) => headword !== undefined));
+}
+
 // The commit message line that tells the reviewer (D8) about a headword change, in words rather
 // than an ID; per commit, so a later edit on the same pull request cannot leave it stale. `fresh`:
 // 'split' (an edit leaving its headword) or 'shared' (new words founding one headword together).
@@ -379,15 +389,20 @@ export async function submitNew(env, user, body, now = Date.now()) {
   checkCaps(env, user, submissions);
   // every word of a submission that joins a headword becomes one more reading of it
   const joined = await joinedReading(repo, base, body.join);
-  if (joined) entries = entries.map((entry) => ({ ...entry, headword: joined.headword }));
   const paths = keys.map((key) => entryPath(user.login, key));
   // one's own earlier word is "already submitted" before anyone's open submission is "in review"
   await refuseHeldKeys(repo, base, user.login, submissions.filter(isOwn(user)), keys);
   refuseInReview(submissions, paths);
+  // a word an official dictionary has sits on the official card whatever its file says
+  // (scripts/compile.js withOfficial), so its file and its equivalents take that headword
+  const official = await officialHeadwords(repo, base, keys);
+  entries = entries.map((entry, i) => ({ ...entry, headword: official.get(keys[i]) ?? joined?.headword ?? entry.headword }));
+  const joins = joined && entries.some((entry) => entry.headword === joined.headword);
+  const isShared = shared !== null && entries.every((entry) => entry.headword === shared);
 
   const title = entries.length === 1 ? `add ${safeLabel(entries[0])}` : `add ${entries.length} words`;
-  const message = (entries.length === 1 ? title : `${title}\n\n${entries.map(safeLabel).join('\n')}`) + headwordNote(joined, shared ? 'shared' : null);
-  // the equivalents belong to each word's card: its own new one, or the joined one
+  const message = (entries.length === 1 ? title : `${title}\n\n${entries.map(safeLabel).join('\n')}`) + headwordNote(joins ? joined : null, isShared ? 'shared' : null);
+  // the equivalents belong to each word's card: the official one, the joined one or its own new one
   const shards = await equivalentShards(repo, base, [...new Set(entries.map((entry) => entry.headword))], equivalents, user.login);
   const sha = await repo.createCommit(base, new Map([...entries.map((entry, i) => [paths[i], serializeEntry(entry)]), ...shards]), message, user);
   const branch = await repo.createBranch(ownBranch(user, keys[0]), sha, submissions);
