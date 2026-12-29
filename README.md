@@ -64,3 +64,9 @@ main reading). Alongside: `examples.jsonl` (教典 例句), `equivalents.jsonl` 
 - Community data (`entries/`, `equivalents/`, `etymologies/` and `dictionary.csv`, which the site builds from them): CC0 1.0, see [`LICENSE-DATA`](LICENSE-DATA), except the entries imported from 建中's 輸入法詞庫增補 lists (entries whose `source` is `luke871016`): CC BY 4.0, © 建中, see [`sources/luke871016/LICENSE.md`](sources/luke871016/LICENSE.md).
 - Official readings (`official/`): each source's own licence, see [`official/README.md`](official/README.md).
 - Reference dictionaries (`sources/chhoetaigi/` and `reference.json`, which the site builds from it): CC BY-SA 4.0, see [`sources/README.md`](sources/README.md).
+
+## Contributors
+
+<a href="https://github.com/taigikeyboard/community-dictionary/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=taigikeyboard/community-dictionary" alt="Contributors" />
+</a>
