@@ -61,7 +61,7 @@ export const STRINGS = Object.freeze({
     'field.originWord': '原語 ê 寫法',
     'field.synonyms': '近義',
     'field.antonyms': '反義',
-    'form.etymologyHint': '若是外來語，請寫伊按佗一个語言來。毋是，就留空。',
+    'form.etymologyHint': '若是外來語，請寫伊是佗一个語言來--ê。',
     'form.pickLang': '請揀語言',
     'etymology.hint': '這个詞按佗一个語言來，原語按怎寫？',
     'etymology.known': '已經有 ê 詞源：{list}',
