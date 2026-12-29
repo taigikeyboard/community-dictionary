@@ -109,42 +109,44 @@ function recentPages(list) {
 // how many words and questions 上新 ê 留話 holds space for (worker/src/discussion.js RECENT_COMMENTS_SHOWN)
 const HOME_COMMENTS = 4;
 
-// One word or question with a new comment, a line as on GitHub's list of discussions: its name, then
-// who commented last and when, never the comment's text (maintainer 2026-12-23: a reader who is
-// interested opens it). The whole row is the link to its page, the card of the 問問題 page's list.
-function commentRow({ author, createdAt, url, title, question }) {
+// One word or question with a new comment, a row as a forum lists its threads (maintainer
+// 2026-12-29), all on one line: the last commenter's picture, the thread's name, the comment's
+// words, who wrote it and when. The whole row is the link to its page.
+function commentRow({ author, authorId, createdAt, url, title, question, preview }) {
   const { hanji, tl } = question === null ? parseWordLabel(title) : { hanji: title, tl: '' };
   // a long word's label is cut short in its discussion's title (worker/src/submit.js safeLabel), and
   // one whose Tâi-lô holds Hanji reads back without a Tâi-lô: neither names a page here, so the
   // comment itself is linked
   const onGitHub = { href: url, rel: 'noopener', target: '_blank' };
   const page = question !== null ? { href: questionRoute(question) } : title.endsWith('…') || !tl ? onGitHub : { href: wordRoute(hanji, tl) };
-  const meta = [author, shortDate(taiwanDate(Date.parse(createdAt)))].filter(Boolean).join(' · ');
   return h(
     'li',
     {},
     h(
       'a',
-      { class: 'question-link', ...page },
-      h('span', { class: 'question-title' }, hanji || tl, hanji && tl ? h('span', { class: 'result-tl tl' }, ` ${tl}`) : null),
-      h('span', { class: 'question-meta' }, meta),
+      { class: 'thread', ...page },
+      face(authorId ?? null, 24),
+      h('span', { class: 'thread-title' }, hanji || tl, hanji && tl ? h('span', { class: 'result-tl tl' }, ` ${tl}`) : null),
+      h('span', { class: 'thread-preview' }, preview),
+      h('span', { class: 'thread-by' }, author),
+      h('span', { class: 'thread-date' }, shortDate(taiwanDate(Date.parse(createdAt)))),
     ),
   );
 }
 
-// a row's space with no word in it, or a line of `text`: the same two lines, so the same height
+// a row's space with no thread in it, or a line of `text`, as tall as a thread's row
 const commentSpace = (text = '') =>
   h(
     'li',
     text ? {} : { 'aria-hidden': 'true' },
-    h('span', { class: 'question-link is-empty' }, h('span', { class: 'question-title' }, text || '\u00a0'), h('span', { class: 'question-meta' }, '\u00a0')),
+    h('span', { class: 'thread is-empty' }, text),
   );
 const commentSpaces = (count) => Array.from({ length: count }, () => commentSpace());
 
 // 上新 ê 留話: its rows fill in once the Worker has answered; their space is held from the start, a
 // line of text in it when there is no comment or the read failed.
 function recentComments(loadComments) {
-  const list = h('ol', { class: 'questions' }, commentSpaces(HOME_COMMENTS));
+  const list = h('ol', { class: 'threads' }, commentSpaces(HOME_COMMENTS));
   const say = (text) => list.replaceChildren(commentSpace(text), ...commentSpaces(HOME_COMMENTS - 1));
   loadComments().then(
     (comments) => {

@@ -23,6 +23,8 @@ const RECENT_COMMENTS_SHOWN = 4;
 const RECENT_DISCUSSIONS_READ = 30;
 // comments read of each, so a few hidden ones do not take the shown ones' places
 const RECENT_COMMENTS_READ = 10;
+// characters of a comment sent for the homepage's one-line preview (the page cuts it to the line's width)
+const PREVIEW_LIMIT = 200;
 // search results looked at: hand-made discussions with a copied title could push the App's out of
 // a shorter page
 const SEARCH_RESULTS = 20;
@@ -71,7 +73,7 @@ export const QUESTIONS_QUERY = `query Questions($owner: String!, $name: String!,
 export const RECENT_COMMENTS_QUERY = `query RecentComments($owner: String!, $name: String!) {
   repository(owner: $owner, name: $name) {
     discussions(first: ${RECENT_DISCUSSIONS_READ}, orderBy: { field: UPDATED_AT, direction: DESC }) {
-      nodes { ${discussionFields} comments(last: ${RECENT_COMMENTS_READ}) { nodes { ${commentFields} isMinimized } } }
+      nodes { ${discussionFields} comments(last: ${RECENT_COMMENTS_READ}) { nodes { ${commentFields} isMinimized author { ... on User { databaseId } } } } }
     }
   }
 }`;
@@ -298,9 +300,17 @@ export async function readQuestions(env) {
   };
 }
 
+// A comment's text on one line, cut at PREVIEW_LIMIT characters.
+function previewOf(body) {
+  const text = Array.from(body.trim().replace(/\s+/g, ' '));
+  return text.length > PREVIEW_LIMIT ? `${text.slice(0, PREVIEW_LIMIT - 1).join('')}…` : text.join('');
+}
+
 // GET /comments: the RECENT_COMMENTS_SHOWN headwords and questions commented on last, each once with
-// its newest comment, newest first: { comments: [{ author, createdAt, url, title, question }] },
-// `title` the headword's label or the question's title, `question` its number (null on a headword).
+// its newest comment, newest first: { comments: [{ author, authorId, createdAt, url, title, question, preview }] },
+// `authorId` the author's GitHub user number (their picture; null for a deleted account or a bot),
+// `title` the headword's label or the question's title, `question` its number (null on a headword),
+// `preview` the comment's own words (previewOf).
 // Comments hidden on GitHub or with no text are passed over. Anyone may read; the caller caches it.
 export async function readRecentComments(env) {
   const repo = new Repo(env, await installationToken(env));
@@ -310,10 +320,10 @@ export async function readRecentComments(env) {
     const title = question ? d.title : titleLabel(d.title);
     if (!question && !(byApp(env, d) && d.category?.name === env.DISCUSSION_CATEGORY && title)) return [];
     // the comments come oldest first
-    const newest = d.comments.nodes.filter((c) => !c.isMinimized).map(commentView).findLast((c) => c.body.trim() !== '');
+    const newest = d.comments.nodes.filter((c) => !c.isMinimized).map((c) => ({ ...commentView(c), authorId: c.author?.databaseId ?? null })).findLast((c) => c.body.trim() !== '');
     if (!newest) return [];
-    const { author, createdAt, url } = newest;
-    return [{ author, createdAt, url, title, question: question ? d.number : null }];
+    const { author, authorId, createdAt, url, body } = newest;
+    return [{ author, authorId, createdAt, url, title, question: question ? d.number : null, preview: previewOf(body) }];
   });
   return { comments: comments.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, RECENT_COMMENTS_SHOWN) };
 }

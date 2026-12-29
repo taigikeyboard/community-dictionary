@@ -349,17 +349,23 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 .recent-pager .text-button[aria-disabled="true"] { color: var(--secondary); opacity: 0.5; text-decoration: none; cursor: default; }
 .recent-page { flex: 1; text-align: center; color: var(--secondary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .recent-invite { margin: 1rem 0 0; font-weight: 600; }
-/* 上新 ê 留話: the words and questions commented on last, rows of the 問問題 list (.question-link),
-   each name on one line so every row, empty ones too, is as tall */
+/* 上新 ê 留話: the words and questions commented on last, ruled rows as a forum lists its threads
+   (maintainer 2026-12-29): picture, name, comment, commenter and date on one line, in columns. The
+   height is fixed, so an empty row is as tall as a full one */
 .home-comments { margin-top: 3.5rem; }
-/* a grid item is as wide as its longest line unless told it may shrink */
-.home-comments li { min-width: 0; }
-.home-comments .question-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.home-comments .result-tl { font-weight: 400; }
-.home-comments .is-empty { border-color: transparent; background: none; pointer-events: none; }
-.home-comments .is-empty::after { content: none; }
-/* a long message runs on into the empty second line, the row no taller */
-.home-comments .is-empty .question-title { height: 1.3em; overflow: visible; color: var(--secondary); font-weight: 400; white-space: normal; }
+.home-comments .home-label { margin-bottom: 0; }
+.threads { margin: 0; padding: 0; list-style: none; }
+.thread { display: grid; grid-template-columns: 24px minmax(0, 3fr) minmax(0, 7fr) minmax(0, 8rem) 4.5rem; column-gap: 0.875rem; align-items: center; height: 3.25rem; border-bottom: 1px solid var(--border); color: var(--text); }
+.thread:hover { text-decoration: none; }
+.thread:hover .thread-title { color: var(--accent); }
+.thread > img, .thread > .face-default { width: 24px; height: 24px; border-radius: 50%; background: var(--chart-context); }
+.thread > .face-default { fill: var(--secondary); }
+.thread > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thread-title { color: var(--heading); font-weight: 700; }
+.thread-title .result-tl { font-weight: 400; }
+.thread-by, .thread-date { color: var(--secondary); font-size: 0.8125rem; }
+.thread-date { text-align: right; font-variant-numeric: tabular-nums; }
+.thread.is-empty { display: flex; border-color: transparent; color: var(--secondary); line-height: 1.4; }
 /* 標籤: the site's groups only, each a .tag capsule like the cards', wrapping in reading order
    (maintainer 2026-12-02) */
 .home-index { margin-top: 3.5rem; }
@@ -381,6 +387,9 @@ main[data-page="home"] > .search input { height: 3.25rem; font-size: 1.125rem; }
 }
 @media (max-width: 40rem) {
   .home-words { --row-height: 9rem; }
+  /* a phone's line has no room for the date */
+  .thread { grid-template-columns: 24px minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4.5rem); column-gap: 0.625rem; }
+  .thread-date { display: none; }
   .today { --hanji-largest: 4rem; }
 }
 /* the narrowest phones wrap accents and the English tags onto more lines */

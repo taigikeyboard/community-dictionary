@@ -993,7 +993,7 @@ describe('discussion', () => {
     const cookies = await signIn();
     await send('/comment', { headword: HEADWORD, path, body: 'one' }, cookies);
     const asked = await send('/question', { title: '鵝卵石', body: '按怎講？' }, cookies);
-    const two = await send('/comment', { headword: HEADWORD, path, body: 'two' }, cookies);
+    const two = await send('/comment', { headword: HEADWORD, path, body: ` two\n\n${'字'.repeat(210)}` }, cookies);
     const by = { author: { __typename: 'Bot', login: 'taigikeyboard' } };
     const comment = (body, more) => ({ body, createdAt: '2027-01-01T00:00:00Z', url: 'u', author: { login: 'mallory' }, ...more });
     gh.discussions[0].comments.nodes.push(comment('spam', { isMinimized: true }), comment('> quoted', { createdViaEmail: true }));
@@ -1006,8 +1006,8 @@ describe('discussion', () => {
     assert.equal(status, 200);
     assert.equal(graphqlCalls(), 1);
     assert.deepEqual(data.comments, [
-      { author: 'octocat', createdAt: two.data.comment.createdAt, url: two.data.comment.url, title: '八 pueh', question: null },
-      { author: 'octocat', createdAt: asked.data.comment.createdAt, url: asked.data.comment.url, title: '鵝卵石', question: asked.data.question.number },
+      { author: 'octocat', authorId: 583231, createdAt: two.data.comment.createdAt, url: two.data.comment.url, title: '八 pueh', question: null, preview: `two ${'字'.repeat(195)}…` },
+      { author: 'octocat', authorId: 583231, createdAt: asked.data.comment.createdAt, url: asked.data.comment.url, title: '鵝卵石', question: asked.data.question.number, preview: '按怎講？' },
     ]);
   });
 
