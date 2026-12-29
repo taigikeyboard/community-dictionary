@@ -301,8 +301,8 @@ test('a reference card names its dictionary by its short name (no licence), and 
   const card = referenceCard({ hanji: '阿母', tl: 'a-bó', source: 'taihoa', poj: '', tps: 'ㄚ ㆠㄜˋ' });
   const links = [...card.walk()].filter((el) => el.attributes.href);
   assert.deepEqual(links.map((el) => [el.attributes.href, el.textContent, el.attributes.title]), [['http://ip194097.ntcu.edu.tw/ungian/soannteng/chil/Taihoa.asp', '台華', '台華線頂對照典']]);
-  // copy and share only
-  assert.deepEqual([...card.walk()].filter((el) => el.tag === 'button').map((el) => el.attributes['aria-label']), ['複製詞目', '分享連結']);
+  // copy (the word, the card's picture) and share only
+  assert.deepEqual([...card.walk()].filter((el) => el.tag === 'button').map((el) => el.attributes['aria-label']), ['複製詞目', '複製圖片', '分享連結']);
 });
 
 test('a quoted 教典 例句 sits under the reading it was found for and names its 詞目, linked', () => {
@@ -317,4 +317,13 @@ test('a quoted 教典 例句 sits under the reading it was found for and names i
   const [source] = inSection(sections[1], 'example-source');
   assert.equal(source.textContent, '教典〈鯪鯉〉');
   assert.equal(source.attributes.href, 'https://sutian.moe.edu.tw/zh-hant/su/10/');
+});
+
+test('複製圖片 copies the whole card, so only its first reading carries the button', () => {
+  const headword = 'f'.repeat(16);
+  const first = { key: KEY, hanji: '狗蟻', tl: 'káu-hiā', headword, attestations: [attestation({})] };
+  const second = { key: 'b'.repeat(16), hanji: '狗蟻', tl: 'káu-hiǎ', headword, attestations: [attestation({})] };
+  const { all } = renderCard([first, second]);
+  const labels = all('card-actions').map((actions) => [...actions.walk()].map((el) => el.attributes['aria-label']));
+  assert.deepEqual(labels.map((of) => of.includes('複製圖片')), [true, false]);
 });

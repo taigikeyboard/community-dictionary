@@ -681,11 +681,13 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .word-card:hover { box-shadow: var(--surface-shadow-hover); }
 .card-hanji { color: var(--heading); font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; overflow-wrap: anywhere; }
 .card-hanji:hover { color: var(--accent); text-decoration: none; }
-/* the card's first line and its 複製詞目 / 分享連結 buttons, pulled up into the card's corner; the
-   line keeps its own width (only the word is a link) and wraps before the buttons */
+/* the card's first line and its buttons, pulled up into the card's corner (32px wide, so five leave
+   a narrow card room for the word); the line keeps its own width (only the word is a link) and
+   wraps before the buttons */
 .card-head { display: flex; align-items: flex-start; gap: 0.5rem; }
 .card-head > :first-child { min-width: 0; margin-right: auto; }
 .card-actions { display: flex; flex: none; gap: 0.125rem; margin: -0.25rem -0.75rem 0 0; }
+.card-actions .icon-button { width: 32px; }
 .card-readings { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem 0.75rem; margin: 0; }
 /* a card's Tâi-lô is what sets its readings apart (pēnn-ìnn / pēnn-īnn): the heading colour, a step
    under the Hanji (maintainer 2026-12-02), so the tone marks read at a glance; POJ / 方音符號 stay
@@ -734,6 +736,12 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-add { display: inline-flex; align-items: center; gap: 0.25rem; align-self: flex-start; margin: 0.25rem 0 0 -0.5rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-inner); color: var(--secondary); font-size: 0.875rem; transition: var(--button-transition); }
 .card-add:hover { background: var(--ghost-hover); color: var(--text); text-decoration: none; }
 .card-provenance { white-space: nowrap; }
+/* the copy of a card 複製圖片 measures and paints (site/card-image.js): one width everywhere, without
+   what only works on the page; its tags' # is an element there */
+.card-image { position: fixed; top: 0; left: 0; width: 30rem; border-radius: 0; transition: none; }
+.card-image :is(.card-actions, .audio-button, .audio-pair, .record-button, .card-attest, .card-add, .unseen), .card-image .tag::before { display: none; }
+.card-image .card-hanji { margin: 0; }
+.card-image .tag-mark { opacity: 0.6; }
 /* the word page's discussion, under its card, in the card's column */
 .discussion { width: min(100%, 36rem); margin: 2.5rem auto 0; }
 .discussion h2 { margin: 0 0 1rem; color: var(--heading); font-size: 1.25rem; }

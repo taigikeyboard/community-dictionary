@@ -22,6 +22,12 @@ const PATHS = {
   flag: ['M6 20.5V4', 'M6 4.5h11l-2.5 4 2.5 4H6'],
   // a microphone on its stand
   mic: ['M12 3.5a2.75 2.75 0 0 0-2.75 2.75v5.5a2.75 2.75 0 0 0 5.5 0v-5.5A2.75 2.75 0 0 0 12 3.5z', 'M6.5 11.25a5.5 5.5 0 0 0 11 0', 'M12 16.75v3.75', 'M9 20.5h6'],
+  // a picture: a frame with a sun and a hill
+  image: [
+    'M6.25 4.5h11.5a1.75 1.75 0 0 1 1.75 1.75v11.5a1.75 1.75 0 0 1-1.75 1.75H6.25a1.75 1.75 0 0 1-1.75-1.75V6.25A1.75 1.75 0 0 1 6.25 4.5z',
+    'M9 7.75a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z',
+    'M4.75 17.25l4-3.75 2.5 2.25 4-4.25 4.25 4.25',
+  ],
   minus: ['M5 12h14'],
   // a chevron pointing right: opens what sits under its neighbour
   more: ['M9.5 6l6 6-6 6'],

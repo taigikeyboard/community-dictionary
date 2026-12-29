@@ -2,6 +2,7 @@ import { AUDIO_SOURCES } from '../lib/audio.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { kautianIds, OFFICIAL_SOURCES } from '../lib/official.js';
 import { REFERENCE_SOURCES } from '../lib/reference.js';
+import { cardImage } from './card-image.js';
 import { REPO_URL } from './config.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
@@ -54,14 +55,14 @@ const setLabel = (button, label) => {
   button.setAttribute('aria-label', label);
 };
 
-// One icon button of a card's head. `run()` does its action and resolves to a done label, or to
+// One icon button of a card's head. `run(button)` does its action and resolves to a done label, or to
 // nothing; with a label, the button shows a check mark and that label for COPIED_MS (a second
 // click restarts it), then its own icon and label again. Same size either way, so nothing moves.
 function cardAction(name, label, run) {
   const button = h('button', { class: 'icon-button', type: 'button', title: label, 'aria-label': label }, icon(name));
   let revert = null;
   button.addEventListener('click', async () => {
-    const done = await run();
+    const done = await run(button);
     if (!done) return;
     button.replaceChildren(icon('check'));
     setLabel(button, done);
@@ -82,6 +83,17 @@ const copyText = (text, doneLabel) =>
     () => doneLabel,
     (error) => console.warn('clipboard.write.failed', error.name),
   );
+
+// Copies the picture of the card `button` sits on (card-image.js), as copyText does its text. The
+// clipboard takes the blob's promise: Safari refuses a write that starts after the tap has passed.
+async function copyImage(button, title) {
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': cardImage(button.closest('.word-card'), title) })]);
+    return t('card.imageCopied');
+  } catch (error) {
+    console.warn('clipboard.image.failed', error.name);
+  }
+}
 
 // A page's full address: against the site root, also from a word page (its <base>).
 const pageUrl = (route) => new URL(route, document.baseURI).href;
@@ -113,11 +125,13 @@ function recordLink(row, route) {
 // No licence on the card: the homepage footer names every source's (maintainer 2026-12-02).
 const sourceLink = (href, short, name = short, className = 'card-source') => h('a', { class: className, href, target: '_blank', rel: 'noopener', title: name }, short);
 
-// A card's 複製詞目 / 分享連結 buttons (after kautian-mirror): copy "Hanji Tâi-lô"; share the
+// A card's 複製詞目 / 複製圖片 / 分享連結 buttons (after kautian-mirror): copy "Hanji Tâi-lô"; copy the
+// whole card as a picture headed `imageTitle` (none, no button: a card's later readings); share the
 // word page's link (`route`) through the system share sheet, or copy the link where there is none.
-function copyShareButtons(row, route) {
+function copyShareButtons(row, route, imageTitle) {
   return [
     cardAction('copy', t('card.copy'), () => copyText(wordLabel(row), t('card.copied'))),
+    imageTitle ? cardAction('image', t('card.copyImage'), (button) => copyImage(button, imageTitle)) : null,
     cardAction('share', t('card.share'), () => {
       const url = pageUrl(route);
       if (!navigator.share) return copyText(url, t('card.linkCopied'));
@@ -130,14 +144,14 @@ function copyShareButtons(row, route) {
 
 // A community or official card's buttons: copy and share (copyShareButtons). `target`, the attestation a word's 修改 edits (anyone may edit any entry, D11), adds
 // 修改 before them; 回報 opens the repository's issue form with the word filled in.
-function cardActions(row, route, target) {
+function cardActions(row, route, target, imageTitle) {
   const label = t('card.edit');
   const report = issueUrl('report.yml', 'report', row, route, { source: `entry ${row.key}` });
   return h(
     'div',
     { class: 'card-actions' },
     target ? h('a', { class: 'icon-button', href: editRoute(target.contributor, row.key), title: label, 'aria-label': label }, icon('edit')) : null,
-    ...copyShareButtons(row, route),
+    ...copyShareButtons(row, route, imageTitle),
     h('a', { class: 'icon-button', href: report, target: '_blank', rel: 'noopener', title: t('card.report'), 'aria-label': t('card.report') }, icon('flag')),
   );
 }
@@ -226,7 +240,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
   return h(
     'section',
     { class: 'card-reading' },
-    h('div', { class: 'card-head' }, first, cardActions(row, route, target)),
+    h('div', { class: 'card-head' }, first, cardActions(row, route, target, later ? null : wordTitle(row))),
     second,
     details.length > 0 ? h('dl', { class: 'card-details' }, details.flatMap(([label, value]) => [h('dt', {}, label), h('dd', {}, value)])) : null,
     tagList || credits ? h('footer', { class: 'card-foot' }, tagList, credits) : null,
@@ -288,7 +302,7 @@ export function referenceCard(row) {
     h(
       'section',
       { class: 'card-reading' },
-      h('div', { class: 'card-head' }, h('p', { class: 'card-readings' }, tlSpan(row), readings(row)), h('div', { class: 'card-actions' }, copyShareButtons(row, refRoute(row.hanji, row.tl)))),
+      h('div', { class: 'card-head' }, h('p', { class: 'card-readings' }, tlSpan(row), readings(row)), h('div', { class: 'card-actions' }, copyShareButtons(row, refRoute(row.hanji, row.tl), wordTitle(row)))),
       h('footer', { class: 'card-foot' }, h('p', { class: 'card-credit' }, sourceLink(url, short, name))),
     ),
   );
