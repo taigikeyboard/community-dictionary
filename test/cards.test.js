@@ -228,13 +228,13 @@ test('a loanword’s card shows its 詞源 and 加詞源; 近義 and 反義 link
     cardList(list, [[row]], { headword: false, ...options });
     return [...list.walk()];
   };
-  const all = draw(loan, { relations: new Map([[headword, { synonyms: [['郵票', 'iû-phiò'], ['', 'khit-teh']], antonyms: [] }]]) });
+  const all = draw(loan, { relations: new Map([[headword, { synonyms: [['郵票', 'iû-phiò', 'c'.repeat(16)], ['', 'khit-teh', 'd'.repeat(16)]], antonyms: [] }]]) });
   const terms = all.filter((el) => el.tag === 'dt').map((el) => el.textContent);
   assert.ok(terms.includes('詞源') && terms.includes('近義') && !terms.includes('反義'));
   assert.ok(all.some((el) => el.tag === 'dd' && el.textContent === '日語 切手（きって）'));
   const hrefs = all.filter((el) => el.tag === 'a').map((el) => el.attributes.href);
-  assert.ok(hrefs.includes(`#/word/${encodeURIComponent('郵票')}/${encodeURIComponent('iû-phiò')}`));
-  assert.ok(hrefs.includes('#/word//khit-teh'));
+  assert.ok(hrefs.includes('word/iu-phio-cccccccc'));
+  assert.ok(hrefs.includes('word/khit-teh-dddddddd'));
   assert.ok(hrefs.includes(`#/etymology/${KEY}`));
   const plain = draw({ ...loan, etymology: undefined, attestations: [attestation({})] });
   assert.ok(!plain.some((el) => el.attributes?.href?.startsWith('#/etymology/')));
@@ -285,7 +285,7 @@ test('a reading no human recording covers offers the 提供錄音 issue form, th
   assert.equal(url.searchParams.get('template'), 'recording.yml');
   assert.equal(url.searchParams.get('word'), '食 Tsia̍h');
   assert.equal(url.searchParams.get('title'), 'recording: 食 Tsia̍h');
-  assert.match(url.searchParams.get('page'), /#\/word\/%E9%A3%9F\/Tsia%CC%8Dh$/);
+  assert.match(url.searchParams.get('page'), /\/community-dictionary\/word\/tsiah-0a15ee4a$/);
   assert.equal(links[0][0].attributes['aria-label'], '提供錄音');
 });
 
@@ -294,7 +294,7 @@ test('a card\'s 回報 link opens the report form with the word, its entry and i
   const report = all('card-actions').flatMap((actions) => [...actions.walk()]).find((el) => el.attributes?.['aria-label'] === '回報問題');
   const params = Object.fromEntries(new URL(report.attributes.href).searchParams);
   assert.deepEqual({ ...params, page: undefined }, { template: 'report.yml', title: 'report: 食 Tsia̍h', word: '食 Tsia̍h', source: `entry ${KEY}`, page: undefined });
-  assert.match(params.page, /#\/word\/%E9%A3%9F\/Tsia%CC%8Dh$/);
+  assert.match(params.page, /\/community-dictionary\/word\/tsiah-0a15ee4a$/);
 });
 
 test('a reference card names its dictionary by its short name (no licence), and offers no edit, report, attest or new reading', () => {

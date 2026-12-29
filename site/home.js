@@ -1,6 +1,6 @@
 import { taiwanDate } from '../lib/entry.js';
 import { h } from './dom.js';
-import { contributorRoute, HOME_PAGE_SIZE, parseWordLabel, questionRoute, randomWord, recentPage, wordRoute } from './logic.js';
+import { contributorRoute, HOME_PAGE_SIZE, parseWordLabel, questionRoute, randomWord, recentPage, wordLink } from './logic.js';
 import { accentList, t } from './strings.js';
 import { TAGS } from './tags.js';
 import { audioItem, face, tagLink, tlSpan } from './word-parts.js';
@@ -19,13 +19,17 @@ export const sectionHead = (text, link = null) =>
 const todayReading = (hanji, { tl, audio, accents }) =>
   h('li', {}, h('span', { class: 'today-tl' }, tlSpan({ hanji, tl })), audioItem({ tl, audio }), accents.length > 0 ? h('span', { class: 'today-accents' }, accentList(accents)) : null);
 
+// a word's page; a home.json cached from before it carried `page` gives the word's old link (temporary,
+// remove once the 2026-12-29 deploy has been live a day)
+const pageOf = ({ page, hanji, readings }) => page ?? wordLink(hanji, readings[0].tl);
+
 // 隨機一个詞: the headword; every reading, each with its accents; its tags.
 const todayEntry = (word) => [
   h(
     'header',
     { class: 'today-head' },
     // --chars sizes the word to its column: a short word grows, a long one still fits one line
-    h('a', { class: 'today-hanji', href: wordRoute(word.hanji, word.readings[0].tl), style: `--chars: ${Math.max(3, [...word.hanji].length)}` }, word.hanji),
+    h('a', { class: 'today-hanji', href: pageOf(word), style: `--chars: ${Math.max(3, [...word.hanji].length)}` }, word.hanji),
     h('ul', { class: 'today-readings' }, word.readings.map((reading) => todayReading(word.hanji, reading))),
   ),
   word.tags.length > 0 ? h('p', { class: 'today-tags' }, h('span', { class: 'today-tags-label' }, t('field.tags')), word.tags.map((name) => tagLink(name))) : null,
@@ -42,9 +46,7 @@ const shortDate = (date) => {
 // fit, each reading whole (maintainer 2026-12-04: 鵝卵石's readings were cut short); then who gave
 // it and when.
 function recentRow(word) {
-  // a home.json cached from before readings carried their sound has tls only (temporary, remove
-  // once the 2026-12-04 deploy has been live a day)
-  const readings = word.readings ?? word.tls.map((tl) => ({ tl }));
+  const { readings } = word;
   const tls = readings.map((reading) => reading.tl);
   // each reading a Tâi-lô span of its own (hidden with the 台羅 switch, its " /" with it), the
   // line breaking only between them; the button stays on the last one's line
@@ -56,7 +58,7 @@ function recentRow(word) {
     h(
       'p',
       { class: 'recent-head' },
-      h('a', { class: 'recent-hanji', href: wordRoute(word.hanji, tls[0]) }, word.hanji || tls.join(' / ')),
+      h('a', { class: 'recent-hanji', href: pageOf(word) }, word.hanji || tls.join(' / ')),
       word.hanji
         ? h('span', { class: 'recent-readings' }, spans.slice(0, -1), h('span', { class: 'recent-last' }, spans.at(-1), button))
         : button,
@@ -118,7 +120,7 @@ function commentRow({ author, authorId, createdAt, url, title, question, preview
   // one whose Tâi-lô holds Hanji reads back without a Tâi-lô: neither names a page here, so the
   // comment itself is linked
   const onGitHub = { href: url, rel: 'noopener', target: '_blank' };
-  const page = question !== null ? { href: questionRoute(question) } : title.endsWith('…') || !tl ? onGitHub : { href: wordRoute(hanji, tl) };
+  const page = question !== null ? { href: questionRoute(question) } : title.endsWith('…') || !tl ? onGitHub : { href: wordLink(hanji, tl) };
   return h(
     'li',
     {},

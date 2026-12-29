@@ -45,7 +45,7 @@ Talk to the maintainer in 台灣華語. Data and Tâi-lô stay as written.
    earliest attestation (roadmap § Accent variants on one card). It refuses a join that would leave
    another reading behind on a headword it empties; list that reading too, or mark it apart.
 6. `npm test`, `npm run build`, then `make preview` and give the maintainer a word page to check, e.g.
-   `http://127.0.0.1:8000/#/word/紅麴/âng-khak`. Commit and push only after the maintainer's OK (this
+   `http://127.0.0.1:8000/#/word/紅麴/âng-khak` (it goes on to the word's page). Commit and push only after the maintainer's OK (this
    repo pushes straight to main), message like `fix(data): join accent variants, batch N`.
 7. Offer the next batch (decided groups drop out of the list). `unsure` groups drop out too; list them
    again with `grep unsure docs/accent-variants/decisions.tsv` when the maintainer wants to revisit.

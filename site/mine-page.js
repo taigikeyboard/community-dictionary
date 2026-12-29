@@ -3,7 +3,7 @@ import { REPO_URL } from './config.js';
 import { loadRows } from './data.js';
 import { h } from './dom.js';
 import { githubIcon, icon } from './icons.js';
-import { editRoute, wordRoute, wordTitle } from './logic.js';
+import { editRoute, headwordGroups, wordLink, wordRoute, wordTitle } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { renderSubmit } from './submit-page.js';
 import { t } from './strings.js';
@@ -23,12 +23,12 @@ function signInPrompt() {
 // where an official reading spells the row).
 const spelling = (row) => row.spelled ?? { hanji: row.hanji, tl: row.tl };
 
-// The attestations that carry this contributor's id, as { key, login, hanji, tl, entry }.
+// The attestations that carry this contributor's id, as { key, login, hanji, tl, page, entry }.
 function collectedBy(rows, user) {
   return rows.flatMap((row) =>
     row.attestations
       .filter((a) => a.contributor_id === user.id)
-      .map((a) => ({ key: row.key, login: a.contributor, ...spelling(row), entry: { ...spelling(row), ...a } })),
+      .map((a) => ({ key: row.key, login: a.contributor, ...spelling(row), page: wordRoute(headwordGroups([row], rows)[0]), entry: { ...spelling(row), ...a } })),
   );
 }
 
@@ -53,7 +53,7 @@ function mineItem(word) {
   return h(
     'li',
     { class: 'mine-item' },
-    h('a', { class: 'mine-word', href: wordRoute(word.hanji, word.tl) }, wordTitle(word)),
+    h('a', { class: 'mine-word', href: word.page ?? wordLink(word.hanji, word.tl) }, wordTitle(word)),
     word.hanji ? h('span', { class: 'mine-tl tl' }, word.tl) : null,
     h('span', { class: 'mine-actions' }, github, iconLink(editRoute(word.login, word.key), t('card.edit'), icon('edit'))),
   );

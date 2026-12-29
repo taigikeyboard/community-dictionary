@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { credit, fromImport } from '../lib/entry.js';
-import { headwordGroups, HOME_RECENT, rowAccents, rowTags } from '../site/logic.js';
+import { headwordGroups, headwordOf, HOME_RECENT, rowAccents, rowTags, wordRoute } from '../site/logic.js';
 import { TAG_NAMES, withoutCoveredGroups } from '../site/tags.js';
 import { compare } from './compile.js';
 
@@ -83,7 +83,10 @@ export function buildHome(rows, official, added = new Map()) {
     word.hanji ||= newest.hanji;
     byHeadword.set(headword, word);
   }
-  const recent = [...byHeadword.values()].slice(0, HOME_RECENT);
+  const groups = headwordGroups(rows, [...rows, ...official]);
+  // each word with its page's address (site/logic.js wordRoute)
+  const pages = new Map(groups.map((group) => [headwordOf(group[0]), wordRoute(group)]));
+  const recent = [...byHeadword].slice(0, HOME_RECENT).map(([headword, word]) => ({ ...word, page: pages.get(headword) }));
 
   // a featured word is a headword whose leading reading is all Hanji (its readings go under it), short
   // enough for the card, with a site tag to show (in the site's tag order) and accents to list: its
@@ -92,7 +95,7 @@ export function buildHome(rows, official, added = new Map()) {
   // (every word alike, maintainer 2026-12-04): an official-only one has no contributor's tag
   // (rowTags official: false).
   const today = [];
-  for (const group of headwordGroups(rows, [...rows, ...official])) {
+  for (const group of groups) {
     const [lead] = group;
     if (!HAN_ONLY.test(lead.hanji) || [...lead.hanji].length > TODAY_LONGEST || group.length > TODAY_MOST_READINGS) continue;
     const readings = group.map((row) => ({ ...homeReading(row.tl, row.audio), accents: rowAccents(row) }));
@@ -102,7 +105,7 @@ export function buildHome(rows, official, added = new Map()) {
       .filter((name) => TAG_NAMES.includes(name))
       .sort((a, b) => TAG_NAMES.indexOf(a) - TAG_NAMES.indexOf(b));
     if (tags.length === 0) continue;
-    today.push({ hanji: lead.hanji, readings, tags: tags.slice(0, TODAY_MOST_TAGS) });
+    today.push({ hanji: lead.hanji, page: wordRoute(group), readings, tags: tags.slice(0, TODAY_MOST_TAGS) });
   }
 
   return { recent, today };

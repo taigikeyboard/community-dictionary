@@ -334,10 +334,31 @@ export const randomWord = (pool, random = Math.random) => pool[Math.floor(random
 
 // Hash routes: #/ the homepage, #/search the 揣詞 page, #/submit the choice of forms (#/submit/word 新詞, #/submit/accent
 // 腔口差), #/tag/<name> a tag's cards, #/contributor/<name> a
-// contributor's cards, #/word/<hanji>/<tl> one word's cards. Parts are URI-encoded, so a "/" inside a reading never splits the route.
+// contributor's cards. Parts are URI-encoded, so a "/" inside a reading never splits the route.
 export const tagRoute = (tag) => `#/tag/${encodeURIComponent(tag)}`;
 export const contributorRoute = (name) => `#/contributor/${encodeURIComponent(name)}`;
-export const wordRoute = (hanji, tl) => `#/word/${encodeURIComponent(hanji)}/${encodeURIComponent(tl)}`;
+// A card's own page (roadmap § Word page addresses), a file the build writes (scripts/word-pages.js),
+// under the site root: word/<toneless Tâi-lô>-<the start of a reading's key>. Toneless Tâi-lô alone
+// names several cards (13,584 of 52,952 share theirs), and the key finds the card again when the
+// spelling before it changes (site/app.js renderMissing).
+const SLUG_LENGTH = 60;
+const PAGE_KEY_LENGTH = 8;
+export function wordPath({ tl, key }) {
+  let slug = foldSearch(tl).replace(/[^a-z]+/g, '-').replace(/^-/, '');
+  // cut at a syllable, so no half syllable shows
+  if (slug.length > SLUG_LENGTH) slug = slug.slice(0, slug.lastIndexOf('-', SLUG_LENGTH));
+  return `word/${[slug.replace(/-$/, ''), key.slice(0, PAGE_KEY_LENGTH)].filter(Boolean).join('-')}`;
+}
+// The reading a card's page is named by: the one that founded the headword, else the official one
+// leading it, so a reading added later, even one listed first, leaves the address as it was.
+export const pageReading = (group) =>
+  group.find((row) => row.key === headwordOf(row)) ?? group.find((row) => row.official?.main) ?? group.find((row) => row.official) ?? group[0];
+export const wordRoute = (group) => wordPath(pageReading(group));
+// a pathname → the key's start in it, or null
+export const pageKeyOf = (pathname) => /\/word\/(?:[a-z-]+-)?([0-9a-f]{8})(?:\.html)?\/?$/.exec(pathname)?.[1] ?? null;
+// #/word/<hanji>/<tl>: the word page's address until 2026-12-29, in links shared before; and for a
+// word known by its spelling alone. It goes on to the word's page (site/app.js renderWordLink).
+export const wordLink = (hanji, tl) => `#/word/${encodeURIComponent(hanji)}/${encodeURIComponent(tl)}`;
 // a reference dictionary's word (roadmap § Reference dictionaries), on a page of its own
 export const refRoute = (hanji, tl) => `#/ref/${encodeURIComponent(hanji)}/${encodeURIComponent(tl)}`;
 // the 修改 page of any community entry, by its file (entries/<login>/<key>.json); 我遮嘛按呢講 (an

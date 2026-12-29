@@ -19,27 +19,38 @@ const FILES = {
     },
   },
 };
+// two keys alike in their first 8 characters
+const TWINS = ['0', '1'].map((end) => `aabbccdd${end.repeat(8)}`);
+FILES[cardsFile(TWINS[0])] = Object.fromEntries(TWINS.map((twin) => [twin, { rows: [{ key: twin, hanji: '', tl: 'a', attestations: [] }] }]));
 const fetched = [];
 globalThis.fetch = async (path) => {
   fetched.push(path);
   return { ok: true, json: async () => FILES[path] ?? {} };
 };
 
-const { loadCard } = await import('../site/data.js');
+const { loadCard, loadCardByKey } = await import('../site/data.js');
 
-test('loadCard: the key’s rows unpacked and indexed, its examples by headword', async () => {
-  const { rows, examples } = await loadCard('喙', 'tshuì');
-  assert.deepEqual(rows.map((row) => [row.key, row.headword ?? row.key, typeof row.pair]), [[key, key, 'string'], [other, key, 'string']]);
+test('loadCard: the key’s rows unpacked, a card in order, its examples by headword', async () => {
+  const { group, examples } = await loadCard('喙', 'tshuì');
+  assert.deepEqual(group.map((row) => [row.key, row.headword ?? row.key]), [[key, key], [other, key]]);
   assert.deepEqual(examples, new Map([[key, [{ hanji: '喙闊', tl: 'tshuì khuah' }, { hanji: '喙齒', tl: 'tshuì-khí', id: '7', key: other, word: '齒' }]]]));
 });
 
 test('loadCard: a link spelled with other spacing and case finds the same card, its file fetched once', async () => {
   fetched.length = 0;
-  const { rows } = await loadCard(' 喙 ', 'TSHUÌ');
-  assert.equal(rows[0].key, key);
+  const { group } = await loadCard(' 喙 ', 'TSHUÌ');
+  assert.equal(group[0].key, key);
   assert.deepEqual(fetched, []);
 });
 
-test('loadCard: a spelling no row has gives no rows', async () => {
-  assert.deepEqual(await loadCard('無', 'bô'), { rows: [], examples: new Map(), relations: new Map() });
+test('loadCard: a spelling no row has gives none', async () => {
+  assert.equal(await loadCard('無', 'bô'), null);
+});
+
+test('loadCardByKey: the start of a key, as an address holds it, finds the card; none for a key no row has', async () => {
+  assert.equal((await loadCardByKey(key.slice(0, 8))).group[0].key, key);
+  assert.equal(await loadCardByKey(`${key.slice(0, 2)}zzzzzz`), null);
+  // a start two keys share finds neither; the whole key still finds its own
+  assert.equal(await loadCardByKey('aabbccdd'), null);
+  assert.equal((await loadCardByKey(TWINS[1])).group[0].key, TWINS[1]);
 });

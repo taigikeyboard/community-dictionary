@@ -194,7 +194,7 @@ Current state (2026-11-27). Superseded wording and dated decisions live in git h
 
 - **Build**: static, no bundler; native ES modules, `dist/` mirrors the repo so `site/*.js` imports `../lib/entry.js` directly. `scripts/build-site.js` copies every `site/*.js`, writes the modulepreload list, builds `search.json` (every entry, community and iTaigi alike, since 2026-11-28) and `home.json` (`scripts/home.js`: the newest community words and the 隨機一个詞 pool, built with `official.json`'s rows so every reading and its accents are there), and adds Pe̍h-ōe-jī and 方音符號 at build time through the `vendor/taigi-converter` submodule. No npm dependencies (D3 removed with the bubble map, 2026-12-02). Fonts come from kautian-mirror on the same origin. Local preview: `make preview` (`scripts/serve.js`).
 - **Modules**: `app.js` router and page shells; `page.js` frame (title, back button); `data.js` cached loaders; `search-box.js`; `home.js` homepage words; `form.js` widgets; `submit-page.js`; `cards.js` cards; `word-parts.js` (incl. contributor pictures); `strings.js` UI text; `logic.js` DOM-free logic shared with the build scripts.
-- **Pages** (homepage redesign 2026-12-02: bubble map and statistics removed, maintainer — most dictionary sites show neither): `#/` home — the slogan, a search box, then ruled section heads over cards, each card one link that lifts on hover (maintainer 2026-12-02): 隨機一个詞 (named 今仔日 ê 詞 until 2026-12-04; since 2026-12-04 a random word on each visit, every reading listed with its accents, from the headwords with accents, at most four readings and eleven accents, two tags shown), 新貢獻 ê 詞 (the newest 100 community words, a day's words by commit time since 2026-12-28, 10 a page with 頂一頁 / 後一頁, picture and date), 上新 ê 留話 (the 4 words or questions commented on last, ruled rows as a forum lists its threads (maintainer 2026-12-29): the last commenter's picture, the name, the comment's first words, who wrote it and when, all on one line (no date on a phone); from the Worker, 2026-12-23), every tag with its Tâi-lô (as 教典's 分類索引). Wide screens put the entry beside the list. `#/search` — 揣詞 page with its own search box (no longer linked from the bar, maintainer 2026-12-02). `#/submit` — the form. `#/tag/<name>`, `#/contributor/<name>` (both in the wide column), `#/word/<hanji>/<tl>` — card pages, 60 cards then more on scroll. Subpages have a back button above the title.
+- **Pages** (homepage redesign 2026-12-02: bubble map and statistics removed, maintainer — most dictionary sites show neither): `#/` home — the slogan, a search box, then ruled section heads over cards, each card one link that lifts on hover (maintainer 2026-12-02): 隨機一个詞 (named 今仔日 ê 詞 until 2026-12-04; since 2026-12-04 a random word on each visit, every reading listed with its accents, from the headwords with accents, at most four readings and eleven accents, two tags shown), 新貢獻 ê 詞 (the newest 100 community words, a day's words by commit time since 2026-12-28, 10 a page with 頂一頁 / 後一頁, picture and date), 上新 ê 留話 (the 4 words or questions commented on last, ruled rows as a forum lists its threads (maintainer 2026-12-29): the last commenter's picture, the name, the comment's first words, who wrote it and when, all on one line (no date on a phone); from the Worker, 2026-12-23), every tag with its Tâi-lô (as 教典's 分類索引). Wide screens put the entry beside the list. `#/search` — 揣詞 page with its own search box (no longer linked from the bar, maintainer 2026-12-02). `#/submit` — the form. `#/tag/<name>`, `#/contributor/<name>` (both in the wide column), card pages, 60 cards then more on scroll; a word's page is a file of its own (§ Word page addresses). Subpages have a back button above the title.
 - **Top bar** (2026-12-02): a light site bar — the site name at the left (the way home), 我貢獻 ê 詞 and 問問題 as text links and 提交新詞 the one filled button at the right, with the signed-in greeting; under 48rem the links and greeting fold into a ☰ popover. The announcement strip was removed (maintainer).
 - **Sidebar**: 語言, 外觀, 字型, 台羅 / 白話字 / 方音符號 switches. Docked and collapsible on wide screens, a drawer on phones. Choices are `<html data-*>` attributes restored before first paint. 外觀 and the reading switches share kautian-mirror's `settings` key; 字型 and 語言 are this site's own (`community-settings`), since kautian-mirror saves its 芫荽 default into the shared key (2026-11-27).
 - **Languages** (2026-11-27): Taiwanese (default), Japanese, English for all interface text and the 27 tag names (`site/strings.js`, `site/tags.js` labels); entry data is never translated. Every Hanji of the Taiwanese text occurs in a 教典 headword (`make check-hanji ODS=kautian.ods`); 台語 is kept although 教典 writes 臺語 (maintainer 2026-11-27).
@@ -1868,7 +1868,8 @@ two word files 3.3 MB gzip ≈3.4 s (bandwidth-bound), parse + index + draw ≈0
   (`official.otherAccents`), in load order and in their search.json / official.json form,
   `examples` the headword's 教典 例句 (own or quoted) as `dist/examples/` held them. `site/data.js
   loadCard` hashes (Hanji, Tâi-lô) with `entryKey`, fetches that file once, unpacks and indexes the
-  rows as `loadRows` does; the word page runs `wordsSpelled` + `headwordGroups` on them unchanged
+  rows as `loadRows` does; the word page runs `wordsSpelled` + `headwordGroups` on them unchanged (since 2026-12-29
+  `unpackCard` groups them)
   (checked against every row: 9,179 sampled keys and all 24 lenders give the same groups, examples
   identical). `dist/examples/`, `examplesFile`, `loadExamples`, `writeExamples` removed; the word
   page is no longer preloaded. `make preview-mock` rewrites the card files with its fake rows;
@@ -2105,22 +2106,23 @@ Every page of the app is a hash route, and search engines drop the fragment, so 
 was one address to them. `scripts/word-pages.js` (run by `scripts/build-site.js`) writes plain HTML
 beside the app, from `dist/cards/`:
 
-- `word/<word>.html`: every card led by that spelling. Only cards with an equivalent or an example
-  (35,230 pages; 50,144 spellings in all): a word and its reading alone is thin content.
+- `word/…`: a page per card (§ Word page addresses). Search engines are given only those with an
+  equivalent or an example (36,177 of 52,952): a word and its reading alone is thin content, so the
+  rest say `noindex` and are in no list or sitemap.
 - `tags/<tag>.html`, the site's tags, 300 words a page: a group holds its children's words, as in the
   app.
 - `words/<syllable>.html`, by toneless first syllable: every word has one, about 17% have no tag. The
   homepage footer's "All words" is the way in for a crawler.
-- `sitemap.xml` lists them all (36,367 addresses), split under an index past the 50,000 one file may
+- `sitemap.xml` lists them all (37,318 addresses), split under an index past the 50,000 one file may
   hold.
 
 Same look and functions as the app (maintainer 2026-12-29): the site bar is cut from `site/index.html`
 by the build, and the cards are drawn by `site/cards.js` itself over a small stand-in for the DOM
 (`scripts/static-dom.js`), an icon button leaving an empty box of its size. Once the text is in,
 `site/plain/plain.js` adds the sidebar (`dist/shell.html`) and loads `site/app.js`, whose `renderPlain`
-puts live cards and the discussion in the text's place, at the same places on screen. If a script or the
+puts the live card and the discussion in the text's place, at the same places on screen. If a script or the
 data fails to load, the text stays. `<base>` puts every relative address at the site root, so each link
-goes to the app. Signing in to comment comes back to that headword's page in the app: the Worker only
+goes to the app. Signing in to comment comes back through the word's old hash link: the Worker only
 returns to hash routes. A crawler (by its user agent) is left with the text: rendering 35,000 pages
 with their discussions would use up the Worker's shared limit on discussion reads.
 
@@ -2128,14 +2130,32 @@ Decisions (maintainer 2026-12-29): one page a word rather than only grouped page
 for a single word; tag pages beside them. No author pages: they reach 19% of the words, and most authors
 have fewer than five.
 
-Capacity, measured on this build: 219 MB of files, 247 MB as a GNU tar (what the Pages
-upload makes), 30 MB gzipped. GitHub Pages allows 1 GB a site and 10 minutes a deployment
-(<https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits>). How long
-a deployment of 36,000 files takes is not known until the first one.
+Capacity: 339 MB of files with a page for every card (219 MB before); the first deployment, 36,700
+files, took 46 s. GitHub Pages allows 1 GB a site and 10 minutes a deployment
+(<https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits>).
 
-Deliberately not adopted: moving the app itself to path routes (GitHub Pages has no rewrites, and every
-shared `#/word/…` link would need a redirect); a second set of card templates for the build (it would
+Deliberately not adopted: moving the app's other pages to path routes (GitHub Pages has no rewrites); a second set of card templates for the build (it would
 drift from the app's).
+
+## Word page addresses (2026-12-29)
+
+Maintainer: a word's address was a long percent-encoded string of Hanji
+(`#/word/h%C3%B3o-suh%E7%AE%A1/h%C3%B2o-s%C3%B9-k%C3%B3ng`); use a conventional, search-friendly one.
+Now `word/hoo-suh-kong-71049a20`, one address for readers and search engines both:
+
+- **Form** (`site/logic.js` `wordPath`): toneless Tâi-lô, a-z and hyphens, at most 60 characters, then
+  the first 8 characters of a reading's key. The key is needed: 13,584 of 52,952 cards share their
+  toneless Tâi-lô with another, 8,628 even with tones.
+- **Which reading** (`pageReading`): the one that founded the headword, else the official one leading the
+  card, so a reading added later leaves the address as it was.
+- **A page per card**, as the app's was: words sharing a spelling (香 hiunn, 香 phang) no longer share one.
+  The app's links go to these files, so opening a word is a page load, not a redraw.
+- **Old links**: `#/word/<hanji>/<tl>` goes on to the page (`renderWordLink`). `404.html` finds a page whose
+  Tâi-lô part changed by its key, and the first addresses, `word/<hanji>.html` (live for some hours on
+  2026-12-29), by the word (`renderMissing`). A corrected spelling makes a new key, so its old address
+  finds nothing, as its hash link did.
+- **Not covered**: tag pages (`#/tag/…`, `tags/<tag>.html`), contributors' and the reference dictionaries'
+  words (`#/ref/…`) keep their addresses.
 
 ## Etymology — where a loanword came from (2026-12-29)
 

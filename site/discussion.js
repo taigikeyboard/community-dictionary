@@ -1,7 +1,7 @@
 import { COMMENT_LIMIT, QUESTION_TITLE_LIMIT, taiwanDate } from '../lib/entry.js';
 import { postComment, readDiscussion, signIn, submitErrorText, WorkerError } from './account.js';
 import { h } from './dom.js';
-import { headwordOf, joinTarget, wordLabel } from './logic.js';
+import { headwordOf, joinTarget } from './logic.js';
 import { t } from './strings.js';
 
 // A headword's discussion under its card on the word page (roadmap § Headwords, Discussion): a box
@@ -86,10 +86,9 @@ export function commentBox(draftId, user, post, { placeholder = t('discuss.place
 }
 
 // `group`: the headword's readings (search.json rows); its first reading (logic.js joinTarget)
-// titles the discussion when the first comment creates it. `user`: the session, or null. `named`:
-// the word page holds several headwords, so the heading names this one. `route`: where a sign-in made
-// here comes back to, when not the page's own address.
-export function discussionSection(group, user, { named = false, route } = {}) {
+// titles the discussion when the first comment creates it. `user`: the session, or null. `route`:
+// where a sign-in made here comes back to.
+export function discussionSection(group, user, { route }) {
   const headword = headwordOf(group[0]);
   const list = h('ol', { class: 'comments' });
   const note = h('p', { class: 'empty' }, t('data.loading'));
@@ -120,6 +119,5 @@ export function discussionSection(group, user, { named = false, route } = {}) {
       note.textContent = t('data.loadError');
     });
 
-  const heading = named ? `${t('discuss.title')}：${wordLabel(group[0])}` : t('discuss.title');
-  return discussionPanel(heading, commentBox(`comment-draft:${headword}`, user, post, { route }), note, list, onGitHub);
+  return discussionPanel(t('discuss.title'), commentBox(`comment-draft:${headword}`, user, post, { route }), note, list, onGitHub);
 }

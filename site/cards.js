@@ -5,7 +5,7 @@ import { REFERENCE_SOURCES } from '../lib/reference.js';
 import { REPO_URL } from './config.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { addEtymologyRoute, addReadingRoute, attestRoute, bylineOf, cardEtymology, editRoute, headwordOf, LOANWORD_TAG, refRoute, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
+import { addEtymologyRoute, addReadingRoute, attestRoute, bylineOf, cardEtymology, editRoute, headwordOf, LOANWORD_TAG, refRoute, rowAccents, rowTags, wordLabel, wordLink, wordPath, wordRoute, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
 import { accentList, etymologyText, t } from './strings.js';
 import { audioItem, contributorLinks, readings, tagLink, tagNav, tlSpan } from './word-parts.js';
@@ -35,11 +35,13 @@ function exampleList(examples) {
   );
 }
 
-// Words [hanji, tl] as links to their pages, their Tâi-lô on hover; null for none.
+// Words [hanji, tl, key] as links to their pages, their Tâi-lô on hover; null for none.
+// (a cards file cached from before 2026-12-29's addresses has no key: temporary, remove once that
+// deploy has been live a day)
 const wordLinks = (words) =>
   words.length === 0
     ? null
-    : h('span', {}, words.flatMap(([hanji, tl], i) => [i > 0 ? '、' : null, h('a', { href: wordRoute(hanji, tl), title: tl }, wordTitle({ hanji, tl }))]).filter(Boolean));
+    : h('span', {}, words.flatMap(([hanji, tl, key], i) => [i > 0 ? '、' : null, h('a', { href: key ? wordPath({ tl, key }) : wordLink(hanji, tl), title: tl }, wordTitle({ hanji, tl }))]).filter(Boolean));
 
 // How long a card button shows its check mark after copying.
 const COPIED_MS = 1500;
@@ -81,7 +83,7 @@ const copyText = (text, doneLabel) =>
     (error) => console.warn('clipboard.write.failed', error.name),
   );
 
-// A hash route's full address: against the site root, also from a plain word page (its <base>).
+// A page's full address: against the site root, also from a word page (its <base>).
 const pageUrl = (route) => new URL(route, document.baseURI).href;
 
 // The repository's issue form `template` with the word, its page and `fields` filled in (GitHub asks
@@ -167,10 +169,10 @@ function creditLinks(contributors) {
 // `equivalents` { lang: [value] }, the card's 華語 / English / 日本語 (roadmap § Equivalents; from the
 // row carrying them, scripts/compile.js withEquivalents), sit on its first reading
 // after the accents, then its 詞源 (`etymology`, scripts/compile.js withEtymologies) and 教典's 近義
-// and 反義 (`relations`, word page only). A 俗唸作 / 合音唸作 reading is labelled after its Tâi-lô. `byline`, what its
+// and 反義 (`relations`, word page only). `route`, the card's page. A 俗唸作 / 合音唸作 reading is labelled after its Tâi-lô. `byline`, what its
 // byline names (logic.js bylineOf), empty when it repeats the reading above.
 const NO_RELATIONS = { synonyms: [], antonyms: [] };
-function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], equivalents = {}, etymology = [], relations = NO_RELATIONS, byline }) {
+function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], equivalents = {}, etymology = [], relations = NO_RELATIONS, route, byline }) {
   const { attestations } = row;
   const own = user ? attestations.find((a) => a.contributor_id === user.id) : null;
   const target = own ?? attestations[0] ?? null;
@@ -207,7 +209,6 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
       : null;
   const tagList = tags.length > 0 ? tagNav(tags.map((name) => tagLink(name))) : null;
   const later = titleHanji !== null;
-  const route = wordRoute(row.hanji, row.tl);
   const readingLine = h(
     'p',
     { class: 'card-readings' },
@@ -251,7 +252,8 @@ function wordCard(group, { headword, user = null, examples = null, relations = n
   // accent-joined card would repeat 匿名 · iTaigi under each reading)
   const bylines = group.map(bylineOf);
   const bylineKeys = bylines.map((byline) => JSON.stringify(byline));
-  const title = headword ? h('a', { class: 'card-hanji', href: wordRoute(first.hanji, first.tl) }, wordTitle(first)) : null;
+  const route = wordRoute(group);
+  const title = headword ? h('a', { class: 'card-hanji', href: route }, wordTitle(first)) : null;
   return h(
     'article',
     { class: 'word-card' },
@@ -265,6 +267,7 @@ function wordCard(group, { headword, user = null, examples = null, relations = n
         equivalents: i === 0 ? (group.find((reading) => reading.equivalents)?.equivalents ?? {}) : {},
         etymology: i === 0 ? cardEtymology(group) : [],
         relations: i === 0 ? relations?.get(headwordOf(first)) : undefined,
+        route,
         byline: i > 0 && bylineKeys[i] === bylineKeys[i - 1] ? NO_BYLINE : bylines[i],
       }),
     ),

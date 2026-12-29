@@ -674,7 +674,7 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .setting input[type="checkbox"]:checked::before { transform: translateX(18px); }
 .setting input[type="checkbox"]:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
-/* --- card pages (#/tag/…, #/contributor/…, #/word/…): a grid of word cards, more added on scroll --- */
+/* --- card pages (#/tag/…, #/contributor/…, word/…): a grid of word cards, more added on scroll --- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1rem; }
 /* lifted by a shadow, no border; hover deepens the shadow (nothing moves) */
 .word-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--surface-shadow); transition: box-shadow var(--duration-ui) ease-out; }

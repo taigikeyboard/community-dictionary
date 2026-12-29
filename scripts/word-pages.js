@@ -6,17 +6,19 @@ import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { cardList } from '../site/cards.js';
 import { unpackCard } from '../site/data.js';
 import { h } from '../site/dom.js';
-import { foldSearch, headwordGroups, headwordOf, rowTags, tagRoute, wordTitle } from '../site/logic.js';
+import { foldSearch, headwordOf, rowTags, tagRoute, wordLabel, wordRoute, wordTitle } from '../site/logic.js';
 import { backButton, hero, pageTitle } from '../site/page.js';
 import { HTML_LANG, t } from '../site/strings.js';
 import { TAG_BY_NAME, tagReading, tagWithChildren } from '../site/tags.js';
 
-// Plain HTML pages for search engines (roadmap § Search engines): the app's pages are hash routes,
-// which a crawler reads as the homepage. dist/word/<word>.html holds every card led by that word;
+// The word pages, and plain lists of them for search engines (roadmap § Search engines, § Word page
+// addresses): the app's other pages are hash routes, which a crawler reads as the homepage. dist/word/
+// holds a page per card, at the address site/logic.js wordRoute gives it, for readers and crawlers both;
 // dist/tags/ lists them by tag and dist/words/ by first syllable (every word has one, not every word
 // a tag), so a crawler reaches each from the homepage. The cards come from dist/cards/, the files the
-// app's word page loads, drawn by the app's own site/cards.js (scripts/static-dom.js); once open, the
-// page loads the app (site/plain/plain.js), which puts live cards and the discussion in their place.
+// page loads once open, drawn by the app's own site/cards.js (scripts/static-dom.js); once open, the
+// page loads the app (site/plain/plain.js), which puts a live card and the discussion in its place. dist/404.html is what GitHub
+// Pages answers any other address with (site/app.js renderMissing).
 
 // one sitemap file's limit (https://www.sitemaps.org/protocol.html)
 const SITEMAP_LIMIT = 50000;
@@ -30,7 +32,7 @@ const NAME_BYTES = 200;
 const unique = (values) => [...new Set(values.filter(Boolean))];
 const compare = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
-// A word or tag as a file name: "/" would be a directory, the Pages upload skips a leading ".", and
+// A tag as a file name: "/" would be a directory, the Pages upload skips a leading ".", and
 // a long one is cut, with a hash to tell it from another cut at the same place.
 export function fileName(name) {
   const safe = name.replaceAll('/', '／').replace(/^\./, '．');
@@ -42,7 +44,6 @@ export function fileName(name) {
   }
   return `${cut}-${createHash('sha256').update(name).digest('hex').slice(0, 8)}`;
 }
-const wordFile = (title) => `word/${fileName(title)}.html`;
 const tagFile = (tag, page = 0) => `tags/${fileName(tag)}${page === 0 ? '' : `-${page + 1}`}.html`;
 
 // A reading as the lists sort it: toneless, the light tone's leading "--" (--khih-lih) left out.
@@ -52,42 +53,45 @@ export const firstSyllable = (tl) => /^[a-z]+/.exec(sortKey(tl))?.[0] ?? OTHER_S
 // "_" is in no syllable, so neither name meets another's; index.html is the list of syllables
 const syllableFile = (syllable) => `words/${syllable === OTHER_SYLLABLE ? '_' : syllable === 'index' ? 'index_' : syllable}.html`;
 
-// a file's address under the site
-const address = (file) => file.split('/').map(encodeURIComponent).join('/').replace(/(^|\/)index\.html$/, '$1');
+// a file's address under the site; a word page's has no ".html" (GitHub Pages finds the file without)
+const address = (file) => file.split('/').map(encodeURIComponent).join('/').replace(/(^|\/)index\.html$/, '$1').replace(/^(word\/.*)\.html$/, '$1');
 
-// The cards files' cards by the page they go on: file → [{ group, examples, relations }], `group` a headword's
-// rows in card order (logic.js headwordGroups), `examples` and `relations` as data.js unpackCard gives them. Words
-// whose names make one file (公里/分, 公里／分) share a page. A card with neither an equivalent nor an
-// example is left out: a page of a word and its reading alone is what search engines call thin.
+// The cards files' cards by page: file → { group, examples, relations } (site/data.js unpackCard).
 export function cardsByFile(files) {
   const seen = new Set();
-  const cards = [];
+  const cards = new Map();
   for (const file of files) {
     for (const [key, card] of Object.entries(file)) {
-      const { rows, examples, relations } = unpackCard(card, key);
-      const row = rows.find((r) => r.key === key);
-      if (seen.has(headwordOf(row))) continue;
-      seen.add(headwordOf(row));
-      const [group] = headwordGroups([row], rows);
-      if (examplesOf({ group, examples }).length > 0 || group.some((r) => r.equivalents)) cards.push({ group, examples, relations });
+      const word = unpackCard(card, key);
+      const [lead] = word.group;
+      if (seen.has(headwordOf(lead))) continue;
+      seen.add(headwordOf(lead));
+      const file = `${wordRoute(word.group)}.html`;
+      // two readings alike without tones and in their keys' first 8 characters
+      if (cards.has(file)) throw new Error(`word-pages: ${wordLabel(lead)} and ${wordLabel(cards.get(file).group[0])} share ${file}; lengthen PAGE_KEY_LENGTH (site/logic.js)`);
+      cards.set(file, word);
     }
   }
-  return Map.groupBy(cards, ({ group }) => wordFile(wordTitle(group[0])));
+  return cards;
 }
+// Whether search engines are given a card's page: one with neither an equivalent nor an example is a
+// word and its reading alone, what they call thin.
+const isListed = (card) => examplesOf(card).length > 0 || card.group.some((row) => row.equivalents);
 
 const examplesOf = ({ group, examples }) => [...group.flatMap((row) => row.attestations.flatMap((a) => a.examples)), ...[...examples.values()].flat()];
 const equivalentsOf = ({ group }, lang) => group.find((row) => row.equivalents)?.equivalents[lang] ?? [];
 
 // The page's <meta name="description">: readings, equivalents, then an example, cut to what a
 // result shows.
-export function describe(title, cards) {
-  const readings = unique(cards.flatMap(({ group }) => group.map((row) => row.tl)));
+export function describe(card) {
+  const title = wordTitle(card.group[0]);
+  const readings = unique(card.group.map((row) => row.tl));
   const parts = [`台語「${title}」${title === readings[0] ? '' : `：${readings.slice(0, 6).join('、')}`}`];
   for (const lang of EQUIVALENT_LANGS) {
-    const values = unique(cards.flatMap((card) => equivalentsOf(card, lang)));
+    const values = equivalentsOf(card, lang);
     if (values.length > 0) parts.push(`${t(`field.${lang}`)}：${values.join('、')}`);
   }
-  const example = cards.flatMap(examplesOf)[0];
+  const [example] = examplesOf(card);
   if (example) parts.push(`${t('field.examples')}：${[example.hanji, example.tl].filter(Boolean).join(' ')}`);
   const text = Array.from(parts.join('。').replace(/\s+/g, ' '));
   return text.length > DESCRIPTION_LENGTH ? `${text.slice(0, DESCRIPTION_LENGTH - 1).join('')}…` : text.join('');
@@ -102,21 +106,20 @@ function plainHref(href) {
 }
 
 // One page. <base> puts every relative address (the app's hash routes and data files too) at the site
-// root. `main` holds what the app needs to take the page over (site/app.js renderPlain): `words`,
-// each card's [hanji, tl], on a word page.
-function pageHtml({ siteUrl, topbar, file, title, description, words = null, body }) {
+// root. `main` holds what the app needs to take the page over (site/app.js renderPlain): `page`, and on a
+// word page the card's `key`. Without `isIndexed`, search engines are told to leave it out.
+function pageHtml({ siteUrl, topbar, file, title, description, page = 'list', key = '', isIndexed = true, base = `<base href="${file.split('/').slice(1).map(() => '../').join('')}">`, body }) {
   const url = escapeHtml(`${siteUrl}${address(file)}`);
   const [name, about] = [escapeHtml(pageTitle(title)), escapeHtml(description)];
-  const base = file.split('/').slice(1).map(() => '../').join('');
   return `<!doctype html>
 <html lang="${HTML_LANG.nan}">
 <head>
 <meta charset="utf-8">
-<base href="${base}">
+${base}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>${name}</title>
-<meta name="description" content="${about}">
+<meta name="description" content="${about}">${isIndexed ? '' : '\n<meta name="robots" content="noindex">'}
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${t('site.title')}">
@@ -131,26 +134,27 @@ function pageHtml({ siteUrl, topbar, file, title, description, words = null, bod
 <body>
 ${topbar}
 <p id="status" class="unseen" role="status"></p>
-<main id="view" data-page="${words ? 'word' : 'list'}" data-plain="${words ? escapeHtml(JSON.stringify(words)) : ''}">${body.map((node) => node.html(plainHref)).join('')}</main>
+<main id="view" data-page="${page}" data-plain="${key}">${body.map((node) => node.html(plainHref)).join('')}</main>
 </body>
 </html>
 `;
 }
 
-export function wordPage(file, cards, site) {
-  const leads = cards.map(({ group }) => group[0]);
-  const title = wordTitle(leads[0]);
-  const readings = unique(leads.map((row) => row.tl)).filter((tl) => tl !== title);
+export function wordPage(file, card, site) {
+  const { group, examples, relations } = card;
+  const [lead] = group;
+  const title = wordTitle(lead);
   const list = createElement('div');
   list.setAttribute('class', 'cards cards-word');
-  const merged = (field) => new Map(cards.flatMap((card) => [...(card[field] ?? [])]));
-  cardList(list, cards.map(({ group }) => group), { headword: false, examples: merged('examples'), relations: merged('relations') });
+  cardList(list, [group], { headword: false, examples, relations });
   return pageHtml({
     ...site,
     file,
-    title: `${[title, readings.slice(0, 3).join('、')].filter(Boolean).join(' ')} 台語`,
-    description: describe(title, cards),
-    words: leads.map(({ hanji, tl }) => [hanji, tl]),
+    title: `${wordLabel(lead)} 台語`,
+    description: describe(card),
+    page: 'word',
+    key: lead.key,
+    isIndexed: isListed(card),
     body: [backButton(), hero(title, null, { isReading: true }), list],
   });
 }
@@ -174,8 +178,25 @@ export function sitemaps(siteUrl, files) {
   return new Map([...parts, ['sitemap.xml', xml('sitemapindex', 'sitemap', parts.map(([name]) => `${siteUrl}${name}`))]]);
 }
 
-// Writes dist/word/, dist/tags/, dist/words/ and the sitemap; `site` is { siteUrl, topbar } (the
-// site bar's HTML, from index.html). Returns { words, addresses }.
+// What the pages take from index.html's HTML: { siteUrl, topbar }, the site's address and its bar.
+export function siteOf(page) {
+  const siteUrl = /<link rel="canonical" href="([^"]+)">/.exec(page)?.[1];
+  if (!siteUrl) throw new Error('word-pages: site/index.html has no canonical link for the sitemap');
+  return { siteUrl, topbar: cut(page, /<header class="topbar">[^]*?<\/header>/) };
+}
+// A part of index.html the pages share (the site bar, the sidebar), without comments or indents.
+export function cut(page, pattern) {
+  const [part] = pattern.exec(page) ?? [];
+  if (!part) throw new Error(`word-pages: site/index.html has nothing matching ${pattern}`);
+  return part.replace(/<!--[^]*?-->/g, '').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n');
+}
+
+// 404.html stands in for an address of any depth, so its <base> is worked out where it is opened.
+const missingBase = (siteUrl) =>
+  `<script>document.write('<base href="' + (/^.*?\\/(?=(word|words|tags)\\/)/.exec(location.pathname) || ['${new URL(siteUrl).pathname}'])[0] + '">')</script>`;
+
+// Writes dist/word/, dist/tags/, dist/words/, 404.html and the sitemap; `site` is siteOf's. Returns
+// { words, pages, addresses }: the words listed, every word page, the sitemap's addresses.
 export function writeWordPages(dist, site) {
   const cardsDir = join(dist, 'cards');
   const files = readdirSync(cardsDir).sort().map((name) => JSON.parse(readFileSync(join(cardsDir, name), 'utf8')));
@@ -189,15 +210,22 @@ export function writeWordPages(dist, site) {
   const writeList = (file, { title, description, back, heading, lead = null }, ...body) =>
     write(file, pageHtml({ ...site, file, title, description, body: [backButton(back), hero(heading, lead, { isReading: true }), ...body] }));
 
-  const words = [...cardsByFile(files)].map(([file, cards]) => {
-    const [lead] = cards[0].group;
+  const cards = cardsByFile(files);
+  const words = [...cards].filter(([, card]) => isListed(card)).map(([file, card]) => {
+    const [lead] = card.group;
     const title = wordTitle(lead);
-    const tags = new Set(cards.flatMap(({ group }) => group.flatMap((row) => rowTags(row))));
-    const zh = unique(cards.flatMap((card) => equivalentsOf(card, 'zh'))).slice(0, 2).join('、');
-    return { file, cards, title, tl: lead.tl, tags, zh, order: `${sortKey(lead.tl)}\n${title}` };
+    const tags = new Set(card.group.flatMap((row) => rowTags(row)));
+    const zh = equivalentsOf(card, 'zh').slice(0, 2).join('、');
+    return { file, title, tl: lead.tl, tags, zh, order: `${sortKey(lead.tl)}\n${title}\n${file}` };
   });
   words.sort((a, b) => compare(a.order, b.order));
-  for (const { file, cards } of words) write(file, wordPage(file, cards, site));
+  for (const { file } of words) write(file, wordPage(file, cards.get(file), site));
+  // the rest have a page too, since every link in the app goes to one, but no list or sitemap names it
+  for (const [file, card] of cards) if (!isListed(card)) writeFileSync(join(dist, file), wordPage(file, card, site));
+  writeFileSync(
+    join(dist, '404.html'),
+    pageHtml({ ...site, file: '404.html', title: '', description: t('site.title'), page: 'missing', isIndexed: false, base: missingBase(site.siteUrl), body: [h('p', { class: 'empty' }, uiText('data.loading'))] }),
+  );
 
   const all = t('wordPage.all');
   const toAll = { href: 'words/', label: uiText('wordPage.all') };
@@ -244,5 +272,5 @@ export function writeWordPages(dist, site) {
   writeList('words/index.html', { ...index('wordPage.all'), back: { label: uiText('nav.back') } }, h('ul', { class: 'word-syllables' }, linkItem('tags/index.html', uiText('field.tags')), syllables.map((syllable) => linkItem(syllableFile(syllable), syllable))));
 
   for (const [name, text] of sitemaps(site.siteUrl, written)) writeFileSync(join(dist, name), text);
-  return { words: words.length, addresses: written.length };
+  return { words: words.length, pages: cards.size, addresses: written.length };
 }

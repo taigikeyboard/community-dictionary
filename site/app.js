@@ -2,11 +2,11 @@ import { renderAccentForm, renderAddReading } from './accent-page.js';
 import { currentUser, readRecentComments, signOut } from './account.js';
 import { cardList, referenceCard } from './cards.js';
 import { discussionSection } from './discussion.js';
-import { loadCard, loadHome, loadReference, loadRows } from './data.js';
+import { loadCard, loadCardByKey, loadHome, loadReference, loadRows } from './data.js';
 import { h } from './dom.js';
 import { renderAddEtymology } from './etymology-page.js';
 import { homeWords, sectionHead } from './home.js';
-import { contributorIndex, headwordGroups, parseRoute, questionsRoute, wordRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
+import { contributorIndex, headwordGroups, pageKeyOf, parseRoute, questionsRoute, wordLink, wordRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { renderEdit, renderMine } from './mine-page.js';
 import { renderQuestion, renderQuestions } from './questions-page.js';
@@ -49,28 +49,16 @@ function renderSearch() {
   loadRows().catch(() => {});
 }
 
-// The word page: each headword's discussion under the cards. On a plain page (`plain`), whose address
-// the Worker's sign-in cannot come back to, it comes back to the headword's page in the app.
-const discussions = (groups, user, { plain = false } = {}) =>
-  groups.map((group) => discussionSection(group, user, { named: groups.length > 1, ...(plain && { route: wordRoute(group[0].hanji, group[0].tl) }) }));
-
 // A cards page: `title` over a lead line (a tag's Tâi-lô), then the words `pick(rows)` chooses,
 // as headword cards (each with every reading of its headword); a failed load says so in place of
-// the cards. `load` gives { rows, examples, relations }: every word by default, the word page its own card's
-// (data.js loadCard). Without `headword` (the word page, whose title already names the word) the
-// list is the word page's own.
-const everyWord = async () => ({ rows: await loadRows(), examples: null, relations: null });
-function renderCards(title, lead, pick, { headword = true, above = [], load = everyWord } = {}) {
+// the cards.
+function renderCards(title, lead, pick, { above = [] } = {}) {
   document.title = pageTitle(title);
-  const list = h('div', { class: headword ? 'cards' : 'cards cards-word' });
+  const list = h('div', { class: 'cards' });
   view.replaceChildren(backButton(), hero(title, lead, { isReading: true }), ...above, list);
   // the session decides which attestation a card's 修改 edits (one's own, else the earliest)
-  Promise.all([load(), currentUser()])
-    .then(([{ rows, examples, relations }, user]) => {
-      const groups = headwordGroups(pick(rows), rows);
-      cardList(list, groups, { headword, user, examples, relations });
-      if (!headword && list.isConnected) list.after(...discussions(groups, user));
-    })
+  Promise.all([loadRows(), currentUser()])
+    .then(([rows, user]) => cardList(list, headwordGroups(pick(rows), rows), { headword: true, user }))
     .catch(() => list.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
 }
 
@@ -112,9 +100,46 @@ function renderContributors() {
 // A contributor's page: every word they gave or edited.
 const renderContributor = (name) => renderCards(name, null, (rows) => wordsByContributor(rows, name));
 
-// A word's page: its card, under the word itself.
-const renderWord = (hanji, tl) =>
-  renderCards(wordTitle({ hanji, tl }), null, (rows) => wordsSpelled(rows, hanji, tl), { headword: false, load: () => loadCard(hanji, tl) });
+// #/word/<hanji>/<tl> (logic.js wordLink) goes on to the word's page, in its place in the history.
+function renderWordLink(hanji, tl) {
+  const title = wordTitle({ hanji, tl });
+  document.title = pageTitle(title);
+  const note = h('p', { class: 'empty' }, t('data.loading'));
+  view.replaceChildren(backButton(), hero(title, null, { isReading: true }), note);
+  loadCard(hanji, tl)
+    .then((card) => {
+      // the reader has moved on
+      if (!note.isConnected) return;
+      if (card) location.replace(new URL(wordRoute(card.group), document.baseURI));
+      else note.textContent = t('edit.notFound');
+    })
+    .catch(() => {
+      note.textContent = t('data.loadError');
+    });
+}
+
+// 404.html (GitHub Pages serves it for any address with no file): a word page whose spelling changed is
+// found by the key in its address, one named by its Hanji (word/食飯.html, the addresses of
+// 2026-12-29's first hours) among all words; anything else, or a word gone, gets a search box.
+async function renderMissing() {
+  const start = pageKeyOf(location.pathname);
+  const card = start ? await loadCardByKey(start) : null;
+  let group = card?.group;
+  const named = /\/word\/([^/]+?)(?:\.html)?\/?$/.exec(location.pathname)?.[1];
+  if (!group && !start && named) {
+    const rows = await loadRows();
+    const title = decodeURIComponent(named);
+    [group] = headwordGroups(rows.filter((row) => wordTitle(row).replaceAll('/', '／') === title).slice(0, 1), rows);
+  }
+  const target = group && new URL(wordRoute(group), document.baseURI);
+  // its own address, with no file there: a page not built, never a loop
+  if (target && target.pathname !== location.pathname) return location.replace(target);
+  showMissing();
+}
+function showMissing() {
+  document.title = pageTitle(t('edit.notFound'));
+  view.replaceChildren(backButton(), hero(t('edit.notFound')), searchBox());
+}
 
 // A reference dictionary's word (roadmap § Reference dictionaries): its card, from reference.json
 // alone (the main data is not loaded). A word no longer there was added by a contributor since the
@@ -130,36 +155,43 @@ function renderRef(hanji, tl) {
       // the reader has moved on
       if (!list.isConnected) return;
       const found = wordsSpelled(rows, hanji, tl);
-      if (found.length === 0) location.replace(wordRoute(hanji, tl));
+      if (found.length === 0) location.replace(wordLink(hanji, tl));
       else list.replaceChildren(...found.map(referenceCard));
     })
     .catch(() => list.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
 }
 
-// A plain page for search engines (scripts/word-pages.js; its <main data-plain>) opened by a reader. A
-// word page's cards, already there as text, give way to live ones, with the discussion under them,
-// once their data is in; if it does not load, the text stays. A list of words stays as it is, but for
+// A page the build wrote (scripts/word-pages.js; its <main data-page data-plain>) opened by a reader. A
+// word page's card (`plain`, its key), already there as text, gives way to a live one, with the
+// discussion under it, once its data is in; if it does not load, the text stays. A list of words stays as it is, but for
 // its tags' names in the reader's language (translateStatic words the rest). Every link leaves for the
 // app's own pages, so nothing else is drawn here.
-const { plain } = view.dataset;
+const { page: plainPage, plain } = view.dataset;
 async function renderPlain() {
+  if (plainPage === 'missing') {
+    return renderMissing().catch((error) => {
+      // a malformed %-escape names no word; anything else is a failed load
+      if (error instanceof URIError) return showMissing();
+      view.replaceChildren(backButton(), h('p', { class: 'empty' }, t('data.loadError')));
+    });
+  }
   if (plain === '') {
     for (const el of view.querySelectorAll('[data-tag]')) el.textContent = tagLabel(el.dataset.tag);
     return;
   }
-  const words = JSON.parse(plain);
-  const [user, ...cards] = await Promise.all([currentUser(), ...words.map(([hanji, tl]) => loadCard(hanji, tl))]);
-  const groups = cards.flatMap(({ rows }, i) => headwordGroups(wordsSpelled(rows, ...words[i]), rows));
-  if (groups.length === 0) return;
+  const [user, card] = await Promise.all([currentUser(), loadCardByKey(plain)]);
+  if (!card) return;
+  const { group, examples, relations } = card;
   const list = h('div', { class: 'cards cards-word' });
-  const merged = (field) => new Map(cards.flatMap((card) => [...card[field]]));
-  cardList(list, groups, { headword: false, user, examples: merged('examples'), relations: merged('relations') });
-  view.replaceChildren(backButton(), hero(view.querySelector('h1').textContent, null, { isReading: true }), list, ...discussions(groups, user, { plain: true }));
+  cardList(list, [group], { headword: false, user, examples, relations });
+  // the Worker's sign-in only comes back to a hash route: the word's old link, which leads here
+  const route = wordLink(group[0].hanji, group[0].tl);
+  view.replaceChildren(backButton(), hero(view.querySelector('h1').textContent, null, { isReading: true }), list, discussionSection(group, user, { route }));
 }
 
 // Hash routes (logic.js parseRoute): the homepage at #/ and any unknown hash, the 揣詞 page at
-// #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 貢獻者 at #/contributors, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, 加詞源 at #/etymology/<key>, cards at #/tag/<name>, #/contributor/<name> and
-// #/word/<hanji>/<tl>, a reference word at #/ref/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
+// #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 貢獻者 at #/contributors, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, 加詞源 at #/etymology/<key>, cards at #/tag/<name> and #/contributor/<name>,
+// a word's old link #/word/<hanji>/<tl> (its page is a file, scripts/word-pages.js), a reference word at #/ref/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
 function route() {
   if (plain !== undefined) return void renderPlain().catch((error) => console.warn('plain.cards.failed', error));
   const target = parseRoute(location.hash);
@@ -179,7 +211,7 @@ function route() {
   else if (target.page === 'tag') renderTag(target.tag);
   else if (target.page === 'contributor') renderContributor(target.name);
   else if (target.page === 'contributors') renderContributors();
-  else if (target.page === 'word') renderWord(target.hanji, target.tl);
+  else if (target.page === 'word') renderWordLink(target.hanji, target.tl);
   else if (target.page === 'ref') renderRef(target.hanji, target.tl);
   else renderHome();
 }

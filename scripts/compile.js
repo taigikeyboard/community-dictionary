@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { AUDIO_SOURCES, audioText, MANIFEST_PATH, parseManifest } from '../lib/audio.js';
 import { cardsFile, credit, fromItaigi, pairText } from '../lib/entry.js';
-import { foldSearch, headwordGroups, LOANWORD_TAG, rowTags } from '../site/logic.js';
+import { foldSearch, headwordGroups, LOANWORD_TAG, pageReading, rowTags } from '../site/logic.js';
 import { officialHeadword, packOfficialRow, RELATION_KINDS } from '../lib/official.js';
 import { packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
@@ -172,7 +172,7 @@ const examplesByHeadword = (lines, quoted) => new Map([...lines.map((line) => [l
 // headword's rows and the rows lending that headword a reading (official.otherAccents), in load
 // order and in their search.json / official.json form (`stored`, parallel to `rows`), so
 // logic.js headwordGroups draws the card it draws from every row; `examples` the headword's
-// (examplesByHeadword), `synonyms` and `antonyms` its words' [hanji, tl] (`relations`,
+// (examplesByHeadword), `synonyms` and `antonyms` its words' [hanji, tl, key] (`relations`,
 // cardRelations), each left out when it has none.
 export async function writeCards(outDir, rows, stored, examples, relations = new Map()) {
   const members = new Map();
@@ -293,13 +293,18 @@ export function cardEtymologies(rows, official, community) {
 export const withEtymologies = (rows, cards) => onFirstRow(rows, cards, 'etymology');
 
 // 教典's 近義 / 反義 (official/relations.jsonl) by headword, for the card files: { synonyms?,
-// antonyms? }, each a list of the words' [hanji, tl], the reading their own card leads with
-// (site/logic.js headwordGroups), each once.
+// antonyms? }, each a list of the words' [hanji, tl, key], the reading their own card's page is named
+// by (site/logic.js pageReading), each once.
 export async function cardRelations(rows, relations) {
   const ids = new Set(relations.flatMap((line) => RELATION_KINDS.flatMap((kind) => line[kind])));
   const headwordOf = new Map(await Promise.all([...ids].map(async (id) => [id, await officialHeadword('kautian', id)])));
-  const leadOf = new Map(headwordGroups(rows, rows).map(([lead]) => [lead.headword, [lead.hanji, lead.tl]]));
-  const words = (list) => [...new Map(list.map((id) => leadOf.get(headwordOf.get(id))).filter(Boolean).map((word) => [word.join('\n'), word])).values()];
+  const wordOf = new Map(
+    headwordGroups(rows, rows).map((group) => {
+      const { hanji, tl, key } = pageReading(group);
+      return [group[0].headword, [hanji, tl, key]];
+    }),
+  );
+  const words = (list) => [...new Map(list.map((id) => wordOf.get(headwordOf.get(id))).filter(Boolean).map((word) => [word.join('\n'), word])).values()];
   return new Map(
     relations.map((line) => [line.headword, Object.fromEntries(RELATION_KINDS.map((kind) => [kind, words(line[kind])]).filter(([, list]) => list.length > 0))]),
   );

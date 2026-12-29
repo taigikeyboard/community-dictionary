@@ -22,13 +22,13 @@ const TAG_RESULTS = 5;
 const EQUIVALENT_RESULTS = 50;
 const REFERENCE_RESULTS = 50;
 
-// One result row: Hanji, Tâi-lô and the readings, linked to `href(row)` when given (the search box:
+// One result row: Hanji, Tâi-lô and the readings, linked to `href` when given (the search box:
 // the word's cards; the 腔口差 form's 詞目: its 加一个讀音 page); under a word row of the form it is
 // not linked, since leaving would drop what was typed.
 // `gloss`: the equivalents (華語 / English / 日本語) a result matched, after the readings.
 function resultItem(row, { exact = false, href = null, gloss = null } = {}) {
   const head = h('span', { class: 'result-head' }, h('span', { class: 'result-hanji' }, row.hanji), tlSpan(row), readings(row), gloss ? h('span', { class: 'result-gloss' }, gloss) : null);
-  return h('li', { class: exact ? 'exact' : null }, href ? h('a', { class: 'result-link', href: href(row) }, head) : head);
+  return h('li', { class: exact ? 'exact' : null }, href ? h('a', { class: 'result-link', href }, head) : head);
 }
 
 // One tag row of the search box: #label and the tag's Tâi-lô (site tags only), linked to its cards.
@@ -44,7 +44,7 @@ function tagItem(name) {
 // word on first use; the search box (`isSearch`) also lists matching tags above them (after a word
 // typed in full), the cards matching it by 華語, English or 日本語 below them, and, once the main words
 // are in, loads the reference dictionaries and lists their matches last;
-// `href(row)` links each word row (resultItem). A failed load is retried on the next keystroke.
+// `href(row, rows)` links each word row (resultItem). A failed load is retried on the next keystroke.
 // `onRender` runs after every update (rows replaced, opened or closed); the panel and its list are
 // returned for the search box's keyboard control. `onRender({ kept })`: kept is true when the
 // reference group was only appended, so a row picked with the arrow keys stays picked.
@@ -62,14 +62,17 @@ export function matchesPopover(root, locate, limit, { isSearch = false, href = n
   // the reference group's rows for what is typed (the search box sends one query, in hanji)
   const referenceGroup = () => {
     const found = reference ? searchRows(reference, values().hanji, REFERENCE_RESULTS) : [];
-    return found.map((row) => resultItem(row, { href: (r) => refRoute(r.hanji, r.tl) }));
+    return found.map((row) => resultItem(row, { href: refRoute(row.hanji, row.tl) }));
   };
   // the rows matching what is typed by 華語, then English, then 日本語 (no heading: the values a row
   // shows after its reading say why it is there; maintainer 2026-12-03): cards no row above lists,
   // each line the card's leading reading (logic.js headwordGroups) and the values it matched
   const equivalentGroups = (found) => {
     const listed = new Set(found.map(({ row }) => headwordOf(row)));
-    const item = ({ row, values: matched }) => resultItem(headwordGroups([row], rows)[0][0], { href, gloss: matched.join('、') });
+    const item = ({ row, values: matched }) => {
+      const [lead] = headwordGroups([row], rows)[0];
+      return resultItem(lead, { href: href?.(lead, rows), gloss: matched.join('、') });
+    };
     return EQUIVALENT_LANGS.flatMap((lang) => {
       const matches = searchEquivalents(rows, values().hanji, { lang, limit: EQUIVALENT_RESULTS, skip: listed });
       // a card listed in one language is skipped in the next
@@ -89,7 +92,7 @@ export function matchesPopover(root, locate, limit, { isSearch = false, href = n
       if (panel.parentElement !== active.anchor) active.anchor.append(panel);
       // a word typed in full comes before the tags, so Enter (row 0) opens it: 魚 the word, not the
       // tag 魚類 its name starts
-      const item = ({ row, exact }) => resultItem(row, { exact, href });
+      const item = ({ row, exact }) => resultItem(row, { exact, href: href?.(row, rows) });
       results.replaceChildren(
         ...found.filter(({ exact }) => exact).map(item),
         ...foundTags.map(tagItem),
@@ -227,7 +230,7 @@ export function searchBox() {
   let render = () => {};
   const { panel, results } = matchesPopover(box, () => ({ anchor: box, values: () => ({ hanji: input.value, tl: '' }) }), SEARCH_LIMIT, {
     isSearch: true,
-    href: (row) => wordRoute(row.hanji, row.tl),
+    href: (row, rows) => wordRoute(headwordGroups([row], rows)[0]),
     onRender: (change) => render(change),
   });
   render = menuKeys(input, panel, results);

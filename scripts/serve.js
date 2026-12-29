@@ -30,13 +30,12 @@ createServer(async (req, res) => {
     res.writeHead(403).end();
     return;
   }
-  try {
-    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
-    await stat(file);
-  } catch {
-    res.writeHead(404).end('Not found');
-    return;
-  }
-  res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
+  // as GitHub Pages does: an address without ".html" finds the file, 404.html answers the rest
+  const isFile = async (path) => (await stat(path).catch(() => null))?.isFile() ?? false;
+  let status = 200;
+  if (await isFile(join(file, 'index.html'))) file = join(file, 'index.html');
+  else if (await isFile(`${file}.html`)) file = `${file}.html`;
+  else if (!(await isFile(file))) [status, file] = [404, join(root, '404.html')];
+  res.writeHead(status, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
   createReadStream(file).pipe(res);
 }).listen(PORT, '127.0.0.1', () => console.log(`serve: http://127.0.0.1:${PORT}/`));

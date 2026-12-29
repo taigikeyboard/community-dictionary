@@ -29,7 +29,7 @@ const PROFILE = { name: '4G 9 Mbps down / 1.5 Mbps up / 150 ms RTT, CPU ×4', do
 const COLD_QUERY = { text: '嘴巴', expect: '喙' };
 // a query the reference dictionaries answer: its first reference row (#/ref/ link) says they are in
 const REFERENCE_QUERY = 'a';
-const WORD_PAGE = '#/word/喙/tshuì';
+const WORD_PAGE = 'word/tshui-1a3ec949';
 // keystroke queries once the words are in: Hanji, Tâi-lô, 華語, English, one-letter worst case
 export const KEYSTROKE_QUERIES = ['食', 'tsia̍h', '嘴巴', 'father', 'a'];
 export const DATA_FILES = ['home.json', 'search.json', 'official.json', 'reference.json'];
@@ -101,10 +101,10 @@ async function keystrokeTimes(page, queries) {
   }, queries);
 }
 
-// A cold visit of `url` + `hash` in a fresh throttled context: `measure(page)`'s result.
-async function coldVisit(browser, url, hash, measure) {
+// A cold visit of `url` + `path` in a fresh throttled context: `measure(page)`'s result.
+async function coldVisit(browser, url, path, measure) {
   const { context, page } = await throttledPage(browser);
-  await page.goto(`${url}${hash}`, { waitUntil: 'commit', timeout: TIMEOUT_MS });
+  await page.goto(`${url}${path}`, { waitUntil: 'commit', timeout: TIMEOUT_MS });
   const result = await measure(page);
   await context.close();
   return result;
@@ -134,7 +134,7 @@ async function run(browser, url) {
     };
   });
   const word = await coldVisit(browser, url, WORD_PAGE, async (page) => ({
-    word: await timeUntil(page, 'the word page card', () => document.querySelector('.word-card .card-readings') !== null),
+    word: await timeUntil(page, 'the word page live card', () => document.querySelector('.word-card button') !== null),
   }));
   return { ...home, ...search, ...word };
 }

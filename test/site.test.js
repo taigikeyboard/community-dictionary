@@ -29,6 +29,9 @@ import {
   searchTags,
   tagRoute,
   wordLabel,
+  pageKeyOf,
+  wordLink,
+  wordPath,
   wordRoute,
   wordsByContributor,
   wordsSpelled,
@@ -315,9 +318,9 @@ test('routes: tag and word pages round-trip, anything else is the homepage', () 
   assert.deepEqual(parseRoute(tagRoute('𨑨迌')), { page: 'tag', tag: '𨑨迌' });
   assert.deepEqual(parseRoute(contributorRoute('阿明')), { page: 'contributor', name: '阿明' });
   // a "/" inside a reading stays inside the tl part
-  assert.deepEqual(parseRoute(wordRoute('青花', 'tshenn-hue/tshinn-hue')), { page: 'word', hanji: '青花', tl: 'tshenn-hue/tshinn-hue' });
+  assert.deepEqual(parseRoute(wordLink('青花', 'tshenn-hue/tshinn-hue')), { page: 'word', hanji: '青花', tl: 'tshenn-hue/tshinn-hue' });
   // community words may have no Hanji
-  assert.deepEqual(parseRoute(wordRoute('', 'pueh')), { page: 'word', hanji: '', tl: 'pueh' });
+  assert.deepEqual(parseRoute(wordLink('', 'pueh')), { page: 'word', hanji: '', tl: 'pueh' });
   for (const hash of ['', '#/', '#/tag/', '#/tag/%E0', '#/word/x', '#/nothing']) assert.deepEqual(parseRoute(hash), { page: 'home' });
 });
 
@@ -417,6 +420,25 @@ test('searchEquivalents: equal, then starting, then holding the query, in row or
   assert.deepEqual(keys(searchEquivalents(rows, 'mouth', { lang: 'en' })), [['k2', 'Mouth'], ['k5', 'big mouth']]);
   assert.deepEqual(searchEquivalents(rows, 'mouth', { lang: 'ja' }), []);
   assert.deepEqual(searchEquivalents(rows, '', { lang: 'zh' }), []);
+});
+
+test('a word page address: toneless Tâi-lô and the key\'s start, cut at a syllable; the key reads back', () => {
+  const key = '0123456789abcdef';
+  assert.equal(wordPath({ tl: 'hòo-sù-kóng', key }), 'word/hoo-su-kong-01234567');
+  assert.equal(wordPath({ tl: '--Khih--lih, a/b.', key }), 'word/khih-lih-a-b-01234567');
+  assert.equal(wordPath({ tl: '食', key }), 'word/01234567');
+  // trace: 15 × "tsiah-" = 90; the last "-" at or before 60 is at 59 → ten syllables
+  assert.equal(wordPath({ tl: Array(15).fill('tsia̍h').join(' '), key }), `word/${'tsiah-'.repeat(10)}01234567`);
+  for (const path of ['/dict/word/hoo-su-kong-01234567', '/word/01234567.html', '/dict/word/hoo-01234567/']) assert.equal(pageKeyOf(path), '01234567');
+  for (const path of ['/word/%E9%A3%9F.html', '/tags/a-01234567', '/word/a-0123456']) assert.equal(pageKeyOf(path), null);
+});
+
+test('a card\'s page keeps its address when a reading joins ahead of the one it was named by', () => {
+  const founder = { key: 'f'.repeat(16), tl: 'gô' };
+  const joined = { key: 'a'.repeat(16), tl: 'giâ', headword: founder.key };
+  assert.equal(wordRoute([joined, founder]), wordRoute([founder]));
+  const official = { key: 'b'.repeat(16), tl: 'kín', headword: 'e'.repeat(16), official: { main: true } };
+  assert.equal(wordRoute([{ ...joined, headword: official.headword }, official]), 'word/kin-bbbbbbbb');
 });
 
 test('index.html preloads the word files exactly on the routes whose page draws from every word at once', async () => {

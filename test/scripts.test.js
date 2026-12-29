@@ -506,12 +506,12 @@ test('cardEtymologies + withEtymologies: official, then community; a kana loanwo
   assert.match(toCsv(groupEntries([{ key: KEY, entry: accentEntry() }]), new Map(), new Map([[KEY, [['ja', '切手'], ['en', 'x']]]])), /,"ja: 切手\nen: x"\r\n$/);
 });
 
-test('cardRelations: each word as the reading its own card leads with, once; a word with no card left out', async () => {
+test('cardRelations: each word as the reading its page is named by, once; a word with no card left out', async () => {
   const [fast, quick] = await Promise.all(['1', '2'].map((id) => officialHeadword('kautian', id)));
   const row = (key, headword, hanji, tl, main) => ({ key, headword, hanji, tl, official: { sources: [], accents: [], tags: [], ...(main && { main }) }, attestations: [] });
   const rows = [row('k1', fast, '緊', 'kín', true), row('k2', quick, '快', 'khuì', false), row('k3', quick, '快', 'khuài', true)];
   const relations = await cardRelations(rows, [{ headword: fast, id: '1', synonyms: ['2', '3'], antonyms: ['3'] }]);
-  assert.deepEqual(Object.fromEntries(relations), { [fast]: { synonyms: [['快', 'khuài']] } });
+  assert.deepEqual(Object.fromEntries(relations), { [fast]: { synonyms: [['快', 'khuài', 'k3']] } });
 });
 
 test('cardEquivalents + withEquivalents: official first, each value once, on the card\'s first row only; official.json round-trips them', () => {
@@ -608,10 +608,10 @@ test('home buildHome: newest community words first, one row per headword', () =>
   // (another account, import day) kept; newest first; a credited name gets the grey picture (id null); k4 + k6 share
   // headword k4 → one row, newest (k6, 11-22) first
   assert.deepEqual(buildHome(rows, []).recent, [
-    { hanji: '粿', readings: [{ tl: 'kué', audio: 'kautian' }], name: 'octocat', id: 583231, submitted: '2026-12-03' },
-    { hanji: '', readings: [{ tl: 'kué-á' }], name: '阿雲', id: null, submitted: '2026-11-28' },
-    { hanji: '鵝卵石', readings: [{ tl: 'gô-nn̄g-tsio̍h' }], name: 'octocat', id: 8628439, submitted: '2026-11-27' },
-    { hanji: '鹹粿', readings: [{ tl: 'kiâm-ké' }, { tl: 'kiâm-kué' }], name: 'octocat', id: 583231, submitted: '2026-11-22' },
+    { hanji: '粿', readings: [{ tl: 'kué', audio: 'kautian' }], name: 'octocat', id: 583231, submitted: '2026-12-03', page: 'word/kue-k9' },
+    { hanji: '', readings: [{ tl: 'kué-á' }], name: '阿雲', id: null, submitted: '2026-11-28', page: 'word/kue-a-k5' },
+    { hanji: '鵝卵石', readings: [{ tl: 'gô-nn̄g-tsio̍h' }], name: 'octocat', id: 8628439, submitted: '2026-11-27', page: 'word/go-nng-tsioh-k8' },
+    { hanji: '鹹粿', readings: [{ tl: 'kiâm-ké' }, { tl: 'kiâm-kué' }], name: 'octocat', id: 583231, submitted: '2026-11-22', page: 'word/kiam-kue-k4' },
   ]);
   // the newest reading has no Hanji, an older one does → the row shows the Hanji
   const noHanji = [{ key: 'n1', ...communityRow('粿', 'kué', [attest('2026-11-20')]) }, { key: 'n2', headword: 'n1', ...communityRow('', 'ké', [attest('2026-11-25')]) }];
@@ -746,6 +746,7 @@ test('home buildHome: the 隨機一个詞 pool, every reading with its accents',
   assert.deepEqual(today.filter((word) => word !== fan), [
     {
       hanji: '身軀',
+      page: 'word/sin-khu-k1',
       readings: [
         { tl: 'sing-khu', audio: 'tts', accents: ['鹿港偏泉腔', '臺南混合腔'] },
         { tl: 'sin-khu', accents: ['金門偏泉腔', '三峽偏泉腔'] },
