@@ -5,9 +5,9 @@ import { REFERENCE_SOURCES } from '../lib/reference.js';
 import { REPO_URL } from './config.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { addReadingRoute, attestRoute, bylineOf, editRoute, headwordOf, refRoute, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
+import { addEtymologyRoute, addReadingRoute, attestRoute, bylineOf, cardEtymology, editRoute, headwordOf, LOANWORD_TAG, refRoute, rowAccents, rowTags, wordLabel, wordRoute, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
-import { accentList, t } from './strings.js';
+import { accentList, etymologyText, t } from './strings.js';
 import { audioItem, contributorLinks, readings, tagLink, tagNav, tlSpan } from './word-parts.js';
 
 // Word cards: one card with its copy / share buttons, and a paged list of them.
@@ -34,6 +34,12 @@ function exampleList(examples) {
     ),
   );
 }
+
+// Words [hanji, tl] as links to their pages, their Tâi-lô on hover; null for none.
+const wordLinks = (words) =>
+  words.length === 0
+    ? null
+    : h('span', {}, words.flatMap(([hanji, tl], i) => [i > 0 ? '、' : null, h('a', { href: wordRoute(hanji, tl), title: tl }, wordTitle({ hanji, tl }))]).filter(Boolean));
 
 // How long a card button shows its check mark after copying.
 const COPIED_MS = 1500;
@@ -160,9 +166,11 @@ function creditLinks(contributors) {
 // its source), or the 教典 例句 quoted on this reading (word page only), follow the community's in 例句.
 // `equivalents` { lang: [value] }, the card's 華語 / English / 日本語 (roadmap § Equivalents; from the
 // row carrying them, scripts/compile.js withEquivalents), sit on its first reading
-// after the accents. A 俗唸作 / 合音唸作 reading is labelled after its Tâi-lô. `byline`, what its
+// after the accents, then its 詞源 (`etymology`, scripts/compile.js withEtymologies) and 教典's 近義
+// and 反義 (`relations`, word page only). A 俗唸作 / 合音唸作 reading is labelled after its Tâi-lô. `byline`, what its
 // byline names (logic.js bylineOf), empty when it repeats the reading above.
-function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], equivalents = {}, byline }) {
+const NO_RELATIONS = { synonyms: [], antonyms: [] };
+function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], equivalents = {}, etymology = [], relations = NO_RELATIONS, byline }) {
   const { attestations } = row;
   const own = user ? attestations.find((a) => a.contributor_id === user.id) : null;
   const target = own ?? attestations[0] ?? null;
@@ -172,6 +180,9 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
     [t('field.accents'), accentList(accents)],
     // 、, not listJoin's comma: a 華語 value may itself hold one (人為刀俎，我為魚肉)
     ...EQUIVALENT_LANGS.map((lang) => [t(`field.${lang}`), (equivalents[lang] ?? []).join('、')]),
+    [t('field.etymology'), etymologyText(etymology)],
+    [t('field.synonyms'), wordLinks(relations.synonyms)],
+    [t('field.antonyms'), wordLinks(relations.antonyms)],
     [t('field.examples'), exampleList([...attestations.flatMap((a) => a.examples), ...examples])],
   ].filter(([, value]) => value !== '' && value !== null);
   // the card's foot: tags on the left, the byline on the right: the contributors (linking to their
@@ -225,10 +236,10 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
 const NO_BYLINE = { contributors: [], editors: [], sources: [] };
 
 // One headword card: its readings (`group`, search.json rows sharing a headword), one section each,
-// then 加一个讀音. With `headword` the card leads with the word, linked to its own page (tag pages,
+// then 加一个讀音 and, on a loanword, 加詞源. With `headword` the card leads with the word, linked to its own page (tag pages,
 // where the word page also holds its 討論, discussion.js); a word page already names it in the
 // heading.
-function wordCard(group, { headword, user = null, examples = null }) {
+function wordCard(group, { headword, user = null, examples = null, relations = null }) {
   const [first] = group;
   // the reading the official examples go under: the first 教典 credits (its 詞目's own reading leads,
   // logic.js headwordGroups; community readings come before the rest); a quoted one goes under the
@@ -252,10 +263,14 @@ function wordCard(group, { headword, user = null, examples = null }) {
         examples: examplesOf(row, i),
         // the card's equivalents ride on one of its rows
         equivalents: i === 0 ? (group.find((reading) => reading.equivalents)?.equivalents ?? {}) : {},
+        etymology: i === 0 ? cardEtymology(group) : [],
+        relations: i === 0 ? relations?.get(headwordOf(first)) : undefined,
         byline: i > 0 && bylineKeys[i] === bylineKeys[i - 1] ? NO_BYLINE : bylines[i],
       }),
     ),
     h('a', { class: 'card-add', href: addReadingRoute(first.key) }, icon('plus'), t('card.addReading')),
+    // a loanword's origin is what its readers ask for (roadmap § Etymology); other words get none
+    group.some((row) => rowTags(row).includes(LOANWORD_TAG)) ? h('a', { class: 'card-add', href: addEtymologyRoute(first.key) }, icon('plus'), t('card.addEtymology')) : null,
   );
 }
 

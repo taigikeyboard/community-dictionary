@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { entryPath, fromItaigi, serializeEntry } from '../lib/entry.js';
 import { unpackOfficialRow } from '../lib/official.js';
 import { headwordOf } from '../site/logic.js';
-import { moveEquivalents } from './equivalents.js';
+import { moveCardLines } from './equivalents.js';
 
 // The maintainer's review of accent variants (the /accent-review skill, roadmap § Accent variants on
 // one card): readings that share a Hanji but sit under different headwords, listed for a verdict,
@@ -210,7 +210,7 @@ if (import.meta.main) {
     let total = 0;
     for (const plan of plans) {
       // equivalents first, as writeFolds: a rerun after the headword lines changed plans no move
-      const shards = write ? moveEquivalents(plan.equivalentMoves) : [];
+      const shards = write ? moveCardLines(plan.equivalentMoves) : [];
       const files = write ? writeJoin(plan) : plan.files;
       if (files.length + shards.length > 0) console.log(`${plan.hanji} → ${plan.target}: ${[...files, ...shards].join(' ')}`);
       if (!write) for (const { from, to } of plan.equivalentMoves) console.log(`  equivalents follow: ${from} → ${to} (any it has)`);

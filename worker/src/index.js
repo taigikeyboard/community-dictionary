@@ -2,12 +2,12 @@ import { authorizeUrl, exchangeCode, api, revokeToken, scopeToken } from './gith
 import { cookie, randomToken, readCookie, seal, sign, unseal, verify, base64url } from './session.js';
 import { isHeadwordId, issue, isAccountId, LOGIN_RE, QUESTION_NUMBER_RE } from '../../lib/entry.js';
 import { answerQuestion, askQuestion, postComment, readDiscussion, readQuestion, readQuestions, readRecentComments } from './discussion.js';
-import { listOwn, submitEdit, submitNew, SubmitError } from './submit.js';
+import { listOwn, submitEdit, submitEtymology, submitNew, SubmitError } from './submit.js';
 
 // Submission Worker: GitHub sign-in for the static site, the endpoints that turn a filled-in form
 // into a pull request, a headword's discussion and the 問問題 questions. Routes: GET /login,
 // /callback, /session, /mine, /discussion, /comments, /questions, /question; POST /logout, /submit (new, or
-// an edit when the body names a path), /comment, /question, /answer.
+// an edit when the body names a path), /etymology, /comment, /question, /answer.
 
 // __Host-: Secure, Path=/ and no Domain, so a sibling *.taigikeyboard.tw page cannot plant one.
 const SESSION_COOKIE = '__Host-session';
@@ -166,7 +166,7 @@ async function readBody(request) {
   throw new SubmitError(400, 'invalid', { issues: [issue('body', 'not_object')] });
 }
 
-const ACTIONS = { '/submit': submitNew };
+const ACTIONS = { '/submit': submitNew, '/etymology': submitEtymology };
 // Cache keys: built from validated values alone, never the request (so no header or query string
 // can make a second copy): `headword/<id>`, `question/<number>`, `questions` (the list) or `comments`
 // (the homepage's newest).

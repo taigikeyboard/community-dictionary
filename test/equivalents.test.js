@@ -3,9 +3,9 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { addEquivalentLines, checkEquivalentsFile, prepareEquivalents, serializeEquivalent, splitEquivalents } from '../lib/equivalents.js';
+import { checkEquivalentsFile, equivalentLines, prepareEquivalents, serializeEquivalent, splitEquivalents } from '../lib/equivalents.js';
 import { checkEquivalents } from '../scripts/check-tree.js';
-import { equivalentFiles, moveEquivalents } from '../scripts/equivalents.js';
+import { equivalentFiles, moveCardLines } from '../scripts/equivalents.js';
 
 // Checks of equivalents/<lang>/<hh>.jsonl and the files the maintainer's scripts write.
 
@@ -49,15 +49,15 @@ test('prepareEquivalents: cleaned values per language; one issue per kind and fi
   assert.deepEqual(prepareEquivalents([]).issues, [{ field: 'equivalents', code: 'not_object' }]);
 });
 
-test('addEquivalentLines: after the card’s own lines in the order given, the shard’s own line wins, null when nothing is new', () => {
+test('equivalentLines.add: after the card’s own lines in the order given, the shard’s own line wins, null when nothing is new', () => {
   const a = 'aaaaaaaaaaaaaaaa';
   const shard = `${line(a, '八', 'itaigi.tw')}\n`;
-  assert.equal(addEquivalentLines(shard, [{ headword: a, value: '捌', source: 'octocat' }, { headword: a, value: '八', source: 'octocat' }]), `${line(a, '八', 'itaigi.tw')}\n${line(a, '捌')}\n`);
-  assert.equal(addEquivalentLines(shard, [{ headword: a, value: '八', source: 'octocat' }]), null);
+  assert.equal(equivalentLines.add(shard, [{ headword: a, value: '捌', source: 'octocat' }, { headword: a, value: '八', source: 'octocat' }]), `${line(a, '八', 'itaigi.tw')}\n${line(a, '捌')}\n`);
+  assert.equal(equivalentLines.add(shard, [{ headword: a, value: '八', source: 'octocat' }]), null);
   // 開 sorts after 亦 in code units: the order given stays
   const given = ['開', '亦'].map((value) => ({ headword: a, value, source: 'octocat' }));
-  assert.equal(addEquivalentLines(`${line('aabbbbbbbbbbbbbb', '九')}\n`, given), `${line(a, '開')}\n${line(a, '亦')}\n${line('aabbbbbbbbbbbbbb', '九')}\n`);
-  assert.equal(addEquivalentLines(null, [{ headword: a, value: '八', source: 'octocat' }]), `${line(a, '八')}\n`);
+  assert.equal(equivalentLines.add(`${line('aabbbbbbbbbbbbbb', '九')}\n`, given), `${line(a, '開')}\n${line(a, '亦')}\n${line('aabbbbbbbbbbbbbb', '九')}\n`);
+  assert.equal(equivalentLines.add(null, [{ headword: a, value: '八', source: 'octocat' }]), `${line(a, '八')}\n`);
 });
 
 test('equivalentFiles: sorted by headword, sharded, each pair once with its first source', () => {
@@ -83,7 +83,7 @@ test('checkEquivalents: every shard under equivalents/, a stray file, no directo
   assert.deepEqual(errors, ['equivalents/zh/notes.txt: not of the form equivalents/<zh|en|ja>/<hh>.jsonl']);
 });
 
-test('moveEquivalents: every language follows the card; the target keeps its own source; an emptied shard goes', (t) => {
+test('moveCardLines: every language follows the card; the target keeps its own source; an emptied shard goes', (t) => {
   const base = mkdtempSync(join(tmpdir(), 'equivalents-'));
   t.after(() => rmSync(base, { recursive: true, force: true }));
   const put = (path, lines) => {
@@ -93,11 +93,16 @@ test('moveEquivalents: every language follows the card; the target keeps its own
   put('equivalents/zh/aa.jsonl', [line('aaaaaaaaaaaaaaaa', '八', 'itaigi.tw'), line('aaaaaaaaaaaaaaaa', '捌', 'itaigi.tw')]);
   put('equivalents/zh/bb.jsonl', [line('bbbbbbbbbbbbbbbb', '八', 'octocat')]);
   put('equivalents/en/aa.jsonl', [line('aaaaaaaaaaaaaaaa', 'eight')]);
-  const changed = moveEquivalents([{ from: 'aaaaaaaaaaaaaaaa', to: 'bbbbbbbbbbbbbbbb' }], base);
+  const changed = moveCardLines([{ from: 'aaaaaaaaaaaaaaaa', to: 'bbbbbbbbbbbbbbbb' }], base);
   assert.deepEqual(changed.sort(), ['equivalents/en/aa.jsonl', 'equivalents/en/bb.jsonl', 'equivalents/zh/aa.jsonl', 'equivalents/zh/bb.jsonl']);
   assert.equal(existsSync(join(base, 'equivalents/zh/aa.jsonl')), false);
   assert.equal(readFileSync(join(base, 'equivalents/zh/bb.jsonl'), 'utf8'), `${line('bbbbbbbbbbbbbbbb', '八', 'octocat')}\n${line('bbbbbbbbbbbbbbbb', '捌', 'itaigi.tw')}\n`);
   assert.equal(readFileSync(join(base, 'equivalents/en/bb.jsonl'), 'utf8'), `${line('bbbbbbbbbbbbbbbb', 'eight')}\n`);
+  // the origins follow too
+  const origin = (headword) => JSON.stringify({ headword, lang: 'ja', word: '八', source: 'octocat' });
+  put('etymologies/aa.jsonl', [origin('aaaaaaaaaaaaaaaa')]);
+  assert.deepEqual(moveCardLines([{ from: 'aaaaaaaaaaaaaaaa', to: 'bbbbbbbbbbbbbbbb' }], base), ['etymologies/aa.jsonl', 'etymologies/bb.jsonl']);
+  assert.equal(readFileSync(join(base, 'etymologies/bb.jsonl'), 'utf8'), `${origin('bbbbbbbbbbbbbbbb')}\n`);
   // a rerun finds nothing to move
-  assert.deepEqual(moveEquivalents([{ from: 'aaaaaaaaaaaaaaaa', to: 'bbbbbbbbbbbbbbbb' }], base), []);
+  assert.deepEqual(moveCardLines([{ from: 'aaaaaaaaaaaaaaaa', to: 'bbbbbbbbbbbbbbbb' }], base), []);
 });

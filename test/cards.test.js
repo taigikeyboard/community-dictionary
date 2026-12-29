@@ -220,6 +220,26 @@ test('a word page card shows its 華語 and English once, on its first reading, 
   assert.ok(details.slice(1).every((d) => !terms(d).includes('華語')));
 });
 
+test('a loanword’s card shows its 詞源 and 加詞源; 近義 and 反義 link their words', () => {
+  const headword = 'f'.repeat(16);
+  const loan = { key: KEY, hanji: '切手', tl: 'tshiat-tshiú', headword, etymology: [['ja', '切手（きって）']], attestations: [attestation({ tags: ['外來語'] })] };
+  const draw = (row, options) => {
+    const list = new FakeElement('div');
+    cardList(list, [[row]], { headword: false, ...options });
+    return [...list.walk()];
+  };
+  const all = draw(loan, { relations: new Map([[headword, { synonyms: [['郵票', 'iû-phiò'], ['', 'khit-teh']], antonyms: [] }]]) });
+  const terms = all.filter((el) => el.tag === 'dt').map((el) => el.textContent);
+  assert.ok(terms.includes('詞源') && terms.includes('近義') && !terms.includes('反義'));
+  assert.ok(all.some((el) => el.tag === 'dd' && el.textContent === '日語 切手（きって）'));
+  const hrefs = all.filter((el) => el.tag === 'a').map((el) => el.attributes.href);
+  assert.ok(hrefs.includes(`#/word/${encodeURIComponent('郵票')}/${encodeURIComponent('iû-phiò')}`));
+  assert.ok(hrefs.includes('#/word//khit-teh'));
+  assert.ok(hrefs.includes(`#/etymology/${KEY}`));
+  const plain = draw({ ...loan, etymology: undefined, attestations: [attestation({})] });
+  assert.ok(!plain.some((el) => el.attributes?.href?.startsWith('#/etymology/')));
+});
+
 test('a tag or contributor page card shows its 華語 too, from whichever row carries it', () => {
   const headword = 'f'.repeat(16);
   const main = { key: KEY, hanji: '哼呻', tl: 'hainn-tshan', headword, attestations: [attestation({})] };

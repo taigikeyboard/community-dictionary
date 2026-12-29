@@ -41,5 +41,5 @@ test('loadCard: a link spelled with other spacing and case finds the same card, 
 });
 
 test('loadCard: a spelling no row has gives no rows', async () => {
-  assert.deepEqual(await loadCard('無', 'bô'), { rows: [], examples: new Map() });
+  assert.deepEqual(await loadCard('無', 'bô'), { rows: [], examples: new Map(), relations: new Map() });
 });

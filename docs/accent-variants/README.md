@@ -17,7 +17,7 @@ not compare these words again (maintainer 2026-12-01).
 (`join` / `apart` / `typo` / `unsure`), the readings (` / `), a note. `node scripts/accent-review.js
 candidates` skips groups whose every reading has a line here; `apply --write` sets the joined readings'
 entry files of one date's joins to one headword (an official one when there is one, else the earliest
-reading's), and moves the equivalents (`equivalents/`) of each card a join empties onto that headword.
+reading's), and moves the equivalents and origins (`equivalents/`, `etymologies/`) of each card a join empties onto that headword.
 
 `fixes.tsv`: one line per misspelt reading of a `typo` group (`.claude/skills/review/SKILL.md`
 § Typo fixes, `scripts/typo-fix.js`): date, Hanji, wrong reading, right reading, a note. `apply

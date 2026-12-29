@@ -1,5 +1,6 @@
 import { ACCENT_OTHER, ACCENTS, LIMITS, MAX_EXAMPLES, MAX_WORDS, PROVENANCES, TAG_LIMIT } from '../lib/entry.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
+import { ETYMOLOGY_LANGS } from '../lib/etymologies.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
 import { isBlankWord } from './logic.js';
@@ -482,7 +483,7 @@ const draftKey = (hash) => `submit-draft:${hash}`;
 export const storeDraft = (hash, draft) => sessionStorage.setItem(draftKey(hash), JSON.stringify(draft));
 
 export function saveDraft(form, wordList, exampleList, hash) {
-  storeDraft(hash, { words: filledPairs(wordList), ...readShared(form, exampleList), ...equivalentFields(form) });
+  storeDraft(hash, { words: filledPairs(wordList), ...readShared(form, exampleList), ...equivalentFields(form), etymology: etymologyFields(form) });
 }
 
 // The 新詞 form's 對應華語、英語、日語 group (roadmap § Equivalents from the form): one field per
@@ -499,6 +500,27 @@ export function equivalentGroup(draft) {
 // The equivalent fields as typed, { zh, en, ja }; a form without them gives {}.
 export const equivalentFields = (form) =>
   Object.fromEntries(EQUIVALENT_LANGS.filter((lang) => form.elements[lang]).map((lang) => [lang, form.elements[lang].value]));
+
+// Where the word was borrowed from (roadmap § Etymology): the language, picked from a list, and the
+// original word; `draft` ({ lang, word }) refills them. On the 新詞 form both may stay blank.
+export function etymologyGroup(draft, { hint = null } = {}) {
+  const lang = h('select', { id: 'f-originLang', name: 'originLang', 'aria-describedby': 'e-originLang' }, h('option', { value: '' }, t('form.pickLang')), ETYMOLOGY_LANGS.map((code) => h('option', { value: code }, t(`lang.${code}`))));
+  const word = textInput('originWord');
+  if (ETYMOLOGY_LANGS.includes(draft?.lang)) lang.value = draft.lang;
+  if (typeof draft?.word === 'string') word.value = draft.word;
+  return h(
+    'fieldset',
+    { class: 'field' },
+    h('legend', {}, t('field.etymology')),
+    h('p', { class: 'field-hint' }, hint ?? t('form.etymologyHint')),
+    field('originLang', t('field.originLang'), lang),
+    field('originWord', t('field.originWord'), word),
+  );
+}
+
+// The origin as typed, { lang, word }; undefined on a form without it.
+export const etymologyFields = (form) =>
+  form.elements.originLang ? { lang: form.elements.originLang.value, word: form.elements.originWord.value } : undefined;
 
 // The draft saved on page `hash`, once (it is removed as it is read); null when there is none or it
 // is unreadable.

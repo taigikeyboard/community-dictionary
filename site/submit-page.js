@@ -1,5 +1,6 @@
 import { MAX_EXAMPLES, MAX_WORDS } from '../lib/entry.js';
 import { prepareEquivalents, splitEquivalents } from '../lib/equivalents.js';
+import { prepareEtymology } from '../lib/etymologies.js';
 import { currentUser, signIn, submitErrorText, submitWords, WorkerError } from './account.js';
 import { REPO_URL } from './config.js';
 import { loadRows } from './data.js';
@@ -10,6 +11,8 @@ import {
   equivalentFields,
   equivalentGroup,
   errorSlot,
+  etymologyFields,
+  etymologyGroup,
   EXAMPLE_LIST,
   imeKey,
   isBlankRow,
@@ -186,8 +189,9 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
             words,
           ),
           headword?.element,
-          // a new word's card only: 修改 changes one entry, and equivalents belong to the card
+          // a new word's card only: 修改 changes one entry, and equivalents and the origin belong to the card
           edit ? null : equivalentGroup(draft),
+          edit ? null : etymologyGroup(draft?.etymology),
           // 例句 in the same white box as 詞條 (styles.css .form-box)
           h('div', { class: 'field form-box' }, h('span', { class: 'field-label' }, t('field.examples')), examples, errorSlot('examples')),
         ],
@@ -218,7 +222,8 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     const { entries } = checked;
     const typed = Object.fromEntries(Object.entries(equivalentFields(form)).map(([lang, text]) => [lang, splitEquivalents(text)]));
     const { equivalents, issues: equivalentIssues } = prepareEquivalents(typed);
-    const errors = [...checked.errors, ...describeIssues(equivalentIssues)];
+    const { etymology, issues: etymologyIssues } = prepareEtymology(etymologyFields(form));
+    const errors = [...checked.errors, ...describeIssues([...equivalentIssues, ...etymologyIssues])];
     // 我遮嘛按呢講 has no word row to mark: an error on its locked reading goes to the notice line
     showErrors(form, rowElements, exampleRows, errors.filter((e) => !attest || e.row === undefined));
     if (attest && errors.some((e) => e.row !== undefined)) say(errors.filter((e) => e.row !== undefined).map((e) => e.text).join('；'));
@@ -264,7 +269,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     const pairs = entries.map(({ entry }) => ({ hanji: entry.hanji, tl: entry.tl }));
     const body = edit
       ? { ...shared, ...pairs[0], path: edit.path, ...headword?.choice() }
-      : { ...shared, words: pairs, ...(joinPath && { join: joinPath }), ...(Object.keys(equivalents).length > 0 && { equivalents }) };
+      : { ...shared, words: pairs, ...(joinPath && { join: joinPath }), ...(Object.keys(equivalents).length > 0 && { equivalents }), ...(etymology && { etymology }) };
     await sendSubmission({ submit, say, body, entries, goSignIn });
   });
 
@@ -275,13 +280,13 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
   view.replaceChildren(...[backButton(), hero(title, lead), edit || attest ? null : submitTips(), form].filter(Boolean));
 }
 
-// Sends a checked form's `body` to the Worker and shows the pull request; `entries` (checkBatch's)
+// Sends a checked form's `body` to the Worker (`send`) and shows the pull request; `entries` (checkBatch's)
 // name the words in an error line; a run-out session (24 hours since sign-in) signs in again.
-export async function sendSubmission({ submit, say, body, entries, goSignIn }) {
+export async function sendSubmission({ submit, say, body, entries, goSignIn, send = submitWords }) {
   submit.disabled = true;
   say(t('submit.sending'));
   try {
-    renderSubmitted(await submitWords(body));
+    renderSubmitted(await send(body));
   } catch (err) {
     if (err instanceof WorkerError && err.status === 401) return goSignIn();
     const labelOf = (key) => wordLabel(entries.find((e) => e.key === key)?.entry ?? { hanji: key, tl: '' });
@@ -291,7 +296,7 @@ export async function sendSubmission({ submit, say, body, entries, goSignIn }) {
   }
 }
 
-// A form page for the reading `key` (我遮嘛按呢講, 加一个讀音): titled `titleKey` while the words load,
+// A form page for the reading `key` (我遮嘛按呢講, 加一个讀音, 加詞源): titled `titleKey` while the words load,
 // then `render(row, rows)`; signed in or not (the form's button asks for a sign-in).
 export function readingPage(titleKey, key, render) {
   const title = t(titleKey);

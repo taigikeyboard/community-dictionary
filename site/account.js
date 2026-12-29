@@ -56,6 +56,9 @@ export async function submitWords(body) {
   return (await call('POST', '/submit', body)).pullRequest;
 }
 
+// 加詞源: { reading, etymology: { lang, word } } → the pull request, as submitWords.
+export const submitEtymology = async (body) => (await call('POST', '/etymology', body)).pullRequest;
+
 const publicRead = (path) => call('GET', path, undefined, { credentials: false });
 
 // A headword's discussion: { discussions: [{ id, number, url }], comments: [{ author, createdAt,

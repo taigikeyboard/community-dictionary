@@ -55,8 +55,8 @@ const syllableFile = (syllable) => `words/${syllable === OTHER_SYLLABLE ? '_' : 
 // a file's address under the site
 const address = (file) => file.split('/').map(encodeURIComponent).join('/').replace(/(^|\/)index\.html$/, '$1');
 
-// The cards files' cards by the page they go on: file → [{ group, examples }], `group` a headword's
-// rows in card order (logic.js headwordGroups), `examples` as data.js unpackCard gives them. Words
+// The cards files' cards by the page they go on: file → [{ group, examples, relations }], `group` a headword's
+// rows in card order (logic.js headwordGroups), `examples` and `relations` as data.js unpackCard gives them. Words
 // whose names make one file (公里/分, 公里／分) share a page. A card with neither an equivalent nor an
 // example is left out: a page of a word and its reading alone is what search engines call thin.
 export function cardsByFile(files) {
@@ -64,12 +64,12 @@ export function cardsByFile(files) {
   const cards = [];
   for (const file of files) {
     for (const [key, card] of Object.entries(file)) {
-      const { rows, examples } = unpackCard(card, key);
+      const { rows, examples, relations } = unpackCard(card, key);
       const row = rows.find((r) => r.key === key);
       if (seen.has(headwordOf(row))) continue;
       seen.add(headwordOf(row));
       const [group] = headwordGroups([row], rows);
-      if (examplesOf({ group, examples }).length > 0 || group.some((r) => r.equivalents)) cards.push({ group, examples });
+      if (examplesOf({ group, examples }).length > 0 || group.some((r) => r.equivalents)) cards.push({ group, examples, relations });
     }
   }
   return Map.groupBy(cards, ({ group }) => wordFile(wordTitle(group[0])));
@@ -143,7 +143,8 @@ export function wordPage(file, cards, site) {
   const readings = unique(leads.map((row) => row.tl)).filter((tl) => tl !== title);
   const list = createElement('div');
   list.setAttribute('class', 'cards cards-word');
-  cardList(list, cards.map(({ group }) => group), { headword: false, examples: new Map(cards.flatMap(({ examples }) => [...examples])) });
+  const merged = (field) => new Map(cards.flatMap((card) => [...(card[field] ?? [])]));
+  cardList(list, cards.map(({ group }) => group), { headword: false, examples: merged('examples'), relations: merged('relations') });
   return pageHtml({
     ...site,
     file,

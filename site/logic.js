@@ -229,6 +229,11 @@ export function bylineOf(row) {
 // A row's headword ID: search.json leaves it out when it is the row's own key (scripts/compile.js).
 export const headwordOf = (row) => row.headword ?? row.key;
 
+// The site tag of borrowed words (site/tags.js).
+export const LOANWORD_TAG = '外來語';
+// A card's origins [[lang, word]], from the one of its rows carrying them (scripts/compile.js withEtymologies).
+export const cardEtymology = (group) => group.find((row) => row.etymology)?.etymology ?? [];
+
 // A reading's accents as a card lists them: the official ones, then each attestation's, 其他 shown
 // as its place, once each.
 export const rowAccents = (row) => [
@@ -336,13 +341,15 @@ export const wordRoute = (hanji, tl) => `#/word/${encodeURIComponent(hanji)}/${e
 // a reference dictionary's word (roadmap § Reference dictionaries), on a page of its own
 export const refRoute = (hanji, tl) => `#/ref/${encodeURIComponent(hanji)}/${encodeURIComponent(tl)}`;
 // the 修改 page of any community entry, by its file (entries/<login>/<key>.json); 我遮嘛按呢講 (an
-// attestation of a reading) and 加一个讀音 (a new reading of its headword) by the reading's key,
+// attestation of a reading), 加一个讀音 (a new reading of its headword) and 加詞源 (where the card's
+// word was borrowed from) by the reading's key,
 // which official readings have too
 export const editRoute = (login, key) => `#/edit/${login}/${key}`;
 export const attestRoute = (key) => `#/attest/${key}`;
 export const addReadingRoute = (key) => `#/add/${key}`;
+export const addEtymologyRoute = (key) => `#/etymology/${key}`;
 const EDIT_ROUTE_RE = /^#\/edit\/([^/]+)\/([0-9a-f]{16})$/;
-const READING_ROUTE_RE = /^#\/(attest|add)\/([0-9a-f]{16})$/;
+const READING_ROUTE_RE = /^#\/(attest|add|etymology)\/([0-9a-f]{16})$/;
 // 問問題: the list and ask box, with the box's title prefilled from `ask` (the 揣詞 page's query), and
 // one question by its discussion number
 export function questionsRoute(ask = '') {

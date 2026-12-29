@@ -3,12 +3,13 @@ import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { ENTRIES_DIR, isAccountId, nextEditors, NOREPLY_RE, parseEntryPath } from '../lib/entry.js';
 import { EQUIVALENTS_DIR } from '../lib/equivalents.js';
+import { ETYMOLOGIES_DIR } from '../lib/etymologies.js';
 import { OFFICIAL_DIR } from '../lib/official.js';
 import { spellingProblems } from './check-spelling.js';
-import { checkEquivalents, checkOfficial, checkTree } from './check-tree.js';
+import { checkEquivalents, checkEtymologies, checkOfficial, checkTree } from './check-tree.js';
 
-// CI gate: validates every entry file, official shard and equivalents file and, for a pull request,
-// who may change entries/, official/ and equivalents/.
+// CI gate: validates every entry file, official shard, equivalents and etymologies file and, for a
+// pull request, who may change entries/, official/, equivalents/ and etymologies/.
 //
 //   node scripts/validate.js                          # whole tree (push, local)
 //   node scripts/validate.js --base <sha> --head <sha> # pull request; mode from the PR_* env
@@ -20,16 +21,20 @@ const TRUSTED_ASSOCIATIONS = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
 const ENTRIES_PREFIX = `${ENTRIES_DIR}/`;
 const OFFICIAL_PREFIX = `${OFFICIAL_DIR}/`;
 const EQUIVALENTS_PREFIX = `${EQUIVALENTS_DIR}/`;
+const ETYMOLOGIES_PREFIX = `${ETYMOLOGIES_DIR}/`;
 const isEquivalentPath = (path) => path.startsWith(EQUIVALENTS_PREFIX);
+const isEtymologyPath = (path) => path.startsWith(ETYMOLOGIES_PREFIX);
+// the shards of what a card holds beyond its readings (lib/card-lines.js)
+const isCardLinesPath = (path) => isEquivalentPath(path) || isEtymologyPath(path);
 // the branch the weekly official import pushes (roadmap § Official base words)
 const IMPORT_BRANCH_PREFIX = 'official/';
 
 // import: opened by the GitHub App from an official/* branch → may change official/ only.
 // submission: opened by the GitHub App from any other branch of this repository → ownership checks
 // and the spelling of the readings it adds (headSpellingErrors);
-// equivalents/ only gains lines (commitEquivalentErrors).
+// equivalents/ and etymologies/ only gain lines (commitCardLineErrors).
 // member: opened by someone with write access → whole-tree check only, the merge is the review.
-// outside: anyone else → may not change entries/, official/ or equivalents/; entries come through the form.
+// outside: anyone else → may not change entries/, official/, equivalents/ or etymologies/; entries come through the form.
 export function pullRequestMode({ author, appLogin, association, headRepo, repo, headRef }) {
   if (appLogin && author === appLogin && headRepo === repo) {
     if (headRef?.startsWith(IMPORT_BRANCH_PREFIX)) return 'import';
@@ -130,13 +135,13 @@ function commitOwnershipErrors(root, sha, author, changes) {
 }
 
 
-// The lines `changes` add to equivalents/ between `from` and `to`: [{ path, text, line }]; a line
-// that is not JSON is left to checkEquivalents. `cut`: the shards that lost or reordered a line, or
+// The lines `changes` add to equivalents/ and etymologies/ between `from` and `to`: [{ path, text,
+// line }]; a line that is not JSON is left to check-tree.js. `cut`: the shards that lost or reordered a line, or
 // went.
-function addedEquivalents(root, from, to, changes) {
+function addedCardLines(root, from, to, changes) {
   const added = [];
   const cut = [];
-  for (const { status, path } of changes.filter((c) => isEquivalentPath(c.path))) {
+  for (const { status, path } of changes.filter((c) => isCardLinesPath(c.path))) {
     if (status !== 'A' && status !== 'M') {
       cut.push(path);
       continue;
@@ -150,18 +155,19 @@ function addedEquivalents(root, from, to, changes) {
       try {
         added.push({ path, text, line: JSON.parse(text) });
       } catch {
-        // checkEquivalents reports the line itself
+        // check-tree.js reports the line itself
       }
     }
   }
   return { added, cut };
 }
 
-// One submission commit's equivalents (roadmap § Equivalents from the form): a shard is only added
+// One submission commit's equivalents and etymologies (roadmap § Equivalents from the form, §
+// Etymology): a shard is only added
 // to or extended, never cut, and every new line is credited to the commit author. Removing or
 // moving lines stays the maintainers'.
-function commitEquivalentErrors(root, sha, author, changes) {
-  const { added, cut } = addedEquivalents(root, `${sha}^`, sha, changes);
+function commitCardLineErrors(root, sha, author, changes) {
+  const { added, cut } = addedCardLines(root, `${sha}^`, sha, changes);
   return [
     ...cut.map((path) => `${sha}: ${path} may only gain lines in a submission, the others kept in order`),
     ...added
@@ -170,23 +176,25 @@ function commitEquivalentErrors(root, sha, author, changes) {
   ];
 }
 
-// The pull request as a whole: every line it adds sits on the headword of an entry file it leaves
-// written at its head (a later commit that moves the entry to another headword strands the line).
-function headEquivalentErrors(root, base, head, changed) {
-  if (!changed.some((c) => isEquivalentPath(c.path))) return [];
+// The pull request as a whole: every equivalent it adds sits on the headword of an entry file it
+// leaves written at its head (a later commit that moves the entry to another headword strands the
+// line); an origin, which 加詞源 gives to a card already there, on any reading's headword at the head
+// (`headwords`, a Set).
+function headCardLineErrors(root, base, head, changed, headwords) {
+  if (!changed.some((c) => isCardLinesPath(c.path))) return [];
   // `changed` is the three-dot diff: against the merge base, not the base branch's tip
   const from = git(root, ['merge-base', base, head]).trim();
-  const { added } = addedEquivalents(root, from, head, changed);
+  const { added } = addedCardLines(root, from, head, changed);
   if (added.length === 0) return [];
-  const headwords = new Set(
+  const written = new Set(
     changed
       .filter((c) => c.status !== 'D' && c.path.startsWith(ENTRIES_PREFIX))
       .map((c) => entryAt(root, head, c.path)?.headword)
       .filter((headword) => headword !== undefined),
   );
   return added
-    .filter(({ line }) => !headwords.has(line?.headword))
-    .map(({ path, text }) => `${path} line ${text} is not on the headword of an entry this pull request writes`);
+    .filter(({ path, line }) => !(isEtymologyPath(path) ? headwords : written).has(line?.headword))
+    .map(({ path, text }) => `${path} line ${text} is not on the headword of ${isEtymologyPath(path) ? 'any reading' : 'an entry this pull request writes'}`);
 }
 
 // The spelling of every reading the pull request adds, at its head. A changed (Hanji, reading) pair
@@ -204,8 +212,9 @@ function headSpellingErrors(root, base, head, changed) {
     });
 }
 
-// Pull request checks against the commit range base..head, per mode.
-export function validatePullRequest(root, base, head, mode) {
+// Pull request checks against the commit range base..head, per mode; `headwords`: every reading's
+// headword in the head checkout.
+export function validatePullRequest(root, base, head, mode, headwords = new Set()) {
   if (mode === 'member') return { errors: [], commits: 0 };
   const changed = nameStatus(root, ['diff', `${base}...${head}`]);
 
@@ -216,15 +225,16 @@ export function validatePullRequest(root, base, head, mode) {
       if (path.startsWith(ENTRIES_PREFIX)) return [`${path}: entries can only be changed through the submission form`];
       if (path.startsWith(OFFICIAL_PREFIX)) return [`${path}: official readings change only through the weekly import`];
       if (isEquivalentPath(path)) return [`${path}: equivalents change only through the maintainers and the submission form`];
+      if (isEtymologyPath(path)) return [`${path}: etymologies change only through the maintainers and the submission form`];
       return [];
     });
     return { errors, commits: 0 };
   }
 
   const errors = changed
-    .filter(({ path }) => !path.startsWith(ENTRIES_PREFIX) && !isEquivalentPath(path))
-    .map(({ path }) => `${path}: a submission may only change ${ENTRIES_PREFIX} and add to ${EQUIVALENTS_PREFIX}`);
-  errors.push(...headEquivalentErrors(root, base, head, changed), ...headSpellingErrors(root, base, head, changed));
+    .filter(({ path }) => !path.startsWith(ENTRIES_PREFIX) && !isCardLinesPath(path))
+    .map(({ path }) => `${path}: a submission may only change ${ENTRIES_PREFIX} and add to ${EQUIVALENTS_PREFIX} and ${ETYMOLOGIES_PREFIX}`);
+  errors.push(...headCardLineErrors(root, base, head, changed, headwords), ...headSpellingErrors(root, base, head, changed));
   // One line per commit, oldest first: sha, parent shas, author email.
   const commits = git(root, ['log', '--reverse', '--format=%H%x00%P%x00%ae', `${base}..${head}`])
     .split('\n')
@@ -243,8 +253,8 @@ export function validatePullRequest(root, base, head, mode) {
     const changes = nameStatus(root, ['diff-tree', '--no-commit-id', '-r', '--root', sha]);
     const author = { id: Number(match[1]), login: match[2] };
     errors.push(
-      ...commitOwnershipErrors(root, sha, author, changes.filter((c) => !isEquivalentPath(c.path))),
-      ...commitEquivalentErrors(root, sha, author, changes),
+      ...commitOwnershipErrors(root, sha, author, changes.filter((c) => !isCardLinesPath(c.path))),
+      ...commitCardLineErrors(root, sha, author, changes),
     );
   }
   return { errors, commits: commits.length };
@@ -253,9 +263,9 @@ export function validatePullRequest(root, base, head, mode) {
 async function main() {
   const { values } = parseArgs({ options: { base: { type: 'string' }, head: { type: 'string' } } });
   const root = process.cwd();
-  const [tree, official, equivalents] = await Promise.all([checkTree(root), checkOfficial(root), checkEquivalents(root)]);
-  const errors = [...tree.errors, ...official.errors, ...equivalents.errors];
-  let summary = `${tree.count} entry files, ${official.readings.length} official readings, ${equivalents.lines.length} equivalents`;
+  const [tree, official, equivalents, etymologies] = await Promise.all([checkTree(root), checkOfficial(root), checkEquivalents(root), checkEtymologies(root)]);
+  const errors = [...tree.errors, ...official.errors, ...equivalents.errors, ...etymologies.errors];
+  let summary = `${tree.count} entry files, ${official.readings.length} official readings, ${equivalents.lines.length} equivalents, ${etymologies.lines.length} etymologies`;
 
   if (values.base || values.head) {
     if (!values.base || !values.head) throw new Error('validate: --base and --head go together');
@@ -268,7 +278,7 @@ async function main() {
       repo: env.GITHUB_REPOSITORY,
       headRef: env.PR_HEAD_REF,
     });
-    const pr = validatePullRequest(root, values.base, values.head, mode);
+    const pr = validatePullRequest(root, values.base, values.head, mode, new Set([...tree.checked.map(({ entry }) => entry.headword), ...official.readings.map((r) => r.headword)]));
     errors.push(...pr.errors);
     summary += `, ${mode} pull request, ${pr.commits} commits checked`;
   }

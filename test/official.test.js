@@ -337,12 +337,12 @@ test('gitBlobSha matches git hash-object', () => {
 test('checkOfficial: stray files and directories', async (t) => {
   const root = mkdtempSync(join(tmpdir(), 'official-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  assert.deepEqual(await checkOfficial(root), { readings: [], examples: [], equivalents: [], errors: [] });
+  assert.deepEqual(await checkOfficial(root), { readings: [], examples: [], equivalents: [], etymologies: [], relations: [], errors: [] });
   mkdirSync(join(root, 'official/sub'), { recursive: true });
   writeFileSync(join(root, 'official/README.md'), 'x');
   writeFileSync(join(root, 'official/notes.txt'), 'x');
   assert.deepEqual((await checkOfficial(root)).errors, [
-    'official/notes.txt: not a shard <hh>.jsonl or one of README.md, sources.json, dropped.tsv, examples.jsonl, equivalents.jsonl',
+    'official/notes.txt: not a shard <hh>.jsonl or one of README.md, sources.json, dropped.tsv, examples.jsonl, equivalents.jsonl, etymologies.jsonl, relations.jsonl',
     'official/sub: not a regular file',
   ]);
 });

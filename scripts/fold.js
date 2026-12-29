@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkEntryFile, entryKey, entryPath, fromItaigi, readingIssues, serializeEntry } from '../lib/entry.js';
 import { headwordOf } from '../site/logic.js';
-import { moveEquivalents } from './equivalents.js';
+import { moveCardLines } from './equivalents.js';
 
 // The fold that moves a misspelt iTaigi reading onto its right spelling (roadmap § Typo fixes from
 // the accent review, § Audit): the wrong file folds into the right reading's file, or becomes it,
@@ -138,7 +138,7 @@ export async function planFolds(rows, folds, { ledger, refuse = () => undefined,
 // files of each, and the equivalents shards changed. The move goes first: it can rerun, while a rerun
 // after the deletes finds every fold applied and plans no move.
 export function writeFolds({ writes, deletes, equivalentMoves = [] }, base = root) {
-  const equivalents = moveEquivalents(equivalentMoves, base).length;
+  const equivalents = moveCardLines(equivalentMoves, base).length;
   for (const { path, text } of writes) writeFileSync(join(base, path), text);
   for (const path of deletes) unlinkSync(join(base, path));
   return { written: writes.length, deleted: deletes.length, equivalents };

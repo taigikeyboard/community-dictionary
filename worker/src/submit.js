@@ -1,5 +1,6 @@
 import { entryKey, entryPath, isHeadwordId, issue, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEntry, serializeEntry } from '../../lib/entry.js';
-import { addEquivalentLines, equivalentPath, prepareEquivalents } from '../../lib/equivalents.js';
+import { equivalentLines, equivalentPath, prepareEquivalents } from '../../lib/equivalents.js';
+import { etymologyLines, etymologyPath, isEtymologyPath, prepareEtymology } from '../../lib/etymologies.js';
 import { findReading, readingKey, shardPath } from '../../lib/official.js';
 import { api, GitHubError, graphql, installationToken } from './github.js';
 
@@ -19,7 +20,8 @@ const MAX_SUBMISSION_COMMITS = 20;
 const MAX_PULL_REQUEST_PAGES = 3;
 const ENTRY_FIELDS = ['accents', 'tags', 'place', 'examples', 'note', 'provenance'];
 
-// Every entry path a submission's commits have written or deleted, kept in its pull request body
+// Every entry path a submission's commits have written or deleted, and the etymologies shard it adds
+// to, kept in its pull request body
 // (GitHub's file listing would cost a call per pull request, and reports a changed pair as a rename
 // without the old path).
 const MARKER_NAME = 'community-dictionary-files';
@@ -116,7 +118,7 @@ function markerPaths(body, number) {
   if (!found) return [];
   try {
     const paths = JSON.parse(found[1]);
-    if (Array.isArray(paths)) return paths.filter((path) => typeof path === 'string' && parseEntryPath(path));
+    if (Array.isArray(paths)) return paths.filter((path) => typeof path === 'string' && (parseEntryPath(path) || isEtymologyPath(path)));
   } catch {
     // reported below
   }
@@ -257,14 +259,25 @@ function prBody(user, lines, paths) {
   ].join('\n');
 }
 
+const isTouched = (submissions, path, except = null) => submissions.some((s) => s !== except && s.paths.includes(path));
+
 // One open pull request per entry file: an edit or a new word whose file another open submission
 // (anyone's but `except`, the editor's own one being extended) already touches waits for that
 // review, so two pull requests never fight over one file (maintainer 2026-11-28). Paths, not keys:
 // the same contributor's key under an older login directory is not caught (needs an account
 // rename; CI's duplicate-pair check on the pull request head reports it).
 function refuseInReview(submissions, paths, except = null) {
-  const busy = paths.filter((path) => submissions.some((s) => s !== except && s.paths.includes(path)));
+  const busy = paths.filter((path) => isTouched(submissions, path, except));
   if (busy.length > 0) throw new SubmitError(409, 'in_review', { keys: [...new Set(busy.map((path) => parseEntryPath(path).key))] });
+}
+
+// The etymologies shards among `shards` (cardLineShards), for the marker. Two pull requests adding to
+// one shard would conflict on merge, so an origin waits while another open submission adds to the same
+// one; `keys` name the words in the refusal.
+function etymologyShards(submissions, shards, keys) {
+  const paths = [...shards.keys()].filter(isEtymologyPath);
+  if (paths.some((path) => isTouched(submissions, path))) throw new SubmitError(409, 'in_review', { keys });
+  return paths;
 }
 
 // D10: the file `entries/<login>/<key>.json` exists on the base branch, or one of `own` (the
@@ -345,23 +358,31 @@ function headwordNote(joined, fresh = null) {
   return fresh === 'shared' ? '\n\nreadings of one new headword' : '';
 }
 
-// The shards a new submission's equivalents go into (roadmap § Equivalents from the form): every
-// value on each card of `headwords`, credited to `login`; a value a card already has keeps its
-// line. One Blobs call, none without equivalents. → Map of path → the shard's new text.
-async function equivalentShards(repo, base, headwords, equivalents, login) {
-  const lines = Object.entries(equivalents).flatMap(([lang, values]) =>
-    headwords.flatMap((headword) => values.map((value) => ({ path: equivalentPath(lang, headword), line: { headword, value, source: login } }))),
-  );
+// The shards a submission's equivalents (roadmap § Equivalents from the form) and origin (§
+// Etymology; null: none) go into: each on every card of `headwords`, credited to `login`; a line a
+// card already has stays as it is. One Blobs call, none with nothing to add. → Map of path → the
+// shard's new text.
+async function cardLineShards(repo, base, headwords, { equivalents = {}, etymology = null }, login) {
+  const lines = headwords.flatMap((headword) => [
+    ...Object.entries(equivalents).flatMap(([lang, values]) =>
+      values.map((value) => ({ format: equivalentLines, path: equivalentPath(lang, headword), line: { headword, value, source: login } })),
+    ),
+    ...(etymology ? [{ format: etymologyLines, path: etymologyPath(headword), line: { headword, ...etymology, source: login } }] : []),
+  ]);
   const byPath = Map.groupBy(lines, ({ path }) => path);
   const paths = [...byPath.keys()];
   const texts = await repo.blobs(paths.map((path) => `${base.oid}:${path}`), 'text');
   const shards = new Map();
   for (const [i, path] of paths.entries()) {
-    const text = addEquivalentLines(texts[i], byPath.get(path).map(({ line }) => line));
+    const added = byPath.get(path);
+    const text = added[0].format.add(texts[i], added.map(({ line }) => line));
     if (text !== null) shards.set(path, text);
   }
   return shards;
 }
+
+// An origin as the pull request body names it.
+const etymologyLabel = ({ lang, word }) => `etymology ${lang}: ${word}`;
 
 export async function submitNew(env, user, body, now = Date.now()) {
   const words = body.words;
@@ -376,7 +397,8 @@ export async function submitNew(env, user, body, now = Date.now()) {
   const shared = body.sameHeadword === true && words.length > 1 ? newHeadwordId() : null;
   const prepared = words.map((word) => draftEntry(body, word, { ...identity, headword: shared ?? newHeadwordId() }));
   const { equivalents, issues: equivalentIssues } = prepareEquivalents(body.equivalents);
-  const issues = [...prepared.flatMap(({ issues: list }, i) => list.map((found) => ({ ...found, field: `words[${i}].${found.field}` }))), ...equivalentIssues];
+  const { etymology, issues: etymologyIssues } = prepareEtymology(body.etymology);
+  const issues = [...prepared.flatMap(({ issues: list }, i) => list.map((found) => ({ ...found, field: `words[${i}].${found.field}` }))), ...equivalentIssues, ...etymologyIssues];
   if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
 
   let entries = prepared.map(({ entry }) => entry);
@@ -394,7 +416,7 @@ export async function submitNew(env, user, body, now = Date.now()) {
   await refuseHeldKeys(repo, base, user.login, submissions.filter(isOwn(user)), keys);
   refuseInReview(submissions, paths);
   // a word an official dictionary has sits on the official card whatever its file says
-  // (scripts/compile.js withOfficial), so its file and its equivalents take that headword
+  // (scripts/compile.js withOfficial), so its file, its equivalents and its origin take that headword
   const official = await officialHeadwords(repo, base, keys);
   entries = entries.map((entry, i) => ({ ...entry, headword: official.get(keys[i]) ?? joined?.headword ?? entry.headword }));
   const joins = joined && entries.some((entry) => entry.headword === joined.headword);
@@ -402,13 +424,40 @@ export async function submitNew(env, user, body, now = Date.now()) {
 
   const title = entries.length === 1 ? `add ${safeLabel(entries[0])}` : `add ${entries.length} words`;
   const message = (entries.length === 1 ? title : `${title}\n\n${entries.map(safeLabel).join('\n')}`) + headwordNote(joins ? joined : null, isShared ? 'shared' : null);
-  // the equivalents belong to each word's card: the official one, the joined one or its own new one
-  const shards = await equivalentShards(repo, base, [...new Set(entries.map((entry) => entry.headword))], equivalents, user.login);
+  // the equivalents and the origin belong to each word's card: the official one, the joined one or its own new one
+  const shards = await cardLineShards(repo, base, [...new Set(entries.map((entry) => entry.headword))], { equivalents, etymology }, user.login);
+  const origins = etymologyShards(submissions, shards, keys);
   const sha = await repo.createCommit(base, new Map([...entries.map((entry, i) => [paths[i], serializeEntry(entry)]), ...shards]), message, user);
   const branch = await repo.createBranch(ownBranch(user, keys[0]), sha, submissions);
-  // the pull request body names the equivalents too; its file marker lists entry files only
-  const lines = codeBlock([...entries.map(wordLabel), ...Object.entries(equivalents).map(([lang, values]) => `${lang}: ${values.join('、')}`)]);
-  return repo.openPullRequest(branch, title, prBody(user, lines, paths));
+  // the pull request body names the equivalents and the origin too; its file marker leaves the equivalents' shards out
+  const lines = codeBlock([...entries.map(wordLabel), ...Object.entries(equivalents).map(([lang, values]) => `${lang}: ${values.join('、')}`), ...(etymology ? [etymologyLabel(etymology)] : [])]);
+  return repo.openPullRequest(branch, title, prBody(user, lines, [...paths, ...origins]));
+}
+
+// 加詞源 (roadmap § Etymology): `etymology` on the card of the reading `reading` names (an entry file
+// or an official reading, as a join does; a word an official dictionary has takes the official
+// headword, as in submitNew). It writes no entry file, so it blocks no one's edit; an origin the card already has is refused as unchanged.
+export async function submitEtymology(env, user, body) {
+  checkReadingPath(body.reading, 'reading');
+  const { etymology, issues } = prepareEtymology(body.etymology);
+  if (etymology === null && issues.length === 0) issues.push(issue('originWord', 'required'));
+  if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
+
+  const repo = new Repo(env, await installationToken(env));
+  const { base, submissions } = await repo.snapshot();
+  checkCaps(env, user, submissions);
+  const reading = await joinedReading(repo, base, body.reading);
+  const officialKey = readingKey(body.reading);
+  const key = officialKey ?? parseEntryPath(body.reading).key;
+  const headword = (officialKey === null ? (await officialHeadwords(repo, base, [key])).get(key) : null) ?? reading.headword;
+  const shards = await cardLineShards(repo, base, [headword], { etymology }, user.login);
+  if (shards.size === 0) throw new SubmitError(400, 'unchanged');
+  const origins = etymologyShards(submissions, shards, [key]);
+
+  const title = `etymology of ${safeLabel(reading)}`;
+  const sha = await repo.createCommit(base, shards, title, user);
+  const branch = await repo.createBranch(ownBranch(user, key), sha, submissions);
+  return repo.openPullRequest(branch, title, prBody(user, codeBlock([wordLabel(reading), etymologyLabel(etymology)]), origins));
 }
 
 // The entry at `path`, whoever contributed it (D11): read from the editor's own open submission
@@ -492,7 +541,7 @@ export async function submitEdit(env, user, body) {
 export async function listOwn(env, user) {
   const repo = new Repo(env, await installationToken(env));
   const { submissions } = await repo.snapshot();
-  const files = submissions.filter(isOwn(user)).flatMap((s) => s.paths.map((path) => ({ path, submission: s })));
+  const files = submissions.filter(isOwn(user)).flatMap((s) => s.paths.filter(parseEntryPath).map((path) => ({ path, submission: s })));
   const texts = await repo.blobs(files.map(({ path, submission }) => `${submission.head.oid}:${path}`), 'text');
   return files.flatMap(({ path, submission }, i) =>
     texts[i] === null ? [] : [{ path, entry: JSON.parse(texts[i]), pullRequest: { url: submission.url, number: submission.number } }],

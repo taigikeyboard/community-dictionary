@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { entryKey, NOREPLY_RE, serializeEntry } from '../lib/entry.js';
 import { spellingProblems } from '../scripts/check-spelling.js';
 import { checkTree } from '../scripts/check-tree.js';
-import { cardEquivalents, communityEquivalents, groupEntries, searchRow, toCsv, withAudio, withEquivalents, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
+import { cardEquivalents, cardEtymologies, cardRelations, communityEquivalents, groupEntries, searchRow, toCsv, withAudio, withEquivalents, withEtymologies, withOfficial, withOtherHeadwords } from '../scripts/compile.js';
 import { officialHeadword, packOfficialRow, unpackOfficialRow } from '../lib/official.js';
 import { csvSource, parseCsv, rowsToEntries } from '../scripts/import-batch.js';
 import { romanize } from '../scripts/romanize.js';
@@ -300,7 +300,7 @@ test('validatePullRequest (submission): files outside entries/, foreign author, 
   git(['merge', '-q', '--no-edit', 'main']);
   const merge = git(['rev-parse', 'HEAD']);
   assert.deepEqual(validatePullRequest(root, base, merge, 'submission').errors, [
-    '.github/workflows/evil.yml: a submission may only change entries/ and add to equivalents/',
+    '.github/workflows/evil.yml: a submission may only change entries/ and add to equivalents/ and etymologies/',
     `${outside}: .github/workflows/evil.yml belongs to contributor unknown, not commit author 583231`,
     `${bot}: author someone@example.com is not a GitHub noreply address <id>+<login>@users.noreply.github.com`,
     `${merge}: a submission may not contain merge commits`,
@@ -367,8 +367,8 @@ test('compile merges attestations of one pair into one row', async () => {
   assert.deepEqual(rows[0].attestations.map((a) => a.contributor), ['mallory', 'octocat']);
   assert.equal(
     toCsv(rows),
-    'key,hanji,tl,accents,tags,place,examples,note,contributors,headword,zh,en,ja\r\n' +
-      `${KEY},八,pueh,三峽偏泉腔; 鹿港偏泉腔,食食; 𨑨迌,,,"a, ""b""\n鹿港講 pueh。",mallory; octocat,${KEY},,,\r\n`,
+    'key,hanji,tl,accents,tags,place,examples,note,contributors,headword,zh,en,ja,etymology\r\n' +
+      `${KEY},八,pueh,三峽偏泉腔; 鹿港偏泉腔,食食; 𨑨迌,,,"a, ""b""\n鹿港講 pueh。",mallory; octocat,${KEY},,,,\r\n`,
   );
 });
 
@@ -380,7 +380,7 @@ test('compile: a row takes its earliest attestation’s headword; search.json wr
   assert.equal(searchRow(row).headword, 'aaaaaaaaaaaaaaaa');
   const [own] = groupEntries([{ key: KEY, entry: accentEntry() }]);
   assert.ok(!('headword' in searchRow(own)));
-  assert.match(toCsv([row]), /,mallory; octocat,aaaaaaaaaaaaaaaa,,,\r\n$/);
+  assert.match(toCsv([row]), /,mallory; octocat,aaaaaaaaaaaaaaaa,,,,\r\n$/);
 });
 
 test('pullRequestMode', () => {
@@ -406,7 +406,7 @@ test('validatePullRequest: official/ changes only through the import', async (t)
   const head = commit(OCTOCAT, 'import');
   assert.deepEqual(validatePullRequest(root, base, head, 'import').errors, ['README.md: an official import may only change official/']);
   assert.deepEqual(validatePullRequest(root, base, head, 'outside').errors, ['official/0a.jsonl: official readings change only through the weekly import']);
-  assert.ok(validatePullRequest(root, base, head, 'submission').errors.includes('official/0a.jsonl: a submission may only change entries/ and add to equivalents/'));
+  assert.ok(validatePullRequest(root, base, head, 'submission').errors.includes('official/0a.jsonl: a submission may only change entries/ and add to equivalents/ and etymologies/'));
 });
 
 test('validatePullRequest (outside): entries/ is off limits, other files are not', async (t) => {
@@ -453,7 +453,55 @@ test('communityEquivalents: a row takes its card headword’s lines; a line no c
   assert.deepEqual(byKey.get(KEY), { zh: ['八', '捌'], en: ['eight'], ja: [] });
   assert.deepEqual(orphans.map((o) => o.value), ['九']);
   // the CSV keeps the entry's own headword column but the card's equivalents
-  assert.match(toCsv([row], byKey), new RegExp(`,octocat,${KEY},"八\n捌",eight,\r\n$`));
+  assert.match(toCsv([row], byKey), new RegExp(`,octocat,${KEY},"八\n捌",eight,,\r\n$`));
+});
+
+test('validatePullRequest (submission): an origin goes on any reading’s headword, only added, credited to its author', (t) => {
+  const { root, write, commit, git, base } = makeRepo(t);
+  git(['checkout', '-q', '-b', 'submit/583231/x']);
+  const known = 'aaaaaaaaaaaaaaaa';
+  const line = (headword, word, source = 'octocat') => JSON.stringify({ headword, lang: 'ja', word, source });
+  write('etymologies/aa.jsonl', `${line(known, '切手')}\n`);
+  const added = commit(OCTOCAT, 'add');
+  const headwords = new Set([known]);
+  assert.deepEqual(validatePullRequest(root, base, added, 'submission', headwords), { errors: [], commits: 1 });
+  assert.deepEqual(validatePullRequest(root, base, added, 'outside', headwords).errors, ['etymologies/aa.jsonl: etymologies change only through the maintainers and the submission form']);
+
+  write('etymologies/aa.jsonl', `${line(known, '郵便', 'mallory')}\n`);
+  write('etymologies/ff.jsonl', `${line('ffffffffffffffff', '切手')}\n`);
+  const foreign = commit(OCTOCAT, 'foreign');
+  assert.deepEqual(validatePullRequest(root, added, foreign, 'submission', headwords).errors, [
+    `etymologies/ff.jsonl line ${line('ffffffffffffffff', '切手')} is not on the headword of any reading`,
+    `${foreign}: etymologies/aa.jsonl may only gain lines in a submission, the others kept in order`,
+    `${foreign}: etymologies/aa.jsonl line ${line(known, '郵便', 'mallory')} must name commit author octocat as its source`,
+  ]);
+});
+
+test('cardEtymologies + withEtymologies: official, then community; a kana loanword is its own; official.json round-trips them', () => {
+  const [a, b, c, d] = ['a', 'b', 'c', 'd'].map((x) => x.repeat(16));
+  const official = (tags) => ({ sources: [{ source: 'kautian', id: '49' }], accents: [], tags });
+  const row = (headword, hanji, tags = []) => ({ key: headword, headword, hanji, tl: 'a', official: official(tags), attestations: [] });
+  const rows = [row(a, '切手'), row(b, 'おもちゃ', ['外來語']), row(c, 'の', []), row(d, 'バター', ['外來語'])];
+  const cards = cardEtymologies(
+    rows,
+    [{ headword: a, origins: [{ lang: 'ja', word: '' }, { lang: 'pt', word: '' }] }],
+    [{ headword: a, lang: 'ja', word: '切手', source: 'octocat' }, { headword: d, lang: 'en', word: 'butter', source: 'octocat' }],
+  );
+  assert.deepEqual(Object.fromEntries(cards), { [a]: [['pt', ''], ['ja', '切手']], [b]: [['ja', 'おもちゃ']], [d]: [['ja', 'バター'], ['en', 'butter']] });
+  const [placed] = withEtymologies(rows, cards);
+  const packed = packOfficialRow({ ...placed, poj: '', tps: '' });
+  assert.deepEqual(unpackOfficialRow(packed).etymology, [['pt', ''], ['ja', '切手']]);
+  assert.ok(!('equivalents' in unpackOfficialRow(packed)));
+  assert.ok(!('etymology' in unpackOfficialRow(packOfficialRow({ ...rows[2], poj: '', tps: '' }))));
+  assert.match(toCsv(groupEntries([{ key: KEY, entry: accentEntry() }]), new Map(), new Map([[KEY, [['ja', '切手'], ['en', 'x']]]])), /,"ja: 切手\nen: x"\r\n$/);
+});
+
+test('cardRelations: each word as the reading its own card leads with, once; a word with no card left out', async () => {
+  const [fast, quick] = await Promise.all(['1', '2'].map((id) => officialHeadword('kautian', id)));
+  const row = (key, headword, hanji, tl, main) => ({ key, headword, hanji, tl, official: { sources: [], accents: [], tags: [], ...(main && { main }) }, attestations: [] });
+  const rows = [row('k1', fast, '緊', 'kín', true), row('k2', quick, '快', 'khuì', false), row('k3', quick, '快', 'khuài', true)];
+  const relations = await cardRelations(rows, [{ headword: fast, id: '1', synonyms: ['2', '3'], antonyms: ['3'] }]);
+  assert.deepEqual(Object.fromEntries(relations), { [fast]: { synonyms: [['快', 'khuài']] } });
 });
 
 test('cardEquivalents + withEquivalents: official first, each value once, on the card\'s first row only; official.json round-trips them', () => {
@@ -487,7 +535,7 @@ test('cardEquivalents + withEquivalents: official first, each value once, on the
 
 test('CSV neutralizes formula-like cells', () => {
   const rows = groupEntries([{ key: KEY, entry: { ...accentEntry(), note: '=HYPERLINK("x")' } }]);
-  assert.match(toCsv(rows), new RegExp(`,"'=HYPERLINK\\(""x""\\)",octocat,${KEY},,,\r\n$`));
+  assert.match(toCsv(rows), new RegExp(`,"'=HYPERLINK\\(""x""\\)",octocat,${KEY},,,,\r\n$`));
 });
 
 test('groupEntries: community words first, then case- and tone-free Tâi-lô, punctuation last', async () => {

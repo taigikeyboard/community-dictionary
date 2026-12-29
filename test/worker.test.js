@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import { entryKey, serializeEntry } from '../lib/entry.js';
 import { serializeEquivalent } from '../lib/equivalents.js';
+import { etymologyLines } from '../lib/etymologies.js';
 import { serializeReading, shardPath } from '../lib/official.js';
 import worker from '../worker/src/index.js';
 import { clearTokenCache } from '../worker/src/github.js';
@@ -366,6 +367,61 @@ describe('new submission', () => {
     // words that part this way are not noted as sharing one new headword
     assert.equal((await post('/submit', { ...form, words, sameHeadword: true })).status, 200);
     assert.doesNotMatch(gh.commits.at(-1).message, /one new headword/);
+  });
+
+  it('puts a new word’s origin on its card', async () => {
+    const other = await seedReading();
+    const etymology = { lang: 'ja', word: ' 八 ' };
+    assert.equal((await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], join: other, ...form, etymology })).status, 200);
+    const branch = gh.branches.get(gh.pulls[0].head.ref);
+    assert.equal(branch.get('etymologies/aa.jsonl'), `${etymologyLines.serialize({ headword: JOINED, lang: 'ja', word: '八', source: 'octocat' })}\n`);
+    assert.match(gh.pulls[0].body, /\netymology ja: 八\n/);
+  });
+
+  it('加詞源: adds one line on the card of the reading named, once; no entry file changes', async () => {
+    const reading = await seedReading();
+    const etymology = { lang: 'ja', word: '八' };
+    const res = await post('/etymology', { reading, etymology });
+    assert.equal(res.status, 200);
+    assert.equal(res.data.pullRequest.number, gh.pulls[0].number);
+    const line = etymologyLines.serialize({ headword: JOINED, lang: 'ja', word: '八', source: 'octocat' });
+    assert.equal(gh.branches.get(gh.pulls[0].head.ref).get('etymologies/aa.jsonl'), `${line}\n`);
+    assert.equal(gh.commits.length, 1);
+    assert.equal(gh.commits[0].message, 'etymology of 八 peh');
+
+    // a second origin for the card would conflict with the first until it is merged
+    const second = await post('/etymology', { reading, etymology: { lang: 'en', word: 'eight' } });
+    assert.deepEqual([second.status, second.data.error, second.data.keys], [409, 'in_review', [await entryKey('八', 'peh')]]);
+    // the shard is no entry, so 我貢獻 ê 詞 leaves it out
+    assert.deepEqual((await get('/mine')).data.submissions, []);
+    closePulls();
+
+    gh.branches.get('main').set('etymologies/aa.jsonl', `${line}\n`);
+    const again = await post('/etymology', { reading, etymology });
+    assert.deepEqual([again.status, again.data.error], [400, 'unchanged']);
+    const gone = await post('/etymology', { reading: 'entries/octocat/ffffffffffffffff.json', etymology });
+    assert.equal(gone.status, 404);
+    assert.equal(gh.commits.length, 1);
+  });
+
+  it('加詞源: a word that became official since takes the official headword', async () => {
+    const reading = await seedReading();
+    const key = await entryKey('八', 'peh');
+    const official = { key, hanji: '八', tl: 'peh', headword: 'bbbbbbbbbbbbbbbb', sources: [{ source: 'kautian', id: '49' }], accents: [] };
+    gh.branches.get('main').set(shardPath(key), `${serializeReading(official)}\n`);
+    assert.equal((await post('/etymology', { reading, etymology: { lang: 'ja', word: '八' } })).status, 200);
+    const branch = gh.branches.get(gh.pulls[0].head.ref);
+    assert.ok(branch.has('etymologies/bb.jsonl') && !branch.has('etymologies/aa.jsonl'));
+  });
+
+  it('加詞源: refuses a missing origin or a bad path before calling GitHub', async () => {
+    const reading = await seedReading();
+    gh.calls.length = 0;
+    const codes = (res) => [res.status, ...res.data.issues.map(({ field, code }) => `${field} ${code}`)];
+    assert.deepEqual(codes(await post('/etymology', { reading })), [400, 'originWord required']);
+    assert.deepEqual(codes(await post('/etymology', { reading, etymology: { lang: 'xx', word: 'x' } })), [400, 'originLang unknown_choice']);
+    assert.deepEqual(codes(await post('/etymology', { reading: 'README.md', etymology: { lang: 'ja', word: 'x' } })), [400, 'reading not_entry_path']);
+    assert.equal(gh.calls.length, 0);
   });
 
   it('refuses an equivalent past the limits before calling GitHub', async () => {

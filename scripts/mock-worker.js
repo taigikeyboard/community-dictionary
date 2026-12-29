@@ -97,14 +97,17 @@ writeFileSync(join(dist, 'search.json'), JSON.stringify(rows));
 const official = JSON.parse(readFileSync(join(dist, 'official.json'), 'utf8'));
 const officialRows = official.map(unpackOfficialRow);
 const examples = new Map();
+const relations = new Map();
 for (const file of readdirSync(join(dist, 'cards'))) {
   for (const [key, card] of Object.entries(JSON.parse(readFileSync(join(dist, 'cards', file), 'utf8')))) {
     const row = card.rows.map(unpackStoredRow).find((stored) => stored.key === key);
-    if (card.examples) examples.set(headwordOf(row), card.examples);
+    const { rows: _, examples: own, ...words } = card;
+    if (own) examples.set(headwordOf(row), own);
+    relations.set(headwordOf(row), words);
   }
 }
 const loaded = [...rows, ...officialRows].map((row) => ({ ...row, headword: headwordOf(row) }));
-await writeCards(dist, loaded, [...rows, ...official], examples);
+await writeCards(dist, loaded, [...rows, ...official], examples, relations);
 // the homepage's newest words include the fake ones (the tag counts stay as built)
 writeFileSync(join(dist, 'home.json'), JSON.stringify(buildHome(rows, officialRows, addedTimes(fileURLToPath(new URL('..', import.meta.url))))));
 const config = join(dist, 'site', 'config.js');

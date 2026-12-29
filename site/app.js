@@ -4,6 +4,7 @@ import { cardList, referenceCard } from './cards.js';
 import { discussionSection } from './discussion.js';
 import { loadCard, loadHome, loadReference, loadRows } from './data.js';
 import { h } from './dom.js';
+import { renderAddEtymology } from './etymology-page.js';
 import { homeWords, sectionHead } from './home.js';
 import { contributorIndex, headwordGroups, parseRoute, questionsRoute, wordRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
@@ -55,19 +56,19 @@ const discussions = (groups, user, { plain = false } = {}) =>
 
 // A cards page: `title` over a lead line (a tag's Tâi-lô), then the words `pick(rows)` chooses,
 // as headword cards (each with every reading of its headword); a failed load says so in place of
-// the cards. `load` gives { rows, examples }: every word by default, the word page its own card's
+// the cards. `load` gives { rows, examples, relations }: every word by default, the word page its own card's
 // (data.js loadCard). Without `headword` (the word page, whose title already names the word) the
 // list is the word page's own.
-const everyWord = async () => ({ rows: await loadRows(), examples: null });
+const everyWord = async () => ({ rows: await loadRows(), examples: null, relations: null });
 function renderCards(title, lead, pick, { headword = true, above = [], load = everyWord } = {}) {
   document.title = pageTitle(title);
   const list = h('div', { class: headword ? 'cards' : 'cards cards-word' });
   view.replaceChildren(backButton(), hero(title, lead, { isReading: true }), ...above, list);
   // the session decides which attestation a card's 修改 edits (one's own, else the earliest)
   Promise.all([load(), currentUser()])
-    .then(([{ rows, examples }, user]) => {
+    .then(([{ rows, examples, relations }, user]) => {
       const groups = headwordGroups(pick(rows), rows);
-      cardList(list, groups, { headword, user, examples });
+      cardList(list, groups, { headword, user, examples, relations });
       if (!headword && list.isConnected) list.after(...discussions(groups, user));
     })
     .catch(() => list.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
@@ -151,12 +152,13 @@ async function renderPlain() {
   const groups = cards.flatMap(({ rows }, i) => headwordGroups(wordsSpelled(rows, ...words[i]), rows));
   if (groups.length === 0) return;
   const list = h('div', { class: 'cards cards-word' });
-  cardList(list, groups, { headword: false, user, examples: new Map(cards.flatMap(({ examples }) => [...examples])) });
+  const merged = (field) => new Map(cards.flatMap((card) => [...card[field]]));
+  cardList(list, groups, { headword: false, user, examples: merged('examples'), relations: merged('relations') });
   view.replaceChildren(backButton(), hero(view.querySelector('h1').textContent, null, { isReading: true }), list, ...discussions(groups, user, { plain: true }));
 }
 
 // Hash routes (logic.js parseRoute): the homepage at #/ and any unknown hash, the 揣詞 page at
-// #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 貢獻者 at #/contributors, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, cards at #/tag/<name>, #/contributor/<name> and
+// #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 貢獻者 at #/contributors, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, 加詞源 at #/etymology/<key>, cards at #/tag/<name>, #/contributor/<name> and
 // #/word/<hanji>/<tl>, a reference word at #/ref/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
 function route() {
   if (plain !== undefined) return void renderPlain().catch((error) => console.warn('plain.cards.failed', error));
@@ -173,6 +175,7 @@ function route() {
   else if (target.page === 'edit') renderEdit(target.login, target.key);
   else if (target.page === 'attest') renderAttest(target.key);
   else if (target.page === 'add') renderAddReading(target.key);
+  else if (target.page === 'etymology') renderAddEtymology(target.key);
   else if (target.page === 'tag') renderTag(target.tag);
   else if (target.page === 'contributor') renderContributor(target.name);
   else if (target.page === 'contributors') renderContributors();

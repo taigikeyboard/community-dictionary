@@ -3,23 +3,23 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { AUDIO_SOURCES, audioText, MANIFEST_PATH, parseManifest } from '../lib/audio.js';
 import { cardsFile, credit, fromItaigi, pairText } from '../lib/entry.js';
-import { foldSearch } from '../site/logic.js';
-import { officialHeadword, packOfficialRow } from '../lib/official.js';
+import { foldSearch, headwordGroups, LOANWORD_TAG, rowTags } from '../site/logic.js';
+import { officialHeadword, packOfficialRow, RELATION_KINDS } from '../lib/official.js';
 import { packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
-import { checkEquivalents, checkOfficial, checkTree } from './check-tree.js';
+import { checkEquivalents, checkEtymologies, checkOfficial, checkTree } from './check-tree.js';
 import { quotedExamples } from './quoted-examples.js';
 import { buildReference, readReference, referenceSummary } from './reference.js';
 
-// Compiles entries/, official/ and equivalents/ into the site's rows, one per (Hanji, Tâi-lô) key listing every
+// Compiles entries/, official/, equivalents/ and etymologies/ into the site's rows, one per (Hanji, Tâi-lô) key listing every
 // attesting contributor and the headword the row belongs to: dist/search.json (every row with an
 // attestation), dist/official.json (official readings no one has attested) and dist/dictionary.csv
 // (community data only, CC0); plus dist/reference.json, the reference dictionaries' readings none of
 // those rows hold (scripts/reference.js, CC BY-SA 4.0).
 
 // new columns go last, so a reader that counts columns keeps working (headword, then the
-// community's equivalents, roadmap § Equivalents); meaning left with § 解說 folds into 說明
-const CSV_HEADER = `key,hanji,tl,accents,tags,place,examples,note,contributors,headword,${EQUIVALENT_LANGS.join(',')}`;
+// community's equivalents, roadmap § Equivalents, and origins, § Etymology); meaning left with § 解說 folds into 說明
+const CSV_HEADER = `key,hanji,tl,accents,tags,place,examples,note,contributors,headword,${EQUIVALENT_LANGS.join(',')},etymology`;
 const FORMULA_START_RE = /^[=+\-@\t\r]/;
 const NEEDS_QUOTES_RE = /[",\n]/;
 
@@ -113,8 +113,9 @@ function csvCell(value) {
 }
 
 // List-valued columns join with "; "; free-text columns join distinct values with a newline, as
-// do a row's equivalents (`equivalents`: row key → { lang: [value] }, communityEquivalents).
-export function toCsv(rows, equivalents = new Map()) {
+// do a row's equivalents (`equivalents`: row key → { lang: [value] }, communityEquivalents) and its
+// card's origins (`etymologies`: row key → [[lang, word]]), as "ja: 切手".
+export function toCsv(rows, equivalents = new Map(), etymologies = new Map()) {
   const lines = [CSV_HEADER];
   for (const { key, headword, hanji, tl, attestations } of rows) {
     const pick = (field) => attestations.map((a) => a[field]);
@@ -131,6 +132,7 @@ export function toCsv(rows, equivalents = new Map()) {
       unique(attestations.flatMap(credit)).join('; '),
       headword,
       ...EQUIVALENT_LANGS.map((lang) => (equivalents.get(key)?.[lang] ?? []).join('\n')),
+      (etymologies.get(key) ?? []).map(([lang, word]) => `${lang}: ${word}`).join('\n'),
     ];
     lines.push(cells.map(csvCell).join(','));
   }
@@ -166,12 +168,13 @@ export function withAudio(rows, manifestText) {
 const examplesByHeadword = (lines, quoted) => new Map([...lines.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])]), ...quoted]);
 
 // The word page's files (roadmap § Faster cold start C2): dist/<cardsFile(key)>, all 256 prefixes
-// written (an empty one when no key has it), { key: { rows, examples? } } for every row: `rows` its
+// written (an empty one when no key has it), { key: { rows, examples?, synonyms?, antonyms? } } for every row: `rows` its
 // headword's rows and the rows lending that headword a reading (official.otherAccents), in load
 // order and in their search.json / official.json form (`stored`, parallel to `rows`), so
 // logic.js headwordGroups draws the card it draws from every row; `examples` the headword's
-// (examplesByHeadword), left out when it has none.
-export async function writeCards(outDir, rows, stored, examples) {
+// (examplesByHeadword), `synonyms` and `antonyms` its words' [hanji, tl] (`relations`,
+// cardRelations), each left out when it has none.
+export async function writeCards(outDir, rows, stored, examples, relations = new Map()) {
   const members = new Map();
   const add = (headword, i) => members.set(headword, (members.get(headword) ?? new Set()).add(i));
   for (const [i, row] of rows.entries()) {
@@ -183,7 +186,7 @@ export async function writeCards(outDir, rows, stored, examples) {
   const payload = (headword) => {
     if (!payloads.has(headword)) {
       const own = examples.get(headword);
-      payloads.set(headword, JSON.stringify({ rows: [...members.get(headword)].map((i) => stored[i]), ...(own?.length && { examples: own }) }));
+      payloads.set(headword, JSON.stringify({ rows: [...members.get(headword)].map((i) => stored[i]), ...(own?.length && { examples: own }), ...relations.get(headword) }));
     }
     return payloads.get(headword);
   };
@@ -231,30 +234,76 @@ export function cardEquivalents(official, community) {
 // The rows, in the order the site loads them (search.json's, then official.json's), each card's
 // equivalents (`cards`, cardEquivalents) on its first row as `equivalents`: the site's search and
 // cards read them from there (site/logic.js searchEquivalents, site/cards.js).
-export function withEquivalents(rows, cards) {
+export const withEquivalents = (rows, cards) => onFirstRow(rows, cards, 'equivalents');
+
+function onFirstRow(rows, cards, field) {
   const placed = new Set();
   return rows.map((row) => {
     if (placed.has(row.headword) || !cards.has(row.headword)) return row;
     placed.add(row.headword);
-    return { ...row, equivalents: cards.get(row.headword) };
+    return { ...row, [field]: cards.get(row.headword) };
   });
 }
 
+const KANA_RE = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
+
+// Each card's origins (roadmap § Etymology) by headword, [[lang, word]]: 教典's (`official`,
+// official/etymologies.jsonl), then the community's (`community`, etymologies/), each once; a
+// language alone gives way to the same language with its word. A loanword card (tagged 外來語)
+// written in kana (バター) leads with its own spelling as its Japanese origin, unless one is given.
+export function cardEtymologies(rows, official, community) {
+  const byHeadword = new Map();
+  const add = (headword, { lang, word }) => byHeadword.set(headword, [...(byHeadword.get(headword) ?? []), [lang, word]]);
+  for (const line of official) for (const origin of line.origins) add(line.headword, origin);
+  for (const line of community) add(line.headword, line);
+  for (const [headword, origins] of byHeadword) {
+    const kept = origins.filter(([lang, word], i) =>
+      word === '' ? !origins.some((other) => other[0] === lang && other[1] !== '') : origins.findIndex((other) => other[0] === lang && other[1] === word) === i,
+    );
+    byHeadword.set(headword, kept);
+  }
+  for (const [headword, card] of Map.groupBy(rows, (row) => row.headword)) {
+    const kana = card.find((row) => KANA_RE.test(row.hanji));
+    if (!kana || !card.some((row) => rowTags(row).includes(LOANWORD_TAG))) continue;
+    const given = byHeadword.get(headword) ?? [];
+    if (!given.some(([lang]) => lang === 'ja')) byHeadword.set(headword, [['ja', kana.hanji], ...given]);
+  }
+  return byHeadword;
+}
+
+// The rows with each card's origins on its first row as `etymology`, as withEquivalents places the
+// equivalents: site/cards.js reads them from there.
+export const withEtymologies = (rows, cards) => onFirstRow(rows, cards, 'etymology');
+
+// 教典's 近義 / 反義 (official/relations.jsonl) by headword, for the card files: { synonyms?,
+// antonyms? }, each a list of the words' [hanji, tl], the reading their own card leads with
+// (site/logic.js headwordGroups), each once.
+export async function cardRelations(rows, relations) {
+  const ids = new Set(relations.flatMap((line) => RELATION_KINDS.flatMap((kind) => line[kind])));
+  const headwordOf = new Map(await Promise.all([...ids].map(async (id) => [id, await officialHeadword('kautian', id)])));
+  const leadOf = new Map(headwordGroups(rows, rows).map(([lead]) => [lead.headword, [lead.hanji, lead.tl]]));
+  const words = (list) => [...new Map(list.map((id) => leadOf.get(headwordOf.get(id))).filter(Boolean).map((word) => [word.join('\n'), word])).values()];
+  return new Map(
+    relations.map((line) => [line.headword, Object.fromEntries(RELATION_KINDS.map((kind) => [kind, words(line[kind])]).filter(([, list]) => list.length > 0))]),
+  );
+}
+
 // Writes the dist/ files the header names, and dist/cards/; returns false (after logging)
-// on invalid entries, official readings or equivalents.
+// on invalid entries, official readings, equivalents or etymologies.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
 // command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule.
 export async function compile(root, { romanize } = {}) {
-  const [{ checked, errors, count }, official, equivalents, readings] = await Promise.all([
+  const [{ checked, errors, count }, official, equivalents, etymologies, readings] = await Promise.all([
     checkTree(root),
     checkOfficial(root),
     checkEquivalents(root),
+    checkEtymologies(root),
     readReference(root),
   ]);
-  const problems = [...errors, ...official.errors, ...equivalents.errors];
+  const problems = [...errors, ...official.errors, ...equivalents.errors, ...etymologies.errors];
   if (problems.length > 0) {
     for (const e of problems) console.error(e);
-    console.error(`compile: ${problems.length} errors in entries/, official/ or equivalents/; run npm run validate`);
+    console.error(`compile: ${problems.length} errors in entries/, official/, equivalents/ or etymologies/; run npm run validate`);
     return false;
   }
   const community = groupEntries(checked);
@@ -267,16 +316,22 @@ export async function compile(root, { romanize } = {}) {
   const { byKey, kept, orphans } = communityEquivalents(rows, equivalents.lines);
   // a warning in the pull request's checks, never an error: a contributor's join may leave one
   for (const o of orphans) console.log(`::warning::equivalents/${o.lang}: ${o.headword} "${o.value}" names no card; move it to the card its words joined`);
-  await writeFile(join(outDir, 'dictionary.csv'), toCsv(community, byKey));
+  const headwords = new Set(rows.map((row) => row.headword));
+  const origins = etymologies.lines.filter((line) => headwords.has(line.headword));
+  for (const o of etymologies.lines) if (!headwords.has(o.headword)) console.log(`::warning::etymologies/: ${o.headword} "${o.lang} ${o.word}" names no card; move it to the card its words joined`);
+  // community data only: neither 教典's origins nor those read off a kana spelling
+  const givenOrigins = Map.groupBy(origins, (line) => line.headword);
+  const originsByKey = new Map(rows.map((row) => [row.key, (givenOrigins.get(row.headword) ?? []).map(({ lang, word }) => [lang, word])]));
+  await writeFile(join(outDir, 'dictionary.csv'), toCsv(community, byKey, originsByKey));
   // orderRows puts the unattested rows last, so `rows` is already the order the site loads them in
-  const loadOrder = withEquivalents(rows, cardEquivalents(official.equivalents, kept));
+  const loadOrder = withEtymologies(withEquivalents(rows, cardEquivalents(official.equivalents, kept)), cardEtymologies(rows, official.etymologies, origins));
   const attested = loadOrder.filter((row) => row.attestations.length > 0).map((row) => searchRow(row, romanize));
   // packed (lib/official.js); the site unpacks them (site/data.js)
   const unattested = loadOrder.filter((row) => row.attestations.length === 0).map((row) => packOfficialRow({ ...row, ...romanize?.(row.tl) }));
   await writeFile(join(outDir, 'search.json'), `${JSON.stringify(attested)}\n`);
   await writeFile(join(outDir, 'official.json'), `${JSON.stringify(unattested)}\n`);
   const quoted = quotedExamples(rows, official.examples);
-  await writeCards(outDir, loadOrder, [...attested, ...unattested], examplesByHeadword(official.examples, quoted));
+  await writeCards(outDir, loadOrder, [...attested, ...unattested], examplesByHeadword(official.examples, quoted), await cardRelations(rows, official.relations));
   const reference = buildReference(readings, new Set(rows.map((row) => pairText(row.hanji, row.tl))));
   const packed = orderReference(reference.rows).map((row) => packReferenceRow({ ...row, ...romanize?.(row.tl) }));
   await writeFile(join(outDir, REFERENCE_FILE), `${JSON.stringify(packed)}\n`);

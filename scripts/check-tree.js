@@ -2,13 +2,18 @@ import { readdir, readFile } from 'node:fs/promises';
 import { basename, join, relative, sep } from 'node:path';
 import { checkEntryFile, duplicatePairErrors, ENTRIES_DIR } from '../lib/entry.js';
 import { checkEquivalentsFile, EQUIVALENTS_DIR } from '../lib/equivalents.js';
+import { checkEtymologiesFile, ETYMOLOGIES_DIR } from '../lib/etymologies.js';
 import {
   checkExamplesFile,
   checkOfficialEquivalentsFile,
+  checkOfficialEtymologiesFile,
+  checkRelationsFile,
   checkShard,
   EXAMPLES_PATH,
   OFFICIAL_DIR,
   OFFICIAL_EQUIVALENTS_PATH,
+  OFFICIAL_ETYMOLOGIES_PATH,
+  RELATIONS_PATH,
   shardOf,
 } from '../lib/official.js';
 
@@ -48,18 +53,18 @@ export async function checkTree(root) {
 }
 
 // Files official/ may hold besides its shards.
-const OFFICIAL_FILES = new Set(['README.md', 'sources.json', 'dropped.tsv', basename(EXAMPLES_PATH), basename(OFFICIAL_EQUIVALENTS_PATH)]);
+const OFFICIAL_FILES = new Set(['README.md', 'sources.json', 'dropped.tsv', ...[EXAMPLES_PATH, OFFICIAL_EQUIVALENTS_PATH, OFFICIAL_ETYMOLOGIES_PATH, RELATIONS_PATH].map((path) => basename(path))]);
 
 // Reads and checks every shard under <root>/official (roadmap § Official base words), then
-// examples.jsonl and equivalents.jsonl against the readings' headwords: { readings, examples,
-// equivalents, errors }.
+// the files keyed by headword against the readings' headwords: { readings, examples, equivalents,
+// etymologies, relations, errors }.
 export async function checkOfficial(root) {
   const dir = join(root, OFFICIAL_DIR);
   let dirents;
   try {
     dirents = await readdir(dir, { withFileTypes: true });
   } catch (err) {
-    if (err.code === 'ENOENT') return { readings: [], examples: [], equivalents: [], errors: [] };
+    if (err.code === 'ENOENT') return { readings: [], examples: [], equivalents: [], etymologies: [], relations: [], errors: [] };
     throw err;
   }
   const errors = [];
@@ -72,29 +77,39 @@ export async function checkOfficial(root) {
   }
   const results = await Promise.all(shards.map(async (path) => checkShard(path, await readFile(join(root, path), 'utf8'))));
   const readings = results.flatMap((r) => r.readings);
-  // a snapshot with readings has its examples file (the importer always writes it)
-  const hasExamples = dirents.some((d) => d.name === basename(EXAMPLES_PATH));
-  const checked = hasExamples
-    ? await checkExamplesFile(await readFile(join(root, EXAMPLES_PATH), 'utf8'), new Set(readings.map((r) => r.headword)))
-    : { examples: [], errors: shards.length > 0 ? [`${EXAMPLES_PATH}: missing`] : [] };
-  // and its Mandarin file, which the importer writes beside it
-  const mandarin = dirents.some((d) => d.name === basename(OFFICIAL_EQUIVALENTS_PATH))
-    ? await checkOfficialEquivalentsFile(await readFile(join(root, OFFICIAL_EQUIVALENTS_PATH), 'utf8'), new Set(readings.map((r) => r.headword)))
-    : { equivalents: [], errors: shards.length > 0 ? [`${OFFICIAL_EQUIVALENTS_PATH}: missing`] : [] };
+  const headwords = new Set(readings.map((r) => r.headword));
+  // a snapshot with readings has every other file too (the importer always writes them)
+  const present = new Set(dirents.map((d) => d.name));
+  const checkFile = async (path, check) => {
+    if (present.has(basename(path))) return check(await readFile(join(root, path), 'utf8'), headwords);
+    return { errors: shards.length > 0 ? [`${path}: missing`] : [] };
+  };
+  const [examples, equivalents, etymologies, relations] = await Promise.all([
+    checkFile(EXAMPLES_PATH, checkExamplesFile),
+    checkFile(OFFICIAL_EQUIVALENTS_PATH, checkOfficialEquivalentsFile),
+    checkFile(OFFICIAL_ETYMOLOGIES_PATH, checkOfficialEtymologiesFile),
+    checkFile(RELATIONS_PATH, checkRelationsFile),
+  ]);
   return {
     readings,
-    examples: checked.examples,
-    equivalents: mandarin.equivalents,
-    errors: [...errors, ...results.flatMap((r) => r.errors), ...checked.errors, ...mandarin.errors],
+    examples: examples.examples ?? [],
+    equivalents: equivalents.equivalents ?? [],
+    etymologies: etymologies.items ?? [],
+    relations: relations.items ?? [],
+    errors: [...errors, ...[...results, examples, equivalents, etymologies, relations].flatMap((r) => r.errors)],
   };
 }
 
-
-// Reads and checks every file under <root>/equivalents (roadmap § Equivalents): { lines, errors }.
+// Reads and checks every file under <root>/<dir> with `check(path, text)` → { lines, errors }.
 // Whether a line's headword names a card is compile's to say (an orphan is a warning, not an error).
-export async function checkEquivalents(root) {
-  const tree = await walk(root, EQUIVALENTS_DIR);
+async function checkCardLines(root, dir, check) {
+  const tree = await walk(root, dir);
   if (!tree) return { lines: [], errors: [] };
-  const results = await Promise.all(tree.files.map(async (path) => checkEquivalentsFile(path, await readText(root, path))));
+  const results = await Promise.all(tree.files.map(async (path) => check(path, await readText(root, path))));
   return { lines: results.flatMap((r) => r.lines), errors: [...tree.odd.map((path) => `${path}: not a regular file`), ...results.flatMap((r) => r.errors)] };
 }
+
+// Every file under <root>/equivalents (roadmap § Equivalents), and under <root>/etymologies
+// (roadmap § Etymology): { lines, errors }.
+export const checkEquivalents = (root) => checkCardLines(root, EQUIVALENTS_DIR, checkEquivalentsFile);
+export const checkEtymologies = (root) => checkCardLines(root, ETYMOLOGIES_DIR, checkEtymologiesFile);

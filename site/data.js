@@ -72,18 +72,19 @@ export const loadReference = (() => {
 
 // A word page's card (roadmap § Faster cold start C2), from the file of its key's prefix
 // (lib/entry.js cardsFile, written by scripts/compile.js writeCards), each file fetched once:
-// { rows, examples }, `rows` the key's headword's rows and those lending it a reading, indexed
+// { rows, examples, relations }, `rows` the key's headword's rows and those lending it a reading, indexed
 // as loadRows' are (so logic.js wordsSpelled and headwordGroups work on them unchanged), `examples`
 // the headword's 教典 例句 by headword: its own as { hanji, tl } (roadmap § 俗唸作, 合音唸作 and 例句),
 // or the ones quoted on its card as { hanji, tl, id, key, word } (詞目id, the reading's row key, the
-// 詞目's Hanji; scripts/quoted-examples.js). A spelling no row has: no rows.
+// 詞目's Hanji; scripts/quoted-examples.js), `relations` its 近義 and 反義 by headword, { synonyms, antonyms } as
+// [hanji, tl] lists (roadmap § Synonyms and antonyms). A spelling no row has: no rows.
 const cardsFiles = new Map();
 export async function loadCard(hanji, tl) {
   const key = await entryKey(hanji, tl);
   const file = cardsFile(key);
   if (!cardsFiles.has(file)) cardsFiles.set(file, cachedJson(file));
   const card = (await cardsFiles.get(file)())[key];
-  return card ? unpackCard(card, key) : { rows: [], examples: new Map() };
+  return card ? unpackCard(card, key) : { rows: [], examples: new Map(), relations: new Map() };
 }
 
 // One entry of a cards file, as loadCard gives it (the build draws the plain word pages from it too,
@@ -92,6 +93,7 @@ export function unpackCard(card, key) {
   const rows = indexRows(card.rows.map(unpackStoredRow));
   const headword = headwordOf(rows.find((row) => row.key === key));
   const examples = (card.examples ?? []).map(([hanji, tl, id, rowKey, word]) => (id ? { hanji, tl, id, key: rowKey, word } : { hanji, tl }));
-  return { rows, examples: new Map([[headword, examples]]) };
+  const { synonyms = [], antonyms = [] } = card;
+  return { rows, examples: new Map([[headword, examples]]), relations: new Map([[headword, { synonyms, antonyms }]]) };
 }
 
