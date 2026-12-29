@@ -350,7 +350,7 @@ export async function askQuestion(env, userToken, body, user) {
     title,
     // a login matches LOGIN_RE (the session is checked), so it carries no Markdown; no @, so no
     // extra notification
-    body: `${user.login} 問 ê 問題，佇下面第一則留言。Asked by ${user.login} (GitHub user ${user.id}) on the community dictionary: the question is the first comment below.`,
+    body: `${user.login} 問 ê 問題，佇下面第一則留話。Asked by ${user.login} (GitHub user ${user.id}) on the community dictionary: the question is the first comment below.`,
   });
   try {
     return { question: questionView(question), comment: await addComment(userToken, question.id, text) };
