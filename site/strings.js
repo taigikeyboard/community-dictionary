@@ -58,7 +58,7 @@ export const STRINGS = Object.freeze({
     'field.equivalents': '對應 ê 華語、英語、日語',
     'field.etymology': '詞源',
     'field.originLang': '語言',
-    'field.originWord': '原語 ê 寫法',
+    'field.originWord': '原先 ê 寫法',
     'field.synonyms': '近義',
     'field.antonyms': '反義',
     'form.etymologyHint': '若是外來語，請寫伊是佗一个語言來--ê。',
