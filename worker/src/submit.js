@@ -7,7 +7,7 @@ import { api, GitHubError, graphql, installationToken } from './github.js';
 // New and edit submissions (any entry may be edited, D11), and the contributor's own open ones:
 // checks duplicates and caps against GitHub state (no database), then writes one commit on a
 // `submit/<id>/<key>` branch and opens the pull request, which GitHub merges once CI passes when
-// AUTO_MERGE is on (D8).
+// AUTO_MERGE is on, unless it edits someone else's entry (D8).
 // Every request makes a fixed handful of GitHub calls, whatever the number of entries or open
 // submissions (Workers Free plan, roadmap § Worker budget).
 
@@ -210,9 +210,10 @@ export class Repo {
     return branch;
   }
 
-  async openPullRequest(branch, title, body) {
+  // `byHand`: the maintainer merges this one whatever AUTO_MERGE says (D8).
+  async openPullRequest(branch, title, body, { byHand = false } = {}) {
     const pr = await this.call('POST', '/pulls', { title, head: branch, base: this.base, body });
-    if (this.autoMerge) await this.enableAutoMerge(pr);
+    if (this.autoMerge && !byHand) await this.enableAutoMerge(pr);
     return { url: pr.html_url, number: pr.number };
   }
 
@@ -238,7 +239,9 @@ function capValue(env, name) {
   return value;
 }
 
-// a contributor's submission branches are submit/<id>/<key of the first word or the edited entry>
+// a contributor's submission branches are submit/<id>/<key of the first word or the edited entry>,
+// submit/<id>/edit-<key> for an edit of someone else's entry: their own word may have the same key,
+// and two requests at once must not put that edit on a branch that merges by itself (D8)
 const ownBranch = (user, key = '') => `${BRANCH_PREFIX}${user.id}/${key}`;
 const isOwn = (user) => (submission) => submission.branch.startsWith(ownBranch(user));
 
@@ -530,9 +533,11 @@ export async function submitEdit(env, user, body) {
     await repo.moveBranch(submission.branch, sha);
     return { url: submission.url, number: submission.number };
   }
-  const branch = await repo.createBranch(ownBranch(user, target.location.key), sha, submissions);
+  const branch = await repo.createBranch(ownBranch(user, isOwner ? target.location.key : `edit-${target.location.key}`), sha, submissions);
   const lines = codeBlock(pairChanged ? [`${wordLabel(old)} → ${wordLabel(entry)}`] : [body.path]);
-  return repo.openPullRequest(branch, title, prBody(user, lines, paths));
+  // an edit overwrites what the contributor wrote, so someone else's waits for the maintainer; later
+  // edits on this pull request are of the same contributor's entry, so the choice holds for them
+  return repo.openPullRequest(branch, title, prBody(user, lines, paths), { byHand: !isOwner });
 }
 
 // The signed-in contributor's open submissions, entry by entry: what `search.json` cannot show yet.

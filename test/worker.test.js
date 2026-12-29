@@ -649,6 +649,34 @@ describe('edit', () => {
     assert.equal(gh.branches.get(pr.head.ref).get(path), serializeEntry({ ...accentEntry(), note: 'two', editors: [{ login: 'someone', id: 1 }] }));
   });
 
+  it('has GitHub merge an edit of one’s own entry, and leaves an edit of someone else’s to the maintainer', async () => {
+    await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'one' });
+    closePulls();
+    // a second edit on the open pull request does not turn auto-merge on either
+    await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'two' }, { user: OTHER });
+    const third = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'three' }, { user: OTHER });
+    assert.equal(third.status, 200);
+    assert.deepEqual(gh.pulls.map((pr) => pr.autoMerge), ['MERGE', undefined]);
+  });
+
+  it('never puts an edit of someone else’s entry on the branch of one’s own word sent at the same time', async () => {
+    // the own word of the same pair is submitted whole while the edit is about to create its branch
+    let own = null;
+    globalThis.fetch = async (url, init) => {
+      if (!own && init?.method === 'POST' && String(url).endsWith('/git/refs')) {
+        own = {};
+        own = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], ...form }, { user: OTHER });
+      }
+      return gh.fetch(url, init);
+    };
+    const edit = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'one' }, { user: OTHER });
+    assert.deepEqual([own.status, edit.status], [200, 200]);
+    const [word, edited] = gh.pulls;
+    assert.deepEqual([word.autoMerge, edited.autoMerge], ['MERGE', undefined]);
+    assert.notEqual(word.head.ref, edited.head.ref);
+    assert.equal(gh.branches.get(word.head.ref).get(path), serializeEntry(accentEntry()));
+  });
+
   it('keeps another contributor’s changed pair in the original directory', async () => {
     await post('/submit', { path, hanji: '捌', tl: 'pueh', ...form }, { user: OTHER });
     const newPath = `entries/octocat/${await entryKey('捌', 'pueh')}.json`;
@@ -778,12 +806,12 @@ describe('GitHub call budget (Workers Free plan)', () => {
       mine: await callsFor(() => get('/mine')),
     };
     assert.deepEqual(busy, quiet);
-    // add: 3 GraphQL reads + tree, commit, ref, pull request, auto-merge; edit: 2 reads + the same; /mine 2 reads
-    assert.deepEqual([quiet.add.length, quiet.edit.length, quiet.mine.length], [8, 7, 2]);
+    // add: 3 GraphQL reads + tree, commit, ref, pull request, auto-merge; edit of someone else's entry: 2 reads + the same without auto-merge; /mine 2 reads
+    assert.deepEqual([quiet.add.length, quiet.edit.length, quiet.mine.length], [8, 6, 2]);
     // joining a headword reads the joined reading: one call more
     closePulls();
     const joined = await callsFor(() => post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'z', join: path }, { user: { id: 3, login: 'third' } }));
-    assert.equal(joined.length, 8);
+    assert.equal(joined.length, 7);
   });
 
   it('reads past 100 open pull requests and fails closed past 300', async () => {
