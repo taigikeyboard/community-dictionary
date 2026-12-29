@@ -2,12 +2,19 @@
   "hanji": "棕蓑猫",
   "tl": "tsang-sui-bâ",
   "headword": "4c10fd925e53388f",
-  "accents": [],
-  "place": "",
+  "accents": [
+    "其他"
+  ],
+  "place": "南投",
   "tags": [
     "動物"
   ],
-  "examples": [],
+  "examples": [
+    {
+      "hanji": "戽蝦仔猫",
+      "tl": "hòo-hê-á-bâ"
+    }
+  ],
   "note": "",
   "provenance": "",
   "source": "itaigi",
@@ -17,5 +24,10 @@
     "Ng Liok-san"
   ],
   "submitted": "2026-11-28",
-  "editors": []
+  "editors": [
+    {
+      "login": "goonaihui",
+      "id": 69099683
+    }
+  ]
 }
