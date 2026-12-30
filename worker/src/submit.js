@@ -1,5 +1,5 @@
 import { cardsFile, entryKey, entryPath, isHeadwordId, issue, MAINTAINED_FILE, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
-import { equivalentLines, equivalentPath, prepareEquivalents } from '../../lib/equivalents.js';
+import { EQUIVALENT_LANGS, equivalentLines, equivalentPath, prepareEquivalents } from '../../lib/equivalents.js';
 import { etymologyLines, etymologyPath, isEtymologyPath, prepareEtymology } from '../../lib/etymologies.js';
 import { findReading, readingKey, shardPath, unpackStoredRow } from '../../lib/official.js';
 import { api, GitHubError, graphql, installationToken } from './github.js';
@@ -389,6 +389,91 @@ async function cardLineShards(repo, base, headwords, { equivalents = {}, etymolo
   return shards;
 }
 
+// The headword of the card an entry shows on (roadmap § Equivalents on the 修改 form): the official one of
+// its pair, else that of `reading`, the one the site names for its card (site/logic.js joinTarget: the
+// earliest attestation), else its own. An entry not on the base branch yet is on its own, whatever its
+// pair: submitNew put its equivalents there, and CI wants a new word's on an entry the pull request
+// writes. `commit`: where the entry was read.
+async function cardHeadword(repo, base, commit, { path, entry, reading }) {
+  const isMerged = commit.oid === base.oid || (await repo.blobs([`${base.oid}:${path}`], 'oid'))[0] !== null;
+  if (!isMerged) return entry.headword;
+  const { key } = parseEntryPath(path);
+  const official = (await officialHeadwords(repo, base, [key])).get(key);
+  if (official !== undefined || reading === undefined || reading === path) return official ?? entry.headword;
+  return (await joinedReading(repo, commit, reading)).headword;
+}
+
+// `reading` names the card of the entry at `path`, so it is of the same (Hanji, reading) pair: any other
+// would let an edit of one's own entry write on someone else's card.
+function checkCardReading(reading, path) {
+  if (reading === undefined) return;
+  checkReadingPath(reading, 'reading');
+  if ((readingKey(reading) ?? parseEntryPath(reading).key) !== entryLocation(path, 'path').key) {
+    throw new SubmitError(400, 'invalid', { issues: [issue('reading', 'not_entry_path')] });
+  }
+}
+
+// The 修改 form's change to the equivalents, checked before GitHub is called: { added, removed }, each
+// { lang: [value] }.
+function prepareEquivalentChange(body) {
+  const given = body.equivalents === undefined ? {} : body.equivalents;
+  if (given === null || typeof given !== 'object' || Array.isArray(given)) return { change: { added: {}, removed: {} }, issues: [issue('equivalents', 'not_object')] };
+  const { added, removed, ...unknown } = given;
+  const [add, remove] = [prepareEquivalents(added), prepareEquivalents(removed)];
+  const issues = [...Object.keys(unknown).map((name) => issue(`equivalents.${name}`, 'unknown_field')), ...add.issues, ...remove.issues];
+  const change = { added: add.equivalents, removed: remove.equivalents };
+  // which card they would be for is anyone's guess once the entry leaves its own
+  if (hasChange(change) && (body.join !== undefined || body.split === true)) issues.push(issue('equivalents', 'equivalents_and_headword'));
+  return { change, issues };
+}
+const hasChange = ({ added, removed }) => Object.keys(added).length + Object.keys(removed).length > 0;
+
+// That change on the card `headword`, its shards read at `commit` → { shards: path → new text, null for
+// one left empty; removed: the lines taken out, as { path, line }; note: what changed, a line each, for
+// the pull request body }. A value already there stays as it is, one already gone is no change.
+async function editedShards(repo, commit, headword, { added, removed }, login) {
+  const langs = EQUIVALENT_LANGS.filter((lang) => added[lang] || removed[lang]);
+  const paths = langs.map((lang) => equivalentPath(lang, headword));
+  const texts = await repo.blobs(paths.map((path) => `${commit.oid}:${path}`), 'text');
+  const shards = new Map();
+  const taken = [];
+  const note = [];
+  for (const [i, lang] of langs.entries()) {
+    const lines = (values = []) => values.map((value) => ({ headword, value, source: login }));
+    const text = equivalentLines.edit(texts[i], { removed: lines(removed[lang]), added: lines(added[lang]) });
+    if (text === null) continue;
+    shards.set(paths[i], text || null);
+    const own = equivalentLines.parse(texts[i]).filter((line) => line.headword === headword);
+    const gone = own.filter((line) => removed[lang]?.includes(line.value));
+    const fresh = (added[lang] ?? []).filter((value) => !own.some((line) => line.value === value && !gone.includes(line)));
+    taken.push(...gone.map((line) => ({ path: paths[i], line })));
+    note.push(...gone.map((line) => `- ${lang}: ${line.value} (${line.source})`), ...fresh.map((value) => `+ ${lang}: ${value}`));
+  }
+  return { shards, removed: taken, note };
+}
+
+// Whether the base branch has any of `removed` (editedShards).
+async function isAnyMerged(repo, base, removed) {
+  const paths = [...new Set(removed.map(({ path }) => path))];
+  const texts = await repo.blobs(paths.map((path) => `${base.oid}:${path}`), 'text');
+  return removed.some(({ path, line }) => equivalentLines.parse(texts[paths.indexOf(path)]).some((other) => other.headword === line.headword && other.value === line.value));
+}
+
+// The community's equivalents of the card the entry at `path` shows on, for the 修改 form:
+// { lang: [{ value, source }] }, read where submitEdit will change them.
+export async function readEquivalents(env, user, { path, reading }) {
+  entryLocation(path, 'path');
+  checkCardReading(reading, path);
+  const repo = new Repo(env, await installationToken(env));
+  const { base, submissions } = await repo.snapshot();
+  const { entry, submission } = await editTarget(repo, base, submissions.filter(isOwn(user)), path);
+  const commit = submission?.head ?? base;
+  const headword = await cardHeadword(repo, base, commit, { path, entry, reading });
+  const texts = await repo.blobs(EQUIVALENT_LANGS.map((lang) => `${commit.oid}:${equivalentPath(lang, headword)}`), 'text');
+  const linesOf = (text) => equivalentLines.parse(text).filter((line) => line.headword === headword).map(({ value, source }) => ({ value, source }));
+  return Object.fromEntries(EQUIVALENT_LANGS.map((lang, i) => [lang, linesOf(texts[i])]));
+}
+
 // An origin as the pull request body names it.
 const etymologyLabel = ({ lang, word }) => `etymology ${lang}: ${word}`;
 
@@ -525,6 +610,10 @@ async function isAllNew(repo, base, { paths }) {
 
 export async function submitEdit(env, user, body) {
   checkHeadwordChoice(body);
+  entryLocation(body.path, 'path');
+  checkCardReading(body.reading, body.path);
+  const { change, issues: equivalentIssues } = prepareEquivalentChange(body);
+  if (equivalentIssues.length > 0) throw new SubmitError(400, 'invalid', { issues: equivalentIssues });
   const repo = new Repo(env, await installationToken(env));
   const { base, submissions } = await repo.snapshot();
   const own = submissions.filter(isOwn(user));
@@ -551,14 +640,19 @@ export async function submitEdit(env, user, body) {
     note: body.note !== undefined ? body.note : old.note,
   };
   const draft = draftEntry(body, body, identity);
-  // changing what someone else wrote takes a reason; one's own entry needs none
-  const { reason, issues: reasonIssues } = isOwner ? { reason: null, issues: [] } : prepareEditReason(body.reason);
+  const parent = target.submission?.head ?? base;
+  const { shards, removed, note } = hasChange(change)
+    ? await editedShards(repo, parent, await cardHeadword(repo, base, parent, { path: body.path, entry: old, reading: body.reading }), change, user.login)
+    : { shards: new Map(), removed: [], note: [] };
+  const takesOthers = removed.some(({ line }) => line.source !== user.login);
+  // changing what someone else wrote takes a reason; one's own entry and equivalents need none
+  const { reason, issues: reasonIssues } = isOwner && !takesOthers ? { reason: null, issues: [] } : prepareEditReason(body.reason);
   const issues = [...draft.issues, ...reasonIssues];
   if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
   let entry = draft.entry;
   const newKey = await entryKey(entry.hanji, entry.tl);
   const pairChanged = newKey !== target.location.key;
-  if (!pairChanged && serializeEntry(entry) === serializeEntry(old)) throw new SubmitError(400, 'unchanged');
+  if (!pairChanged && shards.size === 0 && serializeEntry(entry) === serializeEntry(old)) throw new SubmitError(400, 'unchanged');
   // A changed pair is a new file in the contributor's directory: the owner's current login when
   // the owner edits, the stored one otherwise.
   entry = { ...entry, editors: nextEditors(old, user), contributor: isOwner && pairChanged ? user.login : old.contributor };
@@ -575,15 +669,22 @@ export async function submitEdit(env, user, body) {
   // the editor sends it again once that one is merged
   const { submission: open } = target;
   const isMergingItself = repo.autoMerge && open !== null && !open.branch.startsWith(ownBranch(user, WAITING));
-  const waits = !isOwner || (repo.autoMerge && !(isMergingItself && (await isAllNew(repo, base, open))) && (await ownEditWaits(env, repo, base, user, { old, location: target.location, headword, newKey, isOpen: open !== null })));
+  // taking out a merged equivalent is not adding, whoever its line names
+  const isStillAdding = isMergingItself && (await isAllNew(repo, base, open));
+  const waits = !isOwner || (repo.autoMerge && (takesOthers || (isStillAdding
+    ? removed.length > 0 && (await isAnyMerged(repo, base, removed))
+    : await ownEditWaits(env, repo, base, user, { old, location: target.location, headword, newKey, isOpen: open !== null }))));
   if (waits && isMergingItself) throw new SubmitError(409, 'in_review', { keys: [target.location.key] });
 
   const title = `edit ${safeLabel(old)}`;
   const message = title + headwordNote(joined, body.split === true ? 'split' : null);
   // A changed pair adds the new file and deletes the old one in the same commit.
   const changes = pairChanged ? new Map([[newPath, serializeEntry(entry)], [body.path, null]]) : new Map([[body.path, serializeEntry(entry)]]);
-  const sha = await repo.createCommit(target.submission?.head ?? base, changes, message, user);
+  // the file list names the entry even when only its card's equivalents change, so the next edit finds
+  // this submission; the shards stay out of it, as in submitNew
   const paths = [...changes.keys()];
+  const sha = await repo.createCommit(parent, new Map([...changes, ...shards]), message, user);
+  const equivalentsNote = shards.size === 0 ? [] : ['Equivalents of the card:', '', ...codeBlock(note)];
 
   if (target.submission) {
     const { submission } = target;
@@ -592,9 +693,9 @@ export async function submitEdit(env, user, body) {
     // than a path missing; the submission was found through its list, so the body holds one, and
     // the new one stays last (markerPaths)
     const all = [...new Set([...submission.paths, ...paths])];
-    if (reason !== null || all.length !== submission.paths.length) {
+    if (reason !== null || shards.size > 0 || all.length !== submission.paths.length) {
       const text = submission.body.replace(MARKER_RE, '').trimEnd();
-      await repo.setBody(submission.number, [text, '', ...(reason === null ? [] : [...reasonLines(reason), '']), marker(all)].join('\n'));
+      await repo.setBody(submission.number, [text, '', ...(shards.size === 0 ? [] : [...equivalentsNote, '']), ...(reason === null ? [] : [...reasonLines(reason), '']), marker(all)].join('\n'));
     }
     await repo.moveBranch(submission.branch, sha);
     return { url: submission.url, number: submission.number };
@@ -602,6 +703,7 @@ export async function submitEdit(env, user, body) {
   const branch = await repo.createBranch(ownBranch(user, `${waits ? WAITING : ''}${target.location.key}`), sha, submissions);
   const lines = [
     ...codeBlock(pairChanged ? [`${wordLabel(old)} → ${wordLabel(entry)}`] : [body.path]),
+    ...(shards.size === 0 ? [] : ['', ...equivalentsNote]),
     ...(reason === null ? [] : ['', ...reasonLines(reason)]),
   ];
   // an edit overwrites what is there, so one that touches others' words waits for the maintainer

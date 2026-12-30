@@ -178,6 +178,18 @@ test('correctedEquivalents: the cards a value was taken out of or replaced on, n
   assert.deepEqual([...correctedEquivalents(root)].sort(), ['h1', 'h2', 'h3']);
 });
 
+test('correctedEquivalents: a value a contributor took out through the 修改 form is no correction of the maintainer’s', (t) => {
+  const { root, commit, git } = makeRepo(t);
+  mkdirSync(join(root, 'equivalents', 'zh'), { recursive: true });
+  const save = (...values) => writeFileSync(join(root, 'equivalents', 'zh', 'aa.jsonl'), values.map((value) => `${JSON.stringify({ headword: 'h1', value, source: 'x' })}\n`).join(''));
+  save('粥', '糜');
+  commit('feat(data): equivalents');
+  save('糜');
+  git(['add', '-A']);
+  git(['commit', '-q', '-m', 'edit 糜 muê', '--author', 'octocat <583231+octocat@users.noreply.github.com>']);
+  assert.deepEqual([...correctedEquivalents(root)], []);
+});
+
 test('cardEdits: a card’s changes with their time and its entries coming in, newest first; none for a card never changed', () => {
   const day = (n) => Date.UTC(2026, 11, n, 17) / 1000;
   const edit = (n, login = 'x') => ({ time: day(n), login, word: ['', 'b'], changes: [['tl', ['a'], ['b']]] });

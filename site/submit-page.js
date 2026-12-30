@@ -1,5 +1,5 @@
 import { EDIT_REASON_LIMIT, MAX_EXAMPLES, MAX_WORDS, prepareEditReason } from '../lib/entry.js';
-import { prepareEquivalents, splitEquivalents } from '../lib/equivalents.js';
+import { EQUIVALENT_LANGS, equivalentChanges, prepareEquivalents, splitEquivalents } from '../lib/equivalents.js';
 import { prepareEtymology } from '../lib/etymologies.js';
 import { currentUser, signIn, submitErrorText, submitWords, WorkerError } from './account.js';
 import { REPO_URL } from './config.js';
@@ -53,8 +53,12 @@ export const submitTips = () => {
   return h('section', { class: 'submit-tips', 'aria-label': t('submit.tips') }, h('ol', {}, tips.map((tip) => h('li', {}, tip))));
 };
 
-// An entry as the form's draft shape, to fill the 修改 form.
-const entryDraft = (entry) => ({ ...entry, words: [{ hanji: entry.hanji, tl: entry.tl }] });
+// An entry and its card's equivalents ({ lang: [value] }) as the form's draft shape, to fill the 修改 form.
+const entryDraft = (entry, equivalents) => ({
+  ...entry,
+  words: [{ hanji: entry.hanji, tl: entry.tl }],
+  ...Object.fromEntries(Object.entries(equivalents).map(([lang, values]) => [lang, values.join('、')])),
+});
 
 // 修改's 詞目 field, for the earliest attestation of a reading only (the row follows its headword,
 // roadmap § Headwords), and never on an official reading's row (it follows the official headword): the headword's other readings, a search for a reading to join, and
@@ -138,10 +142,16 @@ export function renderSubmitChoice() {
   );
 }
 
-// `edit`: { path, entry, key, isOwner, rows } of the entry being edited; `attest`: the row
+// `edit`: { path, entry, key, isOwner, user, rows, reading, equivalents, officialZh } of the entry being
+// edited: `equivalents` the community's on its card, { lang: [{ value, source }] }, `reading` the path naming that
+// card, `officialZh` its official 華語; `attest`: the row
 // 我遮嘛按呢講 attests; neither: the 新詞 form.
 export function renderSubmit({ edit = null, attest = null } = {}) {
-  const draft = edit ? entryDraft(edit.entry) : takeDraft(location.hash);
+  // the card's values the form can change: one an official source gives too stays on the page anyway
+  const given = edit ? Object.fromEntries(EQUIVALENT_LANGS.map((lang) => [lang, edit.equivalents[lang].filter(({ value }) => lang !== 'zh' || !edit.officialZh.includes(value))])) : {};
+  const shown = Object.fromEntries(Object.entries(given).map(([lang, lines]) => [lang, lines.map(({ value }) => value)]));
+  const isOthers = ({ source }) => source !== edit.user.login;
+  const draft = edit ? entryDraft(edit.entry, shown) : takeDraft(location.hash);
   // 我遮嘛按呢講 joins its reading's headword: its official reading, else its earliest attestation
   // (roadmap § Headwords)
   const joinPath = attest ? joinTarget(attest) : null;
@@ -165,10 +175,11 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
   })() : null;
   // 這个講法 is the contributor's own claim: their own entry, or a new one
   const provenance = !edit || edit.isOwner ? provenanceGroup(draft?.provenance) : null;
-  // an edit of someone else's entry says why, for the maintainer who merges it (D11)
-  const reasonInput = edit && !edit.isOwner ? textInput('reason', { multiline: true }) : null;
+  // an edit of someone else's entry says why, for the maintainer who merges it (D11); one's own only
+  // when it takes out someone else's equivalent
+  const reasonInput = edit && (!edit.isOwner || Object.values(given).flat().some(isOthers)) ? textInput('reason', { multiline: true }) : null;
   if (reasonInput) {
-    reasonInput.required = true;
+    reasonInput.required = !edit.isOwner;
     reasonInput.maxLength = EDIT_REASON_LIMIT;
   }
   const examples = pairList(EXAMPLE_LIST, {
@@ -197,8 +208,8 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
             words,
           ),
           headword?.element,
-          // a new word's card only: 修改 changes one entry, and equivalents and the origin belong to the card
-          edit ? null : equivalentGroup(draft),
+          equivalentGroup(draft, { officialZh: edit?.officialZh }),
+          // a new word's card only: 加詞源 adds an origin to a card already there
           edit ? null : etymologyGroup(draft?.etymology),
           // 例句 in the same white box as 詞條 (styles.css .form-box)
           h('div', { class: 'field form-box' }, h('span', { class: 'field-label' }, t('field.examples')), examples, errorSlot('examples')),
@@ -206,7 +217,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     accentGroup(draft ?? {}),
     provenance,
     attest ? null : tagGroup(draft?.tags ?? []),
-    reasonInput && field('reason', t('field.reason'), reasonInput, { hint: t('edit.reasonHint') }),
+    reasonInput && field('reason', t('field.reason'), reasonInput, { hint: t(edit.isOwner ? 'edit.reasonOthersHint' : 'edit.reasonHint') }),
     h('div', { class: 'actions' }, submit, notice),
   );
 
@@ -229,10 +240,13 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     const pairsTyped = attest ? [{ hanji: attest.hanji, tl: attest.tl }] : rowElements.map(wordValues);
     const checked = await checkBatch(shared, pairsTyped);
     const { entries } = checked;
-    const typed = Object.fromEntries(Object.entries(equivalentFields(form)).map(([lang, text]) => [lang, splitEquivalents(text)]));
-    const { equivalents, issues: equivalentIssues } = prepareEquivalents(typed);
+    const typed = Object.fromEntries(Object.entries(equivalentFields(form)).map(([lang, text]) => [lang, splitEquivalents(text, shown[lang])]));
+    // an edit is held to the limits on what it adds, not on what the card has
+    const change = edit ? equivalentChanges(shown, typed) : null;
+    const { equivalents, issues: equivalentIssues } = prepareEquivalents(edit ? change.added : typed);
+    const takesOthers = edit && Object.entries(change.removed).some(([lang, values]) => given[lang].some((line) => isOthers(line) && values.includes(line.value)));
     const { etymology, issues: etymologyIssues } = prepareEtymology(etymologyFields(form));
-    const { reason, issues: reasonIssues } = reasonInput ? prepareEditReason(reasonInput.value) : { issues: [] };
+    const { reason, issues: reasonIssues } = edit && (!edit.isOwner || takesOthers) ? prepareEditReason(reasonInput.value) : { issues: [] };
     const errors = [...checked.errors, ...describeIssues([...equivalentIssues, ...etymologyIssues, ...reasonIssues])];
     // 我遮嘛按呢講 has no word row to mark: an error on its locked reading goes to the notice line
     showErrors(form, rowElements, exampleRows, errors.filter((e) => !attest || e.row === undefined));
@@ -278,7 +292,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
 
     const pairs = entries.map(({ entry }) => ({ hanji: entry.hanji, tl: entry.tl }));
     const body = edit
-      ? { ...shared, ...pairs[0], path: edit.path, ...headword?.choice(), ...(reasonInput && { reason }) }
+      ? { ...shared, ...pairs[0], path: edit.path, ...headword?.choice(), ...(Object.values(change).some((values) => Object.keys(values).length > 0) && { equivalents: change, reading: edit.reading }), ...(reason !== undefined && { reason }) }
       : { ...shared, words: pairs, ...(joinPath && { join: joinPath }), ...(Object.keys(equivalents).length > 0 && { equivalents }), ...(etymology && { etymology }) };
     await sendSubmission({ submit, say, body, entries, goSignIn });
   });

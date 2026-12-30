@@ -1,9 +1,9 @@
-import { currentUser, ownSubmissions, signIn } from './account.js';
+import { cardEquivalents, currentUser, ownSubmissions, signIn } from './account.js';
 import { REPO_URL } from './config.js';
-import { loadRows } from './data.js';
+import { loadCardByKey, loadRows } from './data.js';
 import { h } from './dom.js';
 import { githubIcon, icon } from './icons.js';
-import { editRoute, headwordGroups, wordLink, wordRoute, wordTitle } from './logic.js';
+import { editRoute, headwordGroups, joinTarget, wordLink, wordRoute, wordTitle } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { renderSubmit } from './submit-page.js';
 import { t } from './strings.js';
@@ -106,7 +106,10 @@ export function renderEdit(login, key) {
       const found = submissions.map(inReview).find((word) => word.login === login && word.key === key)
         ?? (collected && { entry: { ...spelling(row), ...collected } });
       if (!found) return body.replaceChildren(h('p', { class: 'empty with-mascot' }, t('edit.notFound')));
-      renderSubmit({ edit: { path, key, entry: found.entry, isOwner: found.entry.contributor_id === user.id, rows } });
+      const reading = row && joinTarget(row);
+      const [equivalents, card] = await Promise.all([cardEquivalents(path, reading), loadCardByKey(key)]);
+      if (!body.isConnected) return;
+      renderSubmit({ edit: { path, key, entry: found.entry, isOwner: found.entry.contributor_id === user.id, user, rows, reading, equivalents, officialZh: card?.officialZh ?? [] } });
     } catch {
       body.replaceChildren(h('p', { class: 'empty' }, t('data.loadError')));
     }

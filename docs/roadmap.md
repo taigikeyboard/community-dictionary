@@ -21,11 +21,11 @@ Maintainer decisions, 2026-11-20 unless dated otherwise:
 | D5 | A GitHub account is required for every submission (2026-11-12). No anonymous path. |
 | D6 | Submit path = Cloudflare Worker + GitHub sign-in (2026-11-12): contributors are speakers, not developers. |
 | D7 | The contributor is the commit author (`<id>+<login>@users.noreply.github.com`), so the account appears in the repository's Contributors. Pull requests are merged with a merge commit or rebase, never squash (2026-11-12). |
-| D8 | `AUTO_MERGE` in `worker/wrangler.jsonc` decides who merges a submission pull request: `on`, GitHub does once CI passes, except an edit of someone else's entry (the editor is not its `contributor_id`), which always waits for the maintainer (maintainer 2026-12-29: it overwrites another person's words), and except an edit of one's own entry (maintainer 2026-12-30, to close ways round the review) that others contributed to (someone edited it, or has an entry or an edit on its card), whose text the maintainer changed by a commit of their own (Hanji, Tâi-lô, examples, or an equivalent taken out or replaced; not tags, accents, provenance, the headword or the hidden `note`, nor an equivalent only added), or that the edit moves to another card (a join, a split, or a respelling to or from an official reading; others' origins and equivalents stay with the card); the Worker reads the site's `cards/` files and `maintained.json`, so what is merged but not deployed yet is not seen, and an edit waits when it cannot read them; correcting one's new words before they are merged is still adding them; `off`, the maintainer reviews and merges it (the only way until 2026-12-24). A change takes a Worker deploy and applies to new submissions. On for now (maintainer 2026-12-28). Romanization is Tâi-lô only; the checks cover format, duplicates, ownership and (maintainer 2026-12-28) the basic spelling of each new reading (§ Phase 1), not whether a word or its reading is right, so while auto-merge is on mistakes are corrected after the merge (an edit, `/audit`, or a revert). Pull requests not opened by the form are still merged by hand (Dependabot has its own workflow). |
+| D8 | `AUTO_MERGE` in `worker/wrangler.jsonc` decides who merges a submission pull request: `on`, GitHub does once CI passes, except an edit of someone else's entry (the editor is not its `contributor_id`), which always waits for the maintainer (maintainer 2026-12-29: it overwrites another person's words), and except an edit of one's own entry (maintainer 2026-12-30, to close ways round the review) that others contributed to (someone edited it, or has an entry or an edit on its card), whose text the maintainer changed by a commit of their own (Hanji, Tâi-lô, examples, or an equivalent taken out or replaced; not tags, accents, provenance, the headword or the hidden `note`, nor an equivalent only added), or that the edit moves to another card (a join, a split, or a respelling to or from an official reading; others' origins and equivalents stay with the card), or that takes out an equivalent someone else gave (2026-12-31, § Equivalents on the 修改 form); the Worker reads the site's `cards/` files and `maintained.json`, so what is merged but not deployed yet is not seen, and an edit waits when it cannot read them; correcting one's new words before they are merged is still adding them; `off`, the maintainer reviews and merges it (the only way until 2026-12-24). A change takes a Worker deploy and applies to new submissions. On for now (maintainer 2026-12-28). Romanization is Tâi-lô only; the checks cover format, duplicates, ownership and (maintainer 2026-12-28) the basic spelling of each new reading (§ Phase 1), not whether a word or its reading is right, so while auto-merge is on mistakes are corrected after the merge (an edit, `/audit`, or a revert). Pull requests not opened by the form are still merged by hand (Dependabot has its own workflow). |
 
 | D9 | One JSON file per entry, in one directory per contributor (about 30 contributors expected). |
 | D10 | Entry identity = (Hanji, Tâi-lô); accents, meaning and the rest are fields. Different contributors may each submit the same pair — the second is an attestation, not a duplicate. The same contributor cannot submit a pair twice. |
-| D11 | Any signed-in contributor can edit any community entry (maintainer 2026-11-28; was own entries only); the original contributor keeps the credit, editors are listed in `editors`. Each edit goes through a pull request and the same checks as a new entry (D8). An edit of someone else's entry must say why (`reason`, at most 1,000 characters; maintainer 2026-12-30): the 修改 form asks for it, the Worker refuses the edit without it, and it is kept in the pull request body alone, for the reviewer: not in the commit, the entry (`note` stays the contributor's own) or on the site. Withdraw was dropped (maintainer 2026-11-27): a contributor reports a word they want gone. |
+| D11 | Any signed-in contributor can edit any community entry (maintainer 2026-11-28; was own entries only); the original contributor keeps the credit, editors are listed in `editors`. Each edit goes through a pull request and the same checks as a new entry (D8). An edit of someone else's entry, or one that takes out an equivalent someone else gave (2026-12-31), must say why (`reason`, at most 1,000 characters; maintainer 2026-12-30): the 修改 form asks for it, the Worker refuses the edit without it, and it is kept in the pull request body alone, for the reviewer: not in the commit, the entry (`note` stays the contributor's own) or on the site. Withdraw was dropped (maintainer 2026-11-27): a contributor reports a word they want gone. |
 | D12 | (Withdrawn 2026-11-20.) A multiple-choice 腔口差 kind (語音差異 / 詞彙差異 / 其他) was added and then removed the same day; categories were later removed altogether (D3). |
 
 Defaults chosen by the plan (not yet confirmed by the maintainer):
@@ -1655,7 +1655,8 @@ Maintainer choices (2026-12-03):
 - **BY-ND cells may be split** into one value each (「BY-ND 的格子可以拆」).
 - **`meaning` stays the Taiwanese 解說**; equivalents written into it move out. (Removed 2026-12-04, § 解說 folds into 說明.)
 - Default (not asked): an outside pull request may not change `equivalents/`; a submission may only
-  add to it since § Equivalents from the form (2026-12-04).
+  add to it since § Equivalents from the form (2026-12-04), and take values out of one card since
+  § Equivalents on the 修改 form (2026-12-31).
 
 ### Today (grounded in code)
 
@@ -1724,6 +1725,7 @@ Maintainer choices (2026-12-03):
 | E6 | `feat(site)` | 華語 search (§ Search by Mandarin): equivalents in the row files, `dist/equivalents/` removed, search box 華語 group | Done 2026-12-03, fb20624bf |
 | E7 | `feat(site)` | English / 日本語 searched too (case-free); search menu group headings (華語, 其他辭典) removed | Done 2026-12-03, d25e925ec |
 | E8 | `feat(submit)` | § Equivalents from the form | Done 2026-12-04, dbf201358 |
+| E9 | `feat(submit)` | § Equivalents on the 修改 form | Done 2026-12-31 |
 
 ### Equivalents from the form (E8, 2026-12-04)
 
@@ -1732,7 +1734,7 @@ the 新詞 form only; one field per language, several values split on 、; CI le
 lines only, credited to its author, on the headwords of entries the same commit writes.
 
 - **Form** (`site/form.js` `equivalentGroup`, `site/submit-page.js`): a 對應 ê 華語、英語、日語
-  group after 解說, on the 新詞 form only (修改 changes one entry, equivalents belong to the card;
+  group after 解說, on the 新詞 form only (修改 since 2026-12-31, below;
   我遮嘛按呢講 and 腔口差 have none). The fields ride the sign-in draft.
 - **Shared checks** (`lib/equivalents.js`): `splitEquivalents` (、 , ; ；, cleaned, each once;
   a full-width ， stays in its sentence since 2026-12-29),
@@ -1744,7 +1746,7 @@ lines only, credited to its author, on the headwords of entries the same commit 
   or the joined reading's), source = the login; one more Blobs call reads the shards from the base
   branch, and the shard texts join the submission's one commit. The pull request body lists the
   values; its file marker stays entry files only, so `refuseInReview` never blocks on a shard.
-- **CI** (`scripts/validate.js`): per submission commit (`commitCardLineErrors`), a shard is
+- **CI** (`scripts/validate.js`; since 2026-12-31 the 修改 form also takes values out, below): per submission commit (`commitCardLineErrors`), a shard is
   added or modified, never cut, reordered or deleted, and each new line names the commit author; over the whole
   pull request (`headCardLineErrors`, base..head), each added line sits on the headword of an entry
   file the pull request leaves written at its head, so a later split cannot strand it.
@@ -1765,6 +1767,39 @@ lines only, credited to its author, on the headwords of entries the same commit 
   `equivalents`), then push the site: a site live before the Worker sends `equivalents` that the old
   Worker drops silently. The order change of 2026-12-29 went the other way, main first: the old CI
   refuses a shard whose values are not sorted.
+
+### Equivalents on the 修改 form (E9, 2026-12-31)
+
+A user reported that the 修改 form had nothing to correct the 華語 with; maintainer 2026-12-31: 「三欄會當加、
+改、刣，官方的值袂當改；「解說」維持關掉」.
+
+- **Form**: the same three fields, filled with the community's values of the entry's card. The card's
+  official 華語 are listed above the field, not to be changed (`officialZh` in the card files, how many
+  lead the merged list); a community value an official source gives too is left out of the field, as
+  taking it out changes nothing on the page. A reason is asked for from the start when someone
+  else gave a value, and needed only when one is taken out.
+- **Values keep their order**: a changed value is one taken out and one added at the card's end. New
+  values anywhere else would let two pull requests adding the same one merge without a conflict and
+  leave it twice, which fails the check on main.
+- **Worker**: signed-in `GET /equivalents?path=&reading=` gives the values with their sources, from the
+  editor's open submission when it touched the entry; `/submit` takes `equivalents: { added, removed }`
+  with the same `reading`. An entry not merged yet has them on its own headword, where
+  the 新詞 form put them; for a merged one the card is the official headword of the pair, else that of `reading`
+  (`joinTarget`; its key must be the entry's, or an edit of one's own entry could write on another card). A value the card no longer has, or already has, is no change. Not together
+  with a join or a split. An edit of the equivalents alone is an edit: another editor joins
+  `editors`, and the file list names the entry.
+- **Review** (D8, D11): taking out a line whose `source` is not the editor's login needs a reason and
+  waits. The login only ever adds that wait: one's own lines go by the card's contributor ids as every edit does, and
+  correcting an unmerged new word waits too when it takes out a merged line.
+- **CI**: a submission commit may take lines out of one card; the lines left keep their order. In a
+  pull request that adds words an equivalent still sits on an entry it writes; in any other, on any
+  reading's headword.
+- **`maintained.json`**: a value taken out by a form edit's commit is not the maintainer's correction
+  (`scripts/edits.js` `correctedEquivalents`).
+- **Limits**: 編輯記錄 shows entry files' changes only, so not these. A card with official readings alone has
+  no 修改 page. A second attestation's own values, kept on its own headword, show on the card but not in
+  the fields (one card, 摃坩仔 kòng-khann-á). Two open edits of one card through different readings may conflict on merge.
+- **Deploy**: the Worker first; the new form needs `GET /equivalents`.
 
 ### Search by Mandarin (E6, maintainer 2026-12-03: 「評估可以搜尋華語」, auto mode)
 
@@ -2182,7 +2217,7 @@ them tagged 外來語), 229 loanwords written in kana. 339 tagged cards still ha
   (`etymology`, as `equivalents` do). 加詞源 shows on cards tagged 外來語 only; an untagged loanword gets
   the tag through 修改 first.
 - **CI**: a submission only adds lines, credited to its author, each on a headword some reading has at
-  the pull request's head (an equivalent must be on an entry the pull request writes; 加詞源 writes none).
+  the pull request's head (in one that adds words an equivalent must be on an entry it writes; 加詞源 writes none).
 - **`dictionary.csv`** gains a last column `etymology`, the community's only.
 - A join or a fold moves a card's origins with its equivalents (`moveCardLines`).
 - **One at a time**: two open pull requests adding to one shard conflict on merge, so an origin is refused

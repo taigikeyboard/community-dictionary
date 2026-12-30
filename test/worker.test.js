@@ -833,6 +833,149 @@ describe('edit', () => {
     });
   });
 
+  describe('the equivalents of its card', () => {
+    const zh = `equivalents/zh/${KEY.slice(0, 2)}.jsonl`;
+    const line = (value, source = 'octocat', headword = KEY) => `${serializeEquivalent({ headword, value, source })}\n`;
+    const seed = (at, text) => gh.branches.get('main').set(at, text);
+    // nothing of the entry itself changes unless `body` says so
+    const same = () => ({ path, ...accentEntry() });
+    const change = (added, removed) => ({ equivalents: { added, removed } });
+    const edit = (body, options) => post('/submit', { ...same(), ...body }, options);
+    const branch = () => gh.branches.get(gh.pulls.at(-1).head.ref);
+    const read = async (query, user = USER) => {
+      const res = await worker.fetch(new Request(`${WORKER}/equivalents?${new URLSearchParams(query)}`, { headers: user ? { Cookie: await sessionCookie(user) } : {} }), env);
+      return { status: res.status, data: await res.json() };
+    };
+
+    it('changes one’s own, in a commit that leaves the entry alone, and merges by itself', async () => {
+      seed(zh, line('八') + line('捌'));
+      const res = await edit(change({ zh: ['玖'], en: ['eight'] }, { zh: ['八'] }));
+      assert.equal(res.status, 200);
+      assert.equal(branch().get(zh), line('捌') + line('玖'));
+      assert.equal(branch().get(zh.replace('zh', 'en')), line('eight'));
+      assert.equal(branch().get(path), gh.branches.get('main').get(path));
+      assert.equal(gh.pulls[0].autoMerge, 'MERGE');
+      assert.match(gh.pulls[0].body, /- zh: 八 \(octocat\)\n\+ zh: 玖\n\+ en: eight/);
+      assert.match(gh.pulls[0].body, new RegExp(`files \\["${path}"\\]`));
+    });
+
+    it('takes a reason and waits when it takes out someone else’s, not when it adds beside it', async () => {
+      seed(zh, line('八', 'itaigi.tw') + line('捌'));
+      const refused = await edit(change({}, { zh: ['八'] }));
+      assert.deepEqual([refused.status, refused.data.issues.map(({ field, code }) => [field, code])], [400, [['reason', 'required']]]);
+      assert.equal((await edit({ ...change({}, { zh: ['八'] }), reason: '毋著' })).status, 200);
+      assert.deepEqual([gh.pulls[0].autoMerge, gh.pulls[0].head.ref.includes('/edit-')], [undefined, true]);
+      closePulls();
+      assert.equal((await edit(change({ zh: ['玖'] }, {}))).status, 200);
+      assert.equal(gh.pulls[1].autoMerge, 'MERGE');
+    });
+
+    it('never puts the removal of someone else’s on an open pull request that merges by itself', async () => {
+      seed(zh, line('八', 'itaigi.tw'));
+      assert.equal((await edit({ note: 'one' })).status, 200);
+      const res = await edit({ note: 'one', ...change({}, { zh: ['八'] }), reason: '毋著' });
+      assert.deepEqual([res.status, res.data.error], [409, 'in_review']);
+    });
+
+    it('credits an editor of someone else’s entry, who waits for the maintainer', async () => {
+      assert.equal((await edit({ ...change({ zh: ['八'] }, {}), reason: '欠華語' }, { user: OTHER })).status, 200);
+      assert.equal(branch().get(zh), line('八', 'someone'));
+      assert.deepEqual(JSON.parse(branch().get(path)).editors, [OTHER]);
+      assert.equal(gh.pulls[0].autoMerge, undefined);
+    });
+
+    it('deletes a shard left empty; a value already gone or already there is no change', async () => {
+      seed(zh, line('八'));
+      assert.equal((await edit(change({ zh: ['八'] }, { zh: ['九'] }))).data.error, 'unchanged');
+      assert.equal((await edit(change({}, { zh: ['八'] }))).status, 200);
+      assert.equal(branch().has(zh), false);
+    });
+
+    it('goes on from the open pull request, whose body lists every change', async () => {
+      seed(zh, line('八'));
+      await edit(change({ zh: ['玖'] }, {}));
+      assert.deepEqual((await read({ path })).data.equivalents, { zh: [{ value: '八', source: 'octocat' }, { value: '玖', source: 'octocat' }], en: [], ja: [] });
+      assert.equal((await edit(change({}, { zh: ['玖'] }))).status, 200);
+      assert.equal(gh.pulls.length, 1);
+      assert.equal(branch().get(zh), line('八'));
+      assert.match(gh.pulls[0].body, /\+ zh: 玖[\s\S]*- zh: 玖/);
+    });
+
+    it('goes to the card the site names, of the same pair only, or to the official one', async () => {
+      const first = `entries/someone/${KEY}.json`;
+      seed(first, serializeEntry({ ...accentEntry(), headword: JOINED, contributor: 'someone', contributor_id: 1 }));
+      const joined = 'equivalents/zh/aa.jsonl';
+      seed(joined, line('八', 'someone', JOINED));
+      assert.deepEqual((await read({ path, reading: first })).data.equivalents.zh, [{ value: '八', source: 'someone' }]);
+      assert.equal((await edit({ ...change({ zh: ['捌'] }, {}), reading: first })).status, 200);
+      assert.equal(branch().get(joined), line('八', 'someone', JOINED) + line('捌', 'octocat', JOINED));
+      closePulls();
+
+      const elsewhere = await seedReading();
+      for (const res of [await edit({ ...change({ zh: ['捌'] }, {}), reading: elsewhere }), await read({ path, reading: elsewhere })]) {
+        assert.deepEqual([res.status, res.data.issues[0].field], [400, 'reading']);
+      }
+      const headword = 'bbbbbbbbbbbbbbbb';
+      seed(shardPath(KEY), `${serializeReading({ key: KEY, hanji: '八', tl: 'pueh', headword, sources: [{ source: 'kautian', id: '49' }], accents: [] })}\n`);
+      assert.equal((await edit({ ...change({ zh: ['捌'] }, {}), reading: readingPath(KEY) })).status, 200);
+      assert.equal(branch().get('equivalents/zh/bb.jsonl'), line('捌', 'octocat', headword));
+    });
+
+    it('stays on the card a new word was sent to while its pull request is open', async () => {
+      const other = await seedReading();
+      seed('equivalents/zh/aa.jsonl', line('八', 'octocat', JOINED));
+      await post('/submit', { words: [{ hanji: '八', tl: 'pe' }], ...form, join: other, equivalents: { zh: ['捌'] } });
+      const at = `entries/octocat/${await entryKey('八', 'pe')}.json`;
+      const fix = (body) => post('/submit', { path: at, hanji: '八', tl: 'pe', ...form, ...body });
+      assert.equal((await fix(change({ zh: ['玖'] }, { zh: ['捌'] }))).status, 200);
+      assert.equal(branch().get('equivalents/zh/aa.jsonl'), line('八', 'octocat', JOINED) + line('玖', 'octocat', JOINED));
+      // a merged value is not the new word's to take out by itself, even under one's own login
+      const res = await fix(change({}, { zh: ['八'] }));
+      assert.deepEqual([res.status, res.data.error], [409, 'in_review']);
+    });
+
+    it('stays on the entry’s own headword when an unmerged new word is respelled to an official pair', async () => {
+      const key = await entryKey('八', 'peh');
+      gh.branches.get('main').set(shardPath(key), `${serializeReading({ key, hanji: '八', tl: 'peh', headword: 'bbbbbbbbbbbbbbbb', sources: [{ source: 'kautian', id: '49' }], accents: [] })}\n`);
+      await post('/submit', { words: [{ hanji: '八', tl: 'pe' }], ...form, equivalents: { zh: ['捌'] } });
+      assert.equal((await post('/submit', { path: `entries/octocat/${await entryKey('八', 'pe')}.json`, hanji: '八', tl: 'peh', ...form })).status, 200);
+      const at = `entries/octocat/${key}.json`;
+      const { headword } = JSON.parse(branch().get(at));
+      const reading = readingPath(key);
+      assert.deepEqual((await read({ path: at, reading })).data.equivalents.zh, [{ value: '捌', source: 'octocat' }]);
+      assert.equal((await post('/submit', { path: at, hanji: '八', tl: 'peh', ...form, reading, ...change({ zh: ['玖'] }, {}) })).status, 200);
+      assert.equal(branch().get(`equivalents/zh/${headword.slice(0, 2)}.jsonl`), line('捌', 'octocat', headword) + line('玖', 'octocat', headword));
+      assert.equal(branch().has('equivalents/zh/bb.jsonl'), false);
+    });
+
+    it('lists only what changed, and refuses a body of another shape', async () => {
+      seed(zh, line('八'));
+      await edit(change({ zh: ['八', '玖'] }, { zh: ['九'] }));
+      assert.match(gh.pulls[0].body, /```\n\+ zh: 玖\n```/);
+      for (const equivalents of [null, [], 'abc', { zh: ['玖'] }]) assert.equal((await edit({ note: 'x', equivalents })).status, 400);
+    });
+
+    it('takes the same reason while AUTO_MERGE is off', async () => {
+      seed(zh, line('八', 'itaigi.tw'));
+      env.AUTO_MERGE = 'off';
+      try {
+        assert.equal((await edit(change({}, { zh: ['八'] }))).status, 400);
+        assert.equal((await edit({ ...change({}, { zh: ['八'] }), reason: '毋著' })).status, 200);
+        assert.equal(gh.pulls[0].autoMerge, undefined);
+      } finally {
+        env.AUTO_MERGE = 'on';
+      }
+    });
+
+    it('is refused beside a headword change, past the limits, or signed out', async () => {
+      const split = await edit({ ...change({ zh: ['八'] }, {}), split: true });
+      assert.deepEqual(split.data.issues.map(({ code }) => code), ['equivalents_and_headword']);
+      assert.equal((await edit(change({ zh: ['八'.repeat(51)] }, {}))).data.issues[0].code, 'too_long');
+      assert.equal((await read({ path }, null)).status, 401);
+      assert.equal((await read({})).status, 400);
+    });
+  });
+
   it('never puts an edit of someone else’s entry on the branch of one’s own word sent at the same time', async () => {
     // the own word of the same pair is submitted whole while the edit is about to create its branch
     let own = null;

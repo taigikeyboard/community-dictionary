@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { writeCards } from '../scripts/compile.js';
+import { officialCounts, writeCards } from '../scripts/compile.js';
+import { unpackCard } from '../site/data.js';
 import { quotedExamples, tokensOf } from '../scripts/quoted-examples.js';
 import { tempRoot } from './fixtures.js';
 
@@ -104,6 +105,13 @@ test('quoting is per card: a sibling reading’s example blocks it, three at mos
     quotedExamples([tea, teaToo, wine, spirit, drink, brew], lines),
     new Map([['cardTea', [['啉茶', 'lim tê', '7', 'tea', '啉'], ['泡茶', 'phàu tê', '6', 'tea', '泡'], ['茶真芳', 'tê tsin phang', '7', 'tea', '啉']]]]),
   );
+});
+
+test('officialCounts: how many of a card’s 華語 are official, each value once', () => {
+  assert.deepEqual(officialCounts([{ headword: 'a', values: ['吃', '食'] }, { headword: 'a', values: ['吃'] }]), new Map([['a', { officialZh: 2 }]]));
+  const row = { key: 'a'.repeat(16), hanji: '食', tl: 'tsia̍h', equivalents: { zh: ['吃', '食', '用餐'] }, attestations: [] };
+  assert.deepEqual(unpackCard({ rows: [row], officialZh: 2 }, row.key).officialZh, ['吃', '食']);
+  assert.deepEqual(unpackCard({ rows: [row] }, row.key).officialZh, []);
 });
 
 test('writeCards: each key holds its headword’s rows and the rows lending it a reading, in load order, with its examples', async (t) => {

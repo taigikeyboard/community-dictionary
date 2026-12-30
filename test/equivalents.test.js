@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { checkEquivalentsFile, equivalentLines, prepareEquivalents, serializeEquivalent, splitEquivalents } from '../lib/equivalents.js';
+import { checkEquivalentsFile, equivalentChanges, equivalentLines, prepareEquivalents, serializeEquivalent, splitEquivalents } from '../lib/equivalents.js';
 import { checkEquivalents } from '../scripts/check-tree.js';
 import { equivalentFiles, moveCardLines } from '../scripts/equivalents.js';
 
@@ -58,6 +58,24 @@ test('equivalentLines.add: after the card’s own lines in the order given, the 
   const given = ['開', '亦'].map((value) => ({ headword: a, value, source: 'octocat' }));
   assert.equal(equivalentLines.add(`${line('aabbbbbbbbbbbbbb', '九')}\n`, given), `${line(a, '開')}\n${line(a, '亦')}\n${line('aabbbbbbbbbbbbbb', '九')}\n`);
   assert.equal(equivalentLines.add(null, [{ headword: a, value: '八', source: 'octocat' }]), `${line(a, '八')}\n`);
+});
+
+test('splitEquivalents: a field filled with a value holding a comma keeps its commas', () => {
+  assert.deepEqual(splitEquivalents('一頭大,一頭細、落差', ['一頭大,一頭小']), ['一頭大,一頭細', '落差']);
+});
+
+test('equivalentChanges: what was typed beside what was shown, languages without a change left out', () => {
+  assert.deepEqual(equivalentChanges({ zh: ['八', '捌'], en: ['eight'], ja: [] }, { zh: ['捌', '八 '.trim(), '玖'], ja: ['八'] }), { added: { zh: ['玖'], ja: ['八'] }, removed: { en: ['eight'] } });
+});
+
+test('equivalentLines.edit: the lines left keep place and source, new ones at the card’s end, null for no change', () => {
+  const [a, b] = ['aaaaaaaaaaaaaaaa', 'aabbbbbbbbbbbbbb'];
+  const of = (headword, value) => ({ headword, value, source: 'octocat' });
+  const shard = `${line(a, '八', 'itaigi.tw')}\n${line(a, '捌', 'itaigi.tw')}\n${line(b, '八')}\n`;
+  assert.equal(equivalentLines.edit(shard, { removed: [of(a, '八')], added: [of(a, '玖'), of(a, '捌')] }), `${line(a, '捌', 'itaigi.tw')}\n${line(a, '玖')}\n${line(b, '八')}\n`);
+  assert.equal(equivalentLines.edit(shard, { removed: [of(a, '無')], added: [of(a, '八')] }), null);
+  assert.equal(equivalentLines.edit(`${line(a, '八')}\n`, { removed: [of(a, '八')], added: [] }), '');
+  assert.equal(equivalentLines.edit(null, { removed: [of(a, '八')], added: [] }), null);
 });
 
 test('equivalentFiles: sorted by headword, sharded, each pair once with its first source', () => {

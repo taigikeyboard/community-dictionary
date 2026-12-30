@@ -486,13 +486,15 @@ export function saveDraft(form, wordList, exampleList, hash) {
   storeDraft(hash, { words: filledPairs(wordList), ...readShared(form, exampleList), ...equivalentFields(form), etymology: etymologyFields(form) });
 }
 
-// The 新詞 form's 對應華語、英語、日語 group (roadmap § Equivalents from the form): one field per
-// language, several values split on 、 (lib/equivalents.js splitEquivalents); `draft` refills it.
-export function equivalentGroup(draft) {
+// The 新詞 and 修改 forms' 對應華語、英語、日語 group (roadmap § Equivalents from the form): one field per
+// language, several values split on 、 (lib/equivalents.js splitEquivalents); `draft` refills it. On the
+// 修改 form `officialZh` lists the card's official 華語, which no one changes here.
+export function equivalentGroup(draft, { officialZh = [] } = {}) {
   const fields = EQUIVALENT_LANGS.map((lang) => {
     const input = textInput(lang);
     if (typeof draft?.[lang] === 'string') input.value = draft[lang];
-    return field(lang, t(`field.${lang}`), input);
+    const hint = lang === 'zh' && officialZh.length > 0 ? t('edit.officialZh', { list: officialZh.join('、') }) : null;
+    return field(lang, t(`field.${lang}`), input, { hint });
   });
   return h('fieldset', { class: 'field' }, h('legend', {}, t('field.equivalents')), h('p', { class: 'field-hint' }, t('form.equivalentsHint')), fields);
 }

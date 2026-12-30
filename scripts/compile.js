@@ -168,13 +168,13 @@ export function withAudio(rows, manifestText) {
 const examplesByHeadword = (lines, quoted) => new Map([...lines.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])]), ...quoted]);
 
 // The word page's files (roadmap § Faster cold start C2): dist/<cardsFile(key)>, all 256 prefixes
-// written (an empty one when no key has it), { key: { rows, examples?, synonyms?, antonyms? } } for every row: `rows` its
+// written (an empty one when no key has it), { key: { rows, examples?, synonyms?, antonyms?, officialZh? } } for every row: `rows` its
 // headword's rows and the rows lending that headword a reading (official.otherAccents), in load
 // order and in their search.json / official.json form (`stored`, parallel to `rows`), so
 // logic.js headwordGroups draws the card it draws from every row; `examples` the headword's
-// (examplesByHeadword), `synonyms` and `antonyms` its words' [hanji, tl, key] (`relations`,
-// cardRelations), each left out when it has none.
-export async function writeCards(outDir, rows, stored, examples, relations = new Map()) {
+// (examplesByHeadword), `extras` its other fields by headword: `synonyms` and `antonyms`, its words'
+// [hanji, tl, key] (cardRelations), and `officialZh` (officialCounts), each left out when it has none.
+export async function writeCards(outDir, rows, stored, examples, extras = new Map()) {
   const members = new Map();
   const add = (headword, i) => members.set(headword, (members.get(headword) ?? new Set()).add(i));
   for (const [i, row] of rows.entries()) {
@@ -186,7 +186,7 @@ export async function writeCards(outDir, rows, stored, examples, relations = new
   const payload = (headword) => {
     if (!payloads.has(headword)) {
       const own = examples.get(headword);
-      payloads.set(headword, JSON.stringify({ rows: [...members.get(headword)].map((i) => stored[i]), ...(own?.length && { examples: own }), ...relations.get(headword) }));
+      payloads.set(headword, JSON.stringify({ rows: [...members.get(headword)].map((i) => stored[i]), ...(own?.length && { examples: own }), ...extras.get(headword) }));
     }
     return payloads.get(headword);
   };
@@ -247,6 +247,11 @@ export function cardEquivalents(official, community) {
   for (const line of community) add(line.headword, line.lang, line.value);
   return byHeadword;
 }
+
+// How many of a card's 華語 are official, the first ones of its list (cardEquivalents), by headword as
+// { officialZh }, for the card files: the 修改 form shows them apart, not to be changed.
+export const officialCounts = (official) =>
+  new Map([...Map.groupBy(official, (line) => line.headword)].map(([headword, lines]) => [headword, { officialZh: new Set(lines.flatMap((line) => line.values)).size }]));
 
 // The rows, in the order the site loads them (search.json's, then official.json's), each card's
 // equivalents (`cards`, cardEquivalents) on its first row as `equivalents`: the site's search and
@@ -354,7 +359,10 @@ export async function compile(root, { romanize } = {}) {
   await writeFile(join(outDir, 'search.json'), `${JSON.stringify(attested)}\n`);
   await writeFile(join(outDir, 'official.json'), `${JSON.stringify(unattested)}\n`);
   const quoted = quotedExamples(rows, official.examples);
-  await writeCards(outDir, loadOrder, [...attested, ...unattested], examplesByHeadword(official.examples, quoted), await cardRelations(rows, official.relations));
+  const relations = await cardRelations(rows, official.relations);
+  const counts = officialCounts(official.equivalents);
+  const extras = new Map([...new Set([...relations.keys(), ...counts.keys()])].map((headword) => [headword, { ...relations.get(headword), ...counts.get(headword) }]));
+  await writeCards(outDir, loadOrder, [...attested, ...unattested], examplesByHeadword(official.examples, quoted), extras);
   const reference = buildReference(readings, new Set(rows.map((row) => pairText(row.hanji, row.tl))));
   const packed = orderReference(reference.rows).map((row) => packReferenceRow({ ...row, ...romanize?.(row.tl) }));
   await writeFile(join(outDir, REFERENCE_FILE), `${JSON.stringify(packed)}\n`);

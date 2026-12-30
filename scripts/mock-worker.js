@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { entryKey, serializeEntry } from '../lib/entry.js';
+import { EQUIVALENT_LANGS, EQUIVALENTS_DIR } from '../lib/equivalents.js';
 import { unpackOfficialRow, unpackStoredRow } from '../lib/official.js';
 import { headwordOf } from '../site/logic.js';
 import { fakeGitHub, pkcs8Pem, REPO } from '../test/fake-github.js';
@@ -69,6 +70,11 @@ for (const login of readdirSync(entriesDir)) {
 // the official readings too, so a join onto an official headword reads its shard
 const officialDir = fileURLToPath(new URL('../official', import.meta.url));
 for (const file of readdirSync(officialDir)) gh.branches.get('main').set(`official/${file}`, readFileSync(join(officialDir, file), 'utf8'));
+// and the equivalents, which the 修改 form reads and changes
+for (const lang of EQUIVALENT_LANGS) {
+  const dir = fileURLToPath(new URL(`../${EQUIVALENTS_DIR}/${lang}`, import.meta.url));
+  for (const file of readdirSync(dir)) gh.branches.get('main').set(`${EQUIVALENTS_DIR}/${lang}/${file}`, readFileSync(join(dir, file), 'utf8'));
+}
 for (const word of FAKE_WORDS) {
   const key = await entryKey(word.hanji, word.tl);
   const entry = {

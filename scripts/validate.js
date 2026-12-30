@@ -32,7 +32,7 @@ const IMPORT_BRANCH_PREFIX = 'official/';
 // import: opened by the GitHub App from an official/* branch → may change official/ only.
 // submission: opened by the GitHub App from any other branch of this repository → ownership checks
 // and the spelling of the readings it adds (headSpellingErrors);
-// equivalents/ and etymologies/ only gain lines (commitCardLineErrors).
+// etymologies/ only gains lines, equivalents/ also loses those of one card a commit (commitCardLineErrors).
 // member: opened by someone with write access → whole-tree check only, the merge is the review.
 // outside: anyone else → may not change entries/, official/, equivalents/ or etymologies/; entries come through the form.
 export function pullRequestMode({ author, appLogin, association, headRepo, repo, headRef }) {
@@ -135,56 +135,64 @@ function commitOwnershipErrors(root, sha, author, changes) {
 }
 
 
-// The lines `changes` add to equivalents/ and etymologies/ between `from` and `to`: [{ path, text,
-// line }]; a line that is not JSON is left to check-tree.js. `cut`: the shards that lost or reordered a line, or
-// went.
-function addedCardLines(root, from, to, changes) {
+// The lines `changes` add to equivalents/ and etymologies/ between `from` and `to`, [{ path, text,
+// line }], and those they take out of equivalents/ (`removed`, the same shape); a line that is not JSON
+// is left to check-tree.js. `cut`: the shards that reordered a line, and the etymologies ones that lost one.
+function cardLineChanges(root, from, to, changes) {
   const added = [];
+  const removed = [];
   const cut = [];
+  const lines = (path, texts) => [...texts].flatMap((text) => {
+    try {
+      return [{ path, text, line: JSON.parse(text) }];
+    } catch {
+      return [];
+    }
+  });
   for (const { status, path } of changes.filter((c) => isCardLinesPath(c.path))) {
-    if (status !== 'A' && status !== 'M') {
+    const isEditable = isEquivalentPath(path);
+    if (status !== 'A' && status !== 'M' && !(isEditable && status === 'D')) {
       cut.push(path);
       continue;
     }
     // an added shard has no previous version (reading it would print git's error)
     const before = new Set(status === 'A' ? [] : linesAt(root, from, path));
-    const after = new Set(linesAt(root, to, path));
+    const after = new Set(status === 'D' ? [] : linesAt(root, to, path));
     const left = [...after].filter((text) => before.has(text));
-    if (left.join('\n') !== [...before].join('\n')) cut.push(path);
-    for (const text of after.difference(before)) {
-      try {
-        added.push({ path, text, line: JSON.parse(text) });
-      } catch {
-        // check-tree.js reports the line itself
-      }
-    }
+    const stayed = isEditable ? [...before].filter((text) => after.has(text)) : [...before];
+    if (left.join('\n') !== stayed.join('\n')) cut.push(path);
+    added.push(...lines(path, after.difference(before)));
+    if (isEditable) removed.push(...lines(path, before.difference(after)));
   }
-  return { added, cut };
+  return { added, removed, cut };
 }
 
 // One submission commit's equivalents and etymologies (roadmap § Equivalents from the form, §
-// Etymology): a shard is only added
-// to or extended, never cut, and every new line is credited to the commit author. Removing or
-// moving lines stays the maintainers'.
+// Etymology): every new line is credited to the commit author, and no line moves. The 修改 form takes
+// equivalents out of its entry's card (someone else's only with the maintainer's merge, which the
+// Worker sees to: submitEdit), so one commit takes lines out of one card at most; an origin only the
+// maintainers take out.
 function commitCardLineErrors(root, sha, author, changes) {
-  const { added, cut } = addedCardLines(root, `${sha}^`, sha, changes);
+  const { added, removed, cut } = cardLineChanges(root, `${sha}^`, sha, changes);
+  const cards = new Set(removed.map(({ line }) => line?.headword));
   return [
-    ...cut.map((path) => `${sha}: ${path} may only gain lines in a submission, the others kept in order`),
+    ...(cards.size > 1 ? [`${sha}: a submission commit may take equivalents out of one card only, not ${[...cards].join(', ')}`] : []),
+    ...cut.map((path) => `${sha}: ${path} must keep its other lines, in order, in a submission`),
     ...added
       .filter(({ line }) => line?.source !== author.login)
       .map(({ path, text }) => `${sha}: ${path} line ${text} must name commit author ${author.login} as its source`),
   ];
 }
 
-// The pull request as a whole: every equivalent it adds sits on the headword of an entry file it
-// leaves written at its head (a later commit that moves the entry to another headword strands the
-// line); an origin, which 加詞源 gives to a card already there, on any reading's headword at the head
-// (`headwords`, a Set).
+// The pull request as a whole: every line it adds sits on some reading's headword at the head
+// (`headwords`, a Set). When it adds new words, an equivalent sits on the headword of an entry file it
+// leaves written there: a later commit that moves the word to another headword strands the line. (An edit
+// of the equivalents alone writes no entry file.)
 function headCardLineErrors(root, base, head, changed, headwords) {
   if (!changed.some((c) => isCardLinesPath(c.path))) return [];
   // `changed` is the three-dot diff: against the merge base, not the base branch's tip
   const from = git(root, ['merge-base', base, head]).trim();
-  const { added } = addedCardLines(root, from, head, changed);
+  const { added } = cardLineChanges(root, from, head, changed);
   if (added.length === 0) return [];
   const written = new Set(
     changed
@@ -192,9 +200,13 @@ function headCardLineErrors(root, base, head, changed, headwords) {
       .map((c) => entryAt(root, head, c.path)?.headword)
       .filter((headword) => headword !== undefined),
   );
+  // a changed pair is one file added and one deleted
+  const count = (status) => changed.filter((c) => c.status === status && c.path.startsWith(ENTRIES_PREFIX)).length;
+  const isAdding = count('A') > count('D');
+  const isWritten = (path) => isAdding && isEquivalentPath(path);
   return added
-    .filter(({ path, line }) => !(isEtymologyPath(path) ? headwords : written).has(line?.headword))
-    .map(({ path, text }) => `${path} line ${text} is not on the headword of ${isEtymologyPath(path) ? 'any reading' : 'an entry this pull request writes'}`);
+    .filter(({ path, line }) => !(isWritten(path) ? written : headwords).has(line?.headword))
+    .map(({ path, text }) => `${path} line ${text} is not on the headword of ${isWritten(path) ? 'an entry this pull request writes' : 'any reading'}`);
 }
 
 // The spelling of every reading the pull request adds, at its head. A changed (Hanji, reading) pair
@@ -233,7 +245,7 @@ export function validatePullRequest(root, base, head, mode, headwords = new Set(
 
   const errors = changed
     .filter(({ path }) => !path.startsWith(ENTRIES_PREFIX) && !isCardLinesPath(path))
-    .map(({ path }) => `${path}: a submission may only change ${ENTRIES_PREFIX} and add to ${EQUIVALENTS_PREFIX} and ${ETYMOLOGIES_PREFIX}`);
+    .map(({ path }) => `${path}: a submission may only change ${ENTRIES_PREFIX} and ${EQUIVALENTS_PREFIX} and add to ${ETYMOLOGIES_PREFIX}`);
   errors.push(...headCardLineErrors(root, base, head, changed, headwords), ...headSpellingErrors(root, base, head, changed));
   // One line per commit, oldest first: sha, parent shas, author email.
   const commits = git(root, ['log', '--reverse', '--format=%H%x00%P%x00%ae', `${base}..${head}`])

@@ -72,11 +72,12 @@ export const loadReference = (() => {
 
 // A word page's card (roadmap § Faster cold start C2), from the file of its key's prefix
 // (lib/entry.js cardsFile, written by scripts/compile.js writeCards), each file fetched once:
-// { group, examples, relations }, `group` the readings on the key's card (logic.js headwordGroups), `examples`
+// { group, examples, relations, officialZh }, `group` the readings on the key's card (logic.js headwordGroups), `examples`
 // the headword's 教典 例句 by headword: its own as { hanji, tl } (roadmap § 俗唸作, 合音唸作 and 例句),
 // or the ones quoted on its card as { hanji, tl, id, key, word } (詞目id, the reading's row key, the
 // 詞目's Hanji; scripts/quoted-examples.js), `relations` its 近義 and 反義 by headword, { synonyms, antonyms } as
-// [hanji, tl, key] lists (roadmap § Synonyms and antonyms). A spelling no row has: null.
+// [hanji, tl, key] lists (roadmap § Synonyms and antonyms), `officialZh` the card's official 華語 (the
+// rest of its equivalents are the community's). A spelling no row has: null.
 const cardsFiles = new Map();
 export const loadCard = async (hanji, tl) => loadCardByKey(await entryKey(hanji, tl));
 // the same by the key, or its start as a word page's address has it (logic.js wordPath); a start two
@@ -100,7 +101,8 @@ export function unpackCard(card, key) {
   const headword = headwordOf(row);
   const [group] = headwordGroups([row], rows);
   const examples = (card.examples ?? []).map(([hanji, tl, id, rowKey, word]) => (id ? { hanji, tl, id, key: rowKey, word } : { hanji, tl }));
-  const { synonyms = [], antonyms = [] } = card;
-  return { group, examples: new Map([[headword, examples]]), relations: new Map([[headword, { synonyms, antonyms }]]) };
+  const { synonyms = [], antonyms = [], officialZh = 0 } = card;
+  const zh = rows.find((stored) => stored.equivalents && headwordOf(stored) === headword)?.equivalents.zh ?? [];
+  return { group, examples: new Map([[headword, examples]]), relations: new Map([[headword, { synonyms, antonyms }]]), officialZh: zh.slice(0, officialZh) };
 }
 

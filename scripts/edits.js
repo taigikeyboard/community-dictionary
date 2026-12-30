@@ -3,12 +3,15 @@ import { ANONYMOUS, foldSearch } from '../site/logic.js';
 import { ACCENT_OTHER, credit, NOREPLY_RE, PROVENANCES, taiwanTime } from '../lib/entry.js';
 
 // The word page's 編輯記錄 (roadmap § Edit history): every change to an entry, read from git at build
-// time. The Worker names a form edit's commit `edit <word>`, one entry file each, and those carry the
+// time. The Worker names a form edit's commit `edit <word>`, one entry file each (none when only its
+// card's equivalents changed), and those carry the
 // editor's login; every other commit is shown as the maintainer's (only someone with write
 // access can make one, scripts/validate.js pullRequestMode), without the commit's author name.
 
 const PROJECT_LOGIN = 'taigikeyboard';
 const EDIT_RE = /^edit /;
+// the login behind a form edit's commit, null for any other commit
+const formEditor = (email, subject) => (EDIT_RE.test(subject) && NOREPLY_RE.exec(email)?.[2]) || null;
 const ENTRY_RE = /^entries\/(.+)\.json$/;
 
 // what an entry holds in `field`, as a list of texts; undefined where its schema had no such field
@@ -67,7 +70,7 @@ function entryCommits(git) {
     const [first, ...rest] = line.split('\t');
     if (first[0] !== ':') {
       const [time, email, subject = ''] = rest;
-      commits.push({ id: first, time: Number(time), login: (EDIT_RE.test(subject) && NOREPLY_RE.exec(email)?.[2]) || null, steps: [] });
+      commits.push({ id: first, time: Number(time), login: formEditor(email, subject), steps: [] });
       continue;
     }
     const [, , before, after, status] = first.split(' ');
@@ -180,11 +183,21 @@ export function readEdits(root) {
 }
 
 // The headwords whose equivalents (華語, English, 日本語; equivalents/) the maintainer corrected: a commit
-// took out a value the card had. The forms only add values, so no one else does.
+// took out a value the card had. The 修改 form does too, in an `edit <word>` commit of the editor's own
+// (formEditor), which counts for nothing here.
 export function correctedEquivalents(root) {
   const git = (args, options = {}) => execFileSync('git', args, { cwd: root, maxBuffer: 1 << 29, stdio: ['pipe', 'pipe', 'pipe'], ...options });
-  const log = git(['log', '--no-renames', '--raw', '--no-abbrev', '--format=', '--diff-filter=MD', '--', 'equivalents']).toString('utf8');
-  const steps = log.split('\n').filter(Boolean).map((line) => line.split(/\s/).slice(2, 5));
+  const log = git(['log', '--no-renames', '--raw', '--no-abbrev', '--format=%H%x09%ae%x09%s', '--diff-filter=MD', '--', 'equivalents']).toString('utf8');
+  const steps = [];
+  let isForm = false;
+  for (const line of log.split('\n').filter(Boolean)) {
+    if (line[0] === ':') {
+      if (!isForm) steps.push(line.split(/\s/).slice(2, 5));
+      continue;
+    }
+    const [, email, subject = ''] = line.split('\t');
+    isForm = formEditor(email, subject) !== null;
+  }
   const texts = objectTexts(git, [...new Set(steps.flatMap(([before, after, status]) => (status === 'D' ? [before] : [before, after])))]);
   // merged history cannot be repaired, so a line that cannot be read never stops the build
   const read = (line) => {

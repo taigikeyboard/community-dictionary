@@ -51,6 +51,14 @@ export async function ownSubmissions() {
   return (await call('GET', '/mine')).submissions;
 }
 
+// The community's equivalents of the card the entry at `path` is on, for the 修改 form: { zh, en, ja },
+// each [{ value, source }]; `reading`: the path naming its card (logic.js joinTarget), undefined for an
+// entry not collected yet.
+export async function cardEquivalents(path, reading) {
+  const query = new URLSearchParams({ path, ...(reading !== undefined && { reading }) });
+  return (await call('GET', `/equivalents?${query}`)).equivalents;
+}
+
 // → { url, number } of the pull request. A body with `path` edits that entry instead.
 export async function submitWords(body) {
   return (await call('POST', '/submit', body)).pullRequest;
