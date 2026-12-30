@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { ANONYMOUS, foldSearch, headwordOf } from '../site/logic.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
-import { ACCENT_OTHER, credit, NOREPLY_RE, PROVENANCES, taiwanTime } from '../lib/entry.js';
+import { ACCENT_OTHER, credit, NOREPLY_RE, PROVENANCES, splitPlaces, taiwanTime } from '../lib/entry.js';
 
 // The word page's 編輯記錄 (roadmap § Edit history): every change to an entry, and to its card's
 // equivalents and origins, read from git at build time. The Worker names a form edit's commit `edit <word>`, one entry file each (none when only its
@@ -24,7 +24,7 @@ const ENTRY_RE = /^entries\/(.+)\.json$/;
 const listOf = {
   hanji: (entry) => [entry.hanji],
   tl: (entry) => [entry.tl],
-  accents: (entry) => entry.accents?.map((accent) => (accent === ACCENT_OTHER ? entry.place : accent)),
+  accents: (entry) => entry.accents?.flatMap((accent) => (accent === ACCENT_OTHER && entry.place ? splitPlaces(entry.place) : accent)),
   tags: (entry) => entry.tags,
   examples: (entry) => entry.examples?.map(({ hanji, tl }) => [hanji, tl].filter(Boolean).join(' ')),
   // a value the site has no words for is left out

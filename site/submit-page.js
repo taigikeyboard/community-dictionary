@@ -29,7 +29,7 @@ import {
   WORD_LIST,
   wordValues,
 } from './form.js';
-import { checkBatch, duplicateStatus, headwordOf, joinTarget, officialSources, readingsByHeadword, searchRows, wordLabel } from './logic.js';
+import { attestRoute, checkBatch, duplicateStatus, headwordOf, joinTarget, officialSources, readingsByHeadword, searchRows, wordLabel } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { matchesPopover } from './search-box.js';
 import { describeIssues, listJoin, sentenceJoin, t, tParts } from './strings.js';
@@ -142,6 +142,15 @@ export function renderSubmitChoice() {
   );
 }
 
+// The line over 腔口 on the 修改 form of someone else's entry: 我遮嘛按呢講 adds one's own accent and
+// leaves theirs alone. Null where that page has nothing to offer: a word still in review, or one the
+// editor attests already.
+function attestHint(edit) {
+  const row = edit && !edit.isOwner ? edit.rows.find((r) => r.key === edit.key) : null;
+  if (!row || row.attestations.some((a) => a.contributor_id === edit.user.id)) return null;
+  return tParts('edit.accentHint', { link: h('a', { href: attestRoute(row.key) }, t('card.attest')) });
+}
+
 // `edit`: { path, entry, key, isOwner, user, rows, reading, equivalents, officialZh } of the entry being
 // edited: `equivalents` the community's on its card, { lang: [{ value, source }] }, `reading` the path naming that
 // card, `officialZh` its official 華語; `attest`: the row
@@ -214,7 +223,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
           // 例句 in the same white box as 詞條 (styles.css .form-box)
           h('div', { class: 'field form-box' }, h('span', { class: 'field-label' }, t('field.examples')), examples, errorSlot('examples')),
         ],
-    accentGroup(draft ?? {}),
+    accentGroup(draft ?? {}, { hint: attestHint(edit) }),
     provenance,
     attest ? null : tagGroup(draft?.tags ?? []),
     reasonInput && field('reason', t('field.reason'), reasonInput, { hint: t(edit.isOwner ? 'edit.reasonOthersHint' : 'edit.reasonHint') }),

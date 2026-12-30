@@ -1,4 +1,4 @@
-import { ACCENT_OTHER, ACCENTS, LIMITS, MAX_EXAMPLES, MAX_WORDS, PROVENANCES, TAG_LIMIT } from '../lib/entry.js';
+import { ACCENT_OTHER, ACCENTS, joinPlaces, LIMITS, MAX_EXAMPLES, MAX_WORDS, PROVENANCES, splitPlaces, TAG_LIMIT } from '../lib/entry.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { ETYMOLOGY_LANGS } from '../lib/etymologies.js';
 import { h } from './dom.js';
@@ -40,12 +40,11 @@ function choiceGroup(name, label, content) {
 export const imeKey = (event) => event.isComposing || event.keyCode === 229;
 
 // The ＋ after a row of pills: it opens an input floating under it, so opening it never reflows the
-// pills. `start()` gives the text the input opens with; `commit(text)` takes what was typed (NFC,
-// trimmed, maybe empty) on Enter or when the input loses focus. Enter closes the input and returns
-// to ＋, or with `stayOpen` keeps it open for the next one; Escape drops what was typed. The second
+// pills. `commit(text)` takes what was typed (NFC, trimmed, maybe empty) on Enter or when the input loses
+// focus. Enter keeps the input open for the next one; Escape drops what was typed. The second
 // argument holds the input's own id, aria-describedby and maxlength. Returns the slot to place
 // after the pills.
-function addPill(label, { id = null, describedBy = null, maxlength }, { start = () => '', commit, stayOpen = false }) {
+function addPill(label, { id = null, describedBy = null, maxlength }, commit) {
   const add = h('button', { class: 'pill-add', type: 'button', 'aria-label': label, 'aria-expanded': 'false', title: label }, icon('plus'));
   const input = h('input', { type: 'text', id, class: 'pill-input', 'aria-label': label, 'aria-describedby': describedBy, autocomplete: 'off', maxlength, hidden: true });
   const slot = h('span', { class: 'tag-add' }, add, input);
@@ -59,14 +58,13 @@ function addPill(label, { id = null, describedBy = null, maxlength }, { start = 
     input.hidden = !on;
     if (!on) return;
     place();
-    input.value = start();
     input.focus();
   };
   const take = () => {
     const text = input.value.normalize('NFC').trim();
     input.value = '';
     commit(text);
-    if (stayOpen) place();
+    place();
   };
   add.addEventListener('click', () => editing(true));
   input.addEventListener('keydown', (event) => {
@@ -79,9 +77,6 @@ function addPill(label, { id = null, describedBy = null, maxlength }, { start = 
       // Enter keeps what is typed instead of submitting the form
       event.preventDefault();
       take();
-      if (stayOpen) return;
-      editing(false);
-      add.focus();
     }
   });
   input.addEventListener('blur', () => {
@@ -93,48 +88,48 @@ function addPill(label, { id = null, describedBy = null, maxlength }, { start = 
 }
 
 // 腔口: one pill per accent, named by its region (strings.js accentLabel; the value stays the full
-// name lib/entry.js lists), then a ＋ like the tags'. What
-// is typed under ＋ (any words, not only a place name) becomes one more pill before ＋, already
-// ticked. That pill is the accent 其他 with the text in `place` (lib/entry.js allows one), so typing
-// again replaces its text; unticking it leaves `place` out. `suffix` names one reading's pills
+// name lib/entry.js lists), then a ＋ like the tags'. What is typed under ＋ (any words, not only a
+// place name) becomes one more pill before ＋, already ticked; several split on 、. The entry keeps
+// those ticked as one accent 其他 with their names joined in `place` (lib/entry.js splitPlaces), sent
+// by two hidden inputs that are off while none is ticked. `suffix` names one reading's pills
 // apart (`accents-2`, `place-2`, the 腔口差 form's rows) so FormData keeps rows apart; `describedBy`
 // is the error line the ＋ input points at. Returns the pills row.
 export function accentPills({ accents = [], place = '' } = {}, { suffix = '', describedBy = 'e-place' } = {}) {
   const accentsName = `accents${suffix}`;
-  // the 其他 pill, made on the first text typed; its hidden `place` is disabled (left out of the
-  // form data) while the pill is unticked
-  let other = null;
-  const setOther = (text, checked) => {
-    if (!other) {
-      other = pill(accentsName, ACCENT_OTHER, '');
-      const value = h('input', { type: 'hidden', name: `place${suffix}` });
-      other.append(value);
-      const box = other.querySelector('input[type="checkbox"]');
-      box.addEventListener('change', () => {
-        value.disabled = !box.checked;
-      });
-      slot.before(other);
-    }
-    other.querySelector('span').textContent = accentLabel(text);
-    other.querySelector('input[type="hidden"]').value = text;
-    other.querySelector('input[type="checkbox"]').checked = checked;
-    other.querySelector('input[type="hidden"]').disabled = !checked;
+  const other = h('input', { type: 'hidden', name: accentsName, value: ACCENT_OTHER });
+  const joined = h('input', { type: 'hidden', name: `place${suffix}` });
+  // the typed places' checkboxes, with no name of their own: `other` and `joined` speak for them
+  const boxes = [];
+  const refresh = () => {
+    const ticked = boxes.filter((box) => box.checked).map((box) => box.value);
+    joined.value = joinPlaces(ticked);
+    other.disabled = joined.disabled = ticked.length === 0;
   };
-  const slot = addPill(
-    t('field.place'),
-    { id: `f-place${suffix}`, describedBy, maxlength: LIMITS.place },
-    {
-      start: () => other?.querySelector('input[type="hidden"]').value ?? '',
-      commit: (text) => text !== '' && setOther(text, true),
-    },
-  );
-  const pills = h('div', { class: 'pills' }, ACCENTS.filter((a) => a !== ACCENT_OTHER).map((a) => pill(accentsName, a, accentLabel(a), { checked: accents.includes(a) })), slot);
-  if (place !== '') setOther(place, accents.includes(ACCENT_OTHER));
+  // a place typed again (永靖 for 永靖腔 too) ticks its pill instead of adding a second one
+  const addPlaces = (text, checked = true) => {
+    for (const name of splitPlaces(text)) {
+      const existing = boxes.find((box) => accentLabel(box.value) === accentLabel(name));
+      if (existing) existing.checked = true;
+      else {
+        const added = pill(null, name, accentLabel(name), { checked });
+        const box = added.querySelector('input');
+        box.addEventListener('change', refresh);
+        boxes.push(box);
+        slot.before(added);
+      }
+    }
+    refresh();
+  };
+  // Enter adds the place and stays ready for the next one
+  const slot = addPill(t('field.place'), { id: `f-place${suffix}`, describedBy, maxlength: LIMITS.place }, (text) => addPlaces(text));
+  const pills = h('div', { class: 'pills' }, ACCENTS.filter((a) => a !== ACCENT_OTHER).map((a) => pill(accentsName, a, accentLabel(a), { checked: accents.includes(a) })), slot, other, joined);
+  addPlaces(place, accents.includes(ACCENT_OTHER));
   return pills;
 }
 
-// 腔口 as one field of the form, shared by every word.
-export const accentGroup = (values = {}) => choiceGroup('accents', t('field.accents'), h('div', {}, accentPills(values), errorSlot('place')));
+// 腔口 as one field of the form, shared by every word; `hint`: a line over the pills (strings and nodes).
+export const accentGroup = (values = {}, { hint = null } = {}) =>
+  choiceGroup('accents', t('field.accents'), h('div', {}, hint && h('p', { class: 'field-hint' }, hint), accentPills(values), errorSlot('place')));
 
 let nextReadingId = 0;
 
@@ -224,7 +219,7 @@ export function tagGroup(draftTags = []) {
     } else slot.before(pill('tags', name, name, { checked: true }));
   };
   // Enter adds the tag and stays ready for the next one
-  const slot = addPill(t('form.ownTag'), { maxlength: TAG_LIMIT }, { commit: addTag, stayOpen: true });
+  const slot = addPill(t('form.ownTag'), { maxlength: TAG_LIMIT }, addTag);
   // a restored draft's own tags come back as ticked pills after the site's
   const own = checked.filter((name) => !TAG_BY_NAME.has(name)).map((name) => pill('tags', name, name, { checked: true }));
   const tagPill = (tag) => pill('tags', tag.name, tagLabel(tag.name), { checked: checked.includes(tag.name) });

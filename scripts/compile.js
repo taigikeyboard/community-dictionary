@@ -2,7 +2,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { AUDIO_SOURCES, audioText, MANIFEST_PATH, parseManifest } from '../lib/audio.js';
-import { cardsFile, credit, fromItaigi, pairText } from '../lib/entry.js';
+import { cardsFile, credit, fromItaigi, pairText, splitPlaces } from '../lib/entry.js';
 import { foldSearch, headwordGroups, LOANWORD_TAG, pageReading, rowTags } from '../site/logic.js';
 import { officialHeadword, packOfficialRow, RELATION_KINDS } from '../lib/official.js';
 import { packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
@@ -125,7 +125,7 @@ export function toCsv(rows, equivalents = new Map(), etymologies = new Map()) {
       tl,
       unique(pick('accents').flat()).join('; '),
       unique(pick('tags').flat()).join('; '),
-      unique(pick('place')).join('\n'),
+      unique(pick('place').flatMap(splitPlaces)).join('\n'),
       // one line per example: Hanji / Tâi-lô
       unique(pick('examples').flat().map((e) => [e.hanji, e.tl].filter(Boolean).join(' / '))).join('\n'),
       unique(pick('note')).join('\n'),

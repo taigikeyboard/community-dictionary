@@ -9,6 +9,7 @@ import {
   MAX_WORDS,
   pairText,
   prepareEntry,
+  splitPlaces,
 } from '../lib/entry.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { OFFICIAL_SOURCES, readingPath } from '../lib/official.js';
@@ -235,11 +236,11 @@ export const LOANWORD_TAG = '外來語';
 export const cardEtymology = (group) => group.find((row) => row.etymology)?.etymology ?? [];
 
 // A reading's accents as a card lists them: the official ones, then each attestation's, 其他 shown
-// as its place, once each.
+// as its places, once each.
 export const rowAccents = (row) => [
   ...new Set([
     ...(row.official?.accents ?? []),
-    ...row.attestations.flatMap((a) => a.accents.map((accent) => (accent === ACCENT_OTHER && a.place ? a.place : accent))),
+    ...row.attestations.flatMap((a) => a.accents.flatMap((accent) => (accent === ACCENT_OTHER && a.place ? splitPlaces(a.place) : accent))),
   ]),
 ];
 

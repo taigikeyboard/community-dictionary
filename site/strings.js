@@ -149,6 +149,7 @@ export const STRINGS = Object.freeze({
     'issue.withTag': '「{tag}」{message}',
     'issue.required': '請填寫資料',
     'issue.too_long': '傷長，上濟 {max} 字',
+    'issue.place_too_long': '全部加起來傷長，上濟 {max} 字',
     'issue.too_many': '上濟 {max} 个',
     'issue.one_line': '袂當換逝',
     'issue.hanji_script': '干焦會當用漢字、假名、台羅字母佮「-」',
@@ -239,6 +240,7 @@ export const STRINGS = Object.freeze({
     'edit.joinChosen': '欲合入「{word}」ê 詞目',
     'edit.joinClear': '取消',
     'edit.split': '家己一个詞目',
+    'edit.accentHint': '欲加你遮 ê 腔口，請用「{link}」，原底 ê 腔口會留咧。',
     'edit.reasonHint': '請說明是按怎欲修改，予審查 ê 人參考。',
     'edit.reasonOthersHint': '若有改抑是刣別人提供 ê 華語、英語、日語，請說明原因，予審查 ê 人參考。',
     'edit.officialZh': '教典等官方來源 ê：{list}（遮袂當改）',
@@ -388,6 +390,7 @@ export const STRINGS = Object.freeze({
     'issue.withTag': '「{tag}」{message}',
     'issue.required': '入力してください',
     'issue.too_long': '長すぎます（{max}字まで）',
+    'issue.place_too_long': '合わせて長すぎます（{max}字まで）',
     'issue.too_many': '{max}個までです',
     'issue.one_line': '改行できません',
     'issue.hanji_script': '漢字・かな・台羅の文字と「-」だけが使えます',
@@ -478,6 +481,7 @@ export const STRINGS = Object.freeze({
     'edit.joinChosen': '「{word}」の見出しにまとめます',
     'edit.joinClear': '取り消す',
     'edit.split': '独立した見出しにする',
+    'edit.accentHint': '自分の地域の訛りを加えるときは「{link}」を使ってください。元の訛りはそのまま残ります。',
     'edit.reasonHint': 'なぜ修正するのかを確認者のために書いてください。',
     'edit.reasonOthersHint': 'ほかの人が書いた中国語・英語・日本語を変更・削除する場合は、理由を確認者のために書いてください。',
     'edit.officialZh': '公式の出典によるもの：{list}（ここでは変更できません）',
@@ -627,6 +631,7 @@ export const STRINGS = Object.freeze({
     'issue.withTag': '"{tag}" {message}',
     'issue.required': 'Required',
     'issue.too_long': 'too long (at most {max} characters)',
+    'issue.place_too_long': 'too long together (at most {max} characters)',
     'issue.too_many': 'at most {max}',
     'issue.one_line': 'must be one line',
     'issue.hanji_script': 'only Hanji, kana, Tâi-lô letters and "-"',
@@ -717,6 +722,7 @@ export const STRINGS = Object.freeze({
     'edit.joinChosen': 'Joins the headword “{word}”',
     'edit.joinClear': 'Cancel',
     'edit.split': 'Its own headword',
+    'edit.accentHint': 'To add your own accent, use “{link}”; the accents already here stay.',
     'edit.reasonHint': 'Say why you are changing it, for the reviewer.',
     'edit.reasonOthersHint': 'If you change or delete a Mandarin, English or Japanese equivalent someone else gave, say why, for the reviewer.',
     'edit.officialZh': 'From official sources: {list} (cannot be changed here)',
@@ -784,7 +790,8 @@ export function describeIssues(issues) {
   return issues
     .filter((found) => !HIDDEN_FIELDS.has(found.field))
     .map((found) => {
-      const key = `issue.${found.code}`;
+      // the limit holds for every place together, each typed as its own pill
+      const key = found.field === 'place' && found.code === 'too_long' ? 'issue.place_too_long' : `issue.${found.code}`;
       let message = STRINGS.nan[key] === undefined ? t('issue.other') : t(key, found);
       // a missing value reads 「請填寫資料」 alone: the line sits under the empty field
       if (found.code === 'required') return { field: found.field, text: message };

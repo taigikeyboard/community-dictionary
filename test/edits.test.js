@@ -24,6 +24,8 @@ test('entryChanges: what changed, field by field; a field the schema gained or l
     ['headword', [], []],
     ['note', [], []],
   ]);
+  // one place added beside another is that place alone, whatever text holds them
+  assert.deepEqual(entryChanges({ ...before, place: '南投' }, { ...before, place: '南投、永靖' }), [['accents', [], ['永靖']]]);
   const { headword, provenance, examples, ...older } = before;
   assert.deepEqual(entryChanges(older, { ...before, provenance: 'heard' }), []);
 });
