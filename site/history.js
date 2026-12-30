@@ -1,9 +1,9 @@
 import { h } from './dom.js';
-import { accentList, listJoin, t, tagLabel } from './strings.js';
+import { accentList, etymologyText, listJoin, t, tagLabel } from './strings.js';
 import { contributorLinks } from './word-parts.js';
 
 // A word page's 編輯記錄 (roadmap § Edit history), under its card and closed until opened: a
-// tree like git's log, newest first: a dot on the trunk for each change to the card's entries, a branch off
+// tree like git's log, newest first: a dot on the trunk for each change to the card, a branch off
 // it for each field changed, a ring where an entry came in.
 
 // fields holding one value, shown as old → new; the others are lists, whose items come and go
@@ -12,6 +12,8 @@ const textOf = {
   accents: accentList,
   tags: (tags) => listJoin(tags.map(tagLabel)),
   examples: (examples) => examples.join(' / '),
+  // 「ja 切手」 (scripts/edits.js readCardEdits): the language's code, then the word, which may be empty
+  etymology: (origins) => etymologyText(origins.map((text) => [text.split(' ', 1)[0], text.slice(text.indexOf(' ') + 1)])),
   provenance: ([value]) => t(`provenance.${value}`),
 };
 
@@ -40,7 +42,7 @@ function byWhom({ login, names }) {
 
 // `edits`: [{ date, login, word: [hanji, tl], changes }] and the entries coming in,
 // { date, names, word, changes: [] } (scripts/edits.js cardEdits); `isNamed` says which reading each is
-// of, on a card with several. The count is of changes alone. No edits: null.
+// of, on a card with several (a change to the card's equivalents or origins alone has an empty `word`). The count is of changes alone. No edits: null.
 export function historySection(edits, { isNamed = false } = {}) {
   if (edits.length === 0) return null;
   return h(
@@ -56,7 +58,7 @@ export function historySection(edits, { isNamed = false } = {}) {
         return h(
           'li',
           { class: names ? 'history-edit history-added' : 'history-edit' },
-          h('p', { class: 'history-meta' }, h('time', { datetime: date }, date), who.length > 0 ? ' · ' : null, ...who, isNamed ? ` · ${word.filter(Boolean).join(' ')}` : null),
+          h('p', { class: 'history-meta' }, h('time', { datetime: date }, date), who.length > 0 ? ' · ' : null, ...who, isNamed && word.length > 0 ? ` · ${word.filter(Boolean).join(' ')}` : null),
           h('ul', {}, names ? h('li', {}, t('history.added')) : changes.map(changeLine)),
         );
       }),

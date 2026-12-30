@@ -199,8 +199,8 @@ const missingBase = (siteUrl) =>
   `<script>document.write('<base href="' + (/^.*?\\/(?=(word|words|tags)\\/)/.exec(location.pathname) || ['${new URL(siteUrl).pathname}'])[0] + '">')</script>`;
 
 // Writes dist/word/, dist/tags/, dist/words/, 404.html and the sitemap, with dist/edits/; `site` is
-// siteOf's, `edits` scripts/edits.js readEdits'. Returns { words, pages, addresses }: the words listed, every word page, the sitemap's addresses.
-export function writeWordPages(dist, site, edits = new Map()) {
+// siteOf's, `edits` scripts/edits.js readEdits' and `ofCards` what cardEdits takes beside them. Returns { words, pages, addresses }: the words listed, every word page, the sitemap's addresses.
+export function writeWordPages(dist, site, edits = new Map(), ofCards = {}) {
   const cardsDir = join(dist, 'cards');
   const files = readdirSync(cardsDir).sort().map((name) => JSON.parse(readFileSync(join(cardsDir, name), 'utf8')));
   for (const dir of ['word', 'tags', 'words']) mkdirSync(join(dist, dir), { recursive: true });
@@ -215,7 +215,7 @@ export function writeWordPages(dist, site, edits = new Map()) {
 
   const cards = cardsByFile(files);
   // each card's 編輯記錄: in its page, and in dist/edits/ by its page's key for the app
-  const editsOf = new Map([...cards].map(([file, { group }]) => [file, cardEdits(group, edits)]).filter(([, list]) => list.length > 0));
+  const editsOf = new Map([...cards].map(([file, { group }]) => [file, cardEdits(group, edits, ofCards)]).filter(([, list]) => list.length > 0));
   mkdirSync(join(dist, 'edits'), { recursive: true });
   const byEditsFile = Map.groupBy(editsOf, ([file]) => editsFile(cards.get(file).group[0].key));
   for (const [file, list] of byEditsFile) writeFileSync(join(dist, file), JSON.stringify(Object.fromEntries(list.map(([page, own]) => [cards.get(page).group[0].key, own]))));

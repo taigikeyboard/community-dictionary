@@ -315,8 +315,8 @@ export async function cardRelations(rows, relations) {
   );
 }
 
-// Writes the dist/ files the header names, and dist/cards/; returns false (after logging)
-// on invalid entries, official readings, equivalents or etymologies.
+// Writes the dist/ files the header names, and dist/cards/; returns { checked, rows } (the entries and
+// the rows, for onTheirCards), or false (after logging) on invalid entries, official readings, equivalents or etymologies.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
 // command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule.
 export async function compile(root, { romanize } = {}) {
@@ -369,7 +369,7 @@ export async function compile(root, { romanize } = {}) {
   console.log(`compile: ${referenceSummary(reference)}`);
   console.log(`compile: 教典 例句 quoted on ${quoted.size} cards without examples`);
   console.log(`compile: ${count} entry files + ${official.readings.length} official readings → ${attested.length} + ${unattested.length} rows in dist/`);
-  return true;
+  return { checked, rows };
 }
 
 if (import.meta.main && !(await compile(process.cwd()))) process.exitCode = 1;

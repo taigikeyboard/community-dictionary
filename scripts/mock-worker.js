@@ -11,7 +11,7 @@ import { fakeGitHub, pkcs8Pem, REPO } from '../test/fake-github.js';
 import worker from '../worker/src/index.js';
 import { seal, sign } from '../worker/src/session.js';
 import { writeCards } from './compile.js';
-import { readEdits } from './edits.js';
+import { readCardEdits, readHistory } from './edits.js';
 import { addedTimes, buildHome } from './home.js';
 import { siteOf, writeWordPages } from './word-pages.js';
 
@@ -121,7 +121,7 @@ writeFileSync(join(dist, 'home.json'), JSON.stringify(buildHome(rows, officialRo
 // and each has a word page
 // 假資料's 編輯記錄 shows an editor's change and the maintainer's
 const root = fileURLToPath(new URL('..', import.meta.url));
-const edits = readEdits(root);
+const { edits, born } = readHistory(root);
 const edited = rows.find((row) => row.tl === 'ké tsu-liāu');
 const word = [edited.hanji, edited.tl];
 const now = Math.floor(Date.now() / 1000);
@@ -129,7 +129,7 @@ edits.set(`${USER.login}/${edited.key}`, [
   { time: now, login: 'editor-demo', word, changes: [['tl', ['ké tsu-liō'], [edited.tl]], ['examples', [], ['這是假資料。 Tse sī ké tsu-liāu.']]] },
   { time: now, login: null, word, changes: [['tags', ['讀冊'], ['科技']]] },
 ]);
-writeWordPages(dist, siteOf(readFileSync(join(dist, 'index.html'), 'utf8')), edits);
+writeWordPages(dist, siteOf(readFileSync(join(dist, 'index.html'), 'utf8')), edits, { changes: readCardEdits(root), born });
 const config = join(dist, 'site', 'config.js');
 writeFileSync(config, readFileSync(config, 'utf8').replace(/WORKER_URL = '[^']*'/, `WORKER_URL = 'http://127.0.0.1:${PORT}'`));
 

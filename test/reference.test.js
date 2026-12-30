@@ -99,7 +99,7 @@ test('compile: reference.json holds only keys search.json and official.json do n
   write(`${REFERENCE_DIR}/${TAIHOA.file}`, `${TAIHOA_HEADER.join(',')}\n1,,pueh,peh,八,\n`);
   write(`${REFERENCE_DIR}/${SITBUT.file}`, 'DictWordID,KipUnicode,HanLoTaibunPoj\n1,Bí-nâ-tsháu,\n');
   t.mock.method(console, 'log', () => {});
-  assert.equal(await compile(root), true);
+  assert.ok(await compile(root));
   const read = (file) => JSON.parse(readFileSync(join(root, 'dist', file), 'utf8'));
   assert.deepEqual(read('search.json').map((row) => [row.hanji, row.tl]), [['八', 'pueh']]);
   assert.deepEqual(read('official.json'), []);

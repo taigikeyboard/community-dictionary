@@ -2,10 +2,10 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compile } from './compile.js';
+import { compile, onTheirCards } from './compile.js';
 import { unpackOfficialRow } from '../lib/official.js';
 import { MAINTAINED_FILE } from '../lib/entry.js';
-import { correctedEquivalents, maintainedEntries, readEdits } from './edits.js';
+import { correctedEquivalents, maintainedEntries, readCardEdits, readHistory } from './edits.js';
 import { addedTimes, buildHome } from './home.js';
 import { romanize } from './romanize.js';
 import { cut, siteOf, writeWordPages } from './word-pages.js';
@@ -35,7 +35,8 @@ writeFileSync(join(dist, 'index.html'), page.replace('  <!-- build-site:modules 
 for (const file of SITE_MODULES) cpSync(join(root, 'site', file), join(dist, 'site', file));
 cpSync(join(root, 'lib'), join(dist, 'lib'), { recursive: true });
 
-if (!(await compile(root, { romanize }))) process.exitCode = 1;
+const compiled = await compile(root, { romanize });
+if (!compiled) process.exitCode = 1;
 else {
   const rows = JSON.parse(readFileSync(join(dist, 'search.json'), 'utf8'));
   // the homepage's featured-word pool and newest community words, from the same rows
@@ -47,9 +48,13 @@ else {
   // (taigikeyboard.github.io)
   cpSync(join(root, 'site', 'plain', 'plain.js'), join(dist, 'plain.js'));
   writeFileSync(join(dist, 'shell.html'), `${cut(page, /<button class="corner-button sidebar-toggle"[^]*?<\/aside>/)}\n${moduleTags()}\n`);
-  const edits = readEdits(root);
-  writeFileSync(join(dist, MAINTAINED_FILE), JSON.stringify(maintainedEntries(edits, rows, correctedEquivalents(root))));
-  const { words, pages, addresses } = writeWordPages(dist, siteOf(page), edits);
+  const { edits, born } = readHistory(root);
+  const changes = readCardEdits(root);
+  writeFileSync(join(dist, MAINTAINED_FILE), JSON.stringify(maintainedEntries(edits, rows, correctedEquivalents(changes))));
+  // a card shows the lines on its words' own headwords too, so their changes with them
+  const lines = [...changes].flatMap(([headword, list]) => list.map((change) => ({ headword, change })));
+  const cardChanges = new Map([...Map.groupBy(onTheirCards(lines, compiled.checked, compiled.rows), ({ headword }) => headword)].map(([headword, list]) => [headword, list.map(({ change }) => change)]));
+  const { words, pages, addresses } = writeWordPages(dist, siteOf(page), edits, { changes: cardChanges, born });
   console.log(`build-site: ${pages} word pages, ${words} of them listed, ${addresses} addresses → dist/sitemap.xml`);
   console.log('build-site: dist/ ready');
 }

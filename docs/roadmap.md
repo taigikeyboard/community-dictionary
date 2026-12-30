@@ -1796,7 +1796,7 @@ A user reported that the 修改 form had nothing to correct the 華語 with; mai
   reading's headword.
 - **`maintained.json`**: a value taken out by a form edit's commit is not the maintainer's correction
   (`scripts/edits.js` `correctedEquivalents`).
-- **Limits**: 編輯記錄 shows entry files' changes only, so not these. A card with official readings alone has
+- **Limits**: a card with official readings alone has
   no 修改 page. A second attestation's own values, kept on its own headword, show on the card but not in
   the fields (one card, 摃坩仔 kòng-khann-á). Two open edits of one card through different readings may conflict on merge.
 - **Deploy**: the Worker first; the new form needs `GET /equivalents`.
@@ -2255,7 +2255,15 @@ entry came in (an entry records no time). A card nothing was changed on has none
   `pullRequestMode`) and shows 維護者, never the commit's author name, which may be a person's real one.
 - **What counts.** Hanji, Tâi-lô, accents, tags, examples, provenance; a headword change and a change of
   the hidden `note` are named without their content. A field the schema gained, lost or renamed is no
-  change of the word. Equivalents, origins and audio are not entry files and are not in it.
+  change of the word.
+- **The card's equivalents and origins** too (maintainer 2026-12-31: 「台語詞卡的資料改動，編輯記錄都要有」):
+  `readCardEdits` compares each shard's values by headword before and after each commit, whoever's submission
+  (`add …`, `edit …`, `etymology of …`) or the maintainer's. A submission that changed the entry as well is one
+  change; one of the card alone names no reading. Left out: the commit that first filled `equivalents/`
+  (2026-12-03, the data gaining a field) and the values a card's first word came with, which are part of
+  收入辭典; on a card others' words or an official reading were on, they are a change. A new order of the
+  same values is none.
+- **Not in it**: the official dictionaries' data (`official/`, the weekly import) and audio.
 - **Respelled words.** A file is named by its word's key, so a respelling removes one file and adds
   another; they are paired by contributor, date given, and the likest word and reading, and the history goes
   along (to both files of a split "a/b"). A duplicate folded into another entry loses its history.

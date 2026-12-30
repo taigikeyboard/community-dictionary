@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { serializeEntry } from '../lib/entry.js';
-import { cardEdits, correctedEquivalents, entryChanges, maintainedEntries, readEdits } from '../scripts/edits.js';
+import { cardEdits, correctedEquivalents, entryChanges, maintainedEntries, readCardEdits, readEdits, readHistory } from '../scripts/edits.js';
 import { accentEntry } from './fixtures.js';
 
 // The word page's 編輯記錄: the edits read from git, and the section drawn.
@@ -169,13 +169,13 @@ test('correctedEquivalents: the cards a value was taken out of or replaced on, n
   commit('feat(data): equivalents');
   save(['h1', '稀飯'], ['h2', '吃飯'], ['h2', '用餐'], ['h3', '三'], ['h3', '一 二']);
   commit('fix(data): equivalents');
-  assert.deepEqual([...correctedEquivalents(root)], ['h1']);
+  assert.deepEqual([...correctedEquivalents(readCardEdits(root))], ['h1']);
   // a line broken in some commit
   writeFileSync(join(root, 'equivalents', 'zh', 'aa.jsonl'), '{\nnull\n');
   commit('fix(data): broken');
   save(['h1', '稀飯']);
   commit('fix(data): mended');
-  assert.deepEqual([...correctedEquivalents(root)].sort(), ['h1', 'h2', 'h3']);
+  assert.deepEqual([...correctedEquivalents(readCardEdits(root))].sort(), ['h1', 'h2', 'h3']);
 });
 
 test('correctedEquivalents: a value a contributor took out through the 修改 form is no correction of the maintainer’s', (t) => {
@@ -187,7 +187,7 @@ test('correctedEquivalents: a value a contributor took out through the 修改 fo
   save('糜');
   git(['add', '-A']);
   git(['commit', '-q', '-m', 'edit 糜 muê', '--author', 'octocat <583231+octocat@users.noreply.github.com>']);
-  assert.deepEqual([...correctedEquivalents(root)], []);
+  assert.deepEqual([...correctedEquivalents(readCardEdits(root))], []);
 });
 
 test('cardEdits: a card’s changes with their time and its entries coming in, newest first; none for a card never changed', () => {
@@ -204,6 +204,74 @@ test('cardEdits: a card’s changes with their time and its entries coming in, n
   assert.deepEqual(cardEdits([card[2]], edits), []);
 });
 
+test('readHistory: the commit a word came in with, kept through a respelling and a split', (t) => {
+  const { root, git, write, remove, commit } = makeRepo(t);
+  const entry = accentEntry();
+  write('octocat/1', entry);
+  commit('add 八 pueh', SOMEONE);
+  const id = String(git(['rev-parse', 'HEAD'])).trim();
+  remove('octocat/1');
+  write('octocat/2', { ...entry, tl: 'pueh/peh' });
+  commit('edit 八 pueh', SOMEONE);
+  remove('octocat/2');
+  write('octocat/3', { ...entry, tl: 'pueh' });
+  write('octocat/4', { ...entry, tl: 'peh' });
+  commit('fix(data): split', MAINTAINER);
+  write('octocat/5', { ...entry, tl: 'pat' });
+  commit('add 八 pat', SOMEONE);
+  const { born } = readHistory(root);
+  assert.deepEqual([3, 4, 5].map((n) => born.get(file(`octocat/${n}`)).id === id), [true, true, false]);
+});
+
+test('readCardEdits: every change to a card’s equivalents and origins, whose it was; not the first filling', (t) => {
+  const { root, write, commit } = makeRepo(t);
+  const save = (path, ...lines) => {
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    writeFileSync(join(root, path), lines.map((line) => `${JSON.stringify(line)}\n`).join(''));
+  };
+  const zh = (headword, value) => ({ headword, value, source: 'x' });
+  save('equivalents/zh/aa.jsonl', zh('h1', '粥'));
+  commit('feat(data): equivalents');
+  write('octocat/1', accentEntry());
+  save('equivalents/zh/aa.jsonl', zh('h1', '粥'), zh('h2', '八'));
+  commit('add 八 pueh', SOMEONE);
+  save('equivalents/en/aa.jsonl', zh('h1', 'congee'));
+  save('equivalents/zh/aa.jsonl', zh('h1', '稀飯'), zh('h2', '八'));
+  commit('edit 糜 muê', SOMEONE);
+  save('etymologies/aa.jsonl', { headword: 'h1', lang: 'ja', word: '切手', source: 'x' });
+  commit('etymology of 糜 muê', SOMEONE);
+  rmSync(join(root, 'equivalents/en/aa.jsonl'));
+  commit('fix(data): not English', MAINTAINER);
+  const read = Object.fromEntries([...readCardEdits(root)].map(([headword, list]) => [headword, list.map(({ login, changes }) => [login, changes])]));
+  assert.deepEqual(read, {
+    h2: [['someone', [['zh', [], ['八']]]]],
+    h1: [
+      ['someone', [['zh', ['粥'], ['稀飯']], ['en', [], ['congee']]]],
+      ['someone', [['etymology', [], ['ja 切手']]]],
+      [null, [['en', ['congee'], []]]],
+    ],
+  });
+});
+
+test('cardEdits: a card’s equivalents, with the entry’s change of the same submission; not those its first word came with', () => {
+  const at = Date.UTC(2026, 11, 2, 4) / 1000;
+  const zh = ['zh', [], ['八']];
+  const change = (id, time, login) => ({ id, time, login, changes: [zh] });
+  const row = (key, contributor) => ({ key, headword: 'h', hanji: '', tl: key, attestations: [{ contributor, submitted: '2026-12-02', credits: [] }] });
+  const first = [row('k1', 'octocat')];
+  const born = new Map([['octocat/k1', { id: 'c1', time: at }], ['z/k2', { id: 'c2', time: at + 60 }], ['z/k0', { id: 'c0', time: at - 60 }]]);
+  const read = (group, list, edits = new Map()) => cardEdits(group, edits, { changes: new Map([['h', list]]), born }).filter(({ names }) => !names).map(({ login, word, changes }) => [login, word, changes]);
+  const came = change('c1', at, 'octocat');
+  assert.deepEqual(read(first, [came]), []);
+  assert.deepEqual(read(first, [change('c9', at, null)]), [[null, [], [zh]]]);
+  // a reading given later the same day leaves it so; one given before, or an official one, makes it a change
+  assert.deepEqual(read([...first, row('k2', 'z')], [came]), []);
+  assert.equal(read([...first, row('k0', 'z')], [came]).length, 1);
+  assert.equal(read([{ ...first[0], official: {} }], [came]).length, 1);
+  const tl = { time: at + 9, login: 'x', word: ['', 'k1'], changes: [['tl', ['a'], ['k1']]] };
+  assert.deepEqual(read(first, [change('c9', at + 9, 'x')], new Map([['octocat/k1', [tl]]])), [['x', tl.word, [tl.changes[0], zh]]]);
+});
+
 test('historySection: none without edits; when, who and what, as text', () => {
   assert.equal(historySection([]), null);
   const edit = { date: '2026-12-30 13:49', login: 'someone', word: ['八', 'peh'], changes: [['tl', ['pueh'], ['peh']], ['tags', ['食食'], ['植物', '外來語']], ['headword', [], []], ['examples', [], ['<b>阮兜</b>']]] };
@@ -213,4 +281,7 @@ test('historySection: none without edits; when, who and what, as text', () => {
   // the count is of changes, without the entry coming in
   for (const part of ['編輯記錄（2）', '2026-12-30 13:49', '#/contributor/someone', '八 peh', '<del>pueh</del> → <ins>peh</ins>', '－<del>食食</del> ＋<ins>植物', '詞目有改', '&lt;b&gt;阮兜&lt;/b&gt;', '維護者', '收入辭典', '>阿明</a>']) assert.ok(html.includes(part), `${part}: ${html}`);
   assert.ok(!historySection([edit]).html().includes('八 peh'));
+  // a change to the card alone is of no one reading
+  const card = historySection([{ date: '2026-12-31 09:00', login: 'someone', word: [], changes: [['zh', ['粥'], ['稀飯', '糜']], ['etymology', [], ['ja 切手', 'nl ']]] }], { isNamed: true }).html();
+  for (const part of ['華語', '－<del>粥</del> ＋<ins>稀飯', '日語 切手、荷蘭語']) assert.ok(card.includes(part), `${part}: ${card}`);
 });
