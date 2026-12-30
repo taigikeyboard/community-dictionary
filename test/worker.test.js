@@ -378,7 +378,8 @@ describe('new submission', () => {
     assert.match(second, /^[0-9a-f]{16}$/);
     assert.notEqual(second, first);
     const branch = gh.branches.get(gh.pulls.at(-1).head.ref);
-    assert.equal(branch.get('equivalents/zh/bb.jsonl'), `${serializeEquivalent({ headword: official.headword, value: '八', source: 'octocat' })}\n`);
+    // the other word's new headword is random and may share the shard
+    assert.ok(branch.get('equivalents/zh/bb.jsonl').split('\n').includes(serializeEquivalent({ headword: official.headword, value: '八', source: 'octocat' })));
     closePulls();
 
     // the official headword outranks a joined one; the other word still joins

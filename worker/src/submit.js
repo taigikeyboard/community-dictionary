@@ -487,7 +487,7 @@ export const hasOthers = (rows, id) => rows.map(unpackStoredRow).some((row) => r
 // - it moves the reading to another card, by a join, a split or a respelling an official dictionary
 //   has (or its old one had): what others added to the card, an origin say, would be left without it;
 // - anyone else contributed to the word, on its card or the one a new spelling (`newKey`) is on;
-// - the maintainer changed the entry by a commit of their own, which its `editors` do not name.
+// - the maintainer changed the entry's text by a commit of their own, which its `editors` do not name.
 // The site's build knows the cards (scripts/compile.js writeCards) and those commits (scripts/edits.js
 // maintainedEntries), so both are read from it, past its caches. When it cannot be read the edit waits,
 // and so it does when the entry has no card there yet (merged but not deployed), unless an open

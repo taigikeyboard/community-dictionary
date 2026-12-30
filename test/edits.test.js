@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { serializeEntry } from '../lib/entry.js';
-import { cardEdits, entryChanges, maintainedEntries, readEdits } from '../scripts/edits.js';
+import { cardEdits, correctedEquivalents, entryChanges, maintainedEntries, readEdits } from '../scripts/edits.js';
 import { accentEntry } from './fixtures.js';
 
 // The word page's 編輯記錄: the edits read from git, and the section drawn.
@@ -70,7 +70,7 @@ test('readEdits: every change, the editor’s and the maintainer’s, kept throu
   write('octocat/3', { ...entry, tags: ['食食', '植物'], tl: 'pueh' });
   commit('fix(data): spelling', MAINTAINER);
   assert.deepEqual(read(), { [file('octocat/3')]: [[null, 'tags 植物'], ['someone', `tl ${entry.tl} peh`], [null, 'tl peh pueh']] });
-  assert.deepEqual(maintainedEntries(readEdits(root)), [file('octocat/3')]);
+  assert.deepEqual(maintainedEntries(readEdits(root), [], new Set()), [file('octocat/3')]);
   const [, form] = readEdits(root).get(file('octocat/3'));
   assert.deepEqual(form.word, [entry.hanji, 'peh']);
 });
@@ -146,9 +146,36 @@ test('readEdits: a file unreadable in some commit, or odd bytes in a message, ne
   assert.deepEqual(read()[file('octocat/3')].at(-1), ['someone', 'tl peh pueh']);
 });
 
-test('maintainedEntries: a contributor’s entries the maintainer changed, not those only edited with the form', () => {
-  const by = (...logins) => logins.map((login) => ({ login }));
-  assert.deepEqual(maintainedEntries(new Map([['octocat/b', by('x', null)], ['octocat/a', by(null)], ['octocat/c', by('x')], ['taigikeyboard/d', by(null)]])), ['octocat/a', 'octocat/b']);
+test('maintainedEntries: a contributor’s entries whose text the maintainer changed, in the file or in its card’s equivalents', () => {
+  const by = (login, ...fields) => ({ login, changes: fields.map((field) => [field, [], []]) });
+  const edits = new Map([
+    ['octocat/b', [by('x', 'tags'), by(null, 'tags', 'tl')]],
+    ['octocat/a', [by(null, 'examples')]],
+    ['octocat/c', [by('x', 'tl'), by(null, 'tags', 'accents', 'provenance', 'headword', 'note')]],
+    ['taigikeyboard/d', [by(null, 'hanji')]],
+  ]);
+  const row = (key, headword, ...contributors) => ({ key, headword, attestations: contributors.map((contributor) => ({ contributor })) });
+  const rows = [row('e', 'h1', 'octocat', 'taigikeyboard'), row('f', 'h2', 'octocat')];
+  assert.deepEqual(maintainedEntries(edits, rows, new Set(['h1'])), ['octocat/a', 'octocat/b', 'octocat/e']);
+});
+
+test('correctedEquivalents: the cards a value was taken out of or replaced on, not those only added to or reordered', (t) => {
+  const { root, commit } = makeRepo(t);
+  const save = (...lines) => {
+    mkdirSync(join(root, 'equivalents', 'zh'), { recursive: true });
+    writeFileSync(join(root, 'equivalents', 'zh', 'aa.jsonl'), lines.map(([headword, value]) => `${JSON.stringify({ headword, value, source: 'x' })}\n`).join(''));
+  };
+  save(['h1', '粥'], ['h2', '吃飯'], ['h3', '一 二'], ['h3', '三']);
+  commit('feat(data): equivalents');
+  save(['h1', '稀飯'], ['h2', '吃飯'], ['h2', '用餐'], ['h3', '三'], ['h3', '一 二']);
+  commit('fix(data): equivalents');
+  assert.deepEqual([...correctedEquivalents(root)], ['h1']);
+  // a line broken in some commit
+  writeFileSync(join(root, 'equivalents', 'zh', 'aa.jsonl'), '{\nnull\n');
+  commit('fix(data): broken');
+  save(['h1', '稀飯']);
+  commit('fix(data): mended');
+  assert.deepEqual([...correctedEquivalents(root)].sort(), ['h1', 'h2', 'h3']);
 });
 
 test('cardEdits: a card’s changes with their time and its entries coming in, newest first; none for a card never changed', () => {

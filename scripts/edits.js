@@ -179,10 +179,41 @@ export function readEdits(root) {
   return byFile;
 }
 
-// The entries of `edits` (readEdits) the maintainer changed, 'login/key' sorted. The project account's are
-// left out: an edit of one waits for everyone else anyway (D8), and they are most of them.
-export const maintainedEntries = (edits) =>
-  [...edits].filter(([file, list]) => !file.startsWith(`${PROJECT_LOGIN}/`) && list.some(({ login }) => login === null)).map(([file]) => file).sort();
+// The headwords whose equivalents (華語, English, 日本語; equivalents/) the maintainer corrected: a commit
+// took out a value the card had. The forms only add values, so no one else does.
+export function correctedEquivalents(root) {
+  const git = (args, options = {}) => execFileSync('git', args, { cwd: root, maxBuffer: 1 << 29, stdio: ['pipe', 'pipe', 'pipe'], ...options });
+  const log = git(['log', '--no-renames', '--raw', '--no-abbrev', '--format=', '--diff-filter=MD', '--', 'equivalents']).toString('utf8');
+  const steps = log.split('\n').filter(Boolean).map((line) => line.split(/\s/).slice(2, 5));
+  const texts = objectTexts(git, [...new Set(steps.flatMap(([before, after, status]) => (status === 'D' ? [before] : [before, after])))]);
+  // merged history cannot be repaired, so a line that cannot be read never stops the build
+  const read = (line) => {
+    try {
+      const { headword, value } = JSON.parse(line);
+      return [`${headword} ${value}`];
+    } catch {
+      console.log(`::warning::edits: an unreadable equivalents line in history is skipped: ${line.slice(0, 80)}`);
+      return [];
+    }
+  };
+  const values = (blob) => new Set((texts.get(blob) ?? '').split('\n').filter(Boolean).flatMap(read));
+  return new Set(steps.flatMap(([before, after]) => {
+    const kept = values(after);
+    return [...values(before)].filter((line) => !kept.has(line)).map((line) => line.split(' ', 1)[0]);
+  }));
+}
+
+// The contributors' entries whose text the maintainer changed, 'login/key' sorted (maintainer
+// 2026-12-30: the words, their readings, examples and equivalents; not tags, accents or the like): by
+// `edits` (readEdits), or `corrected` (correctedEquivalents) names the card of their row (`rows`,
+// dist/search.json). The project account's are left out: an edit of one waits for everyone else anyway
+// (D8).
+const TEXT_FIELDS = ['hanji', 'tl', 'examples'];
+export function maintainedEntries(edits, rows, corrected) {
+  const changed = [...edits].filter(([, list]) => list.some(({ login, changes }) => login === null && changes.some(([field]) => TEXT_FIELDS.includes(field)))).map(([file]) => file);
+  const onCorrected = rows.filter((row) => corrected.has(row.headword ?? row.key)).flatMap((row) => row.attestations.map((a) => `${a.contributor}/${row.key}`));
+  return [...new Set([...changed, ...onCorrected])].filter((file) => !file.startsWith(`${PROJECT_LOGIN}/`)).sort();
+}
 
 // A card's 編輯記錄, newest first: each change to the entries its readings (`group`) attest, as { date,
 // login, word, changes }, `date` with its time, and each entry coming in, { date, names, word,
