@@ -651,6 +651,10 @@ test('home buildHome: a day\'s words by when they were added, an edited one keep
   rows.push({ key: 'k2-old', ...communityRow('', 'd', [attest('2026-12-27')]) });
   // trace: 'new' not committed → newest; k2 2000; k3 1000 (from k1)
   assert.deepEqual(buildHome(rows, [], added).recent.map((word) => word.readings[0].tl), ['c', 'b', 'a', 'd']);
+  // the time shown is Taiwan's (UTC+8), and only one on the word's own date
+  const at = (iso) => new Map([['octocat/k2', Date.parse(iso) / 1000]]);
+  const timeOf = (iso) => buildHome([rows[1]], [], at(iso)).recent[0].time;
+  assert.deepEqual(['2026-12-27T16:05:00Z', '2026-12-28T16:05:00Z'].map(timeOf), ['00:05', undefined]);
 });
 
 test('accent-review: candidates, decisions and the join plan', () => {

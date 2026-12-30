@@ -44,7 +44,7 @@ const shortDate = (date) => {
 // One of the newest words: the word (a link to its page), then its readings and its first reading's
 // play button (a button per reading crowds the line), beside it or on the next line when they do not
 // fit, each reading whole (maintainer 2026-12-04: 鵝卵石's readings were cut short); then who gave
-// it and when.
+// it and when, with the time (Taiwan) if the build knew it.
 function recentRow(word) {
   const { readings } = word;
   const tls = readings.map((reading) => reading.tl);
@@ -63,7 +63,7 @@ function recentRow(word) {
         ? h('span', { class: 'recent-readings' }, spans.slice(0, -1), h('span', { class: 'recent-last' }, spans.at(-1), button))
         : button,
     ),
-    h('p', { class: 'recent-by' }, h('a', { class: 'recent-person', href: contributorRoute(word.name) }, face(word.id, 20), word.name), h('span', { class: 'recent-date' }, shortDate(word.submitted))),
+    h('p', { class: 'recent-by' }, h('a', { class: 'recent-person', href: contributorRoute(word.name) }, face(word.id, 20), word.name), h('span', { class: 'recent-date' }, [shortDate(word.submitted), word.time].filter(Boolean).join(' '))),
   );
 }
 

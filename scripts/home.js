@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { credit, fromImport } from '../lib/entry.js';
+import { credit, fromImport, taiwanTime } from '../lib/entry.js';
 import { headwordGroups, headwordOf, HOME_RECENT, rowAccents, rowTags, wordRoute } from '../site/logic.js';
 import { TAG_NAMES, withoutCoveredGroups } from '../site/tags.js';
 import { compare } from './compile.js';
@@ -55,9 +55,9 @@ export function buildHome(rows, official, added = new Map()) {
   // one row per headword, as its card holds all its readings (鵝卵石 giâ / gô once): every community
   // attestation, newest first (same day: by the time it was added, then by Tâi-lô, so the build is
   // stable), and a headword's row takes its newest attestation's spelling, giver and date (under the
-  // name the cards credit; a credited name gets the grey picture, id null), its readings newest first
-  // (each with its audio source, if it has a sound), and an older reading's Hanji when the newest has
-  // none
+  // name the cards credit; a credited name gets the grey picture, id null), its time of day in Taiwan
+  // when git has one on that date, its readings newest first (each with its audio source, if it has a
+  // sound), and an older reading's Hanji when the newest has none
   const attestations = rows
     .flatMap((row) =>
       row.attestations
@@ -77,8 +77,12 @@ export function buildHome(rows, official, added = new Map()) {
     )
     .sort((a, b) => compare(b.submitted, a.submitted) || compare(b.time, a.time) || compare(a.tl, b.tl) || compare(a.name, b.name));
   const byHeadword = new Map();
+  const timeOfDay = (time, submitted) => {
+    const [date, clock] = Number.isFinite(time) ? taiwanTime(time * 1000).split(' ') : [];
+    return date === submitted ? { time: clock } : {};
+  };
   for (const { headword, tl, audio, time, ...newest } of attestations) {
-    const word = byHeadword.get(headword) ?? { ...newest, readings: [] };
+    const word = byHeadword.get(headword) ?? { ...newest, ...timeOfDay(time, newest.submitted), readings: [] };
     if (!word.readings.some((reading) => reading.tl === tl)) word.readings.push(homeReading(tl, audio));
     word.hanji ||= newest.hanji;
     byHeadword.set(headword, word);

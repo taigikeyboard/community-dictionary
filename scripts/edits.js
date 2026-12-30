@@ -132,9 +132,7 @@ export function readEdits(root) {
   const commits = entryCommits(git);
   const needed = commits.flatMap(({ steps }) => {
     const isMixed = steps.some(({ status }) => status === 'A') && steps.some(({ status }) => status === 'D');
-    return [
-      ...steps.flatMap(({ status, before, after }) => (status === 'M' ? [before, after] : isMixed ? [status === 'A' ? after : before] : [])),
-    ];
+    return steps.flatMap(({ status, before, after }) => (status === 'M' ? [before, after] : isMixed ? [status === 'A' ? after : before] : []));
   });
   const texts = objectTexts(git, [...new Set(needed)]);
   // most files are both one change's after and the next one's before
