@@ -9,7 +9,7 @@ import { editReasonLine, editReasonOf, serializeEntry } from '../lib/entry.js';
 import { cardEdits, entryChanges, MOST_EDITS, readEdits } from '../scripts/edits.js';
 import { accentEntry } from './fixtures.js';
 
-// The word page's 修正紀錄: the reason's commit line, the edits read from git, and the section drawn.
+// The word page's 編輯記錄: the reason's commit line, the edits read from git, and the section drawn.
 
 const { historySection } = await import('../site/history.js');
 
@@ -119,6 +119,6 @@ test('historySection: none without edits; who, when, what and why, as text', () 
   assert.equal(historySection([]), null);
   const edit = { date: '2026-12-30', login: 'someone', word: ['八', 'peh'], changes: [['tl', ['pueh'], ['peh']], ['tags', ['食食'], ['植物', '外來語']], ['headword', [], []]], reason: '<b>阮兜</b>' };
   const html = historySection([edit], { isNamed: true }).html();
-  for (const part of ['修正紀錄（1）', '2026-12-30', '#/contributor/someone', '八 peh', '<del>pueh</del> → <ins>peh</ins>', '－<del>食食</del> ＋<ins>植物', '詞目有改', '&lt;b&gt;阮兜&lt;/b&gt;']) assert.ok(html.includes(part), `${part}: ${html}`);
+  for (const part of ['編輯記錄（1）', '2026-12-30', '#/contributor/someone', '八 peh', '<del>pueh</del> → <ins>peh</ins>', '－<del>食食</del> ＋<ins>植物', '詞目有改', '&lt;b&gt;阮兜&lt;/b&gt;']) assert.ok(html.includes(part), `${part}: ${html}`);
   assert.ok(!historySection([edit]).html().includes('八 peh'));
 });

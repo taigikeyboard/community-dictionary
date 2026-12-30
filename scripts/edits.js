@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { ACCENT_OTHER, editReasonOf, NOREPLY_RE, PROVENANCES, taiwanDate } from '../lib/entry.js';
 
-// The word page's 修正紀錄 (roadmap § Edit history): every edit made with the site's form, read from git
+// The word page's 編輯記錄 (roadmap § Edit history): every edit made with the site's form, read from git
 // at build time. The Worker names such a commit `edit <word>`, one entry file each; the maintainer's
 // own commits (tags, joins, schema changes) have other subjects and are left out.
 
@@ -123,7 +123,7 @@ export function readEdits(root) {
     const [{ path, renamed, before, after }] = commit.steps;
     const edit = editOf(commit, texts.get(commit.id), readEntry(texts.get(before)), readEntry(texts.get(after)));
     if (edit) byFile.set(renamed ?? path, [...(byFile.get(renamed ?? path) ?? []), edit]);
-    else console.log(`::warning::edits: commit ${commit.id} is not shown in 修正紀錄; it does not change a readable entry`);
+    else console.log(`::warning::edits: commit ${commit.id} is not shown in 編輯記錄; it does not change a readable entry`);
   }
   return byFile;
 }

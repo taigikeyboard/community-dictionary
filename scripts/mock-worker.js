@@ -107,7 +107,7 @@ for (const file of readdirSync(join(dist, 'cards'))) {
     relations.set(headwordOf(row), words);
   }
 }
-// 假資料's 修正紀錄: an edit by editor-demo with a reason, which no real commit has yet
+// 假資料's 編輯記錄: an edit by editor-demo with a reason, which no real commit has yet
 const edited = rows.find((row) => row.tl === 'ké tsu-liāu');
 relations.set(headwordOf(edited), {
   ...relations.get(headwordOf(edited)),

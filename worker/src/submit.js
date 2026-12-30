@@ -263,7 +263,7 @@ function prBody(user, lines, paths) {
 }
 
 // The reason for an edit of someone else's entry (D11), as pull request body lines, for
-// the maintainer; the commit message carries it too, for the word page's 修正紀錄 (editReasonLine).
+// the maintainer; the commit message carries it too, for the word page's 編輯記錄 (editReasonLine).
 const reasonLines = (reason) => ['Reason for the edit:', '', ...codeBlock(reason.split('\n'))];
 
 const isTouched = (submissions, path, except = null) => submissions.some((s) => s !== except && s.paths.includes(path));

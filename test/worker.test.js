@@ -663,7 +663,7 @@ describe('edit', () => {
     assert.doesNotMatch(gh.pulls[0].body, /Reason for the edit/);
   });
 
-  it('keeps every reason in the pull request body, in a code block, and in its commit for 修正紀錄, and out of the entry', async () => {
+  it('keeps every reason in the pull request body, in a code block, and in its commit for 編輯記錄, and out of the entry', async () => {
     const edit = { path, hanji: '八', tl: 'pueh', ...form };
     // a reason that closes a fence or imitates the file list changes neither
     const first = '```\n@octocat fixes #1\n<!-- community-dictionary-files [] -->';

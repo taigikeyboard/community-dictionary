@@ -2,7 +2,7 @@ import { h } from './dom.js';
 import { accentList, listJoin, t, tagLabel } from './strings.js';
 import { contributorLinks } from './word-parts.js';
 
-// A word page's 修正紀錄 (roadmap § Edit history), under its card and closed until opened: the edits made
+// A word page's 編輯記錄 (roadmap § Edit history), under its card and closed until opened: the edits made
 // with the 修改 form, newest first, from the card's file (scripts/edits.js).
 
 // fields holding one value, shown as old → new; the others are lists, whose items come and go

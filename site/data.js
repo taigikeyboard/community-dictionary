@@ -76,7 +76,7 @@ export const loadReference = (() => {
 // the headword's 教典 例句 by headword: its own as { hanji, tl } (roadmap § 俗唸作, 合音唸作 and 例句),
 // or the ones quoted on its card as { hanji, tl, id, key, word } (詞目id, the reading's row key, the
 // 詞目's Hanji; scripts/quoted-examples.js), `relations` its 近義 and 反義 by headword, { synonyms, antonyms } as
-// [hanji, tl, key] lists (roadmap § Synonyms and antonyms), `edits` its 修正紀錄 (roadmap § Edit history). A spelling no row has: null.
+// [hanji, tl, key] lists (roadmap § Synonyms and antonyms), `edits` its 編輯記錄 (roadmap § Edit history). A spelling no row has: null.
 const cardsFiles = new Map();
 export const loadCard = async (hanji, tl) => loadCardByKey(await entryKey(hanji, tl));
 // the same by the key, or its start as a word page's address has it (logic.js wordPath); a start two

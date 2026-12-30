@@ -316,7 +316,7 @@ export async function cardRelations(rows, relations) {
 // on invalid entries, official readings, equivalents or etymologies.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
 // command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule. `edits`
-// (scripts/edits.js readEdits) adds the word pages' 修正紀錄, likewise from build-site.
+// (scripts/edits.js readEdits) adds the word pages' 編輯記錄, likewise from build-site.
 export async function compile(root, { romanize, edits = new Map() } = {}) {
   const [{ checked, errors, count }, official, equivalents, etymologies, readings] = await Promise.all([
     checkTree(root),

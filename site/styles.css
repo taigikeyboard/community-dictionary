@@ -742,7 +742,7 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-image :is(.card-actions, .audio-button, .audio-pair, .record-button, .card-attest, .card-add, .unseen), .card-image .tag::before { display: none; }
 .card-image .card-hanji { margin: 0; }
 .card-image .tag-mark { opacity: 0.6; }
-/* the word page's 修正紀錄 (site/history.js), closed under its card, in the card's column */
+/* the word page's 編輯記錄 (site/history.js), closed under its card, in the card's column */
 .history { width: min(100%, 36rem); margin: 1.5rem auto 0; font-size: 0.9375rem; }
 .history summary { width: fit-content; color: var(--secondary); cursor: pointer; }
 .history ol, .history ul { margin: 0; padding: 0; list-style: none; }

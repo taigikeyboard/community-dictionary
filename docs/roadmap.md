@@ -2208,7 +2208,7 @@ them tagged 外來語), 229 loanwords written in kana. 339 tagged cards still ha
 ## Edit history (2026-12-30)
 
 Maintainer 2026-12-30: show an entry's edits on its word page, one's own edits and the 19 made before
-this section included. A closed 修正紀錄 under the card lists them, newest first: date, editor, what
+this section included. A closed 編輯記錄 under the card lists them, newest first: date, editor, what
 changed (old and new), and the reason where one was asked for (D11).
 
 - **Source: git, at build time.** `scripts/edits.js` reads the `edit …` commits the Worker writes (one
