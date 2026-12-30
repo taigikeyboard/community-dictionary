@@ -1688,6 +1688,7 @@ audioKey	tl	source	id
 0845e2f6d544f205	kho-sò	tts	omnivoice-taigi-suisiann
 084613121ff350c5	ta̍p-tih	kautian	4299
 084978b8c8dd7c17	tshit-sia̍h	kautian	69
+0849a61c5592cdc4	gín-ê	tts	omnivoice-taigi-suisiann
 0849b7bcb67cf678	khuài-sàng	taigitv	262-1
 084b408700529bba	phìnn-siong	kautian	25495
 084bb751ccea9228	tsò-ua̍h-hì	tts	omnivoice-taigi-suisiann
@@ -4776,6 +4777,7 @@ audioKey	tl	source	id
 1770059ce1820ef1	bîng-hông	tts	omnivoice-taigi-suisiann
 1770c376c303d86f	sin-niôo	tts	omnivoice-taigi-suisiann
 1771ea7482e5efd2	tō-hīng	kautian	10180
+177554d4ab046eec	phòo-phiann	tts	omnivoice-taigi-suisiann
 17759d9c5aa7d139	kha-khiau	kautian	10076
 17776609e1eedac2	guân-tù	kautian	25176
 177aac6024ad74d7	ò-tsiu kòo-iûnn-káu	taigitv	1973-1
@@ -10641,6 +10643,7 @@ audioKey	tl	source	id
 32f455d87b792bdf	kim-ní	tts	omnivoice-taigi-suisiann
 32f75d312c0db924	buân-pe̍h-phue	kungge	P3009
 32f92b2b2c90667a	po̍h-lī	kautian	28822
+32f975f4dc8b6a8d	kha-thâu-uênn	tts	omnivoice-taigi-suisiann
 32f9c9ef2e5e8794	pênn-tsiànn	kautian	27345
 32f9fcd95fa68f14	nn̄g ê	tts	omnivoice-taigi-suisiann
 32fa119f40765cc7	káng-phîng	kautian	28714
@@ -11964,6 +11967,7 @@ audioKey	tl	source	id
 38f3f3ac062ca104	ū-hûn bô-iánn	tts	omnivoice-taigi-suisiann
 38f480bd219c748b	tsio̍h-mn̂g	tts	omnivoice-taigi-suisiann
 38f4b5f9aaa75a43	pai	tts	omnivoice-taigi-suisiann
+38f6343c977be5e0	tiān-pòo-thiāu	tts	omnivoice-taigi-suisiann
 38f6f3a8d30a9ab0	tshíng-an	kautian	11410
 38f9309d177984e8	si̍k kah tò-thâu liām	tts	omnivoice-taigi-suisiann
 38fbc669d0b4bec5	gio̍k-suann tsú-hong	tts	omnivoice-taigi-suisiann
@@ -12369,6 +12373,7 @@ audioKey	tl	source	id
 3adc2c734a33c220	bô-tshing-bô-tshó	tts	omnivoice-taigi-suisiann
 3adcbca758f48263	phiau-phû-sìng	tts	omnivoice-taigi-suisiann
 3adcc916408c4823	i-ha̍k	kautian	12725
+3ade77453756112c	tshùn--sí	tts	omnivoice-taigi-suisiann
 3aded84857cced9e	hong-huān	kautian	26293
 3ae117d7ab2e75fa	tsiang-tsuân hāi-tàu	tts	omnivoice-taigi-suisiann
 3ae1e1fe589ba381	tsai huâinn m̄-tsai ti̍t	tts	omnivoice-taigi-suisiann
@@ -12836,6 +12841,7 @@ audioKey	tl	source	id
 3d3339fe8f2b7f72	hit ê	kautian	3890
 3d33ea7f7347de75	ba̍k-tsiu hue-kôo-kôo	tts	omnivoice-taigi-suisiann
 3d3457f5ec7fdbd1	kong ū kong tsîng-lí pô ū pô tsîng-lí	tts	omnivoice-taigi-suisiann
+3d34816d3547e2ea	tiānn-tshia	tts	omnivoice-taigi-suisiann
 3d375512f78791f3	kńg-ki-á	tts	omnivoice-taigi-suisiann
 3d396942d30f5103	jī-tsa̍p-sann-tiāu	tts	omnivoice-taigi-suisiann
 3d397ca809ee27e3	tsuí-ti	taigitv	19-1
@@ -13862,6 +13868,7 @@ audioKey	tl	source	id
 4215a3e91afbdc00	sìn-hō	kautian	4744
 4215efea2cf73881	tshia-lióng	kautian	22553
 42160b4bc5070e0a	tsuí-huì	kautian	25494
+42168626ecafe995	pe̍h-tsia̍h-pe̍h-khùn	tts	omnivoice-taigi-suisiann
 42184c44390ff8ce	guân-tsong	kautian	26309
 421c9e09d3f41d32	tshài-thâu	kautian	8970
 421cac62943ca8e2	lô-tsok	tts	omnivoice-taigi-suisiann
@@ -19537,6 +19544,7 @@ audioKey	tl	source	id
 5ce1204f4bebfd50	phâng-lô-kenn	tts	omnivoice-taigi-suisiann
 5ce2027aac5520c0	ut-huè	kautian	13435
 5ce35d2f70ebbb16	tiah-lio̍k-sik	tts	omnivoice-taigi-suisiann
+5ce44a7b0fe720eb	hian-bōo	tts	omnivoice-taigi-suisiann
 5ce4ccdc88043164	thuat-ióng-tse	tts	omnivoice-taigi-suisiann
 5ce57521d53a06d3	tsing-bi̍t	kautian	10727
 5ce7325ceee8a62c	gû-lin-sik	tts	omnivoice-taigi-suisiann
@@ -22631,6 +22639,7 @@ audioKey	tl	source	id
 6b0c0bf4670be871	oo-jí-á-tshài	tts	omnivoice-taigi-suisiann
 6b0d893dee780a41	tsip-ngī	tts	omnivoice-taigi-suisiann
 6b10b212a4916942	kok-ka thong-sìn thuân-pò uí-uân-huē	tts	omnivoice-taigi-suisiann
+6b127e19c6bb1fd0	hôo-tsioo-pau	tts	omnivoice-taigi-suisiann
 6b12ece4cec20762	lāu-á	kautian	28303
 6b1625278d86d46e	ūn-bī	kautian	26746
 6b170dd2d174c984	tshenn-ling-ling	tts	omnivoice-taigi-suisiann
@@ -22652,6 +22661,7 @@ audioKey	tl	source	id
 6b2992a2a13384e7	uī-tio̍h tsiong-lâi	tts	omnivoice-taigi-suisiann
 6b2a4b9d4d41e5df	phah tshiah-suinn eh	tts	omnivoice-taigi-suisiann
 6b2c1fd670c2ed17	tshuā-lōo-tsheh	tts	omnivoice-taigi-suisiann
+6b2cd35f6b737e2d	khim-ho̍k	tts	omnivoice-taigi-suisiann
 6b2e036505752026	i̍k-kho hua̍t-kim	taigitv	272-1
 6b2ecbfa13e16911	hióng-pán	tts	omnivoice-taigi-suisiann
 6b2faeed86e8223a	sū-ping	kautian	23551
@@ -25851,6 +25861,7 @@ audioKey	tl	source	id
 79e7656f5a588984	it lio̍k lio̍k it tâi-uân tsûn uân-khu	tts	omnivoice-taigi-suisiann
 79e8b5b1ec61f36a	giâ-nāu-jia̍t	tts	omnivoice-taigi-suisiann
 79e8f7368c3d2094	hui-tsū-tsik-hun	taigitv	2183-1
+79eab7098c4ce86f	tsa̍p-peh-kuân-tsoo	tts	omnivoice-taigi-suisiann
 79ece7f66d339c20	tshinn-tik-si	tts	omnivoice-taigi-suisiann
 79ee6488861d61ed	gue̍h-puànn	kautian	868
 79f08bab5167655b	hiā-phè	tts	omnivoice-taigi-suisiann
@@ -26078,6 +26089,7 @@ audioKey	tl	source	id
 7afd16c1d37df924	lôo-tik-tshù	tts	omnivoice-taigi-suisiann
 7afe140ee49dab45	peh-tsa̍p-pueh-bān-kuí	tts	omnivoice-taigi-suisiann
 7afe388fe2b7d4d7	i-lāi-sìng	tts	omnivoice-taigi-suisiann
+7afea85a14e8bfa6	āu-kuî-á	tts	omnivoice-taigi-suisiann
 7afeefba16af0447	tíng-io ti̍t-kak sann-kak-hîng	tts	omnivoice-taigi-suisiann
 7affc089c3e25ec4	thok-ìn	tts	omnivoice-taigi-suisiann
 7b044ec53d0df134	kha̍p-tio̍h tsiū sai-kong má-î	tts	omnivoice-taigi-suisiann
@@ -28202,6 +28214,7 @@ audioKey	tl	source	id
 856b6e50168e0e1a	to-tiám thàu-sī	tts	omnivoice-taigi-suisiann
 856ee2c4fd6b70b1	sé-tn̄g	kautian	5163
 856f72b5c5a217f8	hián-sī-khah	taigitv	1890-1
+85704a916720645f	hòo-hê-á-bâ	tts	omnivoice-taigi-suisiann
 8570c05441ac1a07	tshiat-á	kungge	G2014
 8573a387e85ef8a6	tsín-tshat	kautian	9020
 8573d590b52e0246	sua-sua	kautian	3299
@@ -28378,6 +28391,7 @@ audioKey	tl	source	id
 861d8b19330e52ce	hòng-sàng-thâu	kautian	14098
 861e4688eb09f526	thâu-siânn-tìn	tts	omnivoice-taigi-suisiann
 861f4932f971742a	sì-ki-tóng	tts	omnivoice-taigi-suisiann
+8620a6286d9ba727	tsin-jîn si̍t-sū	tts	omnivoice-taigi-suisiann
 8620ae2857d17461	lōng-káu-sio-kā	kautian	3168
 86230f6ad5bcaa80	am-ko̍k-ke	tts	omnivoice-taigi-suisiann
 86234fc68ff19da6	sî-kiânn-kua	tts	omnivoice-taigi-suisiann
@@ -31965,6 +31979,7 @@ audioKey	tl	source	id
 96ee4b98b152d0c6	hau-la̍k-peh-kip	tts	omnivoice-taigi-suisiann
 96efd4a0e6347826	sim-kông-hué-jia̍t	kautian	13916
 96efee3ff14bab11	ling-tê	kautian	25527
+96f1bf3bbe79b307	huan-lôo-sué	tts	omnivoice-taigi-suisiann
 96f1f672a6dd368b	bô-lōo	kautian	8654
 96f502b5fb16b755	khui-tsho-tseh	tts	omnivoice-taigi-suisiann
 96f558e2df881a88	ìn-kàm	kautian	2267
@@ -32139,6 +32154,7 @@ audioKey	tl	source	id
 97b4373e6bd2aa2d	lī-kù	tts	omnivoice-taigi-suisiann
 97b4a4f16ec44a6d	pe̍h-phue-tsuá	kungge	P3012
 97b6803bb2acfe33	tsò--lâng	kautian	6921
+97b716d5f5707280	hong-tshinn	tts	omnivoice-taigi-suisiann
 97b853ab3a4549a7	bîng-ti-kòo-būn	tts	omnivoice-taigi-suisiann
 97b9a18367a92a95	bûn-khū-tiàm	tts	omnivoice-taigi-suisiann
 97b9d52a015c3238	khōng á tú-tio̍h tshiāng á	tts	omnivoice-taigi-suisiann
@@ -34985,6 +35001,7 @@ a4f6440e36dfe3dd	ka-bāng-hî	kautian	1593
 a4f66acdc3c78a78	kui-lîng-ko	tts	omnivoice-taigi-suisiann
 a4f9a20a8848a3e7	sik-lāi	kautian	25651
 a4fb1c52af65f9ae	pàng-hòng-hòng	tts	omnivoice-taigi-suisiann
+a4fb73fc32c8d36d	āu-piah-táu	tts	omnivoice-taigi-suisiann
 a4fcf35de082beca	sin-lô	kautian	3467
 a500874f43b7ada4	thiah-phuà	kautian	4073
 a500f3bf4e11b494	kue-bú	taigitv	1256-2
@@ -36520,6 +36537,7 @@ ac82812661d1ef04	sèe	tts	omnivoice-taigi-suisiann
 ac83238d731393f3	lī-tsa̍p bió	tts	omnivoice-taigi-suisiann
 ac84cebb4ca23aa2	hong-àn	kautian	22523
 ac8627a54412b528	kok-khòo	kautian	24562
+ac884d48dc5ab8b7	niau-thâu-kú	tts	omnivoice-taigi-suisiann
 ac89eb9636f6f8cb	khiû-moo	tts	omnivoice-taigi-suisiann
 ac89f39a562673b2	tsi̍t gue̍h-ji̍t	kautian	5
 ac8a83ca684fcd38	tâi-uân bân-lâm-gí siông-iōng-sû sû-tián	tts	omnivoice-taigi-suisiann
@@ -39684,6 +39702,7 @@ bb926e69ed194c17	kàu-kuann	kautian	7351
 bb933d011acdc37f	tshàu-lâng	kautian	6540
 bb942c81e5ac9cdd	nî-kú-gue̍h-tshim	kautian	2292
 bb95264162a1c2a5	kuì-sènn	kautian	30173
+bb9655cad21e705e	tsuí-kâu	tts	omnivoice-taigi-suisiann
 bb97a13746a2f84f	peh-tsa̍p-tshit-bān-kuí	tts	omnivoice-taigi-suisiann
 bb97f28117d671c2	hun-tshe-tshuì	tts	omnivoice-taigi-suisiann
 bb9af5d1915da1fb	ip	tts	omnivoice-taigi-suisiann
@@ -39792,6 +39811,7 @@ bc242f000c42bcd0	jīm-tsit	kautian	23867
 bc24d4738acba851	lua̍h-tsiùnn	tts	omnivoice-taigi-suisiann
 bc24fdc15f87e6d3	tiàu-ām	kautian	2254
 bc269a837df169b3	gû-ling	kautian	1228
+bc26f4f58f9cd06e	kuà-kóng-ê	tts	omnivoice-taigi-suisiann
 bc28650bb64f3034	thih-kah-gû	tts	omnivoice-taigi-suisiann
 bc289ecd61f4f915	hāi-tsāi-hāi-tsāi	tts	omnivoice-taigi-suisiann
 bc292fc9b1eab9a0	bân-ua̍t	tts	omnivoice-taigi-suisiann
@@ -44289,6 +44309,7 @@ d15e0f29f9250ff1	phînn-ôo kûn-tó	tts	omnivoice-taigi-suisiann
 d15eb75d904ec7c2	tuann-pái	tts	omnivoice-taigi-suisiann
 d15eef57f37f61b1	tāi-hong tāi-hong	tts	omnivoice-taigi-suisiann
 d15f00c78a590a17	hê-hûn	tts	omnivoice-taigi-suisiann
+d15fa6e204ca6fe7	khiam-kuah	tts	omnivoice-taigi-suisiann
 d1648593fea6c616	sì-tsa̍p-sann	tts	omnivoice-taigi-suisiann
 d1649b853698eaa3	gû-lám	kautian	1267
 d164cf85bae98d3e	hái-tiò	kautian	30276
@@ -44615,6 +44636,7 @@ d2ef35e2c8b78039	luē-iông lông-tiûnn	taigitv	17-1
 d2f2410705505d9d	sûn-khuân-pue	taigitv	93-1
 d2f2809fb2e7fe28	tan-hông-kuán	tts	omnivoice-taigi-suisiann
 d2f37d3a53dfcee2	su-pô	tts	omnivoice-taigi-suisiann
+d2f66e6621657711	tsuh-iúnn	tts	omnivoice-taigi-suisiann
 d2f85064ef4d7f18	tshuh-ba̍k-á	tts	omnivoice-taigi-suisiann
 d2f8d1fee407d2f8	tāu-lí	tts	omnivoice-taigi-suisiann
 d2fad854d7af66e6	sann khi nn̄g,nn̄g khi it	tts	omnivoice-taigi-suisiann
@@ -47642,6 +47664,7 @@ e1a064e18b9d4364	ián-sing	kautian	23302
 e1a09436c9a38b9e	pê	kautian	1649
 e1a0dc9424faddb9	kui-kí	kautian	7869
 e1a0dff5b1187fc0	tshing-tsuí-khu	tts	omnivoice-taigi-suisiann
+e1a123e7b22e7c57	tsháu-tshun	tts	omnivoice-taigi-suisiann
 e1a1638ed8d46186	hiau-than	tts	omnivoice-taigi-suisiann
 e1a26fa9637e6bf6	lâng-sik	tts	omnivoice-taigi-suisiann
 e1a7b72a344cbc4a	khōng tsio̍h-ko	tts	omnivoice-taigi-suisiann
@@ -47670,6 +47693,7 @@ e1bfad9cdc38a62d	kì-sut	tts	omnivoice-taigi-suisiann
 e1bfc4adc8ec3cc8	toh-pòo	kautian	6103
 e1c17e527cc1afc5	tik-kha hue-bî	tts	omnivoice-taigi-suisiann
 e1c1994a2e1bcea7	ám-bôo-kué	taigitv	884-1
+e1c1b857c323a44b	tsio̍h-kú	tts	omnivoice-taigi-suisiann
 e1c22b7cc27198a7	hái-suann-phiânn	tts	omnivoice-taigi-suisiann
 e1c22cd951cd50c9	tsîng-bīn	kautian	7252
 e1c514c8c8e2004f	kim-mn̂g-kuān	tts	omnivoice-taigi-suisiann
@@ -49978,6 +50002,7 @@ ecd12ef36b686378	bué-tsiam	tts	omnivoice-taigi-suisiann
 ecd2b6a6b7080e3a	khong-tiong	kautian	23737
 ecd30c4f82c98619	tuānn-lo̍h	kautian	23902
 ecd34969805e4d60	hn̄g-tuan	tts	omnivoice-taigi-suisiann
+ecd4e57614f65a1a	bih-sann-tshē	tts	omnivoice-taigi-suisiann
 ecd5d40543dcdc41	sió-tsheh-kuì	kungge	O1089
 ecd7444521654f70	tsháu pà	tts	omnivoice-taigi-suisiann
 ecd77901020b5a24	kam-tsià	kautian	2004
@@ -50232,6 +50257,7 @@ ee11ec8a6c4f9df0	liân-hî	kautian	13256
 ee1272b83e417b3a	huì-tsi̍k	tts	omnivoice-taigi-suisiann
 ee13ac40f5cd48c6	tsuá-thinn-tshenn	tts	omnivoice-taigi-suisiann
 ee14611c1f2faaa0	sî-sūn	tts	omnivoice-taigi-suisiann
+ee157a3552bbb7c9	tsâu-ê-hû	tts	omnivoice-taigi-suisiann
 ee157b2c1cf57abe	lī-tsa̍p-lī bió	tts	omnivoice-taigi-suisiann
 ee15b3962fedcc80	hái-kînn	kautian	6210
 ee16bda2da4e098e	sîn-kiû	taigitv	2217-1
@@ -53176,6 +53202,7 @@ fc05f1b1e8402249	m̄ bat khuànn tuā-tsiah-tsûn pàng-jiō	tts	omnivoice-taigi
 fc0b8edd8e694293	bô-tik-khak	kautian	8615
 fc0e71a5e4d50dca	tōng-li̍k-hué-tshia	tts	omnivoice-taigi-suisiann
 fc0fcae0bbf1c30f	khut-kak	tts	omnivoice-taigi-suisiann
+fc102a80485d8f7a	khok-ê-te	tts	omnivoice-taigi-suisiann
 fc107d0896c9c7a3	tâi-uân-suann-iûnn-á	tts	omnivoice-taigi-suisiann
 fc11a4d2d6053f23	bē-tit-thang	kautian	6653
 fc128e25461a12a7	mài ké	tts	omnivoice-taigi-suisiann
@@ -53254,6 +53281,7 @@ fc6b6d89530bb4b0	lú-ua	tts	omnivoice-taigi-suisiann
 fc6c10d6cb885814	tsú-kiong ki-liû	taigitv	237-1
 fc6c849960871f5d	kha-tshng-á-hue	tts	omnivoice-taigi-suisiann
 fc6d02a594e0565f	sió-tìn	kautian	24183
+fc6dc9b20d95f96d	huî-ti̍t	tts	omnivoice-taigi-suisiann
 fc6e1a6945c02066	the̍h-tsáu	tts	omnivoice-taigi-suisiann
 fc7112f2868ac358	sai-siat-tso̍k	tts	omnivoice-taigi-suisiann
 fc71dc01c251dc18	lí-hî-bé	tts	omnivoice-taigi-suisiann
@@ -53338,6 +53366,7 @@ fcc93fcaa9c9ad0b	nuā-tshiu thuân-jiám	tts	omnivoice-taigi-suisiann
 fcc9e70ca9a0aeaa	hōo-thik sū-kiānn	tts	omnivoice-taigi-suisiann
 fcca23e9f91c5e53	siang-thuí	kautian	26732
 fccb0c41af92bca2	i-huat	kautian	24753
+fccc44d906d3e05f	tshì-khí	tts	omnivoice-taigi-suisiann
 fccdb012c336da9a	hû-tshun	tts	omnivoice-taigi-suisiann
 fcd1c57dc10498aa	iông-tse	tts	omnivoice-taigi-suisiann
 fcd1db157f8b7a6d	tsa̍p-tshe kiam kuán-ke	tts	omnivoice-taigi-suisiann
