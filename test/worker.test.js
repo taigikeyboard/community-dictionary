@@ -43,8 +43,10 @@ const fakeLimiter = (max) => {
   return { limit: async ({ key }) => ({ success: counts.set(key, (counts.get(key) ?? 0) + 1).get(key) <= max }) };
 };
 
-// the site's cards/ files (scripts/compile.js writeCards), as built from the fake main branch
+// the site's cards/ files (scripts/compile.js writeCards), as built from the fake main branch, and its
+// maintained.json (scripts/edits.js), from gh.maintained
 const withSite = (github) => async (url, init) => {
+  if (String(url).includes('/community-dictionary/maintained.json')) return Response.json(gh.maintained ?? []);
   const file = /\/community-dictionary\/cards\/(..)\.json/.exec(String(url));
   if (!file) return github(url, init);
   const rows = [...gh.branches.get('main')].filter(([path]) => path.startsWith('entries/')).map(([path, text]) => {
@@ -720,19 +722,44 @@ describe('edit', () => {
       assert.deepEqual(merges(), [BY_ITSELF]);
     });
 
-    it('merges by itself on a card with an official reading no one attested, joined or already there', async () => {
-      const reading = async (tl, headword) => {
-        const key = await entryKey('八', tl);
-        gh.branches.get('main').set(shardPath(key), `${serializeReading({ key, hanji: '八', tl, headword, sources: [{ source: 'kautian', id: '49' }], accents: [] })}\n`);
-        return readingPath(key);
-      };
-      await reading('pat', KEY);
+    const seedOfficial = async (tl, headword) => {
+      const key = await entryKey('八', tl);
+      gh.branches.get('main').set(shardPath(key), `${serializeReading({ key, hanji: '八', tl, headword, sources: [{ source: 'kautian', id: '49' }], accents: [] })}\n`);
+      return readingPath(key);
+    };
+
+    it('merges by itself beside an official reading no one attested, and through a respelling on its card', async () => {
+      await seedOfficial('pat', KEY);
       assert.equal((await edit()).status, 200);
       closePulls();
-      const join = await reading('poeh', JOINED);
-      const joined = await edit({ join });
-      assert.equal(joined.status, 200, JSON.stringify(joined.data));
+      assert.equal((await edit({ tl: 'pat' })).status, 200);
       assert.deepEqual(merges(), [BY_ITSELF, BY_ITSELF]);
+    });
+
+    it('waits when it moves the reading to another card, even one all their own', async () => {
+      const peh = await entryKey('八', 'peh');
+      seed(`entries/octocat/${peh}.json`, { tl: 'peh', headword: JOINED });
+      const official = await seedOfficial('poeh', 'bbbbbbbbbbbbbbbb');
+      for (const move of [{ split: true }, { join: `entries/octocat/${peh}.json` }, { join: official }, { tl: 'poeh' }]) {
+        assert.equal((await edit(move)).status, 200);
+        assert.deepEqual(merges().at(-1), WAITS, JSON.stringify(move));
+        closePulls();
+      }
+    });
+
+    it('waits when a respelling leaves an official card for the headword in its file', async () => {
+      await seedOfficial('pueh', 'bbbbbbbbbbbbbbbb');
+      assert.equal((await edit({ tl: 'pe' })).status, 200);
+      assert.deepEqual(merges(), [WAITS]);
+    });
+
+    it('waits when the maintainer changed the entry in git', async () => {
+      gh.maintained = [`octocat/${KEY}`];
+      assert.equal((await edit()).status, 200);
+      gh.maintained = [`octocat/${JOINED}`];
+      closePulls();
+      assert.equal((await edit()).status, 200);
+      assert.deepEqual(merges(), [WAITS, BY_ITSELF]);
     });
 
     it('waits once someone else edited the entry', async () => {
@@ -767,8 +794,9 @@ describe('edit', () => {
 
     it('waits when the site cannot say who contributed', async () => {
       const site = globalThis.fetch;
-      for (const answer of [() => new Response('', { status: 503 }), () => Response.json({}), () => { throw new Error('down'); }]) {
-        globalThis.fetch = async (url, init) => (String(url).includes('/cards/') ? answer() : site(url, init));
+      const down = () => new Response('', { status: 503 });
+      for (const [file, answer] of [['/cards/', down], ['/maintained.json', down], ['/cards/', () => Response.json({})], ['/cards/', () => { throw new Error('down'); }]]) {
+        globalThis.fetch = async (url, init) => (String(url).includes(file) ? answer() : site(url, init));
         assert.equal((await edit()).status, 200);
         assert.deepEqual(merges().at(-1), WAITS);
         closePulls();
@@ -785,19 +813,6 @@ describe('edit', () => {
       seed(path, { editors: [{ login: 'someone', id: 1 }] });
       for (const note of ['three', 'four']) assert.equal((await edit({ note })).status, 200);
       assert.deepEqual(merges(), [BY_ITSELF, WAITS]);
-    });
-
-    it('waits when it joins a word of someone else’s the site does not have yet', async () => {
-      const other = await seedReading();
-      const site = globalThis.fetch;
-      globalThis.fetch = async (url, init) => {
-        const res = await site(url, init);
-        if (!String(url).includes('/cards/')) return res;
-        const { [other.slice(-21, -5)]: _, ...cards } = await res.json();
-        return Response.json(cards);
-      };
-      assert.equal((await edit({ join: other })).status, 200);
-      assert.deepEqual(merges(), [WAITS]);
     });
 
     it('still corrects a new word whose pull request is open, even to one someone else has', async () => {

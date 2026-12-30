@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compile } from './compile.js';
 import { unpackOfficialRow } from '../lib/official.js';
-import { readEdits } from './edits.js';
+import { MAINTAINED_FILE } from '../lib/entry.js';
+import { maintainedEntries, readEdits } from './edits.js';
 import { addedTimes, buildHome } from './home.js';
 import { romanize } from './romanize.js';
 import { cut, siteOf, writeWordPages } from './word-pages.js';
@@ -46,7 +47,9 @@ else {
   // (taigikeyboard.github.io)
   cpSync(join(root, 'site', 'plain', 'plain.js'), join(dist, 'plain.js'));
   writeFileSync(join(dist, 'shell.html'), `${cut(page, /<button class="corner-button sidebar-toggle"[^]*?<\/aside>/)}\n${moduleTags()}\n`);
-  const { words, pages, addresses } = writeWordPages(dist, siteOf(page), readEdits(root));
+  const edits = readEdits(root);
+  writeFileSync(join(dist, MAINTAINED_FILE), JSON.stringify(maintainedEntries(edits)));
+  const { words, pages, addresses } = writeWordPages(dist, siteOf(page), edits);
   console.log(`build-site: ${pages} word pages, ${words} of them listed, ${addresses} addresses → dist/sitemap.xml`);
   console.log('build-site: dist/ ready');
 }

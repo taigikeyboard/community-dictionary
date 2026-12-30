@@ -1,4 +1,4 @@
-import { cardsFile, entryKey, entryPath, isHeadwordId, issue, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
+import { cardsFile, entryKey, entryPath, isHeadwordId, issue, MAINTAINED_FILE, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
 import { equivalentLines, equivalentPath, prepareEquivalents } from '../../lib/equivalents.js';
 import { etymologyLines, etymologyPath, isEtymologyPath, prepareEtymology } from '../../lib/etymologies.js';
 import { findReading, readingKey, shardPath, unpackStoredRow } from '../../lib/official.js';
@@ -7,7 +7,7 @@ import { api, GitHubError, graphql, installationToken } from './github.js';
 // New and edit submissions (any entry may be edited, D11), and the contributor's own open ones:
 // checks duplicates and caps against GitHub state (no database), then writes one commit on a
 // `submit/<id>/<key>` branch and opens the pull request, which GitHub merges once CI passes when
-// AUTO_MERGE is on, unless it edits someone else's entry or a word others contributed to (D8).
+// AUTO_MERGE is on, unless it is an edit that waits for the maintainer (ownEditWaits, D8).
 // Every request makes a fixed handful of GitHub calls, whatever the number of entries or open
 // submissions (Workers Free plan, roadmap § Worker budget).
 
@@ -482,30 +482,37 @@ async function editTarget(repo, base, own, path) {
 const isOthers = (id) => ({ contributor_id, editors }) => contributor_id !== id || editors.some((e) => e.id !== id);
 export const hasOthers = (rows, id) => rows.map(unpackStoredRow).some((row) => row.attestations.some(isOthers(id)));
 
-// Whether anyone else contributed to a word an edit of the user's own entry `old` changes (maintainer
-// 2026-12-30: such an edit waits too, or owning one reading would be a way round the review): on its
-// card, or on the one the edit moves it to, by a respelling (`newKey`) or a join (`joined`). The site's
-// build knows the cards (scripts/compile.js writeCards), so they are read from it, past its caches. A
-// site that cannot be read counts as shared, and so does a word it should have and does not (one merged
-// but not deployed yet); it need not have a new spelling, or an entry that an open submission respelled.
-const CARDS_TIMEOUT_MS = 5000;
-async function isSharedWord(env, user, { old, key, newKey, join, joined, isOpen }) {
-  const joinedOfficial = joined && readingKey(join);
-  if (isOthers(user.id)(old) || (joined && !joinedOfficial && isOthers(user.id)(joined))) return true;
-  const joinedKey = joined && (joinedOfficial ?? parseEntryPath(join).key);
-  const keys = [...new Set([key, newKey, ...(joined ? [joinedKey] : [])])];
+// Whether an edit of the user's own entry `old` waits for the maintainer (maintainer 2026-12-30), or
+// owning one reading would be a way round the review. It does when
+// - it moves the reading to another card, by a join, a split or a respelling an official dictionary
+//   has (or its old one had): what others added to the card, an origin say, would be left without it;
+// - anyone else contributed to the word, on its card or the one a new spelling (`newKey`) is on;
+// - the maintainer changed the entry by a commit of their own, which its `editors` do not name.
+// The site's build knows the cards (scripts/compile.js writeCards) and those commits (scripts/edits.js
+// maintainedEntries), so both are read from it, past its caches. When it cannot be read the edit waits,
+// and so it does when the entry has no card there yet (merged but not deployed), unless an open
+// submission respelled it.
+const SITE_TIMEOUT_MS = 5000;
+async function siteFile(env, file) {
+  const res = await fetch(`${env.SITE_URL}${file}?now=${Date.now()}`, { signal: AbortSignal.timeout(SITE_TIMEOUT_MS) });
+  if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
+  return res.json();
+}
+async function ownEditWaits(env, repo, base, user, { old, location, headword, newKey, isOpen }) {
+  const { login, key } = location;
+  if (headword !== old.headword || isOthers(user.id)(old)) return true;
+  if (newKey !== key) {
+    const official = await officialHeadwords(repo, base, [key, newKey]);
+    if ((official.get(key) ?? headword) !== (official.get(newKey) ?? headword)) return true;
+  }
   try {
-    const files = new Map(await Promise.all([...new Set(keys.map(cardsFile))].map(async (file) => {
-      const res = await fetch(`${env.SITE_URL}${file}?now=${Date.now()}`, { signal: AbortSignal.timeout(CARDS_TIMEOUT_MS) });
-      if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
-      return [file, await res.json()];
-    })));
-    return keys.some((each) => {
-      const card = files.get(cardsFile(each))[each];
-      return card ? hasOthers(card.rows, user.id) : each === joinedKey || (each === key && !isOpen);
-    });
+    const cardFiles = [...new Set([key, newKey].map(cardsFile))];
+    const [maintained, ...cards] = await Promise.all([MAINTAINED_FILE, ...cardFiles].map((file) => siteFile(env, file)));
+    const cardOf = (each) => cards[cardFiles.indexOf(cardsFile(each))][each];
+    if (maintained.includes(`${login}/${key}`) || (!cardOf(key) && !isOpen)) return true;
+    return [key, newKey].some((each) => hasOthers(cardOf(each)?.rows ?? [], user.id));
   } catch (err) {
-    console.error(`worker: cannot tell who contributed to ${key}, its edit waits for the maintainer: ${err.message}`);
+    console.error(`worker: cannot tell who worked on ${login}/${key}, its edit waits for the maintainer: ${err.message}`);
     return true;
   }
 }
@@ -568,7 +575,7 @@ export async function submitEdit(env, user, body) {
   // the editor sends it again once that one is merged
   const { submission: open } = target;
   const isMergingItself = repo.autoMerge && open !== null && !open.branch.startsWith(ownBranch(user, WAITING));
-  const waits = !isOwner || (repo.autoMerge && !(isMergingItself && (await isAllNew(repo, base, open))) && (await isSharedWord(env, user, { old, key: target.location.key, newKey, join: body.join, joined, isOpen: open !== null })));
+  const waits = !isOwner || (repo.autoMerge && !(isMergingItself && (await isAllNew(repo, base, open))) && (await ownEditWaits(env, repo, base, user, { old, location: target.location, headword, newKey, isOpen: open !== null })));
   if (waits && isMergingItself) throw new SubmitError(409, 'in_review', { keys: [target.location.key] });
 
   const title = `edit ${safeLabel(old)}`;

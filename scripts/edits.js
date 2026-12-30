@@ -7,6 +7,7 @@ import { ACCENT_OTHER, credit, NOREPLY_RE, PROVENANCES, taiwanTime } from '../li
 // editor's login; every other commit is shown as the maintainer's (only someone with write
 // access can make one, scripts/validate.js pullRequestMode), without the commit's author name.
 
+const PROJECT_LOGIN = 'taigikeyboard';
 const EDIT_RE = /^edit /;
 const ENTRY_RE = /^entries\/(.+)\.json$/;
 
@@ -177,6 +178,11 @@ export function readEdits(root) {
   }
   return byFile;
 }
+
+// The entries of `edits` (readEdits) the maintainer changed, 'login/key' sorted. The project account's are
+// left out: an edit of one waits for everyone else anyway (D8), and they are most of them.
+export const maintainedEntries = (edits) =>
+  [...edits].filter(([file, list]) => !file.startsWith(`${PROJECT_LOGIN}/`) && list.some(({ login }) => login === null)).map(([file]) => file).sort();
 
 // A card's 編輯記錄, newest first: each change to the entries its readings (`group`) attest, as { date,
 // login, word, changes }, `date` with its time, and each entry coming in, { date, names, word,
