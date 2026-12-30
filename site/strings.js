@@ -90,6 +90,7 @@ export const STRINGS = Object.freeze({
     'lang.sa': '梵語',
     'field.examples': '例句',
     'field.note': '說明',
+    'field.reason': '修改說明',
     'field.words': '詞條',
     'field.example': '例句{field}',
     'form.wordsHint': '仝一个意思 ê 詞（無仝寫法、講法）仝一个頁面做伙提交，意思無仝 ê 詞，請分開提交',
@@ -238,6 +239,7 @@ export const STRINGS = Object.freeze({
     'edit.joinChosen': '欲合入「{word}」ê 詞目',
     'edit.joinClear': '取消',
     'edit.split': '家己一个詞目',
+    'edit.reasonHint': '這个詞是別人提交 ê，請說明是按怎欲修改，予審查 ê 人參考。',
     'worker.unchanged': '內容無改。',
   },
   ja: {
@@ -320,6 +322,7 @@ export const STRINGS = Object.freeze({
     'lang.sa': 'サンスクリット語',
     'field.examples': '例文',
     'field.note': '備考',
+    'field.reason': '修正の理由',
     'field.words': '見出し語',
     'field.example': '例文の{field}',
     'form.wordsHint': '同じ意味の語（表記や言い方の違い）は同じページでまとめて投稿し、意味が違う語は別々に投稿してください。',
@@ -468,6 +471,7 @@ export const STRINGS = Object.freeze({
     'edit.joinChosen': '「{word}」の見出しにまとめます',
     'edit.joinClear': '取り消す',
     'edit.split': '独立した見出しにする',
+    'edit.reasonHint': 'ほかの人が投稿した語です。なぜ修正するのかを確認者のために書いてください。',
     'worker.unchanged': '変更がありません。',
   },
   en: {
@@ -550,6 +554,7 @@ export const STRINGS = Object.freeze({
     'lang.sa': 'Sanskrit',
     'field.examples': 'Examples',
     'field.note': 'Note',
+    'field.reason': 'Reason for the edit',
     'field.words': 'Words',
     'field.example': 'Example {field}',
     'form.wordsHint': 'Submit words with the same meaning (different spellings or ways of saying it) together on one page; submit words with different meanings separately.',
@@ -698,6 +703,7 @@ export const STRINGS = Object.freeze({
     'edit.joinChosen': 'Joins the headword “{word}”',
     'edit.joinClear': 'Cancel',
     'edit.split': 'Its own headword',
+    'edit.reasonHint': 'Someone else submitted this word. Say why you are changing it, for the reviewer.',
     'worker.unchanged': 'Nothing was changed.',
   },
 });

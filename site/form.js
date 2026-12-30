@@ -11,8 +11,8 @@ import { TAG_BY_NAME, TAGS, withoutCoveredGroups } from './tags.js';
 
 export const errorSlot = (name) => h('div', { class: 'error', id: `e-${name}`, hidden: true });
 
-export function field(name, label, control) {
-  return h('div', { class: 'field' }, h('label', { for: `f-${name}` }, label), control, errorSlot(name));
+export function field(name, label, control, { hint = null } = {}) {
+  return h('div', { class: 'field' }, h('label', { for: `f-${name}` }, label), hint && h('p', { class: 'field-hint' }, hint), control, errorSlot(name));
 }
 
 export function textInput(name, { multiline = false, romanized = false } = {}) {

@@ -1,4 +1,4 @@
-import { entryKey, entryPath, isHeadwordId, issue, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEntry, serializeEntry } from '../../lib/entry.js';
+import { entryKey, entryPath, isHeadwordId, issue, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
 import { equivalentLines, equivalentPath, prepareEquivalents } from '../../lib/equivalents.js';
 import { etymologyLines, etymologyPath, isEtymologyPath, prepareEtymology } from '../../lib/etymologies.js';
 import { findReading, readingKey, shardPath } from '../../lib/official.js';
@@ -262,6 +262,10 @@ function prBody(user, lines, paths) {
   ].join('\n');
 }
 
+// The reason for an edit of someone else's entry (D11), as pull request body lines. Only there: a
+// commit message would let it close issues or add trailers.
+const reasonLines = (reason) => ['Reason for the edit:', '', ...codeBlock(reason.split('\n'))];
+
 const isTouched = (submissions, path, except = null) => submissions.some((s) => s !== except && s.paths.includes(path));
 
 // One open pull request per entry file: an edit or a new word whose file another open submission
@@ -500,7 +504,10 @@ export async function submitEdit(env, user, body) {
     note: body.note !== undefined ? body.note : old.note,
   };
   const draft = draftEntry(body, body, identity);
-  if (draft.issues.length > 0) throw new SubmitError(400, 'invalid', { issues: draft.issues });
+  // changing what someone else wrote takes a reason; one's own entry needs none
+  const { reason, issues: reasonIssues } = isOwner ? { reason: null, issues: [] } : prepareEditReason(body.reason);
+  const issues = [...draft.issues, ...reasonIssues];
+  if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
   let entry = draft.entry;
   const newKey = await entryKey(entry.hanji, entry.tl);
   const pairChanged = newKey !== target.location.key;
@@ -525,16 +532,23 @@ export async function submitEdit(env, user, body) {
 
   if (target.submission) {
     const { submission } = target;
-    // the body's file list grows before the branch moves, so a request that dies in between leaves
-    // the list too long (harmless) rather than too short; the submission was found through its
-    // list, so the body holds one
+    // the body's file list and reasons grow before the branch moves, so a request that dies in
+    // between leaves the list too long, or a reason whose edit never landed (both harmless), rather
+    // than a path missing; the submission was found through its list, so the body holds one, and
+    // the new one stays last (markerPaths)
     const all = [...new Set([...submission.paths, ...paths])];
-    if (all.length !== submission.paths.length) await repo.setBody(submission.number, submission.body.replace(MARKER_RE, () => marker(all)));
+    if (reason !== null || all.length !== submission.paths.length) {
+      const text = submission.body.replace(MARKER_RE, '').trimEnd();
+      await repo.setBody(submission.number, [text, '', ...(reason === null ? [] : [...reasonLines(reason), '']), marker(all)].join('\n'));
+    }
     await repo.moveBranch(submission.branch, sha);
     return { url: submission.url, number: submission.number };
   }
   const branch = await repo.createBranch(ownBranch(user, isOwner ? target.location.key : `edit-${target.location.key}`), sha, submissions);
-  const lines = codeBlock(pairChanged ? [`${wordLabel(old)} → ${wordLabel(entry)}`] : [body.path]);
+  const lines = [
+    ...codeBlock(pairChanged ? [`${wordLabel(old)} → ${wordLabel(entry)}`] : [body.path]),
+    ...(reason === null ? [] : ['', ...reasonLines(reason)]),
+  ];
   // an edit overwrites what the contributor wrote, so someone else's waits for the maintainer; later
   // edits on this pull request are of the same contributor's entry, so the choice holds for them
   return repo.openPullRequest(branch, title, prBody(user, lines, paths), { byHand: !isOwner });

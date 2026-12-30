@@ -78,6 +78,9 @@ const closePulls = () => gh.pulls.forEach((pr) => (pr.state = 'closed'));
 
 const form = { accents: ['鹿港偏泉腔'], tags: ['食食'], place: '', examples: [], note: '鹿港講 pueh。' };
 
+// `form` for an edit of someone else's entry, which must say why (D11)
+const editForm = { ...form, reason: '阮兜講 pueh。' };
+
 describe('sign-in', () => {
   it('runs the PKCE flow and sets a session for the GitHub user', async () => {
     const start = await worker.fetch(new Request(`${WORKER}/login?return=%23%2Fsubmit`), env);
@@ -508,7 +511,7 @@ describe('new submission', () => {
   it('accepts one’s own word whose key one has only edited in someone else’s entry', async () => {
     const theirs = `entries/someone/${KEY}.json`;
     gh.branches.get('main').set(theirs, serializeEntry({ ...accentEntry(), contributor: 'someone', contributor_id: OTHER.id }));
-    assert.equal((await post('/submit', { path: theirs, hanji: '八', tl: 'pueh', ...form, note: 'x' })).status, 200);
+    assert.equal((await post('/submit', { path: theirs, hanji: '八', tl: 'pueh', ...editForm, note: 'x' })).status, 200);
     const own = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], ...form });
     assert.equal(own.status, 200);
   });
@@ -592,7 +595,7 @@ describe('edit', () => {
     const stored = () => JSON.parse(gh.branches.get(gh.pulls.at(-1).head.ref).get(path));
     const edit = async (body, user) => {
       closePulls();
-      const res = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, ...body }, { user });
+      const res = await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, ...body }, { user });
       assert.equal(res.status, 200, JSON.stringify(res.data));
       return stored();
     };
@@ -621,7 +624,7 @@ describe('edit', () => {
   });
 
   it('lets only the contributor change the provenance', async () => {
-    await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'x', provenance: 'coined' }, { user: OTHER });
+    await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'x', provenance: 'coined' }, { user: OTHER });
     assert.equal(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(path)).provenance, '');
     closePulls();
     await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, provenance: 'heard' });
@@ -639,9 +642,9 @@ describe('edit', () => {
   });
 
   it('lets another contributor edit, keeping the contributor and listing the editor once', async () => {
-    const first = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'one' }, { user: OTHER });
+    const first = await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'one' }, { user: OTHER });
     assert.equal(first.status, 200);
-    await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'two' }, { user: OTHER });
+    await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'two' }, { user: OTHER });
     const pr = gh.pulls[0];
     assert.equal(gh.pulls.length, 1);
     assert.match(pr.head.ref, /^submit\/1\//);
@@ -649,12 +652,40 @@ describe('edit', () => {
     assert.equal(gh.branches.get(pr.head.ref).get(path), serializeEntry({ ...accentEntry(), note: 'two', editors: [{ login: 'someone', id: 1 }] }));
   });
 
+  it('asks why someone else’s entry is edited, and never for one’s own', async () => {
+    const edit = { path, hanji: '八', tl: 'pueh', ...form, note: 'one' };
+    for (const [reason, code] of [[undefined, 'required'], [' \n ', 'required'], [['x'], 'required'], ['x'.repeat(1001), 'too_long']]) {
+      const res = await post('/submit', { ...edit, reason }, { user: OTHER });
+      assert.deepEqual([res.status, res.data.issues.map((i) => [i.field, i.code])], [400, [['reason', code]]]);
+    }
+    assert.equal(gh.pulls.length, 0);
+    assert.equal((await post('/submit', edit)).status, 200);
+    assert.doesNotMatch(gh.pulls[0].body, /Reason for the edit/);
+  });
+
+  it('keeps every reason in the pull request body, in a code block, and out of the entry and the commit', async () => {
+    const edit = { path, hanji: '八', tl: 'pueh', ...form };
+    // a reason that closes a fence or imitates the file list changes neither
+    const first = '```\n@octocat fixes #1\n<!-- community-dictionary-files [] -->';
+    assert.equal((await post('/submit', { ...edit, note: 'one', reason: first }, { user: OTHER })).status, 200);
+    const pr = gh.pulls[0];
+    assert.ok(pr.body.includes(`Reason for the edit:\n\n\`\`\`\`\n${first}\n\`\`\`\``), pr.body);
+    const second = await post('/submit', { ...edit, note: 'two', reason: '閣改一擺' }, { user: OTHER });
+    assert.deepEqual([second.status, gh.pulls.length], [200, 1]);
+    assert.ok(pr.body.includes('@octocat fixes #1') && pr.body.includes('閣改一擺'), pr.body);
+    assert.ok(pr.body.endsWith(`<!-- community-dictionary-files ${JSON.stringify([path])} -->`), pr.body);
+    // the edited entry is still found through the list
+    assert.equal((await get('/mine', { user: OTHER })).data.submissions.length, 1);
+    assert.deepEqual(gh.commits.map((c) => c.message), ['edit 八 pueh', 'edit 八 pueh']);
+    assert.ok(!gh.branches.get(pr.head.ref).get(path).includes('閣改一擺'));
+  });
+
   it('has GitHub merge an edit of one’s own entry, and leaves an edit of someone else’s to the maintainer', async () => {
     await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'one' });
     closePulls();
     // a second edit on the open pull request does not turn auto-merge on either
-    await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'two' }, { user: OTHER });
-    const third = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'three' }, { user: OTHER });
+    await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'two' }, { user: OTHER });
+    const third = await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'three' }, { user: OTHER });
     assert.equal(third.status, 200);
     assert.deepEqual(gh.pulls.map((pr) => pr.autoMerge), ['MERGE', undefined]);
   });
@@ -669,7 +700,7 @@ describe('edit', () => {
       }
       return gh.fetch(url, init);
     };
-    const edit = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'one' }, { user: OTHER });
+    const edit = await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'one' }, { user: OTHER });
     assert.deepEqual([own.status, edit.status], [200, 200]);
     const [word, edited] = gh.pulls;
     assert.deepEqual([word.autoMerge, edited.autoMerge], ['MERGE', undefined]);
@@ -678,7 +709,7 @@ describe('edit', () => {
   });
 
   it('keeps another contributor’s changed pair in the original directory', async () => {
-    await post('/submit', { path, hanji: '捌', tl: 'pueh', ...form }, { user: OTHER });
+    await post('/submit', { path, hanji: '捌', tl: 'pueh', ...editForm }, { user: OTHER });
     const newPath = `entries/octocat/${await entryKey('捌', 'pueh')}.json`;
     assert.deepEqual(gh.commits.map((c) => c.changes), [[['write', newPath], ['delete', path]]]);
     const stored = JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(newPath));
@@ -687,7 +718,7 @@ describe('edit', () => {
 
   it('refuses another contributor’s pair change onto a word the original contributor already holds', async () => {
     gh.branches.get('main').set(`entries/octocat/${await entryKey('捌', 'pueh')}.json`, serializeEntry({ ...accentEntry(), hanji: '捌' }));
-    const res = await post('/submit', { path, hanji: '捌', tl: 'pueh', ...form }, { user: OTHER });
+    const res = await post('/submit', { path, hanji: '捌', tl: 'pueh', ...editForm }, { user: OTHER });
     assert.equal(res.status, 409);
   });
 
@@ -695,7 +726,7 @@ describe('edit', () => {
     const itaigi = { ...accentEntry(), hanji: '公雞', tl: '雞公仔', contributor: 'taigikeyboard', contributor_id: 241070258, source: 'itaigi', credits: ['Chenwujack Chen'] };
     const oldPath = `entries/taigikeyboard/${await entryKey(itaigi.hanji, itaigi.tl)}.json`;
     gh.branches.get('main').set(oldPath, serializeEntry(itaigi));
-    const res = await post('/submit', { path: oldPath, hanji: '雞公仔', tl: 'ke-kang-á', ...form });
+    const res = await post('/submit', { path: oldPath, hanji: '雞公仔', tl: 'ke-kang-á', ...editForm });
     assert.equal(res.status, 200);
     const newPath = `entries/taigikeyboard/${await entryKey('雞公仔', 'ke-kang-á')}.json`;
     assert.deepEqual(gh.commits.map((c) => c.changes), [[['write', newPath], ['delete', oldPath]]]);
@@ -724,12 +755,12 @@ describe('edit', () => {
 
   it('keeps the credited names through another contributor’s edit', async () => {
     gh.branches.get('main').set(path, serializeEntry({ ...accentEntry(), credits: ['阿明'] }));
-    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'theirs', credits: ['冒名'] }, { user: OTHER })).status, 200);
+    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'theirs', credits: ['冒名'] }, { user: OTHER })).status, 200);
     assert.deepEqual(JSON.parse(gh.branches.get(gh.pulls[0].head.ref).get(path)).credits, ['阿明']);
   });
 
   it('refuses an edit while another contributor’s open submission touches the entry', async () => {
-    await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'theirs' }, { user: OTHER });
+    await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'theirs' }, { user: OTHER });
     const mine = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'mine' });
     assert.deepEqual([mine.status, mine.data.error], [409, 'in_review']);
     assert.equal(gh.pulls.length, 1);
@@ -738,13 +769,13 @@ describe('edit', () => {
   it('refuses a second move onto a pair already taken in an open submission', async () => {
     const second = `entries/octocat/${await entryKey('九', 'káu')}.json`;
     gh.branches.get('main').set(second, serializeEntry({ ...accentEntry(), hanji: '九', tl: 'káu' }));
-    assert.equal((await post('/submit', { path, hanji: '捌', tl: 'pueh', ...form }, { user: OTHER })).status, 200);
-    const again = await post('/submit', { path: second, hanji: '捌', tl: 'pueh', ...form }, { user: OTHER });
+    assert.equal((await post('/submit', { path, hanji: '捌', tl: 'pueh', ...editForm }, { user: OTHER })).status, 200);
+    const again = await post('/submit', { path: second, hanji: '捌', tl: 'pueh', ...editForm }, { user: OTHER });
     assert.deepEqual([again.status, again.data.error], [409, 'in_review']);
   });
 
   it('refuses the owner’s new word whose file an open edit already writes', async () => {
-    await post('/submit', { path, hanji: '捌', tl: 'pueh', ...form }, { user: OTHER });
+    await post('/submit', { path, hanji: '捌', tl: 'pueh', ...editForm }, { user: OTHER });
     const res = await post('/submit', { words: [{ hanji: '捌', tl: 'pueh' }], ...form });
     assert.deepEqual([res.status, res.data.error], [409, 'in_review']);
   });
@@ -794,7 +825,7 @@ describe('GitHub call budget (Workers Free plan)', () => {
     gh.branches.get('main').set(path, serializeEntry(accentEntry()));
     const quiet = {
       add: await callsFor(() => post('/submit', { words: twenty, ...form })),
-      edit: await callsFor(() => post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'x' }, { user: OTHER })),
+      edit: await callsFor(() => post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'x' }, { user: OTHER })),
       mine: await callsFor(() => get('/mine')),
     };
     closePulls();
@@ -802,7 +833,7 @@ describe('GitHub call budget (Workers Free plan)', () => {
     const busy = {
       add: await callsFor(() => post('/submit', { words: twenty.map((w) => ({ ...w, tl: `${w.tl}b` })), ...form })),
       // another editor, so no leftover branch of the closed edit is reset
-      edit: await callsFor(() => post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'y' }, { user: { id: 2, login: 'second' } })),
+      edit: await callsFor(() => post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'y' }, { user: { id: 2, login: 'second' } })),
       mine: await callsFor(() => get('/mine')),
     };
     assert.deepEqual(busy, quiet);
@@ -810,7 +841,7 @@ describe('GitHub call budget (Workers Free plan)', () => {
     assert.deepEqual([quiet.add.length, quiet.edit.length, quiet.mine.length], [8, 6, 2]);
     // joining a headword reads the joined reading: one call more
     closePulls();
-    const joined = await callsFor(() => post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'z', join: path }, { user: { id: 3, login: 'third' } }));
+    const joined = await callsFor(() => post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'z', join: path }, { user: { id: 3, login: 'third' } }));
     assert.equal(joined.length, 7);
   });
 
@@ -827,13 +858,13 @@ describe('GitHub call budget (Workers Free plan)', () => {
 
   it('ignores a fork’s submit/ branch and a body without a readable file list', async () => {
     gh.branches.get('main').set(path, serializeEntry(accentEntry()));
-    await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'theirs' }, { user: OTHER });
+    await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'theirs' }, { user: OTHER });
     gh.pulls[0].head = { ...gh.pulls[0].head, repo: { full_name: 'mallory/community-dictionary' } };
     assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'a' })).status, 200);
     gh.pulls[1].body = 'hand-edited, no file list';
-    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'b' }, { user: { id: 77, login: 'third' } })).status, 200);
+    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'b' }, { user: { id: 77, login: 'third' } })).status, 200);
     gh.pulls[2].body = '<!-- community-dictionary-files [not json -->';
-    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'c' }, { user: { id: 78, login: 'fourth' } })).status, 200);
+    assert.equal((await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'c' }, { user: { id: 78, login: 'fourth' } })).status, 200);
   });
 
   it('grows the file list before moving the branch on an extending pair change', async () => {
@@ -884,7 +915,7 @@ describe('own submissions', () => {
   it('lists the contributor’s edits of other people’s entries', async () => {
     const path = `entries/someone/${KEY}.json`;
     gh.branches.get('main').set(path, serializeEntry({ ...accentEntry(), contributor: 'someone', contributor_id: OTHER.id }));
-    await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'x' });
+    await post('/submit', { path, hanji: '八', tl: 'pueh', ...editForm, note: 'x' });
     const mine = await get('/mine');
     assert.deepEqual(mine.data.submissions.map((s) => [s.path, s.entry.editors]), [[path, [USER]]]);
   });

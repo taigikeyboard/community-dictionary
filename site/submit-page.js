@@ -1,4 +1,4 @@
-import { MAX_EXAMPLES, MAX_WORDS } from '../lib/entry.js';
+import { EDIT_REASON_LIMIT, MAX_EXAMPLES, MAX_WORDS, prepareEditReason } from '../lib/entry.js';
 import { prepareEquivalents, splitEquivalents } from '../lib/equivalents.js';
 import { prepareEtymology } from '../lib/etymologies.js';
 import { currentUser, signIn, submitErrorText, submitWords, WorkerError } from './account.js';
@@ -14,6 +14,7 @@ import {
   etymologyFields,
   etymologyGroup,
   EXAMPLE_LIST,
+  field,
   imeKey,
   isBlankRow,
   pairList,
@@ -24,6 +25,7 @@ import {
   showErrors,
   tagGroup,
   takeDraft,
+  textInput,
   WORD_LIST,
   wordValues,
 } from './form.js';
@@ -163,6 +165,12 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
   })() : null;
   // 這个講法 is the contributor's own claim: their own entry, or a new one
   const provenance = !edit || edit.isOwner ? provenanceGroup(draft?.provenance) : null;
+  // an edit of someone else's entry says why, for the maintainer who merges it (D11)
+  const reasonInput = edit && !edit.isOwner ? textInput('reason', { multiline: true }) : null;
+  if (reasonInput) {
+    reasonInput.required = true;
+    reasonInput.maxLength = EDIT_REASON_LIMIT;
+  }
   const examples = pairList(EXAMPLE_LIST, {
     onDropped: (dropped) => say(t('form.tooManyExamples', { max: MAX_EXAMPLES, dropped })),
     initial: draft?.examples ?? [],
@@ -198,6 +206,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     accentGroup(draft ?? {}),
     provenance,
     attest ? null : tagGroup(draft?.tags ?? []),
+    reasonInput && field('reason', t('field.reason'), reasonInput, { hint: t('edit.reasonHint') }),
     h('div', { class: 'actions' }, submit, notice),
   );
 
@@ -223,7 +232,8 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     const typed = Object.fromEntries(Object.entries(equivalentFields(form)).map(([lang, text]) => [lang, splitEquivalents(text)]));
     const { equivalents, issues: equivalentIssues } = prepareEquivalents(typed);
     const { etymology, issues: etymologyIssues } = prepareEtymology(etymologyFields(form));
-    const errors = [...checked.errors, ...describeIssues([...equivalentIssues, ...etymologyIssues])];
+    const { reason, issues: reasonIssues } = reasonInput ? prepareEditReason(reasonInput.value) : { issues: [] };
+    const errors = [...checked.errors, ...describeIssues([...equivalentIssues, ...etymologyIssues, ...reasonIssues])];
     // 我遮嘛按呢講 has no word row to mark: an error on its locked reading goes to the notice line
     showErrors(form, rowElements, exampleRows, errors.filter((e) => !attest || e.row === undefined));
     if (attest && errors.some((e) => e.row !== undefined)) say(errors.filter((e) => e.row !== undefined).map((e) => e.text).join('；'));
@@ -268,7 +278,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
 
     const pairs = entries.map(({ entry }) => ({ hanji: entry.hanji, tl: entry.tl }));
     const body = edit
-      ? { ...shared, ...pairs[0], path: edit.path, ...headword?.choice() }
+      ? { ...shared, ...pairs[0], path: edit.path, ...headword?.choice(), ...(reasonInput && { reason }) }
       : { ...shared, words: pairs, ...(joinPath && { join: joinPath }), ...(Object.keys(equivalents).length > 0 && { equivalents }), ...(etymology && { etymology }) };
     await sendSubmission({ submit, say, body, entries, goSignIn });
   });
