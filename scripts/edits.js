@@ -1,37 +1,43 @@
 import { execFileSync } from 'node:child_process';
-import { ACCENT_OTHER, editReasonOf, NOREPLY_RE, PROVENANCES, taiwanDate } from '../lib/entry.js';
+import { ANONYMOUS, foldSearch } from '../site/logic.js';
+import { ACCENT_OTHER, credit, editReasonOf, NOREPLY_RE, PROVENANCES, taiwanTime } from '../lib/entry.js';
 
-// The word page's 編輯記錄 (roadmap § Edit history): every edit made with the site's form, read from git
-// at build time. The Worker names such a commit `edit <word>`, one entry file each; the maintainer's
-// own commits (tags, joins, schema changes) have other subjects and are left out.
+// The word page's 編輯記錄 (roadmap § Edit history): every change to an entry, read from git at build
+// time. The Worker names a form edit's commit `edit <word>`, one entry file each, and those carry the
+// editor's login; every other commit is shown as the maintainer's (only someone with write
+// access can make one, scripts/validate.js pullRequestMode), without the commit's author name.
 
-// the newest edits a card's file carries: every reader of its words downloads them
-export const MOST_EDITS = 20;
 const EDIT_RE = /^edit /;
 const ENTRY_RE = /^entries\/(.+)\.json$/;
 
-// what an entry holds in `field`, as a list of texts
+// what an entry holds in `field`, as a list of texts; undefined where its schema had no such field
 const listOf = {
   hanji: (entry) => [entry.hanji],
   tl: (entry) => [entry.tl],
-  accents: (entry) => (entry.accents ?? []).map((accent) => (accent === ACCENT_OTHER ? entry.place : accent)),
-  tags: (entry) => entry.tags ?? [],
-  examples: (entry) => (entry.examples ?? []).map(({ hanji, tl }) => [hanji, tl].filter(Boolean).join(' ')),
+  accents: (entry) => entry.accents?.map((accent) => (accent === ACCENT_OTHER ? entry.place : accent)),
+  tags: (entry) => entry.tags,
+  examples: (entry) => entry.examples?.map(({ hanji, tl }) => [hanji, tl].filter(Boolean).join(' ')),
   // a value the site has no words for is left out
-  provenance: (entry) => [entry.provenance].filter((value) => PROVENANCES.includes(value)),
+  provenance: (entry) => entry.provenance === undefined ? undefined : [entry.provenance].filter((value) => PROVENANCES.includes(value)),
 };
+// fields whose change is named without its texts: a headword's ID says nothing to a reader, and the
+// site hides the note
+const UNSHOWN = ['headword', 'note'];
 
-// What an edit changed, as the page shows it: [field, removed, added] per field, two lists of texts.
-// The hidden `note` is left out, and a headword change has no texts (its ID says nothing to a reader).
+// What a change to an entry did, as the page shows it: [field, removed, added] per field, two lists of
+// texts. A field only one side has came or went with the schema, which is no edit of the word.
 export function entryChanges(before, after) {
   const changes = [];
   for (const [field, list] of Object.entries(listOf)) {
-    const [old, now] = [before, after].map((entry) => list(entry).filter((text) => typeof text === 'string' && text !== ''));
+    const [old, now] = [before, after].map((entry) => list(entry)?.filter((text) => typeof text === 'string' && text !== ''));
+    if (!old || !now) continue;
     const removed = old.filter((text) => !now.includes(text));
     const added = now.filter((text) => !old.includes(text));
     if (removed.length + added.length > 0) changes.push([field, removed, added]);
   }
-  if (before.headword !== after.headword) changes.push(['headword', [], []]);
+  for (const field of UNSHOWN) {
+    if (before[field] !== undefined && after[field] !== undefined && before[field] !== after[field]) changes.push([field, [], []]);
+  }
   return changes;
 }
 
@@ -49,95 +55,144 @@ function objectTexts(git, ids) {
   return texts;
 }
 
-const readEntry = (text) => {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return null;
-  }
-};
-// One entry under two names: git pairs any two entry files of a commit, as their JSON is much alike.
-const isSameEntry = (a, b) => a !== null && b !== null && a.contributor_id === b.contributor_id && a.submitted === b.submitted;
-
-// An edit commit as the page shows it, or null for one it cannot (not a readable entry before and
-// after): merged history cannot be repaired, so it never stops the build.
-function editOf({ time, login }, message, before, after) {
-  try {
-    const word = [after.hanji, after.tl];
-    if (!word.every((text) => typeof text === 'string')) return null;
-    const reason = editReasonOf(message);
-    return { date: taiwanDate(time * 1000), login, word, changes: entryChanges(before, after), ...(reason && { reason }) };
-  } catch {
-    return null;
-  }
-}
-
 // The commits touching entries/, oldest first: { id, time, login, steps }, `login` the editor's on a
-// form edit only, `steps` its files as { status, before, after, path, renamed }.
+// form edit, else null, `steps` its entry files as { status: A, M or D, before, after, file }.
 function entryCommits(git) {
   // a commit's line starts with its id, a file's with ":<mode> <mode> <old id> <new id> <status>"
-  const log = git(['log', '-M20%', '--topo-order', '--reverse', '--raw', '--no-abbrev', '--format=%H%x09%at%x09%ae%x09%s', '--', 'entries']).toString('utf8');
+  const log = git(['log', '--no-renames', '--topo-order', '--reverse', '--raw', '--no-abbrev', '--format=%H%x09%at%x09%ae%x09%s', '--', 'entries']).toString('utf8');
   const commits = [];
   for (const line of log.split('\n')) {
     if (line === '') continue;
     const [first, ...rest] = line.split('\t');
     if (first[0] !== ':') {
       const [time, email, subject = ''] = rest;
-      commits.push({ id: first, time: Number(time), login: EDIT_RE.test(subject) ? NOREPLY_RE.exec(email)?.[2] : undefined, steps: [] });
+      commits.push({ id: first, time: Number(time), login: (EDIT_RE.test(subject) && NOREPLY_RE.exec(email)?.[2]) || null, steps: [] });
       continue;
     }
     const [, , before, after, status] = first.split(' ');
-    const [path, renamed] = rest.map((name) => ENTRY_RE.exec(name)?.[1]);
-    commits.at(-1).steps.push({ status: status[0], before, after, path, renamed });
-  }
-  // an edit that changes most of a file is a removal and an addition to git
-  for (const commit of commits) {
-    if (commit.login === undefined || commit.steps.length !== 2) continue;
-    const [gone, added] = ['D', 'A'].map((status) => commit.steps.find((step) => step.status === status));
-    if (gone && added) commit.steps = [{ status: 'R', before: gone.before, after: added.after, path: gone.path, renamed: added.path }];
+    const file = ENTRY_RE.exec(rest[0])?.[1];
+    if (file) commits.at(-1).steps.push({ status, before, after, file });
   }
   return commits;
 }
 
-// The edits of each entry file there is now, 'login/key' → [{ date, login, word: [hanji, tl], changes,
-// reason? }], oldest first. A file's edits follow it when a later commit renames it (-M20%, as
-// home.js addedTimes); one removed, or renamed among too many files for git to pair, loses them.
+// A file's name is its word's key, so a respelled word is one file removed and another added. Which
+// removed entry each added one was: of the same contributor's, given the same day, the likest (LIKENESS;
+// "a/b" split into two files was both of them), on a tie one no other took; on a form edit, which
+// changes one entry, the only one. A new entry was none. → [removed, added] pairs.
+// The same word first, then its reading, exact or but for tones, spaces and hyphens: a card's readings
+// share a headword, so that says the least of which one it was.
+const LIKENESS = { word: 16, tl: 8, toneless: 4, hanji: 2, headword: 1 };
+function formsOf({ hanji, tl, headword }) {
+  const parts = (text) => text.split('/').map((part) => part.trim()).filter(Boolean);
+  return {
+    word: [...parts(hanji), ...(headword ? [headword] : [])],
+    tl: parts(tl),
+    toneless: parts(tl).map((part) => foldSearch(part).replaceAll('-', '')),
+    hanji: parts(hanji),
+    headword: headword ? [headword] : [],
+  };
+}
+function renames(removed, added, isForm) {
+  const identity = ({ entry }) => `${entry.contributor_id} ${entry.submitted}`;
+  if (isForm && removed.length === 1 && added.length === 1) return identity(removed[0]) === identity(added[0]) ? [[removed[0], added[0]]] : [];
+  const namesOf = (step) => Object.entries(formsOf(step.entry)).flatMap(([kind, texts]) => [...new Set(texts)].map((text) => ({ kind, name: `${identity(step)} ${kind} ${text}` })));
+  const byName = new Map();
+  for (const step of removed) for (const { name } of namesOf(step)) byName.set(name, [...(byName.get(name) ?? []), step]);
+  const taken = new Set();
+  const matches = added.map((step) => {
+    const kinds = new Map();
+    for (const { kind, name } of namesOf(step)) for (const was of byName.get(name) ?? []) kinds.set(was, (kinds.get(was) ?? new Set()).add(kind));
+    const scores = [...kinds].map(([was, shared]) => ({ was, score: [...shared].reduce((sum, kind) => sum + LIKENESS[kind], 0) }));
+    return { step, scores, best: Math.max(0, ...scores.map(({ score }) => score)) };
+  });
+  // the surest first, so that what they take is known when a tie comes
+  return matches.filter(({ best }) => best > 0).sort((a, b) => b.best - a.best).map(({ step, scores, best }) => {
+    const likest = scores.filter(({ score }) => score === best).map(({ was }) => was);
+    const was = likest.find((each) => !taken.has(each)) ?? likest[0];
+    taken.add(was);
+    return [was, step];
+  });
+}
+
+const parseEntry = (text) => {
+  try {
+    const entry = JSON.parse(text);
+    return typeof entry?.hanji === 'string' && typeof entry.tl === 'string' ? entry : null;
+  } catch {
+    return null;
+  }
+};
+
+// Every change to each entry file there is now, 'login/key' → [{ time, login, word: [hanji, tl],
+// changes, reason? }], oldest first, `login` null for the maintainer's; a word keeps its changes when it
+// is respelled. An entry no longer there (a duplicate folded into another) has none, having no page.
 export function readEdits(root) {
-  const git = (args, options = {}) => execFileSync('git', args, { cwd: root, maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'pipe'], ...options });
+  const git = (args, options = {}) => execFileSync('git', args, { cwd: root, maxBuffer: 1 << 29, stdio: ['pipe', 'pipe', 'pipe'], ...options });
   const commits = entryCommits(git);
-  const isEdit = ({ login, steps }) => login !== undefined && steps.length === 1 && ['M', 'R'].includes(steps[0].status);
-  const needed = commits.flatMap((commit) => [
-    ...(isEdit(commit) ? [commit.id] : []),
-    ...commit.steps.filter(({ status }) => status === 'R' || isEdit(commit)).flatMap(({ before, after }) => [before, after]),
-  ]);
+  const needed = commits.flatMap(({ id, login, steps }) => {
+    const isMixed = steps.some(({ status }) => status === 'A') && steps.some(({ status }) => status === 'D');
+    return [
+      ...(login ? [id] : []),
+      ...steps.flatMap(({ status, before, after }) => (status === 'M' ? [before, after] : isMixed ? [status === 'A' ? after : before] : [])),
+    ];
+  });
   const texts = objectTexts(git, [...new Set(needed)]);
+  // most files are both one change's after and the next one's before
+  const entries = new Map([...texts].map(([id, text]) => [id, parseEntry(text)]));
   const byFile = new Map();
-  for (const commit of commits) {
-    for (const { status, path, renamed, before, after } of commit.steps) {
-      if (status !== 'R' && status !== 'D') continue;
-      const edits = byFile.get(path);
-      byFile.delete(path);
-      if (edits && status === 'R' && isSameEntry(readEntry(texts.get(before)), readEntry(texts.get(after)))) byFile.set(renamed, edits);
+  // a respelled word's old file → its new ones
+  const movedTo = new Map();
+  for (const { id, time, login, steps } of commits) {
+    const changed = [];
+    const read = (blob) => entries.get(blob);
+    const step = (status, blob) => steps.filter((each) => each.status === status).map((each) => ({ ...each, entry: read(each[blob]) }));
+    for (const each of steps) if (each.status === 'M') changed.push({ was: each.file, file: each.file, before: read(each.before), after: read(each.after) });
+    const removed = step('D', 'before');
+    // (a commit that only adds or only removes has none read: nothing to pair)
+    const isReadable = ({ entry }) => Boolean(entry);
+    for (const [was, now] of renames(removed.filter(isReadable), step('A', 'after').filter(isReadable), login !== null)) {
+      changed.push({ was: was.file, file: now.file, before: was.entry, after: now.entry });
+      movedTo.set(was.file, [...(movedTo.get(was.file) ?? []), now.file]);
     }
-    if (!isEdit(commit)) continue;
-    const [{ path, renamed, before, after }] = commit.steps;
-    const edit = editOf(commit, texts.get(commit.id), readEntry(texts.get(before)), readEntry(texts.get(after)));
-    if (edit) byFile.set(renamed ?? path, [...(byFile.get(renamed ?? path) ?? []), edit]);
-    else console.log(`::warning::edits: commit ${commit.id} is not shown in 編輯記錄; it does not change a readable entry`);
+    const earlier = new Map(changed.map(({ was }) => [was, byFile.get(was) ?? []]));
+    for (const { file } of removed) byFile.delete(file);
+    for (const { was, file, before, after } of changed) {
+      // merged history cannot be repaired, so a file that cannot be read never stops the build
+      let changes = null;
+      try {
+        changes = entryChanges(before, after);
+      } catch {
+        console.log(`::warning::edits: commit ${id} left ${file} unreadable; 編輯記錄 skips that change`);
+      }
+      const reason = login ? editReasonOf(texts.get(id)) : null;
+      const edit = changes?.length > 0 ? [{ time, login, word: [after.hanji, after.tl], changes, ...(reason && { reason }) }] : [];
+      if (earlier.get(was).length + edit.length > 0) byFile.set(file, [...earlier.get(was), ...edit]);
+    }
+  }
+  // an edit whose branch ran beside a respelling on main is under the old name: on to the new one
+  const files = new Set(git(['ls-tree', '-r', '-z', '--name-only', 'HEAD', 'entries']).toString('utf8').split('\0').map((path) => ENTRY_RE.exec(path)?.[1]));
+  for (const [file, edits] of [...byFile]) {
+    if (files.has(file)) continue;
+    byFile.delete(file);
+    const seen = new Set([file]);
+    for (const old of seen) for (const next of movedTo.get(old) ?? []) seen.add(next);
+    for (const next of seen) if (files.has(next)) byFile.set(next, [...new Set([...(byFile.get(next) ?? []), ...edits])].sort((a, b) => a.time - b.time));
   }
   return byFile;
 }
 
-// The edits on each card, headword → the newest MOST_EDITS edits, newest first, from the files its rows attest. An edit with
-// nothing to show (it changed the hidden note alone) is left out.
-export function cardEdits(rows, edits) {
-  const byCard = new Map();
-  for (const row of rows) {
-    for (const { contributor } of row.attestations) {
-      const own = (edits.get(`${contributor}/${row.key}`) ?? []).filter(({ changes, reason }) => changes.length > 0 || reason);
-      if (own.length > 0) byCard.set(row.headword, [...(byCard.get(row.headword) ?? []), ...own]);
-    }
-  }
-  for (const [headword, list] of byCard) byCard.set(headword, list.reverse().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, MOST_EDITS));
-  return byCard;
+// A card's 編輯記錄, newest first: each change to the entries its readings (`group`) attest, as { date,
+// login, word, changes, reason? }, `date` with its time, and each entry coming in, { date, names, word,
+// changes: [] }, `date` the day alone (all an entry records), `names` whom it credits. A card nothing
+// was ever changed on has none.
+export function cardEdits(group, edits) {
+  const own = group.flatMap((row) => row.attestations.map((a) => ({ a, word: [row.hanji, row.tl], edits: edits.get(`${a.contributor}/${row.key}`) ?? [] })));
+  if (own.every((entry) => entry.edits.length === 0)) return [];
+  // one change split into two files of this card (a "/" spelling) is on both
+  const changes = [...new Set(own.flatMap((entry) => entry.edits))].reverse().sort((a, b) => b.time - a.time);
+  const added = own.map(({ a, word }) => ({ date: a.submitted, names: credit(a).filter((name) => name !== ANONYMOUS), word, changes: [] }));
+  // on one day the changes come above the entries coming in: the sort keeps this order
+  const day = ({ date }) => date.slice(0, 10);
+  return [...changes.map(({ time, ...edit }) => ({ date: taiwanTime(time * 1000), ...edit })), ...added].sort((a, b) => (day(a) < day(b) ? 1 : day(a) > day(b) ? -1 : 0));
 }

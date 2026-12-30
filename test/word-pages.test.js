@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { editsFile } from '../lib/entry.js';
 import { wordRoute } from '../site/logic.js';
 import { describe, fileName, firstSyllable, sitemaps, writeWordPages } from '../scripts/word-pages.js';
 import { tempRoot } from './fixtures.js';
@@ -58,6 +59,18 @@ test('words sharing a spelling have a page each, a headword read twice has one',
   assert.equal(writeWordPages(dist, site).words, 2);
   assert.equal(read('word/hiunn-a1.html').match(/<article/g).length, 1);
   assert.ok(read('word/hiunn-a1.html').includes('hionn') && read('word/phang-c3.html').includes('芳香'));
+});
+
+test('a changed word has its 編輯記錄 in its page and, under the page\'s key, in the file the app reads', (t) => {
+  const [head, accent, plain] = [row('a1', '香', 'hiunn'), row('a2', '香', 'hionn', { headword: 'a1' }), row('c3', '香', 'phang')];
+  const { dist, read } = distWith(t, { a1: { rows: [head, accent] }, a2: { rows: [head, accent] }, c3: { rows: [plain] } });
+  const edit = { time: Date.UTC(2026, 11, 29) / 1000, login: 'someone', word: ['香', 'hionn'], changes: [['tl', ['hiong'], ['hionn']]] };
+  writeWordPages(dist, site, new Map([['octocat/a2', [edit]]]));
+  const page = read(pageOf(head, accent).file);
+  assert.ok(page.includes('編輯記錄（1）') && page.includes('2026-12-29 08:00'));
+  const { a1: edits } = JSON.parse(read(editsFile(/data-plain="([^"]*)"/.exec(page)[1])));
+  assert.deepEqual(edits.map(({ date, login }) => [date, login]), [['2026-12-29 08:00', 'someone'], ['2026-12-01', undefined], ['2026-12-01', undefined]]);
+  assert.ok(!read(pageOf(plain).file).includes('編輯記錄'));
 });
 
 test('contributed text is escaped, and a hidden note stays off the page', (t) => {

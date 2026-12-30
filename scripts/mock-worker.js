@@ -10,6 +10,7 @@ import { fakeGitHub, pkcs8Pem, REPO } from '../test/fake-github.js';
 import worker from '../worker/src/index.js';
 import { seal, sign } from '../worker/src/session.js';
 import { writeCards } from './compile.js';
+import { readEdits } from './edits.js';
 import { addedTimes, buildHome } from './home.js';
 import { siteOf, writeWordPages } from './word-pages.js';
 
@@ -107,18 +108,22 @@ for (const file of readdirSync(join(dist, 'cards'))) {
     relations.set(headwordOf(row), words);
   }
 }
-// 假資料's 編輯記錄: an edit by editor-demo with a reason, which no real commit has yet
-const edited = rows.find((row) => row.tl === 'ké tsu-liāu');
-relations.set(headwordOf(edited), {
-  ...relations.get(headwordOf(edited)),
-  edits: [{ date: edited.attestations[0].submitted, login: 'editor-demo', word: [edited.hanji, edited.tl], changes: [['tl', ['ké tsu-liō'], [edited.tl]], ['tags', ['讀冊'], []]], reason: '假資料：料 ê 音是 liāu。\n標籤毋著。' }],
-});
 const loaded = [...rows, ...officialRows].map((row) => ({ ...row, headword: headwordOf(row) }));
 await writeCards(dist, loaded, [...rows, ...official], examples, relations);
 // the homepage's newest words include the fake ones (the tag counts stay as built)
 writeFileSync(join(dist, 'home.json'), JSON.stringify(buildHome(rows, officialRows, addedTimes(fileURLToPath(new URL('..', import.meta.url))))));
 // and each has a word page
-writeWordPages(dist, siteOf(readFileSync(join(dist, 'index.html'), 'utf8')));
+// 假資料's 編輯記錄 shows an edit with a reason, which no real commit has yet
+const root = fileURLToPath(new URL('..', import.meta.url));
+const edits = readEdits(root);
+const edited = rows.find((row) => row.tl === 'ké tsu-liāu');
+const word = [edited.hanji, edited.tl];
+const now = Math.floor(Date.now() / 1000);
+edits.set(`${USER.login}/${edited.key}`, [
+  { time: now, login: 'editor-demo', word, changes: [['tl', ['ké tsu-liō'], [edited.tl]], ['examples', [], ['這是假資料。 Tse sī ké tsu-liāu.']]], reason: '假資料：料 ê 音是 liāu。\n順紲加一句例句。' },
+  { time: now, login: null, word, changes: [['tags', ['讀冊'], ['科技']]] },
+]);
+writeWordPages(dist, siteOf(readFileSync(join(dist, 'index.html'), 'utf8')), edits);
 const config = join(dist, 'site', 'config.js');
 writeFileSync(config, readFileSync(config, 'utf8').replace(/WORKER_URL = '[^']*'/, `WORKER_URL = 'http://127.0.0.1:${PORT}'`));
 

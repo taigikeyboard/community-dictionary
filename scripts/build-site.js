@@ -34,7 +34,7 @@ writeFileSync(join(dist, 'index.html'), page.replace('  <!-- build-site:modules 
 for (const file of SITE_MODULES) cpSync(join(root, 'site', file), join(dist, 'site', file));
 cpSync(join(root, 'lib'), join(dist, 'lib'), { recursive: true });
 
-if (!(await compile(root, { romanize, edits: readEdits(root) }))) process.exitCode = 1;
+if (!(await compile(root, { romanize }))) process.exitCode = 1;
 else {
   const rows = JSON.parse(readFileSync(join(dist, 'search.json'), 'utf8'));
   // the homepage's featured-word pool and newest community words, from the same rows
@@ -46,7 +46,7 @@ else {
   // (taigikeyboard.github.io)
   cpSync(join(root, 'site', 'plain', 'plain.js'), join(dist, 'plain.js'));
   writeFileSync(join(dist, 'shell.html'), `${cut(page, /<button class="corner-button sidebar-toggle"[^]*?<\/aside>/)}\n${moduleTags()}\n`);
-  const { words, pages, addresses } = writeWordPages(dist, siteOf(page));
+  const { words, pages, addresses } = writeWordPages(dist, siteOf(page), readEdits(root));
   console.log(`build-site: ${pages} word pages, ${words} of them listed, ${addresses} addresses → dist/sitemap.xml`);
   console.log('build-site: dist/ ready');
 }

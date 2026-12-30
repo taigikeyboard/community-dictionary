@@ -746,8 +746,17 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .history { width: min(100%, 36rem); margin: 1.5rem auto 0; font-size: 0.9375rem; }
 .history summary { width: fit-content; color: var(--secondary); cursor: pointer; }
 .history ol, .history ul { margin: 0; padding: 0; list-style: none; }
-.history-edit { padding: 0.75rem 0; overflow-wrap: anywhere; }
-.history-edit + .history-edit { border-top: 1px solid var(--border); }
+/* a tree like git's log: a dot per change on a trunk down the left, a branch to each field changed */
+.history ol { margin-top: 0.75rem; }
+.history-edit { position: relative; padding: 0 0 1.25rem 1.75rem; overflow-wrap: anywhere; }
+.history-edit::before { content: ""; position: absolute; z-index: 1; top: 0.35rem; left: 0; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--accent); }
+.history-edit::after { content: ""; position: absolute; top: 0.7rem; bottom: -0.7rem; left: 0.3125rem; width: 0.125rem; background: var(--border); }
+.history-edit li { position: relative; }
+.history-edit li::before { content: ""; position: absolute; top: 0; left: -1.4375rem; width: 1.0625rem; height: 0.75em; border: solid var(--border); border-width: 0 0 0.125rem 0.125rem; border-bottom-left-radius: 0.5rem; }
+.history-added::before { background: var(--bg); box-shadow: inset 0 0 0 0.125rem var(--accent); }
+.history-edit:last-child { padding-bottom: 0; }
+/* the trunk ends at the last branch, whose text is one line */
+.history-edit:last-child::after { bottom: 1lh; }
 .history-meta { margin: 0 0 0.25rem; color: var(--secondary); font-size: 0.875rem; }
 .history del { color: var(--secondary); }
 .history ins { text-decoration: none; }

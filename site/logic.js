@@ -184,7 +184,7 @@ const namesOf = (a) => [...credit(a), ...(fromItaigi(a) ? [] : [a.contributor]),
 export const wordsByContributor = (rows, name) => rows.filter((row) => row.attestations.some((a) => namesOf(a).includes(name)));
 
 // The name iTaigi credits a word to when its author left none: not a person, so no line in the index.
-const ANONYMOUS = '匿名';
+export const ANONYMOUS = '匿名';
 const byName = new Intl.Collator('zh-Hant-TW');
 
 // The 貢獻者 page: the names credited on a card or as its editors, each { name, count } with count

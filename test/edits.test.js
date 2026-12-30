@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { editReasonLine, editReasonOf, serializeEntry } from '../lib/entry.js';
-import { cardEdits, entryChanges, MOST_EDITS, readEdits } from '../scripts/edits.js';
+import { cardEdits, entryChanges, readEdits } from '../scripts/edits.js';
 import { accentEntry } from './fixtures.js';
 
 // The word page's 編輯記錄: the reason's commit line, the edits read from git, and the section drawn.
@@ -23,7 +23,7 @@ test('a reason survives its commit line, which holds nothing GitHub acts on', ()
   assert.equal(editReasonOf('edit 八 pueh\n\nEdit-Reason: not json'), null);
 });
 
-test('entryChanges: what a reader sees changed, field by field', () => {
+test('entryChanges: what changed, field by field; a field the schema gained or lost is no change', () => {
   const before = { ...accentEntry(), accents: ['鹿港偏泉腔', '其他'], place: '永靖腔', tags: ['食食'], note: 'a' };
   const after = { ...before, tl: 'peh', accents: ['其他'], place: '湖西', tags: ['食食', '植物'], examples: [{ hanji: '八', tl: '' }], note: 'b', headword: 'a'.repeat(16) };
   assert.deepEqual(entryChanges(before, after), [
@@ -32,93 +32,150 @@ test('entryChanges: what a reader sees changed, field by field', () => {
     ['tags', [], ['植物']],
     ['examples', [], ['八']],
     ['headword', [], []],
+    ['note', [], []],
   ]);
-  assert.deepEqual(entryChanges(before, { ...before, note: 'b' }), []);
+  const { headword, provenance, examples, ...older } = before;
+  assert.deepEqual(entryChanges(older, { ...before, provenance: 'heard' }), []);
 });
 
-test('readEdits: form edits only, following a file through a later rename, gone with a removed file', (t) => {
+// A throwaway repository: write(name, entry or text), remove(name), commit(message, author).
+const SOMEONE = ['someone', '1+someone@users.noreply.github.com'];
+const MAINTAINER = ['A Name', 'm@example.com'];
+const file = (name) => name.replace(/\d$/, (n) => n.repeat(16));
+function makeRepo(t) {
   const root = mkdtempSync(join(tmpdir(), 'community-dictionary-edits-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const git = (args, [name, email]) =>
-    execFileSync('git', args, { cwd: root, env: { ...process.env, GIT_AUTHOR_NAME: name, GIT_AUTHOR_EMAIL: email, GIT_COMMITTER_NAME: 'app', GIT_COMMITTER_EMAIL: 'app@example.com', GIT_AUTHOR_DATE: '2026-12-29T17:00:00Z' } });
-  const someone = ['someone', '1+someone@users.noreply.github.com'];
-  const maintainer = ['m', 'm@example.com'];
-  const write = (path, entry) => {
-    mkdirSync(dirname(join(root, path)), { recursive: true });
-    writeFileSync(join(root, path), serializeEntry(entry));
+  let hour = 0;
+  const git = (args, [name, email] = MAINTAINER) => {
+    const date = new Date(Date.UTC(2026, 11, 1, ++hour)).toISOString();
+    return execFileSync('git', args, { cwd: root, stdio: 'pipe', env: { ...process.env, GIT_AUTHOR_NAME: name, GIT_AUTHOR_EMAIL: email, GIT_COMMITTER_NAME: 'app', GIT_COMMITTER_EMAIL: 'app@example.com', GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date } });
   };
+  const path = (name) => join(root, 'entries', `${file(name)}.json`);
+  const write = (name, entry) => {
+    mkdirSync(dirname(path(name)), { recursive: true });
+    writeFileSync(path(name), typeof entry === 'string' ? entry : serializeEntry(entry));
+  };
+  const remove = (name) => rmSync(path(name));
   const commit = (message, author) => {
-    git(['add', '-A'], author);
+    git(['add', '-A']);
     git(['commit', '-q', '-m', message], author);
   };
-  const [first, second, third, gone] = ['1', '2', '3', '4'].map((n) => `entries/octocat/${n.repeat(16)}.json`);
-  const entry = accentEntry();
-  git(['init', '-q', '-b', 'main'], maintainer);
-  write(first, entry);
-  write(gone, { ...entry, hanji: '九', tl: 'káu' });
-  commit('add 2 words', someone);
-  write(first, { ...entry, tags: ['食食', '植物'] });
-  commit('feat(data): tags', maintainer);
-  write(gone, { ...entry, hanji: '九', tl: 'kiú' });
-  commit('edit 九 káu', someone);
-  // an edit that changes the pair moves the file
-  rmSync(join(root, first));
-  write(second, { ...entry, tags: ['食食', '植物'], tl: 'peh' });
-  commit(`edit 八 pueh\n\n${editReasonLine('阮兜講 peh')}`, someone);
-  // the maintainer's own rename and removal
-  rmSync(join(root, second));
-  rmSync(join(root, gone));
-  write(third, { ...entry, tags: ['食食', '植物'], tl: 'pueh' });
-  commit('fix(data): spelling', maintainer);
+  git(['init', '-q', '-b', 'main']);
+  // each file's edits as [login, changed fields with their texts]
+  const read = () => Object.fromEntries([...readEdits(root)].map(([name, edits]) => [name, edits.map(({ login, changes }) => [login, ...changes.map((change) => change.flat().join(' '))])]));
+  return { root, git, write, remove, commit, read };
+}
 
-  const edits = readEdits(root);
+test('readEdits: every change, the editor’s and the maintainer’s, kept through a respelling', (t) => {
+  const { root, write, remove, commit, read } = makeRepo(t);
+  const entry = accentEntry();
+  write('octocat/1', entry);
+  commit('add 八 pueh', SOMEONE);
+  write('octocat/1', { ...entry, tags: ['食食', '植物'] });
+  commit('feat(data): tags', MAINTAINER);
+  remove('octocat/1');
+  write('octocat/2', { ...entry, tags: ['食食', '植物'], tl: 'peh' });
+  commit(`edit 八 pueh\n\n${editReasonLine('阮兜講 peh')}`, SOMEONE);
+  remove('octocat/2');
+  write('octocat/3', { ...entry, tags: ['食食', '植物'], tl: 'pueh' });
+  commit('fix(data): spelling', MAINTAINER);
+  assert.deepEqual(read(), { [file('octocat/3')]: [[null, 'tags 植物'], ['someone', `tl ${entry.tl} peh`], [null, 'tl peh pueh']] });
+  const [, form] = readEdits(root).get(file('octocat/3'));
+  assert.deepEqual([form.word, form.reason], [[entry.hanji, 'peh'], '阮兜講 peh']);
+});
+
+test('readEdits: a "/" spelling split in two is a change of both; an unrelated file added beside a removed one takes nothing', (t) => {
+  const { write, remove, commit, read } = makeRepo(t);
+  const entry = accentEntry();
+  const nine = { ...entry, hanji: '九', tl: 'káu', headword: 'b'.repeat(16) };
+  write('octocat/1', { ...entry, tl: 'pueh/peh' });
+  write('octocat/2', nine);
+  commit('add 2 words', SOMEONE);
+  write('octocat/2', { ...nine, tags: ['植物'] });
+  commit('feat(data): tags', MAINTAINER);
+  remove('octocat/1');
+  remove('octocat/2');
+  write('octocat/3', { ...entry, tl: 'pueh' });
+  write('octocat/4', { ...entry, tl: 'peh' });
+  write('octocat/5', { ...entry, hanji: '食飯', tl: 'tsia̍h-pn̄g', headword: 'c'.repeat(16) });
+  write('mallory/6', { ...nine, contributor: 'mallory', contributor_id: 2 });
+  commit('fix(data): split', MAINTAINER);
+  // a commit that only removes: a duplicate folded away
+  remove('mallory/6');
+  commit('fix(data): fold', MAINTAINER);
+  assert.deepEqual(read(), { [file('octocat/3')]: [[null, 'tl pueh/peh pueh']], [file('octocat/4')]: [[null, 'tl pueh/peh peh']] });
+});
+
+test('readEdits: readings of one word respelled in one commit each keep their own history', (t) => {
+  const { write, remove, commit, read } = makeRepo(t);
+  const entry = { ...accentEntry(), hanji: '老街' };
+  const removed = ['lau-ke', 'lau-kue', 'lāu-kere/lāu-kë'];
+  const added = ['lāu-kue', 'lāu-ke', 'lāu-kere'];
+  removed.forEach((tl, i) => write(`octocat/${i + 1}`, { ...entry, tl }));
+  commit('add 3 words', SOMEONE);
+  removed.forEach((_, i) => remove(`octocat/${i + 1}`));
+  added.forEach((tl, i) => write(`octocat/${i + 4}`, { ...entry, tl }));
+  commit('fix(data): spelling', MAINTAINER);
+  assert.deepEqual(read(), {
+    [file('octocat/4')]: [[null, 'tl lau-kue lāu-kue']],
+    [file('octocat/5')]: [[null, 'tl lau-ke lāu-ke']],
+    [file('octocat/6')]: [[null, 'tl lāu-kere/lāu-kë lāu-kere']],
+  });
+});
+
+test('readEdits: an edit merged beside a respelling on main reaches the new file', (t) => {
+  const { git, write, remove, commit, read } = makeRepo(t);
+  const entry = { ...accentEntry(), examples: [{ hanji: '八个人', tl: 'pueh ê lâng' }] };
+  write('octocat/1', entry);
+  commit('add 八 pueh', SOMEONE);
+  git(['checkout', '-q', '-b', 'side']);
+  write('octocat/1', { ...entry, tags: ['植物'] });
+  commit('edit 八 pueh', SOMEONE);
+  git(['checkout', '-q', 'main']);
+  remove('octocat/1');
+  write('octocat/2', { ...entry, tl: 'peh' });
+  commit('fix(data): spelling', MAINTAINER);
+  git(['merge', '-q', '--no-edit', 'side']);
+  assert.deepEqual(read()[file('octocat/2')].map(([login]) => login), ['someone', null]);
+});
+
+test('readEdits: a file unreadable in some commit, or odd bytes in a message, never stop the build', (t) => {
+  const { write, commit, read } = makeRepo(t);
+  const entry = accentEntry();
+  write('octocat/3', entry);
+  commit('add 八 pueh', SOMEONE);
+  for (const text of ['{', 'null', '{"hanji":"八","tl":"peh","tags":3}']) {
+    write('octocat/3', text);
+    commit('edit 八 pueh', SOMEONE);
+  }
+  write('octocat/3', { ...entry, tl: 'peh' });
+  commit('edit 八 pueh\n\nodd \x01 \x02 bytes', SOMEONE);
+  write('octocat/3', { ...entry, tl: 'pueh' });
+  commit('edit 八 \x01 peh', SOMEONE);
+  assert.deepEqual(read()[file('octocat/3')].at(-1), ['someone', 'tl peh pueh']);
+});
+
+test('cardEdits: a card’s changes with their time and its entries coming in, newest first; none for a card never changed', () => {
+  const day = (n) => Date.UTC(2026, 11, n, 17) / 1000;
+  const edit = (n, login = 'x') => ({ time: day(n), login, word: ['', 'b'], changes: [['tl', ['a'], ['b']]] });
+  const row = (key, contributor, submitted, credits = []) => ({ key, hanji: '', tl: key, attestations: [{ contributor, submitted, credits }] });
+  const edits = new Map([['octocat/k1', [edit(1), edit(3, null)]], ['octocat/k2', [edit(2)]], ['mallory/k1', [edit(9)]]]);
+  const card = [row('k1', 'octocat', '2026-11-30'), row('k2', 'octocat', '2026-12-01', ['阿明', '匿名']), row('k3', 'z', '2026-12-02', ['匿名'])];
   // 17:00 UTC is the next day in Taiwan
-  assert.deepEqual([...edits], [[`octocat/${'3'.repeat(16)}`, [{ date: '2026-12-30', login: 'someone', reason: '阮兜講 peh', word: [entry.hanji, 'peh'], changes: [['tl', [entry.tl], ['peh']]] }]]]);
-});
-
-test('readEdits: another word’s file never takes the edits of one removed beside it, and an unreadable edit is skipped', (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'community-dictionary-edits-'));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
-  const git = (...args) => execFileSync('git', ['-c', 'user.name=someone', '-c', 'user.email=1+someone@users.noreply.github.com', ...args], { cwd: root });
-  const save = (path, text, message) => {
-    mkdirSync(dirname(join(root, path)), { recursive: true });
-    writeFileSync(join(root, path), text);
-    git('add', '-A');
-    git('commit', '-q', '-m', message);
-  };
-  const entry = accentEntry();
-  const [one, two, three] = ['octocat/1', 'mallory/2', 'octocat/3'].map((name) => `entries/${name.replace(/\d/, (n) => n.repeat(16))}.json`);
-  git('init', '-q', '-b', 'main');
-  save(one, serializeEntry(entry), 'add 八 pueh');
-  save(one, serializeEntry({ ...entry, tags: ['植物'] }), 'edit 八 pueh');
-  rmSync(join(root, one));
-  save(two, serializeEntry({ ...entry, hanji: '食飯', contributor: 'mallory', contributor_id: 2 }), 'feat(data): swap');
-  save(three, serializeEntry(entry), 'add 八 pueh');
-  save(three, '{', 'edit 八 pueh');
-  save(three, serializeEntry({ ...entry, tl: 'peh' }), 'edit 八 pueh\n\nodd \x01 \x02 bytes');
-  save(three, serializeEntry({ ...entry, tl: 'pueh' }), 'edit 八 \x01 peh');
-  assert.deepEqual([...readEdits(root)].map(([file, edits]) => [file, edits.map(({ changes }) => changes)]), [[`octocat/${'3'.repeat(16)}`, [[['tl', ['peh'], ['pueh']]]]]]);
-});
-
-test('cardEdits: a headword’s readings together, newest first, without edits of the hidden note alone', () => {
-  const edit = (date, changes = [['tl', ['a'], ['b']]]) => ({ date, login: 'x', word: ['', 'b'], changes });
-  const row = (key, headword) => ({ key, headword, attestations: [{ contributor: 'octocat' }] });
-  const edits = new Map([
-    ['octocat/k1', [edit('2026-12-01'), edit('2026-12-03')]],
-    ['octocat/k2', [edit('2026-12-02')]],
-    ['octocat/k3', [edit('2026-12-02', [])]],
-    ['mallory/k1', [edit('2026-12-09')]],
+  assert.deepEqual(cardEdits(card, edits).map(({ date, login, names }) => [date, names ?? login]), [
+    ['2026-12-04 01:00', null], ['2026-12-03 01:00', 'x'], ['2026-12-02 01:00', 'x'],
+    ['2026-12-02', []], ['2026-12-01', ['阿明']], ['2026-11-30', ['octocat']],
   ]);
-  const cards = cardEdits([row('k1', 'h1'), row('k2', 'h1'), row('k3', 'h3')], edits);
-  assert.deepEqual([...cards].map(([headword, list]) => [headword, list.map(({ date }) => date)]), [['h1', ['2026-12-03', '2026-12-02', '2026-12-01']]]);
-  const many = new Map([['octocat/k1', Array.from({ length: MOST_EDITS + 5 }, () => edit('2026-12-01'))]]);
-  assert.equal(cardEdits([row('k1', 'h1')], many).get('h1').length, MOST_EDITS);
+  assert.deepEqual(cardEdits([card[2]], edits), []);
 });
 
-test('historySection: none without edits; who, when, what and why, as text', () => {
+test('historySection: none without edits; when, who, what and why, as text', () => {
   assert.equal(historySection([]), null);
-  const edit = { date: '2026-12-30', login: 'someone', word: ['八', 'peh'], changes: [['tl', ['pueh'], ['peh']], ['tags', ['食食'], ['植物', '外來語']], ['headword', [], []]], reason: '<b>阮兜</b>' };
-  const html = historySection([edit], { isNamed: true }).html();
-  for (const part of ['編輯記錄（1）', '2026-12-30', '#/contributor/someone', '八 peh', '<del>pueh</del> → <ins>peh</ins>', '－<del>食食</del> ＋<ins>植物', '詞目有改', '&lt;b&gt;阮兜&lt;/b&gt;']) assert.ok(html.includes(part), `${part}: ${html}`);
+  const edit = { date: '2026-12-30 13:49', login: 'someone', word: ['八', 'peh'], changes: [['tl', ['pueh'], ['peh']], ['tags', ['食食'], ['植物', '外來語']], ['headword', [], []]], reason: '<b>阮兜</b>' };
+  const upkeep = { date: '2026-12-29', login: null, word: ['八', 'pueh'], changes: [['tags', [], ['食食']]] };
+  const added = { date: '2026-12-01', names: ['阿明'], word: ['八', 'pueh'], changes: [] };
+  const html = historySection([edit, upkeep, added], { isNamed: true }).html();
+  // the count is of changes, without the entry coming in
+  for (const part of ['編輯記錄（2）', '2026-12-30 13:49', '#/contributor/someone', '八 peh', '<del>pueh</del> → <ins>peh</ins>', '－<del>食食</del> ＋<ins>植物', '詞目有改', '&lt;b&gt;阮兜&lt;/b&gt;', '維護者', '收入辭典', '>阿明</a>']) assert.ok(html.includes(part), `${part}: ${html}`);
   assert.ok(!historySection([edit]).html().includes('八 peh'));
 });

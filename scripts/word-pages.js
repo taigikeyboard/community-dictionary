@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createElement, escapeHtml } from './static-dom.js';
+import { cardEdits } from './edits.js';
+import { editsFile } from '../lib/entry.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { cardList } from '../site/cards.js';
 import { unpackCard } from '../site/data.js';
@@ -57,7 +59,7 @@ const syllableFile = (syllable) => `words/${syllable === OTHER_SYLLABLE ? '_' : 
 // a file's address under the site; a word page's has no ".html" (GitHub Pages finds the file without)
 const address = (file) => file.split('/').map(encodeURIComponent).join('/').replace(/(^|\/)index\.html$/, '$1').replace(/^(word\/.*)\.html$/, '$1');
 
-// The cards files' cards by page: file → { group, examples, relations, edits } (site/data.js unpackCard).
+// The cards files' cards by page: file → { group, examples, relations } (site/data.js unpackCard).
 export function cardsByFile(files) {
   const seen = new Set();
   const cards = new Map();
@@ -141,8 +143,8 @@ ${topbar}
 `;
 }
 
-export function wordPage(file, card, site) {
-  const { group, examples, relations, edits } = card;
+export function wordPage(file, card, site, edits = []) {
+  const { group, examples, relations } = card;
   const [lead] = group;
   const title = wordTitle(lead);
   const list = createElement('div');
@@ -196,9 +198,9 @@ export function cut(page, pattern) {
 const missingBase = (siteUrl) =>
   `<script>document.write('<base href="' + (/^.*?\\/(?=(word|words|tags)\\/)/.exec(location.pathname) || ['${new URL(siteUrl).pathname}'])[0] + '">')</script>`;
 
-// Writes dist/word/, dist/tags/, dist/words/, 404.html and the sitemap; `site` is siteOf's. Returns
-// { words, pages, addresses }: the words listed, every word page, the sitemap's addresses.
-export function writeWordPages(dist, site) {
+// Writes dist/word/, dist/tags/, dist/words/, 404.html and the sitemap, with dist/edits/; `site` is
+// siteOf's, `edits` scripts/edits.js readEdits'. Returns { words, pages, addresses }: the words listed, every word page, the sitemap's addresses.
+export function writeWordPages(dist, site, edits = new Map()) {
   const cardsDir = join(dist, 'cards');
   const files = readdirSync(cardsDir).sort().map((name) => JSON.parse(readFileSync(join(cardsDir, name), 'utf8')));
   for (const dir of ['word', 'tags', 'words']) mkdirSync(join(dist, dir), { recursive: true });
@@ -212,6 +214,11 @@ export function writeWordPages(dist, site) {
     write(file, pageHtml({ ...site, file, title, description, body: [backButton(back), hero(heading, lead, { isReading: true }), ...body] }));
 
   const cards = cardsByFile(files);
+  // each card's 編輯記錄: in its page, and in dist/edits/ by its page's key for the app
+  const editsOf = new Map([...cards].map(([file, { group }]) => [file, cardEdits(group, edits)]).filter(([, list]) => list.length > 0));
+  mkdirSync(join(dist, 'edits'), { recursive: true });
+  const byEditsFile = Map.groupBy(editsOf, ([file]) => editsFile(cards.get(file).group[0].key));
+  for (const [file, list] of byEditsFile) writeFileSync(join(dist, file), JSON.stringify(Object.fromEntries(list.map(([page, own]) => [cards.get(page).group[0].key, own]))));
   const words = [...cards].filter(([, card]) => isListed(card)).map(([file, card]) => {
     const [lead] = card.group;
     const title = wordTitle(lead);
@@ -220,9 +227,9 @@ export function writeWordPages(dist, site) {
     return { file, title, tl: lead.tl, tags, zh, order: `${sortKey(lead.tl)}\n${title}\n${file}` };
   });
   words.sort((a, b) => compare(a.order, b.order));
-  for (const { file } of words) write(file, wordPage(file, cards.get(file), site));
+  for (const { file } of words) write(file, wordPage(file, cards.get(file), site, editsOf.get(file)));
   // the rest have a page too, since every link in the app goes to one, but no list or sitemap names it
-  for (const [file, card] of cards) if (!isListed(card)) writeFileSync(join(dist, file), wordPage(file, card, site));
+  for (const [file, card] of cards) if (!isListed(card)) writeFileSync(join(dist, file), wordPage(file, card, site, editsOf.get(file)));
   writeFileSync(
     join(dist, '404.html'),
     pageHtml({ ...site, file: '404.html', title: '', description: t('site.title'), page: 'missing', isIndexed: false, base: missingBase(site.siteUrl), body: [h('p', { class: 'empty' }, uiText('data.loading'))] }),

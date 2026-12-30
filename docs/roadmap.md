@@ -2207,25 +2207,29 @@ them tagged 外來語), 229 loanwords written in kana. 339 tagged cards still ha
 
 ## Edit history (2026-12-30)
 
-Maintainer 2026-12-30: show an entry's edits on its word page, one's own edits and the 19 made before
-this section included. A closed 編輯記錄 under the card lists them, newest first: date, editor, what
-changed (old and new), and the reason where one was asked for (D11).
+Maintainer 2026-12-30: show an entry's edits on its word page; then, the same day, every change must have
+a record with its time, drawn as a tree like git's log. A closed 編輯記錄 under the card lists them,
+newest first: date and time (Taiwan), who, what changed (old and new) and the reason where one was asked for (D11),
+and the day each entry came in (an entry records no time). A card nothing was changed on has none.
 
-- **Source: git, at build time.** `scripts/edits.js` reads the `edit …` commits the Worker writes (one
-  entry file each, authored with the editor's noreply address) and compares the file before and after.
-  The maintainer's own commits have other subjects, so tag, join and schema rounds never show. No new
-  data file, no schema change; the Pages checkout already has the full history (`scripts/home.js`).
+- **Source: git, at build time.** `scripts/edits.js` compares every entry file before and after each
+  commit that changed it. No new data file, no schema change; the Pages checkout already has the full
+  history (`scripts/home.js`). It takes some seconds of the build.
+- **Who.** A form edit is an `edit …` commit authored with the editor's noreply address: it shows that
+  login. Any other commit can only come from someone with write access (`scripts/validate.js`
+  `pullRequestMode`) and shows 維護者, never the commit's author name, which may be a person's real one.
+- **What counts.** Hanji, Tâi-lô, accents, tags, examples, provenance; a headword change and a change of
+  the hidden `note` are named without their content. A field the schema gained, lost or renamed is no
+  change of the word. Equivalents, origins and audio are not entry files and are not in it.
+- **Respelled words.** A file is named by its word's key, so a respelling removes one file and adds
+  another; they are paired by contributor, date given, and the likest word and reading, and the history goes
+  along (to both files of a split "a/b"). A duplicate folded into another entry loses its history.
 - **The reason** travels in the commit message as `Edit-Reason: "…"`, a JSON string with its
   punctuation escaped: GitHub acts on `fixes #12`, `@login`, `[skip ci]` and trailers in a commit
   message. The maintainer reads it in the pull request before merging, so one unfit to show is not
   merged; a merged commit message cannot be changed.
-- **Renames.** Edits follow a file that a later commit renames; a file removed, or renamed in a bulk
-  commit too large for git to pair, loses them, and so does an edit whose branch ran beside a rename
-  on main. A commit whose file cannot be read is skipped with a warning, never an error.
-- **Where it is stored.** `edits` in the card's `dist/cards/` file, so only the word page carries it: the
-  newest 20 of a card (`MOST_EDITS`), as edits of one's own entry merge unseen. The largest file is
-  39 KB gzip of its 42 KB budget, mostly rows; if history is what fills it, it moves to its own files.
-- `note` changes are left out (the field is hidden), and a headword change is named without its ID.
+- **Where it is stored.** In the word's page as text, and in `dist/edits/`, 256 files by key prefix,
+  which the app fetches only for a page whose text has an 編輯記錄: `dist/cards/` had no room (39 of 42 KB).
+- A commit whose file cannot be read is skipped with a warning, never an error.
 - Deliberately not adopted: a history file per entry (one more file and check for each edit, for what
-  git already holds), and a link to GitHub's file history (it breaks at a rename, and bulk commits
-  touched nearly every file).
+  git already holds), and a link to GitHub's file history (it breaks at a respelling).

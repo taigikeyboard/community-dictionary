@@ -16,7 +16,8 @@ import { gzipSync } from 'node:zlib';
 // when each word began carrying its page's address (15 → 21 KB that day).
 const BUDGET_KB = { 'home.json': 28, 'search.json': 1700, 'official.json': 2300, 'reference.json': 1000 };
 // a directory's size is its largest file's: the one a reader may have to fetch
-const DIRECTORY_BUDGET_KB = { cards: 42 };
+// edits/*.json, the word pages' 編輯記錄 (2026-12-30), grows with every edit: 3 KB at its start
+const DIRECTORY_BUDGET_KB = { cards: 42, edits: 8 };
 
 const root = process.argv[2] ?? process.cwd();
 const lines = ['| File | gzip | Budget |', '|---|---|---|'];

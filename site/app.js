@@ -3,7 +3,7 @@ import { currentUser, readRecentComments, signOut } from './account.js';
 import { cardList, referenceCard } from './cards.js';
 import { discussionSection } from './discussion.js';
 import { historySection } from './history.js';
-import { loadCard, loadCardByKey, loadHome, loadReference, loadRows } from './data.js';
+import { loadCard, loadCardByKey, loadEdits, loadHome, loadReference, loadRows } from './data.js';
 import { h } from './dom.js';
 import { renderAddEtymology } from './etymology-page.js';
 import { homeWords, sectionHead } from './home.js';
@@ -180,14 +180,26 @@ async function renderPlain() {
     for (const el of view.querySelectorAll('[data-tag]')) el.textContent = tagLabel(el.dataset.tag);
     return;
   }
-  const [user, card] = await Promise.all([currentUser(), loadCardByKey(plain)]);
+  // the page's text says whether the card has an 編輯記錄; if its data does not load, that text stays
+  const written = view.querySelector('.history');
+  const loadHistory = async () => (written ? loadEdits(plain) : []);
+  const [user, card, edits] = await Promise.all([
+    currentUser(),
+    loadCardByKey(plain),
+    loadHistory().catch((error) => {
+      console.warn('plain.edits.failed', error);
+      return null;
+    }),
+  ]);
   if (!card) return;
-  const { group, examples, relations, edits } = card;
+  const { group, examples, relations } = card;
   const list = h('div', { class: 'cards cards-word' });
   cardList(list, [group], { headword: false, user, examples, relations });
   // the Worker's sign-in only comes back to a hash route: the word's old link, which leads here
   const route = wordLink(group[0].hanji, group[0].tl);
-  const history = historySection(edits, { isNamed: group.length > 1 });
+  const history = edits ? historySection(edits, { isNamed: group.length > 1 }) : written;
+  // a reader may have opened it already
+  if (history && written) history.open = written.open;
   view.replaceChildren(...[backButton(), hero(view.querySelector('h1').textContent, null, { isReading: true }), list, history, discussionSection(group, user, { route })].filter(Boolean));
 }
 
