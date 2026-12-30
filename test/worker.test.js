@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, it } from 'node:test';
 import { entryKey, serializeEntry } from '../lib/entry.js';
 import { serializeEquivalent } from '../lib/equivalents.js';
 import { etymologyLines } from '../lib/etymologies.js';
-import { serializeReading, shardPath } from '../lib/official.js';
+import { packOfficialRow, readingPath, serializeReading, shardPath } from '../lib/official.js';
 import worker from '../worker/src/index.js';
 import { clearTokenCache } from '../worker/src/github.js';
 import { sign } from '../worker/src/session.js';
@@ -43,13 +43,30 @@ const fakeLimiter = (max) => {
   return { limit: async ({ key }) => ({ success: counts.set(key, (counts.get(key) ?? 0) + 1).get(key) <= max }) };
 };
 
+// the site's cards/ files (scripts/compile.js writeCards), as built from the fake main branch
+const withSite = (github) => async (url, init) => {
+  const file = /\/community-dictionary\/cards\/(..)\.json/.exec(String(url));
+  if (!file) return github(url, init);
+  const rows = [...gh.branches.get('main')].filter(([path]) => path.startsWith('entries/')).map(([path, text]) => {
+    const { headword, ...attestation } = JSON.parse(text);
+    return { key: path.slice(-21, -5), headword, attestations: [attestation] };
+  });
+  // official readings no one has attested, packed as the build does
+  const official = [...gh.branches.get('main')].filter(([path]) => path.startsWith('official/')).flatMap(([, text]) => text.trim().split('\n').map(JSON.parse))
+    .filter(({ key }) => !rows.some((row) => row.key === key))
+    .map(({ key, hanji, tl, headword, sources, accents }) => ({ key, headword, packed: packOfficialRow({ key, hanji, tl, headword, official: { sources, accents, tags: [] } }) }));
+  const all = [...rows, ...official];
+  const cards = all.map(({ key, headword }) => [key, { rows: all.filter((row) => row.headword === headword).map((row) => row.packed ?? row) }]);
+  return Response.json(Object.fromEntries(cards.filter(([key]) => key.startsWith(file[1]))));
+};
+
 let gh;
 const realFetch = globalThis.fetch;
 beforeEach(() => {
   // SUBMIT_LIMITER is wide here: the cap tests submit more often than a minute allows
   Object.assign(env, { DISCUSSION_LIMITER: fakeLimiter(30), DISCUSSION_MISS_LIMITER: fakeLimiter(10), COMMENT_LIMITER: fakeLimiter(5), QUESTION_LIMITER: fakeLimiter(5), SUBMIT_LIMITER: fakeLimiter(100) });
   gh = fakeGitHub();
-  globalThis.fetch = gh.fetch;
+  globalThis.fetch = withSite(gh.fetch);
   clearTokenCache();
 });
 afterEach(() => {
@@ -690,6 +707,116 @@ describe('edit', () => {
     assert.deepEqual(gh.pulls.map((pr) => pr.autoMerge), ['MERGE', undefined]);
   });
 
+  describe('an edit of one’s own entry, by whether anyone else contributed to the word', () => {
+    const edit = (body = {}) => post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'one', ...body });
+    const seed = (at, entry) => gh.branches.get('main').set(at, serializeEntry({ ...accentEntry(), ...entry }));
+    const merges = () => gh.pulls.map((pr) => [pr.autoMerge, pr.head.ref.includes('/edit-')]);
+    const BY_ITSELF = ['MERGE', false];
+    const WAITS = [undefined, true];
+
+    it('merges by itself while the word is all their own', async () => {
+      seed(`entries/octocat/${await entryKey('八', 'peh')}.json`, { tl: 'peh' });
+      assert.equal((await edit()).status, 200);
+      assert.deepEqual(merges(), [BY_ITSELF]);
+    });
+
+    it('merges by itself on a card with an official reading no one attested, joined or already there', async () => {
+      const reading = async (tl, headword) => {
+        const key = await entryKey('八', tl);
+        gh.branches.get('main').set(shardPath(key), `${serializeReading({ key, hanji: '八', tl, headword, sources: [{ source: 'kautian', id: '49' }], accents: [] })}\n`);
+        return readingPath(key);
+      };
+      await reading('pat', KEY);
+      assert.equal((await edit()).status, 200);
+      closePulls();
+      const join = await reading('poeh', JOINED);
+      const joined = await edit({ join });
+      assert.equal(joined.status, 200, JSON.stringify(joined.data));
+      assert.deepEqual(merges(), [BY_ITSELF, BY_ITSELF]);
+    });
+
+    it('waits once someone else edited the entry', async () => {
+      seed(path, { editors: [{ login: 'someone', id: 1 }] });
+      assert.equal((await edit()).status, 200);
+      assert.deepEqual(merges(), [WAITS]);
+    });
+
+    it('waits when someone else gave the same reading, or another on the card, or edited one', async () => {
+      const peh = await entryKey('八', 'peh');
+      const others = [
+        [`entries/someone/${KEY}.json`, { contributor: 'someone', contributor_id: 1 }],
+        [`entries/someone/${peh}.json`, { tl: 'peh', contributor: 'someone', contributor_id: 1 }],
+        [`entries/octocat/${peh}.json`, { tl: 'peh', editors: [{ login: 'someone', id: 1 }] }],
+      ];
+      for (const [at, entry] of others) {
+        seed(at, entry);
+        assert.equal((await edit()).status, 200);
+        assert.deepEqual(merges().at(-1), WAITS, at);
+        closePulls();
+        gh.branches.get('main').delete(at);
+      }
+    });
+
+    it('waits when it moves the reading to a word of someone else’s', async () => {
+      const other = await seedReading();
+      assert.equal((await edit({ join: other })).status, 200);
+      closePulls();
+      assert.equal((await edit({ tl: 'peh' })).status, 200);
+      assert.deepEqual(merges(), [WAITS, WAITS]);
+    });
+
+    it('waits when the site cannot say who contributed', async () => {
+      const site = globalThis.fetch;
+      for (const answer of [() => new Response('', { status: 503 }), () => Response.json({}), () => { throw new Error('down'); }]) {
+        globalThis.fetch = async (url, init) => (String(url).includes('/cards/') ? answer() : site(url, init));
+        assert.equal((await edit()).status, 200);
+        assert.deepEqual(merges().at(-1), WAITS);
+        closePulls();
+      }
+    });
+
+    it('is refused on an open pull request that merges by itself, and joins one that waits', async () => {
+      assert.equal((await edit()).status, 200);
+      const other = await seedReading();
+      const moved = await edit({ note: 'two', join: other });
+      assert.deepEqual([moved.status, moved.data.error, gh.commits.length], [409, 'in_review', 1]);
+      assert.equal((await edit({ note: 'two' })).status, 200);
+      closePulls();
+      seed(path, { editors: [{ login: 'someone', id: 1 }] });
+      for (const note of ['three', 'four']) assert.equal((await edit({ note })).status, 200);
+      assert.deepEqual(merges(), [BY_ITSELF, WAITS]);
+    });
+
+    it('waits when it joins a word of someone else’s the site does not have yet', async () => {
+      const other = await seedReading();
+      const site = globalThis.fetch;
+      globalThis.fetch = async (url, init) => {
+        const res = await site(url, init);
+        if (!String(url).includes('/cards/')) return res;
+        const { [other.slice(-21, -5)]: _, ...cards } = await res.json();
+        return Response.json(cards);
+      };
+      assert.equal((await edit({ join: other })).status, 200);
+      assert.deepEqual(merges(), [WAITS]);
+    });
+
+    it('still corrects a new word whose pull request is open, even to one someone else has', async () => {
+      await seedReading();
+      assert.equal((await post('/submit', { words: [{ hanji: '八', tl: 'pe' }], ...form })).status, 200);
+      const at = `entries/octocat/${await entryKey('八', 'pe')}.json`;
+      const fixed = await post('/submit', { path: at, hanji: '八', tl: 'peh', ...form });
+      assert.deepEqual([fixed.status, gh.pulls.length, merges()], [200, 1, [BY_ITSELF]]);
+    });
+
+    it('is refused when it respells on an open pull request first and joins someone else’s word next', async () => {
+      const other = await seedReading();
+      assert.equal((await edit({ tl: 'pe' })).status, 200);
+      const at = `entries/octocat/${await entryKey('八', 'pe')}.json`;
+      const moved = await post('/submit', { path: at, hanji: '八', tl: 'pe', ...form, join: other });
+      assert.deepEqual([moved.status, moved.data.error, merges()], [409, 'in_review', [BY_ITSELF]]);
+    });
+  });
+
   it('never puts an edit of someone else’s entry on the branch of one’s own word sent at the same time', async () => {
     // the own word of the same pair is submitted whole while the edit is about to create its branch
     let own = null;
@@ -886,12 +1013,11 @@ describe('GitHub call budget (Workers Free plan)', () => {
     await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'one' });
     const branch = gh.pulls[0].head.ref;
     // another request moves the branch between this one's read and its ref update
-    const realFetch = gh.fetch;
+    const realFetch = globalThis.fetch;
     globalThis.fetch = async (input, init = {}) => {
       if (init.method === 'PATCH' && String(input).endsWith(`/git/refs/heads/${branch}`)) {
         globalThis.fetch = realFetch;
         await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, note: 'racer' });
-        globalThis.fetch = gh.fetch;
       }
       return realFetch(input, init);
     };

@@ -1,13 +1,13 @@
-import { entryKey, entryPath, isHeadwordId, issue, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
+import { cardsFile, entryKey, entryPath, isHeadwordId, issue, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
 import { equivalentLines, equivalentPath, prepareEquivalents } from '../../lib/equivalents.js';
 import { etymologyLines, etymologyPath, isEtymologyPath, prepareEtymology } from '../../lib/etymologies.js';
-import { findReading, readingKey, shardPath } from '../../lib/official.js';
+import { findReading, readingKey, shardPath, unpackStoredRow } from '../../lib/official.js';
 import { api, GitHubError, graphql, installationToken } from './github.js';
 
 // New and edit submissions (any entry may be edited, D11), and the contributor's own open ones:
 // checks duplicates and caps against GitHub state (no database), then writes one commit on a
 // `submit/<id>/<key>` branch and opens the pull request, which GitHub merges once CI passes when
-// AUTO_MERGE is on, unless it edits someone else's entry (D8).
+// AUTO_MERGE is on, unless it edits someone else's entry or a word others contributed to (D8).
 // Every request makes a fixed handful of GitHub calls, whatever the number of entries or open
 // submissions (Workers Free plan, roadmap § Worker budget).
 
@@ -240,9 +240,10 @@ function capValue(env, name) {
 }
 
 // a contributor's submission branches are submit/<id>/<key of the first word or the edited entry>,
-// submit/<id>/edit-<key> for an edit of someone else's entry: their own word may have the same key,
-// and two requests at once must not put that edit on a branch that merges by itself (D8)
+// submit/<id>/edit-<key> for an edit that waits for the maintainer: their own word may have the same
+// key, and two requests at once must not put that edit on a branch that merges by itself (D8)
 const ownBranch = (user, key = '') => `${BRANCH_PREFIX}${user.id}/${key}`;
+const WAITING = 'edit-';
 const isOwn = (user) => (submission) => submission.branch.startsWith(ownBranch(user));
 
 function checkCaps(env, user, submissions) {
@@ -476,6 +477,45 @@ async function editTarget(repo, base, own, path) {
   return { entry: await readEntry(repo, (submission?.head ?? base).oid, path), location, submission };
 }
 
+// Whether anyone but the contributor `id` has an entry or an edit among a card's `rows`, as a cards/ file
+// stores them (an official reading no one has attested is packed, and is no one's contribution).
+const isOthers = (id) => ({ contributor_id, editors }) => contributor_id !== id || editors.some((e) => e.id !== id);
+export const hasOthers = (rows, id) => rows.map(unpackStoredRow).some((row) => row.attestations.some(isOthers(id)));
+
+// Whether anyone else contributed to a word an edit of the user's own entry `old` changes (maintainer
+// 2026-12-30: such an edit waits too, or owning one reading would be a way round the review): on its
+// card, or on the one the edit moves it to, by a respelling (`newKey`) or a join (`joined`). The site's
+// build knows the cards (scripts/compile.js writeCards), so they are read from it, past its caches. A
+// site that cannot be read counts as shared, and so does a word it should have and does not (one merged
+// but not deployed yet); it need not have a new spelling, or an entry that an open submission respelled.
+const CARDS_TIMEOUT_MS = 5000;
+async function isSharedWord(env, user, { old, key, newKey, join, joined, isOpen }) {
+  const joinedOfficial = joined && readingKey(join);
+  if (isOthers(user.id)(old) || (joined && !joinedOfficial && isOthers(user.id)(joined))) return true;
+  const joinedKey = joined && (joinedOfficial ?? parseEntryPath(join).key);
+  const keys = [...new Set([key, newKey, ...(joined ? [joinedKey] : [])])];
+  try {
+    const files = new Map(await Promise.all([...new Set(keys.map(cardsFile))].map(async (file) => {
+      const res = await fetch(`${env.SITE_URL}${file}?now=${Date.now()}`, { signal: AbortSignal.timeout(CARDS_TIMEOUT_MS) });
+      if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
+      return [file, await res.json()];
+    })));
+    return keys.some((each) => {
+      const card = files.get(cardsFile(each))[each];
+      return card ? hasOthers(card.rows, user.id) : each === joinedKey || (each === key && !isOpen);
+    });
+  } catch (err) {
+    console.error(`worker: cannot tell who contributed to ${key}, its edit waits for the maintainer: ${err.message}`);
+    return true;
+  }
+}
+
+// Whether an open submission holds new words alone, none of its entries on the base branch yet.
+async function isAllNew(repo, base, { paths }) {
+  const found = await repo.blobs(paths.filter(parseEntryPath).map((path) => `${base.oid}:${path}`), 'oid');
+  return found.every((oid) => oid === null);
+}
+
 export async function submitEdit(env, user, body) {
   checkHeadwordChoice(body);
   const repo = new Repo(env, await installationToken(env));
@@ -523,6 +563,14 @@ export async function submitEdit(env, user, body) {
   if (!target.submission) checkCaps(env, user, submissions);
   else if (target.submission.commits >= MAX_SUBMISSION_COMMITS) throw new SubmitError(429, 'cap_contributor');
 
+  // correcting one's new words before they are merged is still adding them, which merges by itself (D8);
+  // any other edit the maintainer merges by hand never lands on a pull request that merges by itself:
+  // the editor sends it again once that one is merged
+  const { submission: open } = target;
+  const isMergingItself = repo.autoMerge && open !== null && !open.branch.startsWith(ownBranch(user, WAITING));
+  const waits = !isOwner || (repo.autoMerge && !(isMergingItself && (await isAllNew(repo, base, open))) && (await isSharedWord(env, user, { old, key: target.location.key, newKey, join: body.join, joined, isOpen: open !== null })));
+  if (waits && isMergingItself) throw new SubmitError(409, 'in_review', { keys: [target.location.key] });
+
   const title = `edit ${safeLabel(old)}`;
   const message = title + headwordNote(joined, body.split === true ? 'split' : null);
   // A changed pair adds the new file and deletes the old one in the same commit.
@@ -544,14 +592,13 @@ export async function submitEdit(env, user, body) {
     await repo.moveBranch(submission.branch, sha);
     return { url: submission.url, number: submission.number };
   }
-  const branch = await repo.createBranch(ownBranch(user, isOwner ? target.location.key : `edit-${target.location.key}`), sha, submissions);
+  const branch = await repo.createBranch(ownBranch(user, `${waits ? WAITING : ''}${target.location.key}`), sha, submissions);
   const lines = [
     ...codeBlock(pairChanged ? [`${wordLabel(old)} → ${wordLabel(entry)}`] : [body.path]),
     ...(reason === null ? [] : ['', ...reasonLines(reason)]),
   ];
-  // an edit overwrites what the contributor wrote, so someone else's waits for the maintainer; later
-  // edits on this pull request are of the same contributor's entry, so the choice holds for them
-  return repo.openPullRequest(branch, title, prBody(user, lines, paths), { byHand: !isOwner });
+  // an edit overwrites what is there, so one that touches others' words waits for the maintainer
+  return repo.openPullRequest(branch, title, prBody(user, lines, paths), { byHand: waits });
 }
 
 // The signed-in contributor's open submissions, entry by entry: what `search.json` cannot show yet.

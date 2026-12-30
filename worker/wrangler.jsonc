@@ -18,7 +18,8 @@
     "SITE_ORIGINS": "https://taigikeyboard.tw",
     "SITE_URL": "https://taigikeyboard.tw/community-dictionary/",
     // "on": a submission's pull request merges by itself once CI passes, except an
-    // edit of someone else's entry, which the maintainer always merges (2026-12-29); anything else:
+    // edit of someone else's entry (2026-12-29) or of one's own entry of a word others contributed
+    // to (2026-12-30), which the maintainer always merges; anything else:
     // the maintainer merges every one (D8). On for now (maintainer 2026-12-28).
     "AUTO_MERGE": "on",
     "CAP_PER_CONTRIBUTOR": "5",
