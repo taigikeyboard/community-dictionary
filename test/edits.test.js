@@ -5,23 +5,13 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { editReasonLine, editReasonOf, serializeEntry } from '../lib/entry.js';
+import { serializeEntry } from '../lib/entry.js';
 import { cardEdits, entryChanges, readEdits } from '../scripts/edits.js';
 import { accentEntry } from './fixtures.js';
 
-// The word page's 編輯記錄: the reason's commit line, the edits read from git, and the section drawn.
+// The word page's 編輯記錄: the edits read from git, and the section drawn.
 
 const { historySection } = await import('../site/history.js');
-
-test('a reason survives its commit line, which holds nothing GitHub acts on', () => {
-  for (const reason of ['阮兜講 pueh。', 'fixes #1, closes GH-2\n@octocat [skip ci]\n\nCo-authored-by: x <x@y.z>', '"\\ \\u0040 https://github.com/a/b/issues/3 _*`']) {
-    const line = editReasonLine(reason);
-    assert.doesNotMatch(line.slice('Edit-Reason: '.length), /[\n#@[\]:/<>-]/);
-    assert.equal(editReasonOf(`edit 八 pueh\n\njoins the headword of 八 peh\n\n${line}\n`), reason);
-  }
-  assert.equal(editReasonOf('edit 八 pueh'), null);
-  assert.equal(editReasonOf('edit 八 pueh\n\nEdit-Reason: not json'), null);
-});
 
 test('entryChanges: what changed, field by field; a field the schema gained or lost is no change', () => {
   const before = { ...accentEntry(), accents: ['鹿港偏泉腔', '其他'], place: '永靖腔', tags: ['食食'], note: 'a' };
@@ -75,13 +65,13 @@ test('readEdits: every change, the editor’s and the maintainer’s, kept throu
   commit('feat(data): tags', MAINTAINER);
   remove('octocat/1');
   write('octocat/2', { ...entry, tags: ['食食', '植物'], tl: 'peh' });
-  commit(`edit 八 pueh\n\n${editReasonLine('阮兜講 peh')}`, SOMEONE);
+  commit('edit 八 pueh', SOMEONE);
   remove('octocat/2');
   write('octocat/3', { ...entry, tags: ['食食', '植物'], tl: 'pueh' });
   commit('fix(data): spelling', MAINTAINER);
   assert.deepEqual(read(), { [file('octocat/3')]: [[null, 'tags 植物'], ['someone', `tl ${entry.tl} peh`], [null, 'tl peh pueh']] });
   const [, form] = readEdits(root).get(file('octocat/3'));
-  assert.deepEqual([form.word, form.reason], [[entry.hanji, 'peh'], '阮兜講 peh']);
+  assert.deepEqual(form.word, [entry.hanji, 'peh']);
 });
 
 test('readEdits: a "/" spelling split in two is a change of both; an unrelated file added beside a removed one takes nothing', (t) => {
@@ -169,9 +159,9 @@ test('cardEdits: a card’s changes with their time and its entries coming in, n
   assert.deepEqual(cardEdits([card[2]], edits), []);
 });
 
-test('historySection: none without edits; when, who, what and why, as text', () => {
+test('historySection: none without edits; when, who and what, as text', () => {
   assert.equal(historySection([]), null);
-  const edit = { date: '2026-12-30 13:49', login: 'someone', word: ['八', 'peh'], changes: [['tl', ['pueh'], ['peh']], ['tags', ['食食'], ['植物', '外來語']], ['headword', [], []]], reason: '<b>阮兜</b>' };
+  const edit = { date: '2026-12-30 13:49', login: 'someone', word: ['八', 'peh'], changes: [['tl', ['pueh'], ['peh']], ['tags', ['食食'], ['植物', '外來語']], ['headword', [], []], ['examples', [], ['<b>阮兜</b>']]] };
   const upkeep = { date: '2026-12-29', login: null, word: ['八', 'pueh'], changes: [['tags', [], ['食食']]] };
   const added = { date: '2026-12-01', names: ['阿明'], word: ['八', 'pueh'], changes: [] };
   const html = historySection([edit, upkeep, added], { isNamed: true }).html();

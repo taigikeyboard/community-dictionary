@@ -113,14 +113,14 @@ await writeCards(dist, loaded, [...rows, ...official], examples, relations);
 // the homepage's newest words include the fake ones (the tag counts stay as built)
 writeFileSync(join(dist, 'home.json'), JSON.stringify(buildHome(rows, officialRows, addedTimes(fileURLToPath(new URL('..', import.meta.url))))));
 // and each has a word page
-// 假資料's 編輯記錄 shows an edit with a reason, which no real commit has yet
+// 假資料's 編輯記錄 shows an editor's change and the maintainer's
 const root = fileURLToPath(new URL('..', import.meta.url));
 const edits = readEdits(root);
 const edited = rows.find((row) => row.tl === 'ké tsu-liāu');
 const word = [edited.hanji, edited.tl];
 const now = Math.floor(Date.now() / 1000);
 edits.set(`${USER.login}/${edited.key}`, [
-  { time: now, login: 'editor-demo', word, changes: [['tl', ['ké tsu-liō'], [edited.tl]], ['examples', [], ['這是假資料。 Tse sī ké tsu-liāu.']]], reason: '假資料：料 ê 音是 liāu。\n順紲加一句例句。' },
+  { time: now, login: 'editor-demo', word, changes: [['tl', ['ké tsu-liō'], [edited.tl]], ['examples', [], ['這是假資料。 Tse sī ké tsu-liāu.']]] },
   { time: now, login: null, word, changes: [['tags', ['讀冊'], ['科技']]] },
 ]);
 writeWordPages(dist, siteOf(readFileSync(join(dist, 'index.html'), 'utf8')), edits);

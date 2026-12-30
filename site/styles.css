@@ -760,7 +760,6 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .history-meta { margin: 0 0 0.25rem; color: var(--secondary); font-size: 0.875rem; }
 .history del { color: var(--secondary); }
 .history ins { text-decoration: none; }
-.history-reason { margin: 0.25rem 0 0; white-space: pre-line; }
 
 /* the word page's discussion, under its card, in the card's column */
 .discussion { width: min(100%, 36rem); margin: 2.5rem auto 0; }

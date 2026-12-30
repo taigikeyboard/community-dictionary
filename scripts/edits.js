@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { ANONYMOUS, foldSearch } from '../site/logic.js';
-import { ACCENT_OTHER, credit, editReasonOf, NOREPLY_RE, PROVENANCES, taiwanTime } from '../lib/entry.js';
+import { ACCENT_OTHER, credit, NOREPLY_RE, PROVENANCES, taiwanTime } from '../lib/entry.js';
 
 // The word page's 編輯記錄 (roadmap § Edit history): every change to an entry, read from git at build
 // time. The Worker names a form edit's commit `edit <word>`, one entry file each, and those carry the
@@ -41,7 +41,7 @@ export function entryChanges(before, after) {
   return changes;
 }
 
-// The texts of the git objects `ids` (blobs, commits), id → text, in one git process.
+// The texts of the git blobs `ids`, id → text, in one git process.
 function objectTexts(git, ids) {
   const out = ids.length === 0 ? Buffer.alloc(0) : git(['cat-file', '--batch'], { input: `${ids.join('\n')}\n` });
   const texts = new Map();
@@ -125,15 +125,14 @@ const parseEntry = (text) => {
 };
 
 // Every change to each entry file there is now, 'login/key' → [{ time, login, word: [hanji, tl],
-// changes, reason? }], oldest first, `login` null for the maintainer's; a word keeps its changes when it
+// changes }], oldest first, `login` null for the maintainer's; a word keeps its changes when it
 // is respelled. An entry no longer there (a duplicate folded into another) has none, having no page.
 export function readEdits(root) {
   const git = (args, options = {}) => execFileSync('git', args, { cwd: root, maxBuffer: 1 << 29, stdio: ['pipe', 'pipe', 'pipe'], ...options });
   const commits = entryCommits(git);
-  const needed = commits.flatMap(({ id, login, steps }) => {
+  const needed = commits.flatMap(({ steps }) => {
     const isMixed = steps.some(({ status }) => status === 'A') && steps.some(({ status }) => status === 'D');
     return [
-      ...(login ? [id] : []),
       ...steps.flatMap(({ status, before, after }) => (status === 'M' ? [before, after] : isMixed ? [status === 'A' ? after : before] : [])),
     ];
   });
@@ -165,8 +164,7 @@ export function readEdits(root) {
       } catch {
         console.log(`::warning::edits: commit ${id} left ${file} unreadable; 編輯記錄 skips that change`);
       }
-      const reason = login ? editReasonOf(texts.get(id)) : null;
-      const edit = changes?.length > 0 ? [{ time, login, word: [after.hanji, after.tl], changes, ...(reason && { reason }) }] : [];
+      const edit = changes?.length > 0 ? [{ time, login, word: [after.hanji, after.tl], changes }] : [];
       if (earlier.get(was).length + edit.length > 0) byFile.set(file, [...earlier.get(was), ...edit]);
     }
   }
@@ -183,7 +181,7 @@ export function readEdits(root) {
 }
 
 // A card's 編輯記錄, newest first: each change to the entries its readings (`group`) attest, as { date,
-// login, word, changes, reason? }, `date` with its time, and each entry coming in, { date, names, word,
+// login, word, changes }, `date` with its time, and each entry coming in, { date, names, word,
 // changes: [] }, `date` the day alone (all an entry records), `names` whom it credits. A card nothing
 // was ever changed on has none.
 export function cardEdits(group, edits) {

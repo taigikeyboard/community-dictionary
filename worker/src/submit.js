@@ -1,4 +1,4 @@
-import { editReasonLine, entryKey, entryPath, isHeadwordId, issue, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
+import { entryKey, entryPath, isHeadwordId, issue, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
 import { equivalentLines, equivalentPath, prepareEquivalents } from '../../lib/equivalents.js';
 import { etymologyLines, etymologyPath, isEtymologyPath, prepareEtymology } from '../../lib/etymologies.js';
 import { findReading, readingKey, shardPath } from '../../lib/official.js';
@@ -262,8 +262,8 @@ function prBody(user, lines, paths) {
   ].join('\n');
 }
 
-// The reason for an edit of someone else's entry (D11), as pull request body lines, for
-// the maintainer; the commit message carries it too, for the word page's 編輯記錄 (editReasonLine).
+// The reason for an edit of someone else's entry (D11), as pull request body lines: it is for the
+// reviewer alone (maintainer 2026-12-30), so neither the entry nor its commit holds it.
 const reasonLines = (reason) => ['Reason for the edit:', '', ...codeBlock(reason.split('\n'))];
 
 const isTouched = (submissions, path, except = null) => submissions.some((s) => s !== except && s.paths.includes(path));
@@ -524,7 +524,7 @@ export async function submitEdit(env, user, body) {
   else if (target.submission.commits >= MAX_SUBMISSION_COMMITS) throw new SubmitError(429, 'cap_contributor');
 
   const title = `edit ${safeLabel(old)}`;
-  const message = title + headwordNote(joined, body.split === true ? 'split' : null) + (reason === null ? '' : `\n\n${editReasonLine(reason)}`);
+  const message = title + headwordNote(joined, body.split === true ? 'split' : null);
   // A changed pair adds the new file and deletes the old one in the same commit.
   const changes = pairChanged ? new Map([[newPath, serializeEntry(entry)], [body.path, null]]) : new Map([[body.path, serializeEntry(entry)]]);
   const sha = await repo.createCommit(target.submission?.head ?? base, changes, message, user);

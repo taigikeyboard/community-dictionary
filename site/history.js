@@ -38,7 +38,7 @@ function byWhom({ login, names }) {
   return login === null ? [t('history.maintainer')] : contributorLinks([login]);
 }
 
-// `edits`: [{ date, login, word: [hanji, tl], changes, reason? }] and the entries coming in,
+// `edits`: [{ date, login, word: [hanji, tl], changes }] and the entries coming in,
 // { date, names, word, changes: [] } (scripts/edits.js cardEdits); `isNamed` says which reading each is
 // of, on a card with several. The count is of changes alone. No edits: null.
 export function historySection(edits, { isNamed = false } = {}) {
@@ -51,14 +51,13 @@ export function historySection(edits, { isNamed = false } = {}) {
       'ol',
       {},
       edits.map((edit) => {
-        const { date, names, word, changes, reason } = edit;
+        const { date, names, word, changes } = edit;
         const who = byWhom(edit);
         return h(
           'li',
           { class: names ? 'history-edit history-added' : 'history-edit' },
           h('p', { class: 'history-meta' }, h('time', { datetime: date }, date), who.length > 0 ? ' · ' : null, ...who, isNamed ? ` · ${word.filter(Boolean).join(' ')}` : null),
           h('ul', {}, names ? h('li', {}, t('history.added')) : changes.map(changeLine)),
-          reason ? h('p', { class: 'history-reason' }, reason) : null,
         );
       }),
     ),

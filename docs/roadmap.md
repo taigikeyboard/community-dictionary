@@ -25,7 +25,7 @@ Maintainer decisions, 2026-11-20 unless dated otherwise:
 
 | D9 | One JSON file per entry, in one directory per contributor (about 30 contributors expected). |
 | D10 | Entry identity = (Hanji, Tâi-lô); accents, meaning and the rest are fields. Different contributors may each submit the same pair — the second is an attestation, not a duplicate. The same contributor cannot submit a pair twice. |
-| D11 | Any signed-in contributor can edit any community entry (maintainer 2026-11-28; was own entries only); the original contributor keeps the credit, editors are listed in `editors`. Each edit goes through a pull request and the same checks as a new entry (D8). An edit of someone else's entry must say why (`reason`, at most 1,000 characters; maintainer 2026-12-30): the 修改 form asks for it, the Worker refuses the edit without it, and it is kept in the pull request body and the commit message, not in the entry (`note` stays the contributor's own); the word page shows it (§ Edit history). Withdraw was dropped (maintainer 2026-11-27): a contributor reports a word they want gone. |
+| D11 | Any signed-in contributor can edit any community entry (maintainer 2026-11-28; was own entries only); the original contributor keeps the credit, editors are listed in `editors`. Each edit goes through a pull request and the same checks as a new entry (D8). An edit of someone else's entry must say why (`reason`, at most 1,000 characters; maintainer 2026-12-30): the 修改 form asks for it, the Worker refuses the edit without it, and it is kept in the pull request body alone, for the reviewer: not in the commit, the entry (`note` stays the contributor's own) or on the site. Withdraw was dropped (maintainer 2026-11-27): a contributor reports a word they want gone. |
 | D12 | (Withdrawn 2026-11-20.) A multiple-choice 腔口差 kind (語音差異 / 詞彙差異 / 其他) was added and then removed the same day; categories were later removed altogether (D3). |
 
 Defaults chosen by the plan (not yet confirmed by the maintainer):
@@ -2209,8 +2209,8 @@ them tagged 外來語), 229 loanwords written in kana. 339 tagged cards still ha
 
 Maintainer 2026-12-30: show an entry's edits on its word page; then, the same day, every change must have
 a record with its time, drawn as a tree like git's log. A closed 編輯記錄 under the card lists them,
-newest first: date and time (Taiwan), who, what changed (old and new) and the reason where one was asked for (D11),
-and the day each entry came in (an entry records no time). A card nothing was changed on has none.
+newest first: date and time (Taiwan), who, what changed (old and new), and the day each
+entry came in (an entry records no time). A card nothing was changed on has none.
 
 - **Source: git, at build time.** `scripts/edits.js` compares every entry file before and after each
   commit that changed it. No new data file, no schema change; the Pages checkout already has the full
@@ -2224,10 +2224,8 @@ and the day each entry came in (an entry records no time). A card nothing was ch
 - **Respelled words.** A file is named by its word's key, so a respelling removes one file and adds
   another; they are paired by contributor, date given, and the likest word and reading, and the history goes
   along (to both files of a split "a/b"). A duplicate folded into another entry loses its history.
-- **The reason** travels in the commit message as `Edit-Reason: "…"`, a JSON string with its
-  punctuation escaped: GitHub acts on `fixes #12`, `@login`, `[skip ci]` and trailers in a commit
-  message. The maintainer reads it in the pull request before merging, so one unfit to show is not
-  merged; a merged commit message cannot be changed.
+- **Not the reason** asked for an edit of someone else's entry (D11): it is for the reviewer (maintainer
+  2026-12-30), so it stays in the pull request, out of the commit, the entry and the site.
 - **Where it is stored.** In the word's page as text, and in `dist/edits/`, 256 files by key prefix,
   which the app fetches only for a page whose text has an 編輯記錄: `dist/cards/` had no room (39 of 42 KB).
 - A commit whose file cannot be read is skipped with a warning, never an error.
