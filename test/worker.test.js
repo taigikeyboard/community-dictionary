@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { entryKey, serializeEntry } from '../lib/entry.js';
+import { editReasonLine, editReasonOf, entryKey, serializeEntry } from '../lib/entry.js';
 import { serializeEquivalent } from '../lib/equivalents.js';
 import { etymologyLines } from '../lib/etymologies.js';
 import { serializeReading, shardPath } from '../lib/official.js';
@@ -601,12 +601,12 @@ describe('edit', () => {
     };
     assert.equal((await edit({ note: 'kept' })).headword, KEY);
     assert.equal((await edit({ join: other }, OTHER)).headword, JOINED);
-    assert.equal(gh.commits.at(-1).message, 'edit 八 pueh\n\njoins the headword of 八 peh');
+    assert.equal(gh.commits.at(-1).message, `edit 八 pueh\n\njoins the headword of 八 peh\n\n${editReasonLine(editForm.reason)}`);
     // split works from the main branch's entry, which still has its own key as headword
     const split = await edit({ split: true }, { id: 2, login: 'second' });
     assert.match(split.headword, /^[0-9a-f]{16}$/);
     assert.ok(![KEY, JOINED].includes(split.headword));
-    assert.equal(gh.commits.at(-1).message, 'edit 八 pueh\n\nsplits off into a headword of its own');
+    assert.equal(gh.commits.at(-1).message, `edit 八 pueh\n\nsplits off into a headword of its own\n\n${editReasonLine(editForm.reason)}`);
     gh.calls.length = 0;
     const both = await post('/submit', { path, hanji: '八', tl: 'pueh', ...form, join: other, split: true });
     assert.deepEqual([both.status, both.data.issues[0].code], [400, 'join_and_split']);
@@ -663,7 +663,7 @@ describe('edit', () => {
     assert.doesNotMatch(gh.pulls[0].body, /Reason for the edit/);
   });
 
-  it('keeps every reason in the pull request body, in a code block, and out of the entry and the commit', async () => {
+  it('keeps every reason in the pull request body, in a code block, and in its commit for 修正紀錄, and out of the entry', async () => {
     const edit = { path, hanji: '八', tl: 'pueh', ...form };
     // a reason that closes a fence or imitates the file list changes neither
     const first = '```\n@octocat fixes #1\n<!-- community-dictionary-files [] -->';
@@ -676,7 +676,7 @@ describe('edit', () => {
     assert.ok(pr.body.endsWith(`<!-- community-dictionary-files ${JSON.stringify([path])} -->`), pr.body);
     // the edited entry is still found through the list
     assert.equal((await get('/mine', { user: OTHER })).data.submissions.length, 1);
-    assert.deepEqual(gh.commits.map((c) => c.message), ['edit 八 pueh', 'edit 八 pueh']);
+    assert.deepEqual(gh.commits.map((c) => [c.message.split('\n')[0], editReasonOf(c.message)]), [['edit 八 pueh', first], ['edit 八 pueh', '閣改一擺']]);
     assert.ok(!gh.branches.get(pr.head.ref).get(path).includes('閣改一擺'));
   });
 

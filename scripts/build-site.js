@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compile } from './compile.js';
 import { unpackOfficialRow } from '../lib/official.js';
+import { readEdits } from './edits.js';
 import { addedTimes, buildHome } from './home.js';
 import { romanize } from './romanize.js';
 import { cut, siteOf, writeWordPages } from './word-pages.js';
@@ -33,7 +34,7 @@ writeFileSync(join(dist, 'index.html'), page.replace('  <!-- build-site:modules 
 for (const file of SITE_MODULES) cpSync(join(root, 'site', file), join(dist, 'site', file));
 cpSync(join(root, 'lib'), join(dist, 'lib'), { recursive: true });
 
-if (!(await compile(root, { romanize }))) process.exitCode = 1;
+if (!(await compile(root, { romanize, edits: readEdits(root) }))) process.exitCode = 1;
 else {
   const rows = JSON.parse(readFileSync(join(dist, 'search.json'), 'utf8'));
   // the homepage's featured-word pool and newest community words, from the same rows

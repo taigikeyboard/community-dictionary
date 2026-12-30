@@ -6,6 +6,7 @@ import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { cardList } from '../site/cards.js';
 import { unpackCard } from '../site/data.js';
 import { h } from '../site/dom.js';
+import { historySection } from '../site/history.js';
 import { foldSearch, headwordOf, rowTags, tagRoute, wordLabel, wordRoute, wordTitle } from '../site/logic.js';
 import { backButton, hero, pageTitle } from '../site/page.js';
 import { HTML_LANG, t } from '../site/strings.js';
@@ -56,7 +57,7 @@ const syllableFile = (syllable) => `words/${syllable === OTHER_SYLLABLE ? '_' : 
 // a file's address under the site; a word page's has no ".html" (GitHub Pages finds the file without)
 const address = (file) => file.split('/').map(encodeURIComponent).join('/').replace(/(^|\/)index\.html$/, '$1').replace(/^(word\/.*)\.html$/, '$1');
 
-// The cards files' cards by page: file → { group, examples, relations } (site/data.js unpackCard).
+// The cards files' cards by page: file → { group, examples, relations, edits } (site/data.js unpackCard).
 export function cardsByFile(files) {
   const seen = new Set();
   const cards = new Map();
@@ -141,7 +142,7 @@ ${topbar}
 }
 
 export function wordPage(file, card, site) {
-  const { group, examples, relations } = card;
+  const { group, examples, relations, edits } = card;
   const [lead] = group;
   const title = wordTitle(lead);
   const list = createElement('div');
@@ -155,7 +156,7 @@ export function wordPage(file, card, site) {
     page: 'word',
     key: lead.key,
     isIndexed: isListed(card),
-    body: [backButton(), hero(title, null, { isReading: true }), list],
+    body: [backButton(), hero(title, null, { isReading: true }), list, historySection(edits, { isNamed: group.length > 1 })].filter(Boolean),
   });
 }
 

@@ -107,6 +107,12 @@ for (const file of readdirSync(join(dist, 'cards'))) {
     relations.set(headwordOf(row), words);
   }
 }
+// 假資料's 修正紀錄: an edit by editor-demo with a reason, which no real commit has yet
+const edited = rows.find((row) => row.tl === 'ké tsu-liāu');
+relations.set(headwordOf(edited), {
+  ...relations.get(headwordOf(edited)),
+  edits: [{ date: edited.attestations[0].submitted, login: 'editor-demo', word: [edited.hanji, edited.tl], changes: [['tl', ['ké tsu-liō'], [edited.tl]], ['tags', ['讀冊'], []]], reason: '假資料：料 ê 音是 liāu。\n標籤毋著。' }],
+});
 const loaded = [...rows, ...officialRows].map((row) => ({ ...row, headword: headwordOf(row) }));
 await writeCards(dist, loaded, [...rows, ...official], examples, relations);
 // the homepage's newest words include the fake ones (the tag counts stay as built)

@@ -7,6 +7,7 @@ import { foldSearch, headwordGroups, LOANWORD_TAG, pageReading, rowTags } from '
 import { officialHeadword, packOfficialRow, RELATION_KINDS } from '../lib/official.js';
 import { packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
+import { cardEdits } from './edits.js';
 import { checkEquivalents, checkEtymologies, checkOfficial, checkTree } from './check-tree.js';
 import { quotedExamples } from './quoted-examples.js';
 import { buildReference, readReference, referenceSummary } from './reference.js';
@@ -168,13 +169,14 @@ export function withAudio(rows, manifestText) {
 const examplesByHeadword = (lines, quoted) => new Map([...lines.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])]), ...quoted]);
 
 // The word page's files (roadmap § Faster cold start C2): dist/<cardsFile(key)>, all 256 prefixes
-// written (an empty one when no key has it), { key: { rows, examples?, synonyms?, antonyms? } } for every row: `rows` its
+// written (an empty one when no key has it), { key: { rows, examples?, synonyms?, antonyms?, edits? } } for every row: `rows` its
 // headword's rows and the rows lending that headword a reading (official.otherAccents), in load
 // order and in their search.json / official.json form (`stored`, parallel to `rows`), so
 // logic.js headwordGroups draws the card it draws from every row; `examples` the headword's
-// (examplesByHeadword), `synonyms` and `antonyms` its words' [hanji, tl, key] (`relations`,
-// cardRelations), each left out when it has none.
-export async function writeCards(outDir, rows, stored, examples, relations = new Map()) {
+// (examplesByHeadword), `synonyms` and `antonyms` its words' [hanji, tl, key] (cardRelations)
+// and `edits` its files' (scripts/edits.js cardEdits), both from `extras` by headword, each left out
+// when it has none.
+export async function writeCards(outDir, rows, stored, examples, extras = new Map()) {
   const members = new Map();
   const add = (headword, i) => members.set(headword, (members.get(headword) ?? new Set()).add(i));
   for (const [i, row] of rows.entries()) {
@@ -186,7 +188,7 @@ export async function writeCards(outDir, rows, stored, examples, relations = new
   const payload = (headword) => {
     if (!payloads.has(headword)) {
       const own = examples.get(headword);
-      payloads.set(headword, JSON.stringify({ rows: [...members.get(headword)].map((i) => stored[i]), ...(own?.length && { examples: own }), ...relations.get(headword) }));
+      payloads.set(headword, JSON.stringify({ rows: [...members.get(headword)].map((i) => stored[i]), ...(own?.length && { examples: own }), ...extras.get(headword) }));
     }
     return payloads.get(headword);
   };
@@ -313,8 +315,9 @@ export async function cardRelations(rows, relations) {
 // Writes the dist/ files the header names, and dist/cards/; returns false (after logging)
 // on invalid entries, official readings, equivalents or etymologies.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
-// command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule.
-export async function compile(root, { romanize } = {}) {
+// command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule. `edits`
+// (scripts/edits.js readEdits) adds the word pages' 修正紀錄, likewise from build-site.
+export async function compile(root, { romanize, edits = new Map() } = {}) {
   const [{ checked, errors, count }, official, equivalents, etymologies, readings] = await Promise.all([
     checkTree(root),
     checkOfficial(root),
@@ -354,7 +357,9 @@ export async function compile(root, { romanize } = {}) {
   await writeFile(join(outDir, 'search.json'), `${JSON.stringify(attested)}\n`);
   await writeFile(join(outDir, 'official.json'), `${JSON.stringify(unattested)}\n`);
   const quoted = quotedExamples(rows, official.examples);
-  await writeCards(outDir, loadOrder, [...attested, ...unattested], examplesByHeadword(official.examples, quoted), await cardRelations(rows, official.relations));
+  const extras = await cardRelations(rows, official.relations);
+  for (const [headword, list] of cardEdits(rows, edits)) extras.set(headword, { ...extras.get(headword), edits: list });
+  await writeCards(outDir, loadOrder, [...attested, ...unattested], examplesByHeadword(official.examples, quoted), extras);
   const reference = buildReference(readings, new Set(rows.map((row) => pairText(row.hanji, row.tl))));
   const packed = orderReference(reference.rows).map((row) => packReferenceRow({ ...row, ...romanize?.(row.tl) }));
   await writeFile(join(outDir, REFERENCE_FILE), `${JSON.stringify(packed)}\n`);

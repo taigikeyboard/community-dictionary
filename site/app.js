@@ -2,6 +2,7 @@ import { renderAccentForm, renderAddReading } from './accent-page.js';
 import { currentUser, readRecentComments, signOut } from './account.js';
 import { cardList, referenceCard } from './cards.js';
 import { discussionSection } from './discussion.js';
+import { historySection } from './history.js';
 import { loadCard, loadCardByKey, loadHome, loadReference, loadRows } from './data.js';
 import { h } from './dom.js';
 import { renderAddEtymology } from './etymology-page.js';
@@ -181,12 +182,13 @@ async function renderPlain() {
   }
   const [user, card] = await Promise.all([currentUser(), loadCardByKey(plain)]);
   if (!card) return;
-  const { group, examples, relations } = card;
+  const { group, examples, relations, edits } = card;
   const list = h('div', { class: 'cards cards-word' });
   cardList(list, [group], { headword: false, user, examples, relations });
   // the Worker's sign-in only comes back to a hash route: the word's old link, which leads here
   const route = wordLink(group[0].hanji, group[0].tl);
-  view.replaceChildren(backButton(), hero(view.querySelector('h1').textContent, null, { isReading: true }), list, discussionSection(group, user, { route }));
+  const history = historySection(edits, { isNamed: group.length > 1 });
+  view.replaceChildren(...[backButton(), hero(view.querySelector('h1').textContent, null, { isReading: true }), list, history, discussionSection(group, user, { route })].filter(Boolean));
 }
 
 // Hash routes (logic.js parseRoute): the homepage at #/ and any unknown hash, the 揣詞 page at

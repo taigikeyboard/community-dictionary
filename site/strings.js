@@ -239,7 +239,9 @@ export const STRINGS = Object.freeze({
     'edit.joinChosen': '欲合入「{word}」ê 詞目',
     'edit.joinClear': '取消',
     'edit.split': '家己一个詞目',
-    'edit.reasonHint': '請說明是按怎欲修改，予審查 ê 人參考。',
+    'edit.reasonHint': '請說明是按怎欲修改，予審查 ê 人參考，嘛會公開佇修正紀錄。',
+    'history.title': '修正紀錄（{count}）',
+    'history.changed': '{field}有改',
     'worker.unchanged': '內容無改。',
   },
   ja: {
@@ -471,7 +473,9 @@ export const STRINGS = Object.freeze({
     'edit.joinChosen': '「{word}」の見出しにまとめます',
     'edit.joinClear': '取り消す',
     'edit.split': '独立した見出しにする',
-    'edit.reasonHint': 'なぜ修正するのかを確認者のために書いてください。',
+    'edit.reasonHint': 'なぜ修正するのかを確認者のために書いてください。修正履歴で公開されます。',
+    'history.title': '修正履歴（{count}）',
+    'history.changed': '{field}を変更',
     'worker.unchanged': '変更がありません。',
   },
   en: {
@@ -703,7 +707,9 @@ export const STRINGS = Object.freeze({
     'edit.joinChosen': 'Joins the headword “{word}”',
     'edit.joinClear': 'Cancel',
     'edit.split': 'Its own headword',
-    'edit.reasonHint': 'Say why you are changing it, for the reviewer.',
+    'edit.reasonHint': 'Say why you are changing it, for the reviewer. It is shown in the edit history.',
+    'history.title': 'Edit history ({count})',
+    'history.changed': '{field} changed',
     'worker.unchanged': 'Nothing was changed.',
   },
 });

@@ -25,7 +25,7 @@ Maintainer decisions, 2026-11-20 unless dated otherwise:
 
 | D9 | One JSON file per entry, in one directory per contributor (about 30 contributors expected). |
 | D10 | Entry identity = (Hanji, Tâi-lô); accents, meaning and the rest are fields. Different contributors may each submit the same pair — the second is an attestation, not a duplicate. The same contributor cannot submit a pair twice. |
-| D11 | Any signed-in contributor can edit any community entry (maintainer 2026-11-28; was own entries only); the original contributor keeps the credit, editors are listed in `editors`. Each edit goes through a pull request and the same checks as a new entry (D8). An edit of someone else's entry must say why (`reason`, at most 1,000 characters; maintainer 2026-12-30): the 修改 form asks for it, the Worker refuses the edit without it, and it is kept in the pull request body only, not in the entry (`note` stays the contributor's own). Withdraw was dropped (maintainer 2026-11-27): a contributor reports a word they want gone. |
+| D11 | Any signed-in contributor can edit any community entry (maintainer 2026-11-28; was own entries only); the original contributor keeps the credit, editors are listed in `editors`. Each edit goes through a pull request and the same checks as a new entry (D8). An edit of someone else's entry must say why (`reason`, at most 1,000 characters; maintainer 2026-12-30): the 修改 form asks for it, the Worker refuses the edit without it, and it is kept in the pull request body and the commit message, not in the entry (`note` stays the contributor's own); the word page shows it (§ Edit history). Withdraw was dropped (maintainer 2026-11-27): a contributor reports a word they want gone. |
 | D12 | (Withdrawn 2026-11-20.) A multiple-choice 腔口差 kind (語音差異 / 詞彙差異 / 其他) was added and then removed the same day; categories were later removed altogether (D3). |
 
 Defaults chosen by the plan (not yet confirmed by the maintainer):
@@ -304,7 +304,8 @@ pencil edits the signed-in person's own attestation, else the earliest one.
 | site | 修改 on every community card, signed in or not (the edit page asks for a sign-in); 修改：<editors> after the byline; a contributor's page also lists words they edited; the edit page loads any collected entry; the form's own-pair check uses the entry's contributor, not the editor. |
 
 Deliberately not adopted: editors derived from git history at build time (maintainer commits such as
-batch imports would show up as edits, and the Pages build would need full history).
+batch imports would show up as edits, and the Pages build would need full history). The edit history
+the word page shows since 2026-12-30 does come from git (§ Edit history); `editors` stays as it is.
 
 ## Worker budget — constant GitHub calls per request (2026-11-28)
 
@@ -2203,3 +2204,28 @@ them tagged 外來語), 229 loanwords written in kana. 339 tagged cards still ha
   all of them together.
 - **Built into the word page's card files only** (`cardRelations`, `scripts/compile.js`): the homepage
   and the search files do not grow. The largest card file goes from 35 to 37 KB of its 42 KB budget.
+
+## Edit history (2026-12-30)
+
+Maintainer 2026-12-30: show an entry's edits on its word page, one's own edits and the 19 made before
+this section included. A closed 修正紀錄 under the card lists them, newest first: date, editor, what
+changed (old and new), and the reason where one was asked for (D11).
+
+- **Source: git, at build time.** `scripts/edits.js` reads the `edit …` commits the Worker writes (one
+  entry file each, authored with the editor's noreply address) and compares the file before and after.
+  The maintainer's own commits have other subjects, so tag, join and schema rounds never show. No new
+  data file, no schema change; the Pages checkout already has the full history (`scripts/home.js`).
+- **The reason** travels in the commit message as `Edit-Reason: "…"`, a JSON string with its
+  punctuation escaped: GitHub acts on `fixes #12`, `@login`, `[skip ci]` and trailers in a commit
+  message. The maintainer reads it in the pull request before merging, so one unfit to show is not
+  merged; a merged commit message cannot be changed.
+- **Renames.** Edits follow a file that a later commit renames; a file removed, or renamed in a bulk
+  commit too large for git to pair, loses them, and so does an edit whose branch ran beside a rename
+  on main. A commit whose file cannot be read is skipped with a warning, never an error.
+- **Where it is stored.** `edits` in the card's `dist/cards/` file, so only the word page carries it: the
+  newest 20 of a card (`MOST_EDITS`), as edits of one's own entry merge unseen. The largest file is
+  39 KB gzip of its 42 KB budget, mostly rows; if history is what fills it, it moves to its own files.
+- `note` changes are left out (the field is hidden), and a headword change is named without its ID.
+- Deliberately not adopted: a history file per entry (one more file and check for each edit, for what
+  git already holds), and a link to GitHub's file history (it breaks at a rename, and bulk commits
+  touched nearly every file).
