@@ -60,7 +60,9 @@ const FAKE_WORDS = [
   { hanji: '出來', tl: 'tshaih', note: '假資料：tshuaih 無 u ê 講法', tags: [], headword: '3d8f42b33e76096d', provenance: 'heard' },
 ];
 const gh = fakeGitHub(USER);
-globalThis.fetch = gh.fetch;
+// the Worker reads the site's own files too (respelled.json, cards/, reference/)
+const siteFetch = globalThis.fetch;
+globalThis.fetch = (url, init) => (String(url).startsWith(SITE) ? siteFetch(url, init) : gh.fetch(url, init));
 const rows = JSON.parse(readFileSync(join(dist, 'search.json'), 'utf8'));
 const entriesDir = fileURLToPath(new URL('../entries', import.meta.url));
 for (const login of readdirSync(entriesDir)) {
@@ -113,6 +115,8 @@ const relations = new Map();
 for (const file of readdirSync(join(dist, 'cards'))) {
   for (const [key, card] of Object.entries(JSON.parse(readFileSync(join(dist, 'cards', file), 'utf8')))) {
     const row = card.rows.map(unpackStoredRow).find((stored) => stored.key === key);
+    // a respelled reading's card is filed under its imported key too
+    if (!row) continue;
     const { rows: _, examples: own, ...words } = card;
     if (own) examples.set(headwordOf(row), own);
     relations.set(headwordOf(row), words);

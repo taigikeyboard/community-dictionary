@@ -5,13 +5,14 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { applyCorrections, checkCorrectionFile, correctionPath, emptyCorrection, mergeExamples, respelledReadings, serializeCorrection } from '../lib/corrections.js';
+import { applyCorrections, checkCorrectionFile, correctionPath, emptyCorrection, mergeExamples, prepareExampleChange, respelledReadings, serializeCorrection } from '../lib/corrections.js';
 import { entryKey, serializeEntry } from '../lib/entry.js';
 import { withOfficial } from '../scripts/compile.js';
+import { applyEdits } from '../scripts/reference.js';
 import { readCorrectionEdits } from '../scripts/edits.js';
 import { pullRequestMode, validatePullRequest } from '../scripts/validate.js';
 import { unpackCard } from '../site/data.js';
-import { bylineOf, headwordGroups, headwordOf, joinTarget, rowAccents, wordRoute, wordsByContributor } from '../site/logic.js';
+import { bylineOf, headwordOf, joinTarget, officialSources, rowAccents, wordRoute, wordsByContributor } from '../site/logic.js';
 import { accentEntry, KEY } from './fixtures.js';
 
 // Edits of official readings (roadmap § Editing official readings): the correction file, what it does to
@@ -51,6 +52,13 @@ test('mergeExamples: the later edit wins on each example', () => {
   assert.deepEqual(mergeExamples(taken, { removed: [two], added: [one] }), { removed: [two], added: [one] });
 });
 
+test('prepareExampleChange: a repeat is added once, and errors are numbered as typed', () => {
+  const [one, long] = [example('甲', ''), example('八'.repeat(1001), '')];
+  const { change, issues } = prepareExampleChange({ added: [one, one, long] });
+  assert.equal(change.added.length, 2);
+  assert.deepEqual(issues.map(({ field }) => field), ['examples[2].hanji']);
+});
+
 test('applyCorrections: a respelled reading keeps its card; examples and 華語 change, not what other cards quote', async () => {
   const [pueh, peh] = [await reading('八', 'pueh', HEADWORD, { main: true, otherAccents: [{ source: 'kautian', id: '7', accents: ['鹿港偏泉腔'] }] }), await reading('捌', 'peh', OTHER, { sources: [{ source: 'taigitv', id: '7' }] })];
   const official = imported([pueh, peh], {
@@ -87,15 +95,45 @@ test('applyCorrections: a reading an import dropped, or a spelling already taken
   assert.deepEqual(both.skipped.map(({ headword }) => headword), [OTHER]);
 });
 
-test('a word given at the spelling a respelled reading left stays on its card; a borrowed reading is no one’s to edit', async () => {
+test('a word given at the spelling a respelled reading left stays on its card', async () => {
   const pueh = await reading('八', 'pueh', HEADWORD, { main: true });
   const { official } = await applyCorrections(imported([pueh]), [correct(pueh, { hanji: '捌' })]);
   const given = { key: pueh.key, hanji: '八', tl: 'pueh', headword: OTHER, attestations: [{ ...accentEntry(), source: '' }] };
   const rows = withOfficial([given], official.readings);
   assert.deepEqual(rows.map(({ hanji, headword }) => [hanji, headword]), [['八', HEADWORD], ['捌', HEADWORD]]);
-  const lent = { ...rows[1], official: { ...rows[1].official, otherAccents: [{ headword: OTHER, source: 'kautian', id: '7', accents: [] }] } };
-  const [, borrowed] = headwordGroups([{ ...rows[0], headword: OTHER }], [{ ...rows[0], headword: OTHER }, lent])[0];
-  assert.equal(borrowed.borrowed, true);
+});
+
+test('applyEdits: a reference word that is edited is a reading of its own card; the words are read only then', async () => {
+  const word = { source: 'taihoa', hanji: '阿炮', tl: 'á-phàu' };
+  const key = await entryKey(word.hanji, word.tl);
+  const pueh = await reading('八', 'pueh');
+  const edit = (change) => correct({ ...word, key, headword: key, accents: [], tags: [] }, change);
+  const never = () => assert.fail('no correction is of a reference word');
+  assert.deepEqual((await applyEdits(imported([pueh]), [correct(pueh, { tl: 'puih' })], [], never)).skipped, []);
+
+  const { imported: extended, official, skipped } = await applyEdits(imported([pueh]), [edit({ tl: 'a-phàu' })], [], async () => [word]);
+  assert.deepEqual(skipped, []);
+  const now = await entryKey(word.hanji, 'a-phàu');
+  assert.deepEqual(official.readings.slice(1).map((each) => [each.key, each.importedKey, each.headword, each.sources]), [[now, key, key, [{ source: 'taihoa', id: '' }]]]);
+  assert.equal(extended.readings[1].tl, word.tl);
+  // the Worker finds the card by either spelling
+  assert.deepEqual(respelledReadings(official.readings), [[now, key, key], [key, key, key]]);
+  assert.deepEqual(officialSources({ official: official.readings[1] }).map(({ short, href }) => [short, href.startsWith('http')]), [['台華', true]]);
+
+  // one that does not apply stays a reference word; one an import has gained is that import's
+  const taken = await applyEdits(imported([pueh]), [edit({ hanji: '八', tl: 'pueh' })], [], async () => [word]);
+  assert.deepEqual([taken.official.readings, taken.skipped.length], [[pueh], 1]);
+  const gained = await reading(word.hanji, word.tl, OTHER);
+  const after = await applyEdits(imported([gained]), [edit({ tl: 'a-phàu' })], [], never);
+  assert.deepEqual([after.official.readings, after.skipped.length], [[gained], 1]);
+
+  // contributors' word stays on its card, at the old spelling or the new; on the edit's own card it is no conflict
+  for (const given of [key, now]) {
+    const onCard = (headword) => applyEdits(imported([pueh]), [edit({ tl: 'a-phàu' })], [{ key: given, headword }], async () => [word]);
+    const refused = await onCard(OTHER);
+    assert.deepEqual([refused.official.readings, refused.skipped.map(({ importedKey }) => importedKey)], [[pueh], [key]]);
+    assert.deepEqual((await onCard(key)).skipped, []);
+  }
 });
 
 function makeRepo(t) {

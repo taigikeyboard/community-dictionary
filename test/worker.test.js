@@ -49,6 +49,8 @@ const fakeLimiter = (max) => {
 const withSite = (github) => async (url, init) => {
   if (String(url).includes('/community-dictionary/maintained.json')) return Response.json(gh.maintained ?? []);
   if (String(url).includes('/community-dictionary/respelled.json')) return Response.json(gh.respelled ?? []);
+  // the reference dictionaries' words (scripts/reference.js writeReferenceShards)
+  if (String(url).includes('/community-dictionary/reference/')) return Response.json(gh.reference ?? {});
   const file = /\/community-dictionary\/cards\/(..)\.json/.exec(String(url));
   if (!file) return github(url, init);
   const rows = [...gh.branches.get('main')].filter(([path]) => path.startsWith('entries/')).map(([path, text]) => {
@@ -1140,6 +1142,28 @@ describe('edit of an official reading', () => {
     // one card is in one review at a time
     const second = await post('/submit', { ...body, tl: 'poeh' }, { user: OTHER });
     assert.deepEqual([second.status, second.data.error], [409, 'in_review']);
+  });
+
+  it('a reference dictionary’s word: found on the site, corrected under its own key', async () => {
+    gh.reference = { [KEY]: ['八', 'pueh', 'taihoa'] };
+    const long = { hanji: '八'.repeat(900), tl: '' };
+    const res = await post('/submit', { ...body, accents: [], tl: 'puih', examples: { added: [long], removed: [] } });
+    assert.equal(res.status, 200, JSON.stringify(res.data));
+    const at = correctionPath(KEY);
+    const text = gh.branches.get(gh.pulls[0].head.ref).get(at);
+    assert.deepEqual(checkCorrectionFile(at, text).errors, []);
+    const { headword, readings, examples } = JSON.parse(text);
+    assert.deepEqual([headword, readings[KEY].tl, examples.added], [KEY, 'puih', [long]]);
+    assert.ok(!gh.pulls[0].autoMerge);
+    assert.match(gh.pulls[0].body, /八 pueh \(taihoa\)/);
+    assert.equal((await get(`/official-edit?path=${path}`)).data.reading.tl, 'puih');
+    // nothing else is given to a word with no card yet; once edited it is a card like any other
+    const join = () => post('/submit', { ...form, words: [{ hanji: '八', tl: 'peh' }], join: path });
+    assert.deepEqual([(await join()).status, (await post('/etymology', { reading: path, etymology: { lang: 'ja', word: '八' } })).status], [404, 404]);
+    gh.respelled = [[KEY, KEY, KEY]];
+    assert.equal((await join()).status, 200);
+    // one character past the import's limit
+    assert.equal((await post('/submit', { ...body, examples: { added: [{ hanji: '八'.repeat(1001), tl: '' }], removed: [] } })).data.error, 'invalid');
   });
 
   it('refuses no reason, no change, a bad example, a taken spelling and an unknown reading', async () => {

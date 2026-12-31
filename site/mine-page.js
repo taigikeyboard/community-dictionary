@@ -1,5 +1,6 @@
 import { correctExamples } from '../lib/corrections.js';
 import { readingKey, readingPath } from '../lib/official.js';
+import { isReferenceReading } from '../lib/reference.js';
 import { cardEquivalents, currentUser, officialEdit, ownSubmissions, signIn } from './account.js';
 import { REPO_URL } from './config.js';
 import { loadCardByKey, loadRows } from './data.js';
@@ -131,26 +132,27 @@ export const renderEdit = (login, key) => editPage(async (user) => {
 // reading and its card's examples and 華語 as they are, with the contributor's own edit in review.
 export const renderOfficialEdit = (key) => editPage(async (user) => {
   const path = readingPath(key);
-  const loading = Promise.all([officialEdit(path), loadCardByKey(key)]);
-  // an unknown key fails there too, and is told as one below
-  loading.catch(() => {});
-  const rows = await loadRows();
+  // a reference dictionary's word not edited yet has no row and no card: the Worker alone knows it
+  const missing = (error) => {
+    if (error.status === 404) return null;
+    throw error;
+  };
+  const [rows, stored, card] = await Promise.all([loadRows(), officialEdit(path).catch(missing), loadCardByKey(key)]);
+  if (!stored) return null;
   const row = rows.find((r) => r.official && officialKey(r) === key);
-  if (!row) return null;
-  const [stored, card] = await loading;
   // the card's own, not those quoted from other words
-  const examples = [...card.examples.values()].flat().filter((example) => !example.id);
-  const officialZh = card.officialZh.filter((value) => !stored.removedZh.includes(value));
+  const examples = [...(card?.examples.values() ?? [])].flat().filter((example) => !example.id);
+  const officialZh = (card?.officialZh ?? []).filter((value) => !stored.removedZh.includes(value));
   const community = stored.equivalents.zh.filter(({ value }) => !officialZh.includes(value));
   return {
     path,
-    key: row.key,
+    key: row?.key ?? key,
     entry: { ...stored.reading, examples: correctExamples(examples, stored.examples) },
     isOwner: false,
     user,
     rows,
     equivalents: { ...stored.equivalents, zh: [...officialZh.map((value) => ({ value, source: '' })), ...community] },
     officialZh: [],
-    official: { zh: officialZh, communityZh: stored.equivalents.zh.map(({ value }) => value) },
+    official: { zh: officialZh, communityZh: stored.equivalents.zh.map(({ value }) => value), isReference: !row || isReferenceReading(row.official), isLent: Boolean(row?.official.otherAccents) },
   };
 });

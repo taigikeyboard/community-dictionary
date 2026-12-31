@@ -13,6 +13,7 @@ import {
 } from '../lib/entry.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
 import { OFFICIAL_SOURCES, readingPath } from '../lib/official.js';
+import { REFERENCE_SOURCES } from '../lib/reference.js';
 import { describeIssues, t } from './strings.js';
 import { TAG_BY_NAME, tagWithChildren, withoutCoveredGroups } from './tags.js';
 
@@ -270,7 +271,7 @@ function borrowedByHeadword(rows) {
     index = new Map();
     for (const row of rows) {
       for (const { headword, source, id, accents } of row.official?.otherAccents ?? []) {
-        const view = { key: row.key, hanji: row.hanji, tl: row.tl, headword, poj: row.poj, tps: row.tps, borrowed: true, official: { sources: [{ source, id }], accents }, attestations: [] };
+        const view = { key: row.key, hanji: row.hanji, tl: row.tl, headword, poj: row.poj, tps: row.tps, official: { sources: [{ source, id }], accents }, attestations: [] };
         index.set(headword, [...(index.get(headword) ?? []), view]);
       }
     }
@@ -298,13 +299,14 @@ export function headwordGroups(picked, rows) {
 
 // An official row's sources as a card credits them: { name, href }; [] for
 // other rows.
+const SOURCES = { ...OFFICIAL_SOURCES, ...REFERENCE_SOURCES };
 export const officialSources = (row) =>
   row.official?.sources
     // a page cached from before a source was added skips it instead of failing
-    .filter(({ source }) => OFFICIAL_SOURCES[source])
+    .filter(({ source }) => SOURCES[source])
     .map(({ source, id }) => {
-      const { name, short, page } = OFFICIAL_SOURCES[source];
-      return { name, short, href: page(id) };
+      const { name, short, page, url } = SOURCES[source];
+      return { name, short, href: page?.(id) ?? url };
     }) ?? [];
 
 // A row's key in official/, which a respelling leaves as it was (lib/corrections.js); any other row's own.

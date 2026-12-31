@@ -34,10 +34,11 @@ the list's own licence.
 
 ## Reference dictionaries
 
-Read-only words the site shows in a result group of their own (roadmap § Reference dictionaries),
+Words the site shows in a result group of their own (roadmap § Reference dictionaries),
 copied verbatim from [ChhoeTaigiDatabase](https://github.com/ChhoeTaigi/ChhoeTaigiDatabase)
 (commit b33c6a1, 2021-08-09) on 2026-12-02. `scripts/reference.js` reads them at build time into
 `dist/reference.json`; nothing here goes into `dictionary.csv` or TaigiKeyboard.
+The copies never change; edits made on the site are in `corrections/`.
 
 | File | Dictionary | Credit | Licence |
 |---|---|---|---|

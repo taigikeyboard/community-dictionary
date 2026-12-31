@@ -5,18 +5,18 @@ import { AUDIO_SOURCES, audioText, MANIFEST_PATH, parseManifest } from '../lib/a
 import { cardsFile, credit, fromItaigi, pairText, splitPlaces } from '../lib/entry.js';
 import { foldSearch, headwordGroups, LOANWORD_TAG, officialKey, pageReading, rowTags } from '../site/logic.js';
 import { officialHeadword, packOfficialRow, RELATION_KINDS } from '../lib/official.js';
-import { packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
+import { isReferenceReading, packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
-import { applyCorrections, CORRECTIONS_DIR, RESPELLED_FILE, respelledReadings } from '../lib/corrections.js';
+import { CORRECTIONS_DIR, RESPELLED_FILE, respelledReadings } from '../lib/corrections.js';
 import { checkCorrections, checkEquivalents, checkEtymologies, checkOfficial, checkTree } from './check-tree.js';
 import { quotedExamples } from './quoted-examples.js';
-import { buildReference, readReference, referenceSummary } from './reference.js';
+import { applyEdits, buildReference, readReference, referenceSummary, writeReferenceShards } from './reference.js';
 
 // Compiles entries/, official/, equivalents/ and etymologies/ into the site's rows, one per (Hanji, Tâi-lô) key listing every
 // attesting contributor and the headword the row belongs to: dist/search.json (every row with an
 // attestation), dist/official.json (official readings no one has attested) and dist/dictionary.csv
 // (community data only, CC0); plus dist/reference.json, the reference dictionaries' readings none of
-// those rows hold (scripts/reference.js, CC BY-SA 4.0).
+// those rows hold (scripts/reference.js, CC BY-SA 4.0), and dist/reference/, the same by key for the Worker.
 
 // new columns go last, so a reader that counts columns keeps working (headword, then the
 // community's equivalents, roadmap § Equivalents, and origins, § Etymology); meaning left with § 解說 folds into 說明
@@ -331,11 +331,11 @@ export async function cardRelations(rows, relations) {
 }
 
 // Writes the dist/ files the header names, and dist/cards/; returns { checked, rows, imported } (the entries and
-// the rows, for onTheirCards; official/'s readings, for the edit history), or false (after logging) on invalid entries, official readings, equivalents or etymologies.
+// the rows, for onTheirCards; official/'s readings and the edited reference words, as their sources have them, for the edit history), or false (after logging) on invalid entries, official readings, equivalents or etymologies.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
 // command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule.
 export async function compile(root, { romanize } = {}) {
-  const [{ checked, errors, count }, imported, equivalents, etymologies, readings] = await Promise.all([
+  const [{ checked, errors, count }, snapshot, equivalents, etymologies, readings] = await Promise.all([
     checkTree(root),
     checkOfficial(root),
     checkEquivalents(root),
@@ -343,15 +343,15 @@ export async function compile(root, { romanize } = {}) {
     readReference(root),
   ]);
   const { corrections, errors: correctionErrors } = await checkCorrections(root);
-  const problems = [...errors, ...imported.errors, ...correctionErrors, ...equivalents.errors, ...etymologies.errors];
+  const problems = [...errors, ...snapshot.errors, ...correctionErrors, ...equivalents.errors, ...etymologies.errors];
   if (problems.length > 0) {
     for (const e of problems) console.error(e);
     console.error(`compile: ${problems.length} errors in entries/, official/, corrections/, equivalents/ or etymologies/; run npm run validate`);
     return false;
   }
-  const { official, skipped } = await applyCorrections(imported, corrections);
-  for (const { headword, reason } of skipped) console.log(`::warning::${CORRECTIONS_DIR}/${headword}.json: ${reason}; the reading is shown as imported`);
   const community = groupEntries(checked);
+  const { imported, official, skipped } = await applyEdits(snapshot, corrections, community, () => readings);
+  for (const { headword, reason } of skipped) console.log(`::warning::${CORRECTIONS_DIR}/${headword}.json: ${reason}; the reading is shown as imported`);
   const manifest = await readFile(join(root, MANIFEST_PATH), 'utf8').catch((error) => {
     throw new Error(`compile: cannot read ${MANIFEST_PATH} (${error.code}); it is written by scripts/audio-kautian.js`);
   });
@@ -384,7 +384,11 @@ export async function compile(root, { romanize } = {}) {
   const counts = officialCounts(official.equivalents);
   const extras = new Map([...new Set([...relations.keys(), ...counts.keys()])].map((headword) => [headword, { ...relations.get(headword), ...counts.get(headword) }]));
   await writeCards(outDir, loadOrder, [...attested, ...unattested], examplesByHeadword(official.examples, quoted), extras);
-  const reference = buildReference(readings, new Set(rows.map((row) => pairText(row.hanji, row.tl))));
+  // an edited reference word is a row now, whatever it is respelled to
+  const edited = new Set(official.readings.filter(isReferenceReading).map(({ headword }) => headword));
+  const originals = imported.readings.filter(({ key }) => edited.has(key));
+  const reference = buildReference(readings, new Set([...rows, ...originals].map((row) => pairText(row.hanji, row.tl))));
+  await writeReferenceShards(outDir, [...reference.rows, ...originals.map(({ hanji, tl, sources: [{ source }] }) => ({ hanji, tl, source }))]);
   const packed = orderReference(reference.rows).map((row) => packReferenceRow({ ...row, ...romanize?.(row.tl) }));
   await writeFile(join(outDir, REFERENCE_FILE), `${JSON.stringify(packed)}\n`);
   console.log(`compile: ${referenceSummary(reference)}`);

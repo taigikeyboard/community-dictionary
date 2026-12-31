@@ -298,10 +298,10 @@ test('a card\'s 回報 link opens the report form with the word, its entry and i
   assert.match(params.page, /\/community-dictionary\/word\/tsiah-0a15ee4a$/);
 });
 
-test('a reference card names its dictionary by its short name (no licence), and offers no edit, report, attest or new reading', () => {
-  const card = referenceCard({ hanji: '阿母', tl: 'a-bó', source: 'taihoa', poj: '', tps: 'ㄚ ㆠㄜˋ' });
+test('a reference card names its dictionary by its short name (no licence), and offers 修改 but no report, attest or new reading', () => {
+  const card = referenceCard({ key: KEY, hanji: '阿母', tl: 'a-bó', source: 'taihoa', poj: '', tps: 'ㄚ ㆠㄜˋ' });
   const links = [...card.walk()].filter((el) => el.attributes.href);
-  assert.deepEqual(links.map((el) => [el.attributes.href, el.textContent, el.attributes.title]), [['http://ip194097.ntcu.edu.tw/ungian/soannteng/chil/Taihoa.asp', '台華', '台華線頂對照典']]);
+  assert.deepEqual(links.map((el) => [el.attributes.href, el.textContent, el.attributes.title]), [[`#/edit-official/${KEY}`, '', '修改'], ['http://ip194097.ntcu.edu.tw/ungian/soannteng/chil/Taihoa.asp', '台華', '台華線頂對照典']]);
   // copy (the word, the card's picture) and share only
   assert.deepEqual([...card.walk()].filter((el) => el.tag === 'button').map((el) => el.attributes['aria-label']), ['複製詞目', '複製圖片', '分享連結']);
 });

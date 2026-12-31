@@ -1426,7 +1426,8 @@ Pre-implementation review 2026-12-02: go with revisions; findings folded in belo
 (9.6 MB) and `ChhoeTaigi_TaioanSitbutMialui.csv` (152 KB), verbatim; `sources/README.md` (today
 "Raw official sources") covers both kinds and names upstream, commit, licence, credits.
 
-**Built, not snapshotted.** Read-only and never joined by the Worker, so no `official/`-style
+**Built, not snapshotted.** Read-only and never joined by the Worker (until one is edited, since 2026-12-31:
+§ Everything shown is editable), so no `official/`-style
 snapshot, no CI line checks: `scripts/reference.js` (called by `compile`; throws when a CSV is
 missing) reads the two CSVs and writes `dist/reference.json`, packed rows `[hanji, tl, source, poj,
 tps]` in Tâi-lô order. Per row: `KipUnicode` and, for 台華, `KipUnicodeOthers` as its own row (no
@@ -1453,7 +1454,7 @@ a new community word.
 once (`app.js:173-174`). It shows a `referenceCard` (`cards.js`, own small renderer): Hanji, Tâi-lô,
 POJ / 方音符號, copy + share (split out of `cardActions`, `cards.js:72`), and a source line —
 dictionary name linked to its site + "CC BY-SA 4.0" linked to the licence. No 我遮嘛按呢講, 加一个讀音,
-修改, 回報 or discussion. A link whose word is no longer in `reference.json` (a contributor added it;
+修改 (added 2026-12-31), 回報 or discussion. A link whose word is no longer in `reference.json` (a contributor added it;
 its key now lives in the main files by construction) replaces itself with `#/word/<same parts>` — a
 hand-over to the file that holds the key, not a fallback chain. The main word page never loads
 `reference.json`.
@@ -2280,7 +2281,8 @@ entry came in (an entry records no time). A card nothing was changed on has none
 
 Maintainer 2026-12-31: 「教育部辭典、台語新詞辭典等匯入的辭典，與其他提交詞一樣可以編輯」. This replaces the
 read-only rule of § Official base words for the four sources of `official/` (教典, 台語新詞, 學科術語,
-工藝詞庫). The reference dictionaries (台華, 植物名彙) have no headwords and stay as they are.
+工藝詞庫). The reference dictionaries (台華, 植物名彙) have no headwords of their own; they became editable the same day,
+§ Everything shown is editable below.
 
 ### Today (grounded in code)
 
@@ -2336,9 +2338,8 @@ file restores the source's text:
   tags (11 of them) keeps them.
 - **編輯記錄**: read from git over `corrections/`, the first change against the official reading.
 
-Known limits: respelling a reading that also carries another 詞目's accents (`otherAccents`, about 120)
-takes them off that other card; the pull request body says so. An official reading cannot change its 詞目. An example over
-300 characters (8 of them) can be taken out, not corrected.
+Known limits: respelling a reading that also carries another 詞目's accents (`otherAccents`, 36)
+takes them off that other card; the pull request body says so. An official reading cannot change its 詞目.
 
 ### Best practices alignment
 
@@ -2355,3 +2356,37 @@ Deploy: the Worker first, then the site.
 Reviewed before the code 2026-12-31 (go with changes): the respelled index, a review bypass (one's own entry
 respelled onto a corrected spelling), a build that a later import could stop, examples past the form's limit
 and the page address of a respelled word came from that review.
+
+### Everything shown is editable (maintainer 2026-12-31: 「都可以開放修改」)
+
+The three things the first slice left closed: the reference dictionaries' words (台華線頂對照典, 台灣植物名彙),
+official examples over 300 characters, and readings a card borrows from another 詞目.
+
+- **Reference words** use the same `corrections/` file. Such a word has no headword of its own, so its
+  headword is its key: `corrections/<key>.json` with that one key in `readings`. Its form is
+  `#/edit-official/<key>`, linked from its `#/ref/` page.
+  - *Build*: `scripts/reference.js` turns each corrected one into an official reading `{ key, hanji, tl,
+    headword: key, sources: [{ source, id: '' }], accents: [], tags: [] }`, added to the imported readings before
+    `applyCorrections`; everything after treats it as one. So an edited word leaves `reference.json` for
+    `search.json` and has a word page, card, history and joins. One not edited stays as it was: a row of
+    `reference.json`, no page of its own, nothing more to load.
+  - *Worker*: it cannot read the 9.6 MB CSV, so the build writes `dist/reference/<hh>.json`, `{ key: [hanji, tl,
+    source] }`, for the words `reference.json` has and the corrected ones. `readReading` looks there when the shard in
+    `official/` has no such key. CI checks the correction against the CSV itself.
+  - `respelled.json` lists every edited reference word, respelled or not, so a new word of that spelling joins
+    its card.
+  - Contributors' words come first. As an official reading an edited reference word would outrank the headword
+    of an entry of its spelling, old or new, and take that entry off its card, so an edit of a word they gave
+    on another card is not applied (`applyEdits`): a warning in the build, an error in the pull request that
+    writes it. The form refuses such a respelling before that.
+  - Until it is edited a reference word takes nothing but an edit: joins, origins and comments answer
+    `not_found`, since it has no card to hold them.
+- **Long examples**: an official card's added examples take the import's limit (1000 characters), so a long one
+  can be corrected. The check is one function in `lib/corrections.js`, used by the form and the Worker.
+- **Borrowed readings** link to the form of the reading that lends them; the edit is on that 詞目's card,
+  and its form says so. The borrowing word's own accents for it (`otherAccents`, 36 readings) are not part of the edit.
+
+Reviewed before the code 2026-12-31 (go with changes): the old spelling returning to the reference words, an
+import that gains the word later, CI and the history needing the same reading list (`applyEdits`), and the form
+for a word with no card came from that review. The review of the code found the entry taken off its card, and
+the joins to a word without one.

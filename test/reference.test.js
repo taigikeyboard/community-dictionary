@@ -3,8 +3,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { MANIFEST_PATH } from '../lib/audio.js';
-import { pairText, serializeEntry } from '../lib/entry.js';
-import { packReferenceRow, unpackReferenceRow } from '../lib/reference.js';
+import { correctionPath, emptyCorrection, serializeCorrection } from '../lib/corrections.js';
+import { cardsFile, entryKey, pairText, serializeEntry } from '../lib/entry.js';
+import { packReferenceRow, readingInShard, referenceReading, referenceShard, unpackReferenceRow } from '../lib/reference.js';
 import { compile, orderReference } from '../scripts/compile.js';
 import { buildReference, readReference, REFERENCE_DIR, REFERENCE_INPUTS, referenceReadings } from '../scripts/reference.js';
 import { accentEntry, KEY, tempRoot } from './fixtures.js';
@@ -105,4 +106,18 @@ test('compile: reference.json holds only keys search.json and official.json do n
   assert.deepEqual(read('official.json'), []);
   // 八 pueh is the community's; its other reading and the plant name are new; no romanize: 3 fields
   assert.deepEqual(read('reference.json'), [['', 'Bí-nâ-tsháu', 'sitbut'], ['八', 'peh', 'taihoa']]);
+  // the same by key, for the Worker
+  const key = await entryKey('八', 'peh');
+  assert.deepEqual(readingInShard(read(referenceShard(key)), key), referenceReading(key, { hanji: '八', tl: 'peh', source: 'taihoa' }));
+  assert.equal(readingInShard(read(referenceShard(KEY)), KEY), null);
+
+  // edited, it is a word of the site: its old spelling leaves the reference words, not the Worker's file
+  const correction = { ...emptyCorrection(key), readings: { [key]: { hanji: '捌', tl: 'peh', accents: [], place: '', tags: [], editors: [{ login: 'octocat', id: 583231 }] } } };
+  write(correctionPath(key), serializeCorrection(correction));
+  assert.ok(await compile(root));
+  const [, edited] = read('search.json');
+  assert.deepEqual([edited.hanji, edited.headword, edited.official.importedKey], ['捌', key, key]);
+  assert.deepEqual(read('reference.json'), [['', 'Bí-nâ-tsháu', 'sitbut']]);
+  assert.equal(readingInShard(read(referenceShard(key)), key).hanji, '八');
+  assert.equal(read(cardsFile(key))[key].rows[0].hanji, '捌');
 });

@@ -1,5 +1,6 @@
-import { correctExamples } from '../lib/corrections.js';
+import { correctExamples, prepareExampleChange } from '../lib/corrections.js';
 import { EDIT_REASON_LIMIT, MAX_EXAMPLES, MAX_WORDS, prepareEditReason } from '../lib/entry.js';
+import { readingKey } from '../lib/official.js';
 import { EQUIVALENT_LANGS, equivalentChanges, prepareEquivalents, splitEquivalents } from '../lib/equivalents.js';
 import { prepareEtymology } from '../lib/etymologies.js';
 import { currentUser, signIn, submitErrorText, submitWords, WorkerError } from './account.js';
@@ -152,8 +153,10 @@ function attestHint(edit) {
   return tParts('edit.accentHint', { link: h('a', { href: attestRoute(row.key) }, t('card.attest')) });
 }
 
-// On the 修改 form of an entry whose reading an official dictionary has too: the way to that one.
+// On the 修改 form of an entry whose reading an official dictionary has too: the way to that one. On that of an
+// official reading another word borrows: whose accents these are.
 function officialHint(edit) {
+  if (edit?.official?.isLent) return h('p', { class: 'field-hint' }, t('edit.lentHint'));
   const row = edit && !edit.official ? edit.rows.find((r) => r.key === edit.key) : null;
   if (!row?.official) return null;
   const link = h('a', { href: officialEditRoute(officialKey(row)) }, t('edit.officialLink'));
@@ -168,7 +171,7 @@ function exampleChanges(shown, typed) {
 // `edit`: { path, entry, key, isOwner, user, rows, reading, equivalents, officialZh } of the entry being
 // edited: `equivalents` the community's on its card, { lang: [{ value, source }] }, `reading` the path naming that
 // card, `officialZh` its official 華語; of an official reading (site/mine-page.js renderOfficialEdit), `official`
-// { zh, communityZh }: which of the 華語 in the field its source gave, and which the community did; `attest`: the row
+// { zh, communityZh, isReference, isLent }: which of the 華語 in the field its source gave, and which the community did, whether it is a reference dictionary's, and whether another word borrows it; `attest`: the row
 // 我遮嘛按呢講 attests; neither: the 新詞 form.
 export function renderSubmit({ edit = null, attest = null } = {}) {
   // the card's values the form can change: one an official source gives too stays on the page anyway
@@ -270,7 +273,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     const held = { ...shared };
     if (exampleChange) {
       exampleRows = exampleRows.filter((_, i) => exampleChange.added.includes(shared.examples[i]));
-      held.examples = exampleChange.added;
+      held.examples = [];
       if (shared.tags.length <= edit.entry.tags.length) held.tags = shared.tags.filter((tag) => !edit.entry.tags.includes(tag));
     }
     const checked = await checkBatch(held, pairsTyped);
@@ -282,7 +285,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     const takesOthers = edit && Object.entries(change.removed).some(([lang, values]) => given[lang].some((line) => isOthers(line) && values.includes(line.value)));
     const { etymology, issues: etymologyIssues } = prepareEtymology(etymologyFields(form));
     const { reason, issues: reasonIssues } = edit && (!edit.isOwner || takesOthers) ? prepareEditReason(reasonInput.value) : { issues: [] };
-    const errors = [...checked.errors, ...describeIssues([...equivalentIssues, ...etymologyIssues, ...reasonIssues])];
+    const errors = [...checked.errors, ...describeIssues([...(exampleChange ? prepareExampleChange(exampleChange).issues : []), ...equivalentIssues, ...etymologyIssues, ...reasonIssues])];
     // 我遮嘛按呢講 has no word row to mark: an error on its locked reading goes to the notice line
     showErrors(form, rowElements, exampleRows, errors.filter((e) => !attest || e.row === undefined));
     if (attest && errors.some((e) => e.row !== undefined)) say(errors.filter((e) => e.row !== undefined).map((e) => e.text).join('；'));
@@ -299,10 +302,14 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
       const rows = await loadRows();
       for (const { entry, row } of entries) {
         const dup = await duplicateStatus(rows, entry.hanji, entry.tl, ownerId);
-        // an official reading's own pair is no conflict, another official reading's is
+        // an official reading's own pair is no conflict, another official reading's is; a reference word may
+        // take no word's on another card, or it would move that word off it
         if (edit?.official && dup.key === edit.key) continue;
-        if (edit?.official && dup.row?.official) {
-          mine.push({ field: 'tl', row, text: t('form.official', { word: wordLabel(entry), source: listJoin(officialSources(dup.row).map((s) => s.name)) }) });
+        if (edit?.official && (dup.row?.official || (edit.official.isReference && dup.row && headwordOf(dup.row) !== readingKey(edit.path)))) {
+          const text = dup.row.official
+            ? t('form.official', { word: wordLabel(entry), source: listJoin(officialSources(dup.row).map((s) => s.name)) })
+            : t('form.attested', { word: wordLabel(entry), people: listJoin(dup.row.attestations.map((a) => a.contributor)) });
+          mine.push({ field: 'tl', row, text });
           continue;
         }
         // an edit that keeps its pair finds itself, which is no conflict

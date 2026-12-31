@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
-import { applyCorrections, CORRECTIONS_DIR, correctedReadingIssues, correctionHeadword } from '../lib/corrections.js';
+import { CORRECTIONS_DIR, correctedReadingIssues, correctionHeadword } from '../lib/corrections.js';
 import { ENTRIES_DIR, isAccountId, issueText, nextEditors, NOREPLY_RE, parseEntryPath } from '../lib/entry.js';
 import { EQUIVALENTS_DIR } from '../lib/equivalents.js';
 import { ETYMOLOGIES_DIR } from '../lib/etymologies.js';
 import { OFFICIAL_DIR } from '../lib/official.js';
 import { spellingProblems } from './check-spelling.js';
 import { checkCorrections, checkEquivalents, checkEtymologies, checkOfficial, checkTree } from './check-tree.js';
+import { groupEntries } from './compile.js';
+import { applyEdits, readReference } from './reference.js';
 
 // CI gate: validates every entry file, official shard, correction, equivalents and etymologies file and, for a
 // pull request, who may change entries/, official/, corrections/, equivalents/ and etymologies/.
@@ -337,7 +339,7 @@ async function main() {
   const root = process.cwd();
   const [tree, official, equivalents, etymologies] = await Promise.all([checkTree(root), checkOfficial(root), checkEquivalents(root), checkEtymologies(root)]);
   const { corrections, errors: correctionErrors } = await checkCorrections(root);
-  const { skipped } = await applyCorrections(official, corrections);
+  const { imported, skipped } = await applyEdits(official, corrections, groupEntries(tree.checked), () => readReference(root));
   const errors = [...tree.errors, ...official.errors, ...correctionErrors, ...equivalents.errors, ...etymologies.errors];
   let summary = `${tree.count} entry files, ${official.readings.length} official readings, ${corrections.length} corrected cards, ${equivalents.lines.length} equivalents, ${etymologies.lines.length} etymologies`;
 
@@ -353,8 +355,8 @@ async function main() {
       headRef: env.PR_HEAD_REF,
     });
     const pr = validatePullRequest(root, values.base, values.head, mode, {
-      headwords: new Set([...tree.checked.map(({ entry }) => entry.headword), ...official.readings.map((r) => r.headword)]),
-      imported: new Map(official.readings.map((reading) => [reading.key, reading])),
+      headwords: new Set([...tree.checked.map(({ entry }) => entry.headword), ...imported.readings.map((r) => r.headword)]),
+      imported: new Map(imported.readings.map((reading) => [reading.key, reading])),
       skipped,
     });
     errors.push(...pr.errors);

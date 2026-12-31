@@ -142,15 +142,19 @@ function copyShareButtons(row, route, imageTitle) {
   ];
 }
 
-// A community or official card's buttons: copy and share (copyShareButtons). `target`, the attestation a word's 修改 edits (anyone may edit any entry, D11), or without one its official reading (not one borrowed from another word's card), adds
+function editLink(href) {
+  const label = t('card.edit');
+  return h('a', { class: 'icon-button', href, title: label, 'aria-label': label }, icon('edit'));
+}
+
+// A community or official card's buttons: copy and share (copyShareButtons). `target`, the attestation a word's 修改 edits (anyone may edit any entry, D11), or without one its official reading (one borrowed from another word is edited there), adds
 // 修改 before them; 回報 opens the repository's issue form with the word filled in.
 function cardActions(row, route, target, imageTitle) {
-  const label = t('card.edit');
   const report = issueUrl('report.yml', 'report', row, route, { source: `entry ${row.key}` });
   return h(
     'div',
     { class: 'card-actions' },
-    target || (row.official && !row.borrowed) ? h('a', { class: 'icon-button', href: target ? editRoute(target.contributor, row.key) : officialEditRoute(officialKey(row)), title: label, 'aria-label': label }, icon('edit')) : null,
+    target || row.official ? editLink(target ? editRoute(target.contributor, row.key) : officialEditRoute(officialKey(row))) : null,
     ...copyShareButtons(row, route, imageTitle),
     h('a', { class: 'icon-button', href: report, target: '_blank', rel: 'noopener', title: t('card.report'), 'aria-label': t('card.report') }, icon('flag')),
   );
@@ -292,8 +296,9 @@ function wordCard(group, { headword, user = null, examples = null, relations = n
 }
 
 // A reference dictionary's word (roadmap § Reference dictionaries), on its own page under the word:
-// its reading (Tâi-lô, POJ / 方音符號), copy and share, and the dictionary linked to its site.
-// Read-only: no 修改, 回報, 我遮嘛按呢講 or 加一个讀音, since no Worker path reaches it.
+// its reading (Tâi-lô, POJ / 方音符號), 修改, copy and share, and the dictionary linked to its site.
+// `row.key`: its key, which reference.json leaves out. No 我遮嘛按呢講 or 加一個讀音: it has no card to add to
+// until it is edited.
 export function referenceCard(row) {
   const { name, short, url } = REFERENCE_SOURCES[row.source];
   return h(
@@ -302,7 +307,7 @@ export function referenceCard(row) {
     h(
       'section',
       { class: 'card-reading' },
-      h('div', { class: 'card-head' }, h('p', { class: 'card-readings' }, tlSpan(row), readings(row)), h('div', { class: 'card-actions' }, copyShareButtons(row, refRoute(row.hanji, row.tl), wordTitle(row)))),
+      h('div', { class: 'card-head' }, h('p', { class: 'card-readings' }, tlSpan(row), readings(row)), h('div', { class: 'card-actions' }, editLink(officialEditRoute(row.key)), copyShareButtons(row, refRoute(row.hanji, row.tl), wordTitle(row)))),
       h('footer', { class: 'card-foot' }, h('p', { class: 'card-credit' }, sourceLink(url, short, name))),
     ),
   );

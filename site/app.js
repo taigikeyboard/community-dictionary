@@ -1,3 +1,4 @@
+import { entryKey } from '../lib/entry.js';
 import { renderAccentForm, renderAddReading } from './accent-page.js';
 import { currentUser, readRecentComments, signOut } from './account.js';
 import { cardList, referenceCard } from './cards.js';
@@ -143,7 +144,7 @@ function showMissing() {
 }
 
 // A reference dictionary's word (roadmap § Reference dictionaries): its card, from reference.json
-// alone (the main data is not loaded). A word no longer there was added by a contributor since the
+// alone (the main data is not loaded). A word no longer there was added by a contributor, or edited, since the
 // link was shared, so its key now lives in the main data (a key is in one file only): the page hands
 // over to that word's own page.
 function renderRef(hanji, tl) {
@@ -152,10 +153,10 @@ function renderRef(hanji, tl) {
   const list = h('div', { class: 'cards cards-word' });
   view.replaceChildren(backButton(), hero(title, null, { isReading: true }), list);
   loadReference()
-    .then((rows) => {
+    .then(async (rows) => {
+      const found = await Promise.all(wordsSpelled(rows, hanji, tl).map(async (row) => ({ ...row, key: await entryKey(row.hanji, row.tl) })));
       // the reader has moved on
       if (!list.isConnected) return;
-      const found = wordsSpelled(rows, hanji, tl);
       if (found.length === 0) location.replace(wordLink(hanji, tl));
       else list.replaceChildren(...found.map(referenceCard));
     })

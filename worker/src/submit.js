@@ -1,5 +1,6 @@
-import { CARD_EXAMPLE_LIMIT, correctedReadingIssues, correctionHeadword, correctionPath, editableReading, emptyCorrection, exampleText, mergeExamples, READING_FIELDS, RESPELLED_FILE, serializeCorrection } from '../../lib/corrections.js';
-import { cardsFile, cleanText, entryKey, exampleIssues, MAX_EXAMPLES, entryPath, isHeadwordId, issue, MAINTAINED_FILE, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
+import { correctedReadingIssues, correctionHeadword, correctionPath, editableReading, emptyCorrection, mergeExamples, prepareExampleChange, READING_FIELDS, RESPELLED_FILE, serializeCorrection } from '../../lib/corrections.js';
+import { readingInShard, referenceShard } from '../../lib/reference.js';
+import { cardsFile, entryKey, entryPath, isHeadwordId, issue, MAINTAINED_FILE, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
 import { EQUIVALENT_LANGS, equivalentLines, equivalentPath, prepareEquivalents } from '../../lib/equivalents.js';
 import { etymologyLines, etymologyPath, isEtymologyPath, prepareEtymology } from '../../lib/etymologies.js';
 import { findReading, readingKey, readingPath, shardPath, unpackStoredRow } from '../../lib/official.js';
@@ -146,6 +147,16 @@ export class Repo {
       console.error(`worker: cannot tell which official readings are respelled: ${err.message}`);
       return [];
     }));
+  }
+
+  // The reference dictionaries' word of `key`, as its source has it, or null.
+  async referenceReading(key) {
+    try {
+      return readingInShard(await siteFile(this.env, referenceShard(key)), key);
+    } catch (err) {
+      if (err.status === 404) return null;
+      throw err;
+    }
   }
 
   call(method, path, body) {
@@ -330,12 +341,14 @@ export function checkReadingPath(path, field) {
 }
 
 // The reading at `path` (checkReadingPath) in commit `oid`, or a 404: an official one from its
-// shard, one Blobs call either way.
-export async function readReading(repo, oid, path) {
+// shard, one Blobs call either way, or a reference dictionary's word from the site (lib/reference.js): an
+// edited one, or for an edit (`isEdit`) any, since one not edited has no card to join, discuss or add to.
+export async function readReading(repo, oid, path, { isEdit = false } = {}) {
   const key = readingKey(path);
   if (key === null) return readEntry(repo, oid, path);
   const [text] = await repo.blobs([`${oid}:${shardPath(key)}`], 'text');
-  const reading = text === null ? null : findReading(text, key);
+  let reading = text === null ? null : findReading(text, key);
+  if (!reading && (isEdit || (await repo.respelled()).some(([, importedKey]) => importedKey === key))) reading = await repo.referenceReading(key);
   if (!reading) throw new SubmitError(404, 'not_found');
   return reading;
 }
@@ -608,7 +621,7 @@ export const hasOthers = (rows, id) => rows.map(unpackStoredRow).some((row) => r
 const SITE_TIMEOUT_MS = 5000;
 async function siteFile(env, file) {
   const res = await fetch(`${env.SITE_URL}${file}?now=${Date.now()}`, { signal: AbortSignal.timeout(SITE_TIMEOUT_MS) });
-  if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(`${file}: HTTP ${res.status}`), { status: res.status });
   return res.json();
 }
 async function ownEditWaits(env, repo, base, user, { old, location, headword, newKey, isOpen }) {
@@ -757,7 +770,7 @@ async function landEdit(repo, user, { submission, submissions, parent, changes, 
 // (roadmap § Editing official readings), from the editor's open submission that changed the card, else
 // the base branch: { reading, correction (null: none yet), file, submission, commit }.
 async function officialTarget(repo, base, own, path) {
-  const reading = await readReading(repo, base.oid, path);
+  const reading = await readReading(repo, base.oid, path, { isEdit: true });
   const file = correctionPath(reading.headword);
   const submission = own.find((s) => s.paths.includes(file)) ?? null;
   const commit = submission?.head ?? base;
@@ -774,20 +787,6 @@ export async function readOfficialEdit(env, user, path) {
   const { reading, correction, commit } = await officialTarget(repo, base, submissions.filter(isOwn(user)), path);
   const { examples, removedZh } = correction ?? emptyCorrection(reading.headword);
   return { reading: editableReading(correction, reading), examples, removedZh, equivalents: await equivalentsOf(repo, commit, reading.headword) };
-}
-
-// The form's { added, removed } examples, cleaned: an added one as an entry's, a removed one as it is stored.
-function prepareExampleChange({ added = [], removed = [] } = {}) {
-  if (!Array.isArray(added) || !Array.isArray(removed)) return { change: { added: [], removed: [] }, issues: [issue('examples', 'not_list')] };
-  const clean = (example) => ({ hanji: cleanText(String(example?.hanji ?? '')), tl: cleanText(String(example?.tl ?? '')) });
-  const eachOnce = (examples) => [...new Map(examples.map((example) => [exampleText(example), example])).values()];
-  const change = { added: eachOnce(added.map(clean)), removed: eachOnce(removed.map((example) => ({ hanji: example?.hanji, tl: example?.tl }))) };
-  const issues = [
-    ...change.added.flatMap((example, i) => exampleIssues(`examples[${i}]`, example)),
-    ...change.removed.flatMap((example) => exampleIssues('examples', example, CARD_EXAMPLE_LIMIT)),
-  ];
-  if (change.added.length > MAX_EXAMPLES) issues.push(issue('examples', 'too_many', { max: MAX_EXAMPLES }));
-  return { change, issues };
 }
 
 const isSameSet = (a, b) => a.length === b.length && a.every((value) => b.includes(value));
@@ -864,7 +863,7 @@ async function submitOfficialEdit(env, user, body) {
     paths: [file],
     title,
     message: title,
-    subject: codeBlock([`${wordLabel(old)} (${reading.sources.map(({ source, id }) => `${source} ${id}`).join(', ')})`]),
+    subject: codeBlock([`${wordLabel(old)} (${reading.sources.map(({ source, id }) => `${source} ${id}`.trim()).join(', ')})`]),
     sections: [[...lent, 'Changes:', '', ...codeBlock(changes)], reasonLines(reason)],
     key: importedKey,
     waits: true,
