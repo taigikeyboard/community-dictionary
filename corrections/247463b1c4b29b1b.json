@@ -1,0 +1,40 @@
+{
+  "headword": "247463b1c4b29b1b",
+  "readings": {
+    "53a5ceeea77f3771": {
+      "hanji": "啞口",
+      "tl": "é-káu",
+      "accents": [
+        "鹿港偏泉腔",
+        "三峽偏泉腔",
+        "臺北偏泉腔",
+        "宜蘭偏漳腔",
+        "金門偏泉腔",
+        "馬公偏泉腔",
+        "新竹偏泉腔",
+        "臺中偏漳腔"
+      ],
+      "place": "",
+      "tags": [
+        "病症",
+        "動物"
+      ],
+      "editors": [
+        {
+          "login": "dsersr1992-prog",
+          "id": 374518922
+        }
+      ]
+    }
+  },
+  "examples": {
+    "removed": [],
+    "added": [
+      {
+        "hanji": "阿若六粒攏啞口彼就咱的命",
+        "tl": "A nā la̍k-lia̍p lóng é-káu he tiō lán ē miā"
+      }
+    ]
+  },
+  "removedZh": []
+}
