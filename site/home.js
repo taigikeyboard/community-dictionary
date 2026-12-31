@@ -43,8 +43,9 @@ const shortDate = (date) => {
 
 // One of the newest words: the word (a link to its page), then its readings and its first reading's
 // play button (a button per reading crowds the line), beside it or on the next line when they do not
-// fit, each reading whole (maintainer 2026-12-04: 鵝卵石's readings were cut short); then who gave
-// it and when, with the time (Taiwan) if the build knew it.
+// fit, each reading whole (maintainer 2026-12-04: 鵝卵石's readings were cut short) unless one alone
+// is wider than the card, which ends in an ellipsis (2026-12-31); then who gave it
+// and when, with the time (Taiwan) if the build knew it.
 function recentRow(word) {
   const { readings } = word;
   const tls = readings.map((reading) => reading.tl);
