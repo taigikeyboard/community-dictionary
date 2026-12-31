@@ -59,6 +59,10 @@ export async function cardEquivalents(path, reading) {
   return (await call('GET', `/equivalents?${query}`)).equivalents;
 }
 
+// What the 修改 form of the official reading `path` (logic.js joinTarget) starts from: { reading, examples:
+// { removed, added }, removedZh, equivalents }, with one's own edit still in review.
+export const officialEdit = (path) => call('GET', `/official-edit?${new URLSearchParams({ path })}`);
+
 // → { url, number } of the pull request. A body with `path` edits that entry instead.
 export async function submitWords(body) {
   return (await call('POST', '/submit', body)).pullRequest;

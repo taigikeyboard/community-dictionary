@@ -124,3 +124,10 @@ test('moveCardLines: every language follows the card; the target keeps its own s
   // a rerun finds nothing to move
   assert.deepEqual(moveCardLines([{ from: 'aaaaaaaaaaaaaaaa', to: 'bbbbbbbbbbbbbbbb' }], base), []);
 });
+
+test('splitEquivalents: a shown value holding a separator stays whole until it is changed', () => {
+  const shown = ['分號（；）', '沖、脫', '分號'];
+  assert.deepEqual(splitEquivalents('分號（；）、沖、脫、分號、新', shown), ['分號（；）', '沖、脫', '分號', '新']);
+  assert.deepEqual(splitEquivalents('沖、脫掉', shown), ['沖', '脫掉']);
+  assert.deepEqual(splitEquivalents('a, b;c'), ['a', 'b', 'c']);
+});

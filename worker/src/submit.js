@@ -1,7 +1,8 @@
-import { cardsFile, entryKey, entryPath, isHeadwordId, issue, MAINTAINED_FILE, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
+import { CARD_EXAMPLE_LIMIT, correctedReadingIssues, correctionHeadword, correctionPath, editableReading, emptyCorrection, exampleText, mergeExamples, READING_FIELDS, RESPELLED_FILE, serializeCorrection } from '../../lib/corrections.js';
+import { cardsFile, cleanText, entryKey, exampleIssues, MAX_EXAMPLES, entryPath, isHeadwordId, issue, MAINTAINED_FILE, taiwanDate, MAX_WORDS, newHeadwordId, nextEditors, parseEntryPath, prepareEditReason, prepareEntry, serializeEntry } from '../../lib/entry.js';
 import { EQUIVALENT_LANGS, equivalentLines, equivalentPath, prepareEquivalents } from '../../lib/equivalents.js';
 import { etymologyLines, etymologyPath, isEtymologyPath, prepareEtymology } from '../../lib/etymologies.js';
-import { findReading, readingKey, shardPath, unpackStoredRow } from '../../lib/official.js';
+import { findReading, readingKey, readingPath, shardPath, unpackStoredRow } from '../../lib/official.js';
 import { api, GitHubError, graphql, installationToken } from './github.js';
 
 // New and edit submissions (any entry may be edited, D11), and the contributor's own open ones:
@@ -118,7 +119,7 @@ function markerPaths(body, number) {
   if (!found) return [];
   try {
     const paths = JSON.parse(found[1]);
-    if (Array.isArray(paths)) return paths.filter((path) => typeof path === 'string' && (parseEntryPath(path) || isEtymologyPath(path)));
+    if (Array.isArray(paths)) return paths.filter((path) => typeof path === 'string' && (parseEntryPath(path) || isEtymologyPath(path) || correctionHeadword(path)));
   } catch {
     // reported below
   }
@@ -135,6 +136,16 @@ export class Repo {
     this.name = env.GITHUB_REPO.split('/')[1];
     this.base = env.BASE_BRANCH || 'main';
     this.autoMerge = env.AUTO_MERGE === 'on';
+    this.env = env;
+  }
+
+  // The official readings respelled since their import, [[key now, key in official/, headword]], as the
+  // site's build lists them, read once a request; none when the site cannot be read.
+  respelled() {
+    return (this.respelledReadings ??= siteFile(this.env, RESPELLED_FILE).catch((err) => {
+      console.error(`worker: cannot tell which official readings are respelled: ${err.message}`);
+      return [];
+    }));
   }
 
   call(method, path, body) {
@@ -276,7 +287,7 @@ const isTouched = (submissions, path, except = null) => submissions.some((s) => 
 // rename; CI's duplicate-pair check on the pull request head reports it).
 function refuseInReview(submissions, paths, except = null) {
   const busy = paths.filter((path) => isTouched(submissions, path, except));
-  if (busy.length > 0) throw new SubmitError(409, 'in_review', { keys: [...new Set(busy.map((path) => parseEntryPath(path).key))] });
+  if (busy.length > 0) throw new SubmitError(409, 'in_review', { keys: [...new Set(busy.map((path) => parseEntryPath(path)?.key ?? correctionHeadword(path)))] });
 }
 
 // The etymologies shards among `shards` (cardLineShards), for the marker. Two pull requests adding to
@@ -313,7 +324,7 @@ export async function readEntry(repo, oid, path) {
 }
 
 // A reading a join or a discussion names (roadmap § Official base words): an entry file, or an
-// official reading (lib/official.js readingPath). Edits name entry files only (entryLocation).
+// official reading (lib/official.js readingPath).
 export function checkReadingPath(path, field) {
   if (readingKey(path) === null) entryLocation(path, field);
 }
@@ -347,15 +358,23 @@ async function joinedReading(repo, base, join) {
   return reading;
 }
 
-// The official headwords of the `keys` an official dictionary has, key → headword, from their shards
-// on the base branch; one Blobs call.
-async function officialHeadwords(repo, base, keys) {
+// The official readings that have the `keys` now, key → { importedKey, headword }: those the site has
+// respelled, else from their shards on the base branch (one Blobs call). The spelling a respelled reading
+// left stays with its card (scripts/compile.js withOfficial).
+async function officialReadings(repo, base, keys) {
   const paths = [...new Set(keys.map(shardPath))];
-  const texts = await repo.blobs(paths.map((path) => `${base.oid}:${path}`), 'text');
+  const [respelled, texts] = await Promise.all([repo.respelled(), repo.blobs(paths.map((path) => `${base.oid}:${path}`), 'text')]);
+  const respelledTo = new Map(respelled.map(([key, importedKey, headword]) => [key, { importedKey, headword }]));
   const textOf = new Map(paths.map((path, i) => [path, texts[i]]));
-  const found = keys.map((key) => [key, findReading(textOf.get(shardPath(key)) ?? '', key)?.headword]);
-  return new Map(found.filter(([, headword]) => headword !== undefined));
+  const found = keys.map((key) => {
+    const reading = findReading(textOf.get(shardPath(key)) ?? '', key);
+    return [key, respelledTo.get(key) ?? (reading && { importedKey: key, headword: reading.headword })];
+  });
+  return new Map(found.filter(([, reading]) => reading));
 }
+
+// Their headwords, key → headword.
+const officialHeadwords = async (repo, base, keys) => new Map([...(await officialReadings(repo, base, keys))].map(([key, { headword }]) => [key, headword]));
 
 // The commit message line that tells the reviewer (D8) about a headword change, in words rather
 // than an ID; per commit, so a later edit on the same pull request cannot leave it stale. `fresh`:
@@ -400,15 +419,19 @@ async function cardHeadword(repo, base, commit, { path, entry, reading }) {
   const { key } = parseEntryPath(path);
   const official = (await officialHeadwords(repo, base, [key])).get(key);
   if (official !== undefined || reading === undefined || reading === path) return official ?? entry.headword;
+  // the official reading of another pair, which the site does not say was respelled to this one
+  if (readingKey(reading) !== null && readingKey(reading) !== key) throw new SubmitError(400, 'invalid', { issues: [issue('reading', 'not_entry_path')] });
   return (await joinedReading(repo, commit, reading)).headword;
 }
 
 // `reading` names the card of the entry at `path`, so it is of the same (Hanji, reading) pair: any other
-// would let an edit of one's own entry write on someone else's card.
+// would let an edit of one's own entry write on someone else's card. An official reading may have been
+// respelled to it: cardHeadword, which knows, refuses the others.
 function checkCardReading(reading, path) {
   if (reading === undefined) return;
   checkReadingPath(reading, 'reading');
-  if ((readingKey(reading) ?? parseEntryPath(reading).key) !== entryLocation(path, 'path').key) {
+  const { key } = entryLocation(path, 'path');
+  if (readingKey(reading) === null && parseEntryPath(reading).key !== key) {
     throw new SubmitError(400, 'invalid', { issues: [issue('reading', 'not_entry_path')] });
   }
 }
@@ -469,6 +492,11 @@ export async function readEquivalents(env, user, { path, reading }) {
   const { entry, submission } = await editTarget(repo, base, submissions.filter(isOwn(user)), path);
   const commit = submission?.head ?? base;
   const headword = await cardHeadword(repo, base, commit, { path, entry, reading });
+  return equivalentsOf(repo, commit, headword);
+}
+
+// The community's equivalents of the card `headword` at `commit`, { lang: [{ value, source }] }.
+async function equivalentsOf(repo, commit, headword) {
   const texts = await repo.blobs(EQUIVALENT_LANGS.map((lang) => `${commit.oid}:${equivalentPath(lang, headword)}`), 'text');
   const linesOf = (text) => equivalentLines.parse(text).filter((line) => line.headword === headword).map(({ value, source }) => ({ value, source }));
   return Object.fromEntries(EQUIVALENT_LANGS.map((lang, i) => [lang, linesOf(texts[i])]));
@@ -565,7 +593,7 @@ async function editTarget(repo, base, own, path) {
 // Whether anyone but the contributor `id` has an entry or an edit among a card's `rows`, as a cards/ file
 // stores them (an official reading no one has attested is packed, and is no one's contribution).
 const isOthers = (id) => ({ contributor_id, editors }) => contributor_id !== id || editors.some((e) => e.id !== id);
-export const hasOthers = (rows, id) => rows.map(unpackStoredRow).some((row) => row.attestations.some(isOthers(id)));
+export const hasOthers = (rows, id) => rows.map(unpackStoredRow).some((row) => row.attestations.some(isOthers(id)) || row.official?.editors?.some((e) => e.id !== id));
 
 // Whether an edit of the user's own entry `old` waits for the maintainer (maintainer 2026-12-30), or
 // owning one reading would be a way round the review. It does when
@@ -609,6 +637,7 @@ async function isAllNew(repo, base, { paths }) {
 }
 
 export async function submitEdit(env, user, body) {
+  if (readingKey(body.path) !== null) return submitOfficialEdit(env, user, body);
   checkHeadwordChoice(body);
   entryLocation(body.path, 'path');
   checkCardReading(body.reading, body.path);
@@ -683,31 +712,163 @@ export async function submitEdit(env, user, body) {
   // the file list names the entry even when only its card's equivalents change, so the next edit finds
   // this submission; the shards stay out of it, as in submitNew
   const paths = [...changes.keys()];
-  const sha = await repo.createCommit(parent, new Map([...changes, ...shards]), message, user);
-  const equivalentsNote = shards.size === 0 ? [] : ['Equivalents of the card:', '', ...codeBlock(note)];
+  const sections = [
+    ...(shards.size === 0 ? [] : [['Equivalents of the card:', '', ...codeBlock(note)]]),
+    ...(reason === null ? [] : [reasonLines(reason)]),
+  ];
+  return landEdit(repo, user, {
+    submission: target.submission,
+    submissions,
+    parent,
+    changes: new Map([...changes, ...shards]),
+    paths,
+    title,
+    message,
+    subject: codeBlock(pairChanged ? [`${wordLabel(old)} → ${wordLabel(entry)}`] : [body.path]),
+    sections,
+    key: target.location.key,
+    waits,
+  });
+}
 
-  if (target.submission) {
-    const { submission } = target;
+// An edit's one commit, on the open `submission` it adds to or in a new pull request, whose body says
+// what is edited (`subject`) and holds the `sections` (lines each) every such commit adds; `waits`: the
+// maintainer merges it, as an edit overwrites what is there.
+async function landEdit(repo, user, { submission, submissions, parent, changes, paths, title, message, subject, sections, key, waits }) {
+  const sha = await repo.createCommit(parent, changes, message, user);
+  if (submission) {
     // the body's file list and reasons grow before the branch moves, so a request that dies in
     // between leaves the list too long, or a reason whose edit never landed (both harmless), rather
     // than a path missing; the submission was found through its list, so the body holds one, and
     // the new one stays last (markerPaths)
     const all = [...new Set([...submission.paths, ...paths])];
-    if (reason !== null || shards.size > 0 || all.length !== submission.paths.length) {
+    if (sections.length > 0 || all.length !== submission.paths.length) {
       const text = submission.body.replace(MARKER_RE, '').trimEnd();
-      await repo.setBody(submission.number, [text, '', ...(shards.size === 0 ? [] : [...equivalentsNote, '']), ...(reason === null ? [] : [...reasonLines(reason), '']), marker(all)].join('\n'));
+      await repo.setBody(submission.number, [text, '', ...sections.flatMap((lines) => [...lines, '']), marker(all)].join('\n'));
     }
     await repo.moveBranch(submission.branch, sha);
     return { url: submission.url, number: submission.number };
   }
-  const branch = await repo.createBranch(ownBranch(user, `${waits ? WAITING : ''}${target.location.key}`), sha, submissions);
-  const lines = [
-    ...codeBlock(pairChanged ? [`${wordLabel(old)} → ${wordLabel(entry)}`] : [body.path]),
-    ...(shards.size === 0 ? [] : ['', ...equivalentsNote]),
-    ...(reason === null ? [] : ['', ...reasonLines(reason)]),
+  const branch = await repo.createBranch(ownBranch(user, `${waits ? WAITING : ''}${key}`), sha, submissions);
+  return repo.openPullRequest(branch, title, prBody(user, [...subject, ...sections.flatMap((lines) => ['', ...lines])], paths), { byHand: waits });
+}
+
+// The official reading `path` names (`official/<key>`, its key as imported) with its card's correction
+// (roadmap § Editing official readings), from the editor's open submission that changed the card, else
+// the base branch: { reading, correction (null: none yet), file, submission, commit }.
+async function officialTarget(repo, base, own, path) {
+  const reading = await readReading(repo, base.oid, path);
+  const file = correctionPath(reading.headword);
+  const submission = own.find((s) => s.paths.includes(file)) ?? null;
+  const commit = submission?.head ?? base;
+  const [text] = await repo.blobs([`${commit.oid}:${file}`], 'text');
+  return { reading, correction: text === null ? null : JSON.parse(text), file, submission, commit };
+}
+
+// What the 修改 form of an official reading starts from: the reading as it is, its card's changes to the
+// imported examples and 華語, and the community's equivalents.
+export async function readOfficialEdit(env, user, path) {
+  if (readingKey(path) === null) throw new SubmitError(400, 'invalid', { issues: [issue('path', 'not_entry_path')] });
+  const repo = new Repo(env, await installationToken(env));
+  const { base, submissions } = await repo.snapshot();
+  const { reading, correction, commit } = await officialTarget(repo, base, submissions.filter(isOwn(user)), path);
+  const { examples, removedZh } = correction ?? emptyCorrection(reading.headword);
+  return { reading: editableReading(correction, reading), examples, removedZh, equivalents: await equivalentsOf(repo, commit, reading.headword) };
+}
+
+// The form's { added, removed } examples, cleaned: an added one as an entry's, a removed one as it is stored.
+function prepareExampleChange({ added = [], removed = [] } = {}) {
+  if (!Array.isArray(added) || !Array.isArray(removed)) return { change: { added: [], removed: [] }, issues: [issue('examples', 'not_list')] };
+  const clean = (example) => ({ hanji: cleanText(String(example?.hanji ?? '')), tl: cleanText(String(example?.tl ?? '')) });
+  const eachOnce = (examples) => [...new Map(examples.map((example) => [exampleText(example), example])).values()];
+  const change = { added: eachOnce(added.map(clean)), removed: eachOnce(removed.map((example) => ({ hanji: example?.hanji, tl: example?.tl }))) };
+  const issues = [
+    ...change.added.flatMap((example, i) => exampleIssues(`examples[${i}]`, example)),
+    ...change.removed.flatMap((example) => exampleIssues('examples', example, CARD_EXAMPLE_LIMIT)),
   ];
-  // an edit overwrites what is there, so one that touches others' words waits for the maintainer
-  return repo.openPullRequest(branch, title, prBody(user, lines, paths), { byHand: waits });
+  if (change.added.length > MAX_EXAMPLES) issues.push(issue('examples', 'too_many', { max: MAX_EXAMPLES }));
+  return { change, issues };
+}
+
+const isSameSet = (a, b) => a.length === b.length && a.every((value) => b.includes(value));
+
+// An edit of an official reading: the imported files stay, and its card's correction takes the whole
+// reading as edited, what the edit took out of and added to the card's examples, and the official 華語 it
+// took out; a new 華語 joins the community's. Someone else's words always: it needs a reason, and the
+// maintainer merges it (D8, D11).
+async function submitOfficialEdit(env, user, body) {
+  const { change, issues: equivalentIssues } = prepareEquivalentChange(body);
+  const { change: exampleChange, issues: exampleErrors } = prepareExampleChange(body.examples ?? {});
+  const { equivalents: { zh: takenZh = [] }, issues: zhIssues } = prepareEquivalents({ zh: body.removedZh ?? [] });
+  const { reason, issues: reasonIssues } = prepareEditReason(body.reason);
+  const issues = [...equivalentIssues, ...exampleErrors, ...zhIssues, ...reasonIssues];
+  if (issues.length > 0) throw new SubmitError(400, 'invalid', { issues });
+
+  const repo = new Repo(env, await installationToken(env));
+  const { base, submissions } = await repo.snapshot();
+  const { reading, correction, file, submission, commit } = await officialTarget(repo, base, submissions.filter(isOwn(user)), body.path);
+  const { key: importedKey, headword } = reading;
+  const old = editableReading(correction, reading);
+  const { entry } = draftEntry({ ...body, examples: [] }, body, {});
+  const edited = Object.fromEntries(READING_FIELDS.map((name) => [name, entry[name]]));
+  // the form lists them in its own order, which is no change
+  for (const name of ['accents', 'tags']) if (Array.isArray(edited[name]) && isSameSet(old[name], edited[name])) edited[name] = old[name];
+  const { editors } = correction?.readings[importedKey] ?? { editors: [] };
+  const corrected = { ...edited, editors: nextEditors({ contributor_id: null, editors }, user) };
+  const readingErrors = correctedReadingIssues(corrected, headword, reading.tags.length);
+  if (readingErrors.length > 0) throw new SubmitError(400, 'invalid', { issues: readingErrors });
+
+  const was = correction ?? emptyCorrection(headword);
+  // an official 華語 given again is back in the import's list, not one more of the community's
+  const backZh = (change.added.zh ?? []).filter((value) => was.removedZh.includes(value));
+  const ownZh = (change.added.zh ?? []).filter((value) => !backZh.includes(value));
+  const { zh: _, ...otherLangs } = change.added;
+  const added = { ...otherLangs, ...(ownZh.length > 0 && { zh: ownZh }) };
+  const next = {
+    headword,
+    readings: { ...was.readings, [importedKey]: corrected },
+    examples: mergeExamples(was.examples, exampleChange),
+    removedZh: [...new Set([...was.removedZh.filter((value) => !backZh.includes(value)), ...takenZh])],
+  };
+  const { shards, note } = await editedShards(repo, commit, headword, { added, removed: change.removed }, user.login);
+  const cardPart = ({ examples, removedZh }) => JSON.stringify([examples, removedZh]);
+  if (JSON.stringify(edited) === JSON.stringify(old) && cardPart(next) === cardPart(was) && shards.size === 0) throw new SubmitError(400, 'unchanged');
+
+  const key = await entryKey(corrected.hanji, corrected.tl);
+  if (key !== importedKey) {
+    // each official reading has a spelling of its own: neither an imported one's nor a respelled one's
+    const holder = (await officialReadings(repo, base, [key])).get(key);
+    if (holder && holder.importedKey !== importedKey) throw new SubmitError(409, 'already_submitted', { keys: [key] });
+  }
+  const others = submissions.filter((s) => s !== submission);
+  if (isTouched(others, file)) throw new SubmitError(409, 'in_review', { keys: [key] });
+  if (!submission) checkCaps(env, user, submissions);
+  else if (submission.commits >= MAX_SUBMISSION_COMMITS) throw new SubmitError(429, 'cap_contributor');
+
+  const show = (value) => (Array.isArray(value) ? value.join('、') : value);
+  const changes = [
+    ...READING_FIELDS.filter((name) => JSON.stringify(old[name]) !== JSON.stringify(edited[name])).map((name) => `${name}: ${show(old[name])} → ${show(edited[name])}`),
+    ...exampleChange.removed.map((example) => `- example: ${wordLabel(example)}`),
+    ...exampleChange.added.map((example) => `+ example: ${wordLabel(example)}`),
+    ...takenZh.map((value) => `- zh: ${value} (official)`),
+    ...backZh.map((value) => `+ zh: ${value} (official)`),
+    ...note,
+  ];
+  const lent = key !== importedKey && reading.otherAccents ? [`The old spelling also gave accents to 教典 詞目 ${reading.otherAccents.map(({ id }) => id).join(', ')}; that card loses them.`, ''] : [];
+  const title = `edit ${safeLabel(old)}`;
+  return landEdit(repo, user, {
+    submission,
+    submissions,
+    parent: commit,
+    changes: new Map([[file, serializeCorrection(next)], ...shards]),
+    paths: [file],
+    title,
+    message: title,
+    subject: codeBlock([`${wordLabel(old)} (${reading.sources.map(({ source, id }) => `${source} ${id}`).join(', ')})`]),
+    sections: [[...lent, 'Changes:', '', ...codeBlock(changes)], reasonLines(reason)],
+    key: importedKey,
+    waits: true,
+  });
 }
 
 // The signed-in contributor's open submissions, entry by entry: what `search.json` cannot show yet.
@@ -716,9 +877,14 @@ export async function submitEdit(env, user, body) {
 export async function listOwn(env, user) {
   const repo = new Repo(env, await installationToken(env));
   const { submissions } = await repo.snapshot();
-  const files = submissions.filter(isOwn(user)).flatMap((s) => s.paths.filter(parseEntryPath).map((path) => ({ path, submission: s })));
+  const files = submissions.filter(isOwn(user)).flatMap((s) => s.paths.filter((path) => parseEntryPath(path) || correctionHeadword(path)).map((path) => ({ path, submission: s })));
   const texts = await repo.blobs(files.map(({ path, submission }) => `${submission.head.oid}:${path}`), 'text');
-  return files.flatMap(({ path, submission }, i) =>
-    texts[i] === null ? [] : [{ path, entry: JSON.parse(texts[i]), pullRequest: { url: submission.url, number: submission.number } }],
-  );
+  return files.flatMap(({ path, submission }, i) => {
+    if (texts[i] === null) return [];
+    const stored = JSON.parse(texts[i]);
+    const pullRequest = { url: submission.url, number: submission.number };
+    if (parseEntryPath(path)) return [{ path, entry: stored, pullRequest }];
+    // the card's readings this contributor edited, each under its own path
+    return Object.entries(stored.readings).filter(([, { editors }]) => editors.some((e) => e.id === user.id)).map(([key, entry]) => ({ path: readingPath(key), entry, pullRequest }));
+  });
 }

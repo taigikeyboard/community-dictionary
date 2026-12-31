@@ -2,11 +2,11 @@ import { authorizeUrl, exchangeCode, api, revokeToken, scopeToken } from './gith
 import { cookie, randomToken, readCookie, seal, sign, unseal, verify, base64url } from './session.js';
 import { isHeadwordId, issue, isAccountId, LOGIN_RE, QUESTION_NUMBER_RE } from '../../lib/entry.js';
 import { answerQuestion, askQuestion, postComment, readDiscussion, readQuestion, readQuestions, readRecentComments } from './discussion.js';
-import { listOwn, readEquivalents, submitEdit, submitEtymology, submitNew, SubmitError } from './submit.js';
+import { listOwn, readEquivalents, readOfficialEdit, submitEdit, submitEtymology, submitNew, SubmitError } from './submit.js';
 
 // Submission Worker: GitHub sign-in for the static site, the endpoints that turn a filled-in form
 // into a pull request, a headword's discussion and the 問問題 questions. Routes: GET /login,
-// /callback, /session, /mine, /equivalents, /discussion, /comments, /questions, /question; POST /logout, /submit (new, or
+// /callback, /session, /mine, /equivalents, /official-edit, /discussion, /comments, /questions, /question; POST /logout, /submit (new, or
 // an edit when the body names a path), /etymology, /comment, /question, /answer.
 
 // __Host-: Secure, Path=/ and no Domain, so a sibling *.taigikeyboard.tw page cannot plant one.
@@ -269,6 +269,11 @@ async function route(env, request, ctx) {
       const user = await currentUser(env, request);
       if (!user) return json(env, request, 401, { error: 'signed_out' });
       return json(env, request, 200, { submissions: await listOwn(env, user) });
+    }
+    if (pathname === '/official-edit') {
+      const user = await currentUser(env, request);
+      if (!user) return json(env, request, 401, { error: 'signed_out' });
+      return json(env, request, 200, await readOfficialEdit(env, user, new URL(request.url).searchParams.get('path')));
     }
     if (pathname === '/equivalents') {
       const user = await currentUser(env, request);

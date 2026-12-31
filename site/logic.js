@@ -126,7 +126,7 @@ export function searchEquivalents(rows, query, { lang, limit = 50, skip = new Se
 const ownTagsOf = new WeakMap();
 function ownTags(rows) {
   if (!ownTagsOf.has(rows)) {
-    ownTagsOf.set(rows, new Set(rows.flatMap((row) => row.attestations.flatMap((a) => a.tags)).filter((tag) => !TAG_BY_NAME.has(tag))));
+    ownTagsOf.set(rows, new Set(rows.flatMap((row) => [...row.attestations.flatMap((a) => a.tags), ...(row.official?.editors ? row.official.tags : [])]).filter((tag) => !TAG_BY_NAME.has(tag))));
   }
   return ownTagsOf.get(rows);
 }
@@ -180,9 +180,12 @@ export function wordsWithTag(rows, tag, { official = true } = {}) {
 // else its GitHub login), the GitHub login it was given from under credited names unless it came
 // from iTaigi (the homepage pictures link logins), and its editors.
 const namesOf = (a) => [...credit(a), ...(fromItaigi(a) ? [] : [a.contributor]), ...a.editors.map((e) => e.login)];
+// the logins that edited a row's official reading (roadmap § Editing official readings)
+const officialEditors = (row) => row.official?.editors?.map((e) => e.login) ?? [];
+const rowNames = (row) => [...row.attestations.flatMap(namesOf), ...officialEditors(row)];
 
 // Every word one person gave or edited, for their card page.
-export const wordsByContributor = (rows, name) => rows.filter((row) => row.attestations.some((a) => namesOf(a).includes(name)));
+export const wordsByContributor = (rows, name) => rows.filter((row) => row.attestations.some((a) => namesOf(a).includes(name)) || officialEditors(row).includes(name));
 
 // The name iTaigi credits a word to when its author left none: not a person, so no line in the index.
 export const ANONYMOUS = '匿名';
@@ -196,7 +199,11 @@ export function contributorIndex(rows) {
   const listed = new Set();
   const site = new Set();
   for (const row of rows) {
-    for (const name of new Set(row.attestations.flatMap(namesOf))) counts.set(name, (counts.get(name) ?? 0) + 1);
+    for (const name of officialEditors(row)) {
+      listed.add(name);
+      site.add(name);
+    }
+    for (const name of new Set(rowNames(row))) counts.set(name, (counts.get(name) ?? 0) + 1);
     for (const a of row.attestations) {
       const credited = credit(a);
       const editors = a.editors.map((e) => e.login);
@@ -222,7 +229,7 @@ export function bylineOf(row) {
   const credited = official.length > 0 ? row.attestations.filter((a) => !fromImport(a)) : row.attestations;
   const names = [...new Set(credited.flatMap(credit))];
   const contributors = names.filter((name) => name !== ANONYMOUS).map((name) => ({ name, provenance: credited.find((a) => credit(a).includes(name)).provenance }));
-  const editors = [...new Set(credited.flatMap((a) => a.editors.map((e) => e.login)))].filter((login) => !names.includes(login));
+  const editors = [...new Set([...credited.flatMap((a) => a.editors.map((e) => e.login)), ...officialEditors(row)])].filter((login) => !names.includes(login));
   const itaigi = official.length === 0 && row.attestations.some(fromItaigi) ? [ITAIGI_LINK] : [];
   return { contributors, editors, sources: [...itaigi, ...official] };
 }
@@ -238,10 +245,7 @@ export const cardEtymology = (group) => group.find((row) => row.etymology)?.etym
 // A reading's accents as a card lists them: the official ones, then each attestation's, 其他 shown
 // as its places, once each.
 export const rowAccents = (row) => [
-  ...new Set([
-    ...(row.official?.accents ?? []),
-    ...row.attestations.flatMap((a) => a.accents.flatMap((accent) => (accent === ACCENT_OTHER && a.place ? splitPlaces(a.place) : accent))),
-  ]),
+  ...new Set([...(row.official ? [row.official] : []), ...row.attestations].flatMap(({ accents, place }) => accents.flatMap((accent) => (accent === ACCENT_OTHER && place ? splitPlaces(place) : accent)))),
 ];
 
 // Every headword's readings, in search.json order, for one rows array (built once per array).
@@ -266,7 +270,7 @@ function borrowedByHeadword(rows) {
     index = new Map();
     for (const row of rows) {
       for (const { headword, source, id, accents } of row.official?.otherAccents ?? []) {
-        const view = { key: row.key, hanji: row.hanji, tl: row.tl, headword, poj: row.poj, tps: row.tps, official: { sources: [{ source, id }], accents }, attestations: [] };
+        const view = { key: row.key, hanji: row.hanji, tl: row.tl, headword, poj: row.poj, tps: row.tps, borrowed: true, official: { sources: [{ source, id }], accents }, attestations: [] };
         index.set(headword, [...(index.get(headword) ?? []), view]);
       }
     }
@@ -303,10 +307,13 @@ export const officialSources = (row) =>
       return { name, short, href: page(id) };
     }) ?? [];
 
+// A row's key in official/, which a respelling leaves as it was (lib/corrections.js); any other row's own.
+export const officialKey = (row) => row.official?.importedKey ?? row.key;
+
 // The reading a join or a discussion names for a row (roadmap § Headwords, § Official base words):
 // an official row follows its official reading's headword, so `official/<key>`; any other row
 // follows its earliest attestation (compile.js orders them by date), so that entry's file.
-export const joinTarget = (row) => (row.official ? readingPath(row.key) : entryPath(row.attestations[0].contributor, row.key));
+export const joinTarget = (row) => (row.official ? readingPath(officialKey(row)) : entryPath(row.attestations[0].contributor, row.key));
 
 // The word spelled (hanji, tl), for its card page, among indexed rows: matched by the key's
 // normalization, so a link written with other spacing or case still finds it.
@@ -354,7 +361,10 @@ export function wordPath({ tl, key }) {
 // leading it, so a reading added later, even one listed first, leaves the address as it was.
 export const pageReading = (group) =>
   group.find((row) => row.key === headwordOf(row)) ?? group.find((row) => row.official?.main) ?? group.find((row) => row.official) ?? group[0];
-export const wordRoute = (group) => wordPath(pageReading(group));
+export function wordRoute(group) {
+  const reading = pageReading(group);
+  return wordPath({ tl: reading.tl, key: officialKey(reading) });
+}
 // a pathname → the key's start in it, or null
 export const pageKeyOf = (pathname) => /\/word\/(?:[a-z-]+-)?([0-9a-f]{8})(?:\.html)?\/?$/.exec(pathname)?.[1] ?? null;
 // #/word/<hanji>/<tl>: the word page's address until 2026-12-29, in links shared before; and for a
@@ -367,11 +377,13 @@ export const refRoute = (hanji, tl) => `#/ref/${encodeURIComponent(hanji)}/${enc
 // word was borrowed from) by the reading's key,
 // which official readings have too
 export const editRoute = (login, key) => `#/edit/${login}/${key}`;
+// the 修改 page of an official reading, by its key in official/ ("official" could be a login)
+export const officialEditRoute = (key) => `#/edit-official/${key}`;
 export const attestRoute = (key) => `#/attest/${key}`;
 export const addReadingRoute = (key) => `#/add/${key}`;
 export const addEtymologyRoute = (key) => `#/etymology/${key}`;
 const EDIT_ROUTE_RE = /^#\/edit\/([^/]+)\/([0-9a-f]{16})$/;
-const READING_ROUTE_RE = /^#\/(attest|add|etymology)\/([0-9a-f]{16})$/;
+const READING_ROUTE_RE = /^#\/(attest|add|etymology|edit-official)\/([0-9a-f]{16})$/;
 // 問問題: the list and ask box, with the box's title prefilled from `ask` (the 揣詞 page's query), and
 // one question by its discussion number
 export function questionsRoute(ask = '') {

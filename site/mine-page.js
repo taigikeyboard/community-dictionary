@@ -1,9 +1,11 @@
-import { cardEquivalents, currentUser, ownSubmissions, signIn } from './account.js';
+import { correctExamples } from '../lib/corrections.js';
+import { readingKey, readingPath } from '../lib/official.js';
+import { cardEquivalents, currentUser, officialEdit, ownSubmissions, signIn } from './account.js';
 import { REPO_URL } from './config.js';
 import { loadCardByKey, loadRows } from './data.js';
 import { h } from './dom.js';
 import { githubIcon, icon } from './icons.js';
-import { editRoute, headwordGroups, joinTarget, wordLink, wordRoute, wordTitle } from './logic.js';
+import { editRoute, headwordGroups, joinTarget, officialEditRoute, officialKey, wordLink, wordRoute, wordTitle } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { renderSubmit } from './submit-page.js';
 import { t } from './strings.js';
@@ -32,8 +34,10 @@ function collectedBy(rows, user) {
   );
 }
 
-// An open submission's file as the same shape; its path names the login and key.
+// An open submission's file as the same shape; its path names the login and key, or an official reading (no login).
 function inReview(submission) {
+  const key = readingKey(submission.path);
+  if (key !== null) return { key, login: null, ...submission.entry, pullRequest: submission.pullRequest };
   const [, login, file] = submission.path.split('/');
   const { entry } = submission;
   return { key: file.replace(/\.json$/, ''), login, hanji: entry.hanji, tl: entry.tl, entry, pullRequest: submission.pullRequest };
@@ -55,7 +59,7 @@ function mineItem(word) {
     { class: 'mine-item' },
     h('a', { class: 'mine-word', href: word.page ?? wordLink(word.hanji, word.tl) }, wordTitle(word)),
     word.hanji ? h('span', { class: 'mine-tl tl' }, word.tl) : null,
-    h('span', { class: 'mine-actions' }, github, iconLink(editRoute(word.login, word.key), t('card.edit'), icon('edit'))),
+    h('span', { class: 'mine-actions' }, github, iconLink(word.login === null ? officialEditRoute(word.key) : editRoute(word.login, word.key), t('card.edit'), icon('edit'))),
   );
 }
 
@@ -87,31 +91,66 @@ export function renderMine() {
   });
 }
 
-// The 修改 page for entries/<login>/<key>.json: the copy in the signed-in contributor's open
-// submission when there is one (the Worker edits that branch), else the collected one, whoever
-// contributed it.
-export function renderEdit(login, key) {
+// A 修改 page: signed in, `load(user)` gives what the form edits (renderSubmit's `edit`), or null when
+// there is no such reading.
+function editPage(load) {
   document.title = pageTitle(t('edit.title'));
   const body = h('div', { class: 'mine' }, h('p', { class: 'empty' }, t('data.loading')));
   view.replaceChildren(backButton(), hero(t('edit.title')), body);
-  const path = `entries/${login}/${key}.json`;
   currentUser().then(async (user) => {
     if (!body.isConnected) return;
     if (!user) return body.replaceChildren(signInPrompt());
     try {
-      const [submissions, rows] = await Promise.all([ownSubmissions(), loadRows()]);
+      const edit = await load(user);
       if (!body.isConnected) return;
-      const row = rows.find((r) => r.key === key);
-      const collected = row?.attestations.find((a) => a.contributor === login);
-      const found = submissions.map(inReview).find((word) => word.login === login && word.key === key)
-        ?? (collected && { entry: { ...spelling(row), ...collected } });
-      if (!found) return body.replaceChildren(h('p', { class: 'empty with-mascot' }, t('edit.notFound')));
-      const reading = row && joinTarget(row);
-      const [equivalents, card] = await Promise.all([cardEquivalents(path, reading), loadCardByKey(key)]);
-      if (!body.isConnected) return;
-      renderSubmit({ edit: { path, key, entry: found.entry, isOwner: found.entry.contributor_id === user.id, user, rows, reading, equivalents, officialZh: card?.officialZh ?? [] } });
+      if (!edit) return body.replaceChildren(h('p', { class: 'empty with-mascot' }, t('edit.notFound')));
+      renderSubmit({ edit });
     } catch {
       body.replaceChildren(h('p', { class: 'empty' }, t('data.loadError')));
     }
   });
 }
+
+// The 修改 page for entries/<login>/<key>.json: the copy in the signed-in contributor's open
+// submission when there is one (the Worker edits that branch), else the collected one, whoever
+// contributed it.
+export const renderEdit = (login, key) => editPage(async (user) => {
+  const path = `entries/${login}/${key}.json`;
+  const [submissions, rows] = await Promise.all([ownSubmissions(), loadRows()]);
+  const row = rows.find((r) => r.key === key);
+  const collected = row?.attestations.find((a) => a.contributor === login);
+  const found = submissions.map(inReview).find((word) => word.login === login && word.key === key)
+    ?? (collected && { entry: { ...spelling(row), ...collected } });
+  if (!found) return null;
+  const reading = row && joinTarget(row);
+  const [equivalents, card] = await Promise.all([cardEquivalents(path, reading), loadCardByKey(key)]);
+  return { path, key, entry: found.entry, isOwner: found.entry.contributor_id === user.id, user, rows, reading, equivalents, officialZh: card?.officialZh ?? [] };
+});
+
+// The 修改 page of an official reading (roadmap § Editing official readings), by its key in official/: the
+// reading and its card's examples and 華語 as they are, with the contributor's own edit in review.
+export const renderOfficialEdit = (key) => editPage(async (user) => {
+  const path = readingPath(key);
+  const loading = Promise.all([officialEdit(path), loadCardByKey(key)]);
+  // an unknown key fails there too, and is told as one below
+  loading.catch(() => {});
+  const rows = await loadRows();
+  const row = rows.find((r) => r.official && officialKey(r) === key);
+  if (!row) return null;
+  const [stored, card] = await loading;
+  // the card's own, not those quoted from other words
+  const examples = [...card.examples.values()].flat().filter((example) => !example.id);
+  const officialZh = card.officialZh.filter((value) => !stored.removedZh.includes(value));
+  const community = stored.equivalents.zh.filter(({ value }) => !officialZh.includes(value));
+  return {
+    path,
+    key: row.key,
+    entry: { ...stored.reading, examples: correctExamples(examples, stored.examples) },
+    isOwner: false,
+    user,
+    rows,
+    equivalents: { ...stored.equivalents, zh: [...officialZh.map((value) => ({ value, source: '' })), ...community] },
+    officialZh: [],
+    official: { zh: officialZh, communityZh: stored.equivalents.zh.map(({ value }) => value) },
+  };
+});

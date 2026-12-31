@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { compile, onTheirCards } from './compile.js';
 import { unpackOfficialRow } from '../lib/official.js';
 import { MAINTAINED_FILE } from '../lib/entry.js';
-import { correctedEquivalents, maintainedEntries, readCardEdits, readHistory } from './edits.js';
+import { correctedEquivalents, maintainedEntries, readCardEdits, readCorrectionEdits, readHistory } from './edits.js';
 import { addedTimes, buildHome } from './home.js';
 import { romanize } from './romanize.js';
 import { cut, siteOf, writeWordPages } from './word-pages.js';
@@ -54,7 +54,7 @@ else {
   // a card shows the lines on its words' own headwords too, so their changes with them
   const lines = [...changes].flatMap(([headword, list]) => list.map((change) => ({ headword, change })));
   const cardChanges = new Map([...Map.groupBy(onTheirCards(lines, compiled.checked, compiled.rows), ({ headword }) => headword)].map(([headword, list]) => [headword, list.map(({ change }) => change)]));
-  const { words, pages, addresses } = writeWordPages(dist, siteOf(page), edits, { changes: cardChanges, born });
+  const { words, pages, addresses } = writeWordPages(dist, siteOf(page), edits, { changes: cardChanges, born, corrections: readCorrectionEdits(root, compiled.imported) });
   console.log(`build-site: ${pages} word pages, ${words} of them listed, ${addresses} addresses → dist/sitemap.xml`);
   console.log('build-site: dist/ ready');
 }

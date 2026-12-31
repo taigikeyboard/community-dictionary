@@ -300,7 +300,7 @@ test('validatePullRequest (submission): files outside entries/, foreign author, 
   git(['merge', '-q', '--no-edit', 'main']);
   const merge = git(['rev-parse', 'HEAD']);
   assert.deepEqual(validatePullRequest(root, base, merge, 'submission').errors, [
-    '.github/workflows/evil.yml: a submission may only change entries/ and equivalents/ and add to etymologies/',
+    '.github/workflows/evil.yml: a submission may only change entries/, corrections/ and equivalents/ and add to etymologies/',
     `${outside}: .github/workflows/evil.yml belongs to contributor unknown, not commit author 583231`,
     `${bot}: author someone@example.com is not a GitHub noreply address <id>+<login>@users.noreply.github.com`,
     `${merge}: a submission may not contain merge commits`,
@@ -316,14 +316,14 @@ test('validatePullRequest (submission): equivalents gain the author’s lines an
   write(shard, `${line(KEY, '八', 'octocat')}\n`);
   const added = commit(OCTOCAT, 'add');
   const headwords = new Set([KEY]);
-  assert.deepEqual(validatePullRequest(root, base, added, 'submission', headwords), { errors: [], commits: 1 });
+  assert.deepEqual(validatePullRequest(root, base, added, 'submission', { headwords }), { errors: [], commits: 1 });
 
   // another login's credit, a headword no reading has
   const other = 'ffffffffffffffff';
   write(shard, `${line(KEY, '八', 'octocat')}\n${line(KEY, '捌', 'mallory')}\n`);
   write(`equivalents/zh/${other.slice(0, 2)}.jsonl`, `${line(other, '九', 'octocat')}\n`);
   const foreign = commit(OCTOCAT, 'foreign');
-  assert.deepEqual(validatePullRequest(root, added, foreign, 'submission', headwords).errors, [
+  assert.deepEqual(validatePullRequest(root, added, foreign, 'submission', { headwords }).errors, [
     `equivalents/zh/ff.jsonl line ${line(other, '九', 'octocat')} is not on the headword of any reading`,
     `${foreign}: ${shard} line ${line(KEY, '捌', 'mallory')} must name commit author octocat as its source`,
   ]);
@@ -336,7 +336,7 @@ test('validatePullRequest (submission): equivalents gain the author’s lines an
   commit(OCTOCAT, 'add a word');
   word(other);
   const moved = commit(OCTOCAT, 'split');
-  assert.deepEqual(validatePullRequest(root, base, moved, 'submission', new Set([KEY, other])).errors, [
+  assert.deepEqual(validatePullRequest(root, base, moved, 'submission', { headwords: new Set([KEY, other]) }).errors, [
     `${shard} line ${line(KEY, '八', 'octocat')} is not on the headword of an entry this pull request writes`,
   ]);
 
@@ -354,8 +354,8 @@ test('validatePullRequest (submission): equivalents gain the author’s lines an
   const changed = commit(OCTOCAT, 'change');
   rmSync(join(root, shard));
   const deleted = commit(OCTOCAT, 'delete');
-  assert.deepEqual(validatePullRequest(root, added, changed, 'submission', headwords).errors, []);
-  assert.deepEqual(validatePullRequest(root, added, deleted, 'submission', headwords).errors, []);
+  assert.deepEqual(validatePullRequest(root, added, changed, 'submission', { headwords }).errors, []);
+  assert.deepEqual(validatePullRequest(root, added, deleted, 'submission', { headwords }).errors, []);
 
   // two cards in one commit
   git(['reset', '-q', '--hard', added]);
@@ -364,7 +364,7 @@ test('validatePullRequest (submission): equivalents gain the author’s lines an
   rmSync(join(root, shard));
   rmSync(join(root, 'equivalents/en/ff.jsonl'));
   const wide = commit(OCTOCAT, 'wide');
-  assert.deepEqual(validatePullRequest(root, both, wide, 'submission', headwords).errors, [
+  assert.deepEqual(validatePullRequest(root, both, wide, 'submission', { headwords }).errors, [
     `${wide}: a submission commit may take equivalents out of one card only, not ${other}, ${KEY}`,
   ]);
 });
@@ -419,7 +419,7 @@ test('validatePullRequest: official/ changes only through the import', async (t)
   const head = commit(OCTOCAT, 'import');
   assert.deepEqual(validatePullRequest(root, base, head, 'import').errors, ['README.md: an official import may only change official/']);
   assert.deepEqual(validatePullRequest(root, base, head, 'outside').errors, ['official/0a.jsonl: official readings change only through the weekly import']);
-  assert.ok(validatePullRequest(root, base, head, 'submission').errors.includes('official/0a.jsonl: a submission may only change entries/ and equivalents/ and add to etymologies/'));
+  assert.ok(validatePullRequest(root, base, head, 'submission').errors.includes('official/0a.jsonl: a submission may only change entries/, corrections/ and equivalents/ and add to etymologies/'));
 });
 
 test('validatePullRequest (outside): entries/ is off limits, other files are not', async (t) => {
@@ -487,13 +487,13 @@ test('validatePullRequest (submission): an origin goes on any reading’s headwo
   write('etymologies/aa.jsonl', `${line(known, '切手')}\n`);
   const added = commit(OCTOCAT, 'add');
   const headwords = new Set([known]);
-  assert.deepEqual(validatePullRequest(root, base, added, 'submission', headwords), { errors: [], commits: 1 });
-  assert.deepEqual(validatePullRequest(root, base, added, 'outside', headwords).errors, ['etymologies/aa.jsonl: etymologies change only through the maintainers and the submission form']);
+  assert.deepEqual(validatePullRequest(root, base, added, 'submission', { headwords }), { errors: [], commits: 1 });
+  assert.deepEqual(validatePullRequest(root, base, added, 'outside', { headwords }).errors, ['etymologies/aa.jsonl: etymologies change only through the maintainers and the submission form']);
 
   write('etymologies/aa.jsonl', `${line(known, '郵便', 'mallory')}\n`);
   write('etymologies/ff.jsonl', `${line('ffffffffffffffff', '切手')}\n`);
   const foreign = commit(OCTOCAT, 'foreign');
-  assert.deepEqual(validatePullRequest(root, added, foreign, 'submission', headwords).errors, [
+  assert.deepEqual(validatePullRequest(root, added, foreign, 'submission', { headwords }).errors, [
     `etymologies/ff.jsonl line ${line('ffffffffffffffff', '切手')} is not on the headword of any reading`,
     `${foreign}: etymologies/aa.jsonl must keep its other lines, in order, in a submission`,
     `${foreign}: etymologies/aa.jsonl line ${line(known, '郵便', 'mallory')} must name commit author octocat as its source`,

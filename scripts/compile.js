@@ -3,11 +3,12 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { AUDIO_SOURCES, audioText, MANIFEST_PATH, parseManifest } from '../lib/audio.js';
 import { cardsFile, credit, fromItaigi, pairText, splitPlaces } from '../lib/entry.js';
-import { foldSearch, headwordGroups, LOANWORD_TAG, pageReading, rowTags } from '../site/logic.js';
+import { foldSearch, headwordGroups, LOANWORD_TAG, officialKey, pageReading, rowTags } from '../site/logic.js';
 import { officialHeadword, packOfficialRow, RELATION_KINDS } from '../lib/official.js';
 import { packReferenceRow, REFERENCE_FILE } from '../lib/reference.js';
 import { EQUIVALENT_LANGS } from '../lib/equivalents.js';
-import { checkEquivalents, checkEtymologies, checkOfficial, checkTree } from './check-tree.js';
+import { applyCorrections, CORRECTIONS_DIR, RESPELLED_FILE, respelledReadings } from '../lib/corrections.js';
+import { checkCorrections, checkEquivalents, checkEtymologies, checkOfficial, checkTree } from './check-tree.js';
 import { quotedExamples } from './quoted-examples.js';
 import { buildReference, readReference, referenceSummary } from './reference.js';
 
@@ -45,9 +46,11 @@ export function groupEntries(checked) {
 
 // Community words first (maintainer 2026-11-28: 「社群詞優先，再照台羅字母」), then iTaigi's, then
 // official readings no one has attested; each by case- and tone-free Tâi-lô, words starting with a
-// letter before those starting with punctuation or Hanji.
+// letter before those starting with punctuation or Hanji. An unattested reading someone corrected comes
+// before the untouched ones, as search.json holds it (isUntouched).
+const isUntouched = (row) => row.attestations.length === 0 && !row.official.editors;
 function orderRows(rows) {
-  const tier = (row) => (row.attestations.length === 0 ? 2 : row.attestations.every(fromItaigi) ? 1 : 0);
+  const tier = (row) => (row.attestations.length === 0 ? (isUntouched(row) ? 3 : 2) : row.attestations.every(fromItaigi) ? 1 : 0);
   const order = new Map(rows.map((row) => [row, [tier(row), ...tlOrder(row.tl)]]));
   rows.sort((a, b) => {
     const [x, y] = [order.get(a), order.get(b)];
@@ -73,15 +76,15 @@ export function orderReference(rows) {
 
 // Community rows plus the official readings (official/*.jsonl): a reading lends a row of its key
 // its spelling, its headword (it outranks every attestation's) and `official` { sources, accents,
-// tags, variant?, main? }; a reading no one attests becomes a row of its own with no attestations.
+// tags, variant?, main? }, and what an edit left (lib/corrections.js: editors?, place?, importedKey?); a reading no one attests becomes a row of its own with no attestations.
 // `otherAccents` entries carry their headword (withOtherHeadwords), so the site can put them on that word's card.
 // A row whose contributed spelling differs (case, spaces) keeps it in `spelled`, so 修改 starts from
 // the entry as written (site/mine-page.js).
 export function withOfficial(rows, readings) {
   const merged = rows.map((row) => ({ ...row }));
   const index = new Map(merged.map((row) => [row.key, row]));
-  for (const { key, hanji, tl, headword, sources, accents, tags, otherAccents, variant, main } of readings) {
-    const official = { sources, accents, tags, ...(otherAccents && { otherAccents }), ...(variant && { variant }), ...(main && { main }) };
+  for (const { key, hanji, tl, headword, sources, accents, tags, otherAccents, variant, main, editors, place, importedKey } of readings) {
+    const official = { sources, accents, tags, ...(otherAccents && { otherAccents }), ...(variant && { variant }), ...(main && { main }), ...(editors && { editors }), ...(place && { place }), ...(importedKey && { importedKey }) };
     const row = index.get(key);
     if (!row) {
       merged.push({ key, hanji, tl, headword, official, attestations: [] });
@@ -89,6 +92,12 @@ export function withOfficial(rows, readings) {
     }
     const spelled = row.hanji === hanji && row.tl === tl ? {} : { spelled: { hanji: row.hanji, tl: row.tl } };
     Object.assign(row, { hanji, tl, headword, official, ...spelled });
+  }
+  // a word given at the spelling a respelled reading left stays on that reading's card: the card's page
+  // is named by that key, and two cards would share it
+  for (const { importedKey, headword } of readings) {
+    const row = importedKey && index.get(importedKey);
+    if (row) row.headword = headword;
   }
   return orderRows(merged);
 }
@@ -190,7 +199,13 @@ export async function writeCards(outDir, rows, stored, examples, extras = new Ma
     }
     return payloads.get(headword);
   };
-  const byFile = Map.groupBy(rows, (row) => cardsFile(row.key));
+  // a respelled official reading is found by its imported key too, which its page's address has
+  const held = new Set(rows.map((row) => row.key));
+  const named = rows.flatMap((row) => {
+    const { importedKey } = row.official ?? {};
+    return [{ key: row.key, headword: row.headword }, ...(importedKey && !held.has(importedKey) ? [{ key: importedKey, headword: row.headword }] : [])];
+  });
+  const byFile = Map.groupBy(named, ({ key }) => cardsFile(key));
   const files = Array.from({ length: 256 }, (_, n) => cardsFile(n.toString(16).padStart(2, '0')));
   await mkdir(join(outDir, 'cards'), { recursive: true });
   await Promise.all(files.map((file) => writeFile(join(outDir, file), `{${(byFile.get(file) ?? []).map((row) => `${JSON.stringify(row.key)}:${payload(row.headword)}`).join(',')}}`)));
@@ -305,8 +320,8 @@ export async function cardRelations(rows, relations) {
   const headwordOf = new Map(await Promise.all([...ids].map(async (id) => [id, await officialHeadword('kautian', id)])));
   const wordOf = new Map(
     headwordGroups(rows, rows).map((group) => {
-      const { hanji, tl, key } = pageReading(group);
-      return [group[0].headword, [hanji, tl, key]];
+      const reading = pageReading(group);
+      return [group[0].headword, [reading.hanji, reading.tl, officialKey(reading)]];
     }),
   );
   const words = (list) => [...new Map(list.map((id) => wordOf.get(headwordOf.get(id))).filter(Boolean).map((word) => [word.join('\n'), word])).values()];
@@ -315,24 +330,27 @@ export async function cardRelations(rows, relations) {
   );
 }
 
-// Writes the dist/ files the header names, and dist/cards/; returns { checked, rows } (the entries and
-// the rows, for onTheirCards), or false (after logging) on invalid entries, official readings, equivalents or etymologies.
+// Writes the dist/ files the header names, and dist/cards/; returns { checked, rows, imported } (the entries and
+// the rows, for onTheirCards; official/'s readings, for the edit history), or false (after logging) on invalid entries, official readings, equivalents or etymologies.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
 // command-line run (`npm run compile`) leaves it out and needs no vendor/ submodule.
 export async function compile(root, { romanize } = {}) {
-  const [{ checked, errors, count }, official, equivalents, etymologies, readings] = await Promise.all([
+  const [{ checked, errors, count }, imported, equivalents, etymologies, readings] = await Promise.all([
     checkTree(root),
     checkOfficial(root),
     checkEquivalents(root),
     checkEtymologies(root),
     readReference(root),
   ]);
-  const problems = [...errors, ...official.errors, ...equivalents.errors, ...etymologies.errors];
+  const { corrections, errors: correctionErrors } = await checkCorrections(root);
+  const problems = [...errors, ...imported.errors, ...correctionErrors, ...equivalents.errors, ...etymologies.errors];
   if (problems.length > 0) {
     for (const e of problems) console.error(e);
-    console.error(`compile: ${problems.length} errors in entries/, official/, equivalents/ or etymologies/; run npm run validate`);
+    console.error(`compile: ${problems.length} errors in entries/, official/, corrections/, equivalents/ or etymologies/; run npm run validate`);
     return false;
   }
+  const { official, skipped } = await applyCorrections(imported, corrections);
+  for (const { headword, reason } of skipped) console.log(`::warning::${CORRECTIONS_DIR}/${headword}.json: ${reason}; the reading is shown as imported`);
   const community = groupEntries(checked);
   const manifest = await readFile(join(root, MANIFEST_PATH), 'utf8').catch((error) => {
     throw new Error(`compile: cannot read ${MANIFEST_PATH} (${error.code}); it is written by scripts/audio-kautian.js`);
@@ -351,14 +369,17 @@ export async function compile(root, { romanize } = {}) {
   const givenOrigins = Map.groupBy(origins, (line) => line.headword);
   const originsByKey = new Map(rows.map((row) => [row.key, (givenOrigins.get(row.headword) ?? []).map(({ lang, word }) => [lang, word])]));
   await writeFile(join(outDir, 'dictionary.csv'), toCsv(community, byKey, originsByKey));
-  // orderRows puts the unattested rows last, so `rows` is already the order the site loads them in
+  await writeFile(join(outDir, RESPELLED_FILE), JSON.stringify(respelledReadings(official.readings)));
+  // orderRows puts the untouched rows last, so `rows` is already the order the site loads them in
   const loadOrder = withEtymologies(withEquivalents(rows, cardEquivalents(official.equivalents, kept)), cardEtymologies(rows, official.etymologies, origins));
-  const attested = loadOrder.filter((row) => row.attestations.length > 0).map((row) => searchRow(row, romanize));
+  const attested = loadOrder.filter((row) => !isUntouched(row)).map((row) => searchRow(row, romanize));
   // packed (lib/official.js); the site unpacks them (site/data.js)
-  const unattested = loadOrder.filter((row) => row.attestations.length === 0).map((row) => packOfficialRow({ ...row, ...romanize?.(row.tl) }));
+  const unattested = loadOrder.filter(isUntouched).map((row) => packOfficialRow({ ...row, ...romanize?.(row.tl) }));
   await writeFile(join(outDir, 'search.json'), `${JSON.stringify(attested)}\n`);
   await writeFile(join(outDir, 'official.json'), `${JSON.stringify(unattested)}\n`);
-  const quoted = quotedExamples(rows, official.examples);
+  const quoted = quotedExamples(rows, official.quotable);
+  // a card whose own examples all came from edits quotes none
+  for (const { headword } of official.examples) quoted.delete(headword);
   const relations = await cardRelations(rows, official.relations);
   const counts = officialCounts(official.equivalents);
   const extras = new Map([...new Set([...relations.keys(), ...counts.keys()])].map((headword) => [headword, { ...relations.get(headword), ...counts.get(headword) }]));
@@ -369,7 +390,7 @@ export async function compile(root, { romanize } = {}) {
   console.log(`compile: ${referenceSummary(reference)}`);
   console.log(`compile: 教典 例句 quoted on ${quoted.size} cards without examples`);
   console.log(`compile: ${count} entry files + ${official.readings.length} official readings → ${attested.length} + ${unattested.length} rows in dist/`);
-  return { checked, rows };
+  return { checked, rows, imported: imported.readings };
 }
 
 if (import.meta.main && !(await compile(process.cwd()))) process.exitCode = 1;

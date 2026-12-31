@@ -9,7 +9,7 @@ import { renderAddEtymology } from './etymology-page.js';
 import { homeWords, sectionHead } from './home.js';
 import { contributorIndex, headwordGroups, pageKeyOf, parseRoute, questionsRoute, wordLink, wordRoute, wordsByContributor, wordsSpelled, wordsWithTag, wordTitle } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
-import { renderEdit, renderMine } from './mine-page.js';
+import { renderEdit, renderOfficialEdit, renderMine } from './mine-page.js';
 import { renderQuestion, renderQuestions } from './questions-page.js';
 import { searchBox } from './search-box.js';
 import { initSettings } from './settings.js';
@@ -204,7 +204,7 @@ async function renderPlain() {
 }
 
 // Hash routes (logic.js parseRoute): the homepage at #/ and any unknown hash, the 揣詞 page at
-// #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 貢獻者 at #/contributors, 修改 at #/edit/<login>/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, 加詞源 at #/etymology/<key>, cards at #/tag/<name> and #/contributor/<name>,
+// #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 貢獻者 at #/contributors, 修改 at #/edit/<login>/<key> and, of an official reading, #/edit-official/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, 加詞源 at #/etymology/<key>, cards at #/tag/<name> and #/contributor/<name>,
 // a word's old link #/word/<hanji>/<tl> (its page is a file, scripts/word-pages.js), a reference word at #/ref/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
 function route() {
   if (plain !== undefined) return void renderPlain().catch((error) => console.warn('plain.cards.failed', error));
@@ -219,6 +219,7 @@ function route() {
   else if (target.page === 'questions') renderQuestions(target.ask);
   else if (target.page === 'question') renderQuestion(target.number);
   else if (target.page === 'edit') renderEdit(target.login, target.key);
+  else if (target.page === 'edit-official') renderOfficialEdit(target.key);
   else if (target.page === 'attest') renderAttest(target.key);
   else if (target.page === 'add') renderAddReading(target.key);
   else if (target.page === 'etymology') renderAddEtymology(target.key);

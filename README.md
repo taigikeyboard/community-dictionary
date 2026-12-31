@@ -55,6 +55,10 @@ main reading). Alongside: `examples.jsonl` (教典 例句), `equivalents.jsonl` 
 `etymologies.jsonl` (教典 詞源), `relations.jsonl` (教典 近義 / 反義),
 `dropped.tsv` (what the import left out). Details: [`official/README.md`](official/README.md).
 
+**Correction** (`corrections/<headword>.json`): what contributors changed on an official card, applied over
+`official/` when the site is built: `{ headword, readings: { <key in official/>: { hanji, tl, accents, place,
+tags, editors } }, examples: { removed, added }, removedZh }`.
+
 **Audio** (`audio/manifest.tsv`): `audioKey tl source id`; `source` is `kautian`, `taigitv`,
 `kungge` (recordings) or `tts` (synthesized; `id` = model and version).
 

@@ -1,7 +1,7 @@
 import { cardsFile, editsFile, entryKey } from '../lib/entry.js';
 import { unpackOfficialRow, unpackStoredRow } from '../lib/official.js';
 import { REFERENCE_FILE, unpackReferenceRow } from '../lib/reference.js';
-import { headwordGroups, headwordOf, indexRows } from './logic.js';
+import { headwordGroups, headwordOf, indexRows, officialKey } from './logic.js';
 
 // The site's data files (built into dist/ by scripts/build-site.js), each fetched once and cached.
 
@@ -97,7 +97,7 @@ export const loadEdits = async (key) => (await cachedJson(editsFile(key))())[key
 // scripts/word-pages.js).
 export function unpackCard(card, key) {
   const rows = card.rows.map(unpackStoredRow);
-  const row = rows.find((stored) => stored.key === key);
+  const row = rows.find((stored) => stored.key === key) ?? rows.find((stored) => officialKey(stored) === key);
   const headword = headwordOf(row);
   const [group] = headwordGroups([row], rows);
   const examples = (card.examples ?? []).map(([hanji, tl, id, rowKey, word]) => (id ? { hanji, tl, id, key: rowKey, word } : { hanji, tl }));

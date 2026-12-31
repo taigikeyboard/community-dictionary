@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, describe, it } from 'node:test';
+import { checkCorrectionFile, correctionPath } from '../lib/corrections.js';
 import { entryKey, serializeEntry } from '../lib/entry.js';
 import { serializeEquivalent } from '../lib/equivalents.js';
 import { etymologyLines } from '../lib/etymologies.js';
@@ -47,6 +48,7 @@ const fakeLimiter = (max) => {
 // maintained.json (scripts/edits.js), from gh.maintained
 const withSite = (github) => async (url, init) => {
   if (String(url).includes('/community-dictionary/maintained.json')) return Response.json(gh.maintained ?? []);
+  if (String(url).includes('/community-dictionary/respelled.json')) return Response.json(gh.respelled ?? []);
   const file = /\/community-dictionary\/cards\/(..)\.json/.exec(String(url));
   if (!file) return github(url, init);
   const rows = [...gh.branches.get('main')].filter(([path]) => path.startsWith('entries/')).map(([path, text]) => {
@@ -467,9 +469,6 @@ describe('new submission', () => {
     closePulls();
     const missing = await post('/submit', { words: [{ hanji: '八', tl: 'pueh' }], join: 'official/0000000000000000', ...form });
     assert.deepEqual([missing.status, missing.data.error], [404, 'not_found']);
-    // an edit names an entry file, never an official reading
-    const edit = await post('/submit', { path: `official/${key}`, hanji: '八', tl: 'peh', ...form });
-    assert.deepEqual([edit.status, edit.data.issues[0].code], [400, 'not_entry_path']);
   });
 
   it('answers not_found for a joined reading that is not on main, invalid for a bad path', async () => {
@@ -1095,6 +1094,98 @@ async function fillQueue(count) {
     assert.equal(res.status, 200);
   }
 }
+
+describe('edit of an official reading', () => {
+  const HEADWORD = 'bbbbbbbbbbbbbbbb';
+  const path = readingPath(KEY);
+  const file = correctionPath(HEADWORD);
+  const official = { key: KEY, hanji: '八', tl: 'pueh', headword: HEADWORD, sources: [{ source: 'kautian', id: '49' }], accents: ['鹿港偏泉腔'], tags: [] };
+  const body = { path, hanji: '八', tl: 'pueh', accents: ['鹿港偏泉腔'], tags: [], place: '', reason: '教典寫毋著。' };
+  const seed = (...readings) => {
+    for (const reading of readings) gh.branches.get('main').set(shardPath(reading.key), `${serializeReading(reading)}\n`);
+  };
+  const stored = () => JSON.parse(gh.branches.get(gh.pulls.at(-1).head.ref).get(file));
+
+  it('writes the card’s correction, never the import, and waits for the maintainer', async () => {
+    seed(official);
+    const main = new Map(gh.branches.get('main'));
+    const taken = { hanji: '八', tl: 'pueh' };
+    const given = { hanji: '八个', tl: 'pueh ê' };
+    const res = await post('/submit', { ...body, tl: 'puih', examples: { removed: [taken, taken], added: [given, { ...given, tl: ' pueh ê ' }] }, removedZh: ['捌'], equivalents: { added: { zh: ['八'] }, removed: {} } });
+    assert.equal(res.status, 200, JSON.stringify(res.data));
+    const text = gh.branches.get(gh.pulls[0].head.ref).get(file);
+    assert.deepEqual(checkCorrectionFile(file, text).errors, []);
+    assert.deepEqual(stored(), {
+      headword: HEADWORD,
+      readings: { [KEY]: { hanji: '八', tl: 'puih', accents: ['鹿港偏泉腔'], place: '', tags: [], editors: [USER] } },
+      examples: { removed: [taken], added: [given] },
+      removedZh: ['捌'],
+    });
+    assert.equal(gh.branches.get(gh.pulls[0].head.ref).get('equivalents/zh/bb.jsonl'), `${serializeEquivalent({ headword: HEADWORD, value: '八', source: 'octocat' })}\n`);
+    assert.deepEqual(gh.branches.get('main'), main);
+    assert.match(gh.pulls[0].head.ref, new RegExp(`^submit/${USER.id}/edit-${KEY}$`));
+    assert.ok(!gh.pulls[0].autoMerge);
+    for (const part of ['tl: pueh → puih', '- example: 八 pueh', '+ example: 八个 pueh ê', '- zh: 捌 (official)', '+ zh: 八', '教典寫毋著。']) assert.ok(gh.pulls[0].body.includes(part), part);
+
+    // the form then starts from it, and a second edit is one more commit there
+    const form = (await get(`/official-edit?path=${path}`)).data;
+    assert.deepEqual([form.reading.tl, form.removedZh, form.equivalents.zh], ['puih', ['捌'], [{ value: '八', source: 'octocat' }]]);
+    assert.equal((await post('/submit', { ...body, tl: 'puih', equivalents: { added: { zh: ['捌'] }, removed: {} } })).status, 200);
+    assert.equal(gh.pulls.length, 1);
+    // an official 華語 given again is back, not one more of the community's
+    assert.deepEqual(stored().removedZh, []);
+    assert.doesNotMatch(gh.branches.get(gh.pulls[0].head.ref).get('equivalents/zh/bb.jsonl'), /捌/);
+    assert.deepEqual((await get('/mine')).data.submissions.map((each) => [each.path, each.entry.tl]), [[path, 'puih']]);
+
+    // one card is in one review at a time
+    const second = await post('/submit', { ...body, tl: 'poeh' }, { user: OTHER });
+    assert.deepEqual([second.status, second.data.error], [409, 'in_review']);
+  });
+
+  it('refuses no reason, no change, a bad example, a taken spelling and an unknown reading', async () => {
+    const peh = { ...official, key: await entryKey('八', 'peh'), tl: 'peh', headword: JOINED };
+    seed(official, peh);
+    const { reason, ...silent } = body;
+    const refused = async (change, status, error) => {
+      const res = await post('/submit', { ...body, ...change });
+      assert.deepEqual([res.status, res.data.error], [status, error], JSON.stringify(res.data));
+    };
+    assert.equal((await post('/submit', { ...silent, tl: 'puih' })).data.issues[0].field, 'reason');
+    await refused({}, 400, 'unchanged');
+    await refused({ examples: { added: [{ hanji: '', tl: '' }], removed: [] } }, 400, 'invalid');
+    await refused({ examples: { added: [], removed: [null] } }, 400, 'invalid');
+    await refused({ tl: 'peh' }, 409, 'already_submitted');
+    // a spelling another official reading was given by an edit
+    gh.respelled = [[await entryKey('八', 'puih'), peh.key, JOINED]];
+    await refused({ tl: 'puih' }, 409, 'already_submitted');
+    await refused({ path: 'official/0000000000000000' }, 404, 'not_found');
+    assert.equal(gh.pulls.length, 0);
+    assert.equal((await get(`/official-edit?path=${path}`, { user: null })).status, 401);
+  });
+
+  it('a respelled official reading: a new word of its spelling, new or old, joins its card, one’s own entry moving there waits', async () => {
+    seed(official);
+    const key = await entryKey('八', 'puih');
+    gh.respelled = [[key, KEY, HEADWORD]];
+    assert.equal((await post('/submit', { ...form, words: [{ hanji: '八', tl: 'puih' }, { hanji: '八', tl: 'pueh' }] })).status, 200);
+    const branch = gh.branches.get(gh.pulls[0].head.ref);
+    assert.equal(JSON.parse(branch.get(`entries/octocat/${key}.json`)).headword, HEADWORD);
+    assert.equal(JSON.parse(branch.get(`entries/octocat/${KEY}.json`)).headword, HEADWORD);
+    closePulls();
+
+    const own = `entries/octocat/${await entryKey('八', 'peh')}.json`;
+    gh.branches.get('main').set(own, serializeEntry({ ...accentEntry(), tl: 'peh', headword: JOINED }));
+    assert.equal((await post('/submit', { ...form, path: own, hanji: '八', tl: 'puih' })).status, 200);
+    assert.match(gh.pulls.at(-1).head.ref, /\/edit-/);
+
+    // the entry's 修改 page may name that reading as its card; an unrelated one it may not
+    const there = `entries/someone/${key}.json`;
+    gh.branches.get('main').set(there, serializeEntry({ ...accentEntry(), tl: 'puih', headword: JOINED, contributor: 'someone', contributor_id: 1 }));
+    assert.equal((await get(`/equivalents?path=${there}&reading=${path}`)).status, 200);
+    gh.respelled = [];
+    assert.equal((await get(`/equivalents?path=${there}&reading=${path}`)).status, 400);
+  });
+});
 
 describe('GitHub call budget (Workers Free plan)', () => {
   const path = `entries/octocat/${KEY}.json`;

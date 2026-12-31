@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, join, relative, sep } from 'node:path';
+import { checkCorrectionFile, CORRECTIONS_DIR } from '../lib/corrections.js';
 import { checkEntryFile, duplicatePairErrors, ENTRIES_DIR } from '../lib/entry.js';
 import { checkEquivalentsFile, EQUIVALENTS_DIR } from '../lib/equivalents.js';
 import { checkEtymologiesFile, ETYMOLOGIES_DIR } from '../lib/etymologies.js';
@@ -113,3 +114,13 @@ async function checkCardLines(root, dir, check) {
 // (roadmap § Etymology): { lines, errors }.
 export const checkEquivalents = (root) => checkCardLines(root, EQUIVALENTS_DIR, checkEquivalentsFile);
 export const checkEtymologies = (root) => checkCardLines(root, ETYMOLOGIES_DIR, checkEtymologiesFile);
+
+// Every file under <root>/corrections (roadmap § Editing official readings): { corrections, errors },
+// sorted by headword.
+export async function checkCorrections(root) {
+  const { lines: corrections, errors } = await checkCardLines(root, CORRECTIONS_DIR, (path, text) => {
+    const { correction, errors } = checkCorrectionFile(path, text);
+    return { lines: correction ? [correction] : [], errors };
+  });
+  return { corrections, errors };
+}

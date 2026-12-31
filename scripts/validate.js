@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
-import { ENTRIES_DIR, isAccountId, nextEditors, NOREPLY_RE, parseEntryPath } from '../lib/entry.js';
+import { applyCorrections, CORRECTIONS_DIR, correctedReadingIssues, correctionHeadword } from '../lib/corrections.js';
+import { ENTRIES_DIR, isAccountId, issueText, nextEditors, NOREPLY_RE, parseEntryPath } from '../lib/entry.js';
 import { EQUIVALENTS_DIR } from '../lib/equivalents.js';
 import { ETYMOLOGIES_DIR } from '../lib/etymologies.js';
 import { OFFICIAL_DIR } from '../lib/official.js';
 import { spellingProblems } from './check-spelling.js';
-import { checkEquivalents, checkEtymologies, checkOfficial, checkTree } from './check-tree.js';
+import { checkCorrections, checkEquivalents, checkEtymologies, checkOfficial, checkTree } from './check-tree.js';
 
-// CI gate: validates every entry file, official shard, equivalents and etymologies file and, for a
-// pull request, who may change entries/, official/, equivalents/ and etymologies/.
+// CI gate: validates every entry file, official shard, correction, equivalents and etymologies file and, for a
+// pull request, who may change entries/, official/, corrections/, equivalents/ and etymologies/.
 //
 //   node scripts/validate.js                          # whole tree (push, local)
 //   node scripts/validate.js --base <sha> --head <sha> # pull request; mode from the PR_* env
@@ -22,6 +23,8 @@ const ENTRIES_PREFIX = `${ENTRIES_DIR}/`;
 const OFFICIAL_PREFIX = `${OFFICIAL_DIR}/`;
 const EQUIVALENTS_PREFIX = `${EQUIVALENTS_DIR}/`;
 const ETYMOLOGIES_PREFIX = `${ETYMOLOGIES_DIR}/`;
+const CORRECTIONS_PREFIX = `${CORRECTIONS_DIR}/`;
+const isCorrectionPath = (path) => path.startsWith(CORRECTIONS_PREFIX);
 const isEquivalentPath = (path) => path.startsWith(EQUIVALENTS_PREFIX);
 const isEtymologyPath = (path) => path.startsWith(ETYMOLOGIES_PREFIX);
 // the shards of what a card holds beyond its readings (lib/card-lines.js)
@@ -32,9 +35,10 @@ const IMPORT_BRANCH_PREFIX = 'official/';
 // import: opened by the GitHub App from an official/* branch → may change official/ only.
 // submission: opened by the GitHub App from any other branch of this repository → ownership checks
 // and the spelling of the readings it adds (headSpellingErrors);
+// corrections/ gains or changes one official reading a commit (commitCorrectionErrors), and
 // etymologies/ only gains lines, equivalents/ also loses those of one card a commit (commitCardLineErrors).
 // member: opened by someone with write access → whole-tree check only, the merge is the review.
-// outside: anyone else → may not change entries/, official/, equivalents/ or etymologies/; entries come through the form.
+// outside: anyone else → may not change entries/, official/, corrections/, equivalents/ or etymologies/; entries come through the form.
 export function pullRequestMode({ author, appLogin, association, headRepo, repo, headRef }) {
   if (appLogin && author === appLogin && headRepo === repo) {
     if (headRef?.startsWith(IMPORT_BRANCH_PREFIX)) return 'import';
@@ -172,8 +176,7 @@ function cardLineChanges(root, from, to, changes) {
 // equivalents out of its entry's card (someone else's only with the maintainer's merge, which the
 // Worker sees to: submitEdit), so one commit takes lines out of one card at most; an origin only the
 // maintainers take out.
-function commitCardLineErrors(root, sha, author, changes) {
-  const { added, removed, cut } = cardLineChanges(root, `${sha}^`, sha, changes);
+function commitCardLineErrors(sha, author, { added, removed, cut }) {
   const cards = new Set(removed.map(({ line }) => line?.headword));
   return [
     ...(cards.size > 1 ? [`${sha}: a submission commit may take equivalents out of one card only, not ${[...cards].join(', ')}`] : []),
@@ -182,6 +185,36 @@ function commitCardLineErrors(root, sha, author, changes) {
       .filter(({ line }) => line?.source !== author.login)
       .map(({ path, text }) => `${sha}: ${path} line ${text} must name commit author ${author.login} as its source`),
   ];
+}
+
+// One submission commit's edit of an official reading (roadmap § Editing official readings): one
+// correction, added or modified, of one reading, whose editors are the old list plus the author; every
+// other reading stays, and equivalents change on the same card alone. A commit that changes the card's
+// examples or 華語 only leaves the readings, one of which already names the author.
+function commitCorrectionErrors(root, sha, author, changes, { added, removed }) {
+  const [change, ...others] = changes.filter((c) => isCorrectionPath(c.path));
+  if (!change) return [];
+  const { status, path } = change;
+  if (others.length > 0) return [`${sha}: a submission commit may edit one official card only, not ${[path, ...others.map((c) => c.path)].join(', ')}`];
+  if (status !== 'A' && status !== 'M') return [`${sha}: ${path} may not be deleted by a submission`];
+  if (changes.some((c) => c.path.startsWith(ENTRIES_PREFIX))) return [`${sha}: ${path} and an entry may not change in one commit`];
+  const readings = (rev) => entryAt(root, rev, path)?.readings ?? {};
+  const [before, after] = [status === 'A' ? {} : readings(`${sha}^`), readings(sha)];
+  const errors = [];
+  const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter((key) => JSON.stringify(before[key]) !== JSON.stringify(after[key]));
+  if (changed.length > 1) errors.push(`${sha}: ${path} may change one reading in a commit, not ${changed.join(', ')}`);
+  for (const key of changed) {
+    const expected = nextEditors({ contributor_id: null, editors: before[key]?.editors ?? [] }, author);
+    if (!after[key]) errors.push(`${sha}: ${path} may not drop reading ${key}`);
+    else if (JSON.stringify(after[key].editors) !== JSON.stringify(expected)) errors.push(`${sha}: ${path} reading ${key} editors must be ${JSON.stringify(expected)}`);
+  }
+  if (changed.length === 0 && !Object.values(after).some(({ editors }) => editors?.some(({ id }) => id === author.id))) {
+    errors.push(`${sha}: ${path} must name commit author ${author.login} as an editor of a reading`);
+  }
+  for (const { path: shard, text, line } of [...added, ...removed]) {
+    if (line?.headword !== correctionHeadword(path)) errors.push(`${sha}: ${shard} line ${text} is not on the card ${path} edits`);
+  }
+  return errors;
 }
 
 // The pull request as a whole: every line it adds sits on some reading's headword at the head
@@ -209,6 +242,29 @@ function headCardLineErrors(root, base, head, changed, headwords) {
     .map(({ path, text }) => `${path} line ${text} is not on the headword of ${isWritten(path) ? 'an entry this pull request writes' : 'any reading'}`);
 }
 
+// The official readings the pull request edits, at its head: a new Tâi-lô is spelled right, the tags are
+// within an entry's limit unless the import had more, and the edit applies (`skipped`: a reading it leaves
+// alone may have been stranded by an import, which is not its fault).
+function headCorrectionErrors(root, base, head, changed, { imported, skipped }) {
+  const files = changed.filter((c) => isCorrectionPath(c.path) && c.status !== 'D');
+  if (files.length === 0) return [];
+  const from = git(root, ['merge-base', base, head]).trim();
+  return files.flatMap(({ status, path }) => {
+    const headword = correctionHeadword(path);
+    const before = status === 'A' ? {} : (entryAt(root, from, path)?.readings ?? {});
+    return Object.entries(entryAt(root, head, path)?.readings ?? {}).flatMap(([key, after]) => {
+      // a file of another shape is checkCorrections' to report
+      if (JSON.stringify(before[key]) === JSON.stringify(after) || typeof after?.tl !== 'string' || !Array.isArray(after.tags)) return [];
+      const { tl: oldTl, tags = [] } = before[key] ?? imported.get(key) ?? {};
+      return [
+        ...(after.tl === oldTl ? [] : spellingProblems(after.tl).map((problem) => `tl: ${problem}`)),
+        ...correctedReadingIssues(after, headword, Math.max(tags.length, imported.get(key)?.tags.length ?? 0)).filter(({ code }) => code === 'too_many').map(issueText),
+        ...skipped.filter((each) => each.headword === headword && each.importedKey === key).map(({ reason }) => reason),
+      ].map((error) => `${path}: ${key} ${error}`);
+    });
+  });
+}
+
 // The spelling of every reading the pull request adds, at its head. A changed (Hanji, reading) pair
 // is a deleted file and an added one; an edit that keeps the reading is not judged on it.
 function headSpellingErrors(root, base, head, changed) {
@@ -225,8 +281,9 @@ function headSpellingErrors(root, base, head, changed) {
 }
 
 // Pull request checks against the commit range base..head, per mode; `headwords`: every reading's
-// headword in the head checkout.
-export function validatePullRequest(root, base, head, mode, headwords = new Set()) {
+// headword in the head checkout, `imported`: official/'s readings there by key, and `skipped`: the corrections
+// that do not apply (lib/corrections.js applyCorrections).
+export function validatePullRequest(root, base, head, mode, { headwords = new Set(), imported = new Map(), skipped = [] } = {}) {
   if (mode === 'member') return { errors: [], commits: 0 };
   const changed = nameStatus(root, ['diff', `${base}...${head}`]);
 
@@ -236,6 +293,7 @@ export function validatePullRequest(root, base, head, mode, headwords = new Set(
       if (mode === 'import') return path.startsWith(OFFICIAL_PREFIX) ? [] : [`${path}: an official import may only change ${OFFICIAL_PREFIX}`];
       if (path.startsWith(ENTRIES_PREFIX)) return [`${path}: entries can only be changed through the submission form`];
       if (path.startsWith(OFFICIAL_PREFIX)) return [`${path}: official readings change only through the weekly import`];
+      if (isCorrectionPath(path)) return [`${path}: official readings are edited through the submission form`];
       if (isEquivalentPath(path)) return [`${path}: equivalents change only through the maintainers and the submission form`];
       if (isEtymologyPath(path)) return [`${path}: etymologies change only through the maintainers and the submission form`];
       return [];
@@ -244,9 +302,9 @@ export function validatePullRequest(root, base, head, mode, headwords = new Set(
   }
 
   const errors = changed
-    .filter(({ path }) => !path.startsWith(ENTRIES_PREFIX) && !isCardLinesPath(path))
-    .map(({ path }) => `${path}: a submission may only change ${ENTRIES_PREFIX} and ${EQUIVALENTS_PREFIX} and add to ${ETYMOLOGIES_PREFIX}`);
-  errors.push(...headCardLineErrors(root, base, head, changed, headwords), ...headSpellingErrors(root, base, head, changed));
+    .filter(({ path }) => !path.startsWith(ENTRIES_PREFIX) && !isCorrectionPath(path) && !isCardLinesPath(path))
+    .map(({ path }) => `${path}: a submission may only change ${ENTRIES_PREFIX}, ${CORRECTIONS_PREFIX} and ${EQUIVALENTS_PREFIX} and add to ${ETYMOLOGIES_PREFIX}`);
+  errors.push(...headCardLineErrors(root, base, head, changed, headwords), ...headSpellingErrors(root, base, head, changed), ...headCorrectionErrors(root, base, head, changed, { imported, skipped }));
   // One line per commit, oldest first: sha, parent shas, author email.
   const commits = git(root, ['log', '--reverse', '--format=%H%x00%P%x00%ae', `${base}..${head}`])
     .split('\n')
@@ -264,9 +322,11 @@ export function validatePullRequest(root, base, head, mode, headwords = new Set(
     }
     const changes = nameStatus(root, ['diff-tree', '--no-commit-id', '-r', '--root', sha]);
     const author = { id: Number(match[1]), login: match[2] };
+    const lines = cardLineChanges(root, `${sha}^`, sha, changes);
     errors.push(
-      ...commitOwnershipErrors(root, sha, author, changes.filter((c) => !isCardLinesPath(c.path))),
-      ...commitCardLineErrors(root, sha, author, changes),
+      ...commitOwnershipErrors(root, sha, author, changes.filter((c) => !isCardLinesPath(c.path) && !isCorrectionPath(c.path))),
+      ...commitCorrectionErrors(root, sha, author, changes, lines),
+      ...commitCardLineErrors(sha, author, lines),
     );
   }
   return { errors, commits: commits.length };
@@ -276,8 +336,10 @@ async function main() {
   const { values } = parseArgs({ options: { base: { type: 'string' }, head: { type: 'string' } } });
   const root = process.cwd();
   const [tree, official, equivalents, etymologies] = await Promise.all([checkTree(root), checkOfficial(root), checkEquivalents(root), checkEtymologies(root)]);
-  const errors = [...tree.errors, ...official.errors, ...equivalents.errors, ...etymologies.errors];
-  let summary = `${tree.count} entry files, ${official.readings.length} official readings, ${equivalents.lines.length} equivalents, ${etymologies.lines.length} etymologies`;
+  const { corrections, errors: correctionErrors } = await checkCorrections(root);
+  const { skipped } = await applyCorrections(official, corrections);
+  const errors = [...tree.errors, ...official.errors, ...correctionErrors, ...equivalents.errors, ...etymologies.errors];
+  let summary = `${tree.count} entry files, ${official.readings.length} official readings, ${corrections.length} corrected cards, ${equivalents.lines.length} equivalents, ${etymologies.lines.length} etymologies`;
 
   if (values.base || values.head) {
     if (!values.base || !values.head) throw new Error('validate: --base and --head go together');
@@ -290,11 +352,16 @@ async function main() {
       repo: env.GITHUB_REPOSITORY,
       headRef: env.PR_HEAD_REF,
     });
-    const pr = validatePullRequest(root, values.base, values.head, mode, new Set([...tree.checked.map(({ entry }) => entry.headword), ...official.readings.map((r) => r.headword)]));
+    const pr = validatePullRequest(root, values.base, values.head, mode, {
+      headwords: new Set([...tree.checked.map(({ entry }) => entry.headword), ...official.readings.map((r) => r.headword)]),
+      imported: new Map(official.readings.map((reading) => [reading.key, reading])),
+      skipped,
+    });
     errors.push(...pr.errors);
     summary += `, ${mode} pull request, ${pr.commits} commits checked`;
   }
 
+  for (const { headword, reason } of skipped) console.log(`::warning::${CORRECTIONS_PREFIX}${headword}.json: ${reason}`);
   for (const e of errors) console.error(`::error::${e}`);
   console.log(`${summary}: ${errors.length === 0 ? 'ok' : `${errors.length} errors`}`);
   process.exitCode = errors.length === 0 ? 0 : 1;

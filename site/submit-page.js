@@ -1,3 +1,4 @@
+import { correctExamples } from '../lib/corrections.js';
 import { EDIT_REASON_LIMIT, MAX_EXAMPLES, MAX_WORDS, prepareEditReason } from '../lib/entry.js';
 import { EQUIVALENT_LANGS, equivalentChanges, prepareEquivalents, splitEquivalents } from '../lib/equivalents.js';
 import { prepareEtymology } from '../lib/etymologies.js';
@@ -29,7 +30,7 @@ import {
   WORD_LIST,
   wordValues,
 } from './form.js';
-import { attestRoute, checkBatch, duplicateStatus, headwordOf, joinTarget, officialSources, readingsByHeadword, searchRows, wordLabel } from './logic.js';
+import { attestRoute, checkBatch, duplicateStatus, headwordOf, joinTarget, officialEditRoute, officialKey, officialSources, readingsByHeadword, searchRows, wordLabel } from './logic.js';
 import { backButton, hero, pageTitle, view } from './page.js';
 import { matchesPopover } from './search-box.js';
 import { describeIssues, listJoin, sentenceJoin, t, tParts } from './strings.js';
@@ -151,9 +152,23 @@ function attestHint(edit) {
   return tParts('edit.accentHint', { link: h('a', { href: attestRoute(row.key) }, t('card.attest')) });
 }
 
+// On the 修改 form of an entry whose reading an official dictionary has too: the way to that one.
+function officialHint(edit) {
+  const row = edit && !edit.official ? edit.rows.find((r) => r.key === edit.key) : null;
+  if (!row?.official) return null;
+  const link = h('a', { href: officialEditRoute(officialKey(row)) }, t('edit.officialLink'));
+  return h('p', { class: 'field-hint' }, tParts('edit.officialHint', { sources: listJoin(officialSources(row).map((s) => s.name)), link }));
+}
+
+// What the form changed on an official card's examples: { added, removed }, by their texts.
+function exampleChanges(shown, typed) {
+  return { added: correctExamples(typed, { removed: shown, added: [] }), removed: correctExamples(shown, { removed: typed, added: [] }) };
+}
+
 // `edit`: { path, entry, key, isOwner, user, rows, reading, equivalents, officialZh } of the entry being
 // edited: `equivalents` the community's on its card, { lang: [{ value, source }] }, `reading` the path naming that
-// card, `officialZh` its official 華語; `attest`: the row
+// card, `officialZh` its official 華語; of an official reading (site/mine-page.js renderOfficialEdit), `official`
+// { zh, communityZh }: which of the 華語 in the field its source gave, and which the community did; `attest`: the row
 // 我遮嘛按呢講 attests; neither: the 新詞 form.
 export function renderSubmit({ edit = null, attest = null } = {}) {
   // the card's values the form can change: one an official source gives too stays on the page anyway
@@ -178,7 +193,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     onDropped: (dropped) => say(t('form.tooManyWords', { max: MAX_WORDS, dropped })),
     initial: draft?.words ?? [],
   });
-  const headword = edit?.rows ? (() => {
+  const headword = edit?.rows && !edit.official ? (() => {
     const row = edit.rows.find((r) => r.key === edit.key);
     return row && joinTarget(row) === edit.path ? headwordField(edit.rows, row) : null;
   })() : null;
@@ -191,8 +206,10 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     reasonInput.required = !edit.isOwner;
     reasonInput.maxLength = EDIT_REASON_LIMIT;
   }
-  const examples = pairList(EXAMPLE_LIST, {
-    onDropped: (dropped) => say(t('form.tooManyExamples', { max: MAX_EXAMPLES, dropped })),
+  // an official card may have more examples than an entry takes; the limit is on those added
+  const exampleMax = edit?.official ? edit.entry.examples.length + MAX_EXAMPLES : MAX_EXAMPLES;
+  const examples = pairList({ ...EXAMPLE_LIST, max: exampleMax }, {
+    onDropped: (dropped) => say(t('form.tooManyExamples', { max: exampleMax, dropped })),
     initial: draft?.examples ?? [],
   });
   matchesPopover(words, (el) => {
@@ -205,6 +222,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
   const form = h(
     'form',
     { class: 'form', novalidate: true },
+    officialHint(edit),
     attest
       ? null
       : [
@@ -244,10 +262,18 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     if (submit.disabled) return;
     notice.hidden = true;
     const rowElements = [...words.children];
-    const exampleRows = [...examples.children].filter((row) => !isBlankRow(row));
+    let exampleRows = [...examples.children].filter((row) => !isBlankRow(row));
     const shared = readShared(form, examples);
+    const exampleChange = edit?.official ? exampleChanges(edit.entry.examples, shared.examples) : null;
     const pairsTyped = attest ? [{ hanji: attest.hanji, tl: attest.tl }] : rowElements.map(wordValues);
-    const checked = await checkBatch(shared, pairsTyped);
+    // an official reading is held to an entry's limits on what the edit adds, not on what it had
+    const held = { ...shared };
+    if (exampleChange) {
+      exampleRows = exampleRows.filter((_, i) => exampleChange.added.includes(shared.examples[i]));
+      held.examples = exampleChange.added;
+      if (shared.tags.length <= edit.entry.tags.length) held.tags = shared.tags.filter((tag) => !edit.entry.tags.includes(tag));
+    }
+    const checked = await checkBatch(held, pairsTyped);
     const { entries } = checked;
     const typed = Object.fromEntries(Object.entries(equivalentFields(form)).map(([lang, text]) => [lang, splitEquivalents(text, shown[lang])]));
     // an edit is held to the limits on what it adds, not on what the card has
@@ -273,6 +299,12 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
       const rows = await loadRows();
       for (const { entry, row } of entries) {
         const dup = await duplicateStatus(rows, entry.hanji, entry.tl, ownerId);
+        // an official reading's own pair is no conflict, another official reading's is
+        if (edit?.official && dup.key === edit.key) continue;
+        if (edit?.official && dup.row?.official) {
+          mine.push({ field: 'tl', row, text: t('form.official', { word: wordLabel(entry), source: listJoin(officialSources(dup.row).map((s) => s.name)) }) });
+          continue;
+        }
         // an edit that keeps its pair finds itself, which is no conflict
         if (dup.status === 'mine' && dup.key !== edit?.key) mine.push({ field: 'tl', row, text: t(ownerId === signedIn?.id ? 'form.mine' : 'form.contributorHas') });
         if (dup.status === 'attested') already.push(t('form.attested', { word: wordLabel(entry), people: listJoin(dup.contributors) }));
@@ -300,7 +332,9 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     if (!signedIn) return goSignIn();
 
     const pairs = entries.map(({ entry }) => ({ hanji: entry.hanji, tl: entry.tl }));
-    const body = edit
+    const body = edit?.official
+      ? officialBody({ edit, shared, pair: pairs[0], exampleChange, change, reason })
+      : edit
       ? { ...shared, ...pairs[0], path: edit.path, ...headword?.choice(), ...(Object.values(change).some((values) => Object.keys(values).length > 0) && { equivalents: change, reading: edit.reading }), ...(reason !== undefined && { reason }) }
       : { ...shared, words: pairs, ...(joinPath && { join: joinPath }), ...(Object.keys(equivalents).length > 0 && { equivalents }), ...(etymology && { etymology }) };
     await sendSubmission({ submit, say, body, entries, goSignIn });
@@ -311,6 +345,23 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
   const lead = attest ? wordLabel(attest) : null;
   document.title = pageTitle(title);
   view.replaceChildren(...[backButton(), hero(title, lead), edit || attest ? null : submitTips(), form].filter(Boolean));
+}
+
+// The body of an official reading's edit: its 華語 taken out go apart by who gave them, the source
+// (`removedZh`) or the community (a value may be both).
+function officialBody({ edit, shared, pair, exampleChange, change, reason }) {
+  const { provenance, ...fields } = shared;
+  const { zh = [], ...removed } = change.removed;
+  const communityZh = zh.filter((value) => edit.official.communityZh.includes(value));
+  return {
+    ...fields,
+    ...pair,
+    path: edit.path,
+    examples: exampleChange,
+    equivalents: { added: change.added, removed: { ...removed, ...(communityZh.length > 0 && { zh: communityZh }) } },
+    removedZh: zh.filter((value) => edit.official.zh.includes(value)),
+    reason,
+  };
 }
 
 // Sends a checked form's `body` to the Worker (`send`) and shows the pull request; `entries` (checkBatch's)

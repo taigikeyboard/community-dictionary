@@ -2275,3 +2275,83 @@ entry came in (an entry records no time). A card nothing was changed on has none
 - A commit whose file cannot be read is skipped with a warning, never an error.
 - Deliberately not adopted: a history file per entry (one more file and check for each edit, for what
   git already holds), and a link to GitHub's file history (it breaks at a respelling).
+
+## Editing official readings (2026-12-31)
+
+Maintainer 2026-12-31: 「教育部辭典、台語新詞辭典等匯入的辭典，與其他提交詞一樣可以編輯」. This replaces the
+read-only rule of § Official base words for the four sources of `official/` (教典, 台語新詞, 學科術語,
+工藝詞庫). The reference dictionaries (台華, 植物名彙) have no headwords and stay as they are.
+
+### Today (grounded in code)
+
+| Piece | Today |
+|---|---|
+| Card | `site/cards.js:192` the 修改 button edits an attestation; an official-only reading has none |
+| Worker | `worker/src/submit.js` `submitEdit` → `entryLocation`: entry files only |
+| CI | `scripts/validate.js` `validatePullRequest`: a submission may not touch `official/` |
+| Import | `scripts/import-official.js` `main` deletes and rewrites every `official/*.jsonl` |
+| Size | `official/examples.jsonl` 2.6 MB, `equivalents.jsonl` 0.9 MB: too large for a Worker to read and rewrite per edit |
+
+### Design
+
+**The import stays as imported; an edit is a correction beside it.** `corrections/<headword>.json`, one
+file per card, applied when the site is built, so a new import never undoes an edit, and deleting the
+file restores the source's text:
+
+```json
+{
+  "headword": "247463b1c4b29b1b",
+  "readings": { "53a5ceeea77f3771": { "hanji": "", "tl": "", "accents": [], "place": "", "tags": [], "editors": [{ "login": "", "id": 1 }] } },
+  "examples": { "removed": [], "added": [] },
+  "removedZh": []
+}
+```
+
+- `readings` is keyed by the reading's key **in `official/`**, whatever it is respelled to, and holds the
+  whole reading after the edit. An edit always writes the reading it was made from, crediting its editor.
+- `examples` and `removedZh` belong to the card, as differences: the official files stay unread, and a
+  reviewer sees what changed. A changed example is one removed and one added. A new 華語 goes to
+  `equivalents/`, as from every other form, credited to the editor.
+- **Compile**: `applyCorrections` (`lib/corrections.js`) runs on what `checkOfficial` returns; everything after
+  it reads the corrected readings, examples and 華語, except that other cards quote imported examples only. A corrected reading no one attests is stored in
+  `search.json` as an object (`official.importedKey` its key in `official/` when respelled, `official.editors`,
+  `official.place`); `official.json` keeps its packed form, so an older open page still reads it.
+- **Site**: 修改 on an official-only reading opens `#/edit-official/<key>`: the 修改 form with the words, the
+  equivalents (official 華語 in the field), examples, accents, tags and the reason; no 詞目 or 這个講法. On a
+  reading that is both official and attested the button edits the attestation as before, and that page
+  links to the official one. The byline adds 修改：login before the source.
+- **Worker**: `/submit` with `path: "official/<key>"`; `GET /official-edit?path=` gives the reading, the
+  card's differences and the community's equivalents from the editor's open submission, else main. Always
+  with a reason, always merged by the maintainer (D8, D11: someone else's words). A spelling another
+  official reading has is refused. The file list names the correction, so one is in review at a time.
+- **CI**: a submission commit may add or change one correction, of one reading, its editors the old list
+  plus the author; whole-tree checks: canonical form, keys that are that headword's official readings, the
+  spelling of a changed Tâi-lô. A correction that does not apply (an import dropped the reading, or its new
+  spelling is another official reading's) is left out with a warning, so merged data always builds; it is
+  an error only in the pull request that writes it.
+- **Respelled readings** keep their key in `official/` as identity: page address, joins, discussion and edits
+  go by it (`officialKey`). The build publishes `respelled.json`, from which the Worker knows which card a
+  spelling is on now.
+- **Limits**: an edit adds at most 5 examples, whatever the card has (up to 26); a reading imported with 6
+  tags (11 of them) keeps them.
+- **編輯記錄**: read from git over `corrections/`, the first change against the official reading.
+
+Known limits: respelling a reading that also carries another 詞目's accents (`otherAccents`, about 120)
+takes them off that other card; the pull request body says so. An official reading cannot change its 詞目. An example over
+300 characters (8 of them) can be taken out, not corrected.
+
+### Best practices alignment
+
+`code-review-rules.md` §5 (every consumer of official readings goes through one function), `planning.md`
+§ No redundant fallback (one direction: import → corrections → site). Local overrides kept apart from vendored data
+follow the patch queues of Debian (`debian/patches`), which re-apply over each new upstream import.
+
+Deliberately not adopted: **editing `official/` in place** (the importer rewrites it; the card-level files are
+too large for the Worker), **copying an edited reading into `entries/`** (it needs a contributor, and
+the project account already holds that key for many iTaigi words).
+
+Deploy: the Worker first, then the site.
+
+Reviewed before the code 2026-12-31 (go with changes): the respelled index, a review bypass (one's own entry
+respelled onto a corrected spelling), a build that a later import could stop, examples past the form's limit
+and the page address of a respelled word came from that review.

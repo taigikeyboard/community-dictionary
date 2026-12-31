@@ -6,7 +6,7 @@ import { cardImage } from './card-image.js';
 import { REPO_URL } from './config.js';
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { addEtymologyRoute, addReadingRoute, attestRoute, bylineOf, cardEtymology, editRoute, headwordOf, LOANWORD_TAG, refRoute, rowAccents, rowTags, wordLabel, wordLink, wordPath, wordRoute, wordTitle } from './logic.js';
+import { addEtymologyRoute, addReadingRoute, attestRoute, bylineOf, cardEtymology, editRoute, headwordOf, LOANWORD_TAG, officialEditRoute, officialKey, refRoute, rowAccents, rowTags, wordLabel, wordLink, wordPath, wordRoute, wordTitle } from './logic.js';
 import { pageTitle } from './page.js';
 import { accentList, etymologyText, t } from './strings.js';
 import { audioItem, contributorLinks, readings, tagLink, tagNav, tlSpan } from './word-parts.js';
@@ -142,7 +142,7 @@ function copyShareButtons(row, route, imageTitle) {
   ];
 }
 
-// A community or official card's buttons: copy and share (copyShareButtons). `target`, the attestation a word's 修改 edits (anyone may edit any entry, D11), adds
+// A community or official card's buttons: copy and share (copyShareButtons). `target`, the attestation a word's 修改 edits (anyone may edit any entry, D11), or without one its official reading (not one borrowed from another word's card), adds
 // 修改 before them; 回報 opens the repository's issue form with the word filled in.
 function cardActions(row, route, target, imageTitle) {
   const label = t('card.edit');
@@ -150,7 +150,7 @@ function cardActions(row, route, target, imageTitle) {
   return h(
     'div',
     { class: 'card-actions' },
-    target ? h('a', { class: 'icon-button', href: editRoute(target.contributor, row.key), title: label, 'aria-label': label }, icon('edit')) : null,
+    target || (row.official && !row.borrowed) ? h('a', { class: 'icon-button', href: target ? editRoute(target.contributor, row.key) : officialEditRoute(officialKey(row)), title: label, 'aria-label': label }, icon('edit')) : null,
     ...copyShareButtons(row, route, imageTitle),
     h('a', { class: 'icon-button', href: report, target: '_blank', rel: 'noopener', title: t('card.report'), 'aria-label': t('card.report') }, icon('flag')),
   );
@@ -177,7 +177,7 @@ function creditLinks(contributors) {
 // (`titleHanji`, the card title's Hanji) it names its own Hanji when they differ and keeps its
 // Tâi-lô in sight with the 台羅 switch off, since the reading is what sets it apart.
 // `user` is the signed-in contributor, or null: 修改 edits their own attestation, else the earliest
-// (compile.js orders attestations by date); 我遮嘛按呢講 shows unless they already attest it.
+// (compile.js orders attestations by date), else the official reading; 我遮嘛按呢講 shows unless they already attest it.
 // `examples`, the headword's official examples on the first reading 教典 credits (so they sit beside
 // its source), or the 教典 例句 quoted on this reading (word page only), follow the community's in 例句.
 // `equivalents` { lang: [value] }, the card's 華語 / English / 日本語 (roadmap § Equivalents; from the
