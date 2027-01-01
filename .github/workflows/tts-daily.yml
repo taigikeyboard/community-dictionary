@@ -147,5 +147,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -q -m "feat(audio): synthesized word audio, batch of $(TZ=Asia/Taipei date +%F)" -- audio/manifest.tsv
-          git pull -q --rebase
+          # main only, no submodule fetch: another branch may still pin a vendor/taigi-converter commit
+          # its repository no longer has, and git would stop on it
+          git pull -q --rebase --no-recurse-submodules origin main
           git push -q origin HEAD:main
