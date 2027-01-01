@@ -374,7 +374,7 @@ export const pageKeyOf = (pathname) => /\/word\/(?:[a-z-]+-)?([0-9a-f]{8})(?:\.h
 export const wordLink = (hanji, tl) => `#/word/${encodeURIComponent(hanji)}/${encodeURIComponent(tl)}`;
 // a reference dictionary's word (roadmap § Reference dictionaries), on a page of its own
 export const refRoute = (hanji, tl) => `#/ref/${encodeURIComponent(hanji)}/${encodeURIComponent(tl)}`;
-// the 修改 page of any community entry, by its file (entries/<login>/<key>.json); 我遮嘛按呢講 (an
+// the 修改 page of any community entry, by its file (entries/<login>/<key>.json); 阮遮嘛按呢講 (an
 // attestation of a reading), 加一个讀音 (a new reading of its headword) and 加詞源 (where the card's
 // word was borrowed from) by the reading's key,
 // which official readings have too

@@ -205,7 +205,7 @@ async function renderPlain() {
 }
 
 // Hash routes (logic.js parseRoute): the homepage at #/ and any unknown hash, the 揣詞 page at
-// #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 貢獻者 at #/contributors, 修改 at #/edit/<login>/<key> and, of an official reading, #/edit-official/<key>, 我遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, 加詞源 at #/etymology/<key>, cards at #/tag/<name> and #/contributor/<name>,
+// #/search, the choice of forms at #/submit (新詞 #/submit/word, 腔口差 #/submit/accent), 我貢獻 ê 詞 at #/mine, 貢獻者 at #/contributors, 修改 at #/edit/<login>/<key> and, of an official reading, #/edit-official/<key>, 阮遮嘛按呢講 at #/attest/<key>, 加一个讀音 at #/add/<key>, 加詞源 at #/etymology/<key>, cards at #/tag/<name> and #/contributor/<name>,
 // a word's old link #/word/<hanji>/<tl> (its page is a file, scripts/word-pages.js), a reference word at #/ref/<hanji>/<tl>, 問問題 at #/questions (?ask=<word>) and #/questions/<number>.
 function route() {
   if (plain !== undefined) return void renderPlain().catch((error) => console.warn('plain.cards.failed', error));

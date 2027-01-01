@@ -103,7 +103,7 @@ test('an iTaigi card credits its iTaigi contributors, links iTaigi, lists editor
   assert.equal(edit.attributes.href, `#/edit/taigikeyboard/${KEY}`);
 });
 
-test('a headword card holds each reading with its own 我遮嘛按呢講, then 加一个讀音', () => {
+test('a headword card holds each reading with its own 阮遮嘛按呢講, then 加一个讀音', () => {
   const tshuaih = { key: KEY, hanji: '出來', tl: 'tshuaih', attestations: [attestation({ provenance: 'heard' })] };
   const tshaih = { key: 'b'.repeat(16), hanji: '出來', tl: 'tshaih', headword: KEY, attestations: [attestation({ contributor: 'someone', contributor_id: 1 })] };
   const { all, linksTo } = renderCard([tshuaih, tshaih]);
@@ -111,7 +111,7 @@ test('a headword card holds each reading with its own 我遮嘛按呢講, then �
   // one card title for the headword; each reading on its own line
   assert.equal(all('card-hanji').length, 1);
   assert.deepEqual(all('card-readings').map((el) => el.textContent), ['tshuaih', 'tshaih']);
-  // 我遮嘛按呢講 names each reading by its key; 加一个讀音 the first reading
+  // 阮遮嘛按呢講 names each reading by its key; 加一个讀音 the first reading
   assert.deepEqual(linksTo('#/attest/'), [`#/attest/${KEY}`, `#/attest/${'b'.repeat(16)}`]);
   assert.deepEqual(linksTo('#/add/'), [`#/add/${KEY}`]);
   // the byline says how its contributor knows the word, when they said
@@ -129,7 +129,7 @@ test('a later reading written with other Hanji names them', () => {
   assert.deepEqual(all('reading-hanji').map((el) => el.textContent), ['鵝蛋石']);
 });
 
-test('one’s own reading offers 修改 instead of 我遮嘛按呢講', () => {
+test('one’s own reading offers 修改 instead of 阮遮嘛按呢講', () => {
   const { linksTo } = renderCard({ key: KEY, hanji: '八', tl: 'pueh', attestations: [attestation({})] }, { id: 583231, login: 'octocat' });
   assert.deepEqual(linksTo('#/attest/'), []);
   assert.deepEqual(linksTo('#/edit/'), [`#/edit/octocat/${KEY}`]);

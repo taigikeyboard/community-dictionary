@@ -733,7 +733,7 @@ body:not(:has(> main[data-page="home"])) .site-footer { display: none; }
 .card-reading { display: flex; flex-direction: column; gap: 0.5rem; }
 .card-reading:last-of-type { flex: 1; }
 .card-reading + .card-reading { padding-top: 1rem; border-top: 1px solid var(--hairline); }
-/* 我遮嘛按呢講: a small soft pill under its reading; 加一个讀音: a quiet text link at the card's end */
+/* 阮遮嘛按呢講: a small soft pill under its reading; 加一个讀音: a quiet text link at the card's end */
 .card-attest { align-self: flex-start; padding: 0.25rem 0.75rem; border-radius: var(--radius-control); background: var(--button-soft); color: var(--button-soft-text); font-size: 0.875rem; transition: var(--button-transition); }
 .card-attest:hover { background: var(--button-soft-hover); text-decoration: none; }
 .card-attest:active { background: var(--button-soft-active); transform: var(--button-press); }

@@ -470,7 +470,7 @@ export function showErrors(form, rowElements, exampleRows, errors) {
 }
 
 // The form's words and fields, kept in sessionStorage across the GitHub sign-in round trip, one key
-// per page (`hash`): 新詞, 腔口差, 加一个讀音 and 我遮嘛按呢講 never take each other's.
+// per page (`hash`): 新詞, 腔口差, 加一个讀音 and 阮遮嘛按呢講 never take each other's.
 const draftKey = (hash) => `submit-draft:${hash}`;
 
 // `draft` in the shape takeDraft reads: words [{ hanji, tl }, and on the 腔口差 form accents, place],

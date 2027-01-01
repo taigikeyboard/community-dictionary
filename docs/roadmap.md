@@ -449,7 +449,7 @@ existing reading); the Worker reads that file from main in one more `Blobs` call
 `headword` (absent `join` → a new random ID; a joined file without a valid ID is refused). The
 commit message names the reading joined, or says the reading splits off, in words instead of 16 hex
 characters for the reviewer (D8); per commit, so a later edit on the same pull request cannot leave
-it stale. A row follows its earliest attestation's headword, so 我遮嘛按呢講, 加一个讀音 and
+it stale. A row follows its earliest attestation's headword, so 阮遮嘛按呢講, 加一个讀音 and
 修改's 仝一个詞目 / 家己一个詞目 aim at the earliest attestation (the site's `earliestPath`), and the 詞目
 field shows only when editing it. 提交新詞 sends no `join` for a pair someone already holds: the new
 attestation gets its own random ID, which the row ignores (H3, 2026-11-30).
@@ -459,7 +459,7 @@ attestation gets its own random ID, which the row ignores (H3, 2026-11-30).
 claim, so `scripts/validate.js` lets only the contributor change it (the `display_name` rule,
 `validate.js:87-88`). Existing files get `""`.
 
-**我遮嘛按呢講.** A button on every reading opens the form prefilled with that reading's Hanji and
+**阮遮嘛按呢講.** A button on every reading opens the form prefilled with that reading's Hanji and
 Tâi-lô and `join` = its path, with accents, 這个講法 and 說明 only (maintainer 2026-11-30; 說明 hidden 2026-12-04); it posts the existing `/submit` (an attestation,
 D10). One's own reading shows 修改 instead. Still a pull request and a maintainer merge (D8); each
 one counts against `CAP_PER_CONTRIBUTOR` (5 open, `worker/wrangler.jsonc:20`).
@@ -531,7 +531,7 @@ local callback URL on the App for `make worker-dev`.
 | H0 | `docs` | This section + project memory | Done 2026-11-30 |
 | H1 | — | Folded into H4 (maintainer 2026-11-30: H2 and H3 do not depend on it; the checks run at H4's start through `make worker-dev` and the normal sign-in, no Device Flow). Live checks, extending `scripts/graphql-check.js`: (1) the App creates a discussion with its installation token; (2) a real App user token, scoped via `/token/scoped`, runs `addDiscussionComment` — a community report says Discussions mutations can fail with "Resource not accessible by integration" for App user tokens; if so, stop and re-plan; (3) search finds the discussion by a 16-hex ID, including an all-digit ID, and how long the index lags; (4) what a comment author can do to the discussion; (5) Workers Rate Limiting binding on the Free plan | Moved to H4 |
 | H2 | `feat(schema)` | `lib/entry.js`: `headword` (after `tl`), `provenance` (after `note`), issue codes; `checkTree` shape; `scripts/validate.js` owner-only `provenance`; Worker: `join` read in `Blobs`, random ID otherwise, edits keep the headword unless the body joins or splits; `compile` / CSV / `search.json`; migration script for ~17,950 files. Callers: `scripts/import-batch.js` (a batch row gets its own random ID; several readings of one new headword in a batch stay out of scope), `scripts/mock-worker.js`, `site/logic.js` `formToRaw`, `test/fixtures.js`, `test/entry.test.js`, `test/worker.test.js`, `test/scripts.test.js`; CSV `headword` is the last column. New issue codes (`not_headword_id`, `join_and_split`) fall to `issue.other` on the site until H3 sends `join` / `split` and adds their strings. Deploy: `gh pr list` shows no open `submit/` pull request right before the push and again right before `npm --prefix worker run deploy` (an old-Worker pull request stays green but would break main and the Pages build when merged; close and resubmit it); keep the push-to-deploy window short; `scripts/migrate-headword.js` stays until then as the one-command repair (deleted 2026-11-30 once no old-format pull request was open) | Done 2026-11-30 |
-| H3 | `feat(site)` | Headword cards: `site/cards.js` groups rows by `headword` after search ranking — a group sits where its best-ranked reading sits, the 60-card paging (`cards.js:140`) counts groups; `wordsSpelled` (`site/app.js:63`, `cards.js:224`), `site/search-box.js`, `site/mine-page.js:27,103` (rebuilds entries from rows), `scripts/stats.js` and `scripts/tag-map.js:41` (count readings or headwords — stays readings), `test/cards.test.js`. Form: 我遮嘛按呢講, 加一个讀音, 仝一个詞目 search, 家己一个詞目, provenance choice; `join` survives the sign-in round trip (`site/form.js` `saveDraft` / `takeDraft`, `site/logic.js:219` `parseRoute`, `site/submit-page.js:170`) | Done 2026-11-30 — maintainer UI choices: one card per headword with readings stacked, 我遮嘛按呢講 as a text button, its form = accents + 這个講法 + 說明, provenance as two exclusive pills; routes `#/attest/<login>/<key>`, `#/add/<login>/<key>`; drafts keyed per page |
+| H3 | `feat(site)` | Headword cards: `site/cards.js` groups rows by `headword` after search ranking — a group sits where its best-ranked reading sits, the 60-card paging (`cards.js:140`) counts groups; `wordsSpelled` (`site/app.js:63`, `cards.js:224`), `site/search-box.js`, `site/mine-page.js:27,103` (rebuilds entries from rows), `scripts/stats.js` and `scripts/tag-map.js:41` (count readings or headwords — stays readings), `test/cards.test.js`. Form: 阮遮嘛按呢講, 加一个讀音, 仝一个詞目 search, 家己一个詞目, provenance choice; `join` survives the sign-in round trip (`site/form.js` `saveDraft` / `takeDraft`, `site/logic.js:219` `parseRoute`, `site/submit-page.js:170`) | Done 2026-11-30 — maintainer UI choices: one card per headword with readings stacked, 阮遮嘛按呢講 as a text button, its form = accents + 這个講法 + 說明, provenance as two exclusive pills; routes `#/attest/<login>/<key>`, `#/add/<login>/<key>`; drafts keyed per page |
 | H4 | `feat(worker)` | First H1's live checks (stop and re-plan if a scoped App user token cannot comment); then scoped encrypted user-token cookie, revoke on sign-out, `GET /discussion`, `POST /comment`, cache, rate limit, `reauth`; `fetch(request, env, ctx)`; `test/fake-github.js` answers the new operations; call counts tested as in § Worker budget. Docs made true again: roadmap Architecture (user token dropped) and Phase 2, `worker/src/github.js:3-4`, `worker/src/index.js:78` | Done 2026-11-30, Worker deployed (version 97f4345c), tested live instead of `make worker-dev` (maintainer 2026-11-30: no traffic yet): the App created discussion #10 (`author.__typename` Bot, login `taigikeyboard`, category 詞目討論), a scoped user token commented, `GET /discussion` found it through search; Rate Limiting bindings deploy on the Free plan. Still open: comment from a non-member account. Built: Viewer call proves the user token before the App creates anything; `COMMENT_LIMITER` per account, `DISCUSSION_LIMITER` per IP after the cache, `DISCUSSION_MISS_LIMITER` per location on cache misses (bindings required, fail closed); the scoped token's own `expires_at` bounds the cookie; NOT_FOUND → 404, FORBIDDEN → `comment_refused`; bot + category filter on discussions. Live-check list adds: `author.__typename`/login of the App's bot in GraphQL, `category:`/`author:` search qualifiers, Rate Limiting on the Free plan, `/token/scoped` for a non-member |
 | H5 | `feat(site)` | Discussion panel on the headword card: closed by default, loads on open (fetch without credentials for reads), write when signed in, comment kept across `reauth` | Code done 2026-11-30 — deviation (on top of review): the discussion sits on the word page only, under the cards, loading with the page (not a panel on every card that loads on open: a panel opening inside the card grid would move the cards around it); box above the list; a second `reauth` straight after a sign-in shows `discuss.noToken` instead of looping |
 | H6 | `feat(worker)` + `feat(site)` | 提問 page: list, ask (also offered when a search finds nothing), answers shown as on the headword panel; maintainer step: Q&A category 提問 | Code done 2026-11-30 — renamed 問問題 (maintainer). #/questions: ask box (title prefilled from `?ask=`, which the 揣詞 page's line under its box carries) then the newest questions, both drawn once the session is known; #/questions/<n>: the question, the answer box, the answers; a 問問題 button in the top bar. Deviations: see the route table (no search). Sign-in return no longer percent-encodes an already-encoded hash twice (also broke the word page's sign-in since H5). 已經解決 shows only when a maintainer marks an answer (the bot, not the asker, authors the discussion). Maintainer step: Q&A category 問問題 |
@@ -566,7 +566,7 @@ Deliberately not adopted:
 
 Maintainer decisions 2026-11-30: words from the official dictionaries under the TaigiKeyboard
 repository (`dictionary/sources/official/`) come in as **base headwords**; contributors add accent
-readings (腔口差), 我遮嘛按呢講 attestations and discussion beside them, while the official reading
+readings (腔口差), 阮遮嘛按呢講 attestations and discussion beside them, while the official reading
 itself keeps its own licence and stays **read-only**. Sources: 教典 (kautian, CC BY-ND 3.0 TW), 台語新詞
 (taigitv, CC BY 4.0), 學科術語 (stti, CC BY-ND 3.0 TW per the maintainer 2026-11-30; TaigiKeyboard's `SOURCES.md:127`
 records 政府資料開放授權條款 1.0 from an in-app credits screen); 工藝詞庫 (kungge) stays out (no licence statement; added 2026-12-01, § Official tags). 教典 rows: 詞目 +
@@ -622,7 +622,7 @@ owns (毛 811 宜蘭 moo = 毛 14664 moo; 120 of 4,179 accent cells, 26 詞目, 
 accents in the line's `otherAccents` [{ source, id, accents }] instead of `accents`; the site shows
 them as a view row (that 詞目's source and accents, no attestations) after the 詞目's own readings
 (`site/logic.js` `headwordGroups`). 恩 5953 and 除 6795 own no line, so no card shows theirs.
-Known limits: the view row shares the key, so its 我遮嘛按呢講 attests that key (the other 詞目's
+Known limits: the view row shares the key, so its 阮遮嘛按呢講 attests that key (the other 詞目's
 row), and its share / word-page link opens the spelling's page, which lists the owning 詞目 only. Same key in two sources → one
 reading, headword by priority kautian > taigitv > stti, `sources` lists both. Known limit: a taigitv /
 stti word later added to 教典 changes headword; readings joined to the old ID stay on their own card
@@ -632,7 +632,7 @@ one (at launch none had joined readings or a discussion).
 
 **Rows and cards.** `groupEntries` takes official readings as rows with `official` set and possibly
 no attestations. One function `joinTarget(row)` (site) returns `official/<key>` for an official row,
-else the earliest attestation's path; 我遮嘛按呢講, 加一个讀音, 仝一个詞目 and the discussion use it, so every
+else the earliest attestation's path; 阮遮嘛按呢講, 加一个讀音, 仝一个詞目 and the discussion use it, so every
 new attestation stores the official headword. A shared row shows the official spelling first and
 the official accents ahead of the community's in the one 腔口 row, and names the sources (教典, …)
 in the byline after the contributors given on the site; an official-only row's byline is its sources
@@ -811,7 +811,7 @@ Pre-implementation review 2026-12-02: go with revisions; every finding is folded
 腔口差 → `#/submit/accent` (a new headword), 新詞 → `#/submit/word`. `#/add/<key>` is the 腔口差 form
 with that reading's headword chosen (maintainer 2026-12-02: one reading form, not two); picking a
 headword in `#/submit/accent` navigates there, so the hash carries the `join` across the sign-in
-round trip. `#/attest/<key>` (我遮嘛按呢講) unchanged. Drafts stay keyed by hash.
+round trip. `#/attest/<key>` (阮遮嘛按呢講) unchanged. Drafts stay keyed by hash.
 
 **腔口差 form** (`#/submit/accent`, `#/add/<key>`):
 
@@ -828,7 +828,7 @@ round trip. `#/attest/<key>` (我遮嘛按呢講) unchanged. Drafts stay keyed b
    Hanji is one field for all rows, prefilled from the chosen headword and editable.
 3. A typed pair that already exists is refused on its row, on `#/add/<key>` too (its row follows its
    earliest attestation's or the official headword, `scripts/compile.js:34,72`, so it would not join
-   this one): the row says to press 我遮嘛按呢講 on its card. The old 加一个讀音 let a pair others hold
+   this one): the row says to press 阮遮嘛按呢講 on its card. The old 加一个讀音 let a pair others hold
    through after one confirmation (`form.attestedAdvice`); that attestation never moved headword.
 4. Shared: 這个講法 (provenance), 說明 (hidden 2026-12-04). No 解說 / 例句 / 標籤 — they belong to the headword.
 
@@ -1453,7 +1453,7 @@ a new community word.
 `logic.js:298`, extended to take `ref`), which loads `reference.json` alone and draws its `h1` at
 once (`app.js:173-174`). It shows a `referenceCard` (`cards.js`, own small renderer): Hanji, Tâi-lô,
 POJ / 方音符號, copy + share (split out of `cardActions`, `cards.js:72`), and a source line —
-dictionary name linked to its site + "CC BY-SA 4.0" linked to the licence. No 我遮嘛按呢講, 加一个讀音,
+dictionary name linked to its site + "CC BY-SA 4.0" linked to the licence. No 阮遮嘛按呢講, 加一个讀音,
 修改 (added 2026-12-31), 回報 or discussion. A link whose word is no longer in `reference.json` (a contributor added it;
 its key now lives in the main files by construction) replaces itself with `#/word/<same parts>` — a
 hand-over to the file that holds the key, not a fallback chain. The main word page never loads
@@ -1736,7 +1736,7 @@ lines only, credited to its author, on the headwords of entries the same commit 
 
 - **Form** (`site/form.js` `equivalentGroup`, `site/submit-page.js`): a 對應 ê 華語、英語、日語
   group after 解說, on the 新詞 form only (修改 since 2026-12-31, below;
-  我遮嘛按呢講 and 腔口差 have none). The fields ride the sign-in draft.
+  阮遮嘛按呢講 and 腔口差 have none). The fields ride the sign-in draft.
 - **Shared checks** (`lib/equivalents.js`): `splitEquivalents` (、 , ; ；, cleaned, each once;
   a full-width ， stays in its sentence since 2026-12-29),
   `prepareEquivalents` (`{ zh?, en?, ja? }` lists → cleaned values + issues on `zh` / `en` / `ja`:
@@ -1894,7 +1894,7 @@ two word files 3.3 MB gzip ≈3.4 s (bandwidth-bound), parse + index + draw ≈0
 
 - **C1 — earlier start.** `index.html`'s inline script preloads `search.json` + `official.json` on
   the routes whose page draws from every word as it renders (揣詞, a word, tag or contributor page,
-  貢獻者, 我遮嘛按呢講 / 加一个讀音; 我貢獻 and 修改 only when signed in, so not preloaded);
+  貢獻者, 阮遮嘛按呢講 / 加一个讀音; 我貢獻 and 修改 only when signed in, so not preloaded);
   `test/site.test.js` checks the list against `parseRoute`. 揣詞 starts `loadRows` as it renders;
   the homepage search box starts it on focus. Measured: the files start at 0.18 s instead of 1.1 s,
   done 0.06–0.16 s sooner (the link is the limit, not the start); for a reader who types a few
@@ -1911,7 +1911,7 @@ two word files 3.3 MB gzip ≈3.4 s (bandwidth-bound), parse + index + draw ≈0
   identical). `dist/examples/`, `examplesFile`, `loadExamples`, `writeExamples` removed; the word
   page is no longer preloaded. `make preview-mock` rewrites the card files with its fake rows;
   pages.yml refuses them in `dist/cards/`. Size (2026-12-03): 28 KB gzip on average, 34 KB the
-  largest (`size-budget.js` `cards/*.json` 42), 7.3 MB in all. Trade-off: 修改 / 我遮嘛按呢講 /
+  largest (`size-budget.js` `cards/*.json` 42), 7.3 MB in all. Trade-off: 修改 / 阮遮嘛按呢講 /
   加一个讀音 from a cold word page now load every word on their own page. First CI run after the
   deploy (f09a53643): word page 5,207 → 780 ms, 揣詞 5,226 → 5,147 ms (C1's run: 5,511 → 5,226);
   `BUDGET_MS` re-based on it.
@@ -2068,7 +2068,7 @@ meaning); `scripts/compile.js:22,128` (CSV column); `scripts/import-batch.js:20,
   unknown column), `field.meaning` strings, mock words (their text moves to `note`).
 - Maintainer 2026-12-04, during the work: 「說明是給reviewer看的，保留，只是網站不需要顯示」 — the
   note stays in the data and the CSV but no card or homepage shows it; then 「說明欄位都隱藏，如果真的有
-  需要我以後再打開」 — no form shows the 說明 field either (新詞, 我遮嘛按呢講, 腔口差), an edit keeps the
+  需要我以後再打開」 — no form shows the 說明 field either (新詞, 阮遮嘛按呢講, 腔口差), an edit keeps the
   stored note (Worker), and `form.attestedAdvice` asks for a different accent or example instead of a
   note; and 今仔日 ê 詞
   picks from every word alike (「所有詞隨機挑選」: no community days, `COMMUNITY_EVERY` goes), the

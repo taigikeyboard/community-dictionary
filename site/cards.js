@@ -181,7 +181,7 @@ function creditLinks(contributors) {
 // (`titleHanji`, the card title's Hanji) it names its own Hanji when they differ and keeps its
 // Tâi-lô in sight with the 台羅 switch off, since the reading is what sets it apart.
 // `user` is the signed-in contributor, or null: 修改 edits their own attestation, else the earliest
-// (compile.js orders attestations by date), else the official reading; 我遮嘛按呢講 shows unless they already attest it.
+// (compile.js orders attestations by date), else the official reading; 阮遮嘛按呢講 shows unless they already attest it.
 // `examples`, the headword's official examples on the first reading 教典 credits (so they sit beside
 // its source), or the 教典 例句 quoted on this reading (word page only), follow the community's in 例句.
 // `equivalents` { lang: [value] }, the card's 華語 / English / 日本語 (roadmap § Equivalents; from the
@@ -297,7 +297,7 @@ function wordCard(group, { headword, user = null, examples = null, relations = n
 
 // A reference dictionary's word (roadmap § Reference dictionaries), on its own page under the word:
 // its reading (Tâi-lô, POJ / 方音符號), 修改, copy and share, and the dictionary linked to its site.
-// `row.key`: its key, which reference.json leaves out. No 我遮嘛按呢講 or 加一個讀音: it has no card to add to
+// `row.key`: its key, which reference.json leaves out. No 阮遮嘛按呢講 or 加一個讀音: it has no card to add to
 // until it is edited.
 export function referenceCard(row) {
   const { name, short, url } = REFERENCE_SOURCES[row.source];

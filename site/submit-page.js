@@ -37,7 +37,7 @@ import { matchesPopover } from './search-box.js';
 import { describeIssues, listJoin, sentenceJoin, t, tParts } from './strings.js';
 
 // The 提交 choice (腔口差 or 新詞, roadmap § Two submission forms), the 新詞 form and its variants:
-// 修改 (one entry, anyone's) and 我遮嘛按呢講 (an attestation of a collected reading: accents and 這个講法
+// 修改 (one entry, anyone's) and 阮遮嘛按呢講 (an attestation of a collected reading: accents and 這个講法
 // only); its checks, sending it to the Worker, and the page after it is sent. The 腔口差
 // form and 加一个讀音 are in accent-page.js.
 
@@ -144,7 +144,7 @@ export function renderSubmitChoice() {
   );
 }
 
-// The line over 腔口 on the 修改 form of someone else's entry: 我遮嘛按呢講 adds one's own accent and
+// The line over 腔口 on the 修改 form of someone else's entry: 阮遮嘛按呢講 adds one's own accent and
 // leaves theirs alone. Null where that page has nothing to offer: a word still in review, or one the
 // editor attests already.
 function attestHint(edit) {
@@ -172,14 +172,14 @@ function exampleChanges(shown, typed) {
 // edited: `equivalents` the community's on its card, { lang: [{ value, source }] }, `reading` the path naming that
 // card, `officialZh` its official 華語; of an official reading (site/mine-page.js renderOfficialEdit), `official`
 // { zh, communityZh, isReference, isLent }: which of the 華語 in the field its source gave, and which the community did, whether it is a reference dictionary's, and whether another word borrows it; `attest`: the row
-// 我遮嘛按呢講 attests; neither: the 新詞 form.
+// 阮遮嘛按呢講 attests; neither: the 新詞 form.
 export function renderSubmit({ edit = null, attest = null } = {}) {
   // the card's values the form can change: one an official source gives too stays on the page anyway
   const given = edit ? Object.fromEntries(EQUIVALENT_LANGS.map((lang) => [lang, edit.equivalents[lang].filter(({ value }) => lang !== 'zh' || !edit.officialZh.includes(value))])) : {};
   const shown = Object.fromEntries(Object.entries(given).map(([lang, lines]) => [lang, lines.map(({ value }) => value)]));
   const isOthers = ({ source }) => source !== edit.user.login;
   const draft = edit ? entryDraft(edit.entry, shown) : takeDraft(location.hash);
-  // 我遮嘛按呢講 joins its reading's headword: its official reading, else its earliest attestation
+  // 阮遮嘛按呢講 joins its reading's headword: its official reading, else its earliest attestation
   // (roadmap § Headwords)
   const joinPath = attest ? joinTarget(attest) : null;
   const notice = h('p', { class: 'form-notice', role: 'status', hidden: true });
@@ -221,7 +221,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
   }, WORD_ROW_LIMIT);
   // the words share every field below them (one set of 例句 and 標籤), so the box says
   // that several words must be one meaning
-  // 我遮嘛按呢講 names its reading and asks only where it is said and how it is known
+  // 阮遮嘛按呢講 names its reading and asks only where it is said and how it is known
   const form = h(
     'form',
     { class: 'form', novalidate: true },
@@ -286,7 +286,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
     const { etymology, issues: etymologyIssues } = prepareEtymology(etymologyFields(form));
     const { reason, issues: reasonIssues } = edit && (!edit.isOwner || takesOthers) ? prepareEditReason(reasonInput.value) : { issues: [] };
     const errors = [...checked.errors, ...describeIssues([...(exampleChange ? prepareExampleChange(exampleChange).issues : []), ...equivalentIssues, ...etymologyIssues, ...reasonIssues])];
-    // 我遮嘛按呢講 has no word row to mark: an error on its locked reading goes to the notice line
+    // 阮遮嘛按呢講 has no word row to mark: an error on its locked reading goes to the notice line
     showErrors(form, rowElements, exampleRows, errors.filter((e) => !attest || e.row === undefined));
     if (attest && errors.some((e) => e.row !== undefined)) say(errors.filter((e) => e.row !== undefined).map((e) => e.text).join('；'));
     if (errors.length > 0) return;
@@ -321,10 +321,10 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
       say(t('data.loadError'));
       return;
     }
-    // 我遮嘛按呢講 has no word row to mark: the line says it
+    // 阮遮嘛按呢講 has no word row to mark: the line says it
     if (mine.length > 0) return attest ? say(t('form.mine')) : showErrors(form, rowElements, exampleRows, mine);
     const keys = entries.map((e) => e.key).join(',');
-    // attesting another contributor's reading is the point of 我遮嘛按呢講, not something to confirm
+    // attesting another contributor's reading is the point of 阮遮嘛按呢講, not something to confirm
     if (already.length > 0 && !attest && confirmedKeys !== keys) {
       confirmedKeys = keys;
       say(t('form.attestedAdvice', { list: sentenceJoin(already) }));
@@ -348,7 +348,7 @@ export function renderSubmit({ edit = null, attest = null } = {}) {
   });
 
   const title = t(edit ? 'edit.title' : attest ? 'card.attest' : 'submit.title');
-  // 我遮嘛按呢講 names its reading under the title
+  // 阮遮嘛按呢講 names its reading under the title
   const lead = attest ? wordLabel(attest) : null;
   document.title = pageTitle(title);
   view.replaceChildren(...[backButton(), hero(title, lead), edit || attest ? null : submitTips(), form].filter(Boolean));
@@ -387,7 +387,7 @@ export async function sendSubmission({ submit, say, body, entries, goSignIn, sen
   }
 }
 
-// A form page for the reading `key` (我遮嘛按呢講, 加一个讀音, 加詞源): titled `titleKey` while the words load,
+// A form page for the reading `key` (阮遮嘛按呢講, 加一个讀音, 加詞源): titled `titleKey` while the words load,
 // then `render(row, rows)`; signed in or not (the form's button asks for a sign-in).
 export function readingPage(titleKey, key, render) {
   const title = t(titleKey);
@@ -404,7 +404,7 @@ export function readingPage(titleKey, key, render) {
     .catch(() => body.isConnected && body.replaceWith(h('p', { class: 'empty' }, t('data.loadError'))));
 }
 
-// 我遮嘛按呢講 for the reading `key` (the join goes by the row, logic.js joinTarget).
+// 阮遮嘛按呢講 for the reading `key` (the join goes by the row, logic.js joinTarget).
 export const renderAttest = (key) => readingPage('card.attest', key, (row) => renderSubmit({ attest: row }));
 
 // After a submission: the pull request the Worker opened, where the maintainer reviews the words.
