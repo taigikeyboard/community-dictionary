@@ -5,11 +5,13 @@ import { checkEntryFile, duplicatePairErrors, ENTRIES_DIR } from '../lib/entry.j
 import { checkEquivalentsFile, EQUIVALENTS_DIR } from '../lib/equivalents.js';
 import { checkEtymologiesFile, ETYMOLOGIES_DIR } from '../lib/etymologies.js';
 import {
+  checkDefinitionsFile,
   checkExamplesFile,
   checkOfficialEquivalentsFile,
   checkOfficialEtymologiesFile,
   checkRelationsFile,
   checkShard,
+  DEFINITIONS_PATH,
   EXAMPLES_PATH,
   OFFICIAL_DIR,
   OFFICIAL_EQUIVALENTS_PATH,
@@ -54,18 +56,18 @@ export async function checkTree(root) {
 }
 
 // Files official/ may hold besides its shards.
-const OFFICIAL_FILES = new Set(['README.md', 'sources.json', 'dropped.tsv', ...[EXAMPLES_PATH, OFFICIAL_EQUIVALENTS_PATH, OFFICIAL_ETYMOLOGIES_PATH, RELATIONS_PATH].map((path) => basename(path))]);
+const OFFICIAL_FILES = new Set(['README.md', 'sources.json', 'dropped.tsv', ...[EXAMPLES_PATH, OFFICIAL_EQUIVALENTS_PATH, OFFICIAL_ETYMOLOGIES_PATH, RELATIONS_PATH, DEFINITIONS_PATH].map((path) => basename(path))]);
 
 // Reads and checks every shard under <root>/official (roadmap § Official base words), then
 // the files keyed by headword against the readings' headwords: { readings, examples, equivalents,
-// etymologies, relations, errors }.
+// etymologies, relations, definitions, errors }.
 export async function checkOfficial(root) {
   const dir = join(root, OFFICIAL_DIR);
   let dirents;
   try {
     dirents = await readdir(dir, { withFileTypes: true });
   } catch (err) {
-    if (err.code === 'ENOENT') return { readings: [], examples: [], equivalents: [], etymologies: [], relations: [], errors: [] };
+    if (err.code === 'ENOENT') return { readings: [], examples: [], equivalents: [], etymologies: [], relations: [], definitions: [], errors: [] };
     throw err;
   }
   const errors = [];
@@ -85,11 +87,12 @@ export async function checkOfficial(root) {
     if (present.has(basename(path))) return check(await readFile(join(root, path), 'utf8'), headwords);
     return { errors: shards.length > 0 ? [`${path}: missing`] : [] };
   };
-  const [examples, equivalents, etymologies, relations] = await Promise.all([
+  const [examples, equivalents, etymologies, relations, definitions] = await Promise.all([
     checkFile(EXAMPLES_PATH, checkExamplesFile),
     checkFile(OFFICIAL_EQUIVALENTS_PATH, checkOfficialEquivalentsFile),
     checkFile(OFFICIAL_ETYMOLOGIES_PATH, checkOfficialEtymologiesFile),
     checkFile(RELATIONS_PATH, checkRelationsFile),
+    checkFile(DEFINITIONS_PATH, checkDefinitionsFile),
   ]);
   return {
     readings,
@@ -97,7 +100,8 @@ export async function checkOfficial(root) {
     equivalents: equivalents.equivalents ?? [],
     etymologies: etymologies.items ?? [],
     relations: relations.items ?? [],
-    errors: [...errors, ...[...results, examples, equivalents, etymologies, relations].flatMap((r) => r.errors)],
+    definitions: definitions.items ?? [],
+    errors: [...errors, ...[...results, examples, equivalents, etymologies, relations, definitions].flatMap((r) => r.errors)],
   };
 }
 

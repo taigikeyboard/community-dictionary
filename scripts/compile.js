@@ -177,12 +177,13 @@ export function withAudio(rows, manifestText) {
 const examplesByHeadword = (lines, quoted) => new Map([...lines.map((line) => [line.headword, line.examples.map((e) => [e.hanji, e.tl])]), ...quoted]);
 
 // The word page's files (roadmap § Faster cold start C2): dist/<cardsFile(key)>, all 256 prefixes
-// written (an empty one when no key has it), { key: { rows, examples?, synonyms?, antonyms?, officialZh? } } for every row: `rows` its
+// written (an empty one when no key has it), { key: { rows, examples?, synonyms?, antonyms?, officialZh?, definitions? } } for every row: `rows` its
 // headword's rows and the rows lending that headword a reading (official.otherAccents), in load
 // order and in their search.json / official.json form (`stored`, parallel to `rows`), so
 // logic.js headwordGroups draws the card it draws from every row; `examples` the headword's
 // (examplesByHeadword), `extras` its other fields by headword: `synonyms` and `antonyms`, its words'
-// [hanji, tl, key] (cardRelations), and `officialZh` (officialCounts), each left out when it has none.
+// [hanji, tl, key] (cardRelations), `officialZh` (officialCounts) and `definitions`, 教典's 解說 as
+// [詞性, 解說] (cardDefinitions), each left out when it has none.
 export async function writeCards(outDir, rows, stored, examples, extras = new Map()) {
   const members = new Map();
   const add = (headword, i) => members.set(headword, (members.get(headword) ?? new Set()).add(i));
@@ -330,6 +331,16 @@ export async function cardRelations(rows, relations) {
   );
 }
 
+// 教典's 解說 (official/definitions.jsonl) by headword, for the card files: { definitions: [[詞性, 解說]] },
+// those of the lowest 詞目id, whose card it is, first, each once (女 lí and 女 lú have the same).
+export const cardDefinitions = (lines) =>
+  new Map(
+    [...Map.groupBy(lines, (line) => line.headword)].map(([headword, words]) => [
+      headword,
+      { definitions: [...new Map(words.toSorted((a, b) => a.id - b.id).flatMap((line) => line.definitions.map(({ pos, text }) => [`${pos}\n${text}`, [pos, text]]))).values()] },
+    ]),
+  );
+
 // Writes the dist/ files the header names, and dist/cards/; returns { checked, rows, imported } (the entries and
 // the rows, for onTheirCards; official/'s readings and the edited reference words, as their sources have them, for the edit history), or false (after logging) on invalid entries, official readings, equivalents or etymologies.
 // `romanize` (tl → { poj, tps }) adds display readings to search.json; build-site passes it; the
@@ -382,7 +393,8 @@ export async function compile(root, { romanize } = {}) {
   for (const { headword } of official.examples) quoted.delete(headword);
   const relations = await cardRelations(rows, official.relations);
   const counts = officialCounts(official.equivalents);
-  const extras = new Map([...new Set([...relations.keys(), ...counts.keys()])].map((headword) => [headword, { ...relations.get(headword), ...counts.get(headword) }]));
+  const definitions = cardDefinitions(official.definitions);
+  const extras = new Map([...new Set([relations, counts, definitions].flatMap((fields) => [...fields.keys()]))].map((headword) => [headword, { ...relations.get(headword), ...counts.get(headword), ...definitions.get(headword) }]));
   await writeCards(outDir, loadOrder, [...attested, ...unattested], examplesByHeadword(official.examples, quoted), extras);
   // an edited reference word is a row now, whatever it is respelled to
   const edited = new Set(official.readings.filter(isReferenceReading).map(({ headword }) => headword));

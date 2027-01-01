@@ -28,7 +28,7 @@ const correct = (from, change = {}, rest = {}) => ({
   readings: { [from.key]: { hanji: from.hanji, tl: from.tl, accents: from.accents, place: '', tags: from.tags, editors: [EDITOR], ...change } },
   ...rest,
 });
-const imported = (readings, rest = {}) => ({ readings, examples: [], equivalents: [], etymologies: [], relations: [], ...rest });
+const imported = (readings, rest = {}) => ({ readings, examples: [], equivalents: [], etymologies: [], relations: [], definitions: [], ...rest });
 
 test('checkCorrectionFile: canonical, one card, readings held to an entry’s rules', async () => {
   const pueh = await reading('八', 'pueh');

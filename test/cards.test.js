@@ -241,6 +241,19 @@ test('a loanword’s card shows its 詞源 and 加詞源; 近義 and 反義 link
   assert.ok(!plain.some((el) => el.attributes?.href?.startsWith('#/etymology/')));
 });
 
+test('a word page card shows 教典’s 解說 on the reading 教典 credits, numbered when there are several', () => {
+  const headword = 'f'.repeat(16);
+  const community = { key: KEY, hanji: '莿桐', tl: 'tshì-tâng', headword, attestations: [attestation({})] };
+  const official = { key: 'b'.repeat(16), hanji: '莿桐', tl: 'tshì-tông', headword, attestations: [], official: { sources: [{ source: 'kautian', id: '8917' }], accents: [], tags: [] } };
+  const draw = (definitions) => {
+    const list = new FakeElement('div');
+    cardList(list, [[community, official]], { headword: false, definitions: new Map([[headword, definitions]]) });
+    return [...list.walk()].filter((el) => el.attributes.class === 'card-reading').map((section) => [...section.walk()].filter((el) => el.tag === 'li' && el.textContent.includes('植物')).map((el) => el.textContent));
+  };
+  assert.deepEqual(draw([{ pos: '名詞', text: '喬木植物。' }]), [[], ['名詞喬木植物。']]);
+  assert.deepEqual(draw([{ pos: '名詞', text: '喬木植物。' }, { pos: '', text: '植物名。' }]), [[], ['1.名詞喬木植物。', '2.植物名。']]);
+});
+
 test('a tag or contributor page card shows its 華語 too, from whichever row carries it', () => {
   const headword = 'f'.repeat(16);
   const main = { key: KEY, hanji: '哼呻', tl: 'hainn-tshan', headword, attestations: [attestation({})] };

@@ -906,7 +906,7 @@ Maintainer choices (2026-12-02, all the recommended options):
   shows the label after the reading.
 - 例句 go to `official/examples.jsonl`, one line per headword `{headword, source, id, examples:
   [{hanji, tl}]}`, sorted by headword, examples in 義項id then 例句順序 order. The 華語 column, the
-  義項 解說 and the audio file names are not imported. A 詞目 that heads no line (no Tâi-lô, or its
+  義項 解說 (imported since 2027-01-02, § 教典 definitions) and the audio file names are not imported. A 詞目 that heads no line (no Tâi-lô, or its
   readings all belong to a lower 詞目id) has nowhere to show them: dropped and listed in
   `official/dropped.tsv`.
 - Loaded on the word page only: each key's card in `dist/cards/<kk>.json` carries its headword's
@@ -2240,6 +2240,24 @@ them tagged 外來語), 229 loanwords written in kana. 339 tagged cards still ha
   all of them together.
 - **Built into the word page's card files only** (`cardRelations`, `scripts/compile.js`): the homepage
   and the search files do not grow. The largest card file goes from 35 to 37 KB of its 42 KB budget.
+
+## 教典 definitions (2027-01-02)
+
+A word like 莿桐 (教典 8917: no example, no 華語) showed its reading and tags alone, though 教典 explains it.
+Maintainer 2027-01-02: 「匯入 22,980 條解說，只在詞頁顯示；投稿和修改表單不變」. This lifts the 2026-12-02 choice to
+leave 義項 解說 out; § 解說 folds into 說明 (the community's field) stands.
+
+- **Data**: the 義項 sheet's 詞性 and 解說, as written → `official/definitions.jsonl`, by 詞目: 17,615
+  headwords, 22,980 解說, and 318 more of 詞目 spelled and read as another whose card it is (閣 koh
+  又、再、還 under 閣 koh 樓房; 27 of 主詞目, 291 of 附錄), listed after that one's, the same text once: 17,739 cards in all. 10,750 詞目 with a card have none in
+  教典 itself (單字不成詞者, 臺華共同詞, 近反義詞不單列詞目者).
+- **Shown** on the word page, on the reading 教典 credits (beside its source, as 例句), ahead of 華語;
+  numbered when there are several. Nobody can edit them: no form holds them.
+- **In the word page's card files only** (`cardDefinitions`, `scripts/compile.js`), as 近義 / 反義: the homepage
+  and the search files do not grow, and 解說 are not searched. The largest card file goes from 39 to 45 KB;
+  its budget from 42 to 54 KB.
+- **Search engines**: unchanged. Which pages they are given (an equivalent or an example, `isListed`) and
+  the pages' descriptions do not count 解說.
 
 ## Edit history (2026-12-30)
 

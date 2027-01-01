@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { checkText, cleanText, entryKey, issueText, readingIssues } from '../lib/entry.js';
 import { EQUIVALENT_LIMIT } from '../lib/equivalents.js';
-import { EXAMPLES_PATH, OFFICIAL_ACCENTS, OFFICIAL_DIR, OFFICIAL_EQUIVALENTS_PATH, OFFICIAL_ETYMOLOGIES_PATH, OFFICIAL_SOURCES, OFFICIAL_VARIANTS, officialEquivalentOrder, officialHeadword, RELATIONS_PATH, serializeExamples, serializeOfficialEquivalent, serializeOfficialEtymology, serializeReading, serializeRelations, shardPath, SOURCE_ORDER } from '../lib/official.js';
+import { DEFINITIONS_PATH, EXAMPLES_PATH, OFFICIAL_ACCENTS, OFFICIAL_DIR, OFFICIAL_EQUIVALENTS_PATH, OFFICIAL_ETYMOLOGIES_PATH, OFFICIAL_SOURCES, OFFICIAL_VARIANTS, officialEquivalentOrder, officialHeadword, RELATIONS_PATH, serializeDefinitions, serializeExamples, serializeOfficialEquivalent, serializeOfficialEtymology, serializeReading, serializeRelations, shardPath, SOURCE_ORDER } from '../lib/official.js';
 import { parseCsv } from './import-batch.js';
 import { inTagOrder, kautianTags, kunggeTags, taigitvTags, withWordChild } from './official-tags.js';
 
@@ -15,7 +15,7 @@ import { inTagOrder, kautianTags, kunggeTags, taigitvTags, withWordChild } from 
 // <source>/<file> (TaigiKeyboard's dictionary/sources/official without its data/raw levels):
 // official/<hh>.jsonl, official/examples.jsonl (教典 例句 by headword), official/equivalents.jsonl
 // (each word's Mandarin by headword), official/etymologies.jsonl and official/relations.jsonl (教典's
-// origins, and 近義 / 反義, by headword), official/sources.json
+// origins, and 近義 / 反義, by headword), official/definitions.jsonl (教典's 解說 by headword), official/sources.json
 // (input blob SHAs and row counts, read by the weekly import's fingerprint check) and
 // official/dropped.tsv.
 //
@@ -194,6 +194,7 @@ export async function kautianExamples(rows, headwords) {
 
 // The 義項 sheet: 詞目id, 義項id, 詞性, 解說.
 const SENSE_SHEET = '義項';
+const SENSE_HEADER = ['詞目id', '義項id', '詞性', '解說'];
 // What a 解說 calls a language → its code (lib/etymologies.js ETYMOLOGY_LANGS).
 const ORIGIN_LANGS = { 日語: 'ja', 英語: 'en', 華語: 'zh', 客語: 'hak', 荷蘭語: 'nl', 西班牙語: 'es', 葡萄牙語: 'pt', 法語: 'fr', 德語: 'de', 馬來語: 'ms', 印尼語: 'id', 梵語: 'sa' };
 // 「借自日語「切手（きって）(kitte)」。」, 「借自英語salmon。」, 「源自日語。」; 麭 names a second language
@@ -218,13 +219,43 @@ const byHeadword = (a, b) => (a.headword < b.headword ? -1 : 1);
 // The 義項 sheet → lines of official/etymologies.jsonl, for each 詞目 heading some line (`headwords`, a
 // Set) whose 解說 name an origin; an origin several 義項 give is listed once.
 export async function kautianEtymologies(rows, headwords) {
-  checkHeader(SENSE_SHEET, rows, ['詞目id', '義項id', '詞性', '解說']);
+  checkHeader(SENSE_SHEET, rows, SENSE_HEADER);
   const byId = new Map();
   for (const [id, , , sense = ''] of rows.slice(1)) {
     for (const origin of originsIn(sense)) byId.set(id, (byId.get(id) ?? new Map()).set(`${origin.lang}\n${origin.word}`, origin));
   }
   const lines = await Promise.all([...byId].map(async ([id, origins]) => ({ headword: await officialHeadword('kautian', id), source: 'kautian', id, origins: [...origins.values()] })));
   return lines.filter((line) => headwords.has(line.headword)).sort(byHeadword);
+}
+
+// The 義項 sheet → { definitions: lines of official/definitions.jsonl, dropped }, by 詞目 in 義項id order,
+// the text as 教典 has it. A 詞目 heading no line (`headwords`, a Set) is spelled and read as another
+// whose line it is (閣 koh 又、再、還 under 閣 koh 樓房): its 解說 go on that card (`cardOf`, 詞目id →
+// headword), which would else give that spelling the other word's meaning alone. With no card either
+// way, they are listed as dropped.
+export async function kautianDefinitions(rows, headwords, cardOf) {
+  checkHeader(SENSE_SHEET, rows, SENSE_HEADER);
+  const written = rows.slice(1).filter(([, , , text = '']) => cleanText(text) !== '');
+  const byId = Map.groupBy(written.toSorted((a, b) => ids.compare(a[1], b[1])), ([id]) => id);
+  const definitions = [];
+  const dropped = [];
+  for (const [id, senses] of byId) {
+    const own = await officialHeadword('kautian', id);
+    const headword = headwords.has(own) ? own : cardOf.get(id);
+    const list = senses.map(([, , pos, text]) => ({ pos: cleanText(pos), text: cleanText(text) }));
+    if (headword) definitions.push({ headword, source: 'kautian', id, definitions: list });
+    else dropped.push(...list.map(({ text }) => ({ source: 'kautian', id, hanji: text, tl: '', reason: `${SENSE_SHEET}: no card has this 詞目` })));
+  }
+  definitions.sort((a, b) => (officialEquivalentOrder(a) < officialEquivalentOrder(b) ? -1 : 1));
+  return { definitions, dropped };
+}
+
+// The card each 詞目's own reading is on (`candidates`, kautianReadings; `readings`, the snapshot's
+// lines): 詞目id → headword.
+async function cardsOfWords(candidates, readings) {
+  const headwordOf = new Map(readings.map(({ key, headword }) => [key, headword]));
+  const own = candidates.filter((candidate) => candidate.main && readingIssues(candidate).length === 0);
+  return new Map(await Promise.all(own.map(async ({ id, hanji, tl }) => [id, headwordOf.get(await entryKey(hanji, tl))])));
 }
 
 // 教典's sheets of 近義 and 反義, between 義項 or 詞目: each names a pair by 義項id or 詞目id.
@@ -517,7 +548,8 @@ async function main() {
   const examples = await kautianExamples(sheets[EXAMPLE_SHEET], headwords);
   const etymologies = await kautianEtymologies(sheets[SENSE_SHEET], headwords);
   const relations = await kautianRelations(sheets, headwords);
-  const dropped = [...kautian.dropped, ...stti.dropped, ...kungge.dropped, ...merged.dropped, ...examples.dropped, ...mandarin.dropped];
+  const definitions = await kautianDefinitions(sheets[SENSE_SHEET], headwords, await cardsOfWords(kautian.readings, readings));
+  const dropped = [...kautian.dropped, ...stti.dropped, ...kungge.dropped, ...merged.dropped, ...examples.dropped, ...definitions.dropped, ...mandarin.dropped];
 
   for (const name of readdirSync(OUT)) if (name.endsWith('.jsonl')) rmSync(join(OUT, name));
   const shards = Map.groupBy(readings, (r) => shardPath(r.key));
@@ -526,6 +558,7 @@ async function main() {
   writeFileSync(join(ROOT, OFFICIAL_EQUIVALENTS_PATH), mandarin.equivalents.map((e) => `${serializeOfficialEquivalent(e)}\n`).join(''));
   writeFileSync(join(ROOT, OFFICIAL_ETYMOLOGIES_PATH), etymologies.map((e) => `${serializeOfficialEtymology(e)}\n`).join(''));
   writeFileSync(join(ROOT, RELATIONS_PATH), relations.map((r) => `${serializeRelations(r)}\n`).join(''));
+  writeFileSync(join(ROOT, DEFINITIONS_PATH), definitions.definitions.map((d) => `${serializeDefinitions(d)}\n`).join(''));
 
   const blobs = Object.fromEntries(Object.entries(inputs).map(([source, path]) => [source, { path, blob: gitBlobSha(bytes[source]) }]));
   writeFileSync(statePath, `${JSON.stringify({ inputs: blobs, counts }, null, 2)}\n`);
@@ -536,7 +569,7 @@ async function main() {
 
   const perSource = Object.fromEntries(SOURCE_ORDER.map((s) => [s, readings.filter((r) => r.sources[0].source === s).length]));
   console.log(`official: ${mandarin.equivalents.length} Mandarin lines on ${new Set(mandarin.equivalents.map((e) => e.headword)).size} headwords`);
-  console.log(`official: ${etymologies.length} headwords with an origin, ${relations.length} with 近義 or 反義`);
+  console.log(`official: ${etymologies.length} headwords with an origin, ${relations.length} with 近義 or 反義, ${new Set(definitions.definitions.map((d) => d.headword)).size} with 解說`);
   console.log(`official: ${readings.length} readings in ${shards.size} shards (${Object.entries(perSource).map(([s, n]) => `${s} ${n}`).join(', ')}), ${dropped.length} dropped`);
 }
 

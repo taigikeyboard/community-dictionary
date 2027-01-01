@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { checkEtymologiesFile, ETYMOLOGY_LANGS, etymologyLines, prepareEtymology } from '../lib/etymologies.js';
-import { checkOfficialEtymologiesFile, checkRelationsFile, officialHeadword, serializeOfficialEtymology, serializeRelations } from '../lib/official.js';
-import { kautianEtymologies, kautianRelations, originsIn } from '../scripts/import-official.js';
+import { checkDefinitionsFile, checkOfficialEtymologiesFile, checkRelationsFile, officialHeadword, serializeDefinitions, serializeOfficialEtymology, serializeRelations } from '../lib/official.js';
+import { cardDefinitions } from '../scripts/compile.js';
+import { kautianDefinitions, kautianEtymologies, kautianRelations, originsIn } from '../scripts/import-official.js';
 import { etymologyText, STRINGS } from '../site/strings.js';
 
 // Checks of etymologies/<hh>.jsonl, 教典's origins and its 近義 / 反義.
@@ -68,6 +69,20 @@ test('kautianEtymologies and kautianRelations: by 詞目, only those with a card
     'official/relations.jsonl:1: synonyms: other 詞目, each once',
     'official/relations.jsonl:1: antonyms: no official reading has 詞目 3',
   ]);
+});
+
+test('kautianDefinitions: a 詞目 with a card keeps every 解說 in 義項id order, one spelled as another shares its card; CI accepts the lines', async () => {
+  const one = await officialHeadword('kautian', '1');
+  const headwords = new Set([one]);
+  const senses = [['詞目id', '義項id', '詞性', '解說'], ['1', '10', '', '鄉鎮名。'], ['1', '9', '名詞', ' 喬木植物。'], ['1', '11', '名詞', ''], ['2', '20', '副詞', '又。'], ['3', '30', '', '無詞條。']];
+  const { definitions, dropped } = await kautianDefinitions(senses, headwords, new Map([['2', one]]));
+  assert.deepEqual(definitions, [{ headword: one, source: 'kautian', id: '1', definitions: [{ pos: '名詞', text: '喬木植物。' }, { pos: '', text: '鄉鎮名。' }] }, { headword: one, source: 'kautian', id: '2', definitions: [{ pos: '副詞', text: '又。' }] }]);
+  // the card's own 詞目 leads, whatever the lines' order
+  assert.deepEqual(cardDefinitions([{ ...definitions[1], id: '3' }, ...definitions.toReversed()]).get(one).definitions, [['名詞', '喬木植物。'], ['', '鄉鎮名。'], ['副詞', '又。']]);
+  assert.deepEqual(dropped.map(({ id, hanji }) => [id, hanji]), [['3', '無詞條。']]);
+  const check = async (line) => (await checkDefinitionsFile(`${serializeDefinitions(line)}\n`, headwords)).errors;
+  assert.deepEqual(await check(definitions[0]), []);
+  assert.deepEqual(await check({ ...definitions[0], definitions: [{ pos: '名詞', text: '' }] }), ['official/definitions.jsonl:1: definitions[0].text: required']);
 });
 
 test('every language has its name in each interface language; one the page does not know is left out', () => {

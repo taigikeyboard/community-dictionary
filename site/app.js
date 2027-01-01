@@ -193,9 +193,9 @@ async function renderPlain() {
     }),
   ]);
   if (!card) return;
-  const { group, examples, relations } = card;
+  const { group, examples, relations, definitions } = card;
   const list = h('div', { class: 'cards cards-word' });
-  cardList(list, [group], { headword: false, user, examples, relations });
+  cardList(list, [group], { headword: false, user, examples, relations, definitions });
   // the Worker's sign-in only comes back to a hash route: the word's old link, which leads here
   const route = wordLink(group[0].hanji, group[0].tl);
   const history = edits ? historySection(edits, { isNamed: group.length > 1 }) : written;

@@ -36,6 +36,19 @@ function exampleList(examples) {
   );
 }
 
+// 教典's 解說 { pos, text }, each after its 詞性; numbered when there are several (as text: 複製圖片
+// paints no list markers, card-image.js); null for none.
+function definitionList(definitions) {
+  if (definitions.length === 0) return null;
+  return h(
+    'ul',
+    { class: 'definitions' },
+    definitions.map(({ pos, text }, i) =>
+      h('li', {}, definitions.length > 1 ? h('span', { class: 'definition-number' }, `${i + 1}.`) : null, h('span', {}, pos ? h('span', { class: 'definition-pos' }, pos) : null, text)),
+    ),
+  );
+}
+
 // Words [hanji, tl, key] as links to their pages, their Tâi-lô on hover; null for none.
 // (a cards file cached from before 2026-12-29's addresses has no key: temporary, remove once that
 // deploy has been live a day)
@@ -184,13 +197,14 @@ function creditLinks(contributors) {
 // (compile.js orders attestations by date), else the official reading; 阮遮嘛按呢講 shows unless they already attest it.
 // `examples`, the headword's official examples on the first reading 教典 credits (so they sit beside
 // its source), or the 教典 例句 quoted on this reading (word page only), follow the community's in 例句.
+// `definitions`, 教典's 解說 (word page only), sit on that same first 教典 reading, ahead of them.
 // `equivalents` { lang: [value] }, the card's 華語 / English / 日本語 (roadmap § Equivalents; from the
 // row carrying them, scripts/compile.js withEquivalents), sit on its first reading
 // after the accents, then its 詞源 (`etymology`, scripts/compile.js withEtymologies) and 教典's 近義
 // and 反義 (`relations`, word page only). `route`, the card's page. A 俗唸作 / 合音唸作 reading is labelled after its Tâi-lô. `byline`, what its
 // byline names (logic.js bylineOf), empty when it repeats the reading above.
 const NO_RELATIONS = { synonyms: [], antonyms: [] };
-function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], equivalents = {}, etymology = [], relations = NO_RELATIONS, route, byline }) {
+function readingSection(row, { title = null, user = null, titleHanji = null, examples = [], definitions = [], equivalents = {}, etymology = [], relations = NO_RELATIONS, route, byline }) {
   const { attestations } = row;
   const own = user ? attestations.find((a) => a.contributor_id === user.id) : null;
   const target = own ?? attestations[0] ?? null;
@@ -198,6 +212,7 @@ function readingSection(row, { title = null, user = null, titleHanji = null, exa
   const accents = rowAccents(row);
   const details = [
     [t('field.accents'), accentList(accents)],
+    [t('field.definitions'), definitionList(definitions)],
     // 、, not listJoin's comma: a 華語 value may itself hold one (人為刀俎，我為魚肉)
     ...EQUIVALENT_LANGS.map((lang) => [t(`field.${lang}`), (equivalents[lang] ?? []).join('、')]),
     [t('field.etymology'), etymologyText(etymology)],
@@ -258,7 +273,7 @@ const NO_BYLINE = { contributors: [], editors: [], sources: [] };
 // then 加一个讀音 and, on a loanword, 加詞源. With `headword` the card leads with the word, linked to its own page (tag pages,
 // where the word page also holds its 討論, discussion.js); a word page already names it in the
 // heading.
-function wordCard(group, { headword, user = null, examples = null, relations = null }) {
+function wordCard(group, { headword, user = null, examples = null, relations = null, definitions = null }) {
   const [first] = group;
   // the reading the official examples go under: the first 教典 credits (its 詞目's own reading leads,
   // logic.js headwordGroups; community readings come before the rest); a quoted one goes under the
@@ -281,6 +296,7 @@ function wordCard(group, { headword, user = null, examples = null, relations = n
         user,
         titleHanji: i > 0 ? first.hanji : null,
         examples: examplesOf(row, i),
+        definitions: i === credited ? definitions?.get(headwordOf(first)) : undefined,
         // the card's equivalents ride on one of its rows
         equivalents: i === 0 ? (group.find((reading) => reading.equivalents)?.equivalents ?? {}) : {},
         etymology: i === 0 ? cardEtymology(group) : [],

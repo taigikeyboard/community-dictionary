@@ -59,7 +59,7 @@ const syllableFile = (syllable) => `words/${syllable === OTHER_SYLLABLE ? '_' : 
 // a file's address under the site; a word page's has no ".html" (GitHub Pages finds the file without)
 const address = (file) => file.split('/').map(encodeURIComponent).join('/').replace(/(^|\/)index\.html$/, '$1').replace(/^(word\/.*)\.html$/, '$1');
 
-// The cards files' cards by page: file → { group, examples, relations } (site/data.js unpackCard).
+// The cards files' cards by page: file → { group, examples, relations, definitions } (site/data.js unpackCard).
 export function cardsByFile(files) {
   const seen = new Set();
   const cards = new Map();
@@ -144,12 +144,12 @@ ${topbar}
 }
 
 export function wordPage(file, card, site, edits = []) {
-  const { group, examples, relations } = card;
+  const { group, examples, relations, definitions } = card;
   const [lead] = group;
   const title = wordTitle(lead);
   const list = createElement('div');
   list.setAttribute('class', 'cards cards-word');
-  cardList(list, [group], { headword: false, examples, relations });
+  cardList(list, [group], { headword: false, examples, relations, definitions });
   return pageHtml({
     ...site,
     file,

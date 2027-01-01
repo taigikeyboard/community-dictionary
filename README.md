@@ -52,7 +52,7 @@ shard: the first two hex characters of the key or headword.
 **Official reading** (`official/<hh>.jsonl`): `{ key, hanji, tl, headword, sources: [{ source, id }],
 accents, tags }`, plus optional `otherAccents`, `variant` (俗唸作 / 合音唸作) and `main` (the 詞目's
 main reading). Alongside: `examples.jsonl` (教典 例句), `equivalents.jsonl` (official 華語),
-`etymologies.jsonl` (教典 詞源), `relations.jsonl` (教典 近義 / 反義),
+`etymologies.jsonl` (教典 詞源), `relations.jsonl` (教典 近義 / 反義), `definitions.jsonl` (教典 解說),
 `dropped.tsv` (what the import left out). Details: [`official/README.md`](official/README.md).
 
 **Correction** (`corrections/<headword>.json`): what contributors changed on an official card, or on a
