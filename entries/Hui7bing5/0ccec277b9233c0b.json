@@ -7,8 +7,15 @@
     "其他"
   ],
   "place": "湖西",
-  "tags": [],
-  "examples": [],
+  "tags": [
+    "食食"
+  ],
+  "examples": [
+    {
+      "hanji": "我上愛食khu-lì-mù 口味的觳仔炱。",
+      "tl": "Guá siōng ài tsia̍h khu-lì-mù kháu-bī ê khok-ê-te."
+    }
+  ],
   "note": "聲調依序念第8、1、1調",
   "provenance": "heard",
   "source": "",
